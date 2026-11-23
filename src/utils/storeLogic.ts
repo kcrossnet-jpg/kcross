@@ -243,6 +243,14 @@ export function validatePhoneNumberInput(raw: string, countryDialCode = '+91'): 
   return null;
 }
 
+export function validateOtpCodeInput(raw: string): string | null {
+  const digits = raw.replace(/\D/g, '');
+  if (digits.length !== 6) {
+    return 'Enter the 6-digit verification code received via SMS.';
+  }
+  return null;
+}
+
 export function validateEmailAuthForm(
   mode: 'signin' | 'register',
   input: { fullName?: string; email: string; password: string }

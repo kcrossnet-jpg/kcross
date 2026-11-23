@@ -268,6 +268,7 @@ test('phone normalization, email auth validation, and auth error mapping work ac
     normalizeIndianPhoneNumber,
     normalizePhoneNumberWithCountry,
     validatePhoneNumberInput,
+    validateOtpCodeInput,
     validateEmailAuthForm,
     mapFirebaseAuthError,
   } = await import('./storeLogic');
@@ -284,6 +285,11 @@ test('phone normalization, email auth validation, and auth error mapping work ac
   assert.equal(validatePhoneNumberInput('4155552671', '+1'), null);
   assert.ok(validatePhoneNumberInput(''));
   assert.ok(validatePhoneNumberInput('12345'));
+
+  assert.equal(validateOtpCodeInput('123456'), null);
+  assert.equal(validateOtpCodeInput('123 456'), null);
+  assert.ok(validateOtpCodeInput('12345'));
+  assert.ok(validateOtpCodeInput(''));
 
   const badReg = validateEmailAuthForm('register', {
     fullName: 'A',
@@ -308,4 +314,20 @@ test('phone normalization, email auth validation, and auth error mapping work ac
   assert.ok(mapFirebaseAuthError('auth/web-storage-unsupported').includes('storage'));
   assert.ok(mapFirebaseAuthError('auth/popup-blocked').includes('popups'));
   assert.ok(mapFirebaseAuthError('auth/custom-edge-case').includes('auth/custom-edge-case'));
+});
+
+test('every brand on Brands page has a registered logo specification', async () => {
+  const { BRANDS } = await import('../data/catalog');
+  const { BRAND_LOGO_REGISTRY, getBrandLogoMeta } = await import('./brandLogos');
+
+  assert.equal(BRANDS.length, 18);
+  for (const brand of BRANDS) {
+    assert.ok(
+      BRAND_LOGO_REGISTRY[brand.id],
+      `Missing brand logo entry for ${brand.id} (${brand.name})`
+    );
+    const meta = getBrandLogoMeta(brand.id);
+    assert.ok(meta.primaryColor.startsWith('#'));
+    assert.ok(meta.accentColor.startsWith('#'));
+  }
 });

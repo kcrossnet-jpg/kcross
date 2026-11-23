@@ -35,6 +35,7 @@ import {
   calculateCartTotals,
   mapFirebaseAuthError,
   normalizePhoneNumberWithCountry,
+  validateOtpCodeInput,
 } from './utils/storeLogic';
 import {
   ensureCustomerDocs,
@@ -468,6 +469,11 @@ export default function App() {
     optionalName?: string
   ): Promise<boolean> => {
     setAuthError(null);
+    const otpValidationError = validateOtpCodeInput(otpCode);
+    if (otpValidationError) {
+      setAuthError(otpValidationError);
+      return false;
+    }
     const activeConfirmation = pendingOtpConfirmation ?? window.confirmationResult ?? null;
     if (!activeConfirmation) {
       setAuthError('Your verification session expired. Please request a new code.');
@@ -475,7 +481,8 @@ export default function App() {
     }
     setIsSigningIn(true);
     try {
-      const result = await activeConfirmation.confirm(otpCode.trim());
+      const cleanedCode = otpCode.replace(/\D/g, '');
+      const result = await activeConfirmation.confirm(cleanedCode);
       const user = result.user;
       if (optionalName && optionalName.trim()) {
         await updateProfile(user, {

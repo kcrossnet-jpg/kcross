@@ -2,6 +2,7 @@ import React, { useState } from 'react';
 import { ArrowRight } from 'lucide-react';
 import { BRANDS, PRODUCTS } from '../data/catalog';
 import { BrandInfo } from '../types/store';
+import { BrandLogo } from './BrandLogo';
 
 interface BrandsViewProps {
   onSelectBrand: (brandName: string) => void;
@@ -61,20 +62,21 @@ export const BrandsView: React.FC<BrandsViewProps> = ({ onSelectBrand }) => {
           ).length;
 
           return (
-            <div
+            <article
               key={brand.id}
               className="flex flex-col justify-between rounded-xl border border-[#EAE1D8] bg-white p-5 transition-colors hover:border-[#C2410C]"
             >
               <div>
-                <div className="flex items-center justify-between gap-2 text-xs text-[#6E6058]">
-                  <span>{brand.tier}</span>
-                  <span aria-hidden="true">·</span>
+                <BrandLogo brandId={brand.id} brandName={brand.name} />
+
+                <div className="mt-4 flex items-center justify-between gap-2 text-xs text-[#6E6058]">
+                  <span className="font-semibold text-[#C2410C]">{brand.tier}</span>
                   <span>{brand.origin}</span>
                 </div>
-                <h2 className="mt-2 font-display text-2xl font-medium text-[#1C1613]">
+                <h2 className="mt-1.5 font-display text-lg font-semibold text-[#1C1613]">
                   {brand.name}
                 </h2>
-                <p className="mt-2 text-sm text-[#574B44] leading-relaxed">
+                <p className="mt-1.5 text-sm text-[#574B44] leading-relaxed">
                   {brand.specialty}
                 </p>
               </div>
@@ -92,7 +94,7 @@ export const BrandsView: React.FC<BrandsViewProps> = ({ onSelectBrand }) => {
                   <ArrowRight className="h-3.5 w-3.5" aria-hidden="true" />
                 </button>
               </div>
-            </div>
+            </article>
           );
         })}
       </div>

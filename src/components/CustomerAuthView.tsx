@@ -26,6 +26,7 @@ import {
   validateCustomerProfileForm,
   validateEmail,
   validateEmailAuthForm,
+  validateOtpCodeInput,
   validatePhoneNumberInput,
 } from '../utils/storeLogic';
 import { PWAInstallButton } from './MobileAppInstall';
@@ -189,11 +190,12 @@ export const CustomerAuthView: React.FC<CustomerAuthViewProps> = ({
       return;
     }
 
-    const cleanedOtp = otpInput.replace(/\D/g, '');
-    if (cleanedOtp.length !== 6) {
-      setMobileFieldError('Enter the 6-digit verification code received via SMS.');
+    const otpErr = validateOtpCodeInput(otpInput);
+    if (otpErr) {
+      setMobileFieldError(otpErr);
       return;
     }
+    const cleanedOtp = otpInput.replace(/\D/g, '');
     const ok = await onVerifyPhoneOtp(cleanedOtp, otpNameInput);
     if (ok) {
       setOtpInput('');
