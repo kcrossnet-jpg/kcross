@@ -4,14 +4,18 @@ import {
   doc,
   getDoc,
   onSnapshot,
-  orderBy,
   query,
   serverTimestamp,
   setDoc,
   updateDoc,
   where,
 } from 'firebase/firestore';
-import { db, handleFirestoreError, OperationType } from '../firebase';
+import {
+  buildFirestoreErrorInfo,
+  db,
+  handleFirestoreError,
+  OperationType,
+} from '../firebase';
 import {
   CustomerProfile,
   OrderRecord,
@@ -219,11 +223,21 @@ export async function saveOrderToCloud(
   order: OrderRecord
 ): Promise<void> {
   if (!db) return;
-  const orderId = order.orderNumber.replace(/[^A-Z0-9-]/gi, '').slice(0, 32);
+  const orderId = order.orderNumber.toUpperCase().replace(/[^A-Z0-9-]/g, '').slice(0, 32);
   const orderPath = `users/${uid}/orders/${orderId}`;
   const { itemsSummary, itemCount } = formatOrderItemsSummary(order.items);
 
   try {
+    const userRef = doc(db, 'users', uid);
+    const existingUser = await getDoc(userRef);
+    if (!existingUser.exists()) {
+      await setDoc(userRef, {
+        uid,
+        displayName: (order.customerName.trim() || 'kcross india store Customer').slice(0, 120),
+        createdAt: serverTimestamp(),
+        updatedAt: serverTimestamp(),
+      });
+    }
     await setDoc(doc(db, 'users', uid, 'orders', orderId), {
       uid,
       orderNumber: orderId,
@@ -255,10 +269,20 @@ export async function saveBookingToCloud(
   booking: ServiceBooking
 ): Promise<void> {
   if (!db) return;
-  const bookingId = booking.id.replace(/[^A-Z0-9-]/gi, '').slice(0, 32);
+  const bookingId = booking.id.toUpperCase().replace(/[^A-Z0-9-]/g, '').slice(0, 32);
   const bookingPath = `users/${uid}/bookings/${bookingId}`;
 
   try {
+    const userRef = doc(db, 'users', uid);
+    const existingUser = await getDoc(userRef);
+    if (!existingUser.exists()) {
+      await setDoc(userRef, {
+        uid,
+        displayName: (booking.customerName.trim() || 'kcross india store Customer').slice(0, 120),
+        createdAt: serverTimestamp(),
+        updatedAt: serverTimestamp(),
+      });
+    }
     await setDoc(doc(db, 'users', uid, 'bookings', bookingId), {
       uid,
       bookingCode: bookingId,
@@ -319,8 +343,13 @@ export function subscribeCustomerData(
     });
   };
 
-  const reportSnapshotError = (path: string, error: unknown) => {
-    console.error(`Firestore listener error on ${path}:`, error);
+  const reportSnapshotError = (
+    path: string,
+    error: unknown,
+    operationType: OperationType = OperationType.GET
+  ) => {
+    const errInfo = buildFirestoreErrorInfo(error, operationType, path);
+    console.error('Firestore Error: ', JSON.stringify(errInfo));
     callbacks.onError?.(error, path);
   };
 
@@ -363,89 +392,91 @@ export function subscribeCustomerData(
   const ordersPath = `users/${uid}/orders`;
   const ordersQuery = query(
     collection(db, 'users', uid, 'orders'),
-    where('uid', '==', uid),
-    orderBy('createdAt', 'desc')
+    where('uid', '==', uid)
   );
   const unsubOrders = onSnapshot(
     ordersQuery,
     (snap) => {
-      const list: OrderRecord[] = snap.docs.map((docSnap) => {
-        const d = docSnap.data();
-        const summary = typeof d.itemsSummary === 'string' ? d.itemsSummary : 'Order Items';
-        const count = typeof d.itemCount === 'number' ? d.itemCount : 1;
-        return {
-          orderNumber: String(d.orderNumber || docSnap.id),
-          placedAt: String(d.placedAt || new Date().toISOString()),
-          status: (d.status as OrderRecord['status']) || 'Confirmed',
-          paymentMethod: (d.paymentMethod as OrderRecord['paymentMethod']) || 'UPI',
-          customerName: String(d.customerName || ''),
-          email: String(d.email || ''),
-          address: String(d.address || ''),
-          city: String(d.city || ''),
-          pinCode: String(d.pinCode || ''),
-          items: [
-            {
-              key: `cloud::${docSnap.id}`,
-              productId: 'cloud-summary',
-              brand: 'kcross india store',
-              name: summary,
-              variantLabel: `${count} item${count === 1 ? '' : 's'}`,
-              price: Number(d.subtotal || d.total || 0),
-              mrp: null,
-              quantity: 1,
-              visualForm: 'serum',
-              surfaceTone: '#FFF3EB',
-              accentTone: '#C2410C',
-            },
-          ],
-          subtotal: Number(d.subtotal || 0),
-          couponCode: typeof d.couponCode === 'string' ? d.couponCode : null,
-          couponDiscount: Number(d.couponDiscount || 0),
-          shippingFee: Number(d.shippingFee || 0),
-          total: Number(d.total || 0),
-          estimatedDelivery: String(
-            d.estimatedDelivery || 'Dispatching within 24 hours · 2–4 working days'
-          ),
-        };
-      });
+      const list: OrderRecord[] = snap.docs
+        .map((docSnap): OrderRecord => {
+          const d = docSnap.data();
+          const summary = typeof d.itemsSummary === 'string' ? d.itemsSummary : 'Order Items';
+          const count = typeof d.itemCount === 'number' ? d.itemCount : 1;
+          return {
+            orderNumber: String(d.orderNumber || docSnap.id),
+            placedAt: String(d.placedAt || new Date().toISOString()),
+            status: (d.status as OrderRecord['status']) || 'Confirmed',
+            paymentMethod: (d.paymentMethod as OrderRecord['paymentMethod']) || 'UPI',
+            customerName: String(d.customerName || ''),
+            email: String(d.email || ''),
+            address: String(d.address || ''),
+            city: String(d.city || ''),
+            pinCode: String(d.pinCode || ''),
+            items: [
+              {
+                key: `cloud::${docSnap.id}`,
+                productId: 'cloud-summary',
+                brand: 'kcross india store',
+                name: summary,
+                variantLabel: `${count} item${count === 1 ? '' : 's'}`,
+                price: Number(d.subtotal || d.total || 0),
+                mrp: null,
+                quantity: 1,
+                visualForm: 'serum',
+                surfaceTone: '#FFF3EB',
+                accentTone: '#C2410C',
+              },
+            ],
+            subtotal: Number(d.subtotal || 0),
+            couponCode: typeof d.couponCode === 'string' ? d.couponCode : null,
+            couponDiscount: Number(d.couponDiscount || 0),
+            shippingFee: Number(d.shippingFee || 0),
+            total: Number(d.total || 0),
+            estimatedDelivery: String(
+              d.estimatedDelivery || 'Dispatching within 24 hours · 2–4 working days'
+            ),
+          };
+        })
+        .sort((a, b) => b.placedAt.localeCompare(a.placedAt));
       callbacks.onOrders(list);
     },
-    (error) => reportSnapshotError(ordersPath, error)
+    (error) => reportSnapshotError(ordersPath, error, OperationType.LIST)
   );
 
   const bookingsPath = `users/${uid}/bookings`;
   const bookingsQuery = query(
     collection(db, 'users', uid, 'bookings'),
-    where('uid', '==', uid),
-    orderBy('createdAt', 'desc')
+    where('uid', '==', uid)
   );
   const unsubBookings = onSnapshot(
     bookingsQuery,
     (snap) => {
-      const list: ServiceBooking[] = snap.docs.map((docSnap) => {
-        const d = docSnap.data();
-        const ts =
-          d.createdAt && typeof (d.createdAt as { toDate?: () => Date }).toDate === 'function'
-            ? (d.createdAt as { toDate: () => Date }).toDate().toISOString()
-            : '';
-        return {
-          id: String(d.bookingCode || docSnap.id),
-          serviceId: String(d.serviceId || ''),
-          serviceName: String(d.serviceName || ''),
-          storeId: String(d.storeId || ''),
-          storeName: String(d.storeName || ''),
-          date: String(d.date || ''),
-          timeSlot: String(d.timeSlot || ''),
-          customerName: String(d.customerName || ''),
-          email: String(d.email || ''),
-          notes: String(d.notes || ''),
-          status: d.status === 'Confirmed' ? 'Confirmed' : 'Pending',
-          createdAt: ts,
-        };
-      });
+      const list: ServiceBooking[] = snap.docs
+        .map((docSnap): ServiceBooking => {
+          const d = docSnap.data();
+          const ts =
+            d.createdAt && typeof (d.createdAt as { toDate?: () => Date }).toDate === 'function'
+              ? (d.createdAt as { toDate: () => Date }).toDate().toISOString()
+              : '';
+          return {
+            id: String(d.bookingCode || docSnap.id),
+            serviceId: String(d.serviceId || ''),
+            serviceName: String(d.serviceName || ''),
+            storeId: String(d.storeId || ''),
+            storeName: String(d.storeName || ''),
+            date: String(d.date || ''),
+            timeSlot: String(d.timeSlot || ''),
+            customerName: String(d.customerName || ''),
+            email: String(d.email || ''),
+            notes: String(d.notes || ''),
+            status: d.status === 'Confirmed' ? 'Confirmed' : 'Pending',
+            createdAt: ts,
+          };
+        })
+        .sort((a, b) => b.createdAt.localeCompare(a.createdAt));
       callbacks.onBookings(list);
     },
-    (error) => reportSnapshotError(bookingsPath, error)
+    (error) => reportSnapshotError(bookingsPath, error, OperationType.LIST)
   );
 
   return () => {

@@ -294,6 +294,23 @@ test('resolveFirebaseConfig rejects malformed or service-account env values and 
   assert.equal(aliasResolved.authDomain, 'protean-glyph-35v9p.firebaseapp.com');
   assert.equal(aliasResolved.storageBucket, 'protean-glyph-35v9p.firebasestorage.app');
   assert.equal(aliasResolved.appId, '1:383832931978:web:69e5e7f3effeac339e7773');
+
+  const provisioned = resolveFirebaseConfig(
+    {},
+    {
+      apiKey: 'AIzaSyBl8wjbzSME87cpoWQIWbBVlXHIqqIUgCk',
+      authDomain: 'protean-glyph-35v9p.firebaseapp.com',
+      projectId: 'protean-glyph-35v9p',
+      storageBucket: 'protean-glyph-35v9p.firebasestorage.app',
+      messagingSenderId: '383832931978',
+      appId: '1:383832931978:web:ac91d40bb02261b69e7773',
+      firestoreDatabaseId: 'ai-studio-kcrossindiastore-38a9aa78-ebf4-46d3-97b9-77d621ff37a0',
+    }
+  );
+  assert.equal(
+    provisioned.firestoreDatabaseId,
+    'ai-studio-kcrossindiastore-38a9aa78-ebf4-46d3-97b9-77d621ff37a0'
+  );
 });
 
 test('phone normalization, email auth validation, and auth error mapping work accurately', async () => {
