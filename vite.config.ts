@@ -5,7 +5,7 @@ import fs from 'node:fs';
 import path from 'node:path';
 import {defineConfig, loadEnv} from 'vite';
 import {VitePWA} from 'vite-plugin-pwa';
-import {resolveFirebaseConfig} from './src/utils/firebaseConfig.ts';
+import {mapEnvToRawFirebaseConfig, resolveFirebaseConfig} from './src/utils/firebaseConfig.ts';
 
 export default defineConfig(({mode}) => {
   const env = loadEnv(mode, process.cwd(), '');
@@ -37,32 +37,15 @@ export default defineConfig(({mode}) => {
   }
 
   const verifiedLocalFallback = resolveFirebaseConfig(
-    {
-      apiKey: dotEnvLocal.VITE_FIREBASE_API_KEY,
-      authDomain: dotEnvLocal.VITE_FIREBASE_AUTH_DOMAIN,
-      projectId: dotEnvLocal.VITE_FIREBASE_PROJECT_ID,
-      storageBucket: dotEnvLocal.VITE_FIREBASE_STORAGE_BUCKET,
-      messagingSenderId: dotEnvLocal.VITE_FIREBASE_MESSAGING_SENDER_ID,
-      appId: dotEnvLocal.VITE_FIREBASE_APP_ID,
-      firestoreDatabaseId: dotEnvLocal.VITE_FIREBASE_FIRESTORE_DATABASE_ID,
-      measurementId: dotEnvLocal.VITE_FIREBASE_MEASUREMENT_ID,
-    },
+    mapEnvToRawFirebaseConfig(dotEnvLocal),
     appletJson
   );
 
   const runtimeEnvConfig = resolveFirebaseConfig(
-    {
-      apiKey: process.env.VITE_FIREBASE_API_KEY || env.VITE_FIREBASE_API_KEY,
-      authDomain: process.env.VITE_FIREBASE_AUTH_DOMAIN || env.VITE_FIREBASE_AUTH_DOMAIN,
-      projectId: process.env.VITE_FIREBASE_PROJECT_ID || env.VITE_FIREBASE_PROJECT_ID,
-      storageBucket: process.env.VITE_FIREBASE_STORAGE_BUCKET || env.VITE_FIREBASE_STORAGE_BUCKET,
-      messagingSenderId:
-        process.env.VITE_FIREBASE_MESSAGING_SENDER_ID || env.VITE_FIREBASE_MESSAGING_SENDER_ID,
-      appId: process.env.VITE_FIREBASE_APP_ID || env.VITE_FIREBASE_APP_ID,
-      firestoreDatabaseId:
-        process.env.VITE_FIREBASE_FIRESTORE_DATABASE_ID || env.VITE_FIREBASE_FIRESTORE_DATABASE_ID,
-      measurementId: process.env.VITE_FIREBASE_MEASUREMENT_ID || env.VITE_FIREBASE_MEASUREMENT_ID,
-    },
+    resolveFirebaseConfig(
+      mapEnvToRawFirebaseConfig(process.env),
+      mapEnvToRawFirebaseConfig(env)
+    ),
     verifiedLocalFallback
   );
 

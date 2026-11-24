@@ -423,7 +423,7 @@ export default function App() {
     }
     const normalizedPhone = normalizePhoneNumberWithCountry(rawPhone, countryDialCode);
     if (!normalizedPhone) {
-      setAuthError('Enter a valid mobile number (e.g. +91 98765 43210).');
+      setAuthError('Enter a valid mobile number with country code.');
       return false;
     }
     setIsSigningIn(true);

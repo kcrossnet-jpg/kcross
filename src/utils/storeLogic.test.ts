@@ -1,7 +1,7 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import { PRODUCTS, SEEDED_ORDERS } from '../data/catalog';
-import { resolveFirebaseConfig } from './firebaseConfig';
+import { mapEnvToRawFirebaseConfig, resolveFirebaseConfig } from './firebaseConfig';
 import {
   calculateCartTotals,
   filterProducts,
@@ -261,6 +261,39 @@ test('resolveFirebaseConfig rejects malformed or service-account env values and 
   const validHostedOnly = resolveFirebaseConfig(validLocal, {});
   assert.equal(validHostedOnly.apiKey, validLocal.apiKey);
   assert.equal(validHostedOnly.firestoreDatabaseId, validLocal.firestoreDatabaseId);
+
+  const proteanConfig = resolveFirebaseConfig(
+    {},
+    {
+      apiKey: 'AIzaSyBl8wjbzSME87cpoWQIWbBVlXHIqqIUgCk',
+      authDomain: 'protean-glyph-35v9p.firebaseapp.com',
+      projectId: 'protean-glyph-35v9p',
+      storageBucket: 'protean-glyph-35v9p.firebasestorage.app',
+      messagingSenderId: '383832931978',
+      appId: '1:383832931978:web:69e5e7f3effeac339e7773',
+      firestoreDatabaseId: '',
+    }
+  );
+  assert.equal(proteanConfig.projectId, 'protean-glyph-35v9p');
+  assert.equal(proteanConfig.authDomain, 'protean-glyph-35v9p.firebaseapp.com');
+  assert.equal(proteanConfig.storageBucket, 'protean-glyph-35v9p.firebasestorage.app');
+  assert.equal(proteanConfig.messagingSenderId, '383832931978');
+  assert.equal(proteanConfig.appId, '1:383832931978:web:69e5e7f3effeac339e7773');
+  assert.equal(proteanConfig.firestoreDatabaseId, '');
+
+  const aliasEnv = mapEnvToRawFirebaseConfig({
+    VITE_API_KEY: 'AIzaSyBl8wjbzSME87cpoWQIWbBVlXHIqqIUgCk',
+    VITE_AUTHDOMAIN: 'myproject.firebaseapp.com',
+    VITE_PROJECT_ID: 'protean-glyph-35v9p',
+    VITE_STORAGE_BUCKET: 'protean-glyph-35v9p.firebasestorage.app',
+    VITE_APP_ID: '1:383832931978:web:69e5e7f3effeac339e7773',
+  });
+  const aliasResolved = resolveFirebaseConfig(aliasEnv, {});
+  assert.equal(aliasResolved.apiKey, 'AIzaSyBl8wjbzSME87cpoWQIWbBVlXHIqqIUgCk');
+  assert.equal(aliasResolved.projectId, 'protean-glyph-35v9p');
+  assert.equal(aliasResolved.authDomain, 'protean-glyph-35v9p.firebaseapp.com');
+  assert.equal(aliasResolved.storageBucket, 'protean-glyph-35v9p.firebasestorage.app');
+  assert.equal(aliasResolved.appId, '1:383832931978:web:69e5e7f3effeac339e7773');
 });
 
 test('phone normalization, email auth validation, and auth error mapping work accurately', async () => {

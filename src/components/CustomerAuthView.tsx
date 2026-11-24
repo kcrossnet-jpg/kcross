@@ -401,7 +401,9 @@ export const CustomerAuthView: React.FC<CustomerAuthViewProps> = ({
                               setMobileInput(e.target.value);
                               setMobileFieldError(null);
                             }}
-                            placeholder={countryDialCode === '+91' ? '98765 43210' : 'Mobile number'}
+                            placeholder={
+                              countryDialCode === '+91' ? '10-digit mobile number' : 'Mobile number'
+                            }
                             className="w-full rounded-r-lg bg-transparent px-3 py-2.5 text-sm font-mono-num text-[#1C1613] placeholder:text-[#8A7B72] focus:outline-none"
                           />
                         </div>
@@ -960,7 +962,7 @@ export const CustomerAuthView: React.FC<CustomerAuthViewProps> = ({
                   type="tel"
                   value={profilePhone}
                   onChange={(e) => setProfilePhone(e.target.value)}
-                  placeholder="+91 98765 43210"
+                  placeholder="Enter mobile number with country code"
                   className="w-full rounded-lg border border-[#EAE1D8] bg-[#FCF9F5] px-3 py-2.5 text-sm font-mono-num text-[#1C1613] focus:border-[#C2410C] focus:outline-none"
                 />
                 {formErrors.phoneNumber && (

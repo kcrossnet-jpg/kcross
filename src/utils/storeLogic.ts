@@ -237,7 +237,7 @@ export function validatePhoneNumberInput(raw: string, countryDialCode = '+91'): 
   const normalized = normalizePhoneNumberWithCountry(raw, countryDialCode);
   if (!normalized) {
     return countryDialCode === '+91'
-      ? 'Enter a valid 10-digit Indian mobile number (e.g. 9876543210) or include country code (+91...).'
+      ? 'Enter a valid 10-digit Indian mobile number or include country code.'
       : `Enter a valid mobile number for ${countryDialCode} or type full +<country> format.`;
   }
   return null;
@@ -308,7 +308,7 @@ export function mapFirebaseAuthError(code: string, hostname = ''): string {
     case 'auth/weak-password':
       return 'Please choose a stronger password (at least 6 characters).';
     case 'auth/invalid-phone-number':
-      return 'Enter a valid mobile number with country code (e.g. +91 98765 43210).';
+      return 'Enter a valid mobile number with country code.';
     case 'auth/invalid-verification-code':
       return 'The 6-digit OTP entered is incorrect. Please check your SMS and try again.';
     case 'auth/code-expired':

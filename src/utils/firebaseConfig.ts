@@ -29,6 +29,12 @@ const PLACEHOLDER_TOKENS = new Set([
   'YOUR_FIREBASE_APP_ID',
   'YOUR_MESSAGING_SENDER_ID',
   'YOUR_FIRESTORE_DATABASE_ID',
+  'YOUR_PROJECT_ID.firebaseapp.com',
+  'YOUR_PROJECT_ID.firebasestorage.app',
+  'myproject.firebaseapp.com',
+  'myproject.appspot.com',
+  'myproject.firebasestorage.app',
+  'myproject',
   'remixed-project-id',
   'remixed-firestore-database-id',
 ]);
@@ -76,6 +82,31 @@ export function cleanDatabaseId(val: unknown): string {
   const s = normalizeStr(val);
   if (!s || s.includes('://') || s.includes('/')) return '';
   return /^(\(default\)|[a-z][a-z0-9-]{2,62}[a-z0-9])$/.test(s) ? s : '';
+}
+
+export function mapEnvToRawFirebaseConfig(
+  env: Record<string, unknown>
+): RawFirebaseConfigInput {
+  return {
+    apiKey: cleanApiKey(env.VITE_FIREBASE_API_KEY) || cleanApiKey(env.VITE_API_KEY),
+    authDomain:
+      cleanDomain(env.VITE_FIREBASE_AUTH_DOMAIN) ||
+      cleanDomain(env.VITE_AUTH_DOMAIN) ||
+      cleanDomain(env.VITE_AUTHDOMAIN),
+    projectId: cleanProjectId(env.VITE_FIREBASE_PROJECT_ID) || cleanProjectId(env.VITE_PROJECT_ID),
+    storageBucket:
+      cleanDomain(env.VITE_FIREBASE_STORAGE_BUCKET) || cleanDomain(env.VITE_STORAGE_BUCKET),
+    messagingSenderId:
+      cleanSenderId(env.VITE_FIREBASE_MESSAGING_SENDER_ID) ||
+      cleanSenderId(env.VITE_MESSAGING_SENDER_ID),
+    appId: cleanAppId(env.VITE_FIREBASE_APP_ID) || cleanAppId(env.VITE_APP_ID),
+    firestoreDatabaseId:
+      cleanDatabaseId(env.VITE_FIREBASE_FIRESTORE_DATABASE_ID) ||
+      cleanDatabaseId(env.VITE_FIRESTORE_DATABASE_ID),
+    measurementId:
+      cleanMeasurementId(env.VITE_FIREBASE_MEASUREMENT_ID) ||
+      cleanMeasurementId(env.VITE_MEASUREMENT_ID),
+  };
 }
 
 export function resolveFirebaseConfig(
