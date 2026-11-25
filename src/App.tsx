@@ -65,6 +65,7 @@ import {
 } from './components/MobileAppInstall';
 import { ProductDetailModal } from './components/ProductDetailModal';
 import { ServicesView } from './components/ServicesView';
+import { SocialMediaLinks } from './components/SocialMediaLinks';
 
 declare global {
   interface Window {
@@ -1008,8 +1009,19 @@ export default function App() {
               across India.
             </p>
             <p className="text-xs text-[#1C1613] font-medium pt-1">
-              help@kcrossindia.store
+              <a
+                href="mailto:kcross.net@gmail.com"
+                className="hover:text-[#C2410C] transition-colors"
+              >
+                kcross.net@gmail.com
+              </a>
             </p>
+            <div className="pt-1.5">
+              <p className="text-[11px] font-semibold uppercase tracking-wider text-[#6E6058] mb-2">
+                Follow &amp; Connect
+              </p>
+              <SocialMediaLinks />
+            </div>
             <AppStoreFooterBadges />
           </div>
 

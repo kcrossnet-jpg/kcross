@@ -381,3 +381,65 @@ test('every brand on Brands page has a registered logo specification', async () 
     assert.ok(meta.accentColor.startsWith('#'));
   }
 });
+
+test('social media links expose exact Facebook, Instagram, and WhatsApp links', async () => {
+  const {
+    buildWhatsAppUrl,
+    FACEBOOK_URL,
+    getSocialLinks,
+    INSTAGRAM_URL,
+    STORE_MAILTO_URL,
+  } = await import('./socialLinks');
+
+  const links = getSocialLinks();
+  assert.equal(links.length, 3);
+  assert.equal(links[0].id, 'facebook');
+  assert.equal(links[0].href, FACEBOOK_URL);
+  assert.equal(
+    links[0].href,
+    'https://www.facebook.com/share/1LpRc86hPZ/?mibextid=wwXIfr'
+  );
+  assert.equal(links[1].id, 'instagram');
+  assert.equal(links[1].href, INSTAGRAM_URL);
+  assert.equal(
+    links[1].href,
+    'https://www.instagram.com/kcrossindai.store?avpt=MTNuZm5rbXJxcnFrMw%3D%3D&utm_source=qr'
+  );
+  assert.equal(links[2].id, 'whatsapp');
+  assert.ok(links[2].href.startsWith('https://wa.me/'));
+  assert.equal(STORE_MAILTO_URL, 'mailto:kcross.net@gmail.com');
+
+  assert.ok(buildWhatsAppUrl('91 98201 12345').startsWith('https://wa.me/919820112345'));
+  assert.equal(
+    buildWhatsAppUrl('https://wa.me/message/TESTCODE123'),
+    'https://wa.me/message/TESTCODE123'
+  );
+});
+
+test('all 7 departments have mapped image assets on disk', async () => {
+  const fs = await import('node:fs');
+  const path = await import('node:path');
+  const { CATEGORIES } = await import('../data/catalog');
+  const source = fs.readFileSync(path.resolve(process.cwd(), 'src/utils/departmentImages.ts'), 'utf-8');
+  const importRegex = /from\s+['"]\.\.\/assets\/images\/([^'"]+\.jpg)['"]/g;
+  const importedFiles: string[] = [];
+  let match: RegExpExecArray | null;
+  while ((match = importRegex.exec(source)) !== null) {
+    importedFiles.push(match[1]);
+  }
+
+  assert.equal(CATEGORIES.length, 7);
+  assert.equal(importedFiles.length, 7);
+  for (const cat of CATEGORIES) {
+    assert.ok(
+      source.includes(cat.id.includes('-') ? `'${cat.id}':` : `${cat.id}:`),
+      `Missing department image mapping for ${cat.id}`
+    );
+  }
+  for (const file of importedFiles) {
+    assert.ok(
+      fs.existsSync(path.resolve(process.cwd(), 'src/assets/images', file)),
+      `Missing department image file ${file}`
+    );
+  }
+});

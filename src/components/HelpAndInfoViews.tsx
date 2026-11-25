@@ -4,6 +4,7 @@ import { PRODUCTS } from '../data/catalog';
 import { OrderRecord, Product } from '../types/store';
 import { formatINR, lookupOrder, validateContactForm } from '../utils/storeLogic';
 import { ProductCard } from './ProductCard';
+import { SocialMediaLinks } from './SocialMediaLinks';
 
 interface WishlistViewProps {
   wishlistIds: string[];
@@ -233,9 +234,18 @@ export const ContactView: React.FC = () => {
           Contact Us &amp; Help Centre
         </h1>
         <p className="mt-1.5 text-sm text-[#6E6058]">
-          Reach our beauty advisors at <strong>help@kcrossindia.store</strong> (Mon–Sun, 10 AM – 8
-          PM).
+          Reach our beauty advisors at{' '}
+          <a
+            href="mailto:kcross.net@gmail.com"
+            className="font-semibold text-[#1C1613] hover:text-[#C2410C] transition-colors"
+          >
+            kcross.net@gmail.com
+          </a>{' '}
+          (Mon–Sun, 10 AM – 8 PM).
         </p>
+        <div className="mt-4">
+          <SocialMediaLinks variant="labeled" />
+        </div>
       </div>
 
       {submittedRef && (
@@ -399,7 +409,7 @@ export const EditorialPolicyView: React.FC<{
       title: 'Returns & Cancellation Policy',
       paragraphs: [
         'Changed your mind or received a damaged parcel? Unopened, sealed products with original packaging can be returned within 30 days of delivery with complimentary doorstep pickup.',
-        'Orders may be cancelled prior to dispatch from your Track Order view or by emailing help@kcrossindia.store.',
+        'Orders may be cancelled prior to dispatch from your Track Order view or by emailing kcross.net@gmail.com.',
       ],
       bullets: [
         'Unopened skincare, haircare, fragrance & sealed appliances eligible within 30 days.',

@@ -3,6 +3,7 @@ import { ArrowRight, Calendar, MapPin, ShieldCheck, Sparkles, Truck } from 'luci
 import { CATEGORIES, PRODUCTS, SERVICES, STORES } from '../data/catalog';
 import { ActiveView, CategoryId, Product } from '../types/store';
 import { validateEmail } from '../utils/storeLogic';
+import { DEPARTMENT_IMAGES } from '../utils/departmentImages';
 import { ProductArt } from './ProductArt';
 import { ProductCard } from './ProductCard';
 
@@ -164,28 +165,40 @@ export const HomeView: React.FC<HomeViewProps> = ({
         </div>
 
         <div className="grid grid-cols-2 sm:grid-cols-4 lg:grid-cols-7 gap-3">
-          {CATEGORIES.map((cat) => (
-            <button
-              key={cat.id}
-              type="button"
-              onClick={() => onNavigateCategory(cat.id, false)}
-              className="group flex flex-col justify-between rounded-xl border border-[#EAE1D8] bg-white p-3.5 sm:p-4 text-left transition-all hover:border-[#C2410C] hover:-translate-y-0.5"
-            >
-              <span
-                className="h-2.5 w-8 rounded-sm mb-4 sm:mb-5"
-                style={{ backgroundColor: cat.accentTone }}
-                aria-hidden="true"
-              />
-              <div>
-                <span className="block text-sm font-semibold text-[#1C1613] group-hover:text-[#C2410C]">
-                  {cat.label}
-                </span>
-                <span className="mt-1 block text-[11px] text-[#6E6058] line-clamp-2">
-                  {cat.subCategories.slice(0, 2).join(' · ')}
-                </span>
-              </div>
-            </button>
-          ))}
+          {CATEGORIES.map((cat) => {
+            const visual = DEPARTMENT_IMAGES[cat.id];
+            return (
+              <button
+                key={cat.id}
+                type="button"
+                onClick={() => onNavigateCategory(cat.id, false)}
+                className="group flex flex-col overflow-hidden rounded-xl border border-[#EAE1D8] bg-white text-left transition-all duration-200 hover:border-[#C2410C] hover:-translate-y-0.5 hover:shadow-md focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#C2410C]"
+              >
+                <div className="relative aspect-[4/3] w-full overflow-hidden bg-[#F7F1EB]">
+                  <img
+                    src={visual.src}
+                    alt={visual.alt}
+                    loading="lazy"
+                    referrerPolicy="no-referrer"
+                    className="h-full w-full object-cover transition-transform duration-300 group-hover:scale-105"
+                  />
+                  <span
+                    className="absolute bottom-0 inset-x-0 h-0.5 opacity-80"
+                    style={{ backgroundColor: cat.accentTone }}
+                    aria-hidden="true"
+                  />
+                </div>
+                <div className="flex-1 p-3 sm:p-3.5">
+                  <span className="block text-sm font-semibold text-[#1C1613] group-hover:text-[#C2410C]">
+                    {cat.label}
+                  </span>
+                  <span className="mt-0.5 block text-[11px] leading-snug text-[#6E6058] line-clamp-2">
+                    {cat.subCategories.slice(0, 2).join(' · ')}
+                  </span>
+                </div>
+              </button>
+            );
+          })}
         </div>
       </section>
 
