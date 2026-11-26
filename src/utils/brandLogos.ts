@@ -371,6 +371,20 @@ export const BRAND_LOGO_REGISTRY: Record<string, BrandLogoMeta> = {
     surfaceColor: '#F9F6FE',
     monogram: 'JF',
   },
+  neutrogena: {
+    id: 'neutrogena',
+    primaryColor: '#005A9C',
+    accentColor: '#0085CA',
+    surfaceColor: '#F4F9FD',
+    monogram: 'NE',
+  },
+  'matrix-professional': {
+    id: 'matrix-professional',
+    primaryColor: '#18181B',
+    accentColor: '#0D9488',
+    surfaceColor: '#F4FAFA',
+    monogram: 'MX',
+  },
 };
 
 export function getBrandLogoMeta(brandId: string): BrandLogoMeta {

@@ -22,7 +22,7 @@ test('filterProducts filters by category, brand, query, and sorts', () => {
   assert.ok(hairItems.every((p) => p.category === 'hair'));
 
   const olaplex = filterProducts(PRODUCTS, { category: 'all', brand: 'OLAPLEX' });
-  assert.equal(olaplex.length, 2);
+  assert.equal(olaplex.length, 6);
 
   const search = filterProducts(PRODUCTS, { category: 'all', query: 'snail' });
   assert.equal(search.length, 1);
@@ -375,7 +375,7 @@ test('every brand on Brands page and every product brand has a registered logo s
   const { BRANDS, PRODUCTS } = await import('../data/catalog');
   const { BRAND_LOGO_REGISTRY, getBrandLogoMeta } = await import('./brandLogos');
 
-  assert.equal(BRANDS.length, 52);
+  assert.equal(BRANDS.length, 54);
   for (const brand of BRANDS) {
     assert.ok(
       BRAND_LOGO_REGISTRY[brand.id],
@@ -475,7 +475,7 @@ test('all 15 + 50 imported fragrance products from CSV exist in Fragrance depart
     'Gift Sets',
   ]);
   const fragranceProducts = filterProducts(PRODUCTS, { category: 'fragrance' });
-  assert.equal(PRODUCTS.length, 373);
+  assert.equal(PRODUCTS.length, 413);
   assert.equal(fragranceProducts.length, 123);
 
   for (const handle of [...batch1Handles, ...batch2Handles]) {
@@ -677,6 +677,26 @@ test('all 19 Hair products across BBlunt, Loreal Professionnel, Loreal Paris, Ke
     assert.ok(matches.length >= 1);
     assert.ok(matches.every((p) => p.category === 'hair'), `${singleDeptBrand} should map exclusively to Hair`);
   }
+});
+
+test('all 40 new products across Olaplex, Neutrogena, and Matrix Professional import cleanly with live images', () => {
+  const olaplexHair = filterProducts(PRODUCTS, { category: 'hair', brand: 'OLAPLEX' });
+  assert.equal(olaplexHair.length, 5);
+  assert.ok(olaplexHair.every((p) => Boolean(p.imageUrl?.startsWith('https://'))));
+
+  const neutrogenaAll = filterProducts(PRODUCTS, { category: 'all', brand: 'Neutrogena' });
+  assert.equal(neutrogenaAll.length, 27);
+  assert.equal(filterProducts(PRODUCTS, { category: 'skin', brand: 'Neutrogena' }).length, 25);
+  assert.equal(filterProducts(PRODUCTS, { category: 'bath-body', brand: 'Neutrogena' }).length, 2);
+  assert.ok(neutrogenaAll.every((p) => Boolean(p.imageUrl?.startsWith('https://'))));
+
+  const matrixAll = filterProducts(PRODUCTS, { category: 'all', brand: 'Matrix Professional' });
+  assert.equal(matrixAll.length, 9);
+  assert.ok(matrixAll.every((p) => p.category === 'hair' && p.subCategory === 'Colour & Beard'));
+  assert.ok(matrixAll.every((p) => Boolean(p.imageUrl?.startsWith('https://'))));
+  const soColorTubes = matrixAll.filter((p) => p.slug.startsWith('matrix-socolor-'));
+  assert.equal(soColorTubes.length, 6);
+  assert.ok(soColorTubes.every((p) => Boolean(p.variants[0]?.swatchHex)));
 });
 
 test('social media links expose exact Facebook, Instagram, and WhatsApp links', async () => {
