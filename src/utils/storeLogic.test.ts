@@ -375,7 +375,7 @@ test('every brand on Brands page and every product brand has a registered logo s
   const { BRANDS, PRODUCTS } = await import('../data/catalog');
   const { BRAND_LOGO_REGISTRY, getBrandLogoMeta } = await import('./brandLogos');
 
-  assert.equal(BRANDS.length, 49);
+  assert.equal(BRANDS.length, 52);
   for (const brand of BRANDS) {
     assert.ok(
       BRAND_LOGO_REGISTRY[brand.id],
@@ -475,7 +475,7 @@ test('all 15 + 50 imported fragrance products from CSV exist in Fragrance depart
     'Gift Sets',
   ]);
   const fragranceProducts = filterProducts(PRODUCTS, { category: 'fragrance' });
-  assert.equal(PRODUCTS.length, 354);
+  assert.equal(PRODUCTS.length, 373);
   assert.equal(fragranceProducts.length, 123);
 
   for (const handle of [...batch1Handles, ...batch2Handles]) {
@@ -629,6 +629,53 @@ test('all 14 new Colorbar lines and merged 30-shade foundation from 9products_ex
       luxPolish.variants.some((v) => v.label === expectedShade),
       `Missing merged Colorbar Lux Nail Polish shade: ${expectedShade}`
     );
+  }
+});
+
+test('all 19 Hair products across BBlunt, Loreal Professionnel, Loreal Paris, Keune, and John Frieda import cleanly', () => {
+  const hairBatch = [
+    { slug: 'bblunt-blown_away-volumizing-leave_in_spray-150ml', brand: 'BBlunt', subCategory: 'Styling', hasImg: true },
+    { slug: 'bblunt-climate_control-anti_frizz-leave_in_cream-150g', brand: 'BBlunt', subCategory: 'Styling', hasImg: true },
+    { slug: 'bblunt-climate_control-anti_frizz-leave_in_cream-75g', brand: 'BBlunt', subCategory: 'Styling', hasImg: true },
+    { slug: 'bblunt-high_definition_curl-curl_defining-leave_in_cream-150ml', brand: 'BBlunt', subCategory: 'Styling', hasImg: true },
+    { slug: 'bblunt-hot_shot-heat_protection-hair_mist-150ml', brand: 'BBlunt', subCategory: 'Styling', hasImg: true },
+    { slug: 'bblunt-intense_moisture-hair_serum-75ml', brand: 'BBlunt', subCategory: 'Styling', hasImg: true },
+    { slug: 'bblunt-repair_remedy-leave_in_cream-150ml', brand: 'BBlunt', subCategory: 'Styling', hasImg: true },
+    { slug: 'bblunt-repair_remedy-leave_in_cream-75g', brand: 'BBlunt', subCategory: 'Styling', hasImg: true },
+    { slug: 'bblunt-spotlight-hair_polish-for_instant_shine-150ml', brand: 'BBlunt', subCategory: 'Styling', hasImg: true },
+    { slug: 'bblunt-spotlight-hair_polish-for_instant_shine-30ml', brand: 'BBlunt', subCategory: 'Styling', hasImg: true },
+    { slug: 'lor_pro-inoa-dev-20vol-1000ml', brand: "L'Oréal Professionnel", subCategory: 'Colour & Beard', hasImg: false },
+    { slug: 'lor_pro-inoa-dev-30vol-1000ml', brand: "L'Oréal Professionnel", subCategory: 'Colour & Beard', hasImg: false },
+    { slug: 'loreal_paris-casting_creme_gloss-hair_color', brand: "L'Oréal Paris", subCategory: 'Colour & Beard', hasImg: false, variants: 11 },
+    { slug: 'k0003-106', brand: 'Keune', subCategory: 'Styling', hasImg: false },
+    { slug: 'j0001-01-01-01', brand: 'John Frieda', subCategory: 'Styling', hasImg: true },
+    { slug: 'j0001-01-01-02', brand: 'John Frieda', subCategory: 'Styling', hasImg: true },
+    { slug: 'j0001-01-01-03', brand: 'John Frieda', subCategory: 'Masks & Treatments', hasImg: true },
+    { slug: 'j0001-01-01-04', brand: 'John Frieda', subCategory: 'Styling', hasImg: true },
+    { slug: 'j0001-01-02-01', brand: 'John Frieda', subCategory: 'Masks & Treatments', hasImg: true },
+  ];
+
+  for (const spec of hairBatch) {
+    const found = PRODUCTS.find((p) => p.slug === spec.slug);
+    assert.ok(found, `Missing hair import: ${spec.slug}`);
+    assert.equal(found.category, 'hair');
+    assert.equal(found.subCategory, spec.subCategory);
+    assert.equal(found.brand, spec.brand);
+    assert.ok(!/Beautiful|<font|<a\s/i.test(found.description), `Unclean HTML/store text on ${spec.slug}`);
+    if (spec.hasImg) {
+      assert.ok(found.imageUrl?.startsWith('https://'), `Missing live image on ${spec.slug}`);
+    } else {
+      assert.equal(found.imageUrl, undefined, `Should not include 404 imageUrl on ${spec.slug}`);
+    }
+    if (spec.variants) {
+      assert.equal(found.variants.length, spec.variants);
+    }
+  }
+
+  for (const singleDeptBrand of ['BBlunt', "L'Oréal Professionnel", "L'Oréal Paris", 'Keune', 'John Frieda']) {
+    const matches = filterProducts(PRODUCTS, { category: 'all', brand: singleDeptBrand });
+    assert.ok(matches.length >= 1);
+    assert.ok(matches.every((p) => p.category === 'hair'), `${singleDeptBrand} should map exclusively to Hair`);
   }
 });
 

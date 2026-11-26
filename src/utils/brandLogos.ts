@@ -350,6 +350,27 @@ export const BRAND_LOGO_REGISTRY: Record<string, BrandLogoMeta> = {
     surfaceColor: '#F3FAFD',
     monogram: 'CB',
   },
+  'loreal-paris': {
+    id: 'loreal-paris',
+    primaryColor: '#141414',
+    accentColor: '#C59B3B',
+    surfaceColor: '#FAF8F3',
+    monogram: 'LP',
+  },
+  keune: {
+    id: 'keune',
+    primaryColor: '#18181B',
+    accentColor: '#4F46E5',
+    surfaceColor: '#F7F7FA',
+    monogram: 'KE',
+  },
+  'john-frieda': {
+    id: 'john-frieda',
+    primaryColor: '#4C1D95',
+    accentColor: '#9333EA',
+    surfaceColor: '#F9F6FE',
+    monogram: 'JF',
+  },
 };
 
 export function getBrandLogoMeta(brandId: string): BrandLogoMeta {
