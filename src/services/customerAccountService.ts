@@ -1,6 +1,7 @@
 import { User } from 'firebase/auth';
 import {
   collection,
+  deleteDoc,
   doc,
   getDoc,
   onSnapshot,
@@ -283,6 +284,7 @@ export async function saveBookingToCloud(
         updatedAt: serverTimestamp(),
       });
     }
+    const cleanPhone = (booking.phoneNumber || '').trim().slice(0, 24);
     await setDoc(doc(db, 'users', uid, 'bookings', bookingId), {
       uid,
       bookingCode: bookingId,
@@ -294,12 +296,28 @@ export async function saveBookingToCloud(
       timeSlot: booking.timeSlot.trim().slice(0, 24),
       customerName: booking.customerName.trim().slice(0, 120),
       email: booking.email.trim().slice(0, 160),
+      ...(cleanPhone.length >= 7 ? { phoneNumber: cleanPhone } : {}),
       notes: booking.notes.trim().slice(0, 400),
       status: 'Confirmed',
       createdAt: serverTimestamp(),
     });
   } catch (error) {
     handleFirestoreError(error, OperationType.CREATE, bookingPath);
+  }
+}
+
+export async function deleteBookingFromCloud(
+  uid: string,
+  bookingId: string
+): Promise<void> {
+  if (!db) return;
+  const cleanId = bookingId.toUpperCase().replace(/[^A-Z0-9-]/g, '').slice(0, 32);
+  if (!cleanId) return;
+  const bookingPath = `users/${uid}/bookings/${cleanId}`;
+  try {
+    await deleteDoc(doc(db, 'users', uid, 'bookings', cleanId));
+  } catch (error) {
+    handleFirestoreError(error, OperationType.DELETE, bookingPath);
   }
 }
 
@@ -468,6 +486,7 @@ export function subscribeCustomerData(
             timeSlot: String(d.timeSlot || ''),
             customerName: String(d.customerName || ''),
             email: String(d.email || ''),
+            phoneNumber: typeof d.phoneNumber === 'string' ? d.phoneNumber : '',
             notes: String(d.notes || ''),
             status: d.status === 'Confirmed' ? 'Confirmed' : 'Pending',
             createdAt: ts,

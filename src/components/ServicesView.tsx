@@ -1,24 +1,36 @@
 import React, { useEffect, useState } from 'react';
-import { Calendar, Check, Clock, MapPin } from 'lucide-react';
+import { Calendar, Check, Clock, MapPin, Trash2 } from 'lucide-react';
 import { SERVICES, STORES } from '../data/catalog';
 import { ServiceBooking } from '../types/store';
-import { getLocalIsoDate, validateBookingForm } from '../utils/storeLogic';
+import {
+  getLocalIsoDate,
+  normalizePhoneNumberWithCountry,
+  validateBookingForm,
+} from '../utils/storeLogic';
 
 interface ServicesViewProps {
   bookings: ServiceBooking[];
   defaultCustomer?: {
     name?: string;
     email?: string;
+    phoneNumber?: string;
   };
   onCreateBooking: (booking: ServiceBooking) => void;
+  onDeleteBooking: (bookingId: string) => void;
 }
 
 const TIME_SLOTS = ['11:00 AM', '12:30 PM', '2:30 PM', '4:30 PM', '6:30 PM'];
+
+function toTenDigitMobile(raw?: string): string {
+  if (!raw) return '';
+  return raw.replace(/^\s*\+91[\s-]?/, '').replace(/\D/g, '').slice(0, 10);
+}
 
 export const ServicesView: React.FC<ServicesViewProps> = ({
   bookings,
   defaultCustomer,
   onCreateBooking,
+  onDeleteBooking,
 }) => {
   const minBookingDate = getLocalIsoDate(0);
   const [cityFilter, setCityFilter] = useState<string>('All');
@@ -28,6 +40,9 @@ export const ServicesView: React.FC<ServicesViewProps> = ({
   const [timeSlot, setTimeSlot] = useState<string>(TIME_SLOTS[0]);
   const [customerName, setCustomerName] = useState<string>(defaultCustomer?.name ?? '');
   const [email, setEmail] = useState<string>(defaultCustomer?.email ?? '');
+  const [phoneNumber, setPhoneNumber] = useState<string>(() =>
+    toTenDigitMobile(defaultCustomer?.phoneNumber)
+  );
   const [notes, setNotes] = useState<string>('');
   const [errors, setErrors] = useState<Record<string, string>>({});
   const [confirmedId, setConfirmedId] = useState<string | null>(null);
@@ -36,6 +51,7 @@ export const ServicesView: React.FC<ServicesViewProps> = ({
     if (!defaultCustomer) return;
     setCustomerName((prev) => prev || defaultCustomer.name || '');
     setEmail((prev) => prev || defaultCustomer.email || '');
+    setPhoneNumber((prev) => prev || toTenDigitMobile(defaultCustomer.phoneNumber));
   }, [defaultCustomer]);
 
   const cities = ['All', ...Array.from(new Set(STORES.map((s) => s.city)))];
@@ -52,6 +68,7 @@ export const ServicesView: React.FC<ServicesViewProps> = ({
         timeSlot,
         customerName,
         email,
+        phoneNumber,
         notes,
       },
       minBookingDate
@@ -63,6 +80,8 @@ export const ServicesView: React.FC<ServicesViewProps> = ({
     const store = STORES.find((s) => s.id === selectedStoreId);
     if (!svc || !store) return;
     const id = `APT-${Math.floor(10000 + Math.random() * 90000)}`;
+    const normalizedPhone =
+      normalizePhoneNumberWithCountry(phoneNumber, '+91') || phoneNumber.trim();
 
     const newBooking: ServiceBooking = {
       id,
@@ -74,6 +93,7 @@ export const ServicesView: React.FC<ServicesViewProps> = ({
       timeSlot,
       customerName: customerName.trim(),
       email: email.trim(),
+      phoneNumber: normalizedPhone,
       notes: notes.trim(),
       status: 'Confirmed',
       createdAt: new Date().toISOString(),
@@ -83,6 +103,7 @@ export const ServicesView: React.FC<ServicesViewProps> = ({
     setConfirmedId(id);
     setCustomerName(defaultCustomer?.name ?? '');
     setEmail(defaultCustomer?.email ?? '');
+    setPhoneNumber(toTenDigitMobile(defaultCustomer?.phoneNumber));
     setNotes('');
   };
 
@@ -166,7 +187,7 @@ export const ServicesView: React.FC<ServicesViewProps> = ({
                     key={b.id}
                     className="rounded-xl border border-[#EAE1D8] bg-white p-4 flex flex-wrap items-center justify-between gap-3 sm:gap-4"
                   >
-                    <div>
+                    <div className="min-w-0">
                       <div className="flex items-center gap-2 text-xs text-[#6E6058]">
                         <span className="font-mono-num font-semibold text-[#1C1613]">{b.id}</span>
                         <span aria-hidden="true">·</span>
@@ -175,9 +196,25 @@ export const ServicesView: React.FC<ServicesViewProps> = ({
                       <p className="mt-1 text-sm font-semibold text-[#1C1613]">{b.serviceName}</p>
                       <p className="text-xs text-[#6E6058]">{b.storeName}</p>
                     </div>
-                    <div className="sm:text-right text-xs text-[#1C1613] tabular-nums">
-                      <p className="font-semibold">{b.date}</p>
-                      <p className="text-[#6E6058]">{b.timeSlot} · {b.customerName}</p>
+                    <div className="flex items-center gap-3 ml-auto">
+                      <div className="text-right text-xs text-[#1C1613] tabular-nums">
+                        <p className="font-semibold">{b.date}</p>
+                        <p className="text-[#6E6058]">
+                          {b.timeSlot} · {b.customerName}
+                        </p>
+                        {b.phoneNumber && (
+                          <p className="text-[#6E6058] font-mono-num">{b.phoneNumber}</p>
+                        )}
+                      </div>
+                      <button
+                        type="button"
+                        onClick={() => onDeleteBooking(b.id)}
+                        aria-label={`Delete appointment ${b.id}`}
+                        title="Delete appointment"
+                        className="p-2 rounded-lg border border-transparent text-[#6E6058] hover:text-[#B91C1C] hover:bg-[#FDF2F2] hover:border-[#F5C2C7] transition-colors shrink-0"
+                      >
+                        <Trash2 className="h-4 w-4" aria-hidden="true" />
+                      </button>
                     </div>
                   </div>
                 ))}
@@ -303,19 +340,40 @@ export const ServicesView: React.FC<ServicesViewProps> = ({
               )}
             </div>
 
-            <div>
-              <label htmlFor="booking-email" className="block text-xs font-semibold text-[#1C1613] mb-1">
-                Email
-              </label>
-              <input
-                id="booking-email"
-                type="email"
-                value={email}
-                onChange={(e) => setEmail(e.target.value)}
-                placeholder="you@example.com"
-                className="w-full rounded-lg border border-[#EAE1D8] bg-[#FCF9F5] px-3 py-2.5 text-sm text-[#1C1613] focus:border-[#C2410C] focus:outline-none"
-              />
-              {errors.email && <p className="mt-1 text-xs text-[#B91C1C]">{errors.email}</p>}
+            <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
+              <div>
+                <label htmlFor="booking-email" className="block text-xs font-semibold text-[#1C1613] mb-1">
+                  Email
+                </label>
+                <input
+                  id="booking-email"
+                  type="email"
+                  value={email}
+                  onChange={(e) => setEmail(e.target.value)}
+                  placeholder="you@example.com"
+                  className="w-full rounded-lg border border-[#EAE1D8] bg-[#FCF9F5] px-3 py-2.5 text-sm text-[#1C1613] focus:border-[#C2410C] focus:outline-none"
+                />
+                {errors.email && <p className="mt-1 text-xs text-[#B91C1C]">{errors.email}</p>}
+              </div>
+
+              <div>
+                <label htmlFor="booking-phone" className="block text-xs font-semibold text-[#1C1613] mb-1">
+                  Mobile No.
+                </label>
+                <input
+                  id="booking-phone"
+                  type="tel"
+                  inputMode="numeric"
+                  autoComplete="tel-national"
+                  value={phoneNumber}
+                  onChange={(e) => setPhoneNumber(toTenDigitMobile(e.target.value))}
+                  placeholder="10-digit mobile number"
+                  className="w-full rounded-lg border border-[#EAE1D8] bg-[#FCF9F5] px-3 py-2.5 text-sm font-mono-num text-[#1C1613] focus:border-[#C2410C] focus:outline-none"
+                />
+                {errors.phoneNumber && (
+                  <p className="mt-1 text-xs text-[#B91C1C]">{errors.phoneNumber}</p>
+                )}
+              </div>
             </div>
 
             <div>

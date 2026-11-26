@@ -282,6 +282,12 @@
           "description": "Customer email address.",
           "maxLength": 160
         },
+        "phoneNumber": {
+          "type": "string",
+          "description": "Customer mobile contact number.",
+          "minLength": 7,
+          "maxLength": 24
+        },
         "notes": {
           "type": "string",
           "description": "Optional skin or hair consultation notes.",

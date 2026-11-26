@@ -130,12 +130,13 @@ export function resolveFirebaseConfig(
     cleanMeasurementId(primary.measurementId) || cleanMeasurementId(fallback.measurementId);
 
   const primaryProjectId = cleanProjectId(primary.projectId);
+  const fallbackProjectId = cleanProjectId(fallback.projectId);
   const primaryDb = cleanDatabaseId(primary.firestoreDatabaseId);
   const fallbackDb = cleanDatabaseId(fallback.firestoreDatabaseId);
   const ignoreCorruptedPrimaryDb = Boolean(
     primaryDb &&
-      fallbackDb &&
-      (!primaryProjectId || (primaryDb === projectId && fallbackDb !== projectId))
+      ((!primaryProjectId && fallbackProjectId) ||
+        (fallbackDb && primaryDb === projectId && fallbackDb !== projectId))
   );
   const firestoreDatabaseId = ignoreCorruptedPrimaryDb
     ? fallbackDb

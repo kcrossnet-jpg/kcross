@@ -95,7 +95,7 @@ service cloud.firestore {
         ]) &&
         data.keys().hasOnly([
           'uid', 'bookingCode', 'serviceId', 'serviceName', 'storeId', 'storeName',
-          'date', 'timeSlot', 'customerName', 'email', 'notes', 'status', 'createdAt'
+          'date', 'timeSlot', 'customerName', 'email', 'phoneNumber', 'notes', 'status', 'createdAt'
         ]) &&
         data.uid is string && data.uid == userId && data.uid.size() >= 1 && data.uid.size() <= 128 &&
         data.bookingCode is string && data.bookingCode.size() >= 3 && data.bookingCode.size() <= 32 &&
@@ -108,6 +108,7 @@ service cloud.firestore {
         data.timeSlot is string && data.timeSlot.size() >= 3 && data.timeSlot.size() <= 24 &&
         data.customerName is string && data.customerName.size() >= 2 && data.customerName.size() <= 120 &&
         data.email is string && data.email.size() >= 3 && data.email.size() <= 160 &&
+        (!('phoneNumber' in data) || (data.phoneNumber is string && data.phoneNumber.size() >= 7 && data.phoneNumber.size() <= 24)) &&
         data.notes is string && data.notes.size() <= 400 &&
         data.status in ['Confirmed', 'Completed'] &&
         data.createdAt is timestamp;
@@ -169,7 +170,9 @@ service cloud.firestore {
           incoming().createdAt == request.time &&
           exists(/databases/$(database)/documents/users/$(userId));
         allow update: if false;
-        allow delete: if false;
+        allow delete: if isValidId(userId) && isValidId(bookingId) &&
+          isOwner(userId) &&
+          existing().uid == request.auth.uid;
       }
     }
   }

@@ -102,6 +102,7 @@ export interface ServiceBooking {
   timeSlot: string;
   customerName: string;
   email: string;
+  phoneNumber?: string;
   notes: string;
   status: 'Confirmed' | 'Pending';
   createdAt: string;

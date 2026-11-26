@@ -38,6 +38,7 @@ import {
   validateOtpCodeInput,
 } from './utils/storeLogic';
 import {
+  deleteBookingFromCloud,
   ensureCustomerDocs,
   saveBookingToCloud,
   saveCustomerDeliveryProfile,
@@ -383,6 +384,19 @@ export default function App() {
     }
   };
 
+  const handleDeleteBooking = (bookingId: string) => {
+    setBookings((prev) => prev.filter((b) => b.id !== bookingId));
+    setCloudBookings((prev) => prev.filter((b) => b.id !== bookingId));
+    notify(`Appointment ${bookingId} deleted`);
+    if (authReady && authUser) {
+      void deleteBookingFromCloud(authUser.uid, bookingId).catch((err) => {
+        if (err instanceof Error && err.message.includes('Quota exceeded')) {
+          notify('Removed locally. Daily cloud database quota reached.');
+        }
+      });
+    }
+  };
+
   const showFirebaseEnvError = () => {
     const missingText =
       missingFirebaseEnvVars.length > 0 ? missingFirebaseEnvVars.join(', ') : 'VITE_FIREBASE_*';
@@ -650,6 +664,7 @@ export default function App() {
     return {
       name: customerProfile?.displayName || authUser.displayName || '',
       email: customerProfile?.email || authUser.email || '',
+      phoneNumber: customerProfile?.phoneNumber || authUser.phoneNumber || '',
       address: customerProfile?.defaultAddress || '',
       city: customerProfile?.defaultCity || '',
       pinCode: customerProfile?.defaultPinCode || '',
@@ -925,6 +940,7 @@ export default function App() {
             bookings={mergedBookings}
             defaultCustomer={customerPrefill}
             onCreateBooking={handleCreateBooking}
+            onDeleteBooking={handleDeleteBooking}
           />
         )}
 
@@ -984,6 +1000,7 @@ export default function App() {
               setTrackOrderSeed(orderNo);
               navigate('track-order');
             }}
+            onDeleteBooking={handleDeleteBooking}
           />
         )}
 

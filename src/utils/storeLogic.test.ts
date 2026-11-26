@@ -135,9 +135,16 @@ test('validateCheckoutForm and validateBookingForm catch empty/invalid/past inpu
     timeSlot: '',
     customerName: '',
     email: 'bad',
+    phoneNumber: '123',
     notes: 'N'.repeat(405),
   });
-  assert.ok(badBooking.serviceId && badBooking.email && badBooking.notes && badBooking.date);
+  assert.ok(
+    badBooking.serviceId &&
+      badBooking.email &&
+      badBooking.phoneNumber &&
+      badBooking.notes &&
+      badBooking.date
+  );
 
   const today = getLocalIsoDate(0);
   const yesterday = getLocalIsoDate(-1);
@@ -151,6 +158,7 @@ test('validateCheckoutForm and validateBookingForm catch empty/invalid/past inpu
       timeSlot: '11:30 AM',
       customerName: 'Ananya Rao',
       email: 'ananya@example.in',
+      phoneNumber: '9876543210',
     },
     today
   );
@@ -164,6 +172,7 @@ test('validateCheckoutForm and validateBookingForm catch empty/invalid/past inpu
       timeSlot: '11:30 AM',
       customerName: 'Ananya Rao',
       email: 'ananya@example.in',
+      phoneNumber: '9876543210',
     },
     today
   );
@@ -316,6 +325,19 @@ test('resolveFirebaseConfig rejects malformed or service-account env values and 
     provisionedWithCorruptedEnv.firestoreDatabaseId,
     'ai-studio-kcrossindiastore-38a9aa78-ebf4-46d3-97b9-77d621ff37a0'
   );
+
+  const orphanedDbWithDefaultFallback = resolveFirebaseConfig(
+    {
+      apiKey: 'AIzaSyBl8wjbzSME87cpoWQIWbBVlXHIqqIUgCk',
+      firestoreDatabaseId: 'kcross-india-store',
+    },
+    {
+      projectId: 'protean-glyph-35v9p',
+      firestoreDatabaseId: '',
+    }
+  );
+  assert.equal(orphanedDbWithDefaultFallback.projectId, 'protean-glyph-35v9p');
+  assert.equal(orphanedDbWithDefaultFallback.firestoreDatabaseId, '');
 });
 
 test('phone normalization, email auth validation, and auth error mapping work accurately', async () => {

@@ -47,6 +47,7 @@ export interface BookingFormInput {
   timeSlot: string;
   customerName: string;
   email: string;
+  phoneNumber: string;
 }
 
 export interface ContactFormInput {
@@ -426,6 +427,13 @@ export function validateBookingForm(
   }
   if (!EMAIL_RE.test(email) || email.length > 160) {
     errors.email = 'Enter a valid email address.';
+  }
+  const phoneError = validatePhoneNumberInput(form.phoneNumber ?? '', '+91');
+  if (phoneError) {
+    errors.phoneNumber =
+      (form.phoneNumber ?? '').trim().length === 0
+        ? 'Enter your 10-digit mobile number.'
+        : 'Enter a valid 10-digit mobile number.';
   }
   if ((form.notes ?? '').trim().length > 400) {
     errors.notes = 'Keep skin/hair notes under 400 characters.';

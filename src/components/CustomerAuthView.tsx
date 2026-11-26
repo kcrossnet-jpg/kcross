@@ -14,6 +14,7 @@ import {
   Phone,
   ShieldCheck,
   Sparkles,
+  Trash2,
 } from 'lucide-react';
 import {
   ActiveView,
@@ -73,6 +74,7 @@ interface CustomerAuthViewProps {
   }) => Promise<void>;
   onNavigateView: (view: ActiveView) => void;
   onTrackOrder: (orderNumber: string) => void;
+  onDeleteBooking?: (bookingId: string) => void;
 }
 
 export const CustomerAuthView: React.FC<CustomerAuthViewProps> = ({
@@ -97,6 +99,7 @@ export const CustomerAuthView: React.FC<CustomerAuthViewProps> = ({
   onSaveProfile,
   onNavigateView,
   onTrackOrder,
+  onDeleteBooking,
 }) => {
   // Primary sign-in method tab ('mobile' or 'email')
   const [authMethod, setAuthMethod] = useState<'mobile' | 'email'>('mobile');
@@ -1119,7 +1122,7 @@ export const CustomerAuthView: React.FC<CustomerAuthViewProps> = ({
                     key={b.id}
                     className="rounded-xl border border-[#EAE1D8] bg-[#FCF9F5] p-4 flex flex-wrap items-center justify-between gap-3"
                   >
-                    <div>
+                    <div className="min-w-0">
                       <div className="flex items-center gap-2 text-xs text-[#6E6058]">
                         <span className="font-mono-num font-semibold text-[#1C1613]">{b.id}</span>
                         <span aria-hidden="true">·</span>
@@ -1128,9 +1131,25 @@ export const CustomerAuthView: React.FC<CustomerAuthViewProps> = ({
                       <p className="mt-1 text-sm font-semibold text-[#1C1613]">{b.serviceName}</p>
                       <p className="text-xs text-[#6E6058]">{b.storeName}</p>
                     </div>
-                    <div className="sm:text-right text-xs tabular-nums">
-                      <p className="font-semibold text-[#1C1613]">{b.date}</p>
-                      <p className="text-[#6E6058]">{b.timeSlot}</p>
+                    <div className="flex items-center gap-3 ml-auto">
+                      <div className="text-right text-xs tabular-nums">
+                        <p className="font-semibold text-[#1C1613]">{b.date}</p>
+                        <p className="text-[#6E6058]">{b.timeSlot}</p>
+                        {b.phoneNumber && (
+                          <p className="text-[#6E6058] font-mono-num">{b.phoneNumber}</p>
+                        )}
+                      </div>
+                      {onDeleteBooking && (
+                        <button
+                          type="button"
+                          onClick={() => onDeleteBooking(b.id)}
+                          aria-label={`Delete appointment ${b.id}`}
+                          title="Delete appointment"
+                          className="p-2 rounded-lg border border-transparent text-[#6E6058] hover:text-[#B91C1C] hover:bg-[#FDF2F2] hover:border-[#F5C2C7] transition-colors shrink-0"
+                        >
+                          <Trash2 className="h-4 w-4" aria-hidden="true" />
+                        </button>
+                      )}
                     </div>
                   </div>
                 ))}

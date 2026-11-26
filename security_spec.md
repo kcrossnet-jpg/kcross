@@ -5,7 +5,7 @@
 2. **PII Isolation (Split Collection)**: Customer email, optional contact phone, default shipping address, city, PIN code, and wishlist live strictly in `/users/{userId}/private/profile`, separated from `/users/{userId}` identity metadata.
 3. **Immutable Parent & Creation Fields**: `uid` and `createdAt` cannot be modified after creation (`incoming().uid == existing().uid` and `incoming().createdAt == existing().createdAt`). Temporal fields (`createdAt`, `updatedAt`) must equal `request.time`.
 4. **Master Gate Relational Check**: Subcollections `/users/{userId}/private/{docId}`, `/users/{userId}/orders/{orderId}`, and `/users/{userId}/bookings/{bookingId}` verify the parent `/users/{userId}` document exists (`exists(...)`) and has matching `uid`.
-5. **Terminal State & Integrity on Orders/Bookings**: Customer orders are created strictly with `status == 'Confirmed'` and cannot be arbitrarily escalated by the client; bookings are created strictly with `status == 'Confirmed'`.
+5. **Terminal State & Integrity on Orders/Bookings**: Customer orders are created strictly with `status == 'Confirmed'` and cannot be arbitrarily escalated by the client; bookings are created strictly with `status == 'Confirmed'` with optional bounded `phoneNumber`, and only the verified owner (`existing().uid == request.auth.uid`) may delete their own booking document.
 
 ## 2. The "Dirty Dozen" Attack Payloads (All Must Fail with PERMISSION_DENIED)
 1. **Unauthenticated read of another user's private profile** (`/users/u1/private/profile`, `auth = null`) -> DENIED.
