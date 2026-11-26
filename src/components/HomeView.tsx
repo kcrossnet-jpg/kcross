@@ -1,6 +1,6 @@
 import React, { useState } from 'react';
 import { ArrowRight, Calendar, MapPin, ShieldCheck, Sparkles, Truck } from 'lucide-react';
-import { CATEGORIES, PRODUCTS, SERVICES, STORES } from '../data/catalog';
+import { BRANDS, CATEGORIES, PRODUCTS, SERVICES, STORES } from '../data/catalog';
 import { ActiveView, CategoryId, Product } from '../types/store';
 import { validateEmail } from '../utils/storeLogic';
 import { DEPARTMENT_IMAGES } from '../utils/departmentImages';
@@ -155,18 +155,28 @@ export const HomeView: React.FC<HomeViewProps> = ({
               Explore every category across skincare, makeup, salon hair, luxury scent &amp; tools.
             </p>
           </div>
-          <button
-            type="button"
-            onClick={() => onNavigateCategory('all', false)}
-            className="text-sm font-semibold text-[#C2410C] hover:underline whitespace-nowrap"
-          >
-            View full catalog ({PRODUCTS.length} items) →
-          </button>
+          <div className="flex flex-wrap items-center gap-4">
+            <button
+              type="button"
+              onClick={() => onNavigateView('brands')}
+              className="text-sm font-semibold text-[#574B44] hover:text-[#1C1613] whitespace-nowrap"
+            >
+              Browse {BRANDS.length} Brands →
+            </button>
+            <button
+              type="button"
+              onClick={() => onNavigateCategory('all', false)}
+              className="text-sm font-semibold text-[#C2410C] hover:underline whitespace-nowrap"
+            >
+              View full catalog ({PRODUCTS.length} items) →
+            </button>
+          </div>
         </div>
 
         <div className="grid grid-cols-2 sm:grid-cols-4 lg:grid-cols-7 gap-3">
           {CATEGORIES.map((cat) => {
             const visual = DEPARTMENT_IMAGES[cat.id];
+            const deptCount = PRODUCTS.filter((p) => p.category === cat.id).length;
             return (
               <button
                 key={cat.id}
@@ -189,9 +199,14 @@ export const HomeView: React.FC<HomeViewProps> = ({
                   />
                 </div>
                 <div className="flex-1 p-3 sm:p-3.5">
-                  <span className="block text-sm font-semibold text-[#1C1613] group-hover:text-[#C2410C]">
-                    {cat.label}
-                  </span>
+                  <div className="flex items-baseline justify-between gap-1">
+                    <span className="block text-sm font-semibold text-[#1C1613] group-hover:text-[#C2410C] truncate">
+                      {cat.label}
+                    </span>
+                    <span className="text-[11px] font-medium text-[#6E6058] tabular-nums shrink-0">
+                      {deptCount}
+                    </span>
+                  </div>
                   <span className="mt-0.5 block text-[11px] leading-snug text-[#6E6058] line-clamp-2">
                     {cat.subCategories.slice(0, 2).join(' · ')}
                   </span>

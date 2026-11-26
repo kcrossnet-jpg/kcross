@@ -44,8 +44,29 @@ export const CatalogView: React.FC<CatalogViewProps> = ({
   onQuickAdd,
   onToggleWishlist,
 }) => {
-  const uniqueBrands = Array.from(new Set(PRODUCTS.map((p) => p.brand))).sort();
+  const scopedProducts =
+    category === 'all' ? PRODUCTS : PRODUCTS.filter((p) => p.category === category);
+  const brandCountMap = new Map<string, number>();
+  for (const item of scopedProducts) {
+    brandCountMap.set(item.brand, (brandCountMap.get(item.brand) ?? 0) + 1);
+  }
+  const uniqueBrands = Array.from(brandCountMap.keys()).sort();
   const activeCatInfo = CATEGORIES.find((c) => c.id === category);
+
+  const handleCategorySwitch = (nextCategory: CategoryId) => {
+    onChangeCategory(nextCategory);
+    onChangeSubCategory('all');
+    if (brand !== 'all' && nextCategory !== 'all') {
+      const hasBrandInNext = PRODUCTS.some(
+        (p) =>
+          p.category === nextCategory &&
+          p.brand.toLowerCase() === brand.toLowerCase()
+      );
+      if (!hasBrandInNext) {
+        onChangeBrand('all');
+      }
+    }
+  };
 
   const results = filterProducts(PRODUCTS, {
     category,
@@ -89,10 +110,7 @@ export const CatalogView: React.FC<CatalogViewProps> = ({
       <div className="flex flex-wrap items-center gap-2">
         <button
           type="button"
-          onClick={() => {
-            onChangeCategory('all');
-            onChangeSubCategory('all');
-          }}
+          onClick={() => handleCategorySwitch('all')}
           className={`rounded-lg px-3.5 py-2 text-xs font-semibold transition-colors whitespace-nowrap ${
             category === 'all'
               ? 'bg-[#1C1613] text-white'
@@ -105,10 +123,7 @@ export const CatalogView: React.FC<CatalogViewProps> = ({
           <button
             key={cat.id}
             type="button"
-            onClick={() => {
-              onChangeCategory(cat.id);
-              onChangeSubCategory('all');
-            }}
+            onClick={() => handleCategorySwitch(cat.id)}
             className={`rounded-lg px-3.5 py-2 text-xs font-semibold transition-colors whitespace-nowrap ${
               category === cat.id
                 ? 'bg-[#C2410C] text-white'
@@ -120,35 +135,68 @@ export const CatalogView: React.FC<CatalogViewProps> = ({
         ))}
       </div>
 
-      {/* Subcategories if a specific category is selected */}
+      {/* Subcategories & Quick Brand Auto-Select if a specific category or brand is active */}
       {activeCatInfo && (
-        <div className="flex flex-wrap items-center gap-2 text-xs">
-          <span className="text-[#6E6058] font-medium mr-1">Focus:</span>
-          <button
-            type="button"
-            onClick={() => onChangeSubCategory('all')}
-            className={`px-2.5 py-1 rounded-md font-medium transition-colors ${
-              subCategory === 'all'
-                ? 'bg-[#F3ECE4] text-[#1C1613]'
-                : 'text-[#6E6058] hover:text-[#1C1613]'
-            }`}
-          >
-            All {activeCatInfo.label}
-          </button>
-          {activeCatInfo.subCategories.map((sub) => (
+        <div className="space-y-2.5">
+          <div className="flex flex-wrap items-center gap-2 text-xs">
+            <span className="text-[#6E6058] font-medium mr-1">Focus:</span>
             <button
-              key={sub}
               type="button"
-              onClick={() => onChangeSubCategory(sub)}
+              onClick={() => onChangeSubCategory('all')}
               className={`px-2.5 py-1 rounded-md font-medium transition-colors ${
-                subCategory.toLowerCase() === sub.toLowerCase()
+                subCategory === 'all'
                   ? 'bg-[#F3ECE4] text-[#1C1613]'
                   : 'text-[#6E6058] hover:text-[#1C1613]'
               }`}
             >
-              {sub}
+              All {activeCatInfo.label}
             </button>
-          ))}
+            {activeCatInfo.subCategories.map((sub) => (
+              <button
+                key={sub}
+                type="button"
+                onClick={() => onChangeSubCategory(sub)}
+                className={`px-2.5 py-1 rounded-md font-medium transition-colors ${
+                  subCategory.toLowerCase() === sub.toLowerCase()
+                    ? 'bg-[#F3ECE4] text-[#1C1613]'
+                    : 'text-[#6E6058] hover:text-[#1C1613]'
+                }`}
+              >
+                {sub}
+              </button>
+            ))}
+          </div>
+
+          <div className="flex flex-wrap items-center gap-1.5 text-xs">
+            <span className="text-[#6E6058] font-medium mr-1">Brands:</span>
+            <button
+              type="button"
+              onClick={() => onChangeBrand('all')}
+              aria-pressed={brand === 'all'}
+              className={`px-2.5 py-1 rounded-md font-medium border transition-colors ${
+                brand === 'all'
+                  ? 'border-[#1C1613] bg-[#1C1613] text-white'
+                  : 'border-[#EAE1D8] bg-white text-[#574B44] hover:border-[#1C1613]'
+              }`}
+            >
+              All ({uniqueBrands.length})
+            </button>
+            {uniqueBrands.map((b) => (
+              <button
+                key={b}
+                type="button"
+                onClick={() => onChangeBrand(b)}
+                aria-pressed={brand.toLowerCase() === b.toLowerCase()}
+                className={`px-2.5 py-1 rounded-md font-medium border transition-colors ${
+                  brand.toLowerCase() === b.toLowerCase()
+                    ? 'border-[#C2410C] bg-[#C2410C] text-white'
+                    : 'border-[#EAE1D8] bg-white text-[#574B44] hover:border-[#C2410C]'
+                }`}
+              >
+                {b} ({brandCountMap.get(b) ?? 0})
+              </button>
+            ))}
+          </div>
         </div>
       )}
 
@@ -163,7 +211,7 @@ export const CatalogView: React.FC<CatalogViewProps> = ({
             type="search"
             value={searchQuery}
             onChange={(e) => onChangeSearch(e.target.value)}
-            placeholder="Search by product, brand, or ingredient (e.g. Olaplex, Snail, SPF)"
+            placeholder="Search by product, brand, or ingredient (e.g. CeraVe, Good Girl, BBlunt)"
             aria-label="Search catalog products"
             className="w-full rounded-lg border border-[#EAE1D8] bg-[#FCF9F5] pl-9 pr-3 py-2 text-sm text-[#1C1613] placeholder:text-[#8A7B72] focus:border-[#C2410C] focus:outline-none"
           />
@@ -182,7 +230,7 @@ export const CatalogView: React.FC<CatalogViewProps> = ({
             <option value="all">All Brands ({uniqueBrands.length})</option>
             {uniqueBrands.map((b) => (
               <option key={b} value={b}>
-                {b}
+                {b} ({brandCountMap.get(b) ?? 0})
               </option>
             ))}
           </select>
@@ -245,7 +293,7 @@ export const CatalogView: React.FC<CatalogViewProps> = ({
             No matching products found
           </h2>
           <p className="mt-2 text-sm text-[#6E6058]">
-            Try clearing a filter or searching for brands like OLAPLEX, Davidoff, CeraVe, or PAC.
+            Try clearing a filter or searching for brands like CeraVe, Avene, Carolina Herrera, BBlunt, or OLAPLEX.
           </p>
           <button
             type="button"

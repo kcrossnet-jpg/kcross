@@ -790,6 +790,613 @@ export const BrandLogo: React.FC<BrandLogoProps> = ({ brandId, brandName }) => {
           </svg>
         );
 
+      case 'prada':
+        return (
+          <svg
+            viewBox="0 0 260 72"
+            className="h-14 w-full max-w-[230px]"
+            role="img"
+            aria-label={`${brandName} logo`}
+          >
+            <polygon points="130,10 156,28 104,28" fill="none" stroke="#141115" strokeWidth="1.5" />
+            <text
+              x="130"
+              y="51"
+              textAnchor="middle"
+              fill="#141115"
+              fontFamily={SERIF}
+              fontSize="27"
+              fontWeight="700"
+              letterSpacing="7"
+            >
+              PRADA
+            </text>
+            <text
+              x="130"
+              y="62"
+              textAnchor="middle"
+              fill="#C27D8C"
+              fontFamily={SANS}
+              fontSize="7.5"
+              fontWeight="700"
+              letterSpacing="3.8"
+            >
+              MILANO
+            </text>
+          </svg>
+        );
+
+      case 'john-varvatos':
+        return (
+          <svg
+            viewBox="0 0 260 72"
+            className="h-14 w-full max-w-[230px]"
+            role="img"
+            aria-label={`${brandName} logo`}
+          >
+            <circle cx="38" cy="36" r="15" fill="#19222B" />
+            <text
+              x="38"
+              y="40.5"
+              textAnchor="middle"
+              fill="#FFFFFF"
+              fontFamily={SERIF}
+              fontSize="14"
+              fontWeight="700"
+              letterSpacing="1"
+            >
+              JV
+            </text>
+            <text
+              x="64"
+              y="34"
+              fill="#19222B"
+              fontFamily={SANS}
+              fontSize="15.5"
+              fontWeight="700"
+              letterSpacing="2"
+            >
+              JOHN VARVATOS
+            </text>
+            <line x1="64" y1="42" x2="232" y2="42" stroke="#3E6B89" strokeWidth="1.4" />
+            <text
+              x="64"
+              y="54"
+              fill="#3E6B89"
+              fontFamily={SANS}
+              fontSize="7"
+              fontWeight="600"
+              letterSpacing="2.4"
+            >
+              NEW YORK · FRAGRANCES
+            </text>
+          </svg>
+        );
+
+      case 'coach':
+        return (
+          <svg
+            viewBox="0 0 260 72"
+            className="h-14 w-full max-w-[230px]"
+            role="img"
+            aria-label={`${brandName} logo`}
+          >
+            <rect x="84" y="13" width="92" height="1.4" fill="#9A6B42" />
+            <text
+              x="130"
+              y="43"
+              textAnchor="middle"
+              fill="#241B17"
+              fontFamily={SERIF}
+              fontSize="28"
+              fontWeight="700"
+              letterSpacing="5.5"
+            >
+              COACH
+            </text>
+            <text
+              x="130"
+              y="57"
+              textAnchor="middle"
+              fill="#9A6B42"
+              fontFamily={SANS}
+              fontSize="7.5"
+              fontWeight="700"
+              letterSpacing="3.5"
+            >
+              NEW YORK · EST. 1941
+            </text>
+          </svg>
+        );
+
+      case 'franck-olivier':
+        return (
+          <svg
+            viewBox="0 0 260 72"
+            className="h-14 w-full max-w-[230px]"
+            role="img"
+            aria-label={`${brandName} logo`}
+          >
+            <text
+              x="130"
+              y="35"
+              textAnchor="middle"
+              fill="#2B1F1B"
+              fontFamily={SERIF}
+              fontSize="23"
+              fontWeight="700"
+              letterSpacing="1.6"
+            >
+              Franck Olivier
+            </text>
+            <line x1="54" y1="43" x2="206" y2="43" stroke="#A67C46" strokeWidth="1.2" />
+            <text
+              x="130"
+              y="56"
+              textAnchor="middle"
+              fill="#A67C46"
+              fontFamily={SANS}
+              fontSize="7.5"
+              fontWeight="700"
+              letterSpacing="3.8"
+            >
+              PARIS · HAUTE PARFUMERIE
+            </text>
+          </svg>
+        );
+
+      case 'jimmy-choo':
+        return (
+          <svg
+            viewBox="0 0 260 72"
+            className="h-14 w-full max-w-[230px]"
+            role="img"
+            aria-label={`${brandName} logo`}
+          >
+            <rect x="34" y="15" width="192" height="42" fill="none" stroke="#18181B" strokeWidth="1.2" />
+            <text
+              x="130"
+              y="37"
+              textAnchor="middle"
+              fill="#18181B"
+              fontFamily={SANS}
+              fontSize="17"
+              fontWeight="700"
+              letterSpacing="4"
+            >
+              JIMMY CHOO
+            </text>
+            <text
+              x="130"
+              y="49"
+              textAnchor="middle"
+              fill="#71717A"
+              fontFamily={SANS}
+              fontSize="7"
+              fontWeight="600"
+              letterSpacing="3.4"
+            >
+              LONDON
+            </text>
+          </svg>
+        );
+
+      case 'guy-laroche':
+        return (
+          <svg
+            viewBox="0 0 260 72"
+            className="h-14 w-full max-w-[230px]"
+            role="img"
+            aria-label={`${brandName} logo`}
+          >
+            <circle cx="40" cy="36" r="14" fill="#111111" />
+            <text
+              x="40"
+              y="40.5"
+              textAnchor="middle"
+              fill="#FFFFFF"
+              fontFamily={SERIF}
+              fontSize="13.5"
+              fontWeight="700"
+              letterSpacing="0.8"
+            >
+              GL
+            </text>
+            <text
+              x="66"
+              y="38"
+              fill="#111111"
+              fontFamily={SERIF}
+              fontSize="22"
+              fontWeight="700"
+              letterSpacing="2"
+            >
+              GUY LAROCHE
+            </text>
+            <line x1="66" y1="45" x2="232" y2="45" stroke="#52525B" strokeWidth="1.1" />
+            <text
+              x="66"
+              y="56"
+              fill="#52525B"
+              fontFamily={SANS}
+              fontSize="7.5"
+              fontWeight="600"
+              letterSpacing="3"
+            >
+              PARIS · PARFUMS
+            </text>
+          </svg>
+        );
+
+      case 'paco-rabanne':
+        return (
+          <svg
+            viewBox="0 0 260 72"
+            className="h-14 w-full max-w-[230px]"
+            role="img"
+            aria-label={`${brandName} logo`}
+          >
+            <rect x="34" y="13" width="192" height="46" fill="none" stroke="#94783A" strokeWidth="1.2" />
+            <text
+              x="130"
+              y="36"
+              textAnchor="middle"
+              fill="#141316"
+              fontFamily={SANS}
+              fontSize="16"
+              fontWeight="800"
+              letterSpacing="3.4"
+            >
+              PACO RABANNE
+            </text>
+            <line x1="68" y1="43" x2="192" y2="43" stroke="#94783A" strokeWidth="1" />
+            <text
+              x="130"
+              y="53"
+              textAnchor="middle"
+              fill="#94783A"
+              fontFamily={SANS}
+              fontSize="7"
+              fontWeight="700"
+              letterSpacing="3.5"
+            >
+              PARIS · PARFUMS
+            </text>
+          </svg>
+        );
+
+      case 'burberry':
+        return (
+          <svg
+            viewBox="0 0 260 72"
+            className="h-14 w-full max-w-[230px]"
+            role="img"
+            aria-label={`${brandName} logo`}
+          >
+            <line x1="50" y1="14" x2="210" y2="14" stroke="#9C7B52" strokeWidth="1.5" />
+            <text
+              x="130"
+              y="42"
+              textAnchor="middle"
+              fill="#231F20"
+              fontFamily={SERIF}
+              fontSize="24"
+              fontWeight="700"
+              letterSpacing="5.5"
+            >
+              BURBERRY
+            </text>
+            <text
+              x="130"
+              y="57"
+              textAnchor="middle"
+              fill="#9C7B52"
+              fontFamily={SANS}
+              fontSize="7.5"
+              fontWeight="700"
+              letterSpacing="4"
+            >
+              LONDON · ENGLAND
+            </text>
+          </svg>
+        );
+
+      case 'bvlgari':
+        return (
+          <svg
+            viewBox="0 0 260 72"
+            className="h-14 w-full max-w-[230px]"
+            role="img"
+            aria-label={`${brandName} logo`}
+          >
+            <text
+              x="130"
+              y="40"
+              textAnchor="middle"
+              fill="#161616"
+              fontFamily={SERIF}
+              fontSize="29"
+              fontWeight="700"
+              letterSpacing="6.5"
+            >
+              BVLGARI
+            </text>
+            <line x1="58" y1="48" x2="202" y2="48" stroke="#B4914B" strokeWidth="1.4" />
+            <text
+              x="130"
+              y="60"
+              textAnchor="middle"
+              fill="#B4914B"
+              fontFamily={SANS}
+              fontSize="7.5"
+              fontWeight="700"
+              letterSpacing="4"
+            >
+              ROMA · PARFUMS
+            </text>
+          </svg>
+        );
+
+      case 'armaf':
+        return (
+          <svg
+            viewBox="0 0 260 72"
+            className="h-14 w-full max-w-[230px]"
+            role="img"
+            aria-label={`${brandName} logo`}
+          >
+            <polygon points="130,10 140,20 130,30 120,20" fill="none" stroke="#A16227" strokeWidth="1.6" />
+            <circle cx="130" cy="20" r="3" fill="#A16227" />
+            <text
+              x="130"
+              y="51"
+              textAnchor="middle"
+              fill="#1D1917"
+              fontFamily={SANS}
+              fontSize="24"
+              fontWeight="800"
+              letterSpacing="7"
+            >
+              ARMAF
+            </text>
+            <text
+              x="130"
+              y="62"
+              textAnchor="middle"
+              fill="#A16227"
+              fontFamily={SANS}
+              fontSize="7"
+              fontWeight="700"
+              letterSpacing="3"
+            >
+              STERLING PARFUMERIE
+            </text>
+          </svg>
+        );
+
+      case 'lume':
+        return (
+          <svg viewBox="0 0 260 72" className="h-14 w-full max-w-[230px]" role="img" aria-label={`${brandName} logo`}>
+            <circle cx="48" cy="36" r="14" fill="none" stroke="#8C3B58" strokeWidth="1.8" />
+            <circle cx="48" cy="36" r="4" fill="#C2410C" />
+            <text x="74" y="42" fill="#1C1613" fontFamily={SERIF} fontSize="29" fontWeight="700" letterSpacing="4">
+              LUMÉ
+            </text>
+            <text x="75" y="56" fill="#8C3B58" fontFamily={SANS} fontSize="7" fontWeight="700" letterSpacing="2.4">
+              BARRIER BOTANICALS
+            </text>
+          </svg>
+        );
+
+      case 'azzaro':
+        return (
+          <svg viewBox="0 0 260 72" className="h-14 w-full max-w-[230px]" role="img" aria-label={`${brandName} logo`}>
+            <circle cx="130" cy="18" r="7" fill="none" stroke="#9A6F2E" strokeWidth="1.6" />
+            <line x1="90" y1="18" x2="117" y2="18" stroke="#9A6F2E" strokeWidth="1.2" />
+            <line x1="143" y1="18" x2="170" y2="18" stroke="#9A6F2E" strokeWidth="1.2" />
+            <text x="130" y="47" textAnchor="middle" fill="#1D1916" fontFamily={SANS} fontSize="25" fontWeight="800" letterSpacing="6">
+              AZZARO
+            </text>
+            <text x="130" y="60" textAnchor="middle" fill="#9A6F2E" fontFamily={SANS} fontSize="7.5" fontWeight="700" letterSpacing="3.5">
+              PARIS
+            </text>
+          </svg>
+        );
+
+      case 'the-ordinary':
+        return (
+          <svg viewBox="0 0 260 72" className="h-14 w-full max-w-[230px]" role="img" aria-label={`${brandName} logo`}>
+            <rect x="28" y="14" width="204" height="44" fill="none" stroke="#18181B" strokeWidth="1.4" />
+            <text x="130" y="37" textAnchor="middle" fill="#18181B" fontFamily={SANS} fontSize="19" fontWeight="700" letterSpacing="1.8">
+              The Ordinary.
+            </text>
+            <text x="130" y="50" textAnchor="middle" fill="#52525B" fontFamily={SANS} fontSize="6.8" fontWeight="600" letterSpacing="2.2">
+              CLINICAL FORMULATIONS WITH INTEGRITY
+            </text>
+          </svg>
+        );
+
+      case 'carmex':
+        return (
+          <svg viewBox="0 0 260 72" className="h-14 w-full max-w-[230px]" role="img" aria-label={`${brandName} logo`}>
+            <rect x="34" y="14" width="192" height="44" rx="10" fill="#FACC15" stroke="#991B1B" strokeWidth="2.2" />
+            <text x="130" y="42" textAnchor="middle" fill="#991B1B" fontFamily={SANS} fontSize="25" fontWeight="800" letterSpacing="2.5">
+              CARMEX
+            </text>
+            <text x="130" y="53" textAnchor="middle" fill="#7F1D1D" fontFamily={SANS} fontSize="6.5" fontWeight="700" letterSpacing="2">
+              SOOTHING LIP CARE · EST. 1937
+            </text>
+          </svg>
+        );
+
+      case 'avene':
+        return (
+          <svg viewBox="0 0 260 72" className="h-14 w-full max-w-[230px]" role="img" aria-label={`${brandName} logo`}>
+            <path d="M40 44 Q52 24 64 44" fill="none" stroke="#D96B43" strokeWidth="2.6" strokeLinecap="round" />
+            <circle cx="52" cy="25" r="3" fill="#0E4C75" />
+            <text x="76" y="34" fill="#0E4C75" fontFamily={SANS} fontSize="8" fontWeight="600" letterSpacing="2.2">
+              EAU THERMALE
+            </text>
+            <text x="76" y="53" fill="#D96B43" fontFamily={SERIF} fontSize="26" fontWeight="700" letterSpacing="3">
+              Avène
+            </text>
+          </svg>
+        );
+
+      case 'aveeno-baby':
+        return (
+          <svg viewBox="0 0 260 72" className="h-14 w-full max-w-[230px]" role="img" aria-label={`${brandName} logo`}>
+            <path d="M36 48 C36 33 41 24 46 18" fill="none" stroke="#C29B59" strokeWidth="2" strokeLinecap="round" />
+            <ellipse cx="36" cy="29" rx="3.2" ry="5.5" transform="rotate(-22 36 29)" fill="#C29B59" />
+            <ellipse cx="45" cy="27" rx="3" ry="5" transform="rotate(22 45 27)" fill="#C29B59" />
+            <text x="60" y="40" fill="#2C5E3B" fontFamily={SERIF} fontSize="25" fontWeight="700" letterSpacing="0.8">
+              Aveeno
+            </text>
+            <text x="155" y="40" fill="#4B7F6E" fontFamily={SANS} fontSize="15" fontWeight="700" letterSpacing="2">
+              BABY
+            </text>
+            <text x="61" y="55" fill="#4B7F6E" fontFamily={SANS} fontSize="7" fontWeight="700" letterSpacing="2">
+              PEDIATRICIAN RECOMMENDED
+            </text>
+          </svg>
+        );
+
+      case 'dove-baby':
+        return (
+          <svg viewBox="0 0 260 72" className="h-14 w-full max-w-[230px]" role="img" aria-label={`${brandName} logo`}>
+            <path d="M126 14 C132 10 142 12 146 18 C139 20 132 20 126 14 Z" fill="#C89B3C" />
+            <text x="130" y="44" textAnchor="middle" fill="#005A8D" fontFamily={SERIF} fontSize="28" fontStyle="italic" fontWeight="700">
+              Baby Dove
+            </text>
+            <text x="130" y="58" textAnchor="middle" fill="#4B6B8A" fontFamily={SANS} fontSize="7" fontWeight="600" letterSpacing="2.4">
+              HYPOALLERGENIC SKIN CARE
+            </text>
+          </svg>
+        );
+
+      case 'carolina-herrera':
+        return (
+          <svg viewBox="0 0 260 72" className="h-14 w-full max-w-[230px]" role="img" aria-label={`${brandName} logo`}>
+            <circle cx="130" cy="19" r="11" fill="#A81C34" />
+            <text x="130" y="23" textAnchor="middle" fill="#FFFFFF" fontFamily={SERIF} fontSize="10.5" fontWeight="700" letterSpacing="0.8">
+              CH
+            </text>
+            <text x="130" y="48" textAnchor="middle" fill="#181416" fontFamily={SERIF} fontSize="20" fontWeight="700" letterSpacing="2.4">
+              CAROLINA HERRERA
+            </text>
+            <text x="130" y="61" textAnchor="middle" fill="#A81C34" fontFamily={SANS} fontSize="7" fontWeight="700" letterSpacing="3.4">
+              NEW YORK · 212
+            </text>
+          </svg>
+        );
+
+      case 'calvin-klein':
+        return (
+          <svg viewBox="0 0 260 72" className="h-14 w-full max-w-[230px]" role="img" aria-label={`${brandName} logo`}>
+            <text x="48" y="44" fill="#14171A" fontFamily={SANS} fontSize="26" fontWeight="800" letterSpacing="-1">
+              cK
+            </text>
+            <line x1="88" y1="20" x2="88" y2="52" stroke="#CBD5E1" strokeWidth="1.5" />
+            <text x="100" y="38" fill="#14171A" fontFamily={SANS} fontSize="17" fontWeight="600" letterSpacing="1.6">
+              Calvin Klein
+            </text>
+            <text x="100" y="51" fill="#475569" fontFamily={SANS} fontSize="7" fontWeight="600" letterSpacing="3">
+              FRAGRANCES
+            </text>
+          </svg>
+        );
+
+      case 'bblunt':
+        return (
+          <svg viewBox="0 0 260 72" className="h-14 w-full max-w-[230px]" role="img" aria-label={`${brandName} logo`}>
+            <rect x="34" y="16" width="192" height="40" rx="6" fill="#18181B" />
+            <text x="130" y="42" textAnchor="middle" fill="#FFFFFF" fontFamily={SANS} fontSize="22" fontWeight="800" letterSpacing="4">
+              BBLUNT
+            </text>
+            <rect x="34" y="52" width="192" height="4" fill="#9F1D48" />
+          </svg>
+        );
+
+      case 'bigen':
+        return (
+          <svg viewBox="0 0 260 72" className="h-14 w-full max-w-[230px]" role="img" aria-label={`${brandName} logo`}>
+            <rect x="44" y="16" width="172" height="36" rx="4" fill="#1F1E1C" />
+            <text x="130" y="41" textAnchor="middle" fill="#FFFFFF" fontFamily={SANS} fontSize="23" fontWeight="800" letterSpacing="5">
+              Bigen
+            </text>
+            <text x="130" y="62" textAnchor="middle" fill="#B45309" fontFamily={SANS} fontSize="7.2" fontWeight="700" letterSpacing="2.6">
+              HOYU JAPAN · HAIR &amp; BEARD
+            </text>
+          </svg>
+        );
+
+      case 'wella-professionals':
+        return (
+          <svg viewBox="0 0 260 72" className="h-14 w-full max-w-[230px]" role="img" aria-label={`${brandName} logo`}>
+            <path d="M110 17 Q130 10 150 17" fill="none" stroke="#7F1D1D" strokeWidth="2.2" />
+            <text x="130" y="42" textAnchor="middle" fill="#7F1D1D" fontFamily={SANS} fontSize="24" fontWeight="800" letterSpacing="5">
+              WELLA
+            </text>
+            <text x="130" y="56" textAnchor="middle" fill="#B07D2B" fontFamily={SANS} fontSize="8" fontWeight="700" letterSpacing="3.4">
+              PROFESSIONALS
+            </text>
+          </svg>
+        );
+
+      case 'beaver':
+        return (
+          <svg viewBox="0 0 260 72" className="h-14 w-full max-w-[230px]" role="img" aria-label={`${brandName} logo`}>
+            <circle cx="48" cy="36" r="13" fill="none" stroke="#4A3728" strokeWidth="1.8" />
+            <path d="M44 41 Q48 28 53 31 Q52 40 44 41 Z" fill="#8C6239" />
+            <text x="72" y="41" fill="#4A3728" fontFamily={SERIF} fontSize="26" fontWeight="700" letterSpacing="3">
+              BEAVER
+            </text>
+            <text x="73" y="55" fill="#8C6239" fontFamily={SANS} fontSize="7" fontWeight="700" letterSpacing="2.2">
+              PROFESSIONAL BOTANICAL HAIR CARE
+            </text>
+          </svg>
+        );
+
+      case 'hugo-boss':
+        return (
+          <svg viewBox="0 0 260 72" className="h-14 w-full max-w-[230px]" role="img" aria-label={`${brandName} logo`}>
+            <text x="130" y="43" textAnchor="middle" fill="#141416" fontFamily={SANS} fontSize="29" fontWeight="800" letterSpacing="7">
+              BOSS
+            </text>
+            <line x1="68" y1="50" x2="192" y2="50" stroke="#141416" strokeWidth="1.4" />
+            <text x="130" y="61" textAnchor="middle" fill="#52525B" fontFamily={SANS} fontSize="7.5" fontWeight="700" letterSpacing="3.8">
+              HUGO BOSS PARFUMS
+            </text>
+          </svg>
+        );
+
+      case 'brut':
+        return (
+          <svg viewBox="0 0 260 72" className="h-14 w-full max-w-[230px]" role="img" aria-label={`${brandName} logo`}>
+            <polygon points="130,10 144,22 130,30 116,22" fill="#9A7D3A" />
+            <text x="130" y="52" textAnchor="middle" fill="#144D31" fontFamily={SANS} fontSize="26" fontWeight="800" letterSpacing="6.5">
+              BRUT
+            </text>
+            <text x="130" y="63" textAnchor="middle" fill="#9A7D3A" fontFamily={SANS} fontSize="7" fontWeight="700" letterSpacing="3.2">
+              PARIS · ORIGINAL
+            </text>
+          </svg>
+        );
+
+      case 'chanel':
+        return (
+          <svg viewBox="0 0 260 72" className="h-14 w-full max-w-[230px]" role="img" aria-label={`${brandName} logo`}>
+            <path d="M127 12 A8 8 0 1 0 127 26" fill="none" stroke="#111111" strokeWidth="2.4" />
+            <path d="M133 12 A8 8 0 1 1 133 26" fill="none" stroke="#111111" strokeWidth="2.4" />
+            <text x="130" y="50" textAnchor="middle" fill="#111111" fontFamily={SANS} fontSize="24" fontWeight="700" letterSpacing="7">
+              CHANEL
+            </text>
+            <text x="130" y="62" textAnchor="middle" fill="#52525B" fontFamily={SANS} fontSize="7.5" fontWeight="600" letterSpacing="3.8">
+              PARIS
+            </text>
+          </svg>
+        );
+
       default:
         return (
           <svg

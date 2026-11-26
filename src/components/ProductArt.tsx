@@ -21,6 +21,19 @@ const BRAND_LABEL_MAP: Record<string, string> = {
   'Faces Canada': 'FACES',
   'Sugar Cosmetics': 'SUGAR',
   'Alan Truman': 'TRUMAN',
+  'John Varvatos': 'VARVATOS',
+  'Franck Olivier': 'OLIVIER',
+  'Jimmy Choo': 'JIMMY CHOO',
+  'Guy Laroche': 'LAROCHE',
+  'Paco Rabanne': 'RABANNE',
+  'Carolina Herrera': 'HERRERA',
+  'Calvin Klein': 'CALVIN KLEIN',
+  'Wella Professionals': 'WELLA PRO',
+  'Aveeno Baby': 'AVEENO BABY',
+  'Dove Baby': 'DOVE BABY',
+  'The Ordinary': 'THE ORDINARY',
+  'Hugo Boss': 'BOSS',
+  BVLGARI: 'BVLGARI',
 };
 
 export const ProductArt: React.FC<ProductArtProps> = ({

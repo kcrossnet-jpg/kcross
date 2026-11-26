@@ -366,11 +366,11 @@ test('phone normalization, email auth validation, and auth error mapping work ac
   assert.ok(mapFirebaseAuthError('auth/custom-edge-case').includes('auth/custom-edge-case'));
 });
 
-test('every brand on Brands page has a registered logo specification', async () => {
-  const { BRANDS } = await import('../data/catalog');
+test('every brand on Brands page and every product brand has a registered logo specification', async () => {
+  const { BRANDS, PRODUCTS } = await import('../data/catalog');
   const { BRAND_LOGO_REGISTRY, getBrandLogoMeta } = await import('./brandLogos');
 
-  assert.equal(BRANDS.length, 18);
+  assert.equal(BRANDS.length, 44);
   for (const brand of BRANDS) {
     assert.ok(
       BRAND_LOGO_REGISTRY[brand.id],
@@ -379,6 +379,158 @@ test('every brand on Brands page has a registered logo specification', async () 
     const meta = getBrandLogoMeta(brand.id);
     assert.ok(meta.primaryColor.startsWith('#'));
     assert.ok(meta.accentColor.startsWith('#'));
+  }
+
+  const brandNames = new Set(BRANDS.map((b) => b.name.toLowerCase()));
+  for (const product of PRODUCTS) {
+    assert.ok(
+      brandNames.has(product.brand.toLowerCase()),
+      `Product ${product.id} (${product.name}) references unregistered brand "${product.brand}"`
+    );
+  }
+});
+
+test('all 15 + 50 imported fragrance products from CSV exist in Fragrance department with valid fields', async () => {
+  const batch1Handles = [
+    'prada-candy-edp-for-women-80ml',
+    'prada-candy-florale-edt-for-women-80ml',
+    'john-varvatos-nick-jonas-blue-bottle-edt-for-men-125ml',
+    'john-varvatos-nick-jonas-red-bottle-edt-for-men-125ml',
+    'john-varvatos-artisan-blu-edt-for-men-125ml',
+    'john-varvatos-artisan-acqua-edt-for-men-125ml',
+    'coach-dreams-edp-for-women-90ml',
+    'coach-floral-edp-for-women-90ml',
+    'coach-blue-edt-for-men-100ml',
+    'coach-platinum-edp-for-men-100ml',
+    'franck-olivier-oud-touch-edp-for-men-100ml',
+    'jimmy-choo-man-edt-100ml',
+    'jimmy-choo-man-ice-edt-100ml',
+    'jimmy-choo-urban-hero-edp-for-men-100ml',
+    'guy-laroche-drakkar-noir-edt-for-men-100ml',
+  ];
+
+  const batch2Handles = [
+    'paco-rabanne-ultraviolet-man-edt-100ml',
+    'paco-rabanne-invictus-aqua-edt-for-men-100ml',
+    'paco-rabanne-xs-edt-for-men-100ml',
+    'burberry-for-men-eau-de-toilette-100ml',
+    'burberry-london--eau-de-toilette-100ml',
+    'mr-burberry-eau-de-toilette-150ml',
+    'burberry-touch-for-men-eau-de-toilette-100ml',
+    'burberry-london-for-men-eau-de-toilette-100ml',
+    'burberry-brit-for-him-eau-de-toilette-100ml',
+    'mr-burberry-eau-de-parfum-100ml',
+    'mr-burberry-indigo-eau-de-toilette-100ml',
+    'burberry-the-beat-for-men-eau-de-toilette-100ml',
+    'burberry-her-deodorant-spray-100ml',
+    'bvlgari-eau-parfumee-au-the-noir-eau-de-cologne-intense-150ml',
+    'bvlgari-omnia-golden-citrine-edt-for-women-65ml',
+    'bvlgari-omnia-amethyste-edt-for-women-65ml',
+    'bvlgari-omnia-coral-edt-for-women-65ml',
+    'bvlgari-goldea-the-roman-night-sensual-edp-for-women-75ml',
+    'bvlgari-aqva-pour-homme-marine-edt-for-men-100ml',
+    'bvlgari-pour-homme-soir-edt-for-men-100ml',
+    'bvlgari-man-edt-for-men-100ml',
+    'bvlgari-man-extreme-edt-for-men-100ml',
+    'bvlgari-man-wood-essence-edp-for-men-100ml',
+    'bvlgari-man-glacial-essence-edp-for-men-100ml',
+    'bvlgari-splendida-iris-dor-edp-for-women-100ml',
+    'bvlgari-aqva-pour-homme-edt-for-men-100ml',
+    'bvlgari-aqva-pour-homme-edt-for-men-150ml',
+    'bvlgari-blv-pour-homme-edt-for-men-100ml',
+    'bvlgari-aqva-pour-homme-atlantiqve-edt-for-men-100ml',
+    'armaf-club-de-nuit-milestone-eau-de-parfum-for-women-105ml',
+    'armaf-legasi-eau-de-parfum-for-women-100ml',
+    'armaf-legasi-eau-de-parfum-for-men-100ml',
+    'armaf-the-warrior-eau-de-toilette-for-men-100ml',
+    'armaf-tag-him-pour-homme-eau-de-toilette-for-men-100ml',
+    'the-pride-of-armaf-pour-homme-edp-for-men-100ml',
+    'the-pride-of-armaf-pour-femme-edp-for-women-100ml',
+    'armaf-shades-blue-eau-de-toilette-100ml',
+    'armaf-voyage-eau-de-parfum-for-men-100ml',
+    'armaf-voyage-bleu-eau-de-parfum-for-men-100ml',
+    'armaf-radical-eau-de-parfum-for-women-100ml',
+    'armaf-odyssey-homme-black-eau-de-parfum-for-men-100ml',
+    'armaf-hunter-eau-de-parfum-for-men-100ml',
+    'armaf-high-street-eau-de-parfum-for-women-100ml',
+    'armaf-vanity-femme-essence-eau-de-parfum-for-women-100ml',
+    'armaf-derby-club-house-blue-eau-de-toilette-100ml',
+    'armaf-club-de-nuit-intense-eau-de-toilette-for-men-105ml',
+    'armaf-club-de-nuit-intense-eau-de-parfum-for-women-105ml',
+    'armaf-niche-bucephalus-x-eau-de-parfum-for-men-100ml',
+    'armaf-niche-bucephalus-ix-eau-de-parfum-for-men-100ml',
+    'armaf-niche-bucephalus-xi-eau-de-parfum-for-men-100ml',
+  ];
+
+  const allowedSubCategories = new Set([
+    'Eau de Parfum',
+    'Eau de Toilette',
+    'Eau de Cologne',
+    'Deodorant',
+    'Gift Sets',
+  ]);
+  const fragranceProducts = filterProducts(PRODUCTS, { category: 'fragrance' });
+  assert.equal(PRODUCTS.length, 261);
+  assert.equal(fragranceProducts.length, 114);
+
+  for (const handle of [...batch1Handles, ...batch2Handles]) {
+    const product = PRODUCTS.find((p) => p.slug === handle);
+    assert.ok(product, `Missing imported CSV fragrance product: ${handle}`);
+    assert.equal(product.category, 'fragrance');
+    assert.ok(
+      allowedSubCategories.has(product.subCategory),
+      `Unexpected subCategory "${product.subCategory}" on ${handle}`
+    );
+    assert.ok(product.price > 0, `Invalid price on ${handle}`);
+    if (product.imageUrl) {
+      assert.ok(product.imageUrl.startsWith('https://'), `Invalid imageUrl on ${handle}`);
+      assert.ok(!product.imageUrl.includes('pacorabanne.com') && !product.imageUrl.includes('ishthari.com'), `Dead CDN imageUrl on ${handle}`);
+    }
+  }
+});
+
+test('all 171 multi-department products from 4products_export map cleanly without duplicates or broken copy', async () => {
+  const { CATEGORIES } = await import('../data/catalog');
+  const expectedSamples = [
+    { slug: 'c0004-01-236ml', category: 'skin', brand: 'CeraVe' },
+    { slug: 't0003-12-03-30ml', category: 'skin', brand: 'The Ordinary' },
+    { slug: 'c0009-01-01', category: 'skin', brand: 'Carmex' },
+    { slug: 'a0007_0001_0001', category: 'skin', brand: 'Avene' },
+    { slug: 'b0003-02-02-01-250', category: 'skin', brand: 'Bioderma' },
+    { slug: 'bblunt-born_again-sha-200ml', category: 'hair', brand: 'BBlunt' },
+    { slug: 'bigen-mens-beard_color-b101', category: 'hair', brand: 'Bigen' },
+    { slug: 'wella_pro-multi_blonde', category: 'hair', brand: 'Wella Professionals' },
+    { slug: 'b0002_0001_0002', category: 'hair', brand: 'Beaver' },
+    { slug: 'bioderma_node_ds_sha', category: 'hair', brand: 'Bioderma' },
+    { slug: 'a0004-01-01-200ml', category: 'bath-body', brand: 'Aveeno' },
+    { slug: 'b0006-02-01', category: 'bath-body', brand: 'Brut' },
+    { slug: 'a0006-03-01-532ml', category: 'mom-baby', brand: 'Aveeno Baby' },
+    { slug: 'd0004-01-200ml', category: 'mom-baby', brand: 'Dove Baby' },
+    { slug: 'c0005-02-05-edp-80ml', category: 'fragrance', brand: 'Carolina Herrera' },
+    { slug: 'azzaro-wanted-by-night-eau-de-parfum-for-men-100-ml', category: 'fragrance', brand: 'Azzaro' },
+    { slug: 'calvin-klein-ck-one-for-men-women-eau-de-toilette-100-ml', category: 'fragrance', brand: 'Calvin Klein' },
+    { slug: 'h0002-02-01-edp-100ml', category: 'fragrance', brand: 'Hugo Boss' },
+    { slug: 'b0006-01-01', category: 'fragrance', brand: 'Brut' },
+    { slug: 'bleu-de-chanel-eau-de-toilette-100ml', category: 'fragrance', brand: 'Chanel' },
+    { slug: 'burberry-brit-sheer-for-her-eau-de-toilette-100-ml', category: 'fragrance', brand: 'Burberry' },
+    { slug: 'bvlgari-man-in-black-eau-de-parfum-for-men-100-ml', category: 'fragrance', brand: 'BVLGARI' },
+  ];
+
+  const seenSlugs = new Set<string>();
+  const catSubMap = new Map(CATEGORIES.map((c) => [c.id, new Set(c.subCategories)]));
+  for (const p of PRODUCTS) {
+    assert.ok(!seenSlugs.has(p.slug), `Duplicate slug detected: ${p.slug}`);
+    seenSlugs.add(p.slug);
+    assert.ok(catSubMap.get(p.category)?.has(p.subCategory), `Invalid subCategory "${p.subCategory}" for ${p.category} on ${p.slug}`);
+    assert.ok(!/<[^>]+>|kcross india storely|Shaing/i.test(p.description), `Unclean description on ${p.slug}`);
+    assert.ok(p.price > 0 && p.variants.length > 0, `Invalid pricing/variants on ${p.slug}`);
+  }
+
+  for (const sample of expectedSamples) {
+    const found = PRODUCTS.find((p) => p.slug === sample.slug);
+    assert.ok(found, `Missing sample import ${sample.slug}`);
+    assert.equal(found.category, sample.category);
+    assert.equal(found.brand, sample.brand);
   }
 });
 

@@ -246,7 +246,14 @@ export default function App() {
   };
 
   const handleSelectBrand = (brandName: string) => {
-    setCategory('all');
+    const brandCategories = Array.from(
+      new Set(
+        PRODUCTS.filter((p) => p.brand.toLowerCase() === brandName.toLowerCase()).map(
+          (p) => p.category
+        )
+      )
+    );
+    setCategory(brandCategories.length === 1 ? brandCategories[0] : 'all');
     setSubCategory('all');
     setBrandFilter(brandName);
     setDealOnly(false);

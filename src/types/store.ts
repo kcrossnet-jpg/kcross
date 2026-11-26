@@ -46,6 +46,7 @@ export interface Product {
   inStock: boolean;
   visualForm: VisualForm;
   imageUrl?: string;
+  galleryImages?: string[];
   surfaceTone: string;
   accentTone: string;
   description: string;

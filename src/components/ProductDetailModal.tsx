@@ -22,11 +22,15 @@ export const ProductDetailModal: React.FC<ProductDetailModalProps> = ({
   const [selectedVariantIdx, setSelectedVariantIdx] = useState(0);
   const [quantity, setQuantity] = useState(1);
   const [activeTab, setActiveTab] = useState<'overview' | 'ingredients' | 'usage'>('overview');
+  const [activeImageIdx, setActiveImageIdx] = useState(0);
+  const [failedSrcs, setFailedSrcs] = useState<string[]>([]);
 
   useEffect(() => {
     setSelectedVariantIdx(0);
     setQuantity(1);
     setActiveTab('overview');
+    setActiveImageIdx(0);
+    setFailedSrcs([]);
   }, [product?.id]);
 
   useEffect(() => {
@@ -42,6 +46,15 @@ export const ProductDetailModal: React.FC<ProductDetailModalProps> = ({
 
   const variant = product.variants[selectedVariantIdx] ?? product.variants[0];
   const discount = getDiscountPercent(variant.price, variant.mrp);
+  const rawGalleryList =
+    product.galleryImages && product.galleryImages.length > 0
+      ? product.galleryImages
+      : product.imageUrl
+        ? [product.imageUrl]
+        : [];
+  const galleryList = rawGalleryList.filter((src) => !failedSrcs.includes(src));
+  const safeImageIdx = activeImageIdx < galleryList.length ? activeImageIdx : 0;
+  const activeImageUrl = galleryList[safeImageIdx] ?? product.imageUrl;
 
   return (
     <div
@@ -67,15 +80,47 @@ export const ProductDetailModal: React.FC<ProductDetailModalProps> = ({
         <div className="grid grid-cols-1 md:grid-cols-12 clear-both">
           {/* Left Studio Gallery */}
           <div className="md:col-span-5 bg-white p-5 sm:p-6 flex flex-col justify-between border-b md:border-b-0 md:border-r border-[#EAE1D8]">
-            <ProductArt
-              form={product.visualForm}
-              brand={product.brand}
-              surfaceTone={product.surfaceTone}
-              accentTone={product.accentTone}
-              imageUrl={product.imageUrl}
-              imageAlt={`${product.brand} ${product.name}`}
-              className="aspect-[4/3] sm:aspect-square w-full rounded-xl"
-            />
+            <div>
+              <ProductArt
+                form={product.visualForm}
+                brand={product.brand}
+                surfaceTone={product.surfaceTone}
+                accentTone={product.accentTone}
+                imageUrl={activeImageUrl}
+                imageAlt={`${product.brand} ${product.name}`}
+                className="aspect-[4/3] sm:aspect-square w-full rounded-xl"
+              />
+              {galleryList.length > 1 && (
+                <div className="mt-3 flex items-center gap-2 overflow-x-auto pb-1">
+                  {galleryList.map((imgSrc, idx) => (
+                    <button
+                      key={imgSrc}
+                      type="button"
+                      onClick={() => setActiveImageIdx(idx)}
+                      aria-label={`View image ${idx + 1} of ${galleryList.length}`}
+                      aria-pressed={idx === safeImageIdx}
+                      className={`h-14 w-14 shrink-0 overflow-hidden rounded-lg border bg-white p-1 transition-colors ${
+                        idx === safeImageIdx
+                          ? 'border-[#C2410C] ring-1 ring-[#C2410C]'
+                          : 'border-[#EAE1D8] hover:border-[#1C1613]'
+                      }`}
+                    >
+                      <img
+                        src={imgSrc}
+                        alt=""
+                        referrerPolicy="no-referrer"
+                        onError={() =>
+                          setFailedSrcs((prev) =>
+                            prev.includes(imgSrc) ? prev : [...prev, imgSrc]
+                          )
+                        }
+                        className="h-full w-full object-contain"
+                      />
+                    </button>
+                  ))}
+                </div>
+              )}
+            </div>
             <div className="mt-4 flex items-center gap-2 text-xs text-[#6E6058]">
               <ShieldCheck className="h-4 w-4 text-[#C2410C] shrink-0" aria-hidden="true" />
               <span>100% Authentic · Sourced directly from {product.brand}</span>
