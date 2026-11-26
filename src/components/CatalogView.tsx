@@ -68,6 +68,35 @@ export const CatalogView: React.FC<CatalogViewProps> = ({
     }
   };
 
+  const handleBrandSwitch = (nextBrand: string) => {
+    onChangeBrand(nextBrand);
+    onChangeSubCategory('all');
+    if (nextBrand !== 'all' && category === 'all') {
+      const brandDepts = Array.from(
+        new Set(
+          PRODUCTS.filter(
+            (p) => p.brand.toLowerCase() === nextBrand.toLowerCase()
+          ).map((p) => p.category)
+        )
+      );
+      if (brandDepts.length === 1) {
+        onChangeCategory(brandDepts[0]);
+      }
+    }
+  };
+
+  const activeBrandDeptCounts =
+    brand !== 'all'
+      ? CATEGORIES.map((c) => ({
+          cat: c,
+          count: PRODUCTS.filter(
+            (p) =>
+              p.category === c.id &&
+              p.brand.toLowerCase() === brand.toLowerCase()
+          ).length,
+        })).filter((entry) => entry.count > 0)
+      : [];
+
   const results = filterProducts(PRODUCTS, {
     category,
     subCategory,
@@ -135,6 +164,33 @@ export const CatalogView: React.FC<CatalogViewProps> = ({
         ))}
       </div>
 
+      {/* Multi-department breakdown when a cross-department brand is active */}
+      {!activeCatInfo && activeBrandDeptCounts.length > 1 && (
+        <div className="flex flex-wrap items-center gap-1.5 text-xs">
+          <span className="text-[#6E6058] font-medium mr-1">
+            {brand} in Departments:
+          </span>
+          <button
+            type="button"
+            onClick={() => handleCategorySwitch('all')}
+            aria-pressed={category === 'all'}
+            className="px-2.5 py-1 rounded-md font-medium border border-[#1C1613] bg-[#1C1613] text-white"
+          >
+            All ({activeBrandDeptCounts.reduce((sum, e) => sum + e.count, 0)})
+          </button>
+          {activeBrandDeptCounts.map(({ cat, count }) => (
+            <button
+              key={cat.id}
+              type="button"
+              onClick={() => handleCategorySwitch(cat.id)}
+              className="px-2.5 py-1 rounded-md font-medium border border-[#EAE1D8] bg-white text-[#574B44] hover:border-[#C2410C]"
+            >
+              {cat.label} ({count})
+            </button>
+          ))}
+        </div>
+      )}
+
       {/* Subcategories & Quick Brand Auto-Select if a specific category or brand is active */}
       {activeCatInfo && (
         <div className="space-y-2.5">
@@ -171,7 +227,7 @@ export const CatalogView: React.FC<CatalogViewProps> = ({
             <span className="text-[#6E6058] font-medium mr-1">Brands:</span>
             <button
               type="button"
-              onClick={() => onChangeBrand('all')}
+              onClick={() => handleBrandSwitch('all')}
               aria-pressed={brand === 'all'}
               className={`px-2.5 py-1 rounded-md font-medium border transition-colors ${
                 brand === 'all'
@@ -185,7 +241,7 @@ export const CatalogView: React.FC<CatalogViewProps> = ({
               <button
                 key={b}
                 type="button"
-                onClick={() => onChangeBrand(b)}
+                onClick={() => handleBrandSwitch(b)}
                 aria-pressed={brand.toLowerCase() === b.toLowerCase()}
                 className={`px-2.5 py-1 rounded-md font-medium border transition-colors ${
                   brand.toLowerCase() === b.toLowerCase()
@@ -211,7 +267,7 @@ export const CatalogView: React.FC<CatalogViewProps> = ({
             type="search"
             value={searchQuery}
             onChange={(e) => onChangeSearch(e.target.value)}
-            placeholder="Search by product, brand, or ingredient (e.g. CeraVe, Good Girl, BBlunt)"
+            placeholder="Search by product, brand, or ingredient (e.g. CeraVe, Colorbar, Chicco, Chopard)"
             aria-label="Search catalog products"
             className="w-full rounded-lg border border-[#EAE1D8] bg-[#FCF9F5] pl-9 pr-3 py-2 text-sm text-[#1C1613] placeholder:text-[#8A7B72] focus:border-[#C2410C] focus:outline-none"
           />
@@ -224,7 +280,7 @@ export const CatalogView: React.FC<CatalogViewProps> = ({
           <select
             id="brand-filter"
             value={brand}
-            onChange={(e) => onChangeBrand(e.target.value)}
+            onChange={(e) => handleBrandSwitch(e.target.value)}
             className="w-full rounded-lg border border-[#EAE1D8] bg-[#FCF9F5] px-3 py-2 text-sm text-[#1C1613] focus:border-[#C2410C] focus:outline-none"
           >
             <option value="all">All Brands ({uniqueBrands.length})</option>

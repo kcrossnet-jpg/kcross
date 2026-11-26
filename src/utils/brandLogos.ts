@@ -315,6 +315,41 @@ export const BRAND_LOGO_REGISTRY: Record<string, BrandLogoMeta> = {
     surfaceColor: '#F9FAFB',
     monogram: 'CC',
   },
+  'cleo-pro': {
+    id: 'cleo-pro',
+    primaryColor: '#1E1B18',
+    accentColor: '#B45309',
+    surfaceColor: '#FAF6F1',
+    monogram: 'CP',
+  },
+  chicco: {
+    id: 'chicco',
+    primaryColor: '#004B8D',
+    accentColor: '#E11D48',
+    surfaceColor: '#F4F8FC',
+    monogram: 'CH',
+  },
+  colorbar: {
+    id: 'colorbar',
+    primaryColor: '#18181B',
+    accentColor: '#DB2777',
+    surfaceColor: '#FDF5F9',
+    monogram: 'CB',
+  },
+  chopard: {
+    id: 'chopard',
+    primaryColor: '#1C1917',
+    accentColor: '#B08941',
+    surfaceColor: '#FAF7F0',
+    monogram: 'CP',
+  },
+  'cetaphil-baby': {
+    id: 'cetaphil-baby',
+    primaryColor: '#005DAA',
+    accentColor: '#00A39B',
+    surfaceColor: '#F3FAFD',
+    monogram: 'CB',
+  },
 };
 
 export function getBrandLogoMeta(brandId: string): BrandLogoMeta {

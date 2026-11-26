@@ -24,6 +24,7 @@ export const ProductDetailModal: React.FC<ProductDetailModalProps> = ({
   const [activeTab, setActiveTab] = useState<'overview' | 'ingredients' | 'usage'>('overview');
   const [activeImageIdx, setActiveImageIdx] = useState(0);
   const [failedSrcs, setFailedSrcs] = useState<string[]>([]);
+  const [variantQuery, setVariantQuery] = useState('');
 
   useEffect(() => {
     setSelectedVariantIdx(0);
@@ -31,6 +32,7 @@ export const ProductDetailModal: React.FC<ProductDetailModalProps> = ({
     setActiveTab('overview');
     setActiveImageIdx(0);
     setFailedSrcs([]);
+    setVariantQuery('');
   }, [product?.id]);
 
   useEffect(() => {
@@ -170,34 +172,73 @@ export const ProductDetailModal: React.FC<ProductDetailModalProps> = ({
 
             {/* Variant Selector */}
             <div className="mt-5">
-              <span className="block text-xs font-semibold uppercase tracking-wider text-[#6E6058]">
-                Select Variant / Size
-              </span>
-              <div className="mt-2 flex flex-wrap gap-2">
-                {product.variants.map((v, idx) => {
-                  const active = idx === selectedVariantIdx;
-                  return (
-                    <button
-                      key={v.label}
-                      type="button"
-                      onClick={() => setSelectedVariantIdx(idx)}
-                      className={`inline-flex items-center gap-2 rounded-lg border px-3 py-2 text-xs font-semibold transition-colors whitespace-nowrap ${
-                        active
-                          ? 'border-[#C2410C] bg-[#C2410C]/8 text-[#1C1613]'
-                          : 'border-[#EAE1D8] bg-white text-[#6E6058] hover:border-[#1C1613]'
-                      }`}
-                    >
-                      {v.swatchHex && (
-                        <span
-                          className="h-3.5 w-3.5 rounded-full border border-black/15"
-                          style={{ backgroundColor: v.swatchHex }}
-                          aria-hidden="true"
-                        />
-                      )}
-                      <span>{v.label}</span>
-                    </button>
-                  );
-                })}
+              <div className="flex flex-wrap items-center justify-between gap-2">
+                <span className="block text-xs font-semibold uppercase tracking-wider text-[#6E6058]">
+                  Select Variant / Size · <strong className="text-[#1C1613]">{variant.label}</strong>
+                </span>
+                {product.variants.length > 24 && (
+                  <span className="text-[11px] text-[#6E6058] tabular-nums">
+                    {product.variants.length} shades
+                  </span>
+                )}
+              </div>
+              {product.variants.length > 24 && (
+                <div className="mt-2">
+                  <input
+                    type="search"
+                    value={variantQuery}
+                    onChange={(e) => setVariantQuery(e.target.value)}
+                    placeholder={`Search ${product.variants.length} shades by name or number...`}
+                    aria-label="Filter product shades"
+                    className="w-full rounded-lg border border-[#EAE1D8] bg-white px-3 py-1.5 text-xs text-[#1C1613] placeholder:text-[#6E6058] focus:border-[#C2410C] focus:outline-none"
+                  />
+                </div>
+              )}
+              <div
+                className={`mt-2 flex flex-wrap gap-2 ${
+                  product.variants.length > 12 ? 'max-h-48 overflow-y-auto pr-1' : ''
+                }`}
+              >
+                {(() => {
+                  const normalizedQuery = variantQuery.trim().toLowerCase();
+                  const indexedVariants = product.variants
+                    .map((v, idx) => ({ v, idx }))
+                    .filter(
+                      ({ v }) =>
+                        !normalizedQuery || v.label.toLowerCase().includes(normalizedQuery)
+                    );
+                  if (indexedVariants.length === 0) {
+                    return (
+                      <p className="py-2 text-xs text-[#6E6058]">
+                        No shades match "{variantQuery.trim()}".
+                      </p>
+                    );
+                  }
+                  return indexedVariants.map(({ v, idx }) => {
+                    const active = idx === selectedVariantIdx;
+                    return (
+                      <button
+                        key={v.label}
+                        type="button"
+                        onClick={() => setSelectedVariantIdx(idx)}
+                        className={`inline-flex items-center gap-2 rounded-lg border px-3 py-2 text-xs font-semibold transition-colors whitespace-nowrap ${
+                          active
+                            ? 'border-[#C2410C] bg-[#C2410C]/8 text-[#1C1613]'
+                            : 'border-[#EAE1D8] bg-white text-[#6E6058] hover:border-[#1C1613]'
+                        }`}
+                      >
+                        {v.swatchHex && (
+                          <span
+                            className="h-3.5 w-3.5 rounded-full border border-black/15"
+                            style={{ backgroundColor: v.swatchHex }}
+                            aria-hidden="true"
+                          />
+                        )}
+                        <span>{v.label}</span>
+                      </button>
+                    );
+                  });
+                })()}
               </div>
             </div>
 

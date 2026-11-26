@@ -1397,6 +1397,83 @@ export const BrandLogo: React.FC<BrandLogoProps> = ({ brandId, brandName }) => {
           </svg>
         );
 
+      case 'cleo-pro':
+        return (
+          <svg viewBox="0 0 260 72" className="h-14 w-full max-w-[230px]" role="img" aria-label={`${brandName} logo`}>
+            <circle cx="44" cy="36" r="14" fill="#1E1B18" />
+            <text x="44" y="40.5" textAnchor="middle" fill="#FDE68A" fontFamily={SERIF} fontSize="13.5" fontWeight="700">
+              CP
+            </text>
+            <text x="70" y="38" fill="#1E1B18" fontFamily={SANS} fontSize="22" fontWeight="800" letterSpacing="2.4">
+              CLEO PRO.
+            </text>
+            <line x1="70" y1="45" x2="226" y2="45" stroke="#B45309" strokeWidth="1.5" />
+            <text x="70" y="56" fill="#B45309" fontFamily={SANS} fontSize="7" fontWeight="700" letterSpacing="2.2">
+              PROFESSIONAL SALON COLOUR
+            </text>
+          </svg>
+        );
+
+      case 'chicco':
+        return (
+          <svg viewBox="0 0 260 72" className="h-14 w-full max-w-[230px]" role="img" aria-label={`${brandName} logo`}>
+            <circle cx="48" cy="34" r="14" fill="#004B8D" />
+            <circle cx="54" cy="28" r="3.5" fill="#E11D48" />
+            <text x="46" y="39" textAnchor="middle" fill="#FFFFFF" fontFamily={SANS} fontSize="15" fontWeight="800">
+              c
+            </text>
+            <text x="72" y="42" fill="#004B8D" fontFamily={SANS} fontSize="28" fontWeight="800" letterSpacing="1.2">
+              chicco
+            </text>
+            <text x="73" y="56" fill="#475569" fontFamily={SANS} fontSize="7" fontWeight="700" letterSpacing="2">
+              BABY MOMENTS · ITALY
+            </text>
+          </svg>
+        );
+
+      case 'colorbar':
+        return (
+          <svg viewBox="0 0 260 72" className="h-14 w-full max-w-[230px]" role="img" aria-label={`${brandName} logo`}>
+            <rect x="34" y="15" width="192" height="6" rx="3" fill="#DB2777" />
+            <text x="130" y="45" textAnchor="middle" fill="#18181B" fontFamily={SANS} fontSize="24" fontWeight="800" letterSpacing="4">
+              COLORBAR
+            </text>
+            <text x="130" y="59" textAnchor="middle" fill="#DB2777" fontFamily={SANS} fontSize="7.2" fontWeight="700" letterSpacing="3.2">
+              COSMETICS · NEW DELHI
+            </text>
+          </svg>
+        );
+
+      case 'chopard':
+        return (
+          <svg viewBox="0 0 260 72" className="h-14 w-full max-w-[230px]" role="img" aria-label={`${brandName} logo`}>
+            <line x1="60" y1="14" x2="200" y2="14" stroke="#B08941" strokeWidth="1.2" />
+            <text x="130" y="43" textAnchor="middle" fill="#1C1917" fontFamily={SERIF} fontSize="28" fontStyle="italic" fontWeight="700" letterSpacing="1.8">
+              Chopard
+            </text>
+            <text x="130" y="58" textAnchor="middle" fill="#B08941" fontFamily={SANS} fontSize="7.2" fontWeight="700" letterSpacing="3.8">
+              GENÈVE · PARFUMS
+            </text>
+          </svg>
+        );
+
+      case 'cetaphil-baby':
+        return (
+          <svg viewBox="0 0 260 72" className="h-14 w-full max-w-[230px]" role="img" aria-label={`${brandName} logo`}>
+            <circle cx="30" cy="34" r="13" fill="#005DAA" />
+            <path d="M30 24.5 C30 24.5 24.5 31 24.5 35.8 A5.5 5.5 0 0 0 35.5 35.8 C35.5 31 30 24.5 30 24.5 Z" fill="#00A39B" />
+            <text x="51" y="40" fill="#005DAA" fontFamily={SANS} fontSize="21" fontWeight="700" letterSpacing="-0.3">
+              Cetaphil
+            </text>
+            <text x="150" y="40" fill="#00A39B" fontFamily={SANS} fontSize="14" fontWeight="800" letterSpacing="2">
+              BABY
+            </text>
+            <text x="52" y="55" fill="#4B6B8A" fontFamily={SANS} fontSize="6.8" fontWeight="600" letterSpacing="1.6">
+              ORGANIC CALENDULA &amp; SHEA CARE
+            </text>
+          </svg>
+        );
+
       default:
         return (
           <svg

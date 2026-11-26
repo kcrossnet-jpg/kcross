@@ -295,20 +295,25 @@ test('resolveFirebaseConfig rejects malformed or service-account env values and 
   assert.equal(aliasResolved.storageBucket, 'protean-glyph-35v9p.firebasestorage.app');
   assert.equal(aliasResolved.appId, '1:383832931978:web:69e5e7f3effeac339e7773');
 
-  const provisioned = resolveFirebaseConfig(
-    {},
-    {
-      apiKey: 'AIzaSyBl8wjbzSME87cpoWQIWbBVlXHIqqIUgCk',
-      authDomain: 'protean-glyph-35v9p.firebaseapp.com',
-      projectId: 'protean-glyph-35v9p',
-      storageBucket: 'protean-glyph-35v9p.firebasestorage.app',
-      messagingSenderId: '383832931978',
-      appId: '1:383832931978:web:ac91d40bb02261b69e7773',
-      firestoreDatabaseId: 'ai-studio-kcrossindiastore-38a9aa78-ebf4-46d3-97b9-77d621ff37a0',
-    }
-  );
+  const provisionedFallback = {
+    apiKey: 'AIzaSyBl8wjbzSME87cpoWQIWbBVlXHIqqIUgCk',
+    authDomain: 'protean-glyph-35v9p.firebaseapp.com',
+    projectId: 'protean-glyph-35v9p',
+    storageBucket: 'protean-glyph-35v9p.firebasestorage.app',
+    messagingSenderId: '383832931978',
+    appId: '1:383832931978:web:ac91d40bb02261b69e7773',
+    firestoreDatabaseId: 'ai-studio-kcrossindiastore-38a9aa78-ebf4-46d3-97b9-77d621ff37a0',
+  };
+  const provisioned = resolveFirebaseConfig({}, provisionedFallback);
   assert.equal(
     provisioned.firestoreDatabaseId,
+    'ai-studio-kcrossindiastore-38a9aa78-ebf4-46d3-97b9-77d621ff37a0'
+  );
+
+  const provisionedWithCorruptedEnv = resolveFirebaseConfig(corruptedProcessEnv, provisionedFallback);
+  assert.equal(provisionedWithCorruptedEnv.projectId, 'protean-glyph-35v9p');
+  assert.equal(
+    provisionedWithCorruptedEnv.firestoreDatabaseId,
     'ai-studio-kcrossindiastore-38a9aa78-ebf4-46d3-97b9-77d621ff37a0'
   );
 });
@@ -370,7 +375,7 @@ test('every brand on Brands page and every product brand has a registered logo s
   const { BRANDS, PRODUCTS } = await import('../data/catalog');
   const { BRAND_LOGO_REGISTRY, getBrandLogoMeta } = await import('./brandLogos');
 
-  assert.equal(BRANDS.length, 44);
+  assert.equal(BRANDS.length, 49);
   for (const brand of BRANDS) {
     assert.ok(
       BRAND_LOGO_REGISTRY[brand.id],
@@ -470,8 +475,8 @@ test('all 15 + 50 imported fragrance products from CSV exist in Fragrance depart
     'Gift Sets',
   ]);
   const fragranceProducts = filterProducts(PRODUCTS, { category: 'fragrance' });
-  assert.equal(PRODUCTS.length, 261);
-  assert.equal(fragranceProducts.length, 114);
+  assert.equal(PRODUCTS.length, 354);
+  assert.equal(fragranceProducts.length, 123);
 
   for (const handle of [...batch1Handles, ...batch2Handles]) {
     const product = PRODUCTS.find((p) => p.slug === handle);
@@ -531,6 +536,99 @@ test('all 171 multi-department products from 4products_export map cleanly withou
     assert.ok(found, `Missing sample import ${sample.slug}`);
     assert.equal(found.category, sample.category);
     assert.equal(found.brand, sample.brand);
+  }
+});
+
+test('all 79 new multi-department entries from 6products_export map cleanly with registered brands and valid categories', async () => {
+  const newSamples = [
+    { slug: 'c0007-01-20vol', category: 'hair', brand: 'Cleo Pro.' },
+    { slug: 'c0010-01-200ml', category: 'mom-baby', brand: 'Chicco' },
+    { slug: 'colorbar-24hrs-weightless-liquid-foundation-25ml', category: 'makeup', brand: 'Colorbar' },
+    { slug: 'chanel-coco-eau-de-parfum-100ml', category: 'fragrance', brand: 'Chanel' },
+    { slug: 'chopard-oud-malaki-eau-de-parfum-for-men', category: 'fragrance', brand: 'Chopard' },
+    { slug: 'c0008-04-01', category: 'bath-body', brand: 'Cetaphil' },
+    { slug: 'cetaphil-bright-healthy-radiance-brightness-refresh-toner-150ml', category: 'skin', brand: 'Cetaphil' },
+    { slug: 'c0004-06-340g', category: 'skin', brand: 'CeraVe' },
+    { slug: 'c0006-01-01', category: 'mom-baby', brand: 'Cetaphil Baby' },
+  ];
+
+  for (const sample of newSamples) {
+    const found = PRODUCTS.find((p) => p.slug === sample.slug);
+    assert.ok(found, `Missing 6products_export item ${sample.slug}`);
+    assert.equal(found.category, sample.category);
+    assert.equal(found.brand, sample.brand);
+  }
+
+  const colorbar = PRODUCTS.find((p) => p.slug === 'colorbar-24hrs-weightless-liquid-foundation-25ml');
+  assert.ok(colorbar);
+  assert.equal(colorbar.variants.length, 30);
+  assert.ok(colorbar.variants.every((v) => Boolean(v.swatchHex)));
+
+  const ceraveTub = PRODUCTS.find((p) => p.id === 'bf-9');
+  assert.ok(ceraveTub?.imageUrl?.startsWith('https://'));
+});
+
+test('all 14 new Colorbar lines and merged 30-shade foundation from 9products_export import cleanly', () => {
+  const colorbarProducts = filterProducts(PRODUCTS, { category: 'makeup', brand: 'Colorbar' });
+  assert.equal(colorbarProducts.length, 15);
+
+  const expectedLines = [
+    { slug: 'colorbar-flawless-finish-primer-30ml', subCategory: 'Face', variants: 1, hasLiveImg: true },
+    { slug: 'colorbar-amino-skin-radiant-foundation-15g', subCategory: 'Face', variants: 8 },
+    { slug: 'colorbar-aquafeel-foundation-30ml', subCategory: 'Face', variants: 6 },
+    { slug: 'colorbar-full-cover-makeup-stick', subCategory: 'Face', variants: 3 },
+    { slug: 'colorbar-flawless-air-brush-finish-loose-powder-9g', subCategory: 'Face', variants: 3 },
+    { slug: 'colorbar-cheekillusion-blush-4g', subCategory: 'Face', variants: 8 },
+    { slug: 'colorbar-kiss-proof-lipstick-3g', subCategory: 'Lips', variants: 10 },
+    { slug: 'colorbar-born-to-glow-lipcolor-2-5g', subCategory: 'Lips', variants: 8 },
+    { slug: 'colorbar-drama-blast-lipstick-3-5g', subCategory: 'Lips', variants: 6 },
+    { slug: 'colorbar-diva-lipstick-4-2g', subCategory: 'Lips', variants: 3 },
+    { slug: 'colorbar-all-matte-eyeliner-2-5ml', subCategory: 'Eyes', variants: 4 },
+    { slug: 'colorbar-lux-nail-polish', subCategory: 'Nails', variants: 316 },
+    { slug: 'colorbar-glossy-glitter-nail-polish', subCategory: 'Nails', variants: 59 },
+    { slug: 'colorbar-arteffects-a-million-bucks-1277', subCategory: 'Nails', variants: 1 },
+  ];
+
+  for (const item of expectedLines) {
+    const found = PRODUCTS.find((p) => p.slug === item.slug);
+    assert.ok(found, `Missing Colorbar product ${item.slug}`);
+    assert.equal(found.category, 'makeup');
+    assert.equal(found.subCategory, item.subCategory);
+    assert.equal(found.variants.length, item.variants);
+    assert.ok(!/Beautiful|<style|swatch123/i.test(found.description), `Unclean copy on ${item.slug}`);
+    if (item.hasLiveImg) {
+      assert.ok(found.imageUrl?.startsWith('https://'));
+      assert.equal(found.galleryImages?.length, 6);
+    }
+  }
+
+  for (const p of PRODUCTS) {
+    const seenLabels = new Set<string>();
+    for (const v of p.variants) {
+      assert.ok(!seenLabels.has(v.label), `Duplicate variant label "${v.label}" in ${p.id}`);
+      seenLabels.add(v.label);
+      if (v.swatchHex) {
+        assert.match(v.swatchHex, /^#[0-9A-Fa-f]{6}$/, `Invalid swatchHex on ${p.id}:${v.label}`);
+      }
+    }
+  }
+
+  const luxPolish = PRODUCTS.find((p) => p.id === 'bf-352');
+  assert.ok(luxPolish);
+  for (const expectedShade of [
+    'After Dark 234',
+    'Grey Slate 1002',
+    'Innocence 237',
+    'Innocence 1147',
+    'Blueberry 919',
+    'Blueberry 1406',
+    "Anne's Song 1153",
+    'Boyfriend 1412',
+  ]) {
+    assert.ok(
+      luxPolish.variants.some((v) => v.label === expectedShade),
+      `Missing merged Colorbar Lux Nail Polish shade: ${expectedShade}`
+    );
   }
 });
 

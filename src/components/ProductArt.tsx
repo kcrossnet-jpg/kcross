@@ -34,6 +34,11 @@ const BRAND_LABEL_MAP: Record<string, string> = {
   'The Ordinary': 'THE ORDINARY',
   'Hugo Boss': 'BOSS',
   BVLGARI: 'BVLGARI',
+  'Cleo Pro.': 'CLEO PRO',
+  Chicco: 'CHICCO',
+  Colorbar: 'COLORBAR',
+  Chopard: 'CHOPARD',
+  'Cetaphil Baby': 'CETAPHIL BABY',
 };
 
 export const ProductArt: React.FC<ProductArtProps> = ({
