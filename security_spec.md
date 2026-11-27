@@ -17,6 +17,6 @@
 7. **Timestamp Forgery** (`createdAt` set to past client ISO timestamp instead of `request.time`) -> DENIED.
 8. **ID Poisoning** (200-char or slash/dot-containing document ID in `/users/{userId}/orders/{orderId}`) -> DENIED by `isValidId()`.
 9. **Resource Exhaustion ("Denial of Wallet")** (500KB `defaultAddress` string on `/users/u1/private/profile`) -> DENIED by `.size() <= 300`.
-10. **Array Poisoning on `wishlistIds`** (list of 100 items or non-string element `[123]`) -> DENIED by `.size() <= 50` and first-element string guard.
+10. **Array Poisoning on `wishlistIds` & `itemSnapshots`** (list of 100 items or non-string/invalid element) -> DENIED by `.size() <= 50` / `.size() <= 30` and first-element type/key guards.
 11. **Order Status Shortcutting on Create** (creating order with `status: "Delivered"` or negative `total: -500`) -> DENIED.
 12. **Orphaned Subcollection Write** (creating `/users/u1/orders/ord1` when parent `/users/u1` does not exist) -> DENIED by `exists(/databases/$(database)/documents/users/$(userId))`.

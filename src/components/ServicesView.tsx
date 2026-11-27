@@ -332,7 +332,7 @@ export const ServicesView: React.FC<ServicesViewProps> = ({
                 type="text"
                 value={customerName}
                 onChange={(e) => setCustomerName(e.target.value)}
-                placeholder="e.g. Meera Krishnan"
+                placeholder="Full Name"
                 className="w-full rounded-lg border border-[#EAE1D8] bg-[#FCF9F5] px-3 py-2.5 text-sm text-[#1C1613] focus:border-[#C2410C] focus:outline-none"
               />
               {errors.customerName && (

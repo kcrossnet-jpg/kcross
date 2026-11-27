@@ -647,7 +647,7 @@ export default function App() {
     for (const o of orders) {
       if (!map.has(o.orderNumber)) map.set(o.orderNumber, o);
     }
-    return Array.from(map.values());
+    return Array.from(map.values()).sort((a, b) => b.placedAt.localeCompare(a.placedAt));
   }, [cloudOrders, orders]);
 
   const mergedBookings = useMemo(() => {

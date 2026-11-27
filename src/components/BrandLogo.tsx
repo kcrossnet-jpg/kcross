@@ -1474,6 +1474,112 @@ export const BrandLogo: React.FC<BrandLogoProps> = ({ brandId, brandName }) => {
           </svg>
         );
 
+      case 'ogx':
+        return (
+          <svg viewBox="0 0 260 72" className="h-14 w-full max-w-[230px]" role="img" aria-label={`${brandName} logo`}>
+            <ellipse cx="42" cy="36" rx="14" ry="11" fill="none" stroke="#0F766E" strokeWidth="2.4" />
+            <path d="M42 26 C38 32 38 40 42 46 C46 40 46 32 42 26 Z" fill="#0F766E" opacity="0.22" />
+            <text x="68" y="44" fill="#1F1C18" fontFamily={SANS} fontSize="30" fontWeight="800" letterSpacing="3">
+              ogx
+            </text>
+            <text x="148" y="34" fill="#0F766E" fontFamily={SANS} fontSize="7.2" fontWeight="700" letterSpacing="2.2">
+              BEAUTY PURE
+            </text>
+            <text x="148" y="46" fill="#52525B" fontFamily={SANS} fontSize="7.2" fontWeight="600" letterSpacing="2.2">
+              AND SIMPLE
+            </text>
+          </svg>
+        );
+
+      case '4711':
+        return (
+          <svg viewBox="0 0 260 72" className="h-14 w-full max-w-[230px]" role="img" aria-label={`${brandName} logo`}>
+            <rect x="44" y="10" width="172" height="52" rx="4" fill="#003B73" stroke="#C59B3B" strokeWidth="2" />
+            <rect x="49" y="14" width="162" height="44" rx="2" fill="none" stroke="#C59B3B" strokeWidth="0.9" opacity="0.7" />
+            <text x="130" y="42" textAnchor="middle" fill="#F8E7B9" fontFamily={SERIF} fontSize="29" fontWeight="700" letterSpacing="4">
+              4711
+            </text>
+            <text x="130" y="54" textAnchor="middle" fill="#C59B3B" fontFamily={SANS} fontSize="6.4" fontWeight="700" letterSpacing="2.4">
+              ECHT KÖLNISCH WASSER · 1792
+            </text>
+          </svg>
+        );
+
+      case 'revlon':
+        return (
+          <svg viewBox="0 0 260 72" className="h-14 w-full max-w-[230px]" role="img" aria-label={`${brandName} logo`}>
+            <text x="130" y="40" textAnchor="middle" fill="#111111" fontFamily={SANS} fontSize="26" fontWeight="800" letterSpacing="5.5">
+              REVLON
+            </text>
+            <line x1="48" y1="48" x2="212" y2="48" stroke="#D61F3C" strokeWidth="2" />
+            <text x="130" y="60" textAnchor="middle" fill="#D61F3C" fontFamily={SANS} fontSize="7.2" fontWeight="700" letterSpacing="3">
+              COLORSILK &amp; TOP SPEED · NYC
+            </text>
+          </svg>
+        );
+
+      case 'marc-anthony':
+        return (
+          <svg viewBox="0 0 260 72" className="h-14 w-full max-w-[230px]" role="img" aria-label={`${brandName} logo`}>
+            <circle cx="34" cy="36" r="14" fill="#18181B" />
+            <text x="34" y="40.5" textAnchor="middle" fill="#FACC15" fontFamily={SANS} fontSize="11.5" fontWeight="800" letterSpacing="0.8">
+              MA
+            </text>
+            <text x="58" y="37" fill="#18181B" fontFamily={SANS} fontSize="16" fontWeight="800" letterSpacing="1.6">
+              MARC ANTHONY
+            </text>
+            <line x1="58" y1="44" x2="232" y2="44" stroke="#CA8A04" strokeWidth="1.6" />
+            <text x="58" y="56" fill="#71717A" fontFamily={SANS} fontSize="7" fontWeight="700" letterSpacing="2">
+              TRUE PROFESSIONAL · SALON CARE
+            </text>
+          </svg>
+        );
+
+      case 'mothercare':
+        return (
+          <svg viewBox="0 0 260 72" className="h-14 w-full max-w-[230px]" role="img" aria-label={`${brandName} logo`}>
+            <circle cx="34" cy="34" r="13" fill="#0284C7" />
+            <path d="M34 40 C28 36 26 31 29 28.5 C31.5 26.5 34 29 34 30.5 C34 29 36.5 26.5 39 28.5 C42 31 40 36 34 40 Z" fill="#FB7185" />
+            <text x="56" y="40" fill="#0284C7" fontFamily={SANS} fontSize="22" fontWeight="800" letterSpacing="0.6">
+              mothercare
+            </text>
+            <text x="57" y="54" fill="#64748B" fontFamily={SANS} fontSize="6.8" fontWeight="700" letterSpacing="2">
+              ALL WE KNOW · BABY CARE UK
+            </text>
+          </svg>
+        );
+
+      case 'luxliss-professional':
+        return (
+          <svg viewBox="0 0 260 72" className="h-14 w-full max-w-[230px]" role="img" aria-label={`${brandName} logo`}>
+            <rect x="28" y="20" width="32" height="32" rx="6" fill="#2B2118" stroke="#A16207" strokeWidth="1.5" />
+            <text x="44" y="41" textAnchor="middle" fill="#FDE68A" fontFamily={SERIF} fontSize="14" fontWeight="700" letterSpacing="1">
+              LX
+            </text>
+            <text x="72" y="38" fill="#2B2118" fontFamily={SERIF} fontSize="22" fontWeight="700" letterSpacing="3.4">
+              LUXLISS
+            </text>
+            <line x1="72" y1="44" x2="230" y2="44" stroke="#A16207" strokeWidth="1.4" />
+            <text x="72" y="56" fill="#A16207" fontFamily={SANS} fontSize="6.8" fontWeight="700" letterSpacing="2.4">
+              KERATIN PROFESSIONAL CARE
+            </text>
+          </svg>
+        );
+
+      case 'mirabelle':
+        return (
+          <svg viewBox="0 0 260 72" className="h-14 w-full max-w-[230px]" role="img" aria-label={`${brandName} logo`}>
+            <circle cx="40" cy="36" r="13" fill="none" stroke="#DB2777" strokeWidth="1.8" />
+            <path d="M40 27 C36 33 36 39 40 45 C44 39 44 33 40 27 Z" fill="#DB2777" opacity="0.3" />
+            <text x="64" y="41" fill="#9D174D" fontFamily={SERIF} fontSize="25" fontWeight="700" letterSpacing="1.8">
+              Mirabelle
+            </text>
+            <text x="65" y="55" fill="#BE185D" fontFamily={SANS} fontSize="6.8" fontWeight="700" letterSpacing="2.4">
+              KOREA · ESSENCE SHEET MASKS
+            </text>
+          </svg>
+        );
+
       default:
         return (
           <svg

@@ -39,6 +39,9 @@ const BRAND_LABEL_MAP: Record<string, string> = {
   Colorbar: 'COLORBAR',
   Chopard: 'CHOPARD',
   'Cetaphil Baby': 'CETAPHIL BABY',
+  'Marc Anthony': 'MARC ANTHONY',
+  'Luxliss Professional': 'LUXLISS',
+  'Matrix Professional': 'MATRIX',
 };
 
 export const ProductArt: React.FC<ProductArtProps> = ({

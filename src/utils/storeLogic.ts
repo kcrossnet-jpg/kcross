@@ -466,3 +466,132 @@ export function generateOrderNumber(): string {
   const num = Math.floor(100000 + Math.random() * 900000);
   return `BF-${num}`;
 }
+
+export function formatOrderDate(isoDate: string): string {
+  if (!isoDate) return 'Date unavailable';
+  const parsed = new Date(isoDate);
+  if (Number.isNaN(parsed.getTime())) return isoDate;
+  return parsed.toLocaleDateString('en-IN', {
+    day: '2-digit',
+    month: 'short',
+    year: 'numeric',
+  });
+}
+
+function findCatalogProductMatch(
+  catalog: Product[],
+  productId?: string,
+  brand?: string,
+  name?: string,
+  combinedTitle?: string
+): Product | undefined {
+  if (productId && productId !== 'cloud-summary' && productId !== 'gift-card') {
+    const byId = catalog.find((p) => p.id === productId);
+    if (byId) return byId;
+  }
+  const cleanBrand = (brand ?? '').trim().toLowerCase();
+  const cleanName = (name ?? '').trim().toLowerCase();
+  if (cleanBrand && cleanName) {
+    const exact = catalog.find(
+      (p) => p.brand.toLowerCase() === cleanBrand && p.name.toLowerCase() === cleanName
+    );
+    if (exact) return exact;
+  }
+  const full = (combinedTitle ?? `${brand ?? ''} ${name ?? ''}`).trim().toLowerCase();
+  if (!full) return undefined;
+  return catalog.find((p) => {
+    const label = `${p.brand} ${p.name}`.toLowerCase();
+    return full === label || full.includes(label) || label.includes(full);
+  });
+}
+
+export function resolveOrderItemsWithCatalog(
+  items: CartItem[],
+  catalog: Product[],
+  itemsSummary?: string,
+  fallbackItemCount = 1
+): CartItem[] {
+  const hasRealItems =
+    items.length > 0 &&
+    !items.every((it) => it.productId === 'cloud-summary');
+
+  if (hasRealItems) {
+    return items.map((item) => {
+      const matched = findCatalogProductMatch(catalog, item.productId, item.brand, item.name);
+      if (!matched) return item;
+      return {
+        ...item,
+        imageUrl: item.imageUrl || matched.imageUrl,
+        visualForm: item.visualForm || matched.visualForm,
+        surfaceTone: item.surfaceTone || matched.surfaceTone,
+        accentTone: item.accentTone || matched.accentTone,
+      };
+    });
+  }
+
+  const summaryText = (itemsSummary || items[0]?.name || '').trim();
+  if (!summaryText) return items;
+
+  const segments = summaryText
+    .split(/\s*;\s*/)
+    .map((s) => s.trim())
+    .filter(Boolean);
+
+  if (segments.length === 0) return items;
+
+  return segments.map((seg, idx): CartItem => {
+    const match = seg.match(/^(.*?)\s*\(([^()]+)\)\s*×\s*(\d+)$/);
+    const titlePart = (match ? match[1] : seg).trim();
+    const variantLabel = (match ? match[2] : fallbackItemCount === 1 ? 'Standard' : `${fallbackItemCount} items`).trim();
+    const qty = match ? Math.max(1, Number(match[3]) || 1) : idx === 0 ? Math.max(1, fallbackItemCount) : 1;
+
+    if (/gift card/i.test(titlePart)) {
+      return {
+        key: `cloud-gift-${idx}`,
+        productId: 'gift-card',
+        brand: 'kcross india store',
+        name: titlePart,
+        variantLabel,
+        price: 0,
+        mrp: null,
+        quantity: qty,
+        visualForm: 'giftcard',
+        surfaceTone: '#FFF3EB',
+        accentTone: '#C2410C',
+        isGiftCard: true,
+      };
+    }
+
+    const matched = findCatalogProductMatch(catalog, undefined, undefined, undefined, titlePart);
+    if (matched) {
+      return {
+        key: `cloud-${matched.id}-${idx}`,
+        productId: matched.id,
+        brand: matched.brand,
+        name: matched.name,
+        variantLabel,
+        price: matched.variants.find((v) => v.label === variantLabel)?.price ?? matched.price,
+        mrp: matched.mrp,
+        quantity: qty,
+        visualForm: matched.visualForm,
+        imageUrl: matched.imageUrl,
+        surfaceTone: matched.surfaceTone,
+        accentTone: matched.accentTone,
+      };
+    }
+
+    return {
+      key: `cloud-summary-${idx}`,
+      productId: 'cloud-summary',
+      brand: 'kcross india store',
+      name: titlePart,
+      variantLabel,
+      price: 0,
+      mrp: null,
+      quantity: qty,
+      visualForm: 'serum',
+      surfaceTone: '#FFF3EB',
+      accentTone: '#C2410C',
+    };
+  });
+}

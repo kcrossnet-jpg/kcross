@@ -157,6 +157,10 @@
           "type": "integer",
           "description": "Total unit quantity in the order."
         },
+        "itemSnapshots": {
+          "type": "array",
+          "description": "Bounded list of product line-item snapshots with thumbnail metadata."
+        },
         "subtotal": {
           "type": "number",
           "description": "Order subtotal in INR."

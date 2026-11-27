@@ -385,6 +385,55 @@ export const BRAND_LOGO_REGISTRY: Record<string, BrandLogoMeta> = {
     surfaceColor: '#F4FAFA',
     monogram: 'MX',
   },
+  ogx: {
+    id: 'ogx',
+    primaryColor: '#1F1C18',
+    accentColor: '#0F766E',
+    surfaceColor: '#F4F9F8',
+    monogram: 'OGX',
+  },
+  '4711': {
+    id: '4711',
+    primaryColor: '#003B73',
+    accentColor: '#C59B3B',
+    surfaceColor: '#F5F8FC',
+    monogram: '4711',
+  },
+  revlon: {
+    id: 'revlon',
+    primaryColor: '#111111',
+    accentColor: '#D61F3C',
+    surfaceColor: '#FCF6F7',
+    monogram: 'RV',
+  },
+  'marc-anthony': {
+    id: 'marc-anthony',
+    primaryColor: '#18181B',
+    accentColor: '#CA8A04',
+    surfaceColor: '#FAF8F2',
+    monogram: 'MA',
+  },
+  mothercare: {
+    id: 'mothercare',
+    primaryColor: '#0284C7',
+    accentColor: '#FB7185',
+    surfaceColor: '#F5FAFE',
+    monogram: 'MC',
+  },
+  'luxliss-professional': {
+    id: 'luxliss-professional',
+    primaryColor: '#2B2118',
+    accentColor: '#A16207',
+    surfaceColor: '#FBF8F2',
+    monogram: 'LX',
+  },
+  mirabelle: {
+    id: 'mirabelle',
+    primaryColor: '#9D174D',
+    accentColor: '#DB2777',
+    surfaceColor: '#FDF6F9',
+    monogram: 'MB',
+  },
 };
 
 export function getBrandLogoMeta(brandId: string): BrandLogoMeta {

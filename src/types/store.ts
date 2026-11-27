@@ -153,6 +153,7 @@ export interface OrderRecord {
   shippingFee: number;
   total: number;
   estimatedDelivery: string;
+  source?: 'cloud' | 'local';
 }
 
 export interface CustomerProfile {

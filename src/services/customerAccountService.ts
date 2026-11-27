@@ -17,12 +17,18 @@ import {
   handleFirestoreError,
   OperationType,
 } from '../firebase';
+import { PRODUCTS } from '../data/catalog';
 import {
+  CartItem,
   CustomerProfile,
   OrderRecord,
   ServiceBooking,
+  VisualForm,
 } from '../types/store';
-import { formatOrderItemsSummary } from '../utils/storeLogic';
+import {
+  formatOrderItemsSummary,
+  resolveOrderItemsWithCatalog,
+} from '../utils/storeLogic';
 
 function sanitizeWishlist(ids: string[]): string[] {
   return Array.from(
@@ -239,6 +245,19 @@ export async function saveOrderToCloud(
         updatedAt: serverTimestamp(),
       });
     }
+    const itemSnapshots = order.items.slice(0, 30).map((item) => ({
+      productId: String(item.productId || 'item').slice(0, 64),
+      brand: String(item.brand || 'kcross india store').slice(0, 80),
+      name: String(item.name || 'Beauty Product').slice(0, 160),
+      variantLabel: String(item.variantLabel || 'Standard').slice(0, 80),
+      quantity: Math.max(1, Math.min(100, Math.round(Number(item.quantity) || 1))),
+      price: Math.max(0, Number(item.price) || 0),
+      ...(item.imageUrl ? { imageUrl: String(item.imageUrl).slice(0, 500) } : {}),
+      visualForm: String(item.visualForm || 'serum').slice(0, 24),
+      surfaceTone: String(item.surfaceTone || '#FFF3EB').slice(0, 24),
+      accentTone: String(item.accentTone || '#C2410C').slice(0, 24),
+    }));
+
     await setDoc(doc(db, 'users', uid, 'orders', orderId), {
       uid,
       orderNumber: orderId,
@@ -251,6 +270,7 @@ export async function saveOrderToCloud(
       pinCode: order.pinCode.trim().slice(0, 6),
       itemsSummary,
       itemCount,
+      itemSnapshots,
       subtotal: Math.max(0, Number(order.subtotal)),
       ...(order.couponCode ? { couponCode: order.couponCode.trim().slice(0, 32) } : {}),
       couponDiscount: Math.max(0, Number(order.couponDiscount)),
@@ -420,6 +440,31 @@ export function subscribeCustomerData(
           const d = docSnap.data();
           const summary = typeof d.itemsSummary === 'string' ? d.itemsSummary : 'Order Items';
           const count = typeof d.itemCount === 'number' ? d.itemCount : 1;
+          const rawSnapshots = Array.isArray(d.itemSnapshots) ? d.itemSnapshots : [];
+          const mappedSnapshots: CartItem[] = rawSnapshots
+            .filter((entry): entry is Record<string, unknown> => Boolean(entry && typeof entry === 'object'))
+            .map((entry, idx) => ({
+              key: `cloud::${docSnap.id}::${idx}`,
+              productId: String(entry.productId || 'cloud-item'),
+              brand: String(entry.brand || 'kcross india store'),
+              name: String(entry.name || summary),
+              variantLabel: String(entry.variantLabel || 'Standard'),
+              price: Number(entry.price || 0),
+              mrp: null,
+              quantity: Math.max(1, Number(entry.quantity || 1)),
+              visualForm: (typeof entry.visualForm === 'string' ? entry.visualForm : 'serum') as VisualForm,
+              imageUrl: typeof entry.imageUrl === 'string' && entry.imageUrl ? entry.imageUrl : undefined,
+              surfaceTone: typeof entry.surfaceTone === 'string' && entry.surfaceTone ? entry.surfaceTone : '#FFF3EB',
+              accentTone: typeof entry.accentTone === 'string' && entry.accentTone ? entry.accentTone : '#C2410C',
+            }));
+
+          const resolvedItems = resolveOrderItemsWithCatalog(
+            mappedSnapshots,
+            PRODUCTS,
+            summary,
+            count
+          );
+
           return {
             orderNumber: String(d.orderNumber || docSnap.id),
             placedAt: String(d.placedAt || new Date().toISOString()),
@@ -430,21 +475,7 @@ export function subscribeCustomerData(
             address: String(d.address || ''),
             city: String(d.city || ''),
             pinCode: String(d.pinCode || ''),
-            items: [
-              {
-                key: `cloud::${docSnap.id}`,
-                productId: 'cloud-summary',
-                brand: 'kcross india store',
-                name: summary,
-                variantLabel: `${count} item${count === 1 ? '' : 's'}`,
-                price: Number(d.subtotal || d.total || 0),
-                mrp: null,
-                quantity: 1,
-                visualForm: 'serum',
-                surfaceTone: '#FFF3EB',
-                accentTone: '#C2410C',
-              },
-            ],
+            items: resolvedItems,
             subtotal: Number(d.subtotal || 0),
             couponCode: typeof d.couponCode === 'string' ? d.couponCode : null,
             couponDiscount: Number(d.couponDiscount || 0),
@@ -453,6 +484,7 @@ export function subscribeCustomerData(
             estimatedDelivery: String(
               d.estimatedDelivery || 'Dispatching within 24 hours · 2–4 working days'
             ),
+            source: 'cloud',
           };
         })
         .sort((a, b) => b.placedAt.localeCompare(a.placedAt));

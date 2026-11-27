@@ -23,13 +23,13 @@ import {
   ServiceBooking,
 } from '../types/store';
 import {
-  formatINR,
   validateCustomerProfileForm,
   validateEmail,
   validateEmailAuthForm,
   validateOtpCodeInput,
   validatePhoneNumberInput,
 } from '../utils/storeLogic';
+import { OrderHistoryList } from './OrderHistoryList';
 import { PWAInstallButton } from './MobileAppInstall';
 
 const COUNTRY_CODES = [
@@ -1037,64 +1037,13 @@ export const CustomerAuthView: React.FC<CustomerAuthViewProps> = ({
           </form>
         </div>
 
-        {/* Orders & Studio Appointments */}
+        {/* Order History & Studio Appointments */}
         <div className="lg:col-span-7 space-y-6">
-          <div className="rounded-2xl border border-[#EAE1D8] bg-white p-5 sm:p-6 space-y-4">
-            <div className="flex flex-wrap items-center justify-between gap-2">
-              <h2 className="font-display text-2xl font-medium text-[#1C1613]">Recent Orders</h2>
-              <button
-                type="button"
-                onClick={() => onNavigateView('catalog')}
-                className="text-xs font-semibold text-[#C2410C] hover:underline"
-              >
-                Shop Catalog →
-              </button>
-            </div>
-
-            {orders.length === 0 ? (
-              <p className="text-sm text-[#6E6058] py-4">
-                No orders yet. Add skincare, haircare, or fragrances to your bag to place your
-                first order.
-              </p>
-            ) : (
-              <div className="space-y-3">
-                {orders.slice(0, 6).map((ord) => (
-                  <div
-                    key={ord.orderNumber}
-                    className="rounded-xl border border-[#EAE1D8] bg-[#FCF9F5] p-4 flex flex-wrap items-center justify-between gap-3"
-                  >
-                    <div className="min-w-0">
-                      <div className="flex items-center gap-2 text-xs text-[#6E6058]">
-                        <span className="font-mono-num font-bold text-[#1C1613]">
-                          {ord.orderNumber}
-                        </span>
-                        <span aria-hidden="true">·</span>
-                        <span className="font-semibold text-[#C2410C]">{ord.status}</span>
-                        <span aria-hidden="true">·</span>
-                        <span>{ord.paymentMethod}</span>
-                      </div>
-                      <p className="mt-1 text-xs text-[#574B44] line-clamp-1">
-                        {ord.items.map((it) => it.name).join(', ')}
-                      </p>
-                    </div>
-
-                    <div className="flex items-center gap-3 shrink-0">
-                      <span className="text-sm font-bold text-[#1C1613] tabular-nums">
-                        {formatINR(ord.total)}
-                      </span>
-                      <button
-                        type="button"
-                        onClick={() => onTrackOrder(ord.orderNumber)}
-                        className="rounded-lg border border-[#1C1613] px-3 py-1.5 text-xs font-semibold text-[#1C1613] hover:bg-[#1C1613] hover:text-white transition-colors"
-                      >
-                        Track
-                      </button>
-                    </div>
-                  </div>
-                ))}
-              </div>
-            )}
-          </div>
+          <OrderHistoryList
+            orders={orders}
+            onBrowseCatalog={() => onNavigateView('catalog')}
+            onTrackOrder={onTrackOrder}
+          />
 
           <div className="rounded-2xl border border-[#EAE1D8] bg-white p-5 sm:p-6 space-y-4">
             <div className="flex flex-wrap items-center justify-between gap-2">

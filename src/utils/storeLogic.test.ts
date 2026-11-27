@@ -397,7 +397,7 @@ test('every brand on Brands page and every product brand has a registered logo s
   const { BRANDS, PRODUCTS } = await import('../data/catalog');
   const { BRAND_LOGO_REGISTRY, getBrandLogoMeta } = await import('./brandLogos');
 
-  assert.equal(BRANDS.length, 54);
+  assert.equal(BRANDS.length, 61);
   for (const brand of BRANDS) {
     assert.ok(
       BRAND_LOGO_REGISTRY[brand.id],
@@ -497,8 +497,8 @@ test('all 15 + 50 imported fragrance products from CSV exist in Fragrance depart
     'Gift Sets',
   ]);
   const fragranceProducts = filterProducts(PRODUCTS, { category: 'fragrance' });
-  assert.equal(PRODUCTS.length, 413);
-  assert.equal(fragranceProducts.length, 123);
+  assert.equal(PRODUCTS.length, 574);
+  assert.equal(fragranceProducts.length, 131);
 
   for (const handle of [...batch1Handles, ...batch2Handles]) {
     const product = PRODUCTS.find((p) => p.slug === handle);
@@ -713,8 +713,9 @@ test('all 40 new products across Olaplex, Neutrogena, and Matrix Professional im
   assert.ok(neutrogenaAll.every((p) => Boolean(p.imageUrl?.startsWith('https://'))));
 
   const matrixAll = filterProducts(PRODUCTS, { category: 'all', brand: 'Matrix Professional' });
-  assert.equal(matrixAll.length, 9);
-  assert.ok(matrixAll.every((p) => p.category === 'hair' && p.subCategory === 'Colour & Beard'));
+  assert.equal(matrixAll.length, 28);
+  assert.ok(matrixAll.every((p) => p.category === 'hair'));
+  assert.equal(matrixAll.filter((p) => p.subCategory === 'Colour & Beard').length, 9);
   assert.ok(matrixAll.every((p) => Boolean(p.imageUrl?.startsWith('https://'))));
   const soColorTubes = matrixAll.filter((p) => p.slug.startsWith('matrix-socolor-'));
   assert.equal(soColorTubes.length, 6);
@@ -782,3 +783,115 @@ test('all 7 departments have mapped image assets on disk', async () => {
     );
   }
 });
+
+test('formatOrderDate and resolveOrderItemsWithCatalog resolve cloud summaries and product thumbnails', async () => {
+  const { formatOrderDate, resolveOrderItemsWithCatalog } = await import('./storeLogic');
+
+  assert.match(formatOrderDate('2026-11-11T14:20:00Z'), /11 Nov 2026/);
+  assert.equal(formatOrderDate(''), 'Date unavailable');
+
+  // Enriches existing items that lack imageUrl from PRODUCTS
+  const enrichedSeeded = resolveOrderItemsWithCatalog(SEEDED_ORDERS[0].items, PRODUCTS);
+  assert.equal(enrichedSeeded.length, 2);
+  assert.ok(enrichedSeeded[0].imageUrl?.startsWith('http') || enrichedSeeded[0].imageUrl?.startsWith('/'));
+
+  // Reconstructs line items + thumbnails from legacy cloud itemsSummary string
+  const reconstructed = resolveOrderItemsWithCatalog(
+    [],
+    PRODUCTS,
+    'OLAPLEX No. 4 Bond Maintenance Shampoo (250 ml Standard) × 2; Davidoff Cool Water Eau de Toilette (200 ml) × 1',
+    3
+  );
+  assert.equal(reconstructed.length, 2);
+  assert.equal(reconstructed[0].brand, 'OLAPLEX');
+  assert.equal(reconstructed[0].quantity, 2);
+  assert.ok(reconstructed[0].imageUrl);
+  assert.equal(reconstructed[1].brand, 'Davidoff');
+  assert.equal(reconstructed[1].visualForm, 'perfume');
+});
+
+test('all 65 new products + Aveeno enrichments across OGX, Aveeno, 4711, Revlon, Marc Anthony, and Mothercare import cleanly', () => {
+  const ogxItems = filterProducts(PRODUCTS, { category: 'all', brand: 'OGX' });
+  assert.equal(ogxItems.length, 15);
+  assert.ok(ogxItems.every((p) => p.category === 'hair' && p.subCategory === 'Shampoo & Bond Care'));
+  assert.ok(ogxItems.every((p) => Boolean(p.imageUrl?.startsWith('https://'))));
+
+  const aveenoBatchHandles = [
+    'a0004-01-01-200ml',
+    'a0004-02-01-354ml',
+    'a0004-02-02-71ml',
+    'a0004-02-02-354ml',
+    'a0004-03-01-354ml',
+    'a0004-03-02-71ml',
+    'a0004-03-02-354ml',
+    'a0004-04-01-354ml',
+    'a0004-04-02-354ml',
+  ];
+  for (const slug of aveenoBatchHandles) {
+    const item = PRODUCTS.find((p) => p.slug === slug);
+    assert.ok(item, `Missing Aveeno CSV item ${slug}`);
+    assert.equal(item.brand, 'Aveeno');
+    assert.equal(item.category, 'bath-body');
+    assert.ok(item.imageUrl?.startsWith('https://'), `Missing live imageUrl on ${slug}`);
+  }
+
+  const items4711 = filterProducts(PRODUCTS, { category: 'all', brand: '4711' });
+  assert.equal(items4711.length, 9);
+  assert.equal(filterProducts(PRODUCTS, { category: 'fragrance', brand: '4711' }).length, 8);
+  assert.equal(filterProducts(PRODUCTS, { category: 'bath-body', brand: '4711' }).length, 1);
+  assert.ok(items4711.every((p) => Boolean(p.imageUrl?.startsWith('https://'))));
+  assert.ok(items4711.every((p) => !/Beautiful/i.test(p.description)));
+
+  const revlonItems = filterProducts(PRODUCTS, { category: 'hair', brand: 'Revlon' });
+  assert.equal(revlonItems.length, 16);
+  assert.ok(revlonItems.every((p) => p.subCategory === 'Colour & Beard'));
+  assert.ok(revlonItems.every((p) => Boolean(p.variants[0]?.swatchHex)));
+  assert.ok(revlonItems.every((p) => Boolean(p.imageUrl?.startsWith('https://'))));
+
+  const marcItems = filterProducts(PRODUCTS, { category: 'hair', brand: 'Marc Anthony' });
+  assert.equal(marcItems.length, 17);
+  assert.ok(PRODUCTS.find((p) => p.slug === 'm0008-01-01')?.imageUrl?.includes('images-static.nykaa.com'));
+  assert.ok(PRODUCTS.find((p) => p.slug === 'm0008-01-02')?.imageUrl?.includes('images-static.nykaa.com'));
+  assert.equal(PRODUCTS.find((p) => p.slug === 'm0008-02-01')?.imageUrl, undefined);
+  assert.equal(PRODUCTS.find((p) => p.slug === 'm0008-02-02')?.imageUrl, undefined);
+  assert.equal(
+    PRODUCTS.find((p) => p.slug === 'm0008-01-04')?.name,
+    'Strictly Curls Curl Envy Cream (177 ml)'
+  );
+
+  const mcItems = filterProducts(PRODUCTS, { category: 'mom-baby', brand: 'Mothercare' });
+  assert.equal(mcItems.length, 7);
+  assert.ok(!mcItems.some((p) => p.imageUrl?.includes('netmeds.com')));
+});
+
+test('all 96 products across Matrix Biolage/Opti.Care, Schwarzkopf Igora Royal, Luxliss Professional, and Mirabelle import cleanly', () => {
+  const matrixCare = filterProducts(PRODUCTS, { category: 'hair', brand: 'Matrix Professional' }).filter(
+    (p) => p.slug.startsWith('matrix_biolage_') || p.slug.startsWith('matrix_opti_care_')
+  );
+  assert.equal(matrixCare.length, 19);
+  assert.ok(matrixCare.every((p) => Boolean(p.imageUrl?.startsWith('https://cdn.shopify.com/'))));
+  assert.equal(matrixCare.filter((p) => p.subCategory === 'Shampoo & Bond Care').length, 12);
+  assert.equal(matrixCare.filter((p) => p.subCategory === 'Masks & Treatments').length, 5);
+  assert.equal(matrixCare.filter((p) => p.subCategory === 'Styling').length, 2);
+
+  const igoraItems = filterProducts(PRODUCTS, { category: 'hair', brand: 'Schwarzkopf Professional' }).filter((p) =>
+    p.slug.startsWith('s0001_0002_')
+  );
+  assert.equal(igoraItems.length, 51);
+  assert.ok(igoraItems.every((p) => p.subCategory === 'Colour & Beard'));
+  assert.ok(igoraItems.every((p) => Boolean(p.variants[0]?.swatchHex)));
+  assert.ok(igoraItems.every((p) => Boolean(p.imageUrl?.startsWith('https://cdn.shopify.com/'))));
+
+  const luxlissItems = filterProducts(PRODUCTS, { category: 'hair', brand: 'Luxliss Professional' });
+  assert.equal(luxlissItems.length, 2);
+  assert.ok(luxlissItems.every((p) => p.subCategory === 'Shampoo & Bond Care'));
+  assert.ok(luxlissItems.every((p) => Boolean(p.imageUrl?.startsWith('https://cdn.shopify.com/'))));
+  assert.equal(PRODUCTS.find((p) => p.slug === 'luxliss-keratin-con-200ml')?.variants[0]?.label, '200 ml');
+
+  const mirabelleItems = filterProducts(PRODUCTS, { category: 'skin', brand: 'Mirabelle' });
+  assert.equal(mirabelleItems.length, 24);
+  assert.ok(mirabelleItems.every((p) => p.subCategory === 'Serums & Essence'));
+  assert.ok(mirabelleItems.every((p) => p.imageUrl === undefined));
+  assert.ok(mirabelleItems.every((p) => !/Beautiful|mybeautiful|<[^>]+>|\uFFFD/i.test(p.description)));
+});
+

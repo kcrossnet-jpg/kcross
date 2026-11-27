@@ -63,7 +63,7 @@ service cloud.firestore {
         ]) &&
         data.keys().hasOnly([
           'uid', 'orderNumber', 'status', 'paymentMethod', 'customerName', 'email',
-          'address', 'city', 'pinCode', 'itemsSummary', 'itemCount', 'subtotal',
+          'address', 'city', 'pinCode', 'itemsSummary', 'itemCount', 'itemSnapshots', 'subtotal',
           'couponCode', 'couponDiscount', 'shippingFee', 'total', 'estimatedDelivery', 'placedAt', 'createdAt'
         ]) &&
         data.uid is string && data.uid == userId && data.uid.size() >= 1 && data.uid.size() <= 128 &&
@@ -78,6 +78,25 @@ service cloud.firestore {
         data.pinCode is string && data.pinCode.size() == 6 && data.pinCode.matches('^[1-9][0-9]{5}$') &&
         data.itemsSummary is string && data.itemsSummary.size() >= 1 && data.itemsSummary.size() <= 600 &&
         data.itemCount is int && data.itemCount >= 1 && data.itemCount <= 100 &&
+        (!('itemSnapshots' in data) || (
+          data.itemSnapshots is list &&
+          data.itemSnapshots.size() <= 30 &&
+          (data.itemSnapshots.size() == 0 || (
+            data.itemSnapshots[0] is map &&
+            data.itemSnapshots[0].keys().hasAll(['productId', 'brand', 'name', 'variantLabel', 'quantity', 'price', 'visualForm', 'surfaceTone', 'accentTone']) &&
+            data.itemSnapshots[0].keys().hasOnly(['productId', 'brand', 'name', 'variantLabel', 'quantity', 'price', 'imageUrl', 'visualForm', 'surfaceTone', 'accentTone']) &&
+            data.itemSnapshots[0].productId is string && data.itemSnapshots[0].productId.size() <= 64 &&
+            data.itemSnapshots[0].brand is string && data.itemSnapshots[0].brand.size() <= 80 &&
+            data.itemSnapshots[0].name is string && data.itemSnapshots[0].name.size() >= 1 && data.itemSnapshots[0].name.size() <= 160 &&
+            data.itemSnapshots[0].variantLabel is string && data.itemSnapshots[0].variantLabel.size() <= 80 &&
+            data.itemSnapshots[0].quantity is int && data.itemSnapshots[0].quantity >= 1 && data.itemSnapshots[0].quantity <= 100 &&
+            data.itemSnapshots[0].price is number && data.itemSnapshots[0].price >= 0 &&
+            (!('imageUrl' in data.itemSnapshots[0]) || (data.itemSnapshots[0].imageUrl is string && data.itemSnapshots[0].imageUrl.size() <= 500)) &&
+            data.itemSnapshots[0].visualForm is string && data.itemSnapshots[0].visualForm.size() <= 24 &&
+            data.itemSnapshots[0].surfaceTone is string && data.itemSnapshots[0].surfaceTone.size() <= 24 &&
+            data.itemSnapshots[0].accentTone is string && data.itemSnapshots[0].accentTone.size() <= 24
+          ))
+        )) &&
         data.subtotal is number && data.subtotal >= 0 &&
         (!('couponCode' in data) || (data.couponCode is string && data.couponCode.size() <= 32)) &&
         data.couponDiscount is number && data.couponDiscount >= 0 &&
