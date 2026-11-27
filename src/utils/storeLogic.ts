@@ -403,6 +403,32 @@ export function validateCheckoutForm(
   return errors;
 }
 
+export function canPlaceOrder(input: {
+  authReady: boolean;
+  isAuthenticated: boolean;
+  itemCount: number;
+}): { allowed: boolean; reason: string | null } {
+  if (!input.authReady) {
+    return {
+      allowed: false,
+      reason: 'Checking your customer session. Please wait a moment before ordering.',
+    };
+  }
+  if (!input.isAuthenticated) {
+    return {
+      allowed: false,
+      reason: 'Please sign in to your customer account before placing an order.',
+    };
+  }
+  if (input.itemCount <= 0) {
+    return {
+      allowed: false,
+      reason: 'Your shopping bag is empty.',
+    };
+  }
+  return { allowed: true, reason: null };
+}
+
 export function validateBookingForm(
   form: BookingFormInput & { notes?: string },
   minDate = getLocalIsoDate(0)

@@ -75,6 +75,7 @@ interface CustomerAuthViewProps {
   onNavigateView: (view: ActiveView) => void;
   onTrackOrder: (orderNumber: string) => void;
   onDeleteBooking?: (bookingId: string) => void;
+  requireLoginForOrder?: boolean;
 }
 
 export const CustomerAuthView: React.FC<CustomerAuthViewProps> = ({
@@ -100,6 +101,7 @@ export const CustomerAuthView: React.FC<CustomerAuthViewProps> = ({
   onNavigateView,
   onTrackOrder,
   onDeleteBooking,
+  requireLoginForOrder = false,
 }) => {
   // Primary sign-in method tab ('mobile' or 'email')
   const [authMethod, setAuthMethod] = useState<'mobile' | 'email'>('mobile');
@@ -353,6 +355,15 @@ export const CustomerAuthView: React.FC<CustomerAuthViewProps> = ({
                   <span>Email ID</span>
                 </button>
               </div>
+
+              {requireLoginForOrder && (
+                <div
+                  role="status"
+                  className="mt-4 rounded-xl border border-[#F3D8C7] bg-[#FFF8F3] p-3.5 text-xs text-[#7C2D12]"
+                >
+                  Please sign in to place your order. Your shopping bag items are saved and will open for checkout right after you sign in.
+                </div>
+              )}
 
               {authError && (
                 <div
@@ -703,8 +714,7 @@ export const CustomerAuthView: React.FC<CustomerAuthViewProps> = ({
 
             <div className="mt-7 pt-5 border-t border-[#F3ECE4] space-y-3">
               <p className="text-xs text-[#6E6058]">
-                Prefer guest shopping? You can browse, checkout, or check an existing order ID
-                anytime without signing in.
+                Browsing the store is open to everyone — customer login is required before placing any order.
               </p>
               <div className="flex flex-wrap items-center gap-4 text-xs font-semibold">
                 <button
@@ -712,7 +722,7 @@ export const CustomerAuthView: React.FC<CustomerAuthViewProps> = ({
                   onClick={() => onNavigateView('track-order')}
                   className="inline-flex items-center gap-1 text-[#C2410C] hover:underline"
                 >
-                  <span>Track Guest Order</span>
+                  <span>Track Order</span>
                   <ArrowRight className="h-3.5 w-3.5" aria-hidden="true" />
                 </button>
                 <button

@@ -4,6 +4,7 @@ import { PRODUCTS, SEEDED_ORDERS } from '../data/catalog';
 import { mapEnvToRawFirebaseConfig, resolveFirebaseConfig } from './firebaseConfig';
 import {
   calculateCartTotals,
+  canPlaceOrder,
   filterProducts,
   formatINR,
   formatOrderItemsSummary,
@@ -895,3 +896,20 @@ test('all 96 products across Matrix Biolage/Opti.Care, Schwarzkopf Igora Royal, 
   assert.ok(mirabelleItems.every((p) => !/Beautiful|mybeautiful|<[^>]+>|\uFFFD/i.test(p.description)));
 });
 
+test('canPlaceOrder blocks checkout and orders without an authenticated customer session', () => {
+  const checking = canPlaceOrder({ authReady: false, isAuthenticated: false, itemCount: 2 });
+  assert.equal(checking.allowed, false);
+  assert.ok(checking.reason?.includes('session'));
+
+  const loggedOut = canPlaceOrder({ authReady: true, isAuthenticated: false, itemCount: 2 });
+  assert.equal(loggedOut.allowed, false);
+  assert.ok(loggedOut.reason?.toLowerCase().includes('sign in'));
+
+  const emptyBag = canPlaceOrder({ authReady: true, isAuthenticated: true, itemCount: 0 });
+  assert.equal(emptyBag.allowed, false);
+  assert.ok(emptyBag.reason?.toLowerCase().includes('empty'));
+
+  const loggedIn = canPlaceOrder({ authReady: true, isAuthenticated: true, itemCount: 1 });
+  assert.equal(loggedIn.allowed, true);
+  assert.equal(loggedIn.reason, null);
+});

@@ -33,6 +33,7 @@ import {
 } from './types/store';
 import {
   calculateCartTotals,
+  canPlaceOrder,
   mapFirebaseAuthError,
   normalizePhoneNumberWithCountry,
   validateOtpCodeInput,
@@ -107,6 +108,7 @@ export default function App() {
   );
 
   const [isBagOpen, setIsBagOpen] = useState(false);
+  const [pendingOrderLogin, setPendingOrderLogin] = useState(false);
   const [isMobileMenuOpen, setIsMobileMenuOpen] = useState(false);
   const [selectedProduct, setSelectedProduct] = useState<Product | null>(null);
   const [trackOrderSeed, setTrackOrderSeed] = useState<string>('');
@@ -207,6 +209,15 @@ export default function App() {
       if (unsubData) unsubData();
     };
   }, [authReady, authUser, authRevision]);
+
+  useEffect(() => {
+    if (authReady && authUser && pendingOrderLogin) {
+      setPendingOrderLogin(false);
+      if (cart.length > 0) {
+        setIsBagOpen(true);
+      }
+    }
+  }, [authReady, authUser, pendingOrderLogin, cart.length]);
 
   useEffect(() => {
     try {
@@ -358,18 +369,35 @@ export default function App() {
     }
   };
 
-  const handlePlaceOrder = (order: OrderRecord) => {
+  const handleRequireLoginForOrder = () => {
+    setPendingOrderLogin(true);
+    setIsBagOpen(false);
+    notify('Please sign in to place your order');
+    navigate('login');
+  };
+
+  const handlePlaceOrder = (order: OrderRecord): boolean => {
+    const orderGate = canPlaceOrder({
+      authReady,
+      isAuthenticated: Boolean(authUser),
+      itemCount: order.items.length,
+    });
+    if (!orderGate.allowed || !authUser) {
+      handleRequireLoginForOrder();
+      return false;
+    }
+
     setOrders((prev) => [order, ...prev]);
     setCart([]);
     setAppliedCoupon(null);
+    setPendingOrderLogin(false);
     notify(`Order ${order.orderNumber} confirmed`);
-    if (authReady && authUser) {
-      void saveOrderToCloud(authUser.uid, order).catch((err) => {
-        if (err instanceof Error && err.message.includes('Quota exceeded')) {
-          notify('Saved locally. Daily cloud database quota reached.');
-        }
-      });
-    }
+    void saveOrderToCloud(authUser.uid, order).catch((err) => {
+      if (err instanceof Error && err.message.includes('Quota exceeded')) {
+        notify('Saved locally. Daily cloud database quota reached.');
+      }
+    });
+    return true;
   };
 
   const handleCreateBooking = (booking: ServiceBooking) => {
@@ -1001,6 +1029,7 @@ export default function App() {
               navigate('track-order');
             }}
             onDeleteBooking={handleDeleteBooking}
+            requireLoginForOrder={pendingOrderLogin}
           />
         )}
 
@@ -1154,8 +1183,11 @@ export default function App() {
         isOpen={isBagOpen}
         items={cart}
         appliedCoupon={appliedCoupon}
+        authReady={authReady}
+        isAuthenticated={Boolean(authUser)}
         defaultCustomer={customerPrefill}
         onClose={() => setIsBagOpen(false)}
+        onRequireLogin={handleRequireLoginForOrder}
         onUpdateQuantity={handleUpdateQuantity}
         onRemoveItem={handleRemoveItem}
         onApplyCoupon={setAppliedCoupon}
