@@ -27,15 +27,20 @@ import {
   CartItem,
   CategoryId,
   CustomerProfile,
+  OrderEmailNotification,
   OrderRecord,
+  OrderStatusEvent,
+  PendingCheckoutDraft,
   Product,
   ServiceBooking,
 } from './types/store';
 import {
   calculateCartTotals,
   canPlaceOrder,
+  getOrderStageLabel,
   mapFirebaseAuthError,
   normalizePhoneNumberWithCountry,
+  ORDER_TIMELINE_STEPS,
   validateOtpCodeInput,
 } from './utils/storeLogic';
 import {
@@ -47,6 +52,7 @@ import {
   subscribeCustomerData,
   syncWishlistToCloud,
 } from './services/customerAccountService';
+import { dispatchOrderStatusEmail } from './services/orderNotificationService';
 import { BagDrawer } from './components/BagDrawer';
 import { BrandsView } from './components/BrandsView';
 import { CatalogView } from './components/CatalogView';
@@ -65,6 +71,7 @@ import {
   OfflineIndicator,
   PWAInstallButton,
 } from './components/MobileAppInstall';
+import { PaymentGatewayView } from './components/PaymentGatewayView';
 import { ProductDetailModal } from './components/ProductDetailModal';
 import { ServicesView } from './components/ServicesView';
 import { SocialMediaLinks } from './components/SocialMediaLinks';
@@ -108,6 +115,29 @@ export default function App() {
   );
 
   const [isBagOpen, setIsBagOpen] = useState(false);
+  const [bagInitialStep, setBagInitialStep] = useState<'bag' | 'checkout'>('bag');
+  const [pendingCheckoutDraft, setPendingCheckoutDraft] = useState<PendingCheckoutDraft | null>(
+    null
+  );
+  const [orderOverrides, setOrderOverrides] = useState<
+    Record<
+      string,
+      Partial<
+        Pick<
+          OrderRecord,
+          | 'status'
+          | 'paymentRef'
+          | 'paymentLabel'
+          | 'razorpayOrderId'
+          | 'razorpayPaymentId'
+          | 'statusHistory'
+          | 'emailNotifications'
+        >
+      >
+    >
+  >(() => loadStored('bf_order_meta', {}));
+  const [latestPaymentNotification, setLatestPaymentNotification] =
+    useState<OrderEmailNotification | null>(null);
   const [pendingOrderLogin, setPendingOrderLogin] = useState(false);
   const [isMobileMenuOpen, setIsMobileMenuOpen] = useState(false);
   const [selectedProduct, setSelectedProduct] = useState<Product | null>(null);
@@ -224,12 +254,13 @@ export default function App() {
       localStorage.setItem('bf_cart', JSON.stringify(cart));
       localStorage.setItem('bf_wishlist', JSON.stringify(wishlistIds));
       localStorage.setItem('bf_orders', JSON.stringify(orders));
+      localStorage.setItem('bf_order_meta', JSON.stringify(orderOverrides));
       localStorage.setItem('bf_bookings', JSON.stringify(bookings));
       localStorage.setItem('bf_coupon', JSON.stringify(appliedCoupon));
     } catch {
       // Ignore storage quota issues
     }
-  }, [cart, wishlistIds, orders, bookings, appliedCoupon]);
+  }, [cart, wishlistIds, orders, orderOverrides, bookings, appliedCoupon]);
 
   const notify = (msg: string) => {
     setToast(msg);
@@ -376,6 +407,69 @@ export default function App() {
     navigate('login');
   };
 
+  const appendOrderNotificationMeta = (
+    orderNumber: string,
+    notif: OrderEmailNotification,
+    nextStatus?: OrderRecord['status'],
+    newEvent?: OrderStatusEvent
+  ) => {
+    setOrderOverrides((prev) => {
+      const existingMeta = prev[orderNumber] || {};
+      const nextHistory = newEvent
+        ? [
+            ...(existingMeta.statusHistory || []).filter((ev) => ev.status !== newEvent.status),
+            newEvent,
+          ]
+        : existingMeta.statusHistory;
+      const nextNotifs = [notif, ...(existingMeta.emailNotifications || [])].slice(0, 12);
+      return {
+        ...prev,
+        [orderNumber]: {
+          ...existingMeta,
+          ...(nextStatus ? { status: nextStatus } : {}),
+          ...(nextHistory ? { statusHistory: nextHistory } : {}),
+          emailNotifications: nextNotifs,
+        },
+      };
+    });
+
+    setOrders((prev) =>
+      prev.map((o) =>
+        o.orderNumber === orderNumber
+          ? {
+              ...o,
+              ...(nextStatus ? { status: nextStatus } : {}),
+              ...(newEvent
+                ? {
+                    statusHistory: [
+                      ...(o.statusHistory || []).filter((ev) => ev.status !== newEvent.status),
+                      newEvent,
+                    ],
+                  }
+                : {}),
+              emailNotifications: [notif, ...(o.emailNotifications || [])].slice(0, 12),
+            }
+          : o
+      )
+    );
+  };
+
+  const handleProceedToPayment = (draft: PendingCheckoutDraft) => {
+    const orderGate = canPlaceOrder({
+      authReady,
+      isAuthenticated: Boolean(authUser),
+      itemCount: cart.length,
+    });
+    if (!orderGate.allowed) {
+      handleRequireLoginForOrder();
+      return;
+    }
+    setPendingCheckoutDraft(draft);
+    setBagInitialStep('bag');
+    setIsBagOpen(false);
+    navigate('payment');
+  };
+
   const handlePlaceOrder = (order: OrderRecord): boolean => {
     const orderGate = canPlaceOrder({
       authReady,
@@ -388,16 +482,73 @@ export default function App() {
     }
 
     setOrders((prev) => [order, ...prev]);
+    setOrderOverrides((prev) => ({
+      ...prev,
+      [order.orderNumber]: {
+        status: order.status,
+        paymentRef: order.paymentRef,
+        paymentLabel: order.paymentLabel,
+        razorpayOrderId: order.razorpayOrderId,
+        razorpayPaymentId: order.razorpayPaymentId,
+        statusHistory: order.statusHistory,
+        emailNotifications: order.emailNotifications,
+      },
+    }));
     setCart([]);
     setAppliedCoupon(null);
     setPendingOrderLogin(false);
-    notify(`Order ${order.orderNumber} confirmed`);
+    notify(`Order ${order.orderNumber} placed`);
+
     void saveOrderToCloud(authUser.uid, order).catch((err) => {
       if (err instanceof Error && err.message.includes('Quota exceeded')) {
         notify('Saved locally. Daily cloud database quota reached.');
       }
     });
+
+    void dispatchOrderStatusEmail(order, order.status).then((notif) => {
+      setLatestPaymentNotification(notif);
+      appendOrderNotificationMeta(order.orderNumber, notif);
+    });
     return true;
+  };
+
+  const handleAdvanceOrderStatus = async (
+    order: OrderRecord,
+    nextStatus: OrderRecord['status']
+  ): Promise<OrderEmailNotification | null> => {
+    const stepMeta = ORDER_TIMELINE_STEPS.find((s) => s.status === nextStatus);
+    const nowIso = new Date().toISOString();
+    const newEvent: OrderStatusEvent | undefined = stepMeta
+      ? {
+          status: stepMeta.status,
+          stage: stepMeta.stage,
+          timestamp: nowIso,
+          title: stepMeta.title,
+          description: stepMeta.description,
+        }
+      : undefined;
+
+    const updatedOrder: OrderRecord = {
+      ...order,
+      status: nextStatus,
+      statusHistory: newEvent
+        ? [...(order.statusHistory || []).filter((ev) => ev.status !== nextStatus), newEvent]
+        : order.statusHistory,
+    };
+
+    const notif = await dispatchOrderStatusEmail(updatedOrder, nextStatus);
+    appendOrderNotificationMeta(order.orderNumber, notif, nextStatus, newEvent);
+    notify(`Order ${order.orderNumber} → ${getOrderStageLabel(nextStatus)} · Email sent`);
+    return notif;
+  };
+
+  const handleTriggerStatusEmail = async (
+    order: OrderRecord
+  ): Promise<OrderEmailNotification | null> => {
+    const notif = await dispatchOrderStatusEmail(order, order.status);
+    appendOrderNotificationMeta(order.orderNumber, notif);
+    notify(`Status email sent to ${notif.recipientEmail}`);
+    return notif;
   };
 
   const handleCreateBooking = (booking: ServiceBooking) => {
@@ -675,8 +826,25 @@ export default function App() {
     for (const o of orders) {
       if (!map.has(o.orderNumber)) map.set(o.orderNumber, o);
     }
-    return Array.from(map.values()).sort((a, b) => b.placedAt.localeCompare(a.placedAt));
-  }, [cloudOrders, orders]);
+    return Array.from(map.values())
+      .map((o) => {
+        const override = orderOverrides[o.orderNumber];
+        if (!override) return o;
+        return {
+          ...o,
+          ...(override.status ? { status: override.status } : {}),
+          ...(override.paymentRef ? { paymentRef: override.paymentRef } : {}),
+          ...(override.paymentLabel ? { paymentLabel: override.paymentLabel } : {}),
+          ...(override.razorpayOrderId ? { razorpayOrderId: override.razorpayOrderId } : {}),
+          ...(override.razorpayPaymentId ? { razorpayPaymentId: override.razorpayPaymentId } : {}),
+          ...(override.statusHistory ? { statusHistory: override.statusHistory } : {}),
+          ...(override.emailNotifications
+            ? { emailNotifications: override.emailNotifications }
+            : {}),
+        };
+      })
+      .sort((a, b) => b.placedAt.localeCompare(a.placedAt));
+  }, [cloudOrders, orders, orderOverrides]);
 
   const mergedBookings = useMemo(() => {
     const map = new Map<string, ServiceBooking>();
@@ -806,7 +974,10 @@ export default function App() {
 
             <button
               type="button"
-              onClick={() => setIsBagOpen(true)}
+              onClick={() => {
+                setBagInitialStep('bag');
+                setIsBagOpen(true);
+              }}
               aria-label={`Open shopping bag (${totals.itemCount} items)`}
               className="inline-flex items-center gap-1 sm:gap-2 rounded-lg bg-[#1C1613] px-2.5 sm:px-4 py-1.5 sm:py-2 text-[11px] sm:text-xs font-semibold text-white whitespace-nowrap shrink-0 transition-colors hover:bg-[#332924]"
             >
@@ -998,8 +1169,35 @@ export default function App() {
           />
         )}
 
+        {view === 'payment' && (
+          <PaymentGatewayView
+            items={cart}
+            appliedCoupon={appliedCoupon}
+            authReady={authReady}
+            isAuthenticated={Boolean(authUser)}
+            draft={pendingCheckoutDraft}
+            latestNotification={latestPaymentNotification}
+            onEditDelivery={() => {
+              setBagInitialStep('checkout');
+              setIsBagOpen(true);
+            }}
+            onRequireLogin={handleRequireLoginForOrder}
+            onPlaceOrder={handlePlaceOrder}
+            onTrackOrder={(orderNo) => {
+              setTrackOrderSeed(orderNo);
+              navigate('track-order');
+            }}
+            onContinueShopping={() => navigateCategory('all', false)}
+          />
+        )}
+
         {view === 'track-order' && (
-          <TrackOrderView orders={mergedOrders} initialOrderNumber={trackOrderSeed} />
+          <TrackOrderView
+            orders={mergedOrders}
+            initialOrderNumber={trackOrderSeed}
+            onAdvanceOrderStatus={handleAdvanceOrderStatus}
+            onTriggerStatusEmail={handleTriggerStatusEmail}
+          />
         )}
 
         {view === 'login' && (
@@ -1181,6 +1379,7 @@ export default function App() {
 
       <BagDrawer
         isOpen={isBagOpen}
+        initialStep={bagInitialStep}
         items={cart}
         appliedCoupon={appliedCoupon}
         authReady={authReady}
@@ -1191,11 +1390,7 @@ export default function App() {
         onUpdateQuantity={handleUpdateQuantity}
         onRemoveItem={handleRemoveItem}
         onApplyCoupon={setAppliedCoupon}
-        onPlaceOrder={handlePlaceOrder}
-        onTrackOrder={(orderNo) => {
-          setTrackOrderSeed(orderNo);
-          navigate('track-order');
-        }}
+        onProceedToPayment={handleProceedToPayment}
       />
 
       <OfflineIndicator />

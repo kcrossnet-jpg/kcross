@@ -263,6 +263,14 @@ export async function saveOrderToCloud(
       orderNumber: orderId,
       status: 'Confirmed',
       paymentMethod: order.paymentMethod,
+      ...(order.paymentRef ? { paymentRef: String(order.paymentRef).trim().slice(0, 80) } : {}),
+      ...(order.paymentLabel ? { paymentLabel: String(order.paymentLabel).trim().slice(0, 120) } : {}),
+      ...(order.razorpayOrderId
+        ? { razorpayOrderId: String(order.razorpayOrderId).trim().slice(0, 64) }
+        : {}),
+      ...(order.razorpayPaymentId
+        ? { razorpayPaymentId: String(order.razorpayPaymentId).trim().slice(0, 64) }
+        : {}),
       customerName: order.customerName.trim().slice(0, 120),
       email: order.email.trim().slice(0, 160),
       address: order.address.trim().slice(0, 300),
@@ -470,6 +478,14 @@ export function subscribeCustomerData(
             placedAt: String(d.placedAt || new Date().toISOString()),
             status: (d.status as OrderRecord['status']) || 'Confirmed',
             paymentMethod: (d.paymentMethod as OrderRecord['paymentMethod']) || 'UPI',
+            ...(typeof d.paymentRef === 'string' && d.paymentRef ? { paymentRef: d.paymentRef } : {}),
+            ...(typeof d.paymentLabel === 'string' && d.paymentLabel ? { paymentLabel: d.paymentLabel } : {}),
+            ...(typeof d.razorpayOrderId === 'string' && d.razorpayOrderId
+              ? { razorpayOrderId: d.razorpayOrderId }
+              : {}),
+            ...(typeof d.razorpayPaymentId === 'string' && d.razorpayPaymentId
+              ? { razorpayPaymentId: d.razorpayPaymentId }
+              : {}),
             customerName: String(d.customerName || ''),
             email: String(d.email || ''),
             address: String(d.address || ''),

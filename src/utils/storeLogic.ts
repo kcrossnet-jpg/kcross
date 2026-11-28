@@ -6,8 +6,13 @@ import {
 import {
   CartItem,
   CategoryId,
+  OrderEmailNotification,
   OrderRecord,
+  OrderStatusEvent,
+  OrderTimelineStage,
+  PaymentVerificationInput,
   Product,
+  RazorpayOrderPayload,
 } from '../types/store';
 
 export interface ProductFilterOptions {
@@ -34,6 +39,7 @@ export interface CartTotals {
 export interface CheckoutFormInput {
   customerName: string;
   email: string;
+  phoneNumber?: string;
   address: string;
   city: string;
   pinCode: string;
@@ -400,6 +406,12 @@ export function validateCheckoutForm(
   if (!PIN_RE.test(form.pinCode.trim())) {
     errors.pinCode = 'Enter a valid 6-digit PIN code.';
   }
+  if (form.phoneNumber && form.phoneNumber.trim().length > 0) {
+    const phoneErr = validatePhoneNumberInput(form.phoneNumber, '+91');
+    if (phoneErr) {
+      errors.phoneNumber = 'Enter a valid 10-digit mobile number.';
+    }
+  }
   return errors;
 }
 
@@ -621,3 +633,349 @@ export function resolveOrderItemsWithCatalog(
     };
   });
 }
+
+const UPI_VPA_RE = /^[a-zA-Z0-9._-]{2,64}@[a-zA-Z0-9]{2,32}$/;
+
+export function detectCardNetwork(cardNumber: string): 'Visa' | 'Mastercard' | 'RuPay' | 'Card' {
+  const digits = cardNumber.replace(/\D/g, '');
+  if (digits.startsWith('4')) return 'Visa';
+  if (/^(5[1-5]|2[2-7])/.test(digits)) return 'Mastercard';
+  if (/^(60|6521|6522|81|82|508)/.test(digits)) return 'RuPay';
+  return 'Card';
+}
+
+export function formatCardNumberDisplay(raw: string): string {
+  const digits = raw.replace(/\D/g, '').slice(0, 16);
+  return digits.replace(/(\d{4})(?=\d)/g, '$1 ');
+}
+
+export function formatCardExpiryDisplay(raw: string): string {
+  const digits = raw.replace(/\D/g, '').slice(0, 4);
+  if (digits.length <= 2) return digits;
+  return `${digits.slice(0, 2)}/${digits.slice(2)}`;
+}
+
+export function validatePaymentDetails(
+  input: PaymentVerificationInput,
+  now: Date = new Date()
+): Record<string, string> {
+  const errors: Record<string, string> = {};
+
+  if (input.method === 'UPI') {
+    const mode = input.upiMode ?? 'vpa';
+    if (mode === 'qr') {
+      if (!input.qrConfirmed) {
+        errors.qrConfirmed = 'Confirm that you have completed payment in your UPI app.';
+      }
+    } else {
+      const upiId = (input.upiId ?? '').trim();
+      if (!UPI_VPA_RE.test(upiId)) {
+        errors.upiId = 'Enter a valid UPI ID (e.g. yourname@okicici or 9876543210@ybl).';
+      }
+    }
+    return errors;
+  }
+
+  if (input.method === 'Card') {
+    const holder = (input.cardHolder ?? '').trim();
+    const digits = (input.cardNumber ?? '').replace(/\D/g, '');
+    const expiry = (input.cardExpiry ?? '').trim();
+    const cvv = (input.cardCvv ?? '').replace(/\D/g, '');
+
+    if (holder.length < 2 || holder.length > 100) {
+      errors.cardHolder = 'Enter the name printed on your card.';
+    }
+    if (digits.length < 13 || digits.length > 19) {
+      errors.cardNumber = 'Enter a valid 13 to 19-digit debit or credit card number.';
+    }
+    const expMatch = expiry.match(/^(0[1-9]|1[0-2])\/(\d{2})$/);
+    if (!expMatch) {
+      errors.cardExpiry = 'Enter expiry as MM/YY.';
+    } else {
+      const expMonth = Number(expMatch[1]);
+      const expYear = 2000 + Number(expMatch[2]);
+      const currentYear = now.getFullYear();
+      const currentMonth = now.getMonth() + 1;
+      if (expYear < currentYear || (expYear === currentYear && expMonth < currentMonth)) {
+        errors.cardExpiry = 'This card has expired. Use a valid expiry date.';
+      }
+    }
+    if (cvv.length < 3 || cvv.length > 4) {
+      errors.cardCvv = 'Enter a valid 3 or 4-digit CVV.';
+    }
+    return errors;
+  }
+
+  if (!input.codConfirmed) {
+    errors.codConfirmed = 'Confirm doorstep availability for Cash on Delivery.';
+  }
+  return errors;
+}
+
+export function formatMaskedPaymentLabel(input: PaymentVerificationInput): string {
+  if (input.method === 'UPI') {
+    if ((input.upiMode ?? 'vpa') === 'qr') {
+      return 'UPI QR Instant Pay';
+    }
+    return `UPI (${(input.upiId ?? '').trim()})`;
+  }
+  if (input.method === 'Card') {
+    const digits = (input.cardNumber ?? '').replace(/\D/g, '');
+    const last4 = digits.slice(-4) || '0000';
+    return `${detectCardNetwork(digits)} •••• ${last4}`;
+  }
+  return 'Cash / UPI at Doorstep (COD)';
+}
+
+export function generatePaymentReference(method: 'UPI' | 'Card' | 'COD'): string {
+  const num = Math.floor(100000 + Math.random() * 900000);
+  const prefix = method === 'UPI' ? 'UPI' : method === 'Card' ? 'CRD' : 'COD';
+  return `${prefix}-${num}`;
+}
+
+export const ORDER_TIMELINE_STEPS: Array<{
+  status: OrderRecord['status'];
+  stage: OrderTimelineStage;
+  title: string;
+  description: string;
+}> = [
+  {
+    status: 'Confirmed',
+    stage: 'Placed',
+    title: 'Order Placed',
+    description: 'Payment verified and order recorded with fulfillment center.',
+  },
+  {
+    status: 'Packed',
+    stage: 'Processing',
+    title: 'Processing & Packing',
+    description: 'Products inspected for batch authenticity and sealed in cushioned box.',
+  },
+  {
+    status: 'In Transit',
+    stage: 'Shipped',
+    title: 'Shipped',
+    description: 'Handed over to insured courier partner for doorstep delivery.',
+  },
+  {
+    status: 'Delivered',
+    stage: 'Delivered',
+    title: 'Delivered',
+    description: 'Parcel delivered to recipient address.',
+  },
+];
+
+export function getOrderStageLabel(status: OrderRecord['status']): OrderTimelineStage {
+  const match = ORDER_TIMELINE_STEPS.find((s) => s.status === status);
+  return match ? match.stage : 'Placed';
+}
+
+export function getNextOrderStatus(status: OrderRecord['status']): OrderRecord['status'] | null {
+  const idx = ORDER_TIMELINE_STEPS.findIndex((s) => s.status === status);
+  if (idx < 0 || idx >= ORDER_TIMELINE_STEPS.length - 1) return null;
+  return ORDER_TIMELINE_STEPS[idx + 1].status;
+}
+
+export interface TimelineRenderStep extends OrderStatusEvent {
+  state: 'completed' | 'current' | 'upcoming';
+}
+
+export function getOrderTimeline(order: OrderRecord): TimelineRenderStep[] {
+  const currentIdx = Math.max(
+    0,
+    ORDER_TIMELINE_STEPS.findIndex((s) => s.status === order.status)
+  );
+  const placedMs = new Date(order.placedAt).getTime();
+  const validPlaced = !Number.isNaN(placedMs);
+
+  return ORDER_TIMELINE_STEPS.map((step, idx) => {
+    const recorded = order.statusHistory?.find((ev) => ev.status === step.status);
+    let state: 'completed' | 'current' | 'upcoming' = 'upcoming';
+    if (idx < currentIdx || (idx === currentIdx && step.status === 'Delivered')) {
+      state = 'completed';
+    } else if (idx === currentIdx) {
+      state = 'current';
+    }
+
+    let timestamp = recorded?.timestamp || '';
+    if (!timestamp && idx <= currentIdx && validPlaced) {
+      const offsetHours = idx === 0 ? 0 : idx === 1 ? 4 : idx === 2 ? 18 : 54;
+      timestamp = new Date(placedMs + offsetHours * 3600 * 1000).toISOString();
+    }
+
+    return {
+      status: step.status,
+      stage: step.stage,
+      title: recorded?.title || step.title,
+      description: recorded?.description || step.description,
+      timestamp,
+      state,
+    };
+  });
+}
+
+export function buildOrderStatusEmailPayload(
+  order: OrderRecord,
+  targetStatus: OrderRecord['status'] = order.status
+): {
+  orderNumber: string;
+  status: OrderRecord['status'];
+  stage: OrderTimelineStage;
+  recipientEmail: string;
+  customerName: string;
+  total: number;
+  paymentMethod: OrderRecord['paymentMethod'];
+  itemsSummary: string;
+  estimatedDelivery: string;
+  subject: string;
+  previewText: string;
+} {
+  const stage = getOrderStageLabel(targetStatus);
+  const { itemsSummary } = formatOrderItemsSummary(order.items);
+  const formattedTotal = formatINR(order.total);
+  const recipientEmail = order.email.trim();
+  const customerName = order.customerName.trim() || 'Customer';
+
+  let subject = `Order ${order.orderNumber} Placed — kcross india store (${formattedTotal})`;
+  let previewText = `Hi ${customerName}, your order ${order.orderNumber} via ${order.paymentMethod} is placed.`;
+
+  if (stage === 'Processing') {
+    subject = `Order ${order.orderNumber} is Processing — Quality Check & Packing`;
+    previewText = `Your beauty edit for ${order.orderNumber} is now being packed at our Mumbai studio hub.`;
+  } else if (stage === 'Shipped') {
+    subject = `Order ${order.orderNumber} Shipped — Track Your Parcel`;
+    previewText = `Your parcel for ${order.orderNumber} has shipped and is on its way to ${order.city}.`;
+  } else if (stage === 'Delivered') {
+    subject = `Order ${order.orderNumber} Delivered — Enjoy Your Routine`;
+    previewText = `Order ${order.orderNumber} was delivered to your address in ${order.city}.`;
+  }
+
+  return {
+    orderNumber: order.orderNumber,
+    status: targetStatus,
+    stage,
+    recipientEmail,
+    customerName,
+    total: order.total,
+    paymentMethod: order.paymentMethod,
+    itemsSummary,
+    estimatedDelivery: order.estimatedDelivery,
+    subject,
+    previewText,
+  };
+}
+
+export function createOrderEmailNotificationRecord(
+  order: OrderRecord,
+  targetStatus: OrderRecord['status'] = order.status,
+  channel: OrderEmailNotification['deliveryChannel'] = 'automated-dispatch'
+): OrderEmailNotification {
+  const payload = buildOrderStatusEmailPayload(order, targetStatus);
+  return {
+    id: `NTF-${order.orderNumber}-${payload.stage.toUpperCase()}-${Date.now().toString(36)}`,
+    orderNumber: payload.orderNumber,
+    stage: payload.stage,
+    status: payload.status,
+    recipientEmail: payload.recipientEmail,
+    subject: payload.subject,
+    previewText: payload.previewText,
+    sentAt: new Date().toISOString(),
+    deliveryChannel: channel,
+  };
+}
+
+export function toRazorpaySubunits(amountInRupees: number): number {
+  if (!Number.isFinite(amountInRupees) || amountInRupees <= 0) return 0;
+  return Math.round(amountInRupees * 100);
+}
+
+export function formatRazorpaySubunitsToINR(paise: number): string {
+  if (!Number.isFinite(paise) || paise <= 0) return formatINR(0);
+  return formatINR(paise / 100);
+}
+
+export function buildRazorpayOrderRequest(params: {
+  receipt: string;
+  amountInRupees: number;
+  customerName?: string;
+  email?: string;
+  method?: string;
+  couponCode?: string | null;
+}): {
+  amount: number;
+  currency: 'INR';
+  receipt: string;
+  notes: Record<string, string>;
+} {
+  const cleanReceipt =
+    params.receipt
+      .trim()
+      .replace(/[^A-Za-z0-9_#-]/g, '')
+      .slice(0, 40) || 'receipt#1';
+  const notes: Record<string, string> = {
+    store: 'kcross india store',
+  };
+  if (params.method?.trim()) notes.method = params.method.trim().slice(0, 24);
+  if (params.customerName?.trim()) notes.customer = params.customerName.trim().slice(0, 120);
+  if (params.email?.trim()) notes.email = params.email.trim().slice(0, 160);
+  if (params.couponCode?.trim()) notes.coupon = params.couponCode.trim().slice(0, 32);
+
+  return {
+    amount: toRazorpaySubunits(params.amountInRupees),
+    currency: 'INR',
+    receipt: cleanReceipt,
+    notes,
+  };
+}
+
+export function isValidRazorpayOrderResponse(data: unknown): data is RazorpayOrderPayload {
+  if (!data || typeof data !== 'object') return false;
+  const candidate = data as Partial<RazorpayOrderPayload>;
+  return (
+    typeof candidate.id === 'string' &&
+    /^order_[A-Za-z0-9]+$/.test(candidate.id) &&
+    candidate.entity === 'order' &&
+    candidate.currency === 'INR' &&
+    typeof candidate.amount === 'number' &&
+    candidate.amount > 0 &&
+    typeof candidate.receipt === 'string' &&
+    (candidate.status === 'created' ||
+      candidate.status === 'attempted' ||
+      candidate.status === 'paid')
+  );
+}
+
+export function buildUpiPaymentUri(params: {
+  payeeVpa: string;
+  payeeName: string;
+  amountInRupees: number;
+  transactionNote?: string;
+  transactionRef?: string;
+}): string {
+  const pa = params.payeeVpa.trim();
+  if (!UPI_VPA_RE.test(pa)) {
+    throw new Error('Valid merchant UPI VPA is required.');
+  }
+  const pn = (params.payeeName || 'kcross india store').trim().slice(0, 60);
+  const am = Math.max(1, Number(params.amountInRupees) || 1).toFixed(2);
+  const tn = (params.transactionNote || 'kcross india store order').trim().slice(0, 80);
+  const query = new URLSearchParams({
+    pa,
+    pn,
+    am,
+    cu: 'INR',
+    tn,
+  });
+  if (params.transactionRef?.trim()) {
+    const cleanRef = params.transactionRef
+      .trim()
+      .replace(/[^A-Za-z0-9_-]/g, '')
+      .slice(0, 35);
+    if (cleanRef) query.set('tr', cleanRef);
+  }
+  return `upi://pay?${query.toString().replace(/\+/g, '%20')}`;
+}
+
+
+
+

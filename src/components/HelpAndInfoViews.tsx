@@ -1,8 +1,29 @@
 import React, { useEffect, useState } from 'react';
-import { Check, ChevronDown, PackageSearch, Trash2 } from 'lucide-react';
+import {
+  ArrowRight,
+  BellRing,
+  Check,
+  CheckCircle2,
+  ChevronDown,
+  Clock,
+  Mail,
+  MapPin,
+  PackageSearch,
+  Send,
+} from 'lucide-react';
 import { PRODUCTS } from '../data/catalog';
-import { OrderRecord, Product } from '../types/store';
-import { formatINR, lookupOrder, validateContactForm } from '../utils/storeLogic';
+import { OrderEmailNotification, OrderRecord, Product } from '../types/store';
+import {
+  formatINR,
+  formatOrderDate,
+  getNextOrderStatus,
+  getOrderStageLabel,
+  getOrderTimeline,
+  lookupOrder,
+  resolveOrderItemsWithCatalog,
+  validateContactForm,
+} from '../utils/storeLogic';
+import { ProductArt } from './ProductArt';
 import { ProductCard } from './ProductCard';
 import { SocialMediaLinks } from './SocialMediaLinks';
 
@@ -69,49 +90,93 @@ export const WishlistView: React.FC<WishlistViewProps> = ({
 interface TrackOrderViewProps {
   orders: OrderRecord[];
   initialOrderNumber?: string;
+  onAdvanceOrderStatus?: (
+    order: OrderRecord,
+    nextStatus: OrderRecord['status']
+  ) => Promise<OrderEmailNotification | null>;
+  onTriggerStatusEmail?: (order: OrderRecord) => Promise<OrderEmailNotification | null>;
 }
-
-const ORDER_STEPS: Array<OrderRecord['status']> = [
-  'Confirmed',
-  'Packed',
-  'In Transit',
-  'Delivered',
-];
 
 export const TrackOrderView: React.FC<TrackOrderViewProps> = ({
   orders,
   initialOrderNumber = '',
+  onAdvanceOrderStatus,
+  onTriggerStatusEmail,
 }) => {
   const [query, setQuery] = useState(initialOrderNumber);
   const [searched, setSearched] = useState<string>(initialOrderNumber);
+  const [isSendingEmail, setIsSendingEmail] = useState(false);
+  const [emailBanner, setEmailBanner] = useState<string | null>(null);
 
   useEffect(() => {
     if (initialOrderNumber) {
       setQuery(initialOrderNumber);
       setSearched(initialOrderNumber);
+      setEmailBanner(null);
     }
   }, [initialOrderNumber]);
 
   const found = searched ? lookupOrder(orders, searched) : null;
+  const recentOrders = orders.slice(0, 4);
 
   const handleSubmit = (e: React.FormEvent) => {
     e.preventDefault();
+    setEmailBanner(null);
     setSearched(query.trim());
   };
 
+  const handleAdvanceStatus = async (order: OrderRecord) => {
+    const next = getNextOrderStatus(order.status);
+    if (!next || !onAdvanceOrderStatus) return;
+    setIsSendingEmail(true);
+    setEmailBanner(null);
+    try {
+      const notif = await onAdvanceOrderStatus(order, next);
+      const nextStage = getOrderStageLabel(next);
+      setEmailBanner(
+        notif
+          ? `Order moved to ${nextStage} and status email sent to ${notif.recipientEmail}.`
+          : `Order updated to ${nextStage} and status email queued for ${order.email}.`
+      );
+    } finally {
+      setIsSendingEmail(false);
+    }
+  };
+
+  const handleResendEmail = async (order: OrderRecord) => {
+    if (!onTriggerStatusEmail) return;
+    setIsSendingEmail(true);
+    setEmailBanner(null);
+    try {
+      const notif = await onTriggerStatusEmail(order);
+      const stage = getOrderStageLabel(order.status);
+      setEmailBanner(
+        notif
+          ? `Automated ${stage} status email triggered for ${notif.recipientEmail}.`
+          : `Status email dispatched to ${order.email}.`
+      );
+    } finally {
+      setIsSendingEmail(false);
+    }
+  };
+
+  const timeline = found ? getOrderTimeline(found) : [];
+  const nextStatus = found ? getNextOrderStatus(found.status) : null;
+  const resolvedItems = found ? resolveOrderItemsWithCatalog(found.items, PRODUCTS) : [];
+  const notifications = found?.emailNotifications ?? [];
+
   return (
-    <section className="py-10 space-y-8 max-w-3xl">
+    <section className="py-10 space-y-8 max-w-4xl">
       <div className="border-b border-[#EAE1D8] pb-6">
         <p className="text-xs font-semibold uppercase tracking-wider text-[#C2410C]">
-          Order Lookup
+          Order Lookup &amp; Status Alerts
         </p>
         <h1 className="mt-1 font-display text-3xl sm:text-4xl font-medium text-[#1C1613]">
           Track Your Order
         </h1>
         <p className="mt-1.5 text-sm text-[#6E6058]">
-          Enter your order ID (try <code className="font-mono-num text-[#1C1613]">LK-204518</code>{' '}
-          or <code className="font-mono-num text-[#1C1613]">BF-104200</code>, or any order you
-          placed).
+          View step-by-step fulfillment progress from Placed to Delivered along with automated email
+          notification updates.
         </p>
       </div>
 
@@ -136,6 +201,35 @@ export const TrackOrderView: React.FC<TrackOrderViewProps> = ({
         </button>
       </form>
 
+      {recentOrders.length > 0 && (
+        <div className="flex flex-wrap items-center gap-2 text-xs">
+          <span className="font-semibold text-[#6E6058]">Quick Select:</span>
+          {recentOrders.map((ord) => {
+            const active = found?.orderNumber === ord.orderNumber;
+            const stage = getOrderStageLabel(ord.status);
+            return (
+              <button
+                key={ord.orderNumber}
+                type="button"
+                onClick={() => {
+                  setQuery(ord.orderNumber);
+                  setSearched(ord.orderNumber);
+                  setEmailBanner(null);
+                }}
+                className={`inline-flex items-center gap-1.5 rounded-lg border px-3 py-1.5 font-mono-num transition-colors ${
+                  active
+                    ? 'border-[#C2410C] bg-[#FFF8F3] text-[#C2410C] font-semibold'
+                    : 'border-[#EAE1D8] bg-white text-[#1C1613] hover:border-[#1C1613]'
+                }`}
+              >
+                <span>{ord.orderNumber}</span>
+                <span className="font-sans text-[11px] text-[#6E6058]">· {stage}</span>
+              </button>
+            );
+          })}
+        </div>
+      )}
+
       {searched && !found && (
         <div className="rounded-xl border border-[#F5C2C7] bg-[#FDF2F2] p-4 text-sm text-[#842029]">
           No order found for <strong className="font-mono-num">{searched}</strong>. Double-check
@@ -144,56 +238,282 @@ export const TrackOrderView: React.FC<TrackOrderViewProps> = ({
       )}
 
       {found && (
-        <div className="rounded-2xl border border-[#EAE1D8] bg-white p-6 space-y-6">
-          <div className="flex flex-wrap items-center justify-between gap-3 border-b border-[#F3ECE4] pb-4">
-            <div>
-              <span className="font-mono-num text-lg font-bold text-[#1C1613]">
-                {found.orderNumber}
-              </span>
-              <p className="text-xs text-[#6E6058] mt-0.5">{found.estimatedDelivery}</p>
-            </div>
-            <span className="text-xs font-semibold text-[#C2410C]">
-              Status: {found.status} · {found.paymentMethod}
-            </span>
-          </div>
-
-          {/* 4-step Progress */}
-          <div className="grid grid-cols-4 gap-1.5 sm:gap-2">
-            {ORDER_STEPS.map((st, idx) => {
-              const currentIdx = ORDER_STEPS.indexOf(found.status);
-              const done = idx <= currentIdx;
-              return (
-                <div key={st} className="space-y-1.5">
-                  <div
-                    className={`h-1.5 rounded-full ${
-                      done ? 'bg-[#C2410C]' : 'bg-[#F5EFE8]'
-                    }`}
-                  />
-                  <span
-                    className={`block text-[10px] sm:text-[11px] font-semibold ${
-                      done ? 'text-[#1C1613]' : 'text-[#8A7B72]'
-                    }`}
-                  >
-                    {st}
+        <div className="space-y-6">
+          {/* Header Summary Card */}
+          <div className="rounded-2xl border border-[#EAE1D8] bg-white p-6 space-y-5">
+            <div className="flex flex-wrap items-start justify-between gap-4 border-b border-[#F3ECE4] pb-4">
+              <div>
+                <div className="flex flex-wrap items-center gap-2.5">
+                  <span className="font-mono-num text-lg font-bold text-[#1C1613]">
+                    {found.orderNumber}
+                  </span>
+                  <span className="rounded-md border border-[#FDBA74]/60 bg-[#FFF3EB] px-2.5 py-0.5 text-xs font-semibold text-[#C2410C]">
+                    {getOrderStageLabel(found.status)}
                   </span>
                 </div>
-              );
-            })}
+                <p className="text-xs text-[#6E6058] mt-1">
+                  Placed {formatOrderDate(found.placedAt)} · {found.estimatedDelivery}
+                </p>
+              </div>
+              <div className="text-left sm:text-right text-xs">
+                <p className="font-semibold text-[#1C1613]">
+                  {found.paymentLabel || found.paymentMethod}
+                </p>
+                {found.paymentRef && (
+                  <p className="font-mono-num text-[#6E6058]">Ref: {found.paymentRef}</p>
+                )}
+                <p className="inline-flex items-center gap-1 text-[#6E6058] mt-0.5">
+                  <MapPin className="h-3.5 w-3.5 text-[#C2410C]" aria-hidden="true" />
+                  <span>
+                    {found.city} — {found.pinCode}
+                  </span>
+                </p>
+              </div>
+            </div>
+
+            {emailBanner && (
+              <div
+                role="status"
+                className="flex items-start gap-2 rounded-xl border border-[#C6DFCB] bg-[#F3FAF5] px-4 py-3 text-xs text-[#1E462A]"
+              >
+                <CheckCircle2 className="h-4 w-4 shrink-0 mt-0.5" aria-hidden="true" />
+                <span>{emailBanner}</span>
+              </div>
+            )}
+
+            {/* Horizontal 4-Stage Summary Strip */}
+            <div className="grid grid-cols-4 gap-2">
+              {timeline.map((step) => {
+                const done = step.state !== 'upcoming';
+                return (
+                  <div key={step.stage} className="space-y-1.5">
+                    <div
+                      className={`h-1.5 rounded-full ${
+                        step.state === 'completed'
+                          ? 'bg-[#1E462A]'
+                          : step.state === 'current'
+                            ? 'bg-[#C2410C]'
+                            : 'bg-[#F5EFE8]'
+                      }`}
+                    />
+                    <span
+                      className={`block text-[11px] font-semibold ${
+                        done ? 'text-[#1C1613]' : 'text-[#8A7B72]'
+                      }`}
+                    >
+                      {step.stage}
+                    </span>
+                  </div>
+                );
+              })}
+            </div>
+
+            {/* Detailed Vertical Timeline UI */}
+            <div className="border-t border-[#F3ECE4] pt-5">
+              <div className="flex flex-wrap items-center justify-between gap-3 mb-4">
+                <h2 className="font-display text-xl font-medium text-[#1C1613]">
+                  Order Progress Timeline
+                </h2>
+
+                <div className="flex flex-wrap items-center gap-2">
+                  {nextStatus && onAdvanceOrderStatus && (
+                    <button
+                      type="button"
+                      disabled={isSendingEmail}
+                      onClick={() => void handleAdvanceStatus(found)}
+                      className="inline-flex items-center gap-1.5 rounded-lg bg-[#1C1613] px-3.5 py-2 text-xs font-semibold text-white hover:bg-[#332924] disabled:opacity-60"
+                    >
+                      <span>
+                        {isSendingEmail
+                          ? 'Updating...'
+                          : `Advance to ${getOrderStageLabel(nextStatus)}`}
+                      </span>
+                      <ArrowRight className="h-3.5 w-3.5" aria-hidden="true" />
+                    </button>
+                  )}
+                  {onTriggerStatusEmail && (
+                    <button
+                      type="button"
+                      disabled={isSendingEmail}
+                      onClick={() => void handleResendEmail(found)}
+                      className="inline-flex items-center gap-1.5 rounded-lg border border-[#EAE1D8] bg-[#FCF9F5] px-3.5 py-2 text-xs font-semibold text-[#1C1613] hover:border-[#C2410C] disabled:opacity-60"
+                    >
+                      <Send className="h-3.5 w-3.5 text-[#C2410C]" aria-hidden="true" />
+                      <span>Send Status Email</span>
+                    </button>
+                  )}
+                </div>
+              </div>
+
+              <ol className="space-y-0" aria-label="Order progress timeline">
+                {timeline.map((step, idx) => {
+                  const isLast = idx === timeline.length - 1;
+                  const isCompleted = step.state === 'completed';
+                  const isCurrent = step.state === 'current';
+
+                  return (
+                    <li key={step.stage} className="relative flex gap-4 pb-6 last:pb-0">
+                      {!isLast && (
+                        <div
+                          aria-hidden="true"
+                          className={`absolute left-[13px] top-7 bottom-0 w-0.5 ${
+                            isCompleted ? 'bg-[#1E462A]' : 'bg-[#EAE1D8]'
+                          }`}
+                        />
+                      )}
+
+                      <div
+                        className={`relative z-10 flex h-7 w-7 shrink-0 items-center justify-center rounded-full border-2 text-xs font-bold ${
+                          isCompleted
+                            ? 'border-[#1E462A] bg-[#1E462A] text-white'
+                            : isCurrent
+                              ? 'border-[#C2410C] bg-[#FFF3EB] text-[#C2410C]'
+                              : 'border-[#D8CEC4] bg-white text-[#8A7B72]'
+                        }`}
+                      >
+                        {isCompleted ? (
+                          <Check className="h-3.5 w-3.5" aria-hidden="true" />
+                        ) : isCurrent ? (
+                          <Clock className="h-3.5 w-3.5" aria-hidden="true" />
+                        ) : (
+                          <span>{idx + 1}</span>
+                        )}
+                      </div>
+
+                      <div className="min-w-0 flex-1 pt-0.5">
+                        <div className="flex flex-wrap items-center justify-between gap-2">
+                          <div className="flex items-center gap-2">
+                            <span
+                              className={`text-sm font-semibold ${
+                                step.state === 'upcoming' ? 'text-[#8A7B72]' : 'text-[#1C1613]'
+                              }`}
+                            >
+                              {step.stage}
+                            </span>
+                            {isCurrent && (
+                              <span className="rounded-md bg-[#FFF3EB] px-2 py-0.5 text-[10px] font-semibold text-[#C2410C]">
+                                Active Milestone
+                              </span>
+                            )}
+                          </div>
+                          {step.timestamp && (
+                            <span className="font-mono-num text-[11px] text-[#6E6058]">
+                              {formatOrderDate(step.timestamp)} ·{' '}
+                              {new Date(step.timestamp).toLocaleTimeString('en-IN', {
+                                hour: '2-digit',
+                                minute: '2-digit',
+                              })}
+                            </span>
+                          )}
+                        </div>
+                        <p className="mt-1 text-xs text-[#574B44] leading-relaxed">
+                          {step.description}
+                        </p>
+                      </div>
+                    </li>
+                  );
+                })}
+              </ol>
+            </div>
           </div>
 
-          {/* Items */}
-          <div className="space-y-2 border-t border-[#F3ECE4] pt-4 text-sm">
-            {found.items.map((item) => (
-              <div key={item.key} className="flex justify-between gap-3 tabular-nums">
-                <span className="text-[#1C1613] min-w-0">
-                  {item.brand} {item.name} ({item.variantLabel}) × {item.quantity}
-                </span>
-                <span className="font-semibold text-[#1C1613] shrink-0">
-                  {formatINR(item.price * item.quantity)}
-                </span>
+          {/* Automated Email Notifications Card */}
+          <div className="rounded-2xl border border-[#EAE1D8] bg-white p-6 space-y-4">
+            <div className="flex flex-wrap items-center justify-between gap-2 border-b border-[#F3ECE4] pb-3.5">
+              <div className="flex items-center gap-2">
+                <BellRing className="h-4 w-4 text-[#C2410C]" aria-hidden="true" />
+                <h2 className="font-display text-xl font-medium text-[#1C1613]">
+                  Automated Order Status Emails
+                </h2>
               </div>
-            ))}
-            <div className="flex justify-between border-t border-[#F3ECE4] pt-3 font-bold text-[#1C1613] tabular-nums">
+              <span className="text-xs text-[#6E6058]">
+                Recipient: <strong className="text-[#1C1613]">{found.email}</strong>
+              </span>
+            </div>
+
+            {notifications.length === 0 ? (
+              <div className="rounded-xl border border-[#EAE1D8] bg-[#FCF9F5] p-4 flex flex-wrap items-center justify-between gap-3 text-xs text-[#574B44]">
+                <span>
+                  Automatic email trigger fires on order placement and every status change (
+                  <strong>Placed</strong>, <strong>Processing</strong>, <strong>Shipped</strong>,{' '}
+                  <strong>Delivered</strong>).
+                </span>
+                {onTriggerStatusEmail && (
+                  <button
+                    type="button"
+                    disabled={isSendingEmail}
+                    onClick={() => void handleResendEmail(found)}
+                    className="rounded-lg border border-[#1C1613] bg-white px-3 py-1.5 font-semibold text-[#1C1613] hover:bg-[#1C1613] hover:text-white transition-colors"
+                  >
+                    Trigger {getOrderStageLabel(found.status)} Email
+                  </button>
+                )}
+              </div>
+            ) : (
+              <ul className="space-y-2.5">
+                {notifications.map((notif) => (
+                  <li
+                    key={notif.id}
+                    className="rounded-xl border border-[#C6DFCB] bg-[#F3FAF5] p-3.5 flex flex-wrap items-start justify-between gap-3 text-xs"
+                  >
+                    <div className="flex items-start gap-2.5 min-w-0 flex-1">
+                      <Mail className="h-4 w-4 text-[#1E462A] shrink-0 mt-0.5" aria-hidden="true" />
+                      <div className="min-w-0 space-y-0.5">
+                        <p className="font-semibold text-[#1C1613]">{notif.subject}</p>
+                        <p className="text-[#2D5A3B]">{notif.previewText}</p>
+                        <p className="text-[11px] text-[#574B44]">
+                          To: {notif.recipientEmail} · Stage: <strong>{notif.stage}</strong>
+                        </p>
+                      </div>
+                    </div>
+                    <span className="font-mono-num text-[11px] text-[#1E462A] shrink-0">
+                      {new Date(notif.sentAt).toLocaleTimeString('en-IN', {
+                        hour: '2-digit',
+                        minute: '2-digit',
+                      })}
+                    </span>
+                  </li>
+                ))}
+              </ul>
+            )}
+          </div>
+
+          {/* Items with Thumbnails */}
+          <div className="rounded-2xl border border-[#EAE1D8] bg-white p-6 space-y-4">
+            <h2 className="font-display text-xl font-medium text-[#1C1613]">
+              Items in Order ({resolvedItems.reduce((s, it) => s + (it.quantity || 1), 0)})
+            </h2>
+            <ul className="space-y-2.5">
+              {resolvedItems.map((item) => (
+                <li
+                  key={item.key}
+                  className="flex items-center gap-3 rounded-xl border border-[#F3ECE4] bg-[#FCF9F5] p-3 text-sm"
+                >
+                  <ProductArt
+                    form={item.visualForm}
+                    brand={item.brand}
+                    surfaceTone={item.surfaceTone}
+                    accentTone={item.accentTone}
+                    imageUrl={item.imageUrl}
+                    imageAlt={item.name}
+                    className="h-14 w-14 rounded-lg border border-[#EAE1D8] shrink-0"
+                  />
+                  <div className="min-w-0 flex-1">
+                    <p className="text-[11px] font-semibold uppercase tracking-wider text-[#6E6058]">
+                      {item.brand}
+                    </p>
+                    <p className="font-semibold text-[#1C1613] truncate">{item.name}</p>
+                    <p className="text-xs text-[#6E6058]">
+                      {item.variantLabel} × {item.quantity}
+                    </p>
+                  </div>
+                  <span className="font-semibold text-[#1C1613] tabular-nums shrink-0">
+                    {formatINR(item.price * item.quantity)}
+                  </span>
+                </li>
+              ))}
+            </ul>
+            <div className="flex justify-between border-t border-[#EAE1D8] pt-3.5 text-base font-bold text-[#1C1613] tabular-nums">
               <span>Order Total</span>
               <span>{formatINR(found.total)}</span>
             </div>

@@ -5,6 +5,7 @@ import { OrderRecord } from '../types/store';
 import {
   formatINR,
   formatOrderDate,
+  getOrderStageLabel,
   resolveOrderItemsWithCatalog,
 } from '../utils/storeLogic';
 import { ProductArt } from './ProductArt';
@@ -77,6 +78,7 @@ export const OrderHistoryList: React.FC<OrderHistoryListProps> = ({
             const statusStyle =
               STATUS_BADGE_STYLES[ord.status] ??
               'border-[#EAE1D8] bg-white text-[#1C1613]';
+            const stageLabel = getOrderStageLabel(ord.status);
 
             return (
               <article
@@ -93,7 +95,7 @@ export const OrderHistoryList: React.FC<OrderHistoryListProps> = ({
                       <span
                         className={`inline-flex items-center rounded-md border px-2 py-0.5 text-[11px] font-semibold ${statusStyle}`}
                       >
-                        {ord.status}
+                        {stageLabel}
                       </span>
                     </div>
 

@@ -116,6 +116,26 @@
           "enum": ["UPI", "Card", "COD"],
           "description": "Payment method chosen at checkout."
         },
+        "paymentRef": {
+          "type": "string",
+          "description": "Verified payment reference ID.",
+          "maxLength": 80
+        },
+        "paymentLabel": {
+          "type": "string",
+          "description": "Masked payment instrument label.",
+          "maxLength": 120
+        },
+        "razorpayOrderId": {
+          "type": "string",
+          "description": "Razorpay Orders API identifier.",
+          "maxLength": 64
+        },
+        "razorpayPaymentId": {
+          "type": "string",
+          "description": "Razorpay verified payment identifier.",
+          "maxLength": 64
+        },
         "customerName": {
           "type": "string",
           "description": "Recipient full name.",

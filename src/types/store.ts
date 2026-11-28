@@ -136,11 +136,101 @@ export interface CartItem {
   giftMessage?: string;
 }
 
+export type OrderTimelineStage = 'Placed' | 'Processing' | 'Shipped' | 'Delivered';
+
+export interface OrderStatusEvent {
+  status: 'Confirmed' | 'Packed' | 'In Transit' | 'Delivered';
+  stage: OrderTimelineStage;
+  timestamp: string;
+  title: string;
+  description: string;
+}
+
+export interface OrderEmailNotification {
+  id: string;
+  orderNumber: string;
+  stage: OrderTimelineStage;
+  status: 'Confirmed' | 'Packed' | 'In Transit' | 'Delivered';
+  recipientEmail: string;
+  subject: string;
+  previewText: string;
+  sentAt: string;
+  deliveryChannel: 'email-api' | 'webhook' | 'automated-dispatch';
+}
+
+export interface PendingCheckoutDraft {
+  customerName: string;
+  email: string;
+  phoneNumber?: string;
+  address: string;
+  city: string;
+  pinCode: string;
+  preferredMethod: 'UPI' | 'Card' | 'COD';
+}
+
+export interface PaymentVerificationInput {
+  method: 'UPI' | 'Card' | 'COD';
+  upiMode?: 'qr' | 'vpa';
+  upiId?: string;
+  qrConfirmed?: boolean;
+  cardHolder?: string;
+  cardNumber?: string;
+  cardExpiry?: string;
+  cardCvv?: string;
+  codConfirmed?: boolean;
+}
+
+export interface RazorpayOrderPayload {
+  id: string;
+  entity: 'order';
+  amount: number;
+  amount_due: number;
+  amount_paid: number;
+  attempts: number;
+  created_at: number;
+  currency: 'INR';
+  notes: Record<string, string>;
+  offer_id: string | null;
+  receipt: string;
+  status: 'created' | 'attempted' | 'paid';
+}
+
+export interface RazorpayGatewayConfigResponse {
+  ok: boolean;
+  configured: boolean;
+  mode: 'live' | 'sandbox';
+  currency: 'INR';
+  merchantVpa?: string;
+  merchantName?: string;
+}
+
+export interface RazorpayCreateOrderResponse {
+  ok: boolean;
+  mode: 'live' | 'sandbox';
+  keyId: string | null;
+  order: RazorpayOrderPayload;
+  sandboxToken?: string;
+  notice?: string;
+}
+
+export interface RazorpayVerifyResponse {
+  ok: boolean;
+  verified: boolean;
+  mode: 'live' | 'sandbox';
+  razorpay_order_id: string;
+  razorpay_payment_id: string;
+  status: 'paid';
+}
+
 export interface OrderRecord {
   orderNumber: string;
   placedAt: string;
   status: 'Confirmed' | 'Packed' | 'In Transit' | 'Delivered';
   paymentMethod: 'UPI' | 'Card' | 'COD';
+  paymentRef?: string;
+  paymentLabel?: string;
+  razorpayOrderId?: string;
+  razorpayPaymentId?: string;
   customerName: string;
   email: string;
   address: string;
@@ -154,6 +244,8 @@ export interface OrderRecord {
   total: number;
   estimatedDelivery: string;
   source?: 'cloud' | 'local';
+  statusHistory?: OrderStatusEvent[];
+  emailNotifications?: OrderEmailNotification[];
 }
 
 export interface CustomerProfile {
@@ -176,6 +268,7 @@ export type ActiveView =
   | 'offers'
   | 'gift-cards'
   | 'wishlist'
+  | 'payment'
   | 'track-order'
   | 'login'
   | 'returns'

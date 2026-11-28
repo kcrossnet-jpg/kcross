@@ -62,7 +62,8 @@ service cloud.firestore {
           'couponDiscount', 'shippingFee', 'total', 'estimatedDelivery', 'placedAt', 'createdAt'
         ]) &&
         data.keys().hasOnly([
-          'uid', 'orderNumber', 'status', 'paymentMethod', 'customerName', 'email',
+          'uid', 'orderNumber', 'status', 'paymentMethod', 'paymentRef', 'paymentLabel',
+          'razorpayOrderId', 'razorpayPaymentId', 'customerName', 'email',
           'address', 'city', 'pinCode', 'itemsSummary', 'itemCount', 'itemSnapshots', 'subtotal',
           'couponCode', 'couponDiscount', 'shippingFee', 'total', 'estimatedDelivery', 'placedAt', 'createdAt'
         ]) &&
@@ -71,6 +72,10 @@ service cloud.firestore {
         data.orderNumber.matches('^[A-Z0-9\\-]+$') &&
         data.status in ['Confirmed', 'Packed', 'In Transit', 'Delivered'] &&
         data.paymentMethod in ['UPI', 'Card', 'COD'] &&
+        (!('paymentRef' in data) || (data.paymentRef is string && data.paymentRef.size() <= 80)) &&
+        (!('paymentLabel' in data) || (data.paymentLabel is string && data.paymentLabel.size() <= 120)) &&
+        (!('razorpayOrderId' in data) || (data.razorpayOrderId is string && data.razorpayOrderId.size() <= 64)) &&
+        (!('razorpayPaymentId' in data) || (data.razorpayPaymentId is string && data.razorpayPaymentId.size() <= 64)) &&
         data.customerName is string && data.customerName.size() >= 2 && data.customerName.size() <= 120 &&
         data.email is string && data.email.size() >= 3 && data.email.size() <= 160 &&
         data.address is string && data.address.size() >= 5 && data.address.size() <= 300 &&

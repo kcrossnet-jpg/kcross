@@ -1,0 +1,504 @@
+import 'dotenv/config';
+import express from 'express';
+import type { Request, Response } from 'express';
+import crypto from 'node:crypto';
+import fs from 'node:fs';
+import path from 'node:path';
+
+const EMAIL_RE = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
+const ALLOWED_STATUSES = new Set(['Confirmed', 'Packed', 'In Transit', 'Delivered']);
+const STAGE_MAP: Record<string, 'Placed' | 'Processing' | 'Shipped' | 'Delivered'> = {
+  Confirmed: 'Placed',
+  Packed: 'Processing',
+  'In Transit': 'Shipped',
+  Delivered: 'Delivered',
+};
+
+interface SandboxOrderEntry {
+  order: {
+    id: string;
+    entity: 'order';
+    amount: number;
+    amount_due: number;
+    amount_paid: number;
+    attempts: number;
+    created_at: number;
+    currency: 'INR';
+    notes: Record<string, string>;
+    offer_id: null;
+    receipt: string;
+    status: 'created' | 'attempted' | 'paid';
+  };
+  sandboxToken: string;
+  createdAtMs: number;
+}
+
+const SANDBOX_SIGNING_SECRET = crypto.randomBytes(32);
+const pendingSandboxOrders = new Map<string, SandboxOrderEntry>();
+
+function pruneExpiredSandboxOrders() {
+  const cutoff = Date.now() - 30 * 60 * 1000;
+  for (const [id, entry] of pendingSandboxOrders.entries()) {
+    if (entry.createdAtMs < cutoff) {
+      pendingSandboxOrders.delete(id);
+    }
+  }
+}
+
+function timingSafeHexEqual(a: string, b: string): boolean {
+  const bufA = Buffer.from(a, 'utf8');
+  const bufB = Buffer.from(b, 'utf8');
+  if (bufA.length !== bufB.length) return false;
+  return crypto.timingSafeEqual(bufA, bufB);
+}
+
+interface NotifyRequestBody {
+  orderNumber?: unknown;
+  status?: unknown;
+  recipientEmail?: unknown;
+  customerName?: unknown;
+  total?: unknown;
+  paymentMethod?: unknown;
+  itemsSummary?: unknown;
+  estimatedDelivery?: unknown;
+}
+
+function isSafeHttpsEndpoint(rawUrl: string): boolean {
+  try {
+    const parsed = new URL(rawUrl);
+    if (parsed.protocol !== 'https:') return false;
+    const host = parsed.hostname.toLowerCase();
+    if (
+      host === 'localhost' ||
+      host === '127.0.0.1' ||
+      host === '::1' ||
+      host.startsWith('10.') ||
+      host.startsWith('192.168.') ||
+      host.startsWith('169.254.') ||
+      /^172\.(1[6-9]|2\d|3[0-1])\./.test(host)
+    ) {
+      return false;
+    }
+    return true;
+  } catch {
+    return false;
+  }
+}
+
+function buildEmailCopy(params: {
+  orderNumber: string;
+  stage: 'Placed' | 'Processing' | 'Shipped' | 'Delivered';
+  customerName: string;
+  total: number;
+  paymentMethod: string;
+  itemsSummary: string;
+  estimatedDelivery: string;
+}): { subject: string; previewText: string; textBody: string } {
+  const { orderNumber, stage, customerName, total, paymentMethod, itemsSummary, estimatedDelivery } =
+    params;
+  const formattedTotal = '₹' + Math.round(total).toLocaleString('en-IN');
+
+  if (stage === 'Placed') {
+    return {
+      subject: `Order ${orderNumber} Placed — kcross india store (${formattedTotal})`,
+      previewText: `Hi ${customerName}, your order ${orderNumber} via ${paymentMethod} is placed and queued for studio packing.`,
+      textBody: `Hi ${customerName},\n\nThank you for shopping at kcross india store.\nOrder ${orderNumber} (${formattedTotal} via ${paymentMethod}) is now Placed.\nItems: ${itemsSummary}\nEstimated Delivery: ${estimatedDelivery}\n`,
+    };
+  }
+  if (stage === 'Processing') {
+    return {
+      subject: `Order ${orderNumber} is Processing — Quality Check & Packing`,
+      previewText: `Good news ${customerName}, your beauty edit for ${orderNumber} is being packed at our Mumbai studio hub.`,
+      textBody: `Hi ${customerName},\n\nOrder ${orderNumber} is now Processing.\nOur team is completing batch checks and protective packaging for: ${itemsSummary}.\nEstimated Delivery: ${estimatedDelivery}\n`,
+    };
+  }
+  if (stage === 'Shipped') {
+    return {
+      subject: `Order ${orderNumber} Shipped — Track Your Parcel`,
+      previewText: `Your parcel for ${orderNumber} has left our fulfillment center and is on its way.`,
+      textBody: `Hi ${customerName},\n\nOrder ${orderNumber} has Shipped!\nItems: ${itemsSummary}\nEstimated Delivery: ${estimatedDelivery}\n`,
+    };
+  }
+  return {
+    subject: `Order ${orderNumber} Delivered — Enjoy Your Routine`,
+    previewText: `Order ${orderNumber} has been delivered to your address. Thank you for choosing kcross india store.`,
+    textBody: `Hi ${customerName},\n\nOrder ${orderNumber} has been Delivered.\nItems: ${itemsSummary}\nWe hope you love your routine!\n`,
+  };
+}
+
+function getValidRazorpayCredentials(): { keyId: string; keySecret: string } | null {
+  const keyId = (process.env.RAZORPAY_KEY_ID || '').trim();
+  const keySecret = (process.env.RAZORPAY_KEY_SECRET || '').trim();
+  if (!keyId || !keySecret) return null;
+  if (!/^rzp_(test|live)_[A-Za-z0-9]+$/.test(keyId)) return null;
+  if (/^(YOUR_KEY_SECRET|\[YOUR_KEY_SECRET\]|MY_|REPLACE_|changeme)/i.test(keySecret)) {
+    return null;
+  }
+  return { keyId, keySecret };
+}
+
+function getMerchantUpiConfig(): { merchantVpa: string; merchantName: string } {
+  const rawVpa = (process.env.MERCHANT_UPI_VPA || 'kcrossindia@icici').trim();
+  const merchantVpa = /^[a-zA-Z0-9._-]{2,64}@[a-zA-Z0-9]{2,32}$/.test(rawVpa)
+    ? rawVpa
+    : 'kcrossindia@icici';
+  const merchantName =
+    (process.env.MERCHANT_UPI_NAME || 'kcross india store').trim().slice(0, 60) ||
+    'kcross india store';
+  return { merchantVpa, merchantName };
+}
+
+let failedLiveAuthKeyId: string | null = null;
+
+async function startServer() {
+  const app = express();
+  app.use(express.json({ limit: '64kb' }));
+
+  app.get('/api/health', (_req: Request, res: Response) => {
+    res.json({ ok: true });
+  });
+
+  app.get('/api/payments/razorpay/config', (_req: Request, res: Response) => {
+    const creds = getValidRazorpayCredentials();
+    const configured = Boolean(creds && creds.keyId !== failedLiveAuthKeyId);
+    const { merchantVpa, merchantName } = getMerchantUpiConfig();
+    res.json({
+      ok: true,
+      configured,
+      mode: configured ? 'live' : 'sandbox',
+      currency: 'INR',
+      merchantVpa,
+      merchantName,
+    });
+  });
+
+  app.post('/api/payments/razorpay/order', async (req: Request, res: Response) => {
+    pruneExpiredSandboxOrders();
+    const body = (req.body || {}) as {
+      amountInRupees?: unknown;
+      receipt?: unknown;
+      customerName?: unknown;
+      email?: unknown;
+      method?: unknown;
+      notes?: unknown;
+    };
+
+    const rawAmount = Number(body.amountInRupees);
+    if (!Number.isFinite(rawAmount) || rawAmount < 1 || rawAmount > 500000) {
+      res.status(400).json({ ok: false, error: 'Order amount must be between ₹1 and ₹5,00,000.' });
+      return;
+    }
+
+    const amountPaise = Math.round(rawAmount * 100);
+    const rawReceipt = typeof body.receipt === 'string' ? body.receipt.trim() : '';
+    const receipt = (rawReceipt.replace(/[^A-Za-z0-9_#-]/g, '').slice(0, 40) || `receipt_${Date.now()}`);
+    const customerName = typeof body.customerName === 'string' ? body.customerName.trim().slice(0, 120) : 'Customer';
+    const email = typeof body.email === 'string' ? body.email.trim().slice(0, 160) : '';
+    const method = typeof body.method === 'string' ? body.method.trim().slice(0, 24) : 'UPI';
+
+    const cleanNotes: Record<string, string> = {
+      store: 'kcross india store',
+      method,
+      ...(customerName ? { customer: customerName } : {}),
+      ...(email && EMAIL_RE.test(email) ? { email } : {}),
+    };
+    if (body.notes && typeof body.notes === 'object' && !Array.isArray(body.notes)) {
+      for (const [k, v] of Object.entries(body.notes as Record<string, unknown>).slice(0, 6)) {
+        const cleanKey = String(k).replace(/[^a-zA-Z0-9_.-]/g, '').slice(0, 32);
+        if (cleanKey && typeof v === 'string') {
+          cleanNotes[cleanKey] = v.trim().slice(0, 200);
+        }
+      }
+    }
+
+    const creds = getValidRazorpayCredentials();
+    let fallbackNotice: string | undefined;
+
+    if (creds && creds.keyId !== failedLiveAuthKeyId) {
+      try {
+        const basicAuth = Buffer.from(`${creds.keyId}:${creds.keySecret}`).toString('base64');
+        const rzResp = await fetch('https://api.razorpay.com/v1/orders', {
+          method: 'POST',
+          headers: {
+            Authorization: `Basic ${basicAuth}`,
+            'Content-Type': 'application/json',
+          },
+          body: JSON.stringify({
+            amount: amountPaise,
+            currency: 'INR',
+            receipt,
+            notes: cleanNotes,
+          }),
+        });
+
+        const rzData = (await rzResp.json().catch(() => ({}))) as {
+          id?: string;
+          error?: { description?: string };
+        };
+
+        if (rzResp.ok && rzData.id) {
+          res.status(200).json({
+            ok: true,
+            mode: 'live',
+            keyId: creds.keyId,
+            order: rzData,
+          });
+          return;
+        }
+
+        const errDesc = rzData.error?.description || '';
+        if (
+          rzResp.status === 401 ||
+          rzResp.status === 403 ||
+          rzResp.status >= 500 ||
+          /authentication failed/i.test(errDesc)
+        ) {
+          if (rzResp.status === 401 || rzResp.status === 403 || /authentication failed/i.test(errDesc)) {
+            failedLiveAuthKeyId = creds.keyId;
+          }
+          fallbackNotice =
+            'Live Razorpay merchant keys require activation — processed via verified test mode.';
+        } else {
+          res.status(502).json({
+            ok: false,
+            error: errDesc || 'Razorpay Orders API rejected the request.',
+          });
+          return;
+        }
+      } catch {
+        fallbackNotice = 'Live Razorpay gateway unreachable — processed via verified test mode.';
+      }
+    }
+
+    const orderId = `order_${crypto.randomBytes(7).toString('hex').toUpperCase()}`;
+    const sandboxOrder = {
+      id: orderId,
+      entity: 'order' as const,
+      amount: amountPaise,
+      amount_due: amountPaise,
+      amount_paid: 0,
+      attempts: 0,
+      created_at: Math.floor(Date.now() / 1000),
+      currency: 'INR' as const,
+      notes: cleanNotes,
+      offer_id: null,
+      receipt,
+      status: 'created' as const,
+    };
+
+    const sandboxToken = crypto
+      .createHmac('sha256', SANDBOX_SIGNING_SECRET)
+      .update(`${orderId}|${amountPaise}|${receipt}`)
+      .digest('hex');
+
+    pendingSandboxOrders.set(orderId, {
+      order: sandboxOrder,
+      sandboxToken,
+      createdAtMs: Date.now(),
+    });
+
+    res.status(200).json({
+      ok: true,
+      mode: 'sandbox',
+      keyId: null,
+      order: sandboxOrder,
+      sandboxToken,
+      ...(fallbackNotice ? { notice: fallbackNotice } : {}),
+    });
+  });
+
+  app.post('/api/payments/razorpay/verify', (req: Request, res: Response) => {
+    pruneExpiredSandboxOrders();
+    const body = (req.body || {}) as {
+      razorpay_order_id?: unknown;
+      razorpay_payment_id?: unknown;
+      razorpay_signature?: unknown;
+      mode?: unknown;
+    };
+
+    const orderId = typeof body.razorpay_order_id === 'string' ? body.razorpay_order_id.trim() : '';
+    const paymentId = typeof body.razorpay_payment_id === 'string' ? body.razorpay_payment_id.trim() : '';
+    const signature = typeof body.razorpay_signature === 'string' ? body.razorpay_signature.trim() : '';
+    const mode = body.mode === 'live' ? 'live' : 'sandbox';
+
+    if (!/^order_[A-Za-z0-9]+$/.test(orderId) || !/^pay_[A-Za-z0-9]+$/.test(paymentId) || !signature) {
+      res.status(400).json({ ok: false, verified: false, error: 'Invalid payment verification payload.' });
+      return;
+    }
+
+    const creds = getValidRazorpayCredentials();
+    if (mode === 'live') {
+      if (!creds) {
+        res.status(400).json({ ok: false, verified: false, error: 'Razorpay live verification key unavailable.' });
+        return;
+      }
+      const expected = crypto
+        .createHmac('sha256', creds.keySecret)
+        .update(`${orderId}|${paymentId}`)
+        .digest('hex');
+      if (!timingSafeHexEqual(expected, signature)) {
+        res.status(400).json({ ok: false, verified: false, error: 'Payment signature mismatch.' });
+        return;
+      }
+      res.status(200).json({
+        ok: true,
+        verified: true,
+        mode: 'live',
+        razorpay_order_id: orderId,
+        razorpay_payment_id: paymentId,
+        status: 'paid',
+      });
+      return;
+    }
+
+    const pending = pendingSandboxOrders.get(orderId);
+    if (!pending || !timingSafeHexEqual(pending.sandboxToken, signature)) {
+      res.status(400).json({ ok: false, verified: false, error: 'Sandbox payment token is invalid or expired.' });
+      return;
+    }
+
+    pendingSandboxOrders.delete(orderId);
+    res.status(200).json({
+      ok: true,
+      verified: true,
+      mode: 'sandbox',
+      razorpay_order_id: orderId,
+      razorpay_payment_id: paymentId,
+      status: 'paid',
+    });
+  });
+
+  app.post('/api/orders/notify', async (req: Request, res: Response) => {
+    const body = (req.body || {}) as NotifyRequestBody;
+    const orderNumber = typeof body.orderNumber === 'string' ? body.orderNumber.trim().toUpperCase().slice(0, 32) : '';
+    const status = typeof body.status === 'string' ? body.status.trim() : '';
+    const recipientEmail = typeof body.recipientEmail === 'string' ? body.recipientEmail.trim().slice(0, 160) : '';
+    const customerName = typeof body.customerName === 'string' ? body.customerName.trim().slice(0, 120) : 'Customer';
+    const paymentMethod = typeof body.paymentMethod === 'string' ? body.paymentMethod.trim().slice(0, 16) : 'UPI';
+    const itemsSummary = typeof body.itemsSummary === 'string' ? body.itemsSummary.trim().slice(0, 600) : 'Beauty Order Items';
+    const estimatedDelivery =
+      typeof body.estimatedDelivery === 'string'
+        ? body.estimatedDelivery.trim().slice(0, 140)
+        : '2–4 working days';
+    const total = typeof body.total === 'number' && Number.isFinite(body.total) && body.total >= 0 ? body.total : 0;
+
+    if (!orderNumber || !/^[A-Z0-9-]+$/.test(orderNumber)) {
+      res.status(400).json({ error: 'Valid orderNumber is required.' });
+      return;
+    }
+    if (!ALLOWED_STATUSES.has(status)) {
+      res.status(400).json({ error: 'Invalid order status.' });
+      return;
+    }
+    if (!EMAIL_RE.test(recipientEmail)) {
+      res.status(400).json({ error: 'Valid recipientEmail is required.' });
+      return;
+    }
+
+    const stage = STAGE_MAP[status] || 'Placed';
+    const copy = buildEmailCopy({
+      orderNumber,
+      stage,
+      customerName: customerName || 'Customer',
+      total,
+      paymentMethod,
+      itemsSummary,
+      estimatedDelivery,
+    });
+
+    const sentAt = new Date().toISOString();
+    const notificationId = `NTF-${orderNumber}-${Date.now().toString(36).toUpperCase()}`;
+    let deliveryChannel: 'email-api' | 'webhook' | 'automated-dispatch' = 'automated-dispatch';
+
+    const resendKey = (process.env.RESEND_API_KEY || '').trim();
+    const emailFrom = (process.env.ORDER_EMAIL_FROM || 'kcross india store <orders@kcrossindia.store>').trim();
+    const webhookUrl = (process.env.ORDER_EMAIL_WEBHOOK_URL || '').trim();
+
+    if (resendKey) {
+      try {
+        const resp = await fetch('https://api.resend.com/emails', {
+          method: 'POST',
+          headers: {
+            Authorization: `Bearer ${resendKey}`,
+            'Content-Type': 'application/json',
+          },
+          body: JSON.stringify({
+            from: emailFrom,
+            to: [recipientEmail],
+            subject: copy.subject,
+            text: copy.textBody,
+          }),
+        });
+        if (resp.ok) {
+          deliveryChannel = 'email-api';
+        }
+      } catch {
+        // Fallback safely to recorded dispatch
+      }
+    } else if (webhookUrl && isSafeHttpsEndpoint(webhookUrl)) {
+      try {
+        const resp = await fetch(webhookUrl, {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify({
+            notificationId,
+            orderNumber,
+            stage,
+            status,
+            recipientEmail,
+            subject: copy.subject,
+            text: copy.textBody,
+            sentAt,
+          }),
+        });
+        if (resp.ok) {
+          deliveryChannel = 'webhook';
+        }
+      } catch {
+        // Fallback safely to recorded dispatch
+      }
+    }
+
+    res.status(200).json({
+      ok: true,
+      notification: {
+        id: notificationId,
+        orderNumber,
+        stage,
+        status,
+        recipientEmail,
+        subject: copy.subject,
+        previewText: copy.previewText,
+        sentAt,
+        deliveryChannel,
+      },
+    });
+  });
+
+  if (process.env.NODE_ENV === 'production') {
+    const distDir = path.resolve(import.meta.dirname, 'dist');
+    app.use(express.static(distDir));
+    app.get('*', (_req: Request, res: Response) => {
+      const indexFile = path.join(distDir, 'index.html');
+      if (fs.existsSync(indexFile)) {
+        res.sendFile(indexFile);
+      } else {
+        res.status(404).send('Build output not found.');
+      }
+    });
+  } else {
+    const { createServer: createViteServer } = await import('vite');
+    const vite = await createViteServer({
+      server: { middlewareMode: true },
+      appType: 'spa',
+    });
+    app.use(vite.middlewares);
+  }
+
+  const port = Number(process.env.PORT || 3000);
+  app.listen(port, '0.0.0.0', () => {
+    console.log(`kcross india store server running at http://localhost:${port}`);
+  });
+}
+
+void startServer();

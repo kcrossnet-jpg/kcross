@@ -1,0 +1,1010 @@
+import React, { useEffect, useMemo, useState } from 'react';
+import {
+  ArrowLeft,
+  Banknote,
+  Check,
+  CheckCircle2,
+  Copy,
+  CreditCard,
+  ExternalLink,
+  Lock,
+  Mail,
+  QrCode,
+  ShieldCheck,
+  Smartphone,
+} from 'lucide-react';
+import QRCode from 'qrcode';
+import { PRODUCTS } from '../data/catalog';
+import {
+  CartItem,
+  OrderEmailNotification,
+  OrderRecord,
+  PendingCheckoutDraft,
+} from '../types/store';
+import {
+  buildUpiPaymentUri,
+  calculateCartTotals,
+  canPlaceOrder,
+  detectCardNetwork,
+  formatCardExpiryDisplay,
+  formatCardNumberDisplay,
+  formatINR,
+  formatMaskedPaymentLabel,
+  generateOrderNumber,
+  generatePaymentReference,
+  ORDER_TIMELINE_STEPS,
+  toRazorpaySubunits,
+  validatePaymentDetails,
+} from '../utils/storeLogic';
+import {
+  createRazorpayServerOrder,
+  fetchRazorpayGatewayConfig,
+  openLiveRazorpayCheckout,
+  verifyRazorpayPaymentOnServer,
+} from '../services/razorpayService';
+import { ProductArt } from './ProductArt';
+
+interface PaymentGatewayViewProps {
+  items: CartItem[];
+  appliedCoupon: string | null;
+  authReady: boolean;
+  isAuthenticated: boolean;
+  draft: PendingCheckoutDraft | null;
+  latestNotification?: OrderEmailNotification | null;
+  onEditDelivery: () => void;
+  onRequireLogin: () => void;
+  onPlaceOrder: (order: OrderRecord) => boolean;
+  onTrackOrder: (orderNumber: string) => void;
+  onContinueShopping: () => void;
+}
+
+export const PaymentGatewayView: React.FC<PaymentGatewayViewProps> = ({
+  items,
+  appliedCoupon,
+  authReady,
+  isAuthenticated,
+  draft,
+  latestNotification,
+  onEditDelivery,
+  onRequireLogin,
+  onPlaceOrder,
+  onTrackOrder,
+  onContinueShopping,
+}) => {
+  const [method, setMethod] = useState<'UPI' | 'Card' | 'COD'>(draft?.preferredMethod ?? 'UPI');
+  const [upiMode, setUpiMode] = useState<'vpa' | 'qr'>('vpa');
+  const [upiId, setUpiId] = useState('');
+  const [qrConfirmed, setQrConfirmed] = useState(false);
+
+  const [cardHolder, setCardHolder] = useState(draft?.customerName ?? '');
+  const [cardNumber, setCardNumber] = useState('');
+  const [cardExpiry, setCardExpiry] = useState('');
+  const [cardCvv, setCardCvv] = useState('');
+
+  const [codConfirmed, setCodConfirmed] = useState(false);
+  const [errors, setErrors] = useState<Record<string, string>>({});
+  const [gatewayError, setGatewayError] = useState<string | null>(null);
+  const [gatewayMode, setGatewayMode] = useState<'live' | 'sandbox'>('sandbox');
+  const [merchantVpa, setMerchantVpa] = useState('kcrossindia@icici');
+  const [merchantName, setMerchantName] = useState('kcross india store');
+  const [qrDataUrl, setQrDataUrl] = useState<string | null>(null);
+  const [copiedVpa, setCopiedVpa] = useState(false);
+  const [activeRazorpayOrderId, setActiveRazorpayOrderId] = useState<string | null>(null);
+  const [isProcessing, setIsProcessing] = useState(false);
+  const [confirmedOrder, setConfirmedOrder] = useState<OrderRecord | null>(null);
+
+  const totals = calculateCartTotals(items, appliedCoupon);
+
+  useEffect(() => {
+    let active = true;
+    void fetchRazorpayGatewayConfig().then((cfg) => {
+      if (!active) return;
+      setGatewayMode(cfg.mode);
+      if (cfg.merchantVpa) setMerchantVpa(cfg.merchantVpa);
+      if (cfg.merchantName) setMerchantName(cfg.merchantName);
+    });
+    return () => {
+      active = false;
+    };
+  }, []);
+
+  useEffect(() => {
+    if (draft?.preferredMethod) {
+      setMethod(draft.preferredMethod);
+    }
+    if (draft?.customerName) {
+      setCardHolder(draft.customerName);
+    }
+  }, [draft]);
+
+  const upiUri = useMemo(() => {
+    try {
+      return buildUpiPaymentUri({
+        payeeVpa: merchantVpa,
+        payeeName: merchantName,
+        amountInRupees: totals.total,
+        transactionNote: `${merchantName} order`,
+        transactionRef: activeRazorpayOrderId ?? undefined,
+      });
+    } catch {
+      return '';
+    }
+  }, [merchantVpa, merchantName, totals.total, activeRazorpayOrderId]);
+
+  useEffect(() => {
+    if (!upiUri) {
+      setQrDataUrl(null);
+      return;
+    }
+    let active = true;
+    void QRCode.toDataURL(upiUri, {
+      width: 220,
+      margin: 2,
+      errorCorrectionLevel: 'M',
+      color: {
+        dark: '#1C1613',
+        light: '#FFFFFF',
+      },
+    })
+      .then((dataUrl) => {
+        if (active) setQrDataUrl(dataUrl);
+      })
+      .catch(() => {
+        if (active) setQrDataUrl(null);
+      });
+    return () => {
+      active = false;
+    };
+  }, [upiUri]);
+
+  const clearFieldError = (field: string) => {
+    setGatewayError(null);
+    setErrors((prev) => {
+      if (!prev[field]) return prev;
+      const next = { ...prev };
+      delete next[field];
+      return next;
+    });
+  };
+
+  const handleCopyVpa = async () => {
+    try {
+      await navigator.clipboard?.writeText(merchantVpa);
+      setCopiedVpa(true);
+      window.setTimeout(() => setCopiedVpa(false), 2000);
+    } catch {
+      // Ignore clipboard permission denials cleanly
+    }
+  };
+
+  const orderGate = canPlaceOrder({
+    authReady,
+    isAuthenticated,
+    itemCount: items.length,
+  });
+
+  if (!authReady) {
+    return (
+      <section className="py-12 max-w-3xl mx-auto">
+        <div className="rounded-2xl border border-[#EAE1D8] bg-white p-8 text-center text-sm text-[#6E6058]">
+          Checking your customer session before loading payment...
+        </div>
+      </section>
+    );
+  }
+
+  if (!isAuthenticated) {
+    return (
+      <section className="py-12 max-w-xl mx-auto">
+        <div className="rounded-2xl border border-[#F5C2C7] bg-[#FDF2F2] p-8 text-center space-y-4">
+          <Lock className="h-8 w-8 text-[#9A3412] mx-auto" aria-hidden="true" />
+          <h1 className="font-display text-2xl sm:text-3xl font-medium text-[#1C1613]">
+            Sign in required before payment
+          </h1>
+          <p className="text-sm text-[#574B44]">
+            Please sign in to your customer account to complete payment and place your order. Your
+            bag items stay saved.
+          </p>
+          <button
+            type="button"
+            onClick={onRequireLogin}
+            className="rounded-lg bg-[#C2410C] px-6 py-3 text-sm font-semibold text-white hover:bg-[#9A3412]"
+          >
+            Sign In to Continue
+          </button>
+        </div>
+      </section>
+    );
+  }
+
+  if (confirmedOrder) {
+    const activeNotif =
+      latestNotification && latestNotification.orderNumber === confirmedOrder.orderNumber
+        ? latestNotification
+        : confirmedOrder.emailNotifications?.[0] ?? null;
+
+    return (
+      <section className="py-8 sm:py-12 max-w-3xl mx-auto space-y-6">
+        {/* Progress Stepper */}
+        <nav aria-label="Checkout progress" className="flex flex-wrap items-center gap-2 text-xs font-semibold text-[#6E6058]">
+          <span>1. Delivery</span>
+          <span aria-hidden="true">→</span>
+          <span>2. Payment</span>
+          <span aria-hidden="true">→</span>
+          <span className="text-[#1E462A]">3. Payment &amp; Order Confirmed</span>
+        </nav>
+
+        <div className="rounded-2xl border border-[#C6DFCB] bg-[#F3FAF5] p-6 sm:p-8 space-y-3">
+          <div className="flex items-center gap-2.5 text-[#1E462A]">
+            <CheckCircle2 className="h-6 w-6 shrink-0" aria-hidden="true" />
+            <h1 className="font-display text-2xl sm:text-3xl font-medium">
+              Payment Complete &amp; Order Placed
+            </h1>
+          </div>
+          <p className="text-sm text-[#2D5A3B]">
+            Order <strong className="font-mono-num">{confirmedOrder.orderNumber}</strong> is now at{' '}
+            <strong>Placed</strong> stage. Payment reference{' '}
+            <strong className="font-mono-num">{confirmedOrder.paymentRef}</strong> recorded
+            {confirmedOrder.razorpayOrderId ? (
+              <>
+                {' '}
+                (Razorpay Order <strong className="font-mono-num">{confirmedOrder.razorpayOrderId}</strong>).
+              </>
+            ) : (
+              '.'
+            )}
+          </p>
+          <div className="inline-flex items-center gap-2 rounded-lg border border-[#C6DFCB] bg-white px-3.5 py-2 text-xs text-[#1E462A]">
+            <Mail className="h-3.5 w-3.5 shrink-0" aria-hidden="true" />
+            <span>
+              {activeNotif
+                ? `Automated status email dispatched to ${activeNotif.recipientEmail} (${activeNotif.stage})`
+                : `Automated order confirmation email triggered for ${confirmedOrder.email}`}
+            </span>
+          </div>
+        </div>
+
+        <div className="rounded-2xl border border-[#EAE1D8] bg-white p-6 space-y-5">
+          <div className="grid grid-cols-1 sm:grid-cols-2 gap-4 border-b border-[#F3ECE4] pb-5 text-xs">
+            <div>
+              <span className="text-[#6E6058] block">Delivering To</span>
+              <p className="mt-1 font-semibold text-sm text-[#1C1613]">
+                {confirmedOrder.customerName}
+              </p>
+              <p className="text-[#574B44]">
+                {confirmedOrder.address}, {confirmedOrder.city} — {confirmedOrder.pinCode}
+              </p>
+            </div>
+            <div className="sm:text-right">
+              <span className="text-[#6E6058] block">Payment Details</span>
+              <p className="mt-1 font-semibold text-sm text-[#1C1613]">
+                {confirmedOrder.paymentLabel || confirmedOrder.paymentMethod}
+              </p>
+              <p className="font-mono-num text-[#574B44]">
+                Ref: {confirmedOrder.razorpayPaymentId || confirmedOrder.paymentRef}
+              </p>
+              {confirmedOrder.razorpayOrderId && (
+                <p className="font-mono-num text-[11px] text-[#6E6058]">
+                  Razorpay Order: {confirmedOrder.razorpayOrderId}
+                </p>
+              )}
+            </div>
+          </div>
+
+          <div className="space-y-2.5">
+            <h2 className="text-xs font-semibold uppercase tracking-wider text-[#6E6058]">
+              Items Ordered ({confirmedOrder.items.reduce((s, i) => s + i.quantity, 0)})
+            </h2>
+            {confirmedOrder.items.map((item) => (
+              <div
+                key={item.key}
+                className="flex items-center gap-3 rounded-xl border border-[#F3ECE4] bg-[#FCF9F5] p-3 text-xs"
+              >
+                <ProductArt
+                  form={item.visualForm}
+                  brand={item.brand}
+                  surfaceTone={item.surfaceTone}
+                  accentTone={item.accentTone}
+                  imageUrl={item.imageUrl ?? PRODUCTS.find((p) => p.id === item.productId)?.imageUrl}
+                  imageAlt={item.name}
+                  className="h-12 w-12 rounded-lg shrink-0"
+                />
+                <div className="min-w-0 flex-1">
+                  <p className="font-semibold text-[#1C1613] truncate">{item.name}</p>
+                  <p className="text-[#6E6058]">
+                    {item.brand} · {item.variantLabel} × {item.quantity}
+                  </p>
+                </div>
+                <span className="font-bold text-[#1C1613] tabular-nums">
+                  {formatINR(item.price * item.quantity)}
+                </span>
+              </div>
+            ))}
+          </div>
+
+          <div className="flex justify-between border-t border-[#EAE1D8] pt-4 text-base font-bold text-[#1C1613] tabular-nums">
+            <span>{confirmedOrder.paymentMethod === 'COD' ? 'Payable on Delivery' : 'Total Paid'}</span>
+            <span>{formatINR(confirmedOrder.total)}</span>
+          </div>
+
+          <div className="flex flex-wrap gap-3 pt-2">
+            <button
+              type="button"
+              onClick={() => onTrackOrder(confirmedOrder.orderNumber)}
+              className="flex-1 min-w-[200px] rounded-lg bg-[#C2410C] px-5 py-3 text-sm font-semibold text-white hover:bg-[#9A3412]"
+            >
+              Track Order &amp; View Timeline
+            </button>
+            <button
+              type="button"
+              onClick={onContinueShopping}
+              className="rounded-lg border border-[#D8CEC4] bg-white px-5 py-3 text-sm font-semibold text-[#1C1613] hover:border-[#1C1613]"
+            >
+              Continue Shopping
+            </button>
+          </div>
+        </div>
+      </section>
+    );
+  }
+
+  if (!draft || items.length === 0) {
+    return (
+      <section className="py-12 max-w-xl mx-auto">
+        <div className="rounded-2xl border border-[#EAE1D8] bg-white p-8 text-center space-y-4">
+          <h1 className="font-display text-2xl font-medium text-[#1C1613]">
+            No active checkout session
+          </h1>
+          <p className="text-sm text-[#6E6058]">
+            Add products to your bag and enter your delivery address first to proceed to payment.
+          </p>
+          <button
+            type="button"
+            onClick={onEditDelivery}
+            className="rounded-lg bg-[#C2410C] px-5 py-2.5 text-sm font-semibold text-white hover:bg-[#9A3412]"
+          >
+            Open Shopping Bag
+          </button>
+        </div>
+      </section>
+    );
+  }
+
+  const handleConfirmPaymentAndOrder = async (e: React.FormEvent) => {
+    e.preventDefault();
+    setGatewayError(null);
+    if (!orderGate.allowed) {
+      onRequireLogin();
+      return;
+    }
+
+    const paymentInput = {
+      method,
+      upiMode,
+      upiId,
+      qrConfirmed,
+      cardHolder,
+      cardNumber,
+      cardExpiry,
+      cardCvv,
+      codConfirmed,
+    };
+    const validation = validatePaymentDetails(paymentInput);
+    setErrors(validation);
+    if (Object.keys(validation).length > 0) return;
+
+    setIsProcessing(true);
+    try {
+      const orderNumber = generateOrderNumber();
+      const paymentLabel = formatMaskedPaymentLabel(paymentInput);
+      let paymentRef = generatePaymentReference(method);
+      let razorpayOrderId: string | undefined;
+      let razorpayPaymentId: string | undefined;
+
+      if (method === 'UPI' && upiMode === 'qr') {
+        paymentRef = `UPIQR-${Date.now().toString(36).slice(-6).toUpperCase()}`;
+      } else if ((method === 'UPI' || method === 'Card') && totals.total >= 1) {
+        const orderResponse = await createRazorpayServerOrder({
+          amountInRupees: totals.total,
+          receipt: orderNumber,
+          customerName: draft.customerName.trim(),
+          email: draft.email.trim(),
+          method,
+          notes: {
+            city: draft.city.trim(),
+            pinCode: draft.pinCode.trim(),
+            ...(draft.phoneNumber?.trim() ? { contact: draft.phoneNumber.trim() } : {}),
+            ...(totals.couponCode ? { coupon: totals.couponCode } : {}),
+          },
+        });
+
+        setGatewayMode(orderResponse.mode);
+        setActiveRazorpayOrderId(orderResponse.order.id);
+        razorpayOrderId = orderResponse.order.id;
+
+        if (orderResponse.mode === 'live' && orderResponse.keyId) {
+          const checkoutResp = await openLiveRazorpayCheckout({
+            keyId: orderResponse.keyId,
+            order: orderResponse.order,
+            customerName: draft.customerName.trim(),
+            email: draft.email.trim(),
+            contact: draft.phoneNumber?.trim(),
+            address: `${draft.address.trim()}, ${draft.city.trim()} - ${draft.pinCode.trim()}`,
+            description: `Order ${orderNumber} · kcross india store`,
+          });
+          const verified = await verifyRazorpayPaymentOnServer({
+            razorpay_order_id: checkoutResp.razorpay_order_id,
+            razorpay_payment_id: checkoutResp.razorpay_payment_id,
+            razorpay_signature: checkoutResp.razorpay_signature,
+            mode: 'live',
+          });
+          razorpayPaymentId = verified.razorpay_payment_id;
+          paymentRef = verified.razorpay_payment_id;
+        } else {
+          const syntheticPayId = `pay_${Math.random().toString(36).slice(2, 10).toUpperCase()}${Date.now().toString(36).slice(-4).toUpperCase()}`;
+          const verified = await verifyRazorpayPaymentOnServer({
+            razorpay_order_id: orderResponse.order.id,
+            razorpay_payment_id: syntheticPayId,
+            razorpay_signature: orderResponse.sandboxToken || '',
+            mode: 'sandbox',
+          });
+          razorpayPaymentId = verified.razorpay_payment_id;
+          paymentRef = verified.razorpay_payment_id;
+        }
+      }
+
+      const placedAt = new Date().toISOString();
+      const placedStep = ORDER_TIMELINE_STEPS[0];
+      const newOrder: OrderRecord = {
+        orderNumber,
+        placedAt,
+        status: 'Confirmed',
+        paymentMethod: method,
+        paymentRef,
+        paymentLabel,
+        ...(razorpayOrderId ? { razorpayOrderId } : {}),
+        ...(razorpayPaymentId ? { razorpayPaymentId } : {}),
+        customerName: draft.customerName.trim(),
+        email: draft.email.trim(),
+        address: draft.address.trim(),
+        city: draft.city.trim(),
+        pinCode: draft.pinCode.trim(),
+        items: [...items],
+        subtotal: totals.subtotal,
+        couponCode: totals.couponCode,
+        couponDiscount: totals.couponDiscount,
+        shippingFee: totals.shippingFee,
+        total: totals.total,
+        estimatedDelivery: 'Dispatching within 24 hours · 2–4 working days',
+        statusHistory: [
+          {
+            status: 'Confirmed',
+            stage: placedStep.stage,
+            timestamp: placedAt,
+            title: placedStep.title,
+            description: `${placedStep.description} (${paymentLabel}${razorpayOrderId ? ` · ${razorpayOrderId}` : ''})`,
+          },
+        ],
+      };
+
+      const placed = onPlaceOrder(newOrder);
+      if (placed) {
+        setConfirmedOrder(newOrder);
+      }
+    } catch (err) {
+      setGatewayError(
+        err instanceof Error ? err.message : 'Unable to process Razorpay payment right now.'
+      );
+    } finally {
+      setIsProcessing(false);
+    }
+  };
+
+  const cardNetwork = detectCardNetwork(cardNumber);
+
+  return (
+    <section className="py-8 sm:py-10 space-y-6">
+      {/* Header & Stepper */}
+      <div className="border-b border-[#EAE1D8] pb-5 flex flex-wrap items-center justify-between gap-4">
+        <div>
+          <nav
+            aria-label="Checkout progress"
+            className="flex items-center gap-2 text-xs font-semibold text-[#6E6058]"
+          >
+            <button type="button" onClick={onEditDelivery} className="hover:text-[#1C1613] underline">
+              1. Bag &amp; Delivery
+            </button>
+            <span aria-hidden="true">→</span>
+            <span className="text-[#C2410C]">2. Payment Page</span>
+            <span aria-hidden="true">→</span>
+            <span>3. Order Placed</span>
+          </nav>
+          <h1 className="mt-1.5 font-display text-3xl sm:text-4xl font-medium text-[#1C1613]">
+            Complete Payment
+          </h1>
+          <p className="mt-1 text-xs sm:text-sm text-[#6E6058]">
+            Choose UPI, Credit/Debit Card, or Cash on Delivery to place order{' '}
+            <strong className="text-[#1C1613] tabular-nums">{formatINR(totals.total)}</strong>.
+          </p>
+        </div>
+
+        <button
+          type="button"
+          onClick={onEditDelivery}
+          className="inline-flex items-center gap-1.5 rounded-lg border border-[#EAE1D8] bg-white px-3.5 py-2 text-xs font-semibold text-[#1C1613] hover:border-[#1C1613]"
+        >
+          <ArrowLeft className="h-3.5 w-3.5" aria-hidden="true" />
+          <span>Edit Delivery Details</span>
+        </button>
+      </div>
+
+      <div className="grid grid-cols-1 lg:grid-cols-12 gap-6 sm:gap-8 items-start">
+        {/* Left: Payment Pages */}
+        <form
+          onSubmit={handleConfirmPaymentAndOrder}
+          noValidate
+          className="lg:col-span-7 rounded-2xl border border-[#EAE1D8] bg-white p-5 sm:p-7 space-y-6"
+        >
+          {/* Payment Page Method Selector */}
+          <div>
+            <span className="block text-xs font-semibold uppercase tracking-wider text-[#6E6058] mb-2.5">
+              Select Payment Method
+            </span>
+            <div className="grid grid-cols-1 sm:grid-cols-3 gap-2.5" role="tablist" aria-label="Payment method">
+              {(
+                [
+                  { id: 'UPI', label: 'UPI / QR Pay', sub: 'GPay, PhonePe, Paytm', Icon: Smartphone },
+                  { id: 'Card', label: 'Credit / Debit Card', sub: 'Visa, Mastercard, RuPay', Icon: CreditCard },
+                  { id: 'COD', label: 'Cash on Delivery', sub: 'Zero extra fee', Icon: Banknote },
+                ] as const
+              ).map(({ id, label, sub, Icon }) => {
+                const active = method === id;
+                return (
+                  <button
+                    key={id}
+                    type="button"
+                    role="tab"
+                    aria-selected={active}
+                    onClick={() => {
+                      setMethod(id);
+                      setErrors({});
+                      setGatewayError(null);
+                    }}
+                    className={`rounded-xl border p-3.5 text-left transition-colors ${
+                      active
+                        ? 'border-[#C2410C] bg-[#FFF8F3]'
+                        : 'border-[#EAE1D8] bg-[#FCF9F5] hover:border-[#1C1613]'
+                    }`}
+                  >
+                    <div className="flex items-center gap-2">
+                      <Icon
+                        className={`h-4 w-4 ${active ? 'text-[#C2410C]' : 'text-[#574B44]'}`}
+                        aria-hidden="true"
+                      />
+                      <span className="text-xs font-semibold text-[#1C1613]">{label}</span>
+                    </div>
+                    <p className="mt-1 text-[11px] text-[#6E6058]">{sub}</p>
+                  </button>
+                );
+              })}
+            </div>
+          </div>
+
+          {/* Sub-Page 1: UPI Payment */}
+          {method === 'UPI' && (
+            <div className="space-y-4 border-t border-[#F3ECE4] pt-5">
+              <div className="flex flex-wrap items-center justify-between gap-2">
+                <h2 className="font-display text-xl font-medium text-[#1C1613]">
+                  UPI Instant Payment
+                </h2>
+                <div className="inline-flex rounded-lg border border-[#EAE1D8] bg-[#FCF9F5] p-0.5 text-xs font-semibold">
+                  <button
+                    type="button"
+                    onClick={() => {
+                      setUpiMode('vpa');
+                      setErrors({});
+                      setGatewayError(null);
+                    }}
+                    className={`rounded-md px-3 py-1.5 ${
+                      upiMode === 'vpa' ? 'bg-white text-[#1C1613] shadow-sm' : 'text-[#6E6058]'
+                    }`}
+                  >
+                    Enter UPI ID
+                  </button>
+                  <button
+                    type="button"
+                    onClick={() => {
+                      setUpiMode('qr');
+                      setErrors({});
+                      setGatewayError(null);
+                    }}
+                    className={`rounded-md px-3 py-1.5 ${
+                      upiMode === 'qr' ? 'bg-white text-[#1C1613] shadow-sm' : 'text-[#6E6058]'
+                    }`}
+                  >
+                    Scan QR Code
+                  </button>
+                </div>
+              </div>
+
+              {upiMode === 'vpa' ? (
+                <div className="space-y-3">
+                  <div>
+                    <label htmlFor="pay-upi-id" className="block text-xs font-semibold text-[#1C1613] mb-1">
+                      UPI ID / VPA
+                    </label>
+                    <input
+                      id="pay-upi-id"
+                      type="text"
+                      value={upiId}
+                      onChange={(e) => {
+                        setUpiId(e.target.value);
+                        clearFieldError('upiId');
+                      }}
+                      placeholder="yourname@okicici"
+                      className="w-full rounded-lg border border-[#EAE1D8] bg-[#FCF9F5] px-3.5 py-2.5 text-sm font-mono-num text-[#1C1613] focus:border-[#C2410C] focus:outline-none"
+                    />
+                    {errors.upiId && (
+                      <p className="mt-1 text-xs text-[#B91C1C]">{errors.upiId}</p>
+                    )}
+                  </div>
+                  <div className="flex flex-wrap items-center gap-2 text-[11px]">
+                    <span className="text-[#6E6058]">Popular handles:</span>
+                    {['@okicici', '@oksbi', '@ybl', '@paytm'].map((handle) => (
+                      <button
+                        key={handle}
+                        type="button"
+                        onClick={() => {
+                          const base = (upiId.split('@')[0] || 'customer').replace(/[^a-zA-Z0-9._-]/g, '');
+                          setUpiId(`${base}${handle}`);
+                          clearFieldError('upiId');
+                        }}
+                        className="rounded-md border border-[#EAE1D8] bg-[#FCF9F5] px-2 py-1 font-mono-num text-[#1C1613] hover:border-[#C2410C]"
+                      >
+                        {handle}
+                      </button>
+                    ))}
+                  </div>
+                </div>
+              ) : (
+                <div className="rounded-xl border border-[#EAE1D8] bg-[#FCF9F5] p-5 flex flex-col sm:flex-row items-center gap-5">
+                  <div className="rounded-xl border border-[#EAE1D8] bg-white p-3 shrink-0 text-center space-y-2">
+                    {qrDataUrl ? (
+                      <img
+                        src={qrDataUrl}
+                        alt={`UPI QR Code to pay ${formatINR(totals.total)} to ${merchantVpa}`}
+                        className="h-44 w-44 rounded-lg mx-auto block"
+                      />
+                    ) : (
+                      <div className="h-44 w-44 flex items-center justify-center">
+                        <QrCode className="h-24 w-24 text-[#1C1613] mx-auto" aria-hidden="true" />
+                      </div>
+                    )}
+                    <div className="flex items-center justify-center gap-1.5">
+                      <span className="font-mono-num text-[11px] font-semibold text-[#1C1613]">
+                        {merchantVpa}
+                      </span>
+                      <button
+                        type="button"
+                        onClick={() => {
+                          void handleCopyVpa();
+                        }}
+                        aria-label="Copy merchant UPI ID"
+                        className="inline-flex items-center gap-1 rounded border border-[#EAE1D8] bg-[#FCF9F5] px-1.5 py-0.5 text-[10px] font-semibold text-[#1C1613] hover:border-[#C2410C]"
+                      >
+                        {copiedVpa ? (
+                          <>
+                            <Check className="h-3 w-3 text-[#1E462A]" aria-hidden="true" />
+                            <span>Copied</span>
+                          </>
+                        ) : (
+                          <>
+                            <Copy className="h-3 w-3" aria-hidden="true" />
+                            <span>Copy</span>
+                          </>
+                        )}
+                      </button>
+                    </div>
+                  </div>
+                  <div className="space-y-3 text-xs flex-1">
+                    <p className="font-semibold text-[#1C1613]">
+                      Scan with GPay, PhonePe, Paytm, or BHIM to pay {formatINR(totals.total)}
+                    </p>
+                    <p className="text-[#6E6058]">
+                      Merchant: {merchantName} · Verified Pan-India Retail UPI
+                    </p>
+                    {upiUri && (
+                      <div>
+                        <a
+                          href={upiUri}
+                          className="inline-flex items-center gap-1.5 rounded-lg border border-[#C2410C] bg-white px-3 py-1.5 text-xs font-semibold text-[#C2410C] hover:bg-[#FFF8F3]"
+                        >
+                          <ExternalLink className="h-3.5 w-3.5" aria-hidden="true" />
+                          <span>Open in UPI App</span>
+                        </a>
+                      </div>
+                    )}
+                    <label className="flex items-start gap-2 cursor-pointer text-[#1C1613]">
+                      <input
+                        type="checkbox"
+                        checked={qrConfirmed}
+                        onChange={(e) => {
+                          setQrConfirmed(e.target.checked);
+                          clearFieldError('qrConfirmed');
+                        }}
+                        className="mt-0.5 h-4 w-4 accent-[#C2410C]"
+                      />
+                      <span>I have completed the UPI payment of {formatINR(totals.total)}.</span>
+                    </label>
+                    {errors.qrConfirmed && (
+                      <p className="text-xs text-[#B91C1C]">{errors.qrConfirmed}</p>
+                    )}
+                  </div>
+                </div>
+              )}
+            </div>
+          )}
+
+          {/* Sub-Page 2: Card Payment */}
+          {method === 'Card' && (
+            <div className="space-y-4 border-t border-[#F3ECE4] pt-5">
+              <div className="flex items-center justify-between gap-2">
+                <h2 className="font-display text-xl font-medium text-[#1C1613]">
+                  Credit or Debit Card Details
+                </h2>
+                <span className="rounded-md border border-[#EAE1D8] bg-[#FCF9F5] px-2.5 py-1 text-[11px] font-semibold text-[#1C1613]">
+                  {cardNetwork}
+                </span>
+              </div>
+
+              <div>
+                <label htmlFor="pay-card-holder" className="block text-xs font-semibold text-[#1C1613] mb-1">
+                  Cardholder Full Name
+                </label>
+                <input
+                  id="pay-card-holder"
+                  type="text"
+                  autoComplete="cc-name"
+                  value={cardHolder}
+                  onChange={(e) => {
+                    setCardHolder(e.target.value);
+                    clearFieldError('cardHolder');
+                  }}
+                  placeholder="Name on card"
+                  className="w-full rounded-lg border border-[#EAE1D8] bg-[#FCF9F5] px-3.5 py-2.5 text-sm text-[#1C1613] focus:border-[#C2410C] focus:outline-none"
+                />
+                {errors.cardHolder && (
+                  <p className="mt-1 text-xs text-[#B91C1C]">{errors.cardHolder}</p>
+                )}
+              </div>
+
+              <div>
+                <label htmlFor="pay-card-number" className="block text-xs font-semibold text-[#1C1613] mb-1">
+                  Card Number
+                </label>
+                <input
+                  id="pay-card-number"
+                  type="text"
+                  inputMode="numeric"
+                  autoComplete="cc-number"
+                  value={cardNumber}
+                  onChange={(e) => {
+                    setCardNumber(formatCardNumberDisplay(e.target.value));
+                    clearFieldError('cardNumber');
+                  }}
+                  placeholder="4111 2222 3333 4444"
+                  maxLength={19}
+                  className="w-full rounded-lg border border-[#EAE1D8] bg-[#FCF9F5] px-3.5 py-2.5 text-sm font-mono-num text-[#1C1613] focus:border-[#C2410C] focus:outline-none"
+                />
+                {errors.cardNumber && (
+                  <p className="mt-1 text-xs text-[#B91C1C]">{errors.cardNumber}</p>
+                )}
+              </div>
+
+              <div className="grid grid-cols-2 gap-3">
+                <div>
+                  <label htmlFor="pay-card-expiry" className="block text-xs font-semibold text-[#1C1613] mb-1">
+                    Expiry Date (MM/YY)
+                  </label>
+                  <input
+                    id="pay-card-expiry"
+                    type="text"
+                    inputMode="numeric"
+                    autoComplete="cc-exp"
+                    value={cardExpiry}
+                    onChange={(e) => {
+                      setCardExpiry(formatCardExpiryDisplay(e.target.value));
+                      clearFieldError('cardExpiry');
+                    }}
+                    placeholder="08/29"
+                    maxLength={5}
+                    className="w-full rounded-lg border border-[#EAE1D8] bg-[#FCF9F5] px-3.5 py-2.5 text-sm font-mono-num text-[#1C1613] focus:border-[#C2410C] focus:outline-none"
+                  />
+                  {errors.cardExpiry && (
+                    <p className="mt-1 text-xs text-[#B91C1C]">{errors.cardExpiry}</p>
+                  )}
+                </div>
+
+                <div>
+                  <label htmlFor="pay-card-cvv" className="block text-xs font-semibold text-[#1C1613] mb-1">
+                    CVV
+                  </label>
+                  <input
+                    id="pay-card-cvv"
+                    type="password"
+                    inputMode="numeric"
+                    autoComplete="cc-csc"
+                    value={cardCvv}
+                    onChange={(e) => {
+                      setCardCvv(e.target.value.replace(/\D/g, '').slice(0, 4));
+                      clearFieldError('cardCvv');
+                    }}
+                    placeholder="•••"
+                    maxLength={4}
+                    className="w-full rounded-lg border border-[#EAE1D8] bg-[#FCF9F5] px-3.5 py-2.5 text-sm font-mono-num text-[#1C1613] focus:border-[#C2410C] focus:outline-none"
+                  />
+                  {errors.cardCvv && (
+                    <p className="mt-1 text-xs text-[#B91C1C]">{errors.cardCvv}</p>
+                  )}
+                </div>
+              </div>
+            </div>
+          )}
+
+          {/* Sub-Page 3: Cash on Delivery */}
+          {method === 'COD' && (
+            <div className="space-y-4 border-t border-[#F3ECE4] pt-5">
+              <h2 className="font-display text-xl font-medium text-[#1C1613]">
+                Cash or UPI on Delivery Confirmation
+              </h2>
+              <div className="rounded-xl border border-[#EAE1D8] bg-[#FCF9F5] p-4 space-y-3 text-xs text-[#574B44]">
+                <p>
+                  Pay <strong className="text-[#1C1613]">{formatINR(totals.total)}</strong> via cash
+                  or courier UPI QR when your parcel reaches{' '}
+                  <strong className="text-[#1C1613]">
+                    {draft.city} — {draft.pinCode}
+                  </strong>
+                  . No extra COD surcharge applies.
+                </p>
+                <label className="flex items-start gap-2 cursor-pointer text-[#1C1613]">
+                  <input
+                    type="checkbox"
+                    checked={codConfirmed}
+                    onChange={(e) => {
+                      setCodConfirmed(e.target.checked);
+                      clearFieldError('codConfirmed');
+                    }}
+                    className="mt-0.5 h-4 w-4 accent-[#C2410C]"
+                  />
+                  <span>
+                    Confirm order placement for Cash / UPI on delivery and receive email status
+                    updates at {draft.email}.
+                  </span>
+                </label>
+                {errors.codConfirmed && (
+                  <p className="text-xs text-[#B91C1C]">{errors.codConfirmed}</p>
+                )}
+              </div>
+            </div>
+          )}
+
+          {(method === 'UPI' || method === 'Card') && (
+            <div className="rounded-xl border border-[#EAE1D8] bg-[#FCF9F5] px-4 py-3 flex flex-wrap items-center justify-between gap-2 text-xs">
+              <div className="flex items-center gap-2 text-[#1C1613]">
+                <Lock className="h-3.5 w-3.5 text-[#1E462A]" aria-hidden="true" />
+                <span>
+                  Processed via <strong>Razorpay Gateway</strong> (
+                  {gatewayMode === 'live' ? 'Live Checkout' : 'Test Mode · INR'})
+                </span>
+              </div>
+              <span className="font-mono-num text-[11px] text-[#6E6058]">
+                {activeRazorpayOrderId
+                  ? `Order: ${activeRazorpayOrderId}`
+                  : `${toRazorpaySubunits(totals.total).toLocaleString('en-IN')} paise`}
+              </span>
+            </div>
+          )}
+
+          {gatewayError && (
+            <div
+              role="alert"
+              className="rounded-xl border border-[#F5C2C7] bg-[#FDF2F2] px-4 py-3 text-xs text-[#991B1B]"
+            >
+              {gatewayError}
+            </div>
+          )}
+
+          <div className="border-t border-[#F3ECE4] pt-5 space-y-3">
+            <button
+              id={method === 'UPI' || method === 'Card' ? 'rzp-button1' : undefined}
+              type="submit"
+              disabled={isProcessing || !orderGate.allowed}
+              className="w-full inline-flex items-center justify-center gap-2 rounded-lg bg-[#C2410C] px-6 py-3.5 text-sm font-semibold text-white transition-colors hover:bg-[#9A3412] disabled:opacity-60"
+            >
+              <ShieldCheck className="h-4 w-4" aria-hidden="true" />
+              <span>
+                {isProcessing
+                  ? 'Verifying Razorpay Payment...'
+                  : method === 'COD'
+                    ? `Confirm & Place Order · ${formatINR(totals.total)}`
+                    : method === 'UPI' && upiMode === 'qr'
+                      ? `Confirm UPI QR Payment · ${formatINR(totals.total)}`
+                      : `Pay ${formatINR(totals.total)} via Razorpay`}
+              </span>
+            </button>
+            <p className="text-[11px] text-[#6E6058] text-center">
+              Protected checkout · Automated order confirmation &amp; tracking updates sent to{' '}
+              <span className="text-[#1C1613] font-medium">{draft.email}</span>.
+            </p>
+          </div>
+        </form>
+
+        {/* Right: Delivery & Order Summary */}
+        <aside className="lg:col-span-5 rounded-2xl border border-[#EAE1D8] bg-white p-5 sm:p-6 space-y-5">
+          <div className="border-b border-[#F3ECE4] pb-4 space-y-1">
+            <span className="text-xs font-semibold uppercase tracking-wider text-[#C2410C]">
+              Delivering To
+            </span>
+            <p className="text-sm font-semibold text-[#1C1613]">{draft.customerName}</p>
+            <p className="text-xs text-[#574B44]">
+              {draft.address}, {draft.city} — {draft.pinCode}
+            </p>
+            <p className="text-xs text-[#6E6058]">Receipts &amp; updates: {draft.email}</p>
+          </div>
+
+          <div className="space-y-3 max-h-64 overflow-y-auto pr-1">
+            {items.map((item) => (
+              <div key={item.key} className="flex items-center gap-3 text-xs">
+                <ProductArt
+                  form={item.visualForm}
+                  brand={item.brand}
+                  surfaceTone={item.surfaceTone}
+                  accentTone={item.accentTone}
+                  imageUrl={item.imageUrl ?? PRODUCTS.find((p) => p.id === item.productId)?.imageUrl}
+                  imageAlt={item.name}
+                  className="h-12 w-12 rounded-lg shrink-0 border border-[#EAE1D8]"
+                />
+                <div className="min-w-0 flex-1">
+                  <p className="font-semibold text-[#1C1613] truncate">{item.name}</p>
+                  <p className="text-[#6E6058] truncate">
+                    {item.variantLabel} · Qty {item.quantity}
+                  </p>
+                </div>
+                <span className="font-semibold text-[#1C1613] tabular-nums shrink-0">
+                  {formatINR(item.price * item.quantity)}
+                </span>
+              </div>
+            ))}
+          </div>
+
+          <div className="border-t border-[#F3ECE4] pt-4 space-y-1.5 text-xs tabular-nums">
+            <div className="flex justify-between text-[#6E6058]">
+              <span>Subtotal ({totals.itemCount} items)</span>
+              <span>{formatINR(totals.subtotal)}</span>
+            </div>
+            {totals.mrpSavings > 0 && (
+              <div className="flex justify-between text-[#2E6F40]">
+                <span>MRP Savings</span>
+                <span>−{formatINR(totals.mrpSavings)}</span>
+              </div>
+            )}
+            {totals.couponDiscount > 0 && (
+              <div className="flex justify-between text-[#C2410C]">
+                <span>Promo ({totals.couponCode})</span>
+                <span>−{formatINR(totals.couponDiscount)}</span>
+              </div>
+            )}
+            <div className="flex justify-between text-[#6E6058]">
+              <span>Shipping</span>
+              <span>{totals.shippingFee === 0 ? 'Free' : formatINR(totals.shippingFee)}</span>
+            </div>
+            <div className="flex justify-between border-t border-[#EAE1D8] pt-2.5 text-base font-bold text-[#1C1613]">
+              <span>Total Payable</span>
+              <span>{formatINR(totals.total)}</span>
+            </div>
+          </div>
+        </aside>
+      </div>
+    </section>
+  );
+};

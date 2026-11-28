@@ -1,18 +1,18 @@
 import React, { useEffect, useState } from 'react';
 import { ArrowLeft, CheckCircle2, Lock, ShoppingBag, Trash2, X } from 'lucide-react';
 import { FREE_SHIPPING_THRESHOLD, PRODUCTS } from '../data/catalog';
-import { CartItem, OrderRecord } from '../types/store';
+import { CartItem, PendingCheckoutDraft } from '../types/store';
 import {
   calculateCartTotals,
   canPlaceOrder,
   formatINR,
-  generateOrderNumber,
   validateCheckoutForm,
 } from '../utils/storeLogic';
 import { ProductArt } from './ProductArt';
 
 interface BagDrawerProps {
   isOpen: boolean;
+  initialStep?: 'bag' | 'checkout';
   items: CartItem[];
   appliedCoupon: string | null;
   authReady: boolean;
@@ -20,6 +20,7 @@ interface BagDrawerProps {
   defaultCustomer?: {
     name?: string;
     email?: string;
+    phoneNumber?: string;
     address?: string;
     city?: string;
     pinCode?: string;
@@ -29,12 +30,12 @@ interface BagDrawerProps {
   onUpdateQuantity: (key: string, delta: number) => void;
   onRemoveItem: (key: string) => void;
   onApplyCoupon: (code: string | null) => void;
-  onPlaceOrder: (order: OrderRecord) => boolean;
-  onTrackOrder: (orderNumber: string) => void;
+  onProceedToPayment: (draft: PendingCheckoutDraft) => void;
 }
 
 export const BagDrawer: React.FC<BagDrawerProps> = ({
   isOpen,
+  initialStep = 'bag',
   items,
   appliedCoupon,
   authReady,
@@ -45,49 +46,46 @@ export const BagDrawer: React.FC<BagDrawerProps> = ({
   onUpdateQuantity,
   onRemoveItem,
   onApplyCoupon,
-  onPlaceOrder,
-  onTrackOrder,
+  onProceedToPayment,
 }) => {
-  const [step, setStep] = useState<'bag' | 'checkout' | 'confirmed'>('bag');
+  const [step, setStep] = useState<'bag' | 'checkout'>(initialStep);
   const [couponInput, setCouponInput] = useState<string>(appliedCoupon ?? '');
   const [customerName, setCustomerName] = useState('');
   const [email, setEmail] = useState('');
+  const [phoneNumber, setPhoneNumber] = useState('');
   const [address, setAddress] = useState('');
   const [city, setCity] = useState('');
   const [pinCode, setPinCode] = useState('');
   const [paymentMethod, setPaymentMethod] = useState<'UPI' | 'Card' | 'COD'>('UPI');
   const [errors, setErrors] = useState<Record<string, string>>({});
-  const [latestOrder, setLatestOrder] = useState<OrderRecord | null>(null);
 
   useEffect(() => {
     setCouponInput(appliedCoupon ?? '');
   }, [appliedCoupon]);
 
   useEffect(() => {
+    if (!isOpen) return;
+    setStep(initialStep);
+  }, [isOpen, initialStep]);
+
+  useEffect(() => {
     if (!isOpen || !defaultCustomer) return;
     setCustomerName((prev) => prev || defaultCustomer.name || '');
     setEmail((prev) => prev || defaultCustomer.email || '');
+    setPhoneNumber((prev) => prev || defaultCustomer.phoneNumber || '');
     setAddress((prev) => prev || defaultCustomer.address || '');
     setCity((prev) => prev || defaultCustomer.city || '');
     setPinCode((prev) => prev || defaultCustomer.pinCode || '');
   }, [isOpen, defaultCustomer]);
 
   useEffect(() => {
-    if (!isOpen) {
-      if (step === 'confirmed') {
-        setStep('bag');
-      }
-      return;
-    }
-    if (items.length > 0 && step === 'confirmed') {
-      setStep('bag');
-    }
+    if (!isOpen) return;
     const onKeyDown = (e: KeyboardEvent) => {
       if (e.key === 'Escape') onClose();
     };
     window.addEventListener('keydown', onKeyDown);
     return () => window.removeEventListener('keydown', onKeyDown);
-  }, [isOpen, items.length, step, onClose]);
+  }, [isOpen, onClose]);
 
   useEffect(() => {
     if (!isAuthenticated && step === 'checkout') {
@@ -126,6 +124,7 @@ export const BagDrawer: React.FC<BagDrawerProps> = ({
     const validation = validateCheckoutForm({
       customerName,
       email,
+      phoneNumber,
       address,
       city,
       pinCode,
@@ -134,34 +133,15 @@ export const BagDrawer: React.FC<BagDrawerProps> = ({
     setErrors(validation);
     if (Object.keys(validation).length > 0) return;
 
-    const order: OrderRecord = {
-      orderNumber: generateOrderNumber(),
-      placedAt: new Date().toISOString(),
-      status: 'Confirmed',
-      paymentMethod,
+    onProceedToPayment({
       customerName: customerName.trim(),
       email: email.trim(),
+      ...(phoneNumber.trim() ? { phoneNumber: phoneNumber.trim() } : {}),
       address: address.trim(),
       city: city.trim(),
       pinCode: pinCode.trim(),
-      items: [...items],
-      subtotal: totals.subtotal,
-      couponCode: totals.couponCode,
-      couponDiscount: totals.couponDiscount,
-      shippingFee: totals.shippingFee,
-      total: totals.total,
-      estimatedDelivery: 'Dispatching within 24 hours · 2–4 working days',
-    };
-
-    const placed = onPlaceOrder(order);
-    if (!placed) return;
-    setLatestOrder(order);
-    setStep('confirmed');
-    setCustomerName(defaultCustomer?.name ?? '');
-    setEmail(defaultCustomer?.email ?? '');
-    setAddress(defaultCustomer?.address ?? '');
-    setCity(defaultCustomer?.city ?? '');
-    setPinCode(defaultCustomer?.pinCode ?? '');
+      preferredMethod: paymentMethod,
+    });
   };
 
   return (
@@ -190,11 +170,7 @@ export const BagDrawer: React.FC<BagDrawerProps> = ({
               </button>
             )}
             <h2 className="font-display text-xl font-medium text-[#1C1613]">
-              {step === 'bag'
-                ? `Shopping Bag (${totals.itemCount})`
-                : step === 'checkout'
-                  ? 'Delivery & Payment'
-                  : 'Order Confirmed'}
+              {step === 'bag' ? `Shopping Bag (${totals.itemCount})` : 'Delivery Details'}
             </h2>
           </div>
           <button
@@ -209,53 +185,7 @@ export const BagDrawer: React.FC<BagDrawerProps> = ({
 
         {/* Drawer Body */}
         <div className="flex-1 overflow-y-auto overscroll-contain p-4 sm:p-5 space-y-5">
-          {step === 'confirmed' && latestOrder ? (
-            <div className="space-y-5">
-              <div className="rounded-xl border border-[#C6DFCB] bg-[#F3FAF5] p-5">
-                <div className="flex items-center gap-2 text-[#1E462A]">
-                  <CheckCircle2 className="h-5 w-5 shrink-0" aria-hidden="true" />
-                  <span className="text-sm font-semibold">Order Placed Successfully</span>
-                </div>
-                <p className="mt-2 text-xs text-[#2D5A3B]">
-                  Order <strong className="font-mono-num">{latestOrder.orderNumber}</strong> is
-                  confirmed. A receipt has been prepared for {latestOrder.email}.
-                </p>
-              </div>
-
-              <div className="rounded-xl border border-[#EAE1D8] bg-white p-4 space-y-3 text-xs">
-                <div className="flex justify-between">
-                  <span className="text-[#6E6058]">Recipient</span>
-                  <span className="font-semibold text-[#1C1613]">{latestOrder.customerName}</span>
-                </div>
-                <div className="flex justify-between">
-                  <span className="text-[#6E6058]">Delivery Address</span>
-                  <span className="font-medium text-[#1C1613] text-right max-w-[60%]">
-                    {latestOrder.address}, {latestOrder.city} — {latestOrder.pinCode}
-                  </span>
-                </div>
-                <div className="flex justify-between">
-                  <span className="text-[#6E6058]">Payment</span>
-                  <span className="font-semibold text-[#1C1613]">{latestOrder.paymentMethod}</span>
-                </div>
-                <div className="flex justify-between border-t border-[#F3ECE4] pt-2.5 text-sm font-bold text-[#1C1613] tabular-nums">
-                  <span>Total Paid</span>
-                  <span>{formatINR(latestOrder.total)}</span>
-                </div>
-              </div>
-
-              <button
-                type="button"
-                onClick={() => {
-                  onTrackOrder(latestOrder.orderNumber);
-                  setStep('bag');
-                  onClose();
-                }}
-                className="w-full rounded-lg bg-[#C2410C] px-4 py-3 text-sm font-semibold text-white hover:bg-[#9A3412]"
-              >
-                Track Order {latestOrder.orderNumber}
-              </button>
-            </div>
-          ) : items.length === 0 ? (
+          {items.length === 0 ? (
             <div className="py-16 text-center space-y-3">
               <ShoppingBag className="h-10 w-10 text-[#8A7B72] mx-auto" aria-hidden="true" />
               <h3 className="font-display text-xl font-medium text-[#1C1613]">
@@ -450,6 +380,24 @@ export const BagDrawer: React.FC<BagDrawerProps> = ({
               </div>
 
               <div>
+                <label htmlFor="co-phone" className="block text-xs font-semibold text-[#1C1613] mb-1">
+                  Mobile Number (optional · prefilled in Razorpay)
+                </label>
+                <input
+                  id="co-phone"
+                  type="tel"
+                  inputMode="tel"
+                  value={phoneNumber}
+                  onChange={(e) => setPhoneNumber(e.target.value)}
+                  placeholder="10-digit mobile number"
+                  className="w-full rounded-lg border border-[#EAE1D8] bg-white px-3 py-2.5 text-sm font-mono-num focus:border-[#C2410C] focus:outline-none"
+                />
+                {errors.phoneNumber && (
+                  <p className="mt-1 text-xs text-[#B91C1C]">{errors.phoneNumber}</p>
+                )}
+              </div>
+
+              <div>
                 <label htmlFor="co-address" className="block text-xs font-semibold text-[#1C1613] mb-1">
                   Street Address
                 </label>
@@ -523,7 +471,7 @@ export const BagDrawer: React.FC<BagDrawerProps> = ({
         </div>
 
         {/* Drawer Footer */}
-        {items.length > 0 && step !== 'confirmed' && (
+        {items.length > 0 && (
           <div className="border-t border-[#EAE1D8] bg-white p-4 sm:p-5 space-y-3">
             <div className="space-y-1.5 text-xs tabular-nums">
               <div className="flex justify-between text-[#6E6058]">
@@ -586,18 +534,18 @@ export const BagDrawer: React.FC<BagDrawerProps> = ({
                   }}
                   className="w-full rounded-lg bg-[#C2410C] px-5 py-3 text-sm font-semibold text-white transition-colors hover:bg-[#9A3412]"
                 >
-                  Proceed to Checkout
+                  Proceed to Delivery Details
                 </button>
               )
             ) : (
               <button
-                key="place-order-submit"
+                key="proceed-to-payment-page"
                 type="submit"
                 form="checkout-form"
                 disabled={!orderGate.allowed}
                 className="w-full rounded-lg bg-[#C2410C] px-5 py-3 text-sm font-semibold text-white transition-colors hover:bg-[#9A3412] disabled:opacity-60"
               >
-                Place Order · {formatINR(totals.total)}
+                Continue to Payment · {formatINR(totals.total)}
               </button>
             )}
           </div>

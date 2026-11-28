@@ -913,3 +913,181 @@ test('canPlaceOrder blocks checkout and orders without an authenticated customer
   assert.equal(loggedIn.allowed, true);
   assert.equal(loggedIn.reason, null);
 });
+
+test('validatePaymentDetails, card formatting, order timeline, and automated status email payloads work cleanly', async () => {
+  const {
+    buildOrderStatusEmailPayload,
+    detectCardNetwork,
+    formatCardExpiryDisplay,
+    formatCardNumberDisplay,
+    formatMaskedPaymentLabel,
+    generatePaymentReference,
+    getNextOrderStatus,
+    getOrderStageLabel,
+    getOrderTimeline,
+    validatePaymentDetails,
+  } = await import('./storeLogic');
+
+  assert.equal(detectCardNetwork('4111222233334444'), 'Visa');
+  assert.equal(detectCardNetwork('5211222233334444'), 'Mastercard');
+  assert.equal(detectCardNetwork('6074222233334444'), 'RuPay');
+  assert.equal(formatCardNumberDisplay('4111222233334444'), '4111 2222 3333 4444');
+  assert.equal(formatCardExpiryDisplay('0829'), '08/29');
+
+  const badUpi = validatePaymentDetails({ method: 'UPI', upiMode: 'vpa', upiId: 'invalid-upi' });
+  assert.ok(badUpi.upiId);
+  const goodUpi = validatePaymentDetails({ method: 'UPI', upiMode: 'vpa', upiId: 'ananya@okicici' });
+  assert.deepEqual(goodUpi, {});
+
+  const badCard = validatePaymentDetails(
+    { method: 'Card', cardHolder: 'A', cardNumber: '123', cardExpiry: '01/20', cardCvv: '1' },
+    new Date('2026-11-28T00:00:00Z')
+  );
+  assert.ok(badCard.cardHolder && badCard.cardNumber && badCard.cardExpiry && badCard.cardCvv);
+
+  const goodCard = validatePaymentDetails(
+    {
+      method: 'Card',
+      cardHolder: 'Ananya Deshmukh',
+      cardNumber: '4111 2222 3333 4444',
+      cardExpiry: '08/29',
+      cardCvv: '123',
+    },
+    new Date('2026-11-28T00:00:00Z')
+  );
+  assert.deepEqual(goodCard, {});
+  assert.equal(
+    formatMaskedPaymentLabel({
+      method: 'Card',
+      cardNumber: '4111 2222 3333 4444',
+    }),
+    'Visa •••• 4444'
+  );
+  assert.match(generatePaymentReference('UPI'), /^UPI-\d{6}$/);
+
+  const badCod = validatePaymentDetails({ method: 'COD', codConfirmed: false });
+  assert.ok(badCod.codConfirmed);
+  assert.deepEqual(validatePaymentDetails({ method: 'COD', codConfirmed: true }), {});
+
+  assert.equal(getOrderStageLabel('Confirmed'), 'Placed');
+  assert.equal(getOrderStageLabel('Packed'), 'Processing');
+  assert.equal(getOrderStageLabel('In Transit'), 'Shipped');
+  assert.equal(getOrderStageLabel('Delivered'), 'Delivered');
+  assert.equal(getNextOrderStatus('Confirmed'), 'Packed');
+  assert.equal(getNextOrderStatus('Packed'), 'In Transit');
+  assert.equal(getNextOrderStatus('In Transit'), 'Delivered');
+  assert.equal(getNextOrderStatus('Delivered'), null);
+
+  const transitTimeline = getOrderTimeline(SEEDED_ORDERS[0]);
+  assert.equal(transitTimeline.length, 4);
+  assert.deepEqual(
+    transitTimeline.map((s) => `${s.stage}:${s.state}`),
+    ['Placed:completed', 'Processing:completed', 'Shipped:current', 'Delivered:upcoming']
+  );
+
+  const emailPayload = buildOrderStatusEmailPayload(SEEDED_ORDERS[0], 'In Transit');
+  assert.equal(emailPayload.stage, 'Shipped');
+  assert.equal(emailPayload.recipientEmail, 'ananya.d@example.in');
+  assert.ok(emailPayload.subject.includes('LK-204518') && emailPayload.subject.includes('Shipped'));
+});
+
+test('Razorpay order request builder, INR paise subunit math, and response validator work cleanly', async () => {
+  const {
+    buildRazorpayOrderRequest,
+    formatRazorpaySubunitsToINR,
+    isValidRazorpayOrderResponse,
+    toRazorpaySubunits,
+  } = await import('./storeLogic');
+
+  assert.equal(toRazorpaySubunits(500), 50000);
+  assert.equal(toRazorpaySubunits(4550), 455000);
+  assert.equal(toRazorpaySubunits(0), 0);
+  assert.equal(formatRazorpaySubunitsToINR(50000), '₹500');
+
+  const reqPayload = buildRazorpayOrderRequest({
+    receipt: 'order_rcptid_11',
+    amountInRupees: 500,
+    customerName: 'Ananya Deshmukh',
+    email: 'ananya.d@example.in',
+    method: 'UPI',
+    couponCode: 'GLOW15',
+  });
+  assert.equal(reqPayload.amount, 50000);
+  assert.equal(reqPayload.currency, 'INR');
+  assert.equal(reqPayload.receipt, 'order_rcptid_11');
+  assert.equal(reqPayload.notes.method, 'UPI');
+  assert.equal(reqPayload.notes.coupon, 'GLOW15');
+
+  const validSample = {
+    amount: 5000,
+    amount_due: 5000,
+    amount_paid: 0,
+    attempts: 0,
+    created_at: 1756455561,
+    currency: 'INR',
+    entity: 'order',
+    id: 'order_RB58MiP5SPFYyM',
+    notes: { key1: 'value3', key2: 'value2' },
+    offer_id: null,
+    receipt: 'receipt#1',
+    status: 'created',
+  };
+  assert.equal(isValidRazorpayOrderResponse(validSample), true);
+  assert.equal(isValidRazorpayOrderResponse({ id: 'invalid_123', entity: 'order' }), false);
+});
+
+test('buildUpiPaymentUri generates valid NPCI UPI deep links & scannable QR data URLs, and validateCheckoutForm handles optional phoneNumber', async () => {
+  const { buildUpiPaymentUri } = await import('./storeLogic');
+  const QRCode = (await import('qrcode')).default;
+
+  const uri = buildUpiPaymentUri({
+    payeeVpa: 'kcrossindia@icici',
+    payeeName: 'kcross india store',
+    amountInRupees: 1499,
+    transactionNote: 'Order LK-901234',
+    transactionRef: 'order_RB58MiP5SPFYyM',
+  });
+
+  assert.ok(uri.startsWith('upi://pay?'));
+  assert.ok(uri.includes('pa=kcrossindia%40icici'));
+  assert.ok(uri.includes('pn=kcross%20india%20store'));
+  assert.ok(uri.includes('am=1499.00'));
+  assert.ok(uri.includes('cu=INR'));
+  assert.ok(uri.includes('tr=order_RB58MiP5SPFYyM'));
+  assert.ok(!uri.includes('+'), 'UPI deep link must encode spaces as %20 instead of +');
+
+  assert.throws(() =>
+    buildUpiPaymentUri({
+      payeeVpa: 'not-a-valid-vpa',
+      payeeName: 'kcross india store',
+      amountInRupees: 500,
+    })
+  );
+
+  const qrPngDataUrl = await QRCode.toDataURL(uri, { width: 220, margin: 2 });
+  assert.ok(qrPngDataUrl.startsWith('data:image/png;base64,'));
+
+  const badPhone = validateCheckoutForm({
+    customerName: 'Priya Nair',
+    email: 'priya@example.in',
+    phoneNumber: '123',
+    address: '14 Marine Drive, Churchgate',
+    city: 'Mumbai',
+    pinCode: '400020',
+    paymentMethod: 'UPI',
+  });
+  assert.ok(badPhone.phoneNumber);
+
+  const goodPhone = validateCheckoutForm({
+    customerName: 'Priya Nair',
+    email: 'priya@example.in',
+    phoneNumber: '9876543210',
+    address: '14 Marine Drive, Churchgate',
+    city: 'Mumbai',
+    pinCode: '400020',
+    paymentMethod: 'UPI',
+  });
+  assert.deepEqual(goodPhone, {});
+});
+
+
