@@ -288,7 +288,7 @@ export default function App() {
     window.scrollTo({ top: 0, behavior: 'smooth' });
   };
 
-  const handleSelectBrand = (brandName: string) => {
+  const handleSelectBrand = (brandName: string, preferredCategory?: CategoryId) => {
     const brandCategories = Array.from(
       new Set(
         PRODUCTS.filter((p) => p.brand.toLowerCase() === brandName.toLowerCase()).map(
@@ -296,7 +296,13 @@ export default function App() {
         )
       )
     );
-    setCategory(brandCategories.length === 1 ? brandCategories[0] : 'all');
+    const nextCategory =
+      preferredCategory && preferredCategory !== 'all' && brandCategories.includes(preferredCategory)
+        ? preferredCategory
+        : brandCategories.length === 1
+          ? brandCategories[0]
+          : 'all';
+    setCategory(nextCategory);
     setSubCategory('all');
     setBrandFilter(brandName);
     setDealOnly(false);

@@ -1,7 +1,8 @@
 import React, { useMemo, useState } from 'react';
-import { Calendar, ChevronDown, ChevronUp, MapPin, Package } from 'lucide-react';
+import { Calendar, Check, ChevronDown, ChevronUp, FileDown, MapPin, Package } from 'lucide-react';
 import { PRODUCTS } from '../data/catalog';
 import { OrderRecord } from '../types/store';
+import { triggerOrderPdfDownload } from '../utils/orderPdf';
 import {
   formatINR,
   formatOrderDate,
@@ -31,6 +32,15 @@ export const OrderHistoryList: React.FC<OrderHistoryListProps> = ({
   onTrackOrder,
 }) => {
   const [showAll, setShowAll] = useState(false);
+  const [downloadedOrderNumber, setDownloadedOrderNumber] = useState<string | null>(null);
+
+  const handleDownloadPdf = (ord: OrderRecord) => {
+    triggerOrderPdfDownload(ord, PRODUCTS);
+    setDownloadedOrderNumber(ord.orderNumber);
+    window.setTimeout(() => {
+      setDownloadedOrderNumber((curr) => (curr === ord.orderNumber ? null : curr));
+    }, 2200);
+  };
 
   const sortedOrders = useMemo(
     () => [...orders].sort((a, b) => b.placedAt.localeCompare(a.placedAt)),
@@ -113,13 +123,33 @@ export const OrderHistoryList: React.FC<OrderHistoryListProps> = ({
                     </div>
                   </div>
 
-                  <div className="flex items-center gap-3 shrink-0">
-                    <div className="text-right">
+                  <div className="flex items-center gap-2 sm:gap-2.5 shrink-0">
+                    <div className="text-right mr-0.5">
                       <p className="text-[11px] text-[#6E6058]">Order Total</p>
                       <p className="text-base font-bold text-[#1C1613] tabular-nums">
                         {formatINR(ord.total)}
                       </p>
                     </div>
+                    <button
+                      type="button"
+                      onClick={() => handleDownloadPdf(ord)}
+                      aria-label={`Download PDF receipt for order ${ord.orderNumber}`}
+                      title="Download Order PDF"
+                      className={`inline-flex items-center justify-center gap-1.5 rounded-lg border px-2.5 py-2 text-xs font-semibold transition-colors ${
+                        downloadedOrderNumber === ord.orderNumber
+                          ? 'border-[#C6DFCB] bg-[#F3FAF5] text-[#1E462A]'
+                          : 'border-[#D8CEC4] bg-white text-[#1C1613] hover:border-[#C2410C] hover:text-[#C2410C]'
+                      }`}
+                    >
+                      {downloadedOrderNumber === ord.orderNumber ? (
+                        <Check className="h-4 w-4 shrink-0 text-[#1E462A]" aria-hidden="true" />
+                      ) : (
+                        <FileDown className="h-4 w-4 shrink-0 text-[#C2410C]" aria-hidden="true" />
+                      )}
+                      <span className="hidden sm:inline">
+                        {downloadedOrderNumber === ord.orderNumber ? 'Saved' : 'PDF'}
+                      </span>
+                    </button>
                     <button
                       type="button"
                       onClick={() => onTrackOrder(ord.orderNumber)}

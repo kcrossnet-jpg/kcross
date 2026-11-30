@@ -6,6 +6,7 @@ import {
   CheckCircle2,
   ChevronDown,
   Clock,
+  FileDown,
   Mail,
   MapPin,
   PackageSearch,
@@ -13,6 +14,7 @@ import {
 } from 'lucide-react';
 import { PRODUCTS } from '../data/catalog';
 import { OrderEmailNotification, OrderRecord, Product } from '../types/store';
+import { triggerOrderPdfDownload } from '../utils/orderPdf';
 import {
   formatINR,
   formatOrderDate,
@@ -316,6 +318,19 @@ export const TrackOrderView: React.FC<TrackOrderViewProps> = ({
                 </h2>
 
                 <div className="flex flex-wrap items-center gap-2">
+                  <button
+                    type="button"
+                    onClick={() => {
+                      const filename = triggerOrderPdfDownload(found, PRODUCTS);
+                      setEmailBanner(`Downloaded order receipt PDF (${filename}).`);
+                    }}
+                    aria-label={`Download PDF receipt for order ${found.orderNumber}`}
+                    title="Download Order PDF"
+                    className="inline-flex items-center gap-1.5 rounded-lg border border-[#D8CEC4] bg-white px-3.5 py-2 text-xs font-semibold text-[#1C1613] hover:border-[#C2410C] hover:text-[#C2410C]"
+                  >
+                    <FileDown className="h-3.5 w-3.5 text-[#C2410C]" aria-hidden="true" />
+                    <span>Download PDF</span>
+                  </button>
                   {nextStatus && onAdvanceOrderStatus && (
                     <button
                       type="button"

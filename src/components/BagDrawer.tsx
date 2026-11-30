@@ -69,6 +69,17 @@ export const BagDrawer: React.FC<BagDrawerProps> = ({
   }, [isOpen, initialStep]);
 
   useEffect(() => {
+    if (!isAuthenticated) {
+      setCustomerName('');
+      setEmail('');
+      setPhoneNumber('');
+      setAddress('');
+      setCity('');
+      setPinCode('');
+      setPaymentMethod('UPI');
+      setErrors({});
+      return;
+    }
     if (!isOpen || !defaultCustomer) return;
     setCustomerName((prev) => prev || defaultCustomer.name || '');
     setEmail((prev) => prev || defaultCustomer.email || '');
@@ -76,7 +87,7 @@ export const BagDrawer: React.FC<BagDrawerProps> = ({
     setAddress((prev) => prev || defaultCustomer.address || '');
     setCity((prev) => prev || defaultCustomer.city || '');
     setPinCode((prev) => prev || defaultCustomer.pinCode || '');
-  }, [isOpen, defaultCustomer]);
+  }, [isOpen, isAuthenticated, defaultCustomer]);
 
   useEffect(() => {
     if (!isOpen) return;
@@ -92,6 +103,15 @@ export const BagDrawer: React.FC<BagDrawerProps> = ({
       setStep('bag');
     }
   }, [isAuthenticated, step]);
+
+  const clearFieldError = (field: string) => {
+    setErrors((prev) => {
+      if (!prev[field]) return prev;
+      const next = { ...prev };
+      delete next[field];
+      return next;
+    });
+  };
 
   if (!isOpen) return null;
 
@@ -355,7 +375,10 @@ export const BagDrawer: React.FC<BagDrawerProps> = ({
                   id="co-name"
                   type="text"
                   value={customerName}
-                  onChange={(e) => setCustomerName(e.target.value)}
+                  onChange={(e) => {
+                    setCustomerName(e.target.value);
+                    clearFieldError('customerName');
+                  }}
                   placeholder="Full name"
                   className="w-full rounded-lg border border-[#EAE1D8] bg-white px-3 py-2.5 text-sm focus:border-[#C2410C] focus:outline-none"
                 />
@@ -372,7 +395,10 @@ export const BagDrawer: React.FC<BagDrawerProps> = ({
                   id="co-email"
                   type="email"
                   value={email}
-                  onChange={(e) => setEmail(e.target.value)}
+                  onChange={(e) => {
+                    setEmail(e.target.value);
+                    clearFieldError('email');
+                  }}
                   placeholder="you@example.com"
                   className="w-full rounded-lg border border-[#EAE1D8] bg-white px-3 py-2.5 text-sm focus:border-[#C2410C] focus:outline-none"
                 />
@@ -388,7 +414,10 @@ export const BagDrawer: React.FC<BagDrawerProps> = ({
                   type="tel"
                   inputMode="tel"
                   value={phoneNumber}
-                  onChange={(e) => setPhoneNumber(e.target.value)}
+                  onChange={(e) => {
+                    setPhoneNumber(e.target.value);
+                    clearFieldError('phoneNumber');
+                  }}
                   placeholder="10-digit mobile number"
                   className="w-full rounded-lg border border-[#EAE1D8] bg-white px-3 py-2.5 text-sm font-mono-num focus:border-[#C2410C] focus:outline-none"
                 />
@@ -405,7 +434,10 @@ export const BagDrawer: React.FC<BagDrawerProps> = ({
                   id="co-address"
                   rows={2}
                   value={address}
-                  onChange={(e) => setAddress(e.target.value)}
+                  onChange={(e) => {
+                    setAddress(e.target.value);
+                    clearFieldError('address');
+                  }}
                   placeholder="Flat / House No., Building, Street"
                   className="w-full rounded-lg border border-[#EAE1D8] bg-white px-3 py-2 text-sm focus:border-[#C2410C] focus:outline-none"
                 />
@@ -421,7 +453,10 @@ export const BagDrawer: React.FC<BagDrawerProps> = ({
                     id="co-city"
                     type="text"
                     value={city}
-                    onChange={(e) => setCity(e.target.value)}
+                    onChange={(e) => {
+                      setCity(e.target.value);
+                      clearFieldError('city');
+                    }}
                     placeholder="Mumbai"
                     className="w-full rounded-lg border border-[#EAE1D8] bg-white px-3 py-2.5 text-sm focus:border-[#C2410C] focus:outline-none"
                   />
@@ -435,7 +470,10 @@ export const BagDrawer: React.FC<BagDrawerProps> = ({
                     id="co-pin"
                     type="text"
                     value={pinCode}
-                    onChange={(e) => setPinCode(e.target.value)}
+                    onChange={(e) => {
+                      setPinCode(e.target.value);
+                      clearFieldError('pinCode');
+                    }}
                     placeholder="400050"
                     className="w-full rounded-lg border border-[#EAE1D8] bg-white px-3 py-2.5 text-sm font-mono-num focus:border-[#C2410C] focus:outline-none"
                   />

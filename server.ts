@@ -1,8 +1,9 @@
 import 'dotenv/config';
 import express from 'express';
-import type { Request, Response } from 'express';
+import type { NextFunction, Request, Response } from 'express';
 import crypto from 'node:crypto';
 import fs from 'node:fs';
+import http from 'node:http';
 import path from 'node:path';
 
 const EMAIL_RE = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
@@ -137,14 +138,37 @@ function getValidRazorpayCredentials(): { keyId: string; keySecret: string } | n
   return { keyId, keySecret };
 }
 
+function sanitizeMerchantDisplayName(rawName: unknown): string {
+  const fallback = 'kcross india store';
+  if (typeof rawName !== 'string') return fallback;
+  const trimmed = rawName.trim().slice(0, 60);
+  if (!trimmed) return fallback;
+  if (/^(YOUR_|\[YOUR_|MY_|REPLACE_|changeme|undefined|null)/i.test(trimmed)) {
+    return fallback;
+  }
+  if (/^rzp_(test|live)_/i.test(trimmed)) {
+    return fallback;
+  }
+  const hasSpaces = /\s/.test(trimmed);
+  const looksLikeOpaqueToken =
+    !hasSpaces &&
+    trimmed.length >= 10 &&
+    /^[A-Za-z0-9_-]+$/.test(trimmed) &&
+    /[A-Z]/.test(trimmed) &&
+    /[a-z]/.test(trimmed) &&
+    /\d/.test(trimmed);
+  if (looksLikeOpaqueToken) {
+    return fallback;
+  }
+  return trimmed;
+}
+
 function getMerchantUpiConfig(): { merchantVpa: string; merchantName: string } {
   const rawVpa = (process.env.MERCHANT_UPI_VPA || 'kcrossindia@icici').trim();
   const merchantVpa = /^[a-zA-Z0-9._-]{2,64}@[a-zA-Z0-9]{2,32}$/.test(rawVpa)
     ? rawVpa
     : 'kcrossindia@icici';
-  const merchantName =
-    (process.env.MERCHANT_UPI_NAME || 'kcross india store').trim().slice(0, 60) ||
-    'kcross india store';
+  const merchantName = sanitizeMerchantDisplayName(process.env.MERCHANT_UPI_NAME);
   return { merchantVpa, merchantName };
 }
 
@@ -180,6 +204,7 @@ async function startServer() {
       customerName?: unknown;
       email?: unknown;
       method?: unknown;
+      channel?: unknown;
       notes?: unknown;
     };
 
@@ -195,6 +220,7 @@ async function startServer() {
     const customerName = typeof body.customerName === 'string' ? body.customerName.trim().slice(0, 120) : 'Customer';
     const email = typeof body.email === 'string' ? body.email.trim().slice(0, 160) : '';
     const method = typeof body.method === 'string' ? body.method.trim().slice(0, 24) : 'UPI';
+    const channel = body.channel === 'upi_qr' ? 'upi_qr' : 'standard';
 
     const cleanNotes: Record<string, string> = {
       store: 'kcross india store',
@@ -233,10 +259,54 @@ async function startServer() {
 
         const rzData = (await rzResp.json().catch(() => ({}))) as {
           id?: string;
+          entity?: 'order';
+          amount?: number;
+          amount_due?: number;
+          amount_paid?: number;
+          attempts?: number;
+          created_at?: number;
+          currency?: 'INR';
+          notes?: Record<string, string>;
+          offer_id?: null;
+          receipt?: string;
+          status?: 'created' | 'attempted' | 'paid';
           error?: { description?: string };
         };
 
         if (rzResp.ok && rzData.id) {
+          if (channel === 'upi_qr') {
+            const qrToken = crypto
+              .createHmac('sha256', SANDBOX_SIGNING_SECRET)
+              .update(`${rzData.id}|${amountPaise}|${receipt}`)
+              .digest('hex');
+            pendingSandboxOrders.set(rzData.id, {
+              order: {
+                id: rzData.id,
+                entity: 'order',
+                amount: rzData.amount ?? amountPaise,
+                amount_due: rzData.amount_due ?? amountPaise,
+                amount_paid: rzData.amount_paid ?? 0,
+                attempts: rzData.attempts ?? 0,
+                created_at: rzData.created_at ?? Math.floor(Date.now() / 1000),
+                currency: 'INR',
+                notes: rzData.notes ?? cleanNotes,
+                offer_id: null,
+                receipt: rzData.receipt ?? receipt,
+                status: rzData.status ?? 'created',
+              },
+              sandboxToken: qrToken,
+              createdAtMs: Date.now(),
+            });
+            res.status(200).json({
+              ok: true,
+              mode: 'sandbox',
+              keyId: null,
+              order: rzData,
+              sandboxToken: qrToken,
+            });
+            return;
+          }
+
           res.status(200).json({
             ok: true,
             mode: 'live',
@@ -321,7 +391,7 @@ async function startServer() {
     const signature = typeof body.razorpay_signature === 'string' ? body.razorpay_signature.trim() : '';
     const mode = body.mode === 'live' ? 'live' : 'sandbox';
 
-    if (!/^order_[A-Za-z0-9]+$/.test(orderId) || !/^pay_[A-Za-z0-9]+$/.test(paymentId) || !signature) {
+    if (!/^order_[A-Za-z0-9_-]+$/.test(orderId) || !/^pay_[A-Za-z0-9_-]+$/.test(paymentId) || !signature) {
       res.status(400).json({ ok: false, verified: false, error: 'Invalid payment verification payload.' });
       return;
     }
@@ -475,6 +545,8 @@ async function startServer() {
     });
   });
 
+  const httpServer = http.createServer(app);
+
   if (process.env.NODE_ENV === 'production') {
     const distDir = path.resolve(import.meta.dirname, 'dist');
     app.use(express.static(distDir));
@@ -489,14 +561,36 @@ async function startServer() {
   } else {
     const { createServer: createViteServer } = await import('vite');
     const vite = await createViteServer({
-      server: { middlewareMode: true },
+      server: {
+        middlewareMode: true,
+        hmr: false,
+        ws: { server: httpServer },
+      },
       appType: 'spa',
+    });
+    app.get('/@vite/client', async (_req: Request, res: Response, next: NextFunction) => {
+      try {
+        const result = await vite.transformRequest('/@vite/client');
+        if (!result) {
+          next();
+          return;
+        }
+        const code = result.code.replace(
+          /let wsTransport = createWebSocketModuleRunnerTransport\(\{[\s\S]*?pingInterval:\s*hmrTimeout\s*\}\);/,
+          'const wsTransport = { async connect() {}, async disconnect() {}, send() {} };'
+        );
+        res.setHeader('Content-Type', 'application/javascript; charset=utf-8');
+        res.setHeader('Cache-Control', 'no-cache');
+        res.send(code);
+      } catch {
+        next();
+      }
     });
     app.use(vite.middlewares);
   }
 
   const port = Number(process.env.PORT || 3000);
-  app.listen(port, '0.0.0.0', () => {
+  httpServer.listen(port, '0.0.0.0', () => {
     console.log(`kcross india store server running at http://localhost:${port}`);
   });
 }

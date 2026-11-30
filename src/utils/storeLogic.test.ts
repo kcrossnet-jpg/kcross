@@ -498,8 +498,8 @@ test('all 15 + 50 imported fragrance products from CSV exist in Fragrance depart
     'Gift Sets',
   ]);
   const fragranceProducts = filterProducts(PRODUCTS, { category: 'fragrance' });
-  assert.equal(PRODUCTS.length, 574);
-  assert.equal(fragranceProducts.length, 131);
+  assert.equal(PRODUCTS.length, 607);
+  assert.equal(fragranceProducts.length, 164);
 
   for (const handle of [...batch1Handles, ...batch2Handles]) {
     const product = PRODUCTS.find((p) => p.slug === handle);
@@ -1089,5 +1089,187 @@ test('buildUpiPaymentUri generates valid NPCI UPI deep links & scannable QR data
   });
   assert.deepEqual(goodPhone, {});
 });
+
+test('19-digit card formatting, Amex/RuPay detection, UPI handle suggestions, merchant name sanitization, and >=₹1 UPI guard work cleanly', async () => {
+  const {
+    buildUpiHandleSuggestion,
+    buildUpiPaymentUri,
+    detectCardNetwork,
+    formatCardNumberDisplay,
+    sanitizeMerchantUpiName,
+    validatePaymentDetails,
+  } = await import('./storeLogic');
+
+  // 19-digit RuPay / Maestro card is not truncated at 16 digits
+  assert.equal(
+    formatCardNumberDisplay('6528111122223333444'),
+    '6528 1111 2222 3333 444'
+  );
+  assert.equal(detectCardNetwork('6528111122223333444'), 'RuPay');
+  assert.equal(detectCardNetwork('378282246310005'), 'Amex');
+
+  const rupay19 = validatePaymentDetails(
+    {
+      method: 'Card',
+      cardHolder: 'Meera Nair',
+      cardNumber: '6528 1111 2222 3333 444',
+      cardExpiry: '08/29',
+      cardCvv: '123',
+    },
+    new Date('2026-11-28T00:00:00Z')
+  );
+  assert.deepEqual(rupay19, {});
+
+  const repeatedDigits = validatePaymentDetails(
+    {
+      method: 'Card',
+      cardHolder: 'Meera Nair',
+      cardNumber: '0000 0000 0000 0000',
+      cardExpiry: '08/29',
+      cardCvv: '123',
+    },
+    new Date('2026-11-28T00:00:00Z')
+  );
+  assert.ok(repeatedDigits.cardNumber);
+
+  // UPI handle chip helper handles empty/short/invalid prefixes cleanly
+  assert.equal(buildUpiHandleSuggestion('', '@okicici'), 'customer@okicici');
+  assert.equal(buildUpiHandleSuggestion('a', '@okicici'), 'customer@okicici');
+  assert.equal(buildUpiHandleSuggestion('!!!', '@ybl'), 'customer@ybl');
+  assert.equal(buildUpiHandleSuggestion('priya@paytm', '@oksbi'), 'priya@oksbi');
+
+  // Leaked secret tokens never appear in merchantName or QR URI
+  assert.equal(sanitizeMerchantUpiName('Kl0yFKXXUrFGC5'), 'kcross india store');
+  assert.equal(sanitizeMerchantUpiName('rzp_test_AbC123'), 'kcross india store');
+  assert.equal(sanitizeMerchantUpiName('kcross india store'), 'kcross india store');
+
+  assert.throws(() =>
+    buildUpiPaymentUri({
+      payeeVpa: 'kcrossindia@icici',
+      payeeName: 'Kl0yFKXXUrFGC5',
+      amountInRupees: 0,
+    })
+  );
+});
+
+test('all 33 Davidoff fragrance products from CSV import cleanly into Fragrance with auto-department selection', () => {
+  const davidoffAll = filterProducts(PRODUCTS, { category: 'all', brand: 'Davidoff' });
+  assert.equal(davidoffAll.length, 34); // 1 existing signature 200 ml + 33 CSV products
+  assert.ok(davidoffAll.every((p) => p.category === 'fragrance'));
+  assert.ok(davidoffAll.every((p) => p.brand === 'Davidoff'));
+  assert.ok(davidoffAll.every((p) => Boolean(p.imageUrl?.startsWith('https://cdn.shopify.com/'))));
+  assert.ok(
+    davidoffAll.every(
+      (p) => !/Fragkart|Goldkrest|lrb\.fragkart|<[^>]+>|Pros\s*:|\uFFFD/i.test(p.description)
+    )
+  );
+  assert.ok(davidoffAll.every((p) => p.mrp === null || p.mrp > p.price));
+
+  const davidoffGiftSets = filterProducts(PRODUCTS, {
+    category: 'fragrance',
+    subCategory: 'Gift Sets',
+    brand: 'Davidoff',
+  });
+  assert.equal(davidoffGiftSets.length, 2);
+
+  const davidoffDeos = filterProducts(PRODUCTS, {
+    category: 'fragrance',
+    subCategory: 'Deodorant',
+    brand: 'Davidoff',
+  });
+  assert.equal(davidoffDeos.length, 2);
+
+  const davidoffEdp = filterProducts(PRODUCTS, {
+    category: 'fragrance',
+    subCategory: 'Eau de Parfum',
+    brand: 'Davidoff',
+  });
+  assert.equal(davidoffEdp.length, 10);
+
+  const davidoffEdt = filterProducts(PRODUCTS, {
+    category: 'fragrance',
+    subCategory: 'Eau de Toilette',
+    brand: 'Davidoff',
+  });
+  assert.equal(davidoffEdt.length, 20);
+
+  for (const slug of [
+    'the-brilliant-game',
+    'cool-water-for-men-edt-set-of-3-gift-set',
+    'cool-elixir-parfum-intense',
+    'cool-water-for-men-deodorant',
+    'cool-water-oceanic-edition-women-edt',
+    'cool-water-wave-for-woman',
+    'cool-water-for-men-deodorant-stick',
+    'cool-water-exclusive-travel-edition-combo-pack',
+    'champion',
+  ]) {
+    assert.ok(
+      PRODUCTS.some((p) => p.slug === slug && p.category === 'fragrance'),
+      `Missing Davidoff CSV item: ${slug}`
+    );
+  }
+});
+
+test('buildOrderPdfBytes produces a valid PDF 1.4 invoice with exact xref offsets and multi-page pagination', async () => {
+  const {
+    buildOrderPdfBytes,
+    formatPdfINR,
+    getOrderPdfFilename,
+    sanitizePdfText,
+  } = await import('./orderPdf');
+
+  assert.equal(getOrderPdfFilename('lk-204518'), 'kcross-order-LK-204518.pdf');
+  assert.equal(getOrderPdfFilename('bf/998877'), 'kcross-order-BF-998877.pdf');
+  assert.equal(formatPdfINR(4550), 'Rs. 4,550');
+  assert.equal(
+    sanitizePdfText("L'Oréal Crème · ₹1,299 — Edition (New)"),
+    "L'Oreal Creme - Rs. 1,299 - Edition (New)"
+  );
+
+  const sampleOrder = SEEDED_ORDERS[0];
+  const pdfBytes = buildOrderPdfBytes(sampleOrder, PRODUCTS);
+  const pdfText = new TextDecoder('latin1').decode(pdfBytes);
+
+  assert.ok(pdfText.startsWith('%PDF-1.4\n'));
+  assert.ok(pdfText.includes('%%EOF'));
+  assert.ok(pdfText.includes(`Order #${sampleOrder.orderNumber}`));
+  assert.ok(pdfText.includes(sampleOrder.customerName));
+  assert.ok(pdfText.includes(sampleOrder.city));
+  assert.ok(pdfText.includes(sampleOrder.pinCode));
+  assert.ok(pdfText.includes(formatPdfINR(sampleOrder.total)));
+  assert.ok(pdfText.includes('/Type /Catalog /Pages 2 0 R'));
+
+  // Verify startxref points directly to "xref\n"
+  const startxrefMatch = pdfText.match(/startxref\n(\d+)\n%%EOF/);
+  assert.ok(startxrefMatch);
+  const xrefOffset = Number(startxrefMatch[1]);
+  assert.equal(pdfText.slice(xrefOffset, xrefOffset + 5), 'xref\n');
+
+  // Verify multi-page generation for large orders (18 items -> 2 pages)
+  const largeOrder = {
+    ...sampleOrder,
+    orderNumber: 'BF-889900',
+    items: Array.from({ length: 18 }, (_, i) => ({
+      ...sampleOrder.items[0],
+      key: `item-${i}`,
+      name: `Studio Serum Item (${i + 1})`,
+      quantity: 1,
+      price: 500,
+    })),
+    subtotal: 9000,
+    couponCode: 'GLOW15',
+    couponDiscount: 1350,
+    shippingFee: 0,
+    total: 7650,
+  };
+  const largeBytes = buildOrderPdfBytes(largeOrder, PRODUCTS);
+  const largeText = new TextDecoder('latin1').decode(largeBytes);
+  assert.ok(largeText.includes('Page 1 of 2'));
+  assert.ok(largeText.includes('Page 2 of 2'));
+  assert.ok(largeText.includes('Discount \\(GLOW15\\)'));
+});
+
+
 
 

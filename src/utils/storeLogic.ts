@@ -636,16 +636,19 @@ export function resolveOrderItemsWithCatalog(
 
 const UPI_VPA_RE = /^[a-zA-Z0-9._-]{2,64}@[a-zA-Z0-9]{2,32}$/;
 
-export function detectCardNetwork(cardNumber: string): 'Visa' | 'Mastercard' | 'RuPay' | 'Card' {
+export function detectCardNetwork(
+  cardNumber: string
+): 'Visa' | 'Mastercard' | 'RuPay' | 'Amex' | 'Card' {
   const digits = cardNumber.replace(/\D/g, '');
   if (digits.startsWith('4')) return 'Visa';
+  if (/^3[47]/.test(digits)) return 'Amex';
   if (/^(5[1-5]|2[2-7])/.test(digits)) return 'Mastercard';
-  if (/^(60|6521|6522|81|82|508)/.test(digits)) return 'RuPay';
+  if (/^(60|652|653|81|82|508)/.test(digits)) return 'RuPay';
   return 'Card';
 }
 
 export function formatCardNumberDisplay(raw: string): string {
-  const digits = raw.replace(/\D/g, '').slice(0, 16);
+  const digits = raw.replace(/\D/g, '').slice(0, 19);
   return digits.replace(/(\d{4})(?=\d)/g, '$1 ');
 }
 
@@ -653,6 +656,41 @@ export function formatCardExpiryDisplay(raw: string): string {
   const digits = raw.replace(/\D/g, '').slice(0, 4);
   if (digits.length <= 2) return digits;
   return `${digits.slice(0, 2)}/${digits.slice(2)}`;
+}
+
+export function buildUpiHandleSuggestion(currentUpiId: string, handle: string): string {
+  const cleanHandle = handle.startsWith('@') ? handle.trim() : `@${handle.trim()}`;
+  const rawPrefix = currentUpiId.split('@')[0] || '';
+  const sanitizedBase = rawPrefix.replace(/[^a-zA-Z0-9._-]/g, '').slice(0, 64);
+  const base = sanitizedBase.length >= 2 ? sanitizedBase : 'customer';
+  return `${base}${cleanHandle}`;
+}
+
+export function sanitizeMerchantUpiName(
+  rawName: unknown,
+  fallback = 'kcross india store'
+): string {
+  if (typeof rawName !== 'string') return fallback;
+  const trimmed = rawName.trim().slice(0, 60);
+  if (!trimmed) return fallback;
+  if (/^(YOUR_|\[YOUR_|MY_|REPLACE_|changeme|undefined|null)/i.test(trimmed)) {
+    return fallback;
+  }
+  if (/^rzp_(test|live)_/i.test(trimmed)) {
+    return fallback;
+  }
+  const hasSpaces = /\s/.test(trimmed);
+  const looksLikeOpaqueToken =
+    !hasSpaces &&
+    trimmed.length >= 10 &&
+    /^[A-Za-z0-9_-]+$/.test(trimmed) &&
+    /[A-Z]/.test(trimmed) &&
+    /[a-z]/.test(trimmed) &&
+    /\d/.test(trimmed);
+  if (looksLikeOpaqueToken) {
+    return fallback;
+  }
+  return trimmed;
 }
 
 export function validatePaymentDetails(
@@ -685,7 +723,7 @@ export function validatePaymentDetails(
     if (holder.length < 2 || holder.length > 100) {
       errors.cardHolder = 'Enter the name printed on your card.';
     }
-    if (digits.length < 13 || digits.length > 19) {
+    if (digits.length < 13 || digits.length > 19 || /^(\d)\1+$/.test(digits)) {
       errors.cardNumber = 'Enter a valid 13 to 19-digit debit or credit card number.';
     }
     const expMatch = expiry.match(/^(0[1-9]|1[0-2])\/(\d{2})$/);
@@ -956,8 +994,12 @@ export function buildUpiPaymentUri(params: {
   if (!UPI_VPA_RE.test(pa)) {
     throw new Error('Valid merchant UPI VPA is required.');
   }
-  const pn = (params.payeeName || 'kcross india store').trim().slice(0, 60);
-  const am = Math.max(1, Number(params.amountInRupees) || 1).toFixed(2);
+  const numericAmount = Number(params.amountInRupees);
+  if (!Number.isFinite(numericAmount) || numericAmount < 1) {
+    throw new Error('UPI payment requires a payable amount of at least ₹1.');
+  }
+  const pn = sanitizeMerchantUpiName(params.payeeName, 'kcross india store');
+  const am = numericAmount.toFixed(2);
   const tn = (params.transactionNote || 'kcross india store order').trim().slice(0, 80);
   const query = new URLSearchParams({
     pa,

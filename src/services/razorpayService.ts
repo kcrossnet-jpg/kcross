@@ -26,6 +26,8 @@ export interface RazorpayCheckoutOptions {
     name?: string;
     email?: string;
     contact?: string;
+    method?: 'upi' | 'card';
+    vpa?: string;
   };
   notes?: Record<string, string>;
   theme?: {
@@ -106,6 +108,7 @@ export async function createRazorpayServerOrder(params: {
   customerName: string;
   email: string;
   method: 'UPI' | 'Card';
+  channel?: 'standard' | 'upi_qr';
   notes?: Record<string, string>;
 }): Promise<RazorpayCreateOrderResponse> {
   const resp = await fetch('/api/payments/razorpay/order', {
@@ -148,6 +151,8 @@ export async function openLiveRazorpayCheckout(params: {
   customerName: string;
   email: string;
   contact?: string;
+  preferredMethod?: 'upi' | 'card';
+  upiVpa?: string;
   address?: string;
   description: string;
 }): Promise<{
@@ -180,6 +185,8 @@ export async function openLiveRazorpayCheckout(params: {
         name: params.customerName,
         email: params.email,
         ...(params.contact ? { contact: params.contact } : {}),
+        ...(params.preferredMethod ? { method: params.preferredMethod } : {}),
+        ...(params.upiVpa ? { vpa: params.upiVpa } : {}),
       },
       notes: {
         ...params.order.notes,

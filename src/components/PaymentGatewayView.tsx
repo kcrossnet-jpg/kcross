@@ -1,4 +1,4 @@
-import React, { useEffect, useMemo, useState } from 'react';
+import React, { useEffect, useMemo, useRef, useState } from 'react';
 import {
   ArrowLeft,
   Banknote,
@@ -7,6 +7,7 @@ import {
   Copy,
   CreditCard,
   ExternalLink,
+  FileDown,
   Lock,
   Mail,
   QrCode,
@@ -21,7 +22,9 @@ import {
   OrderRecord,
   PendingCheckoutDraft,
 } from '../types/store';
+import { triggerOrderPdfDownload } from '../utils/orderPdf';
 import {
+  buildUpiHandleSuggestion,
   buildUpiPaymentUri,
   calculateCartTotals,
   canPlaceOrder,
@@ -33,6 +36,7 @@ import {
   generateOrderNumber,
   generatePaymentReference,
   ORDER_TIMELINE_STEPS,
+  sanitizeMerchantUpiName,
   toRazorpaySubunits,
   validatePaymentDetails,
 } from '../utils/storeLogic';
@@ -90,8 +94,12 @@ export const PaymentGatewayView: React.FC<PaymentGatewayViewProps> = ({
   const [qrDataUrl, setQrDataUrl] = useState<string | null>(null);
   const [copiedVpa, setCopiedVpa] = useState(false);
   const [activeRazorpayOrderId, setActiveRazorpayOrderId] = useState<string | null>(null);
+  const [qrTxRef, setQrTxRef] = useState<string>(
+    () => `KCROSS${Date.now().toString(36).slice(-6).toUpperCase()}`
+  );
   const [isProcessing, setIsProcessing] = useState(false);
   const [confirmedOrder, setConfirmedOrder] = useState<OrderRecord | null>(null);
+  const prevDraftRef = useRef<PendingCheckoutDraft | null>(draft);
 
   const totals = calculateCartTotals(items, appliedCoupon);
 
@@ -101,7 +109,7 @@ export const PaymentGatewayView: React.FC<PaymentGatewayViewProps> = ({
       if (!active) return;
       setGatewayMode(cfg.mode);
       if (cfg.merchantVpa) setMerchantVpa(cfg.merchantVpa);
-      if (cfg.merchantName) setMerchantName(cfg.merchantName);
+      if (cfg.merchantName) setMerchantName(sanitizeMerchantUpiName(cfg.merchantName));
     });
     return () => {
       active = false;
@@ -109,27 +117,40 @@ export const PaymentGatewayView: React.FC<PaymentGatewayViewProps> = ({
   }, []);
 
   useEffect(() => {
-    if (draft?.preferredMethod) {
+    const prevDraft = prevDraftRef.current;
+    if (draft?.preferredMethod && draft.preferredMethod !== prevDraft?.preferredMethod) {
       setMethod(draft.preferredMethod);
     }
     if (draft?.customerName) {
-      setCardHolder(draft.customerName);
+      setCardHolder((prev) =>
+        !prev.trim() || prev === prevDraft?.customerName ? draft.customerName : prev
+      );
     }
+    prevDraftRef.current = draft;
+    setErrors({});
+    setGatewayError(null);
   }, [draft]);
 
+  useEffect(() => {
+    setQrConfirmed(false);
+    setActiveRazorpayOrderId(null);
+    setQrTxRef(`KCROSS${Date.now().toString(36).slice(-6).toUpperCase()}`);
+  }, [totals.total]);
+
   const upiUri = useMemo(() => {
+    if (totals.total < 1) return '';
     try {
       return buildUpiPaymentUri({
         payeeVpa: merchantVpa,
-        payeeName: merchantName,
+        payeeName: sanitizeMerchantUpiName(merchantName),
         amountInRupees: totals.total,
-        transactionNote: `${merchantName} order`,
-        transactionRef: activeRazorpayOrderId ?? undefined,
+        transactionNote: `${sanitizeMerchantUpiName(merchantName)} order`,
+        transactionRef: activeRazorpayOrderId ?? qrTxRef,
       });
     } catch {
       return '';
     }
-  }, [merchantVpa, merchantName, totals.total, activeRazorpayOrderId]);
+  }, [merchantVpa, merchantName, totals.total, activeRazorpayOrderId, qrTxRef]);
 
   useEffect(() => {
     if (!upiUri) {
@@ -337,6 +358,16 @@ export const PaymentGatewayView: React.FC<PaymentGatewayViewProps> = ({
             </button>
             <button
               type="button"
+              onClick={() => triggerOrderPdfDownload(confirmedOrder, PRODUCTS)}
+              aria-label={`Download PDF receipt for order ${confirmedOrder.orderNumber}`}
+              title="Download Order PDF"
+              className="inline-flex items-center justify-center gap-2 rounded-lg border border-[#D8CEC4] bg-white px-4 py-3 text-sm font-semibold text-[#1C1613] hover:border-[#C2410C] hover:text-[#C2410C]"
+            >
+              <FileDown className="h-4 w-4 text-[#C2410C]" aria-hidden="true" />
+              <span>Download PDF</span>
+            </button>
+            <button
+              type="button"
               onClick={onContinueShopping}
               className="rounded-lg border border-[#D8CEC4] bg-white px-5 py-3 text-sm font-semibold text-[#1C1613] hover:border-[#1C1613]"
             >
@@ -378,10 +409,11 @@ export const PaymentGatewayView: React.FC<PaymentGatewayViewProps> = ({
       return;
     }
 
+    const trimmedUpiId = upiId.trim();
     const paymentInput = {
       method,
       upiMode,
-      upiId,
+      upiId: trimmedUpiId,
       qrConfirmed,
       cardHolder,
       cardNumber,
@@ -401,18 +433,19 @@ export const PaymentGatewayView: React.FC<PaymentGatewayViewProps> = ({
       let razorpayOrderId: string | undefined;
       let razorpayPaymentId: string | undefined;
 
-      if (method === 'UPI' && upiMode === 'qr') {
-        paymentRef = `UPIQR-${Date.now().toString(36).slice(-6).toUpperCase()}`;
-      } else if ((method === 'UPI' || method === 'Card') && totals.total >= 1) {
+      if ((method === 'UPI' || method === 'Card') && totals.total >= 1) {
+        const isQrChannel = method === 'UPI' && upiMode === 'qr';
         const orderResponse = await createRazorpayServerOrder({
           amountInRupees: totals.total,
           receipt: orderNumber,
           customerName: draft.customerName.trim(),
           email: draft.email.trim(),
           method,
+          channel: isQrChannel ? 'upi_qr' : 'standard',
           notes: {
             city: draft.city.trim(),
             pinCode: draft.pinCode.trim(),
+            ...(isQrChannel ? { channel: 'upi_qr', qrRef: qrTxRef } : {}),
             ...(draft.phoneNumber?.trim() ? { contact: draft.phoneNumber.trim() } : {}),
             ...(totals.couponCode ? { coupon: totals.couponCode } : {}),
           },
@@ -422,13 +455,15 @@ export const PaymentGatewayView: React.FC<PaymentGatewayViewProps> = ({
         setActiveRazorpayOrderId(orderResponse.order.id);
         razorpayOrderId = orderResponse.order.id;
 
-        if (orderResponse.mode === 'live' && orderResponse.keyId) {
+        if (!isQrChannel && orderResponse.mode === 'live' && orderResponse.keyId) {
           const checkoutResp = await openLiveRazorpayCheckout({
             keyId: orderResponse.keyId,
             order: orderResponse.order,
             customerName: draft.customerName.trim(),
             email: draft.email.trim(),
             contact: draft.phoneNumber?.trim(),
+            preferredMethod: method === 'UPI' ? 'upi' : 'card',
+            ...(method === 'UPI' && trimmedUpiId ? { upiVpa: trimmedUpiId } : {}),
             address: `${draft.address.trim()}, ${draft.city.trim()} - ${draft.pinCode.trim()}`,
             description: `Order ${orderNumber} · kcross india store`,
           });
@@ -441,7 +476,9 @@ export const PaymentGatewayView: React.FC<PaymentGatewayViewProps> = ({
           razorpayPaymentId = verified.razorpay_payment_id;
           paymentRef = verified.razorpay_payment_id;
         } else {
-          const syntheticPayId = `pay_${Math.random().toString(36).slice(2, 10).toUpperCase()}${Date.now().toString(36).slice(-4).toUpperCase()}`;
+          const syntheticPayId = isQrChannel
+            ? `pay_QR${Date.now().toString(36).slice(-6).toUpperCase()}`
+            : `pay_${Math.random().toString(36).slice(2, 10).toUpperCase()}${Date.now().toString(36).slice(-4).toUpperCase()}`;
           const verified = await verifyRazorpayPaymentOnServer({
             razorpay_order_id: orderResponse.order.id,
             razorpay_payment_id: syntheticPayId,
@@ -449,7 +486,9 @@ export const PaymentGatewayView: React.FC<PaymentGatewayViewProps> = ({
             mode: 'sandbox',
           });
           razorpayPaymentId = verified.razorpay_payment_id;
-          paymentRef = verified.razorpay_payment_id;
+          paymentRef = isQrChannel
+            ? `UPIQR-${qrTxRef.slice(-6)}`
+            : verified.razorpay_payment_id;
         }
       }
 
@@ -600,6 +639,7 @@ export const PaymentGatewayView: React.FC<PaymentGatewayViewProps> = ({
                 <div className="inline-flex rounded-lg border border-[#EAE1D8] bg-[#FCF9F5] p-0.5 text-xs font-semibold">
                   <button
                     type="button"
+                    aria-pressed={upiMode === 'vpa'}
                     onClick={() => {
                       setUpiMode('vpa');
                       setErrors({});
@@ -613,6 +653,7 @@ export const PaymentGatewayView: React.FC<PaymentGatewayViewProps> = ({
                   </button>
                   <button
                     type="button"
+                    aria-pressed={upiMode === 'qr'}
                     onClick={() => {
                       setUpiMode('qr');
                       setErrors({});
@@ -655,8 +696,7 @@ export const PaymentGatewayView: React.FC<PaymentGatewayViewProps> = ({
                         key={handle}
                         type="button"
                         onClick={() => {
-                          const base = (upiId.split('@')[0] || 'customer').replace(/[^a-zA-Z0-9._-]/g, '');
-                          setUpiId(`${base}${handle}`);
+                          setUpiId(buildUpiHandleSuggestion(upiId, handle));
                           clearFieldError('upiId');
                         }}
                         className="rounded-md border border-[#EAE1D8] bg-[#FCF9F5] px-2 py-1 font-mono-num text-[#1C1613] hover:border-[#C2410C]"
@@ -793,7 +833,7 @@ export const PaymentGatewayView: React.FC<PaymentGatewayViewProps> = ({
                     clearFieldError('cardNumber');
                   }}
                   placeholder="4111 2222 3333 4444"
-                  maxLength={19}
+                  maxLength={23}
                   className="w-full rounded-lg border border-[#EAE1D8] bg-[#FCF9F5] px-3.5 py-2.5 text-sm font-mono-num text-[#1C1613] focus:border-[#C2410C] focus:outline-none"
                 />
                 {errors.cardNumber && (
@@ -924,7 +964,9 @@ export const PaymentGatewayView: React.FC<PaymentGatewayViewProps> = ({
               <ShieldCheck className="h-4 w-4" aria-hidden="true" />
               <span>
                 {isProcessing
-                  ? 'Verifying Razorpay Payment...'
+                  ? method === 'COD'
+                    ? 'Confirming COD Order...'
+                    : 'Verifying Razorpay Payment...'
                   : method === 'COD'
                     ? `Confirm & Place Order · ${formatINR(totals.total)}`
                     : method === 'UPI' && upiMode === 'qr'

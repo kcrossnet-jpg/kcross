@@ -5,7 +5,7 @@ import { BrandInfo, CategoryId } from '../types/store';
 import { BrandLogo } from './BrandLogo';
 
 interface BrandsViewProps {
-  onSelectBrand: (brandName: string) => void;
+  onSelectBrand: (brandName: string, preferredCategory?: CategoryId) => void;
 }
 
 export const BrandsView: React.FC<BrandsViewProps> = ({ onSelectBrand }) => {
@@ -96,6 +96,7 @@ export const BrandsView: React.FC<BrandsViewProps> = ({ onSelectBrand }) => {
               )
             )
           );
+          const preferredDept = department !== 'all' ? department : undefined;
 
           return (
             <article
@@ -103,14 +104,27 @@ export const BrandsView: React.FC<BrandsViewProps> = ({ onSelectBrand }) => {
               className="flex flex-col justify-between rounded-xl border border-[#EAE1D8] bg-white p-5 transition-colors hover:border-[#C2410C]"
             >
               <div>
-                <BrandLogo brandId={brand.id} brandName={brand.name} />
+                <button
+                  type="button"
+                  onClick={() => onSelectBrand(brand.name, preferredDept)}
+                  aria-label={`Browse ${brand.name} in Catalog`}
+                  className="block w-full text-left focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#C2410C] rounded-lg"
+                >
+                  <BrandLogo brandId={brand.id} brandName={brand.name} />
+                </button>
 
                 <div className="mt-4 flex items-center justify-between gap-2 text-xs text-[#6E6058]">
                   <span className="font-semibold text-[#C2410C]">{brand.tier}</span>
                   <span>{depts.length > 0 ? depts.join(' · ') : brand.origin}</span>
                 </div>
                 <h2 className="mt-1.5 font-display text-lg font-semibold text-[#1C1613]">
-                  {brand.name}
+                  <button
+                    type="button"
+                    onClick={() => onSelectBrand(brand.name, preferredDept)}
+                    className="text-left hover:text-[#C2410C] transition-colors focus-visible:outline-none focus-visible:underline"
+                  >
+                    {brand.name}
+                  </button>
                 </h2>
                 <p className="mt-1.5 text-sm text-[#574B44] leading-relaxed">
                   {brand.specialty}
@@ -123,7 +137,7 @@ export const BrandsView: React.FC<BrandsViewProps> = ({ onSelectBrand }) => {
                 </span>
                 <button
                   type="button"
-                  onClick={() => onSelectBrand(brand.name)}
+                  onClick={() => onSelectBrand(brand.name, preferredDept)}
                   className="inline-flex items-center gap-1 text-xs font-semibold text-[#C2410C] hover:underline whitespace-nowrap shrink-0"
                 >
                   <span>{count > 0 ? `Shop (${count})` : 'Browse'}</span>
