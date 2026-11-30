@@ -1,5 +1,5 @@
 import React, { useMemo, useState } from 'react';
-import { Calendar, Check, ChevronDown, ChevronUp, FileDown, MapPin, Package } from 'lucide-react';
+import { Calendar, Check, ChevronDown, ChevronUp, FileDown, Mail, MapPin, Package } from 'lucide-react';
 import { PRODUCTS } from '../data/catalog';
 import { OrderRecord } from '../types/store';
 import { triggerOrderPdfDownload } from '../utils/orderPdf';
@@ -15,6 +15,7 @@ interface OrderHistoryListProps {
   orders: OrderRecord[];
   onBrowseCatalog: () => void;
   onTrackOrder: (orderNumber: string) => void;
+  onOpenGmailComposer?: (order: OrderRecord) => void;
 }
 
 const STATUS_BADGE_STYLES: Record<OrderRecord['status'], string> = {
@@ -30,6 +31,7 @@ export const OrderHistoryList: React.FC<OrderHistoryListProps> = ({
   orders,
   onBrowseCatalog,
   onTrackOrder,
+  onOpenGmailComposer,
 }) => {
   const [showAll, setShowAll] = useState(false);
   const [downloadedOrderNumber, setDownloadedOrderNumber] = useState<string | null>(null);
@@ -150,6 +152,18 @@ export const OrderHistoryList: React.FC<OrderHistoryListProps> = ({
                         {downloadedOrderNumber === ord.orderNumber ? 'Saved' : 'PDF'}
                       </span>
                     </button>
+                    {onOpenGmailComposer && (
+                      <button
+                        type="button"
+                        onClick={() => onOpenGmailComposer(ord)}
+                        aria-label={`Compose and send Gmail email for order ${ord.orderNumber}`}
+                        title="Send via Gmail"
+                        className="inline-flex items-center justify-center gap-1.5 rounded-lg border border-[#D8CEC4] bg-white px-2.5 py-2 text-xs font-semibold text-[#1C1613] hover:border-[#C2410C] hover:text-[#C2410C] transition-colors"
+                      >
+                        <Mail className="h-4 w-4 shrink-0 text-[#C2410C]" aria-hidden="true" />
+                        <span className="hidden sm:inline">Gmail</span>
+                      </button>
+                    )}
                     <button
                       type="button"
                       onClick={() => onTrackOrder(ord.orderNumber)}

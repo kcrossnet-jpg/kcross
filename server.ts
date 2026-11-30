@@ -164,10 +164,10 @@ function sanitizeMerchantDisplayName(rawName: unknown): string {
 }
 
 function getMerchantUpiConfig(): { merchantVpa: string; merchantName: string } {
-  const rawVpa = (process.env.MERCHANT_UPI_VPA || 'kcrossindia@icici').trim();
+  const rawVpa = (process.env.MERCHANT_UPI_VPA || 'kcross.net@axl').trim();
   const merchantVpa = /^[a-zA-Z0-9._-]{2,64}@[a-zA-Z0-9]{2,32}$/.test(rawVpa)
     ? rawVpa
-    : 'kcrossindia@icici';
+    : 'kcross.net@axl';
   const merchantName = sanitizeMerchantDisplayName(process.env.MERCHANT_UPI_NAME);
   return { merchantVpa, merchantName };
 }

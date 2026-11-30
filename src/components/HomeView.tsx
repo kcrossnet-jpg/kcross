@@ -34,14 +34,19 @@ export const HomeView: React.FC<HomeViewProps> = ({
     PRODUCTS.find((p) => p.id === 'bf-2')!, // OLAPLEX No. 4
     PRODUCTS.find((p) => p.id === 'bf-1')!, // Davidoff Cool Water
     PRODUCTS.find((p) => p.id === 'bf-9')!, // CeraVe Cream
-    PRODUCTS.find((p) => p.id === 'bf-18')!, // Charlotte Tilbury Pillow Talk
+    PRODUCTS.find((p) => p.id === 'bf-27')!, // Prada Candy Florale EDT for Women
   ];
 
-  const featuredProducts = PRODUCTS.filter((p) => {
-    if (featuredTab === 'deals') return p.tag === 'Weekly Deal';
-    if (featuredTab === 'bestsellers') return p.tag === 'Bestseller';
-    return p.tag === 'Luxury';
-  }).slice(0, 6);
+  const curatedDealIds = ['bf-61', 'bf-101', 'bf-258', 'bf-422', 'bf-499', 'bf-21'];
+
+  const featuredProducts =
+    featuredTab === 'deals'
+      ? curatedDealIds
+          .map((id) => PRODUCTS.find((p) => p.id === id))
+          .filter((p): p is Product => Boolean(p))
+      : PRODUCTS.filter((p) =>
+          featuredTab === 'bestsellers' ? p.tag === 'Bestseller' : p.tag === 'Luxury'
+        ).slice(0, 6);
 
   const handleNewsletterSubmit = (e: React.FormEvent) => {
     e.preventDefault();

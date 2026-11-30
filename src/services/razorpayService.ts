@@ -85,7 +85,7 @@ export async function fetchRazorpayGatewayConfig(): Promise<RazorpayGatewayConfi
         configured: false,
         mode: 'sandbox',
         currency: 'INR',
-        merchantVpa: 'kcrossindia@icici',
+        merchantVpa: 'kcross.net@axl',
         merchantName: 'kcross india store',
       };
     }
@@ -96,7 +96,7 @@ export async function fetchRazorpayGatewayConfig(): Promise<RazorpayGatewayConfi
       configured: false,
       mode: 'sandbox',
       currency: 'INR',
-      merchantVpa: 'kcrossindia@icici',
+      merchantVpa: 'kcross.net@axl',
       merchantName: 'kcross india store',
     };
   }

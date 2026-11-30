@@ -74,6 +74,7 @@ interface CustomerAuthViewProps {
   }) => Promise<void>;
   onNavigateView: (view: ActiveView) => void;
   onTrackOrder: (orderNumber: string) => void;
+  onOpenGmailComposer?: (order: OrderRecord) => void;
   onDeleteBooking?: (bookingId: string) => void;
   requireLoginForOrder?: boolean;
 }
@@ -100,6 +101,7 @@ export const CustomerAuthView: React.FC<CustomerAuthViewProps> = ({
   onSaveProfile,
   onNavigateView,
   onTrackOrder,
+  onOpenGmailComposer,
   onDeleteBooking,
   requireLoginForOrder = false,
 }) => {
@@ -1053,6 +1055,7 @@ export const CustomerAuthView: React.FC<CustomerAuthViewProps> = ({
             orders={orders}
             onBrowseCatalog={() => onNavigateView('catalog')}
             onTrackOrder={onTrackOrder}
+            onOpenGmailComposer={onOpenGmailComposer}
           />
 
           <div className="rounded-2xl border border-[#EAE1D8] bg-white p-5 sm:p-6 space-y-4">

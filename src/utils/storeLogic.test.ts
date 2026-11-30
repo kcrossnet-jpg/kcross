@@ -1037,11 +1037,13 @@ test('Razorpay order request builder, INR paise subunit math, and response valid
 });
 
 test('buildUpiPaymentUri generates valid NPCI UPI deep links & scannable QR data URLs, and validateCheckoutForm handles optional phoneNumber', async () => {
-  const { buildUpiPaymentUri } = await import('./storeLogic');
+  const { buildUpiPaymentUri, DEFAULT_MERCHANT_UPI_VPA } = await import('./storeLogic');
   const QRCode = (await import('qrcode')).default;
 
+  assert.equal(DEFAULT_MERCHANT_UPI_VPA, 'kcross.net@axl');
+
   const uri = buildUpiPaymentUri({
-    payeeVpa: 'kcrossindia@icici',
+    payeeVpa: DEFAULT_MERCHANT_UPI_VPA,
     payeeName: 'kcross india store',
     amountInRupees: 1499,
     transactionNote: 'Order LK-901234',
@@ -1049,7 +1051,7 @@ test('buildUpiPaymentUri generates valid NPCI UPI deep links & scannable QR data
   });
 
   assert.ok(uri.startsWith('upi://pay?'));
-  assert.ok(uri.includes('pa=kcrossindia%40icici'));
+  assert.ok(uri.includes('pa=kcross.net%40axl'));
   assert.ok(uri.includes('pn=kcross%20india%20store'));
   assert.ok(uri.includes('am=1499.00'));
   assert.ok(uri.includes('cu=INR'));
@@ -1064,7 +1066,11 @@ test('buildUpiPaymentUri generates valid NPCI UPI deep links & scannable QR data
     })
   );
 
-  const qrPngDataUrl = await QRCode.toDataURL(uri, { width: 220, margin: 2 });
+  const qrPngDataUrl = await QRCode.toDataURL(uri, {
+    width: 240,
+    margin: 2,
+    errorCorrectionLevel: 'H',
+  });
   assert.ok(qrPngDataUrl.startsWith('data:image/png;base64,'));
 
   const badPhone = validateCheckoutForm({
@@ -1268,6 +1274,99 @@ test('buildOrderPdfBytes produces a valid PDF 1.4 invoice with exact xref offset
   assert.ok(largeText.includes('Page 1 of 2'));
   assert.ok(largeText.includes('Page 2 of 2'));
   assert.ok(largeText.includes('Discount \\(GLOW15\\)'));
+});
+
+test('Gmail MIME order message builder, header sanitization, Base64URL encoding, and PDF attachment payload work cleanly', async () => {
+  const {
+    buildOrderGmailTemplate,
+    buildRawGmailMimeMessage,
+    formatRfc2047Subject,
+    sanitizeEmailHeaderValue,
+    validateGmailComposeInput,
+  } = await import('./gmailMime');
+  const { buildOrderPdfBytes } = await import('./orderPdf');
+
+  // Header injection attempts are stripped
+  assert.equal(
+    sanitizeEmailHeaderValue("orders@kcrossindia.store\r\nBcc: attacker@evil.com"),
+    'orders@kcrossindia.store Bcc: attacker@evil.com'
+  );
+  assert.equal(formatRfc2047Subject('Plain ASCII Subject'), 'Plain ASCII Subject');
+  assert.ok(formatRfc2047Subject('Order #LK-204518 — ₹4,550').startsWith('=?UTF-8?B?'));
+
+  const sampleOrder = SEEDED_ORDERS[0];
+  const tpl = buildOrderGmailTemplate(sampleOrder, {
+    fromEmail: 'sales@kcrossindia.store',
+    replyToEmail: 'kcross.net@gmail.com',
+    catalog: PRODUCTS,
+  });
+  assert.equal(tpl.fromEmail, 'sales@kcrossindia.store');
+  assert.equal(tpl.replyToEmail, 'kcross.net@gmail.com');
+  assert.equal(tpl.toEmail, sampleOrder.email);
+  assert.ok(tpl.subject.includes(sampleOrder.orderNumber));
+  assert.ok(tpl.bodyText.includes('kcross india store'));
+  assert.ok(tpl.bodyText.includes(sampleOrder.customerName));
+  assert.equal(tpl.suggestedFilename, 'kcross-order-LK-204518.pdf');
+
+  // Validation catches malformed email addresses and missing fields
+  const badCompose = validateGmailComposeInput({
+    fromEmail: 'not-an-email',
+    replyToEmail: 'also-bad',
+    toEmail: '',
+    subject: '',
+    bodyText: '',
+  });
+  assert.ok(badCompose.fromEmail);
+  assert.ok(badCompose.replyToEmail);
+  assert.ok(badCompose.toEmail);
+  assert.ok(badCompose.subject);
+  assert.ok(badCompose.bodyText);
+
+  assert.deepEqual(validateGmailComposeInput(tpl), {});
+
+  // Plain RFC 2822 MIME message Base64URL round-trip
+  const plainMime = buildRawGmailMimeMessage(tpl);
+  assert.ok(!/[+/=]/.test(plainMime.rawBase64Url), 'Base64URL must omit +, /, and = padding');
+  const decodedPlainMime = Buffer.from(
+    plainMime.rawBase64Url.replace(/-/g, '+').replace(/_/g, '/'),
+    'base64'
+  ).toString('utf8');
+  assert.ok(decodedPlainMime.includes('From: sales@kcrossindia.store\r\n'));
+  assert.ok(decodedPlainMime.includes('Reply-To: kcross.net@gmail.com\r\n'));
+  assert.ok(decodedPlainMime.includes(`To: ${sampleOrder.email}\r\n`));
+  assert.ok(decodedPlainMime.includes('Content-Type: text/plain; charset="UTF-8"'));
+
+  // Multipart/mixed MIME with generated Order PDF attachment
+  const pdfBytes = buildOrderPdfBytes(sampleOrder, PRODUCTS);
+  const attachedMime = buildRawGmailMimeMessage({
+    ...tpl,
+    attachment: {
+      filename: tpl.suggestedFilename,
+      contentType: 'application/pdf',
+      bytes: pdfBytes,
+    },
+  });
+  assert.equal(attachedMime.attachmentSizeBytes, pdfBytes.byteLength);
+  const decodedAttachedMime = Buffer.from(
+    attachedMime.rawBase64Url.replace(/-/g, '+').replace(/_/g, '/'),
+    'base64'
+  ).toString('utf8');
+  assert.ok(decodedAttachedMime.includes('Content-Type: multipart/mixed; boundary="'));
+  assert.ok(
+    decodedAttachedMime.includes('Content-Disposition: attachment; filename="kcross-order-LK-204518.pdf"')
+  );
+
+  // Extract attachment base64 segment and confirm PDF magic header decodes cleanly
+  const pdfSectionMarker = 'Content-Disposition: attachment; filename="kcross-order-LK-204518.pdf"\r\nContent-Transfer-Encoding: base64\r\n\r\n';
+  const startIdx = decodedAttachedMime.indexOf(pdfSectionMarker);
+  assert.ok(startIdx > 0);
+  const afterMarker = decodedAttachedMime.slice(startIdx + pdfSectionMarker.length);
+  const nextBoundaryIdx = afterMarker.indexOf('\r\n\r\n--kcross_mime_');
+  assert.ok(nextBoundaryIdx > 0);
+  const pdfB64 = afterMarker.slice(0, nextBoundaryIdx).replace(/\r\n/g, '');
+  const roundTrippedPdf = Buffer.from(pdfB64, 'base64').toString('latin1');
+  assert.ok(roundTrippedPdf.startsWith('%PDF-1.4\n'));
+  assert.ok(roundTrippedPdf.includes('%%EOF'));
 });
 
 

@@ -983,6 +983,8 @@ export function isValidRazorpayOrderResponse(data: unknown): data is RazorpayOrd
   );
 }
 
+export const DEFAULT_MERCHANT_UPI_VPA = 'kcross.net@axl';
+
 export function buildUpiPaymentUri(params: {
   payeeVpa: string;
   payeeName: string;

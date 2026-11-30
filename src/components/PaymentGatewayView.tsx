@@ -6,6 +6,7 @@ import {
   CheckCircle2,
   Copy,
   CreditCard,
+  Download,
   ExternalLink,
   FileDown,
   Lock,
@@ -28,6 +29,7 @@ import {
   buildUpiPaymentUri,
   calculateCartTotals,
   canPlaceOrder,
+  DEFAULT_MERCHANT_UPI_VPA,
   detectCardNetwork,
   formatCardExpiryDisplay,
   formatCardNumberDisplay,
@@ -37,7 +39,6 @@ import {
   generatePaymentReference,
   ORDER_TIMELINE_STEPS,
   sanitizeMerchantUpiName,
-  toRazorpaySubunits,
   validatePaymentDetails,
 } from '../utils/storeLogic';
 import {
@@ -59,6 +60,7 @@ interface PaymentGatewayViewProps {
   onRequireLogin: () => void;
   onPlaceOrder: (order: OrderRecord) => boolean;
   onTrackOrder: (orderNumber: string) => void;
+  onOpenGmailComposer?: (order: OrderRecord) => void;
   onContinueShopping: () => void;
 }
 
@@ -73,10 +75,11 @@ export const PaymentGatewayView: React.FC<PaymentGatewayViewProps> = ({
   onRequireLogin,
   onPlaceOrder,
   onTrackOrder,
+  onOpenGmailComposer,
   onContinueShopping,
 }) => {
   const [method, setMethod] = useState<'UPI' | 'Card' | 'COD'>(draft?.preferredMethod ?? 'UPI');
-  const [upiMode, setUpiMode] = useState<'vpa' | 'qr'>('vpa');
+  const [upiMode, setUpiMode] = useState<'vpa' | 'qr'>('qr');
   const [upiId, setUpiId] = useState('');
   const [qrConfirmed, setQrConfirmed] = useState(false);
 
@@ -89,7 +92,7 @@ export const PaymentGatewayView: React.FC<PaymentGatewayViewProps> = ({
   const [errors, setErrors] = useState<Record<string, string>>({});
   const [gatewayError, setGatewayError] = useState<string | null>(null);
   const [gatewayMode, setGatewayMode] = useState<'live' | 'sandbox'>('sandbox');
-  const [merchantVpa, setMerchantVpa] = useState('kcrossindia@icici');
+  const [merchantVpa, setMerchantVpa] = useState(DEFAULT_MERCHANT_UPI_VPA);
   const [merchantName, setMerchantName] = useState('kcross india store');
   const [qrDataUrl, setQrDataUrl] = useState<string | null>(null);
   const [copiedVpa, setCopiedVpa] = useState(false);
@@ -159,11 +162,11 @@ export const PaymentGatewayView: React.FC<PaymentGatewayViewProps> = ({
     }
     let active = true;
     void QRCode.toDataURL(upiUri, {
-      width: 220,
+      width: 240,
       margin: 2,
-      errorCorrectionLevel: 'M',
+      errorCorrectionLevel: 'H',
       color: {
-        dark: '#1C1613',
+        dark: '#000000',
         light: '#FFFFFF',
       },
     })
@@ -196,6 +199,16 @@ export const PaymentGatewayView: React.FC<PaymentGatewayViewProps> = ({
     } catch {
       // Ignore clipboard permission denials cleanly
     }
+  };
+
+  const handleDownloadQr = () => {
+    if (!qrDataUrl) return;
+    const link = document.createElement('a');
+    link.href = qrDataUrl;
+    link.download = `kcross-upi-qr-${Math.round(totals.total)}.png`;
+    document.body.appendChild(link);
+    link.click();
+    document.body.removeChild(link);
   };
 
   const orderGate = canPlaceOrder({
@@ -366,6 +379,16 @@ export const PaymentGatewayView: React.FC<PaymentGatewayViewProps> = ({
               <FileDown className="h-4 w-4 text-[#C2410C]" aria-hidden="true" />
               <span>Download PDF</span>
             </button>
+            {onOpenGmailComposer && (
+              <button
+                type="button"
+                onClick={() => onOpenGmailComposer(confirmedOrder)}
+                className="inline-flex items-center justify-center gap-2 rounded-lg border border-[#C2410C] bg-[#FFF8F3] px-4 py-3 text-sm font-semibold text-[#C2410C] hover:bg-[#C2410C] hover:text-white transition-colors"
+              >
+                <Mail className="h-4 w-4" aria-hidden="true" />
+                <span>Send via Gmail</span>
+              </button>
+            )}
             <button
               type="button"
               onClick={onContinueShopping}
@@ -639,20 +662,6 @@ export const PaymentGatewayView: React.FC<PaymentGatewayViewProps> = ({
                 <div className="inline-flex rounded-lg border border-[#EAE1D8] bg-[#FCF9F5] p-0.5 text-xs font-semibold">
                   <button
                     type="button"
-                    aria-pressed={upiMode === 'vpa'}
-                    onClick={() => {
-                      setUpiMode('vpa');
-                      setErrors({});
-                      setGatewayError(null);
-                    }}
-                    className={`rounded-md px-3 py-1.5 ${
-                      upiMode === 'vpa' ? 'bg-white text-[#1C1613] shadow-sm' : 'text-[#6E6058]'
-                    }`}
-                  >
-                    Enter UPI ID
-                  </button>
-                  <button
-                    type="button"
                     aria-pressed={upiMode === 'qr'}
                     onClick={() => {
                       setUpiMode('qr');
@@ -664,6 +673,20 @@ export const PaymentGatewayView: React.FC<PaymentGatewayViewProps> = ({
                     }`}
                   >
                     Scan QR Code
+                  </button>
+                  <button
+                    type="button"
+                    aria-pressed={upiMode === 'vpa'}
+                    onClick={() => {
+                      setUpiMode('vpa');
+                      setErrors({});
+                      setGatewayError(null);
+                    }}
+                    className={`rounded-md px-3 py-1.5 ${
+                      upiMode === 'vpa' ? 'bg-white text-[#1C1613] shadow-sm' : 'text-[#6E6058]'
+                    }`}
+                  >
+                    Enter UPI ID
                   </button>
                 </div>
               </div>
@@ -707,54 +730,78 @@ export const PaymentGatewayView: React.FC<PaymentGatewayViewProps> = ({
                   </div>
                 </div>
               ) : (
-                <div className="rounded-xl border border-[#EAE1D8] bg-[#FCF9F5] p-5 flex flex-col sm:flex-row items-center gap-5">
-                  <div className="rounded-xl border border-[#EAE1D8] bg-white p-3 shrink-0 text-center space-y-2">
-                    {qrDataUrl ? (
-                      <img
-                        src={qrDataUrl}
-                        alt={`UPI QR Code to pay ${formatINR(totals.total)} to ${merchantVpa}`}
-                        className="h-44 w-44 rounded-lg mx-auto block"
-                      />
-                    ) : (
-                      <div className="h-44 w-44 flex items-center justify-center">
-                        <QrCode className="h-24 w-24 text-[#1C1613] mx-auto" aria-hidden="true" />
-                      </div>
-                    )}
-                    <div className="flex items-center justify-center gap-1.5">
-                      <span className="font-mono-num text-[11px] font-semibold text-[#1C1613]">
+                <div className="rounded-xl border border-[#EAE1D8] bg-white p-5 flex flex-col sm:flex-row items-center gap-5">
+                  <div className="rounded-2xl border border-[#EAE1D8] bg-white p-3.5 shrink-0 text-center space-y-2.5 text-[#1C1613] shadow-sm">
+                    <div className="flex items-center justify-between gap-2 text-[11px] font-semibold">
+                      <span className="uppercase tracking-wider text-[#6E6058]">UPI QR · Order</span>
+                      <span className="rounded-md border border-[#F3D5C0] bg-[#FFF8F3] px-2 py-0.5 font-mono-num text-[#C2410C] tabular-nums">
+                        {formatINR(totals.total)}
+                      </span>
+                    </div>
+                    <div className="mx-auto w-48 h-48 rounded-xl border border-[#F3ECE4] bg-white p-2 flex items-center justify-center">
+                      {qrDataUrl ? (
+                        <img
+                          src={qrDataUrl}
+                          alt={`UPI QR Code to pay ${formatINR(totals.total)} to ${merchantVpa}`}
+                          className="h-44 w-44 rounded-lg block bg-white"
+                        />
+                      ) : (
+                        <QrCode className="h-24 w-24 text-[#1C1613]" aria-hidden="true" />
+                      )}
+                    </div>
+                    <div className="flex items-center justify-between gap-2 border-t border-[#F3ECE4] pt-2 text-[11px]">
+                      <span className="font-mono-num font-semibold text-[#1C1613] truncate">
                         {merchantVpa}
                       </span>
-                      <button
-                        type="button"
-                        onClick={() => {
-                          void handleCopyVpa();
-                        }}
-                        aria-label="Copy merchant UPI ID"
-                        className="inline-flex items-center gap-1 rounded border border-[#EAE1D8] bg-[#FCF9F5] px-1.5 py-0.5 text-[10px] font-semibold text-[#1C1613] hover:border-[#C2410C]"
-                      >
-                        {copiedVpa ? (
-                          <>
-                            <Check className="h-3 w-3 text-[#1E462A]" aria-hidden="true" />
-                            <span>Copied</span>
-                          </>
-                        ) : (
-                          <>
-                            <Copy className="h-3 w-3" aria-hidden="true" />
-                            <span>Copy</span>
-                          </>
+                      <div className="flex items-center gap-1 shrink-0">
+                        <button
+                          type="button"
+                          onClick={() => {
+                            void handleCopyVpa();
+                          }}
+                          aria-label="Copy merchant UPI ID"
+                          className="inline-flex items-center gap-1 rounded border border-[#EAE1D8] bg-[#FCF9F5] px-1.5 py-0.5 text-[10px] font-semibold text-[#1C1613] hover:border-[#C2410C]"
+                        >
+                          {copiedVpa ? (
+                            <>
+                              <Check className="h-3 w-3 text-[#1E462A]" aria-hidden="true" />
+                              <span>Copied</span>
+                            </>
+                          ) : (
+                            <>
+                              <Copy className="h-3 w-3" aria-hidden="true" />
+                              <span>Copy</span>
+                            </>
+                          )}
+                        </button>
+                        {qrDataUrl && (
+                          <button
+                            type="button"
+                            onClick={handleDownloadQr}
+                            aria-label="Download UPI QR code with order amount"
+                            className="inline-flex items-center gap-1 rounded border border-[#EAE1D8] bg-[#FCF9F5] px-1.5 py-0.5 text-[10px] font-semibold text-[#1C1613] hover:border-[#C2410C]"
+                          >
+                            <Download className="h-3 w-3" aria-hidden="true" />
+                            <span>Save</span>
+                          </button>
                         )}
-                      </button>
+                      </div>
                     </div>
                   </div>
                   <div className="space-y-3 text-xs flex-1">
-                    <p className="font-semibold text-[#1C1613]">
-                      Scan with GPay, PhonePe, Paytm, or BHIM to pay {formatINR(totals.total)}
-                    </p>
+                    <div className="space-y-1">
+                      <p className="text-sm font-semibold text-[#1C1613]">
+                        Scan QR to pay exact order value {formatINR(totals.total)}
+                      </p>
+                      <p className="text-[#574B44]">
+                        Order amount (<strong className="text-[#1C1613] tabular-nums">{formatINR(totals.total)}</strong>) is pre-filled automatically in PhonePe, GPay, Paytm, or BHIM.
+                      </p>
+                    </div>
                     <p className="text-[#6E6058]">
-                      Merchant: {merchantName} · Verified Pan-India Retail UPI
+                      Payee UPI ID: <strong className="font-mono-num text-[#1C1613]">{merchantVpa}</strong> · {merchantName}
                     </p>
                     {upiUri && (
-                      <div>
+                      <div className="flex flex-wrap items-center gap-2">
                         <a
                           href={upiUri}
                           className="inline-flex items-center gap-1.5 rounded-lg border border-[#C2410C] bg-white px-3 py-1.5 text-xs font-semibold text-[#C2410C] hover:bg-[#FFF8F3]"
@@ -762,6 +809,16 @@ export const PaymentGatewayView: React.FC<PaymentGatewayViewProps> = ({
                           <ExternalLink className="h-3.5 w-3.5" aria-hidden="true" />
                           <span>Open in UPI App</span>
                         </a>
+                        {qrDataUrl && (
+                          <button
+                            type="button"
+                            onClick={handleDownloadQr}
+                            className="inline-flex items-center gap-1.5 rounded-lg border border-[#EAE1D8] bg-white px-3 py-1.5 text-xs font-semibold text-[#1C1613] hover:border-[#1C1613]"
+                          >
+                            <Download className="h-3.5 w-3.5" aria-hidden="true" />
+                            <span>Download QR</span>
+                          </button>
+                        )}
                       </div>
                     )}
                     <label className="flex items-start gap-2 cursor-pointer text-[#1C1613]">
@@ -937,11 +994,11 @@ export const PaymentGatewayView: React.FC<PaymentGatewayViewProps> = ({
                   {gatewayMode === 'live' ? 'Live Checkout' : 'Test Mode · INR'})
                 </span>
               </div>
-              <span className="font-mono-num text-[11px] text-[#6E6058]">
-                {activeRazorpayOrderId
-                  ? `Order: ${activeRazorpayOrderId}`
-                  : `${toRazorpaySubunits(totals.total).toLocaleString('en-IN')} paise`}
-              </span>
+              {activeRazorpayOrderId && (
+                <span className="font-mono-num text-[11px] text-[#6E6058]">
+                  Order: {activeRazorpayOrderId}
+                </span>
+              )}
             </div>
           )}
 
