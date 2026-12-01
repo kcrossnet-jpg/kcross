@@ -191,68 +191,35 @@ export const CatalogView: React.FC<CatalogViewProps> = ({
         </div>
       )}
 
-      {/* Subcategories & Quick Brand Auto-Select if a specific category or brand is active */}
+      {/* Subcategories when a specific department is active */}
       {activeCatInfo && (
-        <div className="space-y-2.5">
-          <div className="flex flex-wrap items-center gap-2 text-xs">
-            <span className="text-[#6E6058] font-medium mr-1">Focus:</span>
+        <div className="flex flex-wrap items-center gap-2 text-xs">
+          <span className="text-[#6E6058] font-medium mr-1">Focus:</span>
+          <button
+            type="button"
+            onClick={() => onChangeSubCategory('all')}
+            className={`px-2.5 py-1 rounded-md font-medium transition-colors ${
+              subCategory === 'all'
+                ? 'bg-[#F3ECE4] text-[#1C1613]'
+                : 'text-[#6E6058] hover:text-[#1C1613]'
+            }`}
+          >
+            All {activeCatInfo.label}
+          </button>
+          {activeCatInfo.subCategories.map((sub) => (
             <button
+              key={sub}
               type="button"
-              onClick={() => onChangeSubCategory('all')}
+              onClick={() => onChangeSubCategory(sub)}
               className={`px-2.5 py-1 rounded-md font-medium transition-colors ${
-                subCategory === 'all'
+                subCategory.toLowerCase() === sub.toLowerCase()
                   ? 'bg-[#F3ECE4] text-[#1C1613]'
                   : 'text-[#6E6058] hover:text-[#1C1613]'
               }`}
             >
-              All {activeCatInfo.label}
+              {sub}
             </button>
-            {activeCatInfo.subCategories.map((sub) => (
-              <button
-                key={sub}
-                type="button"
-                onClick={() => onChangeSubCategory(sub)}
-                className={`px-2.5 py-1 rounded-md font-medium transition-colors ${
-                  subCategory.toLowerCase() === sub.toLowerCase()
-                    ? 'bg-[#F3ECE4] text-[#1C1613]'
-                    : 'text-[#6E6058] hover:text-[#1C1613]'
-                }`}
-              >
-                {sub}
-              </button>
-            ))}
-          </div>
-
-          <div className="flex flex-wrap items-center gap-1.5 text-xs">
-            <span className="text-[#6E6058] font-medium mr-1">Brands:</span>
-            <button
-              type="button"
-              onClick={() => handleBrandSwitch('all')}
-              aria-pressed={brand === 'all'}
-              className={`px-2.5 py-1 rounded-md font-medium border transition-colors ${
-                brand === 'all'
-                  ? 'border-[#1C1613] bg-[#1C1613] text-white'
-                  : 'border-[#EAE1D8] bg-white text-[#574B44] hover:border-[#1C1613]'
-              }`}
-            >
-              All ({uniqueBrands.length})
-            </button>
-            {uniqueBrands.map((b) => (
-              <button
-                key={b}
-                type="button"
-                onClick={() => handleBrandSwitch(b)}
-                aria-pressed={brand.toLowerCase() === b.toLowerCase()}
-                className={`px-2.5 py-1 rounded-md font-medium border transition-colors ${
-                  brand.toLowerCase() === b.toLowerCase()
-                    ? 'border-[#C2410C] bg-[#C2410C] text-white'
-                    : 'border-[#EAE1D8] bg-white text-[#574B44] hover:border-[#C2410C]'
-                }`}
-              >
-                {b} ({brandCountMap.get(b) ?? 0})
-              </button>
-            ))}
-          </div>
+          ))}
         </div>
       )}
 
