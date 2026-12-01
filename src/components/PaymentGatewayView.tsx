@@ -25,6 +25,7 @@ import {
 } from '../types/store';
 import { triggerOrderPdfDownload } from '../utils/orderPdf';
 import {
+  buildUpiAppDeepLinks,
   buildUpiHandleSuggestion,
   buildUpiPaymentUri,
   calculateCartTotals,
@@ -96,6 +97,7 @@ export const PaymentGatewayView: React.FC<PaymentGatewayViewProps> = ({
   const [merchantName, setMerchantName] = useState('kcross india store');
   const [qrDataUrl, setQrDataUrl] = useState<string | null>(null);
   const [copiedVpa, setCopiedVpa] = useState(false);
+  const [launchedUpiApp, setLaunchedUpiApp] = useState<string | null>(null);
   const [activeRazorpayOrderId, setActiveRazorpayOrderId] = useState<string | null>(null);
   const [qrTxRef, setQrTxRef] = useState<string>(
     () => `KCROSS${Date.now().toString(36).slice(-6).toUpperCase()}`
@@ -136,6 +138,7 @@ export const PaymentGatewayView: React.FC<PaymentGatewayViewProps> = ({
 
   useEffect(() => {
     setQrConfirmed(false);
+    setLaunchedUpiApp(null);
     setActiveRazorpayOrderId(null);
     setQrTxRef(`KCROSS${Date.now().toString(36).slice(-6).toUpperCase()}`);
   }, [totals.total]);
@@ -154,6 +157,8 @@ export const PaymentGatewayView: React.FC<PaymentGatewayViewProps> = ({
       return '';
     }
   }, [merchantVpa, merchantName, totals.total, activeRazorpayOrderId, qrTxRef]);
+
+  const upiAppLinks = useMemo(() => buildUpiAppDeepLinks(upiUri), [upiUri]);
 
   useEffect(() => {
     if (!upiUri) {
@@ -372,12 +377,12 @@ export const PaymentGatewayView: React.FC<PaymentGatewayViewProps> = ({
             <button
               type="button"
               onClick={() => triggerOrderPdfDownload(confirmedOrder, PRODUCTS)}
-              aria-label={`Download PDF receipt for order ${confirmedOrder.orderNumber}`}
-              title="Download Order PDF"
+              aria-label={`Download PDF invoice for order ${confirmedOrder.orderNumber}`}
+              title="Download Tax Invoice PDF"
               className="inline-flex items-center justify-center gap-2 rounded-lg border border-[#D8CEC4] bg-white px-4 py-3 text-sm font-semibold text-[#1C1613] hover:border-[#C2410C] hover:text-[#C2410C]"
             >
               <FileDown className="h-4 w-4 text-[#C2410C]" aria-hidden="true" />
-              <span>Download PDF</span>
+              <span>Download Invoice PDF</span>
             </button>
             {onOpenGmailComposer && (
               <button
@@ -728,6 +733,40 @@ export const PaymentGatewayView: React.FC<PaymentGatewayViewProps> = ({
                       </button>
                     ))}
                   </div>
+                  {upiAppLinks && (
+                    <div className="rounded-xl border border-[#EAE1D8] bg-[#FCF9F5] p-3.5 space-y-2 text-xs">
+                      <div className="flex flex-wrap items-center justify-between gap-2">
+                        <span className="font-semibold text-[#1C1613]">
+                          Or pay using any UPI app ({formatINR(totals.total)} pre-filled)
+                        </span>
+                        <a
+                          href={upiAppLinks.all}
+                          onClick={() => setLaunchedUpiApp('UPI App')}
+                          aria-label={`Pay ${formatINR(totals.total)} via any UPI app`}
+                          className="inline-flex items-center gap-1.5 rounded-lg border border-[#C2410C] bg-white px-3 py-1.5 text-xs font-semibold text-[#C2410C] hover:bg-[#C2410C] hover:text-white transition-colors"
+                        >
+                          <ExternalLink className="h-3.5 w-3.5" aria-hidden="true" />
+                          <span>Pay via Any UPI App</span>
+                        </a>
+                      </div>
+                      {launchedUpiApp && (
+                        <div className="flex flex-wrap items-center justify-between gap-2 rounded-lg border border-[#EAE1D8] bg-white px-3 py-2 text-[11px] text-[#574B44]">
+                          <span>
+                            Opening your UPI app selector with{' '}
+                            <strong className="text-[#1C1613] tabular-nums">{formatINR(totals.total)}</strong> pre-filled for{' '}
+                            <span className="font-mono-num text-[#1C1613]">{merchantVpa}</span>.
+                          </span>
+                          <button
+                            type="button"
+                            onClick={() => setUpiMode('qr')}
+                            className="font-semibold text-[#C2410C] hover:underline"
+                          >
+                            Confirm via QR / App →
+                          </button>
+                        </div>
+                      )}
+                    </div>
+                  )}
                 </div>
               ) : (
                 <div className="rounded-xl border border-[#EAE1D8] bg-white p-5 flex flex-col sm:flex-row items-center gap-5">
@@ -788,7 +827,7 @@ export const PaymentGatewayView: React.FC<PaymentGatewayViewProps> = ({
                       </div>
                     </div>
                   </div>
-                  <div className="space-y-3 text-xs flex-1">
+                  <div className="space-y-3 text-xs flex-1 w-full">
                     <div className="space-y-1">
                       <p className="text-sm font-semibold text-[#1C1613]">
                         Scan QR to pay exact order value {formatINR(totals.total)}
@@ -800,24 +839,38 @@ export const PaymentGatewayView: React.FC<PaymentGatewayViewProps> = ({
                     <p className="text-[#6E6058]">
                       Payee UPI ID: <strong className="font-mono-num text-[#1C1613]">{merchantVpa}</strong> · {merchantName}
                     </p>
-                    {upiUri && (
-                      <div className="flex flex-wrap items-center gap-2">
-                        <a
-                          href={upiUri}
-                          className="inline-flex items-center gap-1.5 rounded-lg border border-[#C2410C] bg-white px-3 py-1.5 text-xs font-semibold text-[#C2410C] hover:bg-[#FFF8F3]"
-                        >
-                          <ExternalLink className="h-3.5 w-3.5" aria-hidden="true" />
-                          <span>Open in UPI App</span>
-                        </a>
-                        {qrDataUrl && (
-                          <button
-                            type="button"
-                            onClick={handleDownloadQr}
-                            className="inline-flex items-center gap-1.5 rounded-lg border border-[#EAE1D8] bg-white px-3 py-1.5 text-xs font-semibold text-[#1C1613] hover:border-[#1C1613]"
+                    {upiAppLinks && (
+                      <div className="space-y-2.5">
+                        <div className="flex flex-wrap items-center gap-2">
+                          <a
+                            href={upiAppLinks.all}
+                            onClick={() => setLaunchedUpiApp('UPI App')}
+                            aria-label={`Pay ${formatINR(totals.total)} via any UPI app`}
+                            className="inline-flex items-center gap-1.5 rounded-lg border border-[#C2410C] bg-[#FFF8F3] px-3.5 py-2 text-xs font-semibold text-[#C2410C] hover:bg-[#C2410C] hover:text-white transition-colors"
                           >
-                            <Download className="h-3.5 w-3.5" aria-hidden="true" />
-                            <span>Download QR</span>
-                          </button>
+                            <ExternalLink className="h-3.5 w-3.5" aria-hidden="true" />
+                            <span>Pay via Any UPI App</span>
+                          </a>
+                          {qrDataUrl && (
+                            <button
+                              type="button"
+                              onClick={handleDownloadQr}
+                              className="inline-flex items-center gap-1.5 rounded-lg border border-[#EAE1D8] bg-white px-3.5 py-2 text-xs font-semibold text-[#1C1613] hover:border-[#1C1613]"
+                            >
+                              <Download className="h-3.5 w-3.5" aria-hidden="true" />
+                              <span>Download QR</span>
+                            </button>
+                          )}
+                        </div>
+                        {launchedUpiApp && (
+                          <p
+                            role="status"
+                            className="rounded-lg border border-[#EAE1D8] bg-[#FCF9F5] px-3 py-2 text-[11px] text-[#574B44]"
+                          >
+                            Opening your UPI app selector with{' '}
+                            <strong className="text-[#1C1613] tabular-nums">{formatINR(totals.total)}</strong> pre-filled for{' '}
+                            <span className="font-mono-num text-[#1C1613]">{merchantVpa}</span>. If your browser does not open a UPI app, scan the QR code and confirm below.
+                          </p>
                         )}
                       </div>
                     )}

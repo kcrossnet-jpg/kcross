@@ -90,7 +90,7 @@ export const GmailOrderComposerModal: React.FC<GmailOrderComposerModalProps> = (
   }, [order]);
 
   const pdfFilename = useMemo(
-    () => (order ? getOrderPdfFilename(order.orderNumber) : 'kcross-order-receipt.pdf'),
+    () => (order ? getOrderPdfFilename(order.orderNumber) : 'kcross-order-invoice.pdf'),
     [order]
   );
 
@@ -384,7 +384,7 @@ export const GmailOrderComposerModal: React.FC<GmailOrderComposerModalProps> = (
                 <div className="flex flex-wrap gap-1.5">
                   <dt className="font-semibold text-[#6E6058] w-24 shrink-0">Attachment:</dt>
                   <dd className="text-[#1C1613]">
-                    {attachPdf ? `${pdfFilename} (Order Receipt PDF)` : 'None'}
+                    {attachPdf ? `${pdfFilename} (Tax Invoice PDF)` : 'None'}
                   </dd>
                 </div>
               </dl>
@@ -617,7 +617,7 @@ export const GmailOrderComposerModal: React.FC<GmailOrderComposerModalProps> = (
                   />
                   <Paperclip className="h-3.5 w-3.5 text-[#C2410C]" aria-hidden="true" />
                   <span>
-                    Attach Order Receipt PDF (<strong className="font-mono-num">{pdfFilename}</strong>)
+                    Attach Tax Invoice PDF (<strong className="font-mono-num">{pdfFilename}</strong>)
                   </span>
                 </label>
                 <button

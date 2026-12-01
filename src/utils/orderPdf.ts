@@ -103,6 +103,26 @@ interface PdfPageBuilder {
   ) => void;
 }
 
+function estimateHelveticaWidth(text: string, size: number, bold: boolean): number {
+  const clean = sanitizePdfText(text);
+  let units = 0;
+  for (let i = 0; i < clean.length; i += 1) {
+    const ch = clean[i];
+    if ('ilI1.,:;|!\'` '.includes(ch)) {
+      units += 0.28;
+    } else if ('MWmw@%&'.includes(ch)) {
+      units += 0.88;
+    } else if (ch >= 'A' && ch <= 'Z') {
+      units += 0.68;
+    } else if ('-_/()[]{}'.includes(ch)) {
+      units += 0.36;
+    } else {
+      units += 0.54;
+    }
+  }
+  return units * size * (bold ? 1.06 : 1.0);
+}
+
 function createPageBuilder(): PdfPageBuilder {
   const cmds: string[] = [];
 
@@ -119,9 +139,7 @@ function createPageBuilder(): PdfPageBuilder {
       const safe = escapePdfLiteral(text);
       let drawX = x;
       if (opts.align === 'right') {
-        // Approximate Helvetica average glyph width (~0.52 * size; bold ~0.55 * size)
-        const charFactor = font === 'F2' ? 0.55 : 0.51;
-        const estWidth = sanitizePdfText(text).length * size * charFactor;
+        const estWidth = estimateHelveticaWidth(text, size, font === 'F2');
         drawX = Math.max(40, x - estWidth);
       }
       cmds.push(
@@ -160,141 +178,204 @@ export function buildOrderPdfBytes(
 ): Uint8Array {
   const PAGE_W = 595;
   const PAGE_H = 842;
-  const MARGIN = 42;
+  const MARGIN = 40;
   const CONTENT_W = PAGE_W - MARGIN * 2;
   const RIGHT_X = PAGE_W - MARGIN;
 
   const ESPRESSO: [number, number, number] = [28, 22, 19];
   const TERRACOTTA: [number, number, number] = [194, 65, 12];
   const MUTED: [number, number, number] = [110, 96, 88];
-  const WARM_BG: [number, number, number] = [252, 249, 245];
-  const BORDER: [number, number, number] = [234, 225, 216];
+  const WARM_BG: [number, number, number] = [250, 246, 241];
+  const BORDER: [number, number, number] = [223, 213, 203];
+  const DARK_RULE: [number, number, number] = [68, 56, 49];
   const FOREST: [number, number, number] = [30, 70, 42];
   const WHITE: [number, number, number] = [255, 255, 255];
 
   const resolvedItems: CartItem[] = resolveOrderItemsWithCatalog(order.items, catalog);
   const stageLabel = getOrderStageLabel(order.status);
   const placedFormatted = formatOrderDate(order.placedAt);
+  const invoiceNumber = `INV-${sanitizePdfText(order.orderNumber).toUpperCase() || 'ORDER'}`;
+  const isCod = order.paymentMethod === 'COD';
+  const totalUnits = resolvedItems.reduce(
+    (sum, item) => sum + Math.max(1, Number(item.quantity) || 1),
+    0
+  );
 
   const pages: PdfPageBuilder[] = [];
   let page = createPageBuilder();
   pages.push(page);
 
-  const drawHeaderBanner = (p: PdfPageBuilder, pageIndex: number) => {
-    p.addRect(0, PAGE_H - 96, PAGE_W, 96, ESPRESSO);
-    p.addRect(0, PAGE_H - 100, PAGE_W, 4, TERRACOTTA);
+  const drawInvoiceMasthead = (p: PdfPageBuilder, pageIndex: number) => {
+    // Clean print-friendly top accent stripe + white commercial invoice masthead
+    p.addRect(0, PAGE_H - 6, PAGE_W, 6, TERRACOTTA);
 
-    p.addText(MARGIN, PAGE_H - 42, 'kcross india store', {
+    p.addText(MARGIN, PAGE_H - 34, 'kcross india store', {
       font: 'F2',
-      size: 20,
-      color: WHITE,
+      size: 18,
+      color: ESPRESSO,
     });
     p.addText(
       MARGIN,
-      PAGE_H - 60,
-      'kcrossindia.store  -  Beauty, Skincare, Salon Haircare & Fragrance',
+      PAGE_H - 49,
+      'kcrossindia.store  |  Beauty, Skincare, Salon Haircare & Fragrance',
       {
         font: 'F1',
-        size: 9,
-        color: [221, 211, 204],
+        size: 8.5,
+        color: MUTED,
       }
     );
-    p.addText(MARGIN, PAGE_H - 76, 'Support: kcross.net@gmail.com  -  100% Authentic Direct Sourcing', {
-      font: 'F1',
-      size: 8.5,
-      color: [221, 211, 204],
-    });
-
-    p.addText(RIGHT_X, PAGE_H - 42, 'ORDER RECEIPT', {
+    p.addText(MARGIN, PAGE_H - 63, 'Sold By: kcross india store (Mumbai Studio Hub, India)', {
       font: 'F2',
-      size: 13,
-      color: [253, 186, 116],
+      size: 8,
+      color: ESPRESSO,
+    });
+    p.addText(
+      MARGIN,
+      PAGE_H - 76,
+      'Support: kcross.net@gmail.com  |  100% Authentic Direct Sourcing',
+      {
+        font: 'F1',
+        size: 8,
+        color: MUTED,
+      }
+    );
+
+    p.addText(RIGHT_X, PAGE_H - 34, 'TAX INVOICE', {
+      font: 'F2',
+      size: 16,
+      color: TERRACOTTA,
       align: 'right',
     });
-    p.addText(RIGHT_X, PAGE_H - 59, `Order #${order.orderNumber}`, {
+    p.addText(RIGHT_X, PAGE_H - 48, 'ORIGINAL FOR RECIPIENT', {
       font: 'F2',
-      size: 11,
-      color: WHITE,
+      size: 7.5,
+      color: MUTED,
+      align: 'right',
+    });
+    p.addText(RIGHT_X, PAGE_H - 63, `Invoice No: ${invoiceNumber}`, {
+      font: 'F2',
+      size: 9.5,
+      color: ESPRESSO,
       align: 'right',
     });
     p.addText(
       RIGHT_X,
       PAGE_H - 76,
-      pageIndex > 1 ? `Page ${pageIndex}` : `Stage: ${stageLabel}`,
+      pageIndex > 1
+        ? `Order #${order.orderNumber}  |  Page ${pageIndex}`
+        : `Order #${order.orderNumber}  |  Date: ${placedFormatted}`,
       {
         font: 'F1',
-        size: 9,
-        color: [221, 211, 204],
+        size: 8.5,
+        color: MUTED,
         align: 'right',
       }
     );
+
+    p.addLine(MARGIN, PAGE_H - 92, RIGHT_X, PAGE_H - 92, DARK_RULE, 1.2);
   };
 
-  drawHeaderBanner(page, 1);
+  drawInvoiceMasthead(page, 1);
 
-  let y = PAGE_H - 122;
+  let y = PAGE_H - 106;
 
-  // Order Metadata + Delivery Details Box
+  // Structured 2-Column Bordered Grid: Bill To / Ship To + Invoice & Payment Metadata
   const addressLines = wrapWords(
     [order.address, [order.city, order.pinCode].filter(Boolean).join(' - ')].filter(Boolean).join(', '),
-    44
+    42
   );
-  const deliveryEstLines = wrapWords(order.estimatedDelivery || '2-4 working days', 42);
-  const metaBoxH = Math.max(96, 56 + addressLines.length * 13 + deliveryEstLines.length * 12);
+  const deliveryEstLines = wrapWords(order.estimatedDelivery || '2-4 working days', 38);
+  const midX = MARGIN + Math.floor(CONTENT_W / 2);
+  const headerBandH = 20;
 
-  page.addRect(MARGIN, y - metaBoxH, CONTENT_W, metaBoxH, WARM_BG, BORDER, 0.8);
+  let payExtraCount = 0;
+  if (order.paymentRef || order.razorpayPaymentId) payExtraCount += 1;
+  if (order.razorpayOrderId) payExtraCount += 1;
 
-  const leftColX = MARGIN + 14;
-  const rightColX = MARGIN + CONTENT_W / 2 + 10;
+  const leftBodyNeeded = 38 + (order.email ? 13 : 0) + addressLines.length * 12 + 14;
+  const rightBodyNeeded = 58 + payExtraCount * 12 + deliveryEstLines.length * 11.5;
+  const metaBodyH = Math.max(88, leftBodyNeeded, rightBodyNeeded);
+  const metaTotalH = headerBandH + metaBodyH;
 
-  page.addText(leftColX, y - 18, 'CUSTOMER & DELIVERY ADDRESS', {
+  page.addRect(MARGIN, y - metaTotalH, CONTENT_W, metaTotalH, WHITE, BORDER, 0.8);
+  page.addRect(MARGIN, y - headerBandH, CONTENT_W, headerBandH, WARM_BG, BORDER, 0.8);
+  page.addLine(midX, y, midX, y - metaTotalH, BORDER, 0.8);
+
+  const leftColX = MARGIN + 12;
+  const rightColX = midX + 12;
+
+  page.addText(leftColX, y - 13, 'BILL TO & SHIP TO', {
     font: 'F2',
-    size: 8.5,
+    size: 8,
     color: TERRACOTTA,
   });
-  page.addText(leftColX, y - 34, order.customerName || 'kcross india store Customer', {
+  page.addText(rightColX, y - 13, 'INVOICE & PAYMENT DETAILS', {
     font: 'F2',
-    size: 10.5,
+    size: 8,
+    color: TERRACOTTA,
+  });
+
+  const bodyTopY = y - headerBandH;
+  page.addText(leftColX, bodyTopY - 16, order.customerName || 'kcross india store Customer', {
+    font: 'F2',
+    size: 10,
     color: ESPRESSO,
   });
+  let addrY = bodyTopY - 29;
   if (order.email) {
-    page.addText(leftColX, y - 48, order.email, {
+    page.addText(leftColX, addrY, order.email, {
       font: 'F1',
-      size: 9,
+      size: 8.5,
       color: MUTED,
-    });
-  }
-  let addrY = y - (order.email ? 62 : 48);
-  for (const line of addressLines) {
-    page.addText(leftColX, addrY, line, {
-      font: 'F1',
-      size: 9,
-      color: ESPRESSO,
     });
     addrY -= 13;
   }
+  for (const line of addressLines) {
+    page.addText(leftColX, addrY, line, {
+      font: 'F1',
+      size: 8.5,
+      color: ESPRESSO,
+    });
+    addrY -= 12;
+  }
+  page.addText(
+    leftColX,
+    addrY - 2,
+    `Place of Supply: ${order.city ? `${order.city}, India` : 'Pan-India'}`,
+    {
+      font: 'F1',
+      size: 8,
+      color: MUTED,
+    }
+  );
 
-  page.addText(rightColX, y - 18, 'ORDER & PAYMENT SUMMARY', {
-    font: 'F2',
-    size: 8.5,
-    color: TERRACOTTA,
-  });
-  page.addText(rightColX, y - 34, `Order Date: ${placedFormatted}`, {
+  page.addText(rightColX, bodyTopY - 16, `Invoice Date: ${placedFormatted}`, {
     font: 'F1',
-    size: 9.5,
+    size: 8.5,
+    color: ESPRESSO,
+  });
+  page.addText(rightColX, bodyTopY - 29, `Order Stage: ${stageLabel}`, {
+    font: 'F1',
+    size: 8.5,
+    color: ESPRESSO,
+  });
+  page.addText(rightColX, bodyTopY - 42, `Payment Mode: ${order.paymentLabel || order.paymentMethod}`, {
+    font: 'F1',
+    size: 8.5,
     color: ESPRESSO,
   });
   page.addText(
     rightColX,
-    y - 48,
-    `Payment: ${order.paymentLabel || order.paymentMethod}`,
+    bodyTopY - 55,
+    `Status: ${isCod ? 'PAY ON DELIVERY (COD)' : 'PAID IN FULL'}`,
     {
-      font: 'F1',
-      size: 9.5,
-      color: ESPRESSO,
+      font: 'F2',
+      size: 8.5,
+      color: isCod ? TERRACOTTA : FOREST,
     }
   );
-  let payY = y - 62;
+
+  let payY = bodyTopY - 68;
   if (order.paymentRef || order.razorpayPaymentId) {
     page.addText(
       rightColX,
@@ -302,133 +383,169 @@ export function buildOrderPdfBytes(
       `Ref: ${order.razorpayPaymentId || order.paymentRef}`,
       {
         font: 'F1',
-        size: 8.5,
+        size: 8,
         color: MUTED,
       }
     );
-    payY -= 13;
+    payY -= 12;
   }
   if (order.razorpayOrderId) {
     page.addText(rightColX, payY, `Gateway Order: ${order.razorpayOrderId}`, {
       font: 'F1',
-      size: 8.5,
+      size: 8,
       color: MUTED,
     });
-    payY -= 13;
+    payY -= 12;
   }
   for (const estLine of deliveryEstLines) {
     page.addText(rightColX, payY, estLine, {
       font: 'F1',
-      size: 8.5,
+      size: 8,
       color: FOREST,
     });
-    payY -= 12;
+    payY -= 11.5;
   }
 
-  y -= metaBoxH + 22;
+  y -= metaTotalH + 20;
+
+  // Commercial Line-Items Table Columns
+  const colSnoX = MARGIN;
+  const colDescX = MARGIN + 28;
+  const colQtyX = MARGIN + 298;
+  const colRateX = MARGIN + 344;
+  const colAmtX = MARGIN + 428;
+
+  const drawColumnDividers = (p: PdfPageBuilder, topY: number, bottomY: number, color = BORDER) => {
+    p.addLine(colDescX, topY, colDescX, bottomY, color, 0.6);
+    p.addLine(colQtyX, topY, colQtyX, bottomY, color, 0.6);
+    p.addLine(colRateX, topY, colRateX, bottomY, color, 0.6);
+    p.addLine(colAmtX, topY, colAmtX, bottomY, color, 0.6);
+  };
 
   const drawItemsHeader = (p: PdfPageBuilder, topY: number) => {
-    p.addText(MARGIN, topY + 8, 'ITEMS ORDERED', {
+    p.addText(MARGIN, topY + 7, 'ITEMIZED PARTICULARS', {
       font: 'F2',
-      size: 9,
+      size: 8.5,
       color: TERRACOTTA,
     });
-    p.addRect(MARGIN, topY - 22, CONTENT_W, 22, ESPRESSO);
-    p.addText(MARGIN + 10, topY - 14, 'PRODUCT & VARIANT', {
+    const headerH = 22;
+    p.addRect(MARGIN, topY - headerH, CONTENT_W, headerH, WARM_BG, DARK_RULE, 0.8);
+    drawColumnDividers(p, topY, topY - headerH, BORDER);
+
+    p.addText(colSnoX + 10, topY - 14, '#', {
       font: 'F2',
-      size: 8.5,
-      color: WHITE,
+      size: 8,
+      color: ESPRESSO,
     });
-    p.addText(MARGIN + 318, topY - 14, 'QTY', {
+    p.addText(colDescX + 10, topY - 14, 'ITEM DESCRIPTION & VARIANT', {
       font: 'F2',
-      size: 8.5,
-      color: WHITE,
+      size: 8,
+      color: ESPRESSO,
     });
-    p.addText(MARGIN + 408, topY - 14, 'UNIT', {
+    p.addText(colRateX - 12, topY - 14, 'QTY', {
       font: 'F2',
-      size: 8.5,
-      color: WHITE,
+      size: 8,
+      color: ESPRESSO,
+      align: 'right',
+    });
+    p.addText(colAmtX - 10, topY - 14, 'UNIT RATE', {
+      font: 'F2',
+      size: 8,
+      color: ESPRESSO,
       align: 'right',
     });
     p.addText(RIGHT_X - 10, topY - 14, 'AMOUNT', {
       font: 'F2',
-      size: 8.5,
-      color: WHITE,
+      size: 8,
+      color: ESPRESSO,
       align: 'right',
     });
-    return topY - 22;
+    return topY - headerH;
   };
 
   y = drawItemsHeader(page, y);
 
   const ensureSpace = (neededHeight: number) => {
-    if (y - neededHeight < 86) {
+    if (y - neededHeight < 80) {
       page = createPageBuilder();
       pages.push(page);
-      drawHeaderBanner(page, pages.length);
-      y = PAGE_H - 128;
+      drawInvoiceMasthead(page, pages.length);
+      y = PAGE_H - 120;
       y = drawItemsHeader(page, y);
     }
   };
 
   for (let i = 0; i < resolvedItems.length; i += 1) {
     const item = resolvedItems[i];
-    const titleLines = wrapWords(`${item.brand} - ${item.name}`, 48);
-    const variantLines = wrapWords(`Variant: ${item.variantLabel || 'Standard'}`, 48);
-    const rowH = Math.max(36, 14 + titleLines.length * 12 + variantLines.length * 11);
+    const titleLines = wrapWords(`${item.brand} - ${item.name}`, 44);
+    const variantLines = wrapWords(`Variant: ${item.variantLabel || 'Standard'} (GST Incl.)`, 44);
+    const rowH = Math.max(32, 12 + titleLines.length * 11.5 + variantLines.length * 10);
 
     ensureSpace(rowH);
 
-    if (i % 2 === 1) {
-      page.addRect(MARGIN, y - rowH, CONTENT_W, rowH, WARM_BG);
-    }
-    page.addLine(MARGIN, y - rowH, RIGHT_X, y - rowH, BORDER, 0.5);
+    page.addRect(
+      MARGIN,
+      y - rowH,
+      CONTENT_W,
+      rowH,
+      i % 2 === 1 ? WARM_BG : WHITE,
+      BORDER,
+      0.6
+    );
+    drawColumnDividers(page, y, y - rowH, BORDER);
 
-    let lineY = y - 14;
+    page.addText(colSnoX + 10, y - 14, String(i + 1), {
+      font: 'F1',
+      size: 8.5,
+      color: MUTED,
+    });
+
+    let lineY = y - 13.5;
     for (const tLine of titleLines) {
-      page.addText(MARGIN + 10, lineY, tLine, {
+      page.addText(colDescX + 10, lineY, tLine, {
         font: 'F2',
-        size: 9.5,
+        size: 9,
         color: ESPRESSO,
       });
-      lineY -= 12;
+      lineY -= 11.5;
     }
     for (const vLine of variantLines) {
-      page.addText(MARGIN + 10, lineY, vLine, {
+      page.addText(colDescX + 10, lineY, vLine, {
         font: 'F1',
-        size: 8.5,
+        size: 8,
         color: MUTED,
       });
-      lineY -= 11;
+      lineY -= 10;
     }
 
     const qty = Math.max(1, Number(item.quantity) || 1);
     const unitPrice = Number(item.price) || 0;
     const lineTotal = unitPrice * qty;
 
-    page.addText(MARGIN + 324, y - 16, String(qty), {
+    page.addText(colRateX - 12, y - 15, String(qty), {
       font: 'F2',
-      size: 9.5,
+      size: 9,
       color: ESPRESSO,
+      align: 'right',
     });
     page.addText(
-      MARGIN + 408,
-      y - 16,
+      colAmtX - 10,
+      y - 15,
       unitPrice > 0 ? formatPdfINR(unitPrice) : '-',
       {
         font: 'F1',
-        size: 9,
+        size: 8.5,
         color: MUTED,
         align: 'right',
       }
     );
     page.addText(
       RIGHT_X - 10,
-      y - 16,
+      y - 15,
       lineTotal > 0 ? formatPdfINR(lineTotal) : 'Included',
       {
         font: 'F2',
-        size: 9.5,
+        size: 9,
         color: ESPRESSO,
         align: 'right',
       }
@@ -437,109 +554,145 @@ export function buildOrderPdfBytes(
     y -= rowH;
   }
 
-  // Totals Summary Card
-  const summaryH = order.couponDiscount > 0 ? 114 : 96;
-  if (y - summaryH - 48 < 60) {
+  // Split Lower Summary: Declaration & Tax Note (Left) + Invoice Totals Box (Right)
+  const summaryH = order.couponDiscount > 0 ? 116 : 98;
+  if (y - summaryH - 42 < 60) {
     page = createPageBuilder();
     pages.push(page);
-    drawHeaderBanner(page, pages.length);
-    y = PAGE_H - 130;
+    drawInvoiceMasthead(page, pages.length);
+    y = PAGE_H - 122;
   }
 
   y -= 16;
-  const summaryW = 248;
-  const summaryX = RIGHT_X - summaryW;
-  page.addRect(summaryX, y - summaryH, summaryW, summaryH, WARM_BG, BORDER, 0.8);
+  const totalsW = 248;
+  const totalsX = RIGHT_X - totalsW;
+  const notesW = totalsX - MARGIN - 12;
 
-  let sy = y - 20;
-  page.addText(summaryX + 14, sy, 'Subtotal', {
+  // Left Box: Declaration & GST Note
+  page.addRect(MARGIN, y - summaryH, notesW, summaryH, WHITE, BORDER, 0.8);
+  page.addRect(MARGIN, y - 20, notesW, 20, WARM_BG, BORDER, 0.8);
+  page.addText(MARGIN + 10, y - 13, 'DECLARATION & TAX SUMMARY', {
+    font: 'F2',
+    size: 8,
+    color: TERRACOTTA,
+  });
+  page.addText(
+    MARGIN + 10,
+    y - 36,
+    `Total Quantity: ${totalUnits} unit(s) across ${resolvedItems.length} item(s)`,
+    {
+      font: 'F2',
+      size: 8.5,
+      color: ESPRESSO,
+    }
+  );
+  page.addText(MARGIN + 10, y - 51, 'Tax Note: All prices inclusive of applicable GST.', {
     font: 'F1',
-    size: 9.5,
+    size: 8,
     color: MUTED,
   });
-  page.addText(RIGHT_X - 14, sy, formatPdfINR(order.subtotal), {
+  page.addText(MARGIN + 10, y - 65, 'Authenticity: 100% Authentic Direct Brand Sourcing.', {
     font: 'F1',
-    size: 9.5,
+    size: 8,
+    color: MUTED,
+  });
+  page.addText(MARGIN + 10, y - summaryH + 14, 'Authorized Signatory: kcross india store', {
+    font: 'F2',
+    size: 8,
+    color: ESPRESSO,
+  });
+
+  // Right Box: Invoice Financial Totals
+  page.addRect(totalsX, y - summaryH, totalsW, summaryH, WHITE, DARK_RULE, 0.9);
+
+  let sy = y - 19;
+  page.addText(totalsX + 12, sy, 'Taxable / Item Subtotal', {
+    font: 'F1',
+    size: 9,
+    color: MUTED,
+  });
+  page.addText(RIGHT_X - 12, sy, formatPdfINR(order.subtotal), {
+    font: 'F1',
+    size: 9,
     color: ESPRESSO,
     align: 'right',
   });
-  sy -= 18;
+  sy -= 17;
 
   if (order.couponDiscount > 0) {
     page.addText(
-      summaryX + 14,
+      totalsX + 12,
       sy,
       order.couponCode ? `Discount (${order.couponCode})` : 'Promo Discount',
       {
         font: 'F1',
-        size: 9.5,
+        size: 9,
         color: FOREST,
       }
     );
-    page.addText(RIGHT_X - 14, sy, `- ${formatPdfINR(order.couponDiscount)}`, {
+    page.addText(RIGHT_X - 12, sy, `- ${formatPdfINR(order.couponDiscount)}`, {
       font: 'F2',
-      size: 9.5,
+      size: 9,
       color: FOREST,
       align: 'right',
     });
-    sy -= 18;
+    sy -= 17;
   }
 
-  page.addText(summaryX + 14, sy, 'Shipping', {
+  page.addText(totalsX + 12, sy, 'Shipping & Handling', {
     font: 'F1',
-    size: 9.5,
+    size: 9,
     color: MUTED,
   });
   page.addText(
-    RIGHT_X - 14,
+    RIGHT_X - 12,
     sy,
     order.shippingFee === 0 ? 'FREE' : formatPdfINR(order.shippingFee),
     {
-      font: 'F1',
-      size: 9.5,
+      font: 'F2',
+      size: 9,
       color: order.shippingFee === 0 ? FOREST : ESPRESSO,
       align: 'right',
     }
   );
 
-  sy -= 12;
-  page.addLine(summaryX + 12, sy, RIGHT_X - 12, sy, BORDER, 0.8);
-  sy -= 20;
-
+  const totalBandH = 30;
+  page.addRect(totalsX, y - summaryH, totalsW, totalBandH, WARM_BG, DARK_RULE, 0.9);
+  const totalTextY = y - summaryH + 11;
   page.addText(
-    summaryX + 14,
-    sy,
-    order.paymentMethod === 'COD' ? 'Payable on Delivery' : 'Total Paid',
+    totalsX + 12,
+    totalTextY,
+    isCod ? 'PAYABLE ON DELIVERY' : 'INVOICE TOTAL',
     {
       font: 'F2',
-      size: 11,
+      size: 10,
       color: ESPRESSO,
     }
   );
-  page.addText(RIGHT_X - 14, sy, formatPdfINR(order.total), {
+  page.addText(RIGHT_X - 12, totalTextY, formatPdfINR(order.total), {
     font: 'F2',
-    size: 12,
+    size: 11.5,
     color: TERRACOTTA,
     align: 'right',
   });
 
-  // Draw clean footer on all pages
+  // Draw clean invoice footer on all pages
   pages.forEach((p, idx) => {
-    p.addLine(MARGIN, 52, RIGHT_X, 52, BORDER, 0.6);
+    p.addLine(MARGIN, 50, RIGHT_X, 50, BORDER, 0.7);
     p.addText(
       MARGIN,
-      36,
-      'kcross india store - Thank you for shopping authentic beauty & salon care.',
+      35,
+      'kcross india store (kcrossindia.store) - Computer-generated Tax Invoice. No physical signature required.',
       {
         font: 'F1',
-        size: 8.5,
+        size: 8,
         color: MUTED,
       }
     );
-    p.addText(RIGHT_X, 36, `Page ${idx + 1} of ${pages.length}`, {
-      font: 'F1',
-      size: 8.5,
-      color: MUTED,
+    p.addText(RIGHT_X, 35, `Page ${idx + 1} of ${pages.length}`, {
+      font: 'F2',
+      size: 8,
+      color: ESPRESSO,
       align: 'right',
     });
   });

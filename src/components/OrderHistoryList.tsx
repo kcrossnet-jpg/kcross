@@ -135,8 +135,8 @@ export const OrderHistoryList: React.FC<OrderHistoryListProps> = ({
                     <button
                       type="button"
                       onClick={() => handleDownloadPdf(ord)}
-                      aria-label={`Download PDF receipt for order ${ord.orderNumber}`}
-                      title="Download Order PDF"
+                      aria-label={`Download PDF invoice for order ${ord.orderNumber}`}
+                      title="Download Tax Invoice PDF"
                       className={`inline-flex items-center justify-center gap-1.5 rounded-lg border px-2.5 py-2 text-xs font-semibold transition-colors ${
                         downloadedOrderNumber === ord.orderNumber
                           ? 'border-[#C6DFCB] bg-[#F3FAF5] text-[#1E462A]'
@@ -149,7 +149,7 @@ export const OrderHistoryList: React.FC<OrderHistoryListProps> = ({
                         <FileDown className="h-4 w-4 shrink-0 text-[#C2410C]" aria-hidden="true" />
                       )}
                       <span className="hidden sm:inline">
-                        {downloadedOrderNumber === ord.orderNumber ? 'Saved' : 'PDF'}
+                        {downloadedOrderNumber === ord.orderNumber ? 'Saved' : 'Invoice'}
                       </span>
                     </button>
                     {onOpenGmailComposer && (

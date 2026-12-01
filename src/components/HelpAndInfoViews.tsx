@@ -324,14 +324,14 @@ export const TrackOrderView: React.FC<TrackOrderViewProps> = ({
                     type="button"
                     onClick={() => {
                       const filename = triggerOrderPdfDownload(found, PRODUCTS);
-                      setEmailBanner(`Downloaded order receipt PDF (${filename}).`);
+                      setEmailBanner(`Downloaded tax invoice PDF (${filename}).`);
                     }}
-                    aria-label={`Download PDF receipt for order ${found.orderNumber}`}
-                    title="Download Order PDF"
+                    aria-label={`Download PDF invoice for order ${found.orderNumber}`}
+                    title="Download Tax Invoice PDF"
                     className="inline-flex items-center gap-1.5 rounded-lg border border-[#D8CEC4] bg-white px-3.5 py-2 text-xs font-semibold text-[#1C1613] hover:border-[#C2410C] hover:text-[#C2410C]"
                   >
                     <FileDown className="h-3.5 w-3.5 text-[#C2410C]" aria-hidden="true" />
-                    <span>Download PDF</span>
+                    <span>Download Invoice PDF</span>
                   </button>
                   {nextStatus && onAdvanceOrderStatus && (
                     <button

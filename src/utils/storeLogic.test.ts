@@ -398,7 +398,7 @@ test('every brand on Brands page and every product brand has a registered logo s
   const { BRANDS, PRODUCTS } = await import('../data/catalog');
   const { BRAND_LOGO_REGISTRY, getBrandLogoMeta } = await import('./brandLogos');
 
-  assert.equal(BRANDS.length, 61);
+  assert.equal(BRANDS.length, 79);
   for (const brand of BRANDS) {
     assert.ok(
       BRAND_LOGO_REGISTRY[brand.id],
@@ -498,8 +498,8 @@ test('all 15 + 50 imported fragrance products from CSV exist in Fragrance depart
     'Gift Sets',
   ]);
   const fragranceProducts = filterProducts(PRODUCTS, { category: 'fragrance' });
-  assert.equal(PRODUCTS.length, 607);
-  assert.equal(fragranceProducts.length, 164);
+  assert.equal(PRODUCTS.length, 774);
+  assert.equal(fragranceProducts.length, 331);
 
   for (const handle of [...batch1Handles, ...batch2Handles]) {
     const product = PRODUCTS.find((p) => p.slug === handle);
@@ -1037,7 +1037,9 @@ test('Razorpay order request builder, INR paise subunit math, and response valid
 });
 
 test('buildUpiPaymentUri generates valid NPCI UPI deep links & scannable QR data URLs, and validateCheckoutForm handles optional phoneNumber', async () => {
-  const { buildUpiPaymentUri, DEFAULT_MERCHANT_UPI_VPA } = await import('./storeLogic');
+  const { buildUpiAppDeepLinks, buildUpiPaymentUri, DEFAULT_MERCHANT_UPI_VPA } = await import(
+    './storeLogic'
+  );
   const QRCode = (await import('qrcode')).default;
 
   assert.equal(DEFAULT_MERCHANT_UPI_VPA, 'kcross.net@axl');
@@ -1057,6 +1059,19 @@ test('buildUpiPaymentUri generates valid NPCI UPI deep links & scannable QR data
   assert.ok(uri.includes('cu=INR'));
   assert.ok(uri.includes('tr=order_RB58MiP5SPFYyM'));
   assert.ok(!uri.includes('+'), 'UPI deep link must encode spaces as %20 instead of +');
+
+  const appLinks = buildUpiAppDeepLinks(uri);
+  assert.ok(appLinks);
+  assert.equal(appLinks.all, uri);
+  assert.ok(appLinks.phonepe.startsWith('phonepe://pay?pa=kcross.net%40axl'));
+  assert.ok(appLinks.gpay.startsWith('tez://upi/pay?pa=kcross.net%40axl'));
+  assert.ok(appLinks.paytm.startsWith('paytmmp://pay?pa=kcross.net%40axl'));
+  assert.ok(appLinks.bhim.startsWith('upi://pay?pa=kcross.net%40axl'));
+  assert.ok(appLinks.phonepe.includes('am=1499.00'));
+  assert.ok(appLinks.gpay.includes('am=1499.00'));
+  assert.ok(appLinks.paytm.includes('am=1499.00'));
+  assert.equal(buildUpiAppDeepLinks(''), null);
+  assert.equal(buildUpiAppDeepLinks('https://example.com'), null);
 
   assert.throws(() =>
     buildUpiPaymentUri({
@@ -1239,7 +1254,18 @@ test('buildOrderPdfBytes produces a valid PDF 1.4 invoice with exact xref offset
 
   assert.ok(pdfText.startsWith('%PDF-1.4\n'));
   assert.ok(pdfText.includes('%%EOF'));
+  assert.ok(pdfText.includes('TAX INVOICE'));
+  assert.ok(pdfText.includes('ORIGINAL FOR RECIPIENT'));
+  assert.ok(pdfText.includes(`Invoice No: INV-${sampleOrder.orderNumber}`));
   assert.ok(pdfText.includes(`Order #${sampleOrder.orderNumber}`));
+  assert.ok(pdfText.includes('BILL TO & SHIP TO'));
+  assert.ok(pdfText.includes('ITEMIZED PARTICULARS'));
+  assert.ok(pdfText.includes('DECLARATION & TAX SUMMARY'));
+  assert.ok(
+    pdfText.includes(
+      sampleOrder.paymentMethod === 'COD' ? 'PAYABLE ON DELIVERY' : 'INVOICE TOTAL'
+    )
+  );
   assert.ok(pdfText.includes(sampleOrder.customerName));
   assert.ok(pdfText.includes(sampleOrder.city));
   assert.ok(pdfText.includes(sampleOrder.pinCode));
@@ -1273,6 +1299,7 @@ test('buildOrderPdfBytes produces a valid PDF 1.4 invoice with exact xref offset
   const largeText = new TextDecoder('latin1').decode(largeBytes);
   assert.ok(largeText.includes('Page 1 of 2'));
   assert.ok(largeText.includes('Page 2 of 2'));
+  assert.ok(largeText.includes('Invoice No: INV-BF-889900'));
   assert.ok(largeText.includes('Discount \\(GLOW15\\)'));
 });
 
@@ -1369,6 +1396,157 @@ test('Gmail MIME order message builder, header sanitization, Base64URL encoding,
   assert.ok(roundTrippedPdf.includes('%%EOF'));
 });
 
+test('all 69 luxury fragrance products from Jovoy_Paris CSV import cleanly into Fragrance with auto-department brand selection', async () => {
+  const { BRANDS } = await import('../data/catalog');
+  const { BRAND_LOGO_REGISTRY } = await import('./brandLogos');
 
+  const expectedBrandCounts: Record<string, number> = {
+    Dunhill: 4,
+    Fendi: 3,
+    'J.U.S Parfums': 1,
+    'Jovoy Paris': 8,
+    Nasomatto: 2,
+    Sisley: 2,
+    'Tom Ford': 45,
+    'Van Cleef & Arpels': 1,
+    'Yves Saint Laurent': 3,
+  };
 
+  let importedTotal = 0;
+  for (const [brandName, expectedCount] of Object.entries(expectedBrandCounts)) {
+    const matches = filterProducts(PRODUCTS, { category: 'all', brand: brandName });
+    assert.equal(matches.length, expectedCount, `Unexpected count for ${brandName}`);
+    assert.ok(
+      matches.every((p) => p.category === 'fragrance'),
+      `${brandName} products should all resolve strictly to fragrance department`
+    );
+    assert.ok(
+      matches.every((p) => Boolean(p.imageUrl?.startsWith('https://cdn.shopify.com/'))),
+      `${brandName} products must have valid HTTPS CDN images`
+    );
+    assert.ok(
+      matches.every(
+        (p) =>
+          !/Fragkart|Goldkrest|lrb\.|<[^>]+>|Pros\s*:|MRP\s*Rs|\uFFFD/i.test(p.description)
+      ),
+      `${brandName} descriptions must be free of HTML/boilerplate`
+    );
+    assert.ok(
+      matches.every((p) => p.mrp === null || p.mrp > p.price),
+      `${brandName} MRP must exceed price`
+    );
 
+    const brandRecord = BRANDS.find((b) => b.name === brandName);
+    assert.ok(brandRecord, `Missing BRANDS record for ${brandName}`);
+    assert.ok(BRAND_LOGO_REGISTRY[brandRecord.id], `Missing logo registry entry for ${brandName}`);
+    importedTotal += matches.length;
+  }
+
+  assert.equal(importedTotal, 69);
+
+  for (const slug of [
+    'indian-sandalwood',
+    'fan-di-fendi-leather-essence-edp-vintage',
+    'springpop-parfum',
+    'incident-diplomatique-edp',
+    'black-afgano-extrait-de-parfum',
+    'izia-edp',
+    'fucking-fabulous-all-over-body-spray',
+    'ombre-leather-all-over-body-spray',
+    'lost-cherry',
+    'oud-wood',
+    'midnight-in-paris-pour-homme-vintage',
+    'nu-eau-de-parfum-vintage',
+  ]) {
+    const product = PRODUCTS.find((p) => p.slug === slug && p.category === 'fragrance');
+    assert.ok(product, `Missing Jovoy_Paris CSV product: ${slug}`);
+  }
+});
+
+test('all 98 luxury fragrance & home scent products from Diptyque CSV import cleanly into Fragrance with auto-department brand selection', async () => {
+  const { BRANDS } = await import('../data/catalog');
+  const { BRAND_LOGO_REGISTRY } = await import('./brandLogos');
+
+  const expectedBrandTotals: Record<string, number> = {
+    'Acqua di Parma': 12,
+    Amouage: 21,
+    Aramis: 6,
+    Casamorati: 2,
+    Creed: 4, // 1 existing Aventus + 3 CSV products
+    Dior: 10,
+    Diptyque: 25,
+    'Estee Lauder': 11,
+    'Mont Blanc': 2,
+    'Serge Lutens': 6,
+  };
+
+  let combinedTotal = 0;
+  for (const [brandName, expectedCount] of Object.entries(expectedBrandTotals)) {
+    const matches = filterProducts(PRODUCTS, { category: 'all', brand: brandName });
+    assert.equal(matches.length, expectedCount, `Unexpected count for ${brandName}`);
+    assert.ok(
+      matches.every((p) => p.category === 'fragrance'),
+      `${brandName} products should all resolve strictly to fragrance department for auto-selection`
+    );
+    assert.ok(
+      matches
+        .filter((p) => Number(p.id.replace('bf-', '')) >= 677)
+        .every((p) => Boolean(p.imageUrl?.startsWith('https://cdn.shopify.com/'))),
+      `${brandName} CSV-imported products must have valid HTTPS CDN images`
+    );
+    assert.ok(
+      matches.every(
+        (p) =>
+          !/Fragkart|Goldkrest|lrb\.|<[^>]+>|Pros\s*:|Cons\s*:|MRP\s*Rs|\uFFFD/i.test(p.description)
+      ),
+      `${brandName} descriptions must be free of HTML/boilerplate`
+    );
+    assert.ok(
+      matches.every((p) => p.mrp === null || p.mrp > p.price),
+      `${brandName} MRP must exceed price`
+    );
+    assert.ok(
+      matches.every((p) =>
+        p.keyIngredients.every((n) => !/\b(?:top|middle|heart|base)\s+notes?\b/i.test(n))
+      ),
+      `${brandName} keyIngredients should contain clean fragrance notes only`
+    );
+
+    const brandRecord = BRANDS.find((b) => b.name === brandName);
+    assert.ok(brandRecord, `Missing BRANDS record for ${brandName}`);
+    assert.ok(BRAND_LOGO_REGISTRY[brandRecord.id], `Missing logo registry entry for ${brandName}`);
+    combinedTotal += matches.length;
+  }
+
+  assert.equal(combinedTotal, 99); // 98 new CSV items + 1 existing Creed Aventus
+
+  const homeFragranceItems = filterProducts(PRODUCTS, {
+    category: 'fragrance',
+    subCategory: 'Home Fragrance',
+  });
+  assert.equal(homeFragranceItems.length, 11); // 9 candles + 2 room sprays/home perfumes
+
+  for (const slug of [
+    'vetiver-glacier-frozen-santal-edp',
+    'baies-berries-classic-candle',
+    'tam-dao-edp',
+    'philosykos-eau-de-parfum',
+    'ambre-amber-room-spray',
+    'at-home-the-scottish-house-home-perfume',
+    'luce-di-rosa-hand-and-body-wash',
+    'blu-mediterraneo-chinotto-di-liguria-edt',
+    'royal-oud',
+    'oud-ispahan',
+    'sakura',
+    'interlude-man',
+    'jubilation-xxv-man-edp',
+    'miniature-collection-discovery-set-lyric-jubilation-xxv-reflection-gold-dia-silver-for-man-vintage',
+    'perfume-calligraphy-saffron-edp',
+    'tender-light',
+    'lira',
+    'italica',
+  ]) {
+    const product = PRODUCTS.find((p) => p.slug === slug && p.category === 'fragrance');
+    assert.ok(product, `Missing Diptyque CSV product: ${slug}`);
+  }
+});

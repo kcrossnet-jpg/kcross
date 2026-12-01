@@ -1020,6 +1020,28 @@ export function buildUpiPaymentUri(params: {
   return `upi://pay?${query.toString().replace(/\+/g, '%20')}`;
 }
 
+export interface UpiAppDeepLinks {
+  all: string;
+  phonepe: string;
+  gpay: string;
+  paytm: string;
+  bhim: string;
+}
 
-
-
+export function buildUpiAppDeepLinks(upiUri: string): UpiAppDeepLinks | null {
+  const trimmed = (upiUri || '').trim();
+  if (!trimmed.startsWith('upi://pay?')) {
+    return null;
+  }
+  const query = trimmed.slice('upi://pay?'.length);
+  if (!query) {
+    return null;
+  }
+  return {
+    all: `upi://pay?${query}`,
+    phonepe: `phonepe://pay?${query}`,
+    gpay: `tez://upi/pay?${query}`,
+    paytm: `paytmmp://pay?${query}`,
+    bhim: `upi://pay?${query}`,
+  };
+}
