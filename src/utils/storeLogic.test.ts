@@ -398,7 +398,7 @@ test('every brand on Brands page and every product brand has a registered logo s
   const { BRANDS, PRODUCTS } = await import('../data/catalog');
   const { BRAND_LOGO_REGISTRY, getBrandLogoMeta } = await import('./brandLogos');
 
-  assert.equal(BRANDS.length, 79);
+  assert.equal(BRANDS.length, 84);
   for (const brand of BRANDS) {
     assert.ok(
       BRAND_LOGO_REGISTRY[brand.id],
@@ -498,8 +498,8 @@ test('all 15 + 50 imported fragrance products from CSV exist in Fragrance depart
     'Gift Sets',
   ]);
   const fragranceProducts = filterProducts(PRODUCTS, { category: 'fragrance' });
-  assert.equal(PRODUCTS.length, 774);
-  assert.equal(fragranceProducts.length, 331);
+  assert.equal(PRODUCTS.length, 877);
+  assert.equal(fragranceProducts.length, 434);
 
   for (const handle of [...batch1Handles, ...batch2Handles]) {
     const product = PRODUCTS.find((p) => p.slug === handle);
@@ -1476,7 +1476,7 @@ test('all 98 luxury fragrance & home scent products from Diptyque CSV import cle
     Dior: 10,
     Diptyque: 25,
     'Estee Lauder': 11,
-    'Mont Blanc': 2,
+    'Mont Blanc': 19, // 2 Diptyque CSV + 17 retained Issey Miyake CSV
     'Serge Lutens': 6,
   };
 
@@ -1518,7 +1518,7 @@ test('all 98 luxury fragrance & home scent products from Diptyque CSV import cle
     combinedTotal += matches.length;
   }
 
-  assert.equal(combinedTotal, 99); // 98 new CSV items + 1 existing Creed Aventus
+  assert.equal(combinedTotal, 116); // 98 Diptyque CSV + 1 Creed Aventus + 17 retained Mont Blanc CSV
 
   const homeFragranceItems = filterProducts(PRODUCTS, {
     category: 'fragrance',
@@ -1548,5 +1548,107 @@ test('all 98 luxury fragrance & home scent products from Diptyque CSV import cle
   ]) {
     const product = PRODUCTS.find((p) => p.slug === slug && p.category === 'fragrance');
     assert.ok(product, `Missing Diptyque CSV product: ${slug}`);
+  }
+});
+
+test('all 103 retained fragrance products from Issey Miyake CSV import cleanly into Fragrance without removed miniatures/vials', async () => {
+  const { BRANDS } = await import('../data/catalog');
+  const { BRAND_LOGO_REGISTRY } = await import('./brandLogos');
+
+  const csvImported = PRODUCTS.filter((p) => Number(p.id.replace('bf-', '')) >= 775);
+  assert.equal(csvImported.length, 103);
+  assert.ok(csvImported.every((p) => p.category === 'fragrance'));
+
+  const expectedBrandTotals: Record<string, number> = {
+    'Geoffrey Beene': 1,
+    'Issey Miyake': 38,
+    'Mont Blanc': 19, // 2 existing + 17 retained CSV
+    Moschino: 5,
+    'Paco Rabanne': 28, // 3 existing + 25 retained CSV
+    Prada: 9, // 2 existing + 7 CSV
+    Valentino: 8,
+    'Viktor & Rolf': 2,
+  };
+
+  let combinedTotal = 0;
+  for (const [brandName, expectedCount] of Object.entries(expectedBrandTotals)) {
+    const matches = filterProducts(PRODUCTS, { category: 'all', brand: brandName });
+    assert.equal(matches.length, expectedCount, `Unexpected count for ${brandName}`);
+    assert.ok(
+      matches.every((p) => p.category === 'fragrance'),
+      `${brandName} products should all resolve strictly to fragrance department for auto-selection`
+    );
+    assert.ok(
+      matches
+        .filter((p) => Number(p.id.replace('bf-', '')) >= 775)
+        .every((p) => Boolean(p.imageUrl?.startsWith('https://cdn.shopify.com/'))),
+      `${brandName} CSV-imported products must have valid HTTPS CDN images`
+    );
+    assert.ok(
+      matches.every(
+        (p) =>
+          !/Fragkart|Goldkrest|lrb\.|<[^>]+>|Pros\s*:|Cons\s*:|MRP\s*Rs|\uFFFD/i.test(p.description)
+      ),
+      `${brandName} descriptions must be free of HTML/boilerplate`
+    );
+    assert.ok(
+      matches.every((p) => p.mrp === null || p.mrp > p.price),
+      `${brandName} MRP must exceed price`
+    );
+    assert.ok(
+      matches.every((p) =>
+        p.keyIngredients.every((n) => !/\b(?:top|mid|midd|middle|heart|base)\s*notes?\b/i.test(n))
+      ),
+      `${brandName} keyIngredients should contain clean fragrance notes only`
+    );
+
+    const brandRecord = BRANDS.find((b) => b.name === brandName);
+    assert.ok(brandRecord, `Missing BRANDS record for ${brandName}`);
+    assert.ok(BRAND_LOGO_REGISTRY[brandRecord.id], `Missing logo registry entry for ${brandName}`);
+    combinedTotal += matches.length;
+  }
+
+  assert.equal(combinedTotal, 110); // 103 retained CSV items + 7 pre-existing (2 Prada, 2 Mont Blanc, 3 Paco Rabanne)
+
+  for (const removedSlug of [
+    'cheap-chic-light-clouds-1-5ml-vial',
+    'pleats-please-leau-10ml-miniature',
+    'signature-4-5ml-miniature',
+    'legend-spirit-4-5ml-miniature',
+    'legend-night-4-5ml-miniature',
+    'legend-4-5ml-miniature',
+    'explorer-4-5ml-miniature',
+    'cheap-chic-i-love-love-4-9ml-miniature',
+    'emblem-4-5ml-miniature',
+    'emblem-1-2ml-vial',
+    'forever-for-men-1-6ml-vial',
+    'lady-million-5ml-miniature',
+    '1-million-lucky-1-5ml-vial',
+  ]) {
+    assert.equal(
+      PRODUCTS.find((p) => p.slug === removedSlug),
+      undefined,
+      `Removed miniature/vial should not remain in catalog: ${removedSlug}`
+    );
+  }
+
+  for (const slug of [
+    'grey-flannel-edt',
+    'le-sel-dissey-edp',
+    'leau-dissey-pour-homme-deodorant-stick',
+    'le-sel-d-issey-edt-set-of-3-gift-set-b',
+    'toy-boy',
+    'luna-rossa-ocean-le-parfum',
+    'amber-pour-homme-intense-edp-vintage',
+    'explorer-extreme-parfum',
+    'signature-for-women-edp',
+    '1-million-elixir-parfum-intense',
+    'invictus-victory-extreme-edp',
+    'valentino-uomo-born-in-roma-intense-edp',
+    'voce-viva',
+    'spicebomb-extreme-pour-homme',
+  ]) {
+    const product = PRODUCTS.find((p) => p.slug === slug && p.category === 'fragrance');
+    assert.ok(product, `Missing Issey Miyake CSV product: ${slug}`);
   }
 });

@@ -560,6 +560,41 @@ export const BRAND_LOGO_REGISTRY: Record<string, BrandLogoMeta> = {
     surfaceColor: '#FAF5F5',
     monogram: 'SL',
   },
+  'geoffrey-beene': {
+    id: 'geoffrey-beene',
+    primaryColor: '#1E2421',
+    accentColor: '#5C7362',
+    surfaceColor: '#F5F8F5',
+    monogram: 'GB',
+  },
+  'issey-miyake': {
+    id: 'issey-miyake',
+    primaryColor: '#141619',
+    accentColor: '#64748B',
+    surfaceColor: '#F7F9FB',
+    monogram: 'IM',
+  },
+  moschino: {
+    id: 'moschino',
+    primaryColor: '#111111',
+    accentColor: '#B45309',
+    surfaceColor: '#FAF7F2',
+    monogram: 'MO',
+  },
+  valentino: {
+    id: 'valentino',
+    primaryColor: '#1A1415',
+    accentColor: '#A61C2E',
+    surfaceColor: '#FCF6F7',
+    monogram: 'VL',
+  },
+  'viktor-rolf': {
+    id: 'viktor-rolf',
+    primaryColor: '#18181B',
+    accentColor: '#854D0E',
+    surfaceColor: '#FAF7F1',
+    monogram: 'VR',
+  },
 };
 
 export function getBrandLogoMeta(brandId: string): BrandLogoMeta {

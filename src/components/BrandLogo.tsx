@@ -1830,6 +1830,76 @@ export const BrandLogo: React.FC<BrandLogoProps> = ({ brandId, brandName }) => {
           </svg>
         );
 
+      case 'geoffrey-beene':
+        return (
+          <svg viewBox="0 0 260 72" className="h-14 w-full max-w-[230px]" role="img" aria-label={`${brandName} logo`}>
+            <line x1="36" y1="16" x2="224" y2="16" stroke="#5C7362" strokeWidth="1.2" />
+            <text x="130" y="39" textAnchor="middle" fill="#1E2421" fontFamily={SERIF} fontSize="18.5" fontWeight="700" letterSpacing="2.8">
+              GEOFFREY BEENE
+            </text>
+            <line x1="68" y1="45" x2="192" y2="45" stroke="#5C7362" strokeWidth="0.9" />
+            <text x="130" y="57" textAnchor="middle" fill="#5C7362" fontFamily={SANS} fontSize="6.8" fontWeight="700" letterSpacing="3.2">
+              NEW YORK · GREY FLANNEL
+            </text>
+          </svg>
+        );
+
+      case 'issey-miyake':
+        return (
+          <svg viewBox="0 0 260 72" className="h-14 w-full max-w-[230px]" role="img" aria-label={`${brandName} logo`}>
+            <path d="M40 22 C40 22 33 32 33 38 A7 7 0 0 0 47 38 C47 32 40 22 40 22 Z" fill="none" stroke="#64748B" strokeWidth="1.4" />
+            <text x="60" y="39" fill="#141619" fontFamily={SANS} fontSize="18" fontWeight="700" letterSpacing="3.6">
+              ISSEY MIYAKE
+            </text>
+            <line x1="60" y1="45" x2="232" y2="45" stroke="#64748B" strokeWidth="1" />
+            <text x="60" y="56" fill="#64748B" fontFamily={SANS} fontSize="6.8" fontWeight="700" letterSpacing="3">
+              PARFUMS · TOKYO · PARIS
+            </text>
+          </svg>
+        );
+
+      case 'moschino':
+        return (
+          <svg viewBox="0 0 260 72" className="h-14 w-full max-w-[230px]" role="img" aria-label={`${brandName} logo`}>
+            <rect x="34" y="14" width="192" height="44" fill="none" stroke="#111111" strokeWidth="1.4" />
+            <text x="130" y="40" textAnchor="middle" fill="#111111" fontFamily={SANS} fontSize="22" fontWeight="800" letterSpacing="5.5">
+              MOSCHINO
+            </text>
+            <text x="130" y="52" textAnchor="middle" fill="#B45309" fontFamily={SANS} fontSize="6.8" fontWeight="700" letterSpacing="3.6">
+              MILANO · PARFUMS
+            </text>
+          </svg>
+        );
+
+      case 'valentino':
+        return (
+          <svg viewBox="0 0 260 72" className="h-14 w-full max-w-[230px]" role="img" aria-label={`${brandName} logo`}>
+            <ellipse cx="130" cy="18" rx="14" ry="8" fill="none" stroke="#A61C2E" strokeWidth="1.4" />
+            <text x="130" y="21.5" textAnchor="middle" fill="#A61C2E" fontFamily={SERIF} fontSize="11" fontWeight="700">
+              V
+            </text>
+            <text x="130" y="46" textAnchor="middle" fill="#1A1415" fontFamily={SERIF} fontSize="22" fontWeight="700" letterSpacing="5">
+              VALENTINO
+            </text>
+            <text x="130" y="59" textAnchor="middle" fill="#A61C2E" fontFamily={SANS} fontSize="7" fontWeight="700" letterSpacing="3.8">
+              ROMA · PARFUMS
+            </text>
+          </svg>
+        );
+
+      case 'viktor-rolf':
+        return (
+          <svg viewBox="0 0 260 72" className="h-14 w-full max-w-[230px]" role="img" aria-label={`${brandName} logo`}>
+            <polygon points="130,9 138,17 130,25 122,17" fill="#18181B" stroke="#854D0E" strokeWidth="1.1" />
+            <text x="130" y="45" textAnchor="middle" fill="#18181B" fontFamily={SERIF} fontSize="20" fontWeight="700" letterSpacing="3">
+              VIKTOR &amp; ROLF
+            </text>
+            <text x="130" y="58" textAnchor="middle" fill="#854D0E" fontFamily={SANS} fontSize="6.8" fontWeight="700" letterSpacing="3.4">
+              HAUTE PARFUMERIE · AMSTERDAM
+            </text>
+          </svg>
+        );
+
       default:
         return (
           <svg
