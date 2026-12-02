@@ -2000,6 +2000,23 @@ export const BrandLogo: React.FC<BrandLogoProps> = ({ brandId, brandName }) => {
           </svg>
         );
 
+      case 'ikonic-me':
+        return (
+          <svg viewBox="0 0 260 72" className="h-14 w-full max-w-[230px]" role="img" aria-label={`${brandName} logo`}>
+            <rect x="24" y="18" width="212" height="36" rx="4" fill="#18181B" />
+            <rect x="24" y="18" width="6" height="36" rx="2" fill="#EA580C" />
+            <text x="122" y="41" textAnchor="middle" fill="#FFFFFF" fontFamily={SANS} fontSize="18" fontWeight="800" letterSpacing="3.4">
+              IKONIC
+            </text>
+            <text x="195" y="41" textAnchor="middle" fill="#FB923C" fontFamily={SANS} fontStyle="italic" fontSize="18" fontWeight="700" letterSpacing="1">
+              me
+            </text>
+            <text x="130" y="65" textAnchor="middle" fill="#EA580C" fontFamily={SANS} fontSize="6.8" fontWeight="700" letterSpacing="2.8">
+              PRO HAIR STYLING TOOLS
+            </text>
+          </svg>
+        );
+
       default:
         return (
           <svg

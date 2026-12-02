@@ -789,6 +789,14 @@ export const BRANDS: BrandInfo[] = [
     specialty: 'Haute parfumerie houses Terre d’Hermès, Un Jardin, Twilly d’Hermès & H24 collections',
     highlight: "Terre d'Hermès, Un Jardin Sur Le Nil & Twilly d'Hermès",
   },
+  {
+    id: 'ikonic-me',
+    name: 'Ikonic Me',
+    origin: 'Mumbai, India',
+    tier: 'Salon Pro',
+    specialty: 'Ergonomic lightweight salon hair dryers, blow brushes & heat styling appliances',
+    highlight: 'Ultralight 2000 Hair Dryer - Orange',
+  },
 ];
 
 export const PRODUCTS: Product[] = [
@@ -28020,6 +28028,44 @@ export const PRODUCTS: Product[] = [
     keyIngredients: ["Pear","Pink Pepper","Orange Blossom","Coffee"],
     howToUse: "Mist lightly onto warm pulse points—wrists, collarbone, and behind the ears—from 15 cm away.",
     variants: [{"label":"50 ml","price":7199,"mrp":9000}],
+  },
+  {
+    id: "bf-1175",
+    slug: "ikonic-me-ultralight-2000-hair-dryer-orange",
+    category: "appliances",
+    subCategory: "Hair Styling Tools",
+    brand: "Ikonic Me",
+    name: "Ultralight 2000 Hair Dryer - Orange",
+    subtitle: "Up to 2200W · 3 Heat & 2 Speed Settings · Cool Shot",
+    price: 1845,
+    mrp: 2300,
+    tag: "Salon Pro",
+    rating: 4.7,
+    reviewCount: 118,
+    inStock: true,
+    visualForm: "appliance",
+    surfaceTone: "#FFF3EB",
+    accentTone: "#EA580C",
+    imageUrl: "https://media.beautiful.in/media/catalog/product/8/9/8904231014978-1.png",
+    galleryImages: [
+      "https://media.beautiful.in/media/catalog/product/8/9/8904231014978-1.png",
+      "https://media.beautiful.in/media/catalog/product/8/9/8904231014978-4.png",
+      "https://media.beautiful.in/media/catalog/product/8/9/8904231014978-5.png",
+      "https://media.beautiful.in/media/catalog/product/8/9/8904231014978-6.png",
+      "https://media.beautiful.in/media/catalog/product/8/9/8904231014978-7.png",
+      "https://media.beautiful.in/media/catalog/product/8/9/8904231014978-8.png",
+    ],
+    description:
+      "Achieve a salon-quality blowout at home with the Ikonic Me Ultralight 2000 Hair Dryer in vibrant orange. Crafted with a comfortable palm-fit handle, three heat settings, two speed settings, a cool shot function to set hairstyles, and dual interchangeable concentrator nozzles with diffuser compatibility for smoother, shinier, frizz-free hair.",
+    keyIngredients: [
+      "Up to 2200W High-Power Motor",
+      "3 Heat & 2 Speed Settings",
+      "Cool Shot Style Lock",
+      "Dual Interchangeable Nozzles",
+    ],
+    howToUse:
+      "Select your desired heat and speed setting, attach the concentrator nozzle for sleek tension drying or a diffuser for curls, and finish with the Cool Shot button to lock in shine.",
+    variants: [{ label: "Orange · 2000W", price: 1845, mrp: 2300, swatchHex: "#FF6B1A" }],
   },
 ];
 

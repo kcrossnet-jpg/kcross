@@ -398,7 +398,7 @@ test('every brand on Brands page and every product brand has a registered logo s
   const { BRANDS, PRODUCTS } = await import('../data/catalog');
   const { BRAND_LOGO_REGISTRY, getBrandLogoMeta } = await import('./brandLogos');
 
-  assert.equal(BRANDS.length, 91);
+  assert.equal(BRANDS.length, 92);
   for (const brand of BRANDS) {
     assert.ok(
       BRAND_LOGO_REGISTRY[brand.id],
@@ -497,7 +497,7 @@ test('all 15 + 50 imported fragrance products from CSV exist in Fragrance depart
     'Gift Sets',
   ]);
   const fragranceProducts = filterProducts(PRODUCTS, { category: 'fragrance' });
-  assert.equal(PRODUCTS.length, 1140);
+  assert.equal(PRODUCTS.length, 1141);
   assert.equal(fragranceProducts.length, 697);
 
   for (const handle of [...batch1Handles, ...batch2Handles]) {
@@ -2020,4 +2020,34 @@ test('all 60 net-new Versace and Yves Saint Laurent products from Versace_d34766
     assert.ok(product, `Missing imported Versace/YSL CSV product: ${slug}`);
     assert.equal(product.subCategory, expectedSubCategory, `Unexpected subCategory on ${slug}`);
   }
+});
+
+test('Ikonic Me Ultralight 2000 Hair Dryer imports cleanly into Appliances and auto-selects Appliances department', async () => {
+  const { BRANDS } = await import('../data/catalog');
+  const { BRAND_LOGO_REGISTRY } = await import('./brandLogos');
+  const { resolveBrandAutoDepartment } = await import('./storeLogic');
+
+  const brandRecord = BRANDS.find((b) => b.name === 'Ikonic Me');
+  assert.ok(brandRecord, 'Missing BRANDS record for Ikonic Me');
+  assert.ok(BRAND_LOGO_REGISTRY[brandRecord.id], 'Missing logo registry entry for ikonic-me');
+  assert.equal(
+    resolveBrandAutoDepartment(PRODUCTS, 'Ikonic Me'),
+    'appliances',
+    'Ikonic Me must auto-select Appliances department'
+  );
+
+  const appliancesProducts = filterProducts(PRODUCTS, { category: 'appliances' });
+  assert.equal(appliancesProducts.length, 3);
+
+  const dryer = PRODUCTS.find(
+    (p) => p.slug === 'ikonic-me-ultralight-2000-hair-dryer-orange'
+  );
+  assert.ok(dryer, 'Missing Ikonic Me Ultralight 2000 Hair Dryer product');
+  assert.equal(dryer.category, 'appliances');
+  assert.equal(dryer.subCategory, 'Hair Styling Tools');
+  assert.equal(dryer.brand, 'Ikonic Me');
+  assert.equal(dryer.price, 1845);
+  assert.equal(dryer.mrp, 2300);
+  assert.ok(dryer.imageUrl?.startsWith('https://media.beautiful.in/'));
+  assert.ok((dryer.galleryImages?.length ?? 0) >= 5);
 });
