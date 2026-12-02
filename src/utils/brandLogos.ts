@@ -630,6 +630,20 @@ export const BRAND_LOGO_REGISTRY: Record<string, BrandLogoMeta> = {
     surfaceColor: '#FBF8F5',
     monogram: 'CH',
   },
+  boucheron: {
+    id: 'boucheron',
+    primaryColor: '#1C1917',
+    accentColor: '#B48A3E',
+    surfaceColor: '#FAF7F0',
+    monogram: 'BO',
+  },
+  hermes: {
+    id: 'hermes',
+    primaryColor: '#C2410C',
+    accentColor: '#7C2D12',
+    surfaceColor: '#FFF7F0',
+    monogram: 'HM',
+  },
 };
 
 export function getBrandLogoMeta(brandId: string): BrandLogoMeta {

@@ -1972,6 +1972,34 @@ export const BrandLogo: React.FC<BrandLogoProps> = ({ brandId, brandName }) => {
           </svg>
         );
 
+      case 'boucheron':
+        return (
+          <svg viewBox="0 0 260 72" className="h-14 w-full max-w-[230px]" role="img" aria-label={`${brandName} logo`}>
+            <rect x="28" y="13" width="204" height="46" fill="none" stroke="#B48A3E" strokeWidth="1.1" />
+            <line x1="36" y1="17" x2="224" y2="17" stroke="#1C1917" strokeWidth="0.7" />
+            <text x="130" y="39" textAnchor="middle" fill="#1C1917" fontFamily={SERIF} fontSize="19" fontWeight="700" letterSpacing="4.6">
+              BOUCHERON
+            </text>
+            <text x="130" y="52" textAnchor="middle" fill="#9A7228" fontFamily={SANS} fontSize="6.4" fontWeight="700" letterSpacing="3.8">
+              PLACE VENDÔME · PARIS
+            </text>
+          </svg>
+        );
+
+      case 'hermes':
+        return (
+          <svg viewBox="0 0 260 72" className="h-14 w-full max-w-[230px]" role="img" aria-label={`${brandName} logo`}>
+            <line x1="42" y1="15" x2="218" y2="15" stroke="#C2410C" strokeWidth="1.2" />
+            <text x="130" y="40" textAnchor="middle" fill="#7C2D12" fontFamily={SERIF} fontSize="24" fontWeight="700" letterSpacing="5.4">
+              HERMÈS
+            </text>
+            <line x1="62" y1="46" x2="198" y2="46" stroke="#C2410C" strokeWidth="0.9" />
+            <text x="130" y="58" textAnchor="middle" fill="#C2410C" fontFamily={SANS} fontSize="6.8" fontWeight="700" letterSpacing="3.6">
+              PARIS · PARFUMS
+            </text>
+          </svg>
+        );
+
       default:
         return (
           <svg

@@ -398,7 +398,7 @@ test('every brand on Brands page and every product brand has a registered logo s
   const { BRANDS, PRODUCTS } = await import('../data/catalog');
   const { BRAND_LOGO_REGISTRY, getBrandLogoMeta } = await import('./brandLogos');
 
-  assert.equal(BRANDS.length, 89);
+  assert.equal(BRANDS.length, 91);
   for (const brand of BRANDS) {
     assert.ok(
       BRAND_LOGO_REGISTRY[brand.id],
@@ -497,8 +497,8 @@ test('all 15 + 50 imported fragrance products from CSV exist in Fragrance depart
     'Gift Sets',
   ]);
   const fragranceProducts = filterProducts(PRODUCTS, { category: 'fragrance' });
-  assert.equal(PRODUCTS.length, 1026);
-  assert.equal(fragranceProducts.length, 583);
+  assert.equal(PRODUCTS.length, 1140);
+  assert.equal(fragranceProducts.length, 697);
 
   for (const handle of [...batch1Handles, ...batch2Handles]) {
     const product = PRODUCTS.find((p) => p.slug === handle);
@@ -1411,12 +1411,22 @@ test('all 69 luxury fragrance products from Jovoy_Paris CSV import cleanly into 
     'Yves Saint Laurent': 3,
   };
 
+  const jovoyYslSlugs = new Set([
+    'nu-eau-de-parfum-vintage',
+    'in-love-again',
+    'body-kouros-vintage',
+  ]);
+
   let importedTotal = 0;
   for (const [brandName, expectedCount] of Object.entries(expectedBrandCounts)) {
-    const matches = filterProducts(PRODUCTS, { category: 'all', brand: brandName });
+    const allBrandMatches = filterProducts(PRODUCTS, { category: 'all', brand: brandName });
+    const matches =
+      brandName === 'Yves Saint Laurent'
+        ? allBrandMatches.filter((p) => jovoyYslSlugs.has(p.slug))
+        : allBrandMatches;
     assert.equal(matches.length, expectedCount, `Unexpected count for ${brandName}`);
     assert.ok(
-      matches.every((p) => p.category === 'fragrance'),
+      allBrandMatches.every((p) => p.category === 'fragrance'),
       `${brandName} products should all resolve strictly to fragrance department`
     );
     assert.ok(
@@ -1866,6 +1876,148 @@ test('all 88 luxury fragrance products from Azzaro CSV import cleanly into Fragr
   ]) {
     const product = PRODUCTS.find((p) => p.slug === slug && p.category === 'fragrance');
     assert.ok(product, `Missing Azzaro CSV product: ${slug}`);
+    assert.equal(product.subCategory, expectedSubCategory, `Unexpected subCategory on ${slug}`);
+  }
+});
+
+test('all 55 Boucheron and Hermes products from Hermes_a8453bcb.csv import cleanly under Fragrance and auto-select Fragrance', async () => {
+  const { BRANDS, PRODUCTS } = await import('../data/catalog');
+  const { BRAND_LOGO_REGISTRY } = await import('./brandLogos');
+  const { resolveBrandAutoDepartment } = await import('./storeLogic');
+
+  const expectedByBrand = {
+    Boucheron: 5,
+    Hermes: 50,
+  };
+
+  let combinedTotal = 0;
+  for (const [brandName, expectedCount] of Object.entries(expectedByBrand)) {
+    const matches = filterProducts(PRODUCTS, { category: 'all', brand: brandName });
+    assert.equal(matches.length, expectedCount, `Unexpected count for ${brandName}`);
+    assert.ok(matches.every((p) => p.category === 'fragrance'), `${brandName} must live strictly in Fragrance`);
+    assert.equal(
+      resolveBrandAutoDepartment(PRODUCTS, brandName),
+      'fragrance',
+      `${brandName} must auto-select Fragrance department`
+    );
+    assert.ok(
+      matches.every((p) => Boolean(p.imageUrl?.startsWith('https://'))),
+      `${brandName} items must have valid HTTPS image URLs`
+    );
+    assert.ok(
+      matches.every((p) => !/\b(?:Pros|Cons|Fragkart|Goldkrest|Scentoholic|MRP|Country of Origin|Marketed By|Customer Care)\b|<[^>]+>|&amp;|lrb\./i.test(p.description)),
+      `${brandName} descriptions must be free of HTML, retailer text, and Pros/Cons copy`
+    );
+    assert.ok(
+      matches.every((p) => p.mrp === null || p.mrp > p.price),
+      `${brandName} MRP must exceed price`
+    );
+    assert.ok(
+      matches.every(
+        (p) =>
+          p.keyIngredients.length >= 2 &&
+          p.keyIngredients.every((n) => !/^(?:-|\s)|^\s*are\s|\b(?:top|mid|midd|middle|heart|base)\s*notes?\b/i.test(n))
+      ),
+      `${brandName} keyIngredients should contain clean fragrance notes only`
+    );
+
+    const brandRecord = BRANDS.find((b) => b.name === brandName);
+    assert.ok(brandRecord, `Missing BRANDS record for ${brandName}`);
+    assert.ok(BRAND_LOGO_REGISTRY[brandRecord.id], `Missing logo registry entry for ${brandName}`);
+    combinedTotal += matches.length;
+  }
+
+  assert.equal(combinedTotal, 55);
+
+  const sampleChecks: Array<[string, string]> = [
+    ['quatre-pour-homme-edt', 'Eau de Toilette'],
+    ['boucheron-eau-de-parfum', 'Eau de Parfum'],
+    ['terre-d-hermes-edp-intense', 'Eau de Parfum'],
+    ['24-faubourg-deodorant', 'Deodorant'],
+    ['terre-dhermes-for-man-deodorant', 'Deodorant'],
+    ['terre-dhermes-after-shave-lotion', 'Eau de Cologne'],
+    ['eau-de-citron-noir', 'Eau de Cologne'],
+    ['terre-dhermes-set-of-3-parfum-gift-set-b', 'Gift Sets'],
+    ['twilly-dhermes-eau-ginger-gift-set-edp-85ml-bl-80ml', 'Gift Sets'],
+    ['un-jardin-sur-le-nil', 'Eau de Toilette'],
+  ];
+
+  for (const [slug, expectedSubCategory] of sampleChecks) {
+    const product = PRODUCTS.find((p) => p.slug === slug && p.category === 'fragrance');
+    assert.ok(product, `Missing imported Hermes/Boucheron CSV product: ${slug}`);
+    assert.equal(product.subCategory, expectedSubCategory, `Unexpected subCategory on ${slug}`);
+  }
+});
+
+test('all 60 net-new Versace and Yves Saint Laurent products from Versace_d34766c3.csv import cleanly into Fragrance without duplicates', async () => {
+  const { BRANDS } = await import('../data/catalog');
+  const { BRAND_LOGO_REGISTRY } = await import('./brandLogos');
+  const { resolveBrandAutoDepartment } = await import('./storeLogic');
+
+  assert.equal(
+    PRODUCTS.some((p) => p.slug === 'versace-bright-crystal-edt' || p.id === 'bf-16'),
+    false,
+    'Legacy duplicate bf-16 versace-bright-crystal-edt must be removed in favor of bright-crystal'
+  );
+
+  const expectedTotals = {
+    Versace: 31,
+    'Yves Saint Laurent': 32,
+  };
+
+  for (const [brandName, expectedCount] of Object.entries(expectedTotals)) {
+    const matches = filterProducts(PRODUCTS, { category: 'all', brand: brandName });
+    assert.equal(matches.length, expectedCount, `Unexpected count for ${brandName}`);
+    assert.ok(matches.every((p) => p.category === 'fragrance'), `${brandName} must live strictly in Fragrance`);
+    assert.equal(
+      resolveBrandAutoDepartment(PRODUCTS, brandName),
+      'fragrance',
+      `${brandName} must auto-select Fragrance department`
+    );
+    assert.ok(
+      matches.every((p) => Boolean(p.imageUrl?.startsWith('https://'))),
+      `${brandName} items must have valid HTTPS image URLs`
+    );
+    assert.ok(
+      matches.every((p) => !/\b(?:Pros|Cons|Fragkart|Goldkrest|Scentoholic|MRP|Country of Origin|Marketed By|Customer Care)\b|<[^>]+>|&amp;|lrb\.|\bros Energy\b|\bMidd\s+Midd\b/i.test(p.description)),
+      `${brandName} descriptions must be free of HTML, typos, retailer text, and Pros/Cons copy`
+    );
+    assert.ok(
+      matches.every((p) => p.mrp === null || p.mrp > p.price),
+      `${brandName} MRP must exceed price`
+    );
+    assert.ok(
+      matches.every(
+        (p) =>
+          p.keyIngredients.length >= 3 &&
+          p.keyIngredients.every((n) => !/^(?:-|\s)|^\s*are\s|\b(?:top|mid|midd|middle|heart|base)\s*notes?\b/i.test(n))
+      ),
+      `${brandName} keyIngredients should contain clean fragrance notes only`
+    );
+
+    const brandRecord = BRANDS.find((b) => b.name === brandName);
+    assert.ok(brandRecord, `Missing BRANDS record for ${brandName}`);
+    assert.ok(BRAND_LOGO_REGISTRY[brandRecord.id], `Missing logo registry entry for ${brandName}`);
+  }
+
+  const slugSet = new Set(PRODUCTS.map((p) => p.slug));
+  assert.equal(slugSet.size, PRODUCTS.length, 'Catalog slugs must remain unique');
+
+  const sampleChecks: Array<[string, string]> = [
+    ['eros-najim-pour-homme-parfum', 'Eau de Parfum'],
+    ['eros-flame-edp-set-of-3-gift-set', 'Gift Sets'],
+    ['hugo-man-edt-set-of-3-gift-set-1', 'Gift Sets'],
+    ['libre-set-of-2-edp-gift-set', 'Gift Sets'],
+    ['bright-crystal', 'Eau de Toilette'],
+    ['y-iced-cologne-edt-intense', 'Eau de Toilette'],
+    ['libre-eau-de-parfum', 'Eau de Parfum'],
+    ['versace-pour-homme-edt', 'Eau de Toilette'],
+    ['yves-saint-laurent-pour-homme', 'Eau de Toilette'],
+  ];
+
+  for (const [slug, expectedSubCategory] of sampleChecks) {
+    const product = PRODUCTS.find((p) => p.slug === slug && p.category === 'fragrance');
+    assert.ok(product, `Missing imported Versace/YSL CSV product: ${slug}`);
     assert.equal(product.subCategory, expectedSubCategory, `Unexpected subCategory on ${slug}`);
   }
 });
