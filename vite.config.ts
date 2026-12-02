@@ -67,8 +67,8 @@ export default defineConfig(({mode}) => {
           short_name: 'kcross india',
           description:
             'Curated beauty, skincare, haircare, fragrance, appliances, and in-store studio services across India.',
-          theme_color: '#C2410C',
-          background_color: '#FCF9F5',
+          theme_color: '#991B1B',
+          background_color: '#FDFBF9',
           display: 'standalone',
           start_url: '/',
           scope: '/',

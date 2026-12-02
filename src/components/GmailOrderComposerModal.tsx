@@ -192,7 +192,7 @@ export const GmailOrderComposerModal: React.FC<GmailOrderComposerModalProps> = (
 
   return (
     <div
-      className="fixed inset-0 z-50 flex items-center justify-center bg-black/50 p-3 sm:p-5 overflow-y-auto"
+      className="fixed inset-0 z-50 flex items-center justify-center bg-[#241115]/55 p-3 sm:p-5 overflow-y-auto"
       role="presentation"
       onClick={(e) => {
         if (e.target === e.currentTarget && !isDispatching) {
@@ -204,22 +204,22 @@ export const GmailOrderComposerModal: React.FC<GmailOrderComposerModalProps> = (
         role="dialog"
         aria-modal="true"
         aria-labelledby="gmail-composer-title"
-        className="w-full max-w-2xl rounded-2xl border border-[#EAE1D8] bg-[#FCF9F5] shadow-2xl overflow-hidden my-auto"
+        className="w-full max-w-2xl rounded-2xl border border-[#EFE3E3] bg-[#FDFBF9] shadow-2xl overflow-hidden my-auto"
       >
         {/* Header */}
-        <div className="flex items-start justify-between gap-4 border-b border-[#EAE1D8] bg-white px-5 sm:px-6 py-4">
+        <div className="flex items-start justify-between gap-4 border-b border-[#EFE3E3] bg-white px-5 sm:px-6 py-4">
           <div className="min-w-0">
-            <div className="flex items-center gap-2 text-xs font-semibold uppercase tracking-wider text-[#C2410C]">
+            <div className="flex items-center gap-2 text-xs font-semibold uppercase tracking-wider text-[#B91C1C]">
               <Mail className="h-3.5 w-3.5 shrink-0" aria-hidden="true" />
               <span>Gmail Website Order Mailer</span>
             </div>
             <h2
               id="gmail-composer-title"
-              className="mt-1 font-display text-xl sm:text-2xl font-medium text-[#1C1613] truncate"
+              className="mt-1 font-display text-xl sm:text-2xl font-medium text-[#241115] truncate"
             >
               Order #{order.orderNumber} · {formatINR(order.total)}
             </h2>
-            <p className="text-xs text-[#6E6058]">
+            <p className="text-xs text-[#755A60]">
               Build, customize sender / alias email ID, attach PDF receipt, and send or save to Gmail.
             </p>
           </div>
@@ -228,7 +228,7 @@ export const GmailOrderComposerModal: React.FC<GmailOrderComposerModalProps> = (
             onClick={onClose}
             disabled={isDispatching}
             aria-label="Close Gmail order composer"
-            className="rounded-lg border border-[#EAE1D8] bg-white p-2 text-[#574B44] hover:border-[#1C1613] hover:text-[#1C1613] disabled:opacity-50"
+            className="rounded-lg border border-[#EFE3E3] bg-white p-2 text-[#593E43] hover:border-[#241115] hover:text-[#241115] disabled:opacity-50"
           >
             <X className="h-4 w-4" aria-hidden="true" />
           </button>
@@ -236,7 +236,7 @@ export const GmailOrderComposerModal: React.FC<GmailOrderComposerModalProps> = (
 
         <div className="max-h-[82vh] overflow-y-auto p-5 sm:p-6 space-y-5">
           {/* Google / Gmail Connection Card */}
-          <div className="rounded-xl border border-[#EAE1D8] bg-white p-4 flex flex-wrap items-center justify-between gap-3">
+          <div className="rounded-xl border border-[#EFE3E3] bg-white p-4 flex flex-wrap items-center justify-between gap-3">
             {gmailSession ? (
               <>
                 <div className="min-w-0 space-y-0.5">
@@ -244,8 +244,8 @@ export const GmailOrderComposerModal: React.FC<GmailOrderComposerModalProps> = (
                     <CheckCircle2 className="h-4 w-4 shrink-0" aria-hidden="true" />
                     <span>Gmail Connected</span>
                   </div>
-                  <p className="text-xs text-[#574B44] truncate">
-                    Signed in as <strong className="text-[#1C1613]">{gmailSession.email}</strong>
+                  <p className="text-xs text-[#593E43] truncate">
+                    Signed in as <strong className="text-[#241115]">{gmailSession.email}</strong>
                   </p>
                 </div>
                 <div className="flex items-center gap-2">
@@ -253,7 +253,7 @@ export const GmailOrderComposerModal: React.FC<GmailOrderComposerModalProps> = (
                     type="button"
                     onClick={() => void handleConnectGoogle()}
                     disabled={isConnecting || isDispatching}
-                    className="rounded-lg border border-[#D8CEC4] bg-white px-3 py-1.5 text-xs font-semibold text-[#1C1613] hover:border-[#1C1613] disabled:opacity-60"
+                    className="rounded-lg border border-[#EFE3E3] bg-white px-3 py-1.5 text-xs font-semibold text-[#241115] hover:border-[#241115] disabled:opacity-60"
                   >
                     {isConnecting ? 'Switching...' : 'Switch Gmail'}
                   </button>
@@ -261,7 +261,7 @@ export const GmailOrderComposerModal: React.FC<GmailOrderComposerModalProps> = (
                     type="button"
                     onClick={() => clearGmailSession()}
                     disabled={isDispatching}
-                    className="rounded-lg border border-[#EAE1D8] bg-[#FCF9F5] px-3 py-1.5 text-xs font-semibold text-[#6E6058] hover:text-[#1C1613] disabled:opacity-60"
+                    className="rounded-lg border border-[#EFE3E3] bg-[#FDFBF9] px-3 py-1.5 text-xs font-semibold text-[#755A60] hover:text-[#241115] disabled:opacity-60"
                   >
                     Disconnect
                   </button>
@@ -270,10 +270,10 @@ export const GmailOrderComposerModal: React.FC<GmailOrderComposerModalProps> = (
             ) : (
               <>
                 <div className="min-w-0 flex-1 space-y-0.5">
-                  <p className="text-xs font-semibold text-[#1C1613]">
+                  <p className="text-xs font-semibold text-[#241115]">
                     Connect your Gmail account to send emails or save drafts
                   </p>
-                  <p className="text-[11px] text-[#6E6058]">
+                  <p className="text-[11px] text-[#755A60]">
                     Your Google authorization stays in browser memory only and clears when you sign out.
                   </p>
                 </div>
@@ -282,7 +282,7 @@ export const GmailOrderComposerModal: React.FC<GmailOrderComposerModalProps> = (
                   onClick={() => void handleConnectGoogle()}
                   disabled={isConnecting || isDispatching}
                   aria-label="Sign in with Google to connect Gmail"
-                  className="gsi-material-button inline-flex items-center gap-2.5 rounded-lg border border-[#747775]/40 bg-white px-4 py-2 text-xs font-semibold text-[#1F1F1F] shadow-sm transition-colors hover:border-[#1C1613] hover:bg-[#F8FAFD] disabled:opacity-60 shrink-0"
+                  className="gsi-material-button inline-flex items-center gap-2.5 rounded-lg border border-[#747775]/40 bg-white px-4 py-2 text-xs font-semibold text-[#1F1F1F] shadow-sm transition-colors hover:border-[#241115] hover:bg-[#F8FAFD] disabled:opacity-60 shrink-0"
                 >
                   <svg className="h-4 w-4 shrink-0" viewBox="0 0 48 48" aria-hidden="true">
                     <path
@@ -343,16 +343,16 @@ export const GmailOrderComposerModal: React.FC<GmailOrderComposerModalProps> = (
 
           {/* Mandatory Confirmation Step before Mutating Gmail (Send / Create Draft) */}
           {pendingConfirmMode ? (
-            <div className="rounded-xl border-2 border-[#C2410C] bg-white p-5 space-y-4">
+            <div className="rounded-xl border-2 border-[#B91C1C] bg-white p-5 space-y-4">
               <div className="flex items-start gap-2.5">
-                <ShieldCheck className="h-5 w-5 text-[#C2410C] shrink-0 mt-0.5" aria-hidden="true" />
+                <ShieldCheck className="h-5 w-5 text-[#B91C1C] shrink-0 mt-0.5" aria-hidden="true" />
                 <div>
-                  <h3 className="font-display text-lg font-medium text-[#1C1613]">
+                  <h3 className="font-display text-lg font-medium text-[#241115]">
                     {pendingConfirmMode === 'send'
                       ? 'Confirm Sending Order Email via Gmail?'
                       : 'Confirm Saving Order Draft in Gmail?'}
                   </h3>
-                  <p className="text-xs text-[#6E6058] mt-0.5">
+                  <p className="text-xs text-[#755A60] mt-0.5">
                     {pendingConfirmMode === 'send'
                       ? 'Please verify the sender, recipient, and order details below before sending.'
                       : 'Review the draft details below before saving it to your Gmail drafts folder.'}
@@ -360,37 +360,37 @@ export const GmailOrderComposerModal: React.FC<GmailOrderComposerModalProps> = (
                 </div>
               </div>
 
-              <dl className="rounded-lg border border-[#EAE1D8] bg-[#FCF9F5] p-3.5 space-y-1.5 text-xs">
+              <dl className="rounded-lg border border-[#EFE3E3] bg-[#FDFBF9] p-3.5 space-y-1.5 text-xs">
                 <div className="flex flex-wrap gap-1.5">
-                  <dt className="font-semibold text-[#6E6058] w-24 shrink-0">From Email ID:</dt>
-                  <dd className="text-[#1C1613] font-medium break-all">
+                  <dt className="font-semibold text-[#755A60] w-24 shrink-0">From Email ID:</dt>
+                  <dd className="text-[#241115] font-medium break-all">
                     {fromEmail.trim() || gmailSession?.email || 'Signed-in Gmail account'}
                   </dd>
                 </div>
                 {replyToEmail.trim() && (
                   <div className="flex flex-wrap gap-1.5">
-                    <dt className="font-semibold text-[#6E6058] w-24 shrink-0">Reply-To:</dt>
-                    <dd className="text-[#1C1613] break-all">{replyToEmail.trim()}</dd>
+                    <dt className="font-semibold text-[#755A60] w-24 shrink-0">Reply-To:</dt>
+                    <dd className="text-[#241115] break-all">{replyToEmail.trim()}</dd>
                   </div>
                 )}
                 <div className="flex flex-wrap gap-1.5">
-                  <dt className="font-semibold text-[#6E6058] w-24 shrink-0">To Customer:</dt>
-                  <dd className="text-[#1C1613] font-semibold break-all">{toEmail.trim()}</dd>
+                  <dt className="font-semibold text-[#755A60] w-24 shrink-0">To Customer:</dt>
+                  <dd className="text-[#241115] font-semibold break-all">{toEmail.trim()}</dd>
                 </div>
                 <div className="flex flex-wrap gap-1.5">
-                  <dt className="font-semibold text-[#6E6058] w-24 shrink-0">Subject:</dt>
-                  <dd className="text-[#1C1613]">{subject.trim()}</dd>
+                  <dt className="font-semibold text-[#755A60] w-24 shrink-0">Subject:</dt>
+                  <dd className="text-[#241115]">{subject.trim()}</dd>
                 </div>
                 <div className="flex flex-wrap gap-1.5">
-                  <dt className="font-semibold text-[#6E6058] w-24 shrink-0">Attachment:</dt>
-                  <dd className="text-[#1C1613]">
+                  <dt className="font-semibold text-[#755A60] w-24 shrink-0">Attachment:</dt>
+                  <dd className="text-[#241115]">
                     {attachPdf ? `${pdfFilename} (Tax Invoice PDF)` : 'None'}
                   </dd>
                 </div>
               </dl>
 
               {!gmailSession && (
-                <p className="text-xs text-[#9A3412]">
+                <p className="text-xs text-[#991B1B]">
                   You will be asked to authorize your Google account so Gmail can complete this
                   request.
                 </p>
@@ -401,7 +401,7 @@ export const GmailOrderComposerModal: React.FC<GmailOrderComposerModalProps> = (
                   type="button"
                   disabled={isDispatching || isConnecting}
                   onClick={() => setPendingConfirmMode(null)}
-                  className="rounded-lg border border-[#D8CEC4] bg-white px-4 py-2.5 text-xs font-semibold text-[#1C1613] hover:border-[#1C1613] disabled:opacity-60"
+                  className="rounded-lg border border-[#EFE3E3] bg-white px-4 py-2.5 text-xs font-semibold text-[#241115] hover:border-[#241115] disabled:opacity-60"
                 >
                   Cancel
                 </button>
@@ -409,7 +409,7 @@ export const GmailOrderComposerModal: React.FC<GmailOrderComposerModalProps> = (
                   type="button"
                   disabled={isDispatching || isConnecting}
                   onClick={() => void handleConfirmExecute()}
-                  className="inline-flex items-center gap-2 rounded-lg bg-[#C2410C] px-5 py-2.5 text-xs font-semibold text-white hover:bg-[#9A3412] disabled:opacity-60"
+                  className="inline-flex items-center gap-2 rounded-lg bg-[#B91C1C] px-5 py-2.5 text-xs font-semibold text-white hover:bg-[#991B1B] disabled:opacity-60"
                 >
                   <Send className="h-3.5 w-3.5" aria-hidden="true" />
                   <span>
@@ -427,9 +427,9 @@ export const GmailOrderComposerModal: React.FC<GmailOrderComposerModalProps> = (
           ) : (
             <div className="space-y-4">
               {/* Order Stage Template Builder Strip */}
-              <div className="flex flex-wrap items-center justify-between gap-2 rounded-xl border border-[#EAE1D8] bg-white px-3.5 py-2.5">
+              <div className="flex flex-wrap items-center justify-between gap-2 rounded-xl border border-[#EFE3E3] bg-white px-3.5 py-2.5">
                 <div className="flex flex-wrap items-center gap-2 text-xs">
-                  <label htmlFor="gmail-order-stage" className="font-semibold text-[#1C1613]">
+                  <label htmlFor="gmail-order-stage" className="font-semibold text-[#241115]">
                     Build Message for Stage:
                   </label>
                   <select
@@ -440,7 +440,7 @@ export const GmailOrderComposerModal: React.FC<GmailOrderComposerModalProps> = (
                       setSelectedStatus(next);
                       handleRebuildTemplate(next);
                     }}
-                    className="rounded-lg border border-[#EAE1D8] bg-[#FCF9F5] px-2.5 py-1.5 text-xs font-medium text-[#1C1613] focus:border-[#C2410C] focus:outline-none"
+                    className="rounded-lg border border-[#EFE3E3] bg-[#FDFBF9] px-2.5 py-1.5 text-xs font-medium text-[#241115] focus:border-[#B91C1C] focus:outline-none"
                   >
                     {ORDER_TIMELINE_STEPS.map((step) => (
                       <option key={step.status} value={step.status}>
@@ -452,7 +452,7 @@ export const GmailOrderComposerModal: React.FC<GmailOrderComposerModalProps> = (
                 <button
                   type="button"
                   onClick={() => handleRebuildTemplate()}
-                  className="inline-flex items-center gap-1.5 rounded-lg border border-[#EAE1D8] bg-[#FCF9F5] px-3 py-1.5 text-xs font-semibold text-[#1C1613] hover:border-[#C2410C] hover:text-[#C2410C]"
+                  className="inline-flex items-center gap-1.5 rounded-lg border border-[#EFE3E3] bg-[#FDFBF9] px-3 py-1.5 text-xs font-semibold text-[#241115] hover:border-[#B91C1C] hover:text-[#B91C1C]"
                 >
                   <RefreshCw className="h-3.5 w-3.5" aria-hidden="true" />
                   <span>Rebuild from Order ({getOrderStageLabel(selectedStatus)})</span>
@@ -464,7 +464,7 @@ export const GmailOrderComposerModal: React.FC<GmailOrderComposerModalProps> = (
                 <div>
                   <label
                     htmlFor="gmail-from-email"
-                    className="block text-xs font-semibold text-[#1C1613] mb-1"
+                    className="block text-xs font-semibold text-[#241115] mb-1"
                   >
                     From Email ID (Gmail or Verified Alias)
                   </label>
@@ -477,7 +477,7 @@ export const GmailOrderComposerModal: React.FC<GmailOrderComposerModalProps> = (
                       setFieldErrors((p) => ({ ...p, fromEmail: '' }));
                     }}
                     placeholder={gmailSession?.email || DEFAULT_STORE_FROM_EMAIL}
-                    className="w-full rounded-lg border border-[#EAE1D8] bg-white px-3 py-2 text-sm text-[#1C1613] focus:border-[#C2410C] focus:outline-none"
+                    className="w-full rounded-lg border border-[#EFE3E3] bg-white px-3 py-2 text-sm text-[#241115] focus:border-[#B91C1C] focus:outline-none"
                   />
                   {fieldErrors.fromEmail && (
                     <p className="mt-1 text-xs text-[#B91C1C]">{fieldErrors.fromEmail}</p>
@@ -487,7 +487,7 @@ export const GmailOrderComposerModal: React.FC<GmailOrderComposerModalProps> = (
                       <button
                         type="button"
                         onClick={() => setFromEmail(gmailSession.email)}
-                        className="rounded border border-[#EAE1D8] bg-white px-2 py-0.5 text-[#574B44] hover:border-[#C2410C] hover:text-[#1C1613]"
+                        className="rounded border border-[#EFE3E3] bg-white px-2 py-0.5 text-[#593E43] hover:border-[#B91C1C] hover:text-[#241115]"
                       >
                         Use {gmailSession.email}
                       </button>
@@ -495,7 +495,7 @@ export const GmailOrderComposerModal: React.FC<GmailOrderComposerModalProps> = (
                     <button
                       type="button"
                       onClick={() => setFromEmail(DEFAULT_STORE_FROM_EMAIL)}
-                      className="rounded border border-[#EAE1D8] bg-white px-2 py-0.5 text-[#574B44] hover:border-[#C2410C] hover:text-[#1C1613]"
+                      className="rounded border border-[#EFE3E3] bg-white px-2 py-0.5 text-[#593E43] hover:border-[#B91C1C] hover:text-[#241115]"
                     >
                       Use {DEFAULT_STORE_FROM_EMAIL}
                     </button>
@@ -505,7 +505,7 @@ export const GmailOrderComposerModal: React.FC<GmailOrderComposerModalProps> = (
                 <div>
                   <label
                     htmlFor="gmail-reply-to"
-                    className="block text-xs font-semibold text-[#1C1613] mb-1"
+                    className="block text-xs font-semibold text-[#241115] mb-1"
                   >
                     Reply-To Email ID (optional)
                   </label>
@@ -518,18 +518,18 @@ export const GmailOrderComposerModal: React.FC<GmailOrderComposerModalProps> = (
                       setFieldErrors((p) => ({ ...p, replyToEmail: '' }));
                     }}
                     placeholder={DEFAULT_STORE_REPLY_TO_EMAIL}
-                    className="w-full rounded-lg border border-[#EAE1D8] bg-white px-3 py-2 text-sm text-[#1C1613] focus:border-[#C2410C] focus:outline-none"
+                    className="w-full rounded-lg border border-[#EFE3E3] bg-white px-3 py-2 text-sm text-[#241115] focus:border-[#B91C1C] focus:outline-none"
                   />
                   {fieldErrors.replyToEmail && (
                     <p className="mt-1 text-xs text-[#B91C1C]">{fieldErrors.replyToEmail}</p>
                   )}
-                  <p className="mt-1.5 text-[11px] text-[#6E6058]">
+                  <p className="mt-1.5 text-[11px] text-[#755A60]">
                     Routes customer replies to your store or alternate mailbox.
                   </p>
                 </div>
               </div>
 
-              <p className="rounded-lg border border-[#EAE1D8] bg-white px-3 py-2 text-[11px] text-[#574B44]">
+              <p className="rounded-lg border border-[#EFE3E3] bg-white px-3 py-2 text-[11px] text-[#593E43]">
                 To send directly from another mail ID (like <strong>orders@kcrossindia.store</strong>),
                 add it under Gmail Settings → Accounts → Send mail as, or keep your signed-in Gmail in{' '}
                 <strong>From</strong> and your alternate address in <strong>Reply-To</strong>.
@@ -539,7 +539,7 @@ export const GmailOrderComposerModal: React.FC<GmailOrderComposerModalProps> = (
               <div>
                 <label
                   htmlFor="gmail-to-email"
-                  className="block text-xs font-semibold text-[#1C1613] mb-1"
+                  className="block text-xs font-semibold text-[#241115] mb-1"
                 >
                   To Customer Email ID
                 </label>
@@ -552,7 +552,7 @@ export const GmailOrderComposerModal: React.FC<GmailOrderComposerModalProps> = (
                     setFieldErrors((p) => ({ ...p, toEmail: '' }));
                   }}
                   placeholder="customer@example.com"
-                  className="w-full rounded-lg border border-[#EAE1D8] bg-white px-3 py-2 text-sm text-[#1C1613] focus:border-[#C2410C] focus:outline-none"
+                  className="w-full rounded-lg border border-[#EFE3E3] bg-white px-3 py-2 text-sm text-[#241115] focus:border-[#B91C1C] focus:outline-none"
                 />
                 {fieldErrors.toEmail && (
                   <p className="mt-1 text-xs text-[#B91C1C]">{fieldErrors.toEmail}</p>
@@ -563,7 +563,7 @@ export const GmailOrderComposerModal: React.FC<GmailOrderComposerModalProps> = (
               <div>
                 <label
                   htmlFor="gmail-subject"
-                  className="block text-xs font-semibold text-[#1C1613] mb-1"
+                  className="block text-xs font-semibold text-[#241115] mb-1"
                 >
                   Subject
                 </label>
@@ -575,7 +575,7 @@ export const GmailOrderComposerModal: React.FC<GmailOrderComposerModalProps> = (
                     setSubject(e.target.value);
                     setFieldErrors((p) => ({ ...p, subject: '' }));
                   }}
-                  className="w-full rounded-lg border border-[#EAE1D8] bg-white px-3 py-2 text-sm text-[#1C1613] focus:border-[#C2410C] focus:outline-none"
+                  className="w-full rounded-lg border border-[#EFE3E3] bg-white px-3 py-2 text-sm text-[#241115] focus:border-[#B91C1C] focus:outline-none"
                 />
                 {fieldErrors.subject && (
                   <p className="mt-1 text-xs text-[#B91C1C]">{fieldErrors.subject}</p>
@@ -586,7 +586,7 @@ export const GmailOrderComposerModal: React.FC<GmailOrderComposerModalProps> = (
               <div>
                 <label
                   htmlFor="gmail-body"
-                  className="block text-xs font-semibold text-[#1C1613] mb-1"
+                  className="block text-xs font-semibold text-[#241115] mb-1"
                 >
                   Order Email Message
                 </label>
@@ -598,7 +598,7 @@ export const GmailOrderComposerModal: React.FC<GmailOrderComposerModalProps> = (
                     setBodyText(e.target.value);
                     setFieldErrors((p) => ({ ...p, bodyText: '' }));
                   }}
-                  className="w-full rounded-lg border border-[#EAE1D8] bg-white px-3 py-2.5 text-xs sm:text-sm leading-relaxed text-[#1C1613] focus:border-[#C2410C] focus:outline-none"
+                  className="w-full rounded-lg border border-[#EFE3E3] bg-white px-3 py-2.5 text-xs sm:text-sm leading-relaxed text-[#241115] focus:border-[#B91C1C] focus:outline-none"
                 />
                 {fieldErrors.bodyText && (
                   <p className="mt-1 text-xs text-[#B91C1C]">{fieldErrors.bodyText}</p>
@@ -606,16 +606,16 @@ export const GmailOrderComposerModal: React.FC<GmailOrderComposerModalProps> = (
               </div>
 
               {/* Attachment option + PDF preview download */}
-              <div className="rounded-xl border border-[#EAE1D8] bg-white px-3.5 py-3 flex flex-wrap items-center justify-between gap-3">
-                <label className="inline-flex items-center gap-2 text-xs font-medium text-[#1C1613] cursor-pointer">
+              <div className="rounded-xl border border-[#EFE3E3] bg-white px-3.5 py-3 flex flex-wrap items-center justify-between gap-3">
+                <label className="inline-flex items-center gap-2 text-xs font-medium text-[#241115] cursor-pointer">
                   <input
                     id="gmail-attach-pdf"
                     type="checkbox"
                     checked={attachPdf}
                     onChange={(e) => setAttachPdf(e.target.checked)}
-                    className="h-4 w-4 accent-[#C2410C]"
+                    className="h-4 w-4 accent-[#B91C1C]"
                   />
-                  <Paperclip className="h-3.5 w-3.5 text-[#C2410C]" aria-hidden="true" />
+                  <Paperclip className="h-3.5 w-3.5 text-[#B91C1C]" aria-hidden="true" />
                   <span>
                     Attach Tax Invoice PDF (<strong className="font-mono-num">{pdfFilename}</strong>)
                   </span>
@@ -623,26 +623,26 @@ export const GmailOrderComposerModal: React.FC<GmailOrderComposerModalProps> = (
                 <button
                   type="button"
                   onClick={() => triggerOrderPdfDownload(order, PRODUCTS)}
-                  className="inline-flex items-center gap-1.5 rounded-lg border border-[#EAE1D8] bg-[#FCF9F5] px-2.5 py-1.5 text-xs font-semibold text-[#1C1613] hover:border-[#C2410C] hover:text-[#C2410C]"
+                  className="inline-flex items-center gap-1.5 rounded-lg border border-[#EFE3E3] bg-[#FDFBF9] px-2.5 py-1.5 text-xs font-semibold text-[#241115] hover:border-[#B91C1C] hover:text-[#B91C1C]"
                 >
-                  <FileDown className="h-3.5 w-3.5 text-[#C2410C]" aria-hidden="true" />
+                  <FileDown className="h-3.5 w-3.5 text-[#B91C1C]" aria-hidden="true" />
                   <span>Preview PDF</span>
                 </button>
               </div>
 
               {/* Primary & Secondary Actions */}
-              <div className="flex flex-wrap items-center justify-end gap-2.5 border-t border-[#EAE1D8] pt-4">
+              <div className="flex flex-wrap items-center justify-end gap-2.5 border-t border-[#EFE3E3] pt-4">
                 <button
                   type="button"
                   onClick={onClose}
-                  className="rounded-lg border border-[#D8CEC4] bg-white px-4 py-2.5 text-xs font-semibold text-[#1C1613] hover:border-[#1C1613]"
+                  className="rounded-lg border border-[#EFE3E3] bg-white px-4 py-2.5 text-xs font-semibold text-[#241115] hover:border-[#241115]"
                 >
                   Close
                 </button>
                 <button
                   type="button"
                   onClick={() => handleRequestAction('draft')}
-                  className="inline-flex items-center gap-1.5 rounded-lg border border-[#1C1613] bg-white px-4 py-2.5 text-xs font-semibold text-[#1C1613] hover:bg-[#1C1613] hover:text-white transition-colors"
+                  className="inline-flex items-center gap-1.5 rounded-lg border border-[#241115] bg-white px-4 py-2.5 text-xs font-semibold text-[#241115] hover:bg-[#241115] hover:text-white transition-colors"
                 >
                   <FileText className="h-3.5 w-3.5" aria-hidden="true" />
                   <span>Save Draft in Gmail</span>
@@ -650,7 +650,7 @@ export const GmailOrderComposerModal: React.FC<GmailOrderComposerModalProps> = (
                 <button
                   type="button"
                   onClick={() => handleRequestAction('send')}
-                  className="inline-flex items-center gap-1.5 rounded-lg bg-[#C2410C] px-5 py-2.5 text-xs font-semibold text-white hover:bg-[#9A3412] transition-colors"
+                  className="inline-flex items-center gap-1.5 rounded-lg bg-[#B91C1C] px-5 py-2.5 text-xs font-semibold text-white hover:bg-[#991B1B] transition-colors"
                 >
                   <Send className="h-3.5 w-3.5" aria-hidden="true" />
                   <span>Send Order Email</span>

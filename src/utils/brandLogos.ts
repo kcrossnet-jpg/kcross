@@ -595,6 +595,41 @@ export const BRAND_LOGO_REGISTRY: Record<string, BrandLogoMeta> = {
     surfaceColor: '#FAF7F1',
     monogram: 'VR',
   },
+  iceberg: {
+    id: 'iceberg',
+    primaryColor: '#0F172A',
+    accentColor: '#0284C7',
+    surfaceColor: '#F3F8FC',
+    monogram: 'IB',
+  },
+  'kenneth-cole': {
+    id: 'kenneth-cole',
+    primaryColor: '#141414',
+    accentColor: '#475569',
+    surfaceColor: '#F7F8FA',
+    monogram: 'KC',
+  },
+  'ralph-lauren': {
+    id: 'ralph-lauren',
+    primaryColor: '#0B1F3A',
+    accentColor: '#B48A3E',
+    surfaceColor: '#F5F7FA',
+    monogram: 'RL',
+  },
+  cartier: {
+    id: 'cartier',
+    primaryColor: '#7F1D1D',
+    accentColor: '#B48A3E',
+    surfaceColor: '#FCF6F6',
+    monogram: 'CR',
+  },
+  chloe: {
+    id: 'chloe',
+    primaryColor: '#292524',
+    accentColor: '#B47B56',
+    surfaceColor: '#FBF8F5',
+    monogram: 'CH',
+  },
 };
 
 export function getBrandLogoMeta(brandId: string): BrandLogoMeta {

@@ -49,6 +49,7 @@ import {
   verifyRazorpayPaymentOnServer,
 } from '../services/razorpayService';
 import { ProductArt } from './ProductArt';
+import { UpiQuickPayButtons } from './UpiAppLogos';
 
 interface PaymentGatewayViewProps {
   items: CartItem[];
@@ -225,7 +226,7 @@ export const PaymentGatewayView: React.FC<PaymentGatewayViewProps> = ({
   if (!authReady) {
     return (
       <section className="py-12 max-w-3xl mx-auto">
-        <div className="rounded-2xl border border-[#EAE1D8] bg-white p-8 text-center text-sm text-[#6E6058]">
+        <div className="rounded-2xl border border-[#EFE3E3] bg-white p-8 text-center text-sm text-[#755A60]">
           Checking your customer session before loading payment...
         </div>
       </section>
@@ -236,18 +237,18 @@ export const PaymentGatewayView: React.FC<PaymentGatewayViewProps> = ({
     return (
       <section className="py-12 max-w-xl mx-auto">
         <div className="rounded-2xl border border-[#F5C2C7] bg-[#FDF2F2] p-8 text-center space-y-4">
-          <Lock className="h-8 w-8 text-[#9A3412] mx-auto" aria-hidden="true" />
-          <h1 className="font-display text-2xl sm:text-3xl font-medium text-[#1C1613]">
+          <Lock className="h-8 w-8 text-[#991B1B] mx-auto" aria-hidden="true" />
+          <h1 className="font-display text-2xl sm:text-3xl font-medium text-[#241115]">
             Sign in required before payment
           </h1>
-          <p className="text-sm text-[#574B44]">
+          <p className="text-sm text-[#593E43]">
             Please sign in to your customer account to complete payment and place your order. Your
             bag items stay saved.
           </p>
           <button
             type="button"
             onClick={onRequireLogin}
-            className="rounded-lg bg-[#C2410C] px-6 py-3 text-sm font-semibold text-white hover:bg-[#9A3412]"
+            className="rounded-lg bg-[#B91C1C] px-6 py-3 text-sm font-semibold text-white hover:bg-[#991B1B]"
           >
             Sign In to Continue
           </button>
@@ -265,7 +266,7 @@ export const PaymentGatewayView: React.FC<PaymentGatewayViewProps> = ({
     return (
       <section className="py-8 sm:py-12 max-w-3xl mx-auto space-y-6">
         {/* Progress Stepper */}
-        <nav aria-label="Checkout progress" className="flex flex-wrap items-center gap-2 text-xs font-semibold text-[#6E6058]">
+        <nav aria-label="Checkout progress" className="flex flex-wrap items-center gap-2 text-xs font-semibold text-[#755A60]">
           <span>1. Delivery</span>
           <span aria-hidden="true">→</span>
           <span>2. Payment</span>
@@ -303,27 +304,27 @@ export const PaymentGatewayView: React.FC<PaymentGatewayViewProps> = ({
           </div>
         </div>
 
-        <div className="rounded-2xl border border-[#EAE1D8] bg-white p-6 space-y-5">
-          <div className="grid grid-cols-1 sm:grid-cols-2 gap-4 border-b border-[#F3ECE4] pb-5 text-xs">
+        <div className="rounded-2xl border border-[#EFE3E3] bg-white p-6 space-y-5">
+          <div className="grid grid-cols-1 sm:grid-cols-2 gap-4 border-b border-[#F7EAEC] pb-5 text-xs">
             <div>
-              <span className="text-[#6E6058] block">Delivering To</span>
-              <p className="mt-1 font-semibold text-sm text-[#1C1613]">
+              <span className="text-[#755A60] block">Delivering To</span>
+              <p className="mt-1 font-semibold text-sm text-[#241115]">
                 {confirmedOrder.customerName}
               </p>
-              <p className="text-[#574B44]">
+              <p className="text-[#593E43]">
                 {confirmedOrder.address}, {confirmedOrder.city} — {confirmedOrder.pinCode}
               </p>
             </div>
             <div className="sm:text-right">
-              <span className="text-[#6E6058] block">Payment Details</span>
-              <p className="mt-1 font-semibold text-sm text-[#1C1613]">
+              <span className="text-[#755A60] block">Payment Details</span>
+              <p className="mt-1 font-semibold text-sm text-[#241115]">
                 {confirmedOrder.paymentLabel || confirmedOrder.paymentMethod}
               </p>
-              <p className="font-mono-num text-[#574B44]">
+              <p className="font-mono-num text-[#593E43]">
                 Ref: {confirmedOrder.razorpayPaymentId || confirmedOrder.paymentRef}
               </p>
               {confirmedOrder.razorpayOrderId && (
-                <p className="font-mono-num text-[11px] text-[#6E6058]">
+                <p className="font-mono-num text-[11px] text-[#755A60]">
                   Razorpay Order: {confirmedOrder.razorpayOrderId}
                 </p>
               )}
@@ -331,13 +332,13 @@ export const PaymentGatewayView: React.FC<PaymentGatewayViewProps> = ({
           </div>
 
           <div className="space-y-2.5">
-            <h2 className="text-xs font-semibold uppercase tracking-wider text-[#6E6058]">
+            <h2 className="text-xs font-semibold uppercase tracking-wider text-[#755A60]">
               Items Ordered ({confirmedOrder.items.reduce((s, i) => s + i.quantity, 0)})
             </h2>
             {confirmedOrder.items.map((item) => (
               <div
                 key={item.key}
-                className="flex items-center gap-3 rounded-xl border border-[#F3ECE4] bg-[#FCF9F5] p-3 text-xs"
+                className="flex items-center gap-3 rounded-xl border border-[#F7EAEC] bg-[#FDFBF9] p-3 text-xs"
               >
                 <ProductArt
                   form={item.visualForm}
@@ -349,19 +350,19 @@ export const PaymentGatewayView: React.FC<PaymentGatewayViewProps> = ({
                   className="h-12 w-12 rounded-lg shrink-0"
                 />
                 <div className="min-w-0 flex-1">
-                  <p className="font-semibold text-[#1C1613] truncate">{item.name}</p>
-                  <p className="text-[#6E6058]">
+                  <p className="font-semibold text-[#241115] truncate">{item.name}</p>
+                  <p className="text-[#755A60]">
                     {item.brand} · {item.variantLabel} × {item.quantity}
                   </p>
                 </div>
-                <span className="font-bold text-[#1C1613] tabular-nums">
+                <span className="font-bold text-[#241115] tabular-nums">
                   {formatINR(item.price * item.quantity)}
                 </span>
               </div>
             ))}
           </div>
 
-          <div className="flex justify-between border-t border-[#EAE1D8] pt-4 text-base font-bold text-[#1C1613] tabular-nums">
+          <div className="flex justify-between border-t border-[#EFE3E3] pt-4 text-base font-bold text-[#241115] tabular-nums">
             <span>{confirmedOrder.paymentMethod === 'COD' ? 'Payable on Delivery' : 'Total Paid'}</span>
             <span>{formatINR(confirmedOrder.total)}</span>
           </div>
@@ -370,7 +371,7 @@ export const PaymentGatewayView: React.FC<PaymentGatewayViewProps> = ({
             <button
               type="button"
               onClick={() => onTrackOrder(confirmedOrder.orderNumber)}
-              className="flex-1 min-w-[200px] rounded-lg bg-[#C2410C] px-5 py-3 text-sm font-semibold text-white hover:bg-[#9A3412]"
+              className="flex-1 min-w-[200px] rounded-lg bg-[#B91C1C] px-5 py-3 text-sm font-semibold text-white hover:bg-[#991B1B]"
             >
               Track Order &amp; View Timeline
             </button>
@@ -379,16 +380,16 @@ export const PaymentGatewayView: React.FC<PaymentGatewayViewProps> = ({
               onClick={() => triggerOrderPdfDownload(confirmedOrder, PRODUCTS)}
               aria-label={`Download PDF invoice for order ${confirmedOrder.orderNumber}`}
               title="Download Tax Invoice PDF"
-              className="inline-flex items-center justify-center gap-2 rounded-lg border border-[#D8CEC4] bg-white px-4 py-3 text-sm font-semibold text-[#1C1613] hover:border-[#C2410C] hover:text-[#C2410C]"
+              className="inline-flex items-center justify-center gap-2 rounded-lg border border-[#EFE3E3] bg-white px-4 py-3 text-sm font-semibold text-[#241115] hover:border-[#B91C1C] hover:text-[#B91C1C]"
             >
-              <FileDown className="h-4 w-4 text-[#C2410C]" aria-hidden="true" />
+              <FileDown className="h-4 w-4 text-[#B91C1C]" aria-hidden="true" />
               <span>Download Invoice PDF</span>
             </button>
             {onOpenGmailComposer && (
               <button
                 type="button"
                 onClick={() => onOpenGmailComposer(confirmedOrder)}
-                className="inline-flex items-center justify-center gap-2 rounded-lg border border-[#C2410C] bg-[#FFF8F3] px-4 py-3 text-sm font-semibold text-[#C2410C] hover:bg-[#C2410C] hover:text-white transition-colors"
+                className="inline-flex items-center justify-center gap-2 rounded-lg border border-[#B91C1C] bg-[#FDF2F4] px-4 py-3 text-sm font-semibold text-[#B91C1C] hover:bg-[#B91C1C] hover:text-white transition-colors"
               >
                 <Mail className="h-4 w-4" aria-hidden="true" />
                 <span>Send via Gmail</span>
@@ -397,7 +398,7 @@ export const PaymentGatewayView: React.FC<PaymentGatewayViewProps> = ({
             <button
               type="button"
               onClick={onContinueShopping}
-              className="rounded-lg border border-[#D8CEC4] bg-white px-5 py-3 text-sm font-semibold text-[#1C1613] hover:border-[#1C1613]"
+              className="rounded-lg border border-[#EFE3E3] bg-white px-5 py-3 text-sm font-semibold text-[#241115] hover:border-[#241115]"
             >
               Continue Shopping
             </button>
@@ -410,17 +411,17 @@ export const PaymentGatewayView: React.FC<PaymentGatewayViewProps> = ({
   if (!draft || items.length === 0) {
     return (
       <section className="py-12 max-w-xl mx-auto">
-        <div className="rounded-2xl border border-[#EAE1D8] bg-white p-8 text-center space-y-4">
-          <h1 className="font-display text-2xl font-medium text-[#1C1613]">
+        <div className="rounded-2xl border border-[#EFE3E3] bg-white p-8 text-center space-y-4">
+          <h1 className="font-display text-2xl font-medium text-[#241115]">
             No active checkout session
           </h1>
-          <p className="text-sm text-[#6E6058]">
+          <p className="text-sm text-[#755A60]">
             Add products to your bag and enter your delivery address first to proceed to payment.
           </p>
           <button
             type="button"
             onClick={onEditDelivery}
-            className="rounded-lg bg-[#C2410C] px-5 py-2.5 text-sm font-semibold text-white hover:bg-[#9A3412]"
+            className="rounded-lg bg-[#B91C1C] px-5 py-2.5 text-sm font-semibold text-white hover:bg-[#991B1B]"
           >
             Open Shopping Bag
           </button>
@@ -572,33 +573,33 @@ export const PaymentGatewayView: React.FC<PaymentGatewayViewProps> = ({
   return (
     <section className="py-8 sm:py-10 space-y-6">
       {/* Header & Stepper */}
-      <div className="border-b border-[#EAE1D8] pb-5 flex flex-wrap items-center justify-between gap-4">
+      <div className="border-b border-[#EFE3E3] pb-5 flex flex-wrap items-center justify-between gap-4">
         <div>
           <nav
             aria-label="Checkout progress"
-            className="flex items-center gap-2 text-xs font-semibold text-[#6E6058]"
+            className="flex items-center gap-2 text-xs font-semibold text-[#755A60]"
           >
-            <button type="button" onClick={onEditDelivery} className="hover:text-[#1C1613] underline">
+            <button type="button" onClick={onEditDelivery} className="hover:text-[#241115] underline">
               1. Bag &amp; Delivery
             </button>
             <span aria-hidden="true">→</span>
-            <span className="text-[#C2410C]">2. Payment Page</span>
+            <span className="text-[#B91C1C]">2. Payment Page</span>
             <span aria-hidden="true">→</span>
             <span>3. Order Placed</span>
           </nav>
-          <h1 className="mt-1.5 font-display text-3xl sm:text-4xl font-medium text-[#1C1613]">
+          <h1 className="mt-1.5 font-display text-3xl sm:text-4xl font-medium text-[#241115]">
             Complete Payment
           </h1>
-          <p className="mt-1 text-xs sm:text-sm text-[#6E6058]">
+          <p className="mt-1 text-xs sm:text-sm text-[#755A60]">
             Choose UPI, Credit/Debit Card, or Cash on Delivery to place order{' '}
-            <strong className="text-[#1C1613] tabular-nums">{formatINR(totals.total)}</strong>.
+            <strong className="text-[#241115] tabular-nums">{formatINR(totals.total)}</strong>.
           </p>
         </div>
 
         <button
           type="button"
           onClick={onEditDelivery}
-          className="inline-flex items-center gap-1.5 rounded-lg border border-[#EAE1D8] bg-white px-3.5 py-2 text-xs font-semibold text-[#1C1613] hover:border-[#1C1613]"
+          className="inline-flex items-center gap-1.5 rounded-lg border border-[#EFE3E3] bg-white px-3.5 py-2 text-xs font-semibold text-[#241115] hover:border-[#241115]"
         >
           <ArrowLeft className="h-3.5 w-3.5" aria-hidden="true" />
           <span>Edit Delivery Details</span>
@@ -610,11 +611,11 @@ export const PaymentGatewayView: React.FC<PaymentGatewayViewProps> = ({
         <form
           onSubmit={handleConfirmPaymentAndOrder}
           noValidate
-          className="lg:col-span-7 rounded-2xl border border-[#EAE1D8] bg-white p-5 sm:p-7 space-y-6"
+          className="lg:col-span-7 rounded-2xl border border-[#EFE3E3] bg-white p-5 sm:p-7 space-y-6"
         >
           {/* Payment Page Method Selector */}
           <div>
-            <span className="block text-xs font-semibold uppercase tracking-wider text-[#6E6058] mb-2.5">
+            <span className="block text-xs font-semibold uppercase tracking-wider text-[#755A60] mb-2.5">
               Select Payment Method
             </span>
             <div className="grid grid-cols-1 sm:grid-cols-3 gap-2.5" role="tablist" aria-label="Payment method">
@@ -639,18 +640,18 @@ export const PaymentGatewayView: React.FC<PaymentGatewayViewProps> = ({
                     }}
                     className={`rounded-xl border p-3.5 text-left transition-colors ${
                       active
-                        ? 'border-[#C2410C] bg-[#FFF8F3]'
-                        : 'border-[#EAE1D8] bg-[#FCF9F5] hover:border-[#1C1613]'
+                        ? 'border-[#B91C1C] bg-[#FDF2F4]'
+                        : 'border-[#EFE3E3] bg-[#FDFBF9] hover:border-[#241115]'
                     }`}
                   >
                     <div className="flex items-center gap-2">
                       <Icon
-                        className={`h-4 w-4 ${active ? 'text-[#C2410C]' : 'text-[#574B44]'}`}
+                        className={`h-4 w-4 ${active ? 'text-[#B91C1C]' : 'text-[#593E43]'}`}
                         aria-hidden="true"
                       />
-                      <span className="text-xs font-semibold text-[#1C1613]">{label}</span>
+                      <span className="text-xs font-semibold text-[#241115]">{label}</span>
                     </div>
-                    <p className="mt-1 text-[11px] text-[#6E6058]">{sub}</p>
+                    <p className="mt-1 text-[11px] text-[#755A60]">{sub}</p>
                   </button>
                 );
               })}
@@ -659,12 +660,12 @@ export const PaymentGatewayView: React.FC<PaymentGatewayViewProps> = ({
 
           {/* Sub-Page 1: UPI Payment */}
           {method === 'UPI' && (
-            <div className="space-y-4 border-t border-[#F3ECE4] pt-5">
+            <div className="space-y-4 border-t border-[#F7EAEC] pt-5">
               <div className="flex flex-wrap items-center justify-between gap-2">
-                <h2 className="font-display text-xl font-medium text-[#1C1613]">
+                <h2 className="font-display text-xl font-medium text-[#241115]">
                   UPI Instant Payment
                 </h2>
-                <div className="inline-flex rounded-lg border border-[#EAE1D8] bg-[#FCF9F5] p-0.5 text-xs font-semibold">
+                <div className="inline-flex rounded-lg border border-[#EFE3E3] bg-[#FDFBF9] p-0.5 text-xs font-semibold">
                   <button
                     type="button"
                     aria-pressed={upiMode === 'qr'}
@@ -674,7 +675,7 @@ export const PaymentGatewayView: React.FC<PaymentGatewayViewProps> = ({
                       setGatewayError(null);
                     }}
                     className={`rounded-md px-3 py-1.5 ${
-                      upiMode === 'qr' ? 'bg-white text-[#1C1613] shadow-sm' : 'text-[#6E6058]'
+                      upiMode === 'qr' ? 'bg-white text-[#241115] shadow-sm' : 'text-[#755A60]'
                     }`}
                   >
                     Scan QR Code
@@ -688,7 +689,7 @@ export const PaymentGatewayView: React.FC<PaymentGatewayViewProps> = ({
                       setGatewayError(null);
                     }}
                     className={`rounded-md px-3 py-1.5 ${
-                      upiMode === 'vpa' ? 'bg-white text-[#1C1613] shadow-sm' : 'text-[#6E6058]'
+                      upiMode === 'vpa' ? 'bg-white text-[#241115] shadow-sm' : 'text-[#755A60]'
                     }`}
                   >
                     Enter UPI ID
@@ -699,7 +700,7 @@ export const PaymentGatewayView: React.FC<PaymentGatewayViewProps> = ({
               {upiMode === 'vpa' ? (
                 <div className="space-y-3">
                   <div>
-                    <label htmlFor="pay-upi-id" className="block text-xs font-semibold text-[#1C1613] mb-1">
+                    <label htmlFor="pay-upi-id" className="block text-xs font-semibold text-[#241115] mb-1">
                       UPI ID / VPA
                     </label>
                     <input
@@ -711,14 +712,14 @@ export const PaymentGatewayView: React.FC<PaymentGatewayViewProps> = ({
                         clearFieldError('upiId');
                       }}
                       placeholder="yourname@okicici"
-                      className="w-full rounded-lg border border-[#EAE1D8] bg-[#FCF9F5] px-3.5 py-2.5 text-sm font-mono-num text-[#1C1613] focus:border-[#C2410C] focus:outline-none"
+                      className="w-full rounded-lg border border-[#EFE3E3] bg-[#FDFBF9] px-3.5 py-2.5 text-sm font-mono-num text-[#241115] focus:border-[#B91C1C] focus:outline-none"
                     />
                     {errors.upiId && (
                       <p className="mt-1 text-xs text-[#B91C1C]">{errors.upiId}</p>
                     )}
                   </div>
                   <div className="flex flex-wrap items-center gap-2 text-[11px]">
-                    <span className="text-[#6E6058]">Popular handles:</span>
+                    <span className="text-[#755A60]">Popular handles:</span>
                     {['@okicici', '@oksbi', '@ybl', '@paytm'].map((handle) => (
                       <button
                         key={handle}
@@ -727,39 +728,45 @@ export const PaymentGatewayView: React.FC<PaymentGatewayViewProps> = ({
                           setUpiId(buildUpiHandleSuggestion(upiId, handle));
                           clearFieldError('upiId');
                         }}
-                        className="rounded-md border border-[#EAE1D8] bg-[#FCF9F5] px-2 py-1 font-mono-num text-[#1C1613] hover:border-[#C2410C]"
+                        className="rounded-md border border-[#EFE3E3] bg-[#FDFBF9] px-2 py-1 font-mono-num text-[#241115] hover:border-[#B91C1C]"
                       >
                         {handle}
                       </button>
                     ))}
                   </div>
                   {upiAppLinks && (
-                    <div className="rounded-xl border border-[#EAE1D8] bg-[#FCF9F5] p-3.5 space-y-2 text-xs">
-                      <div className="flex flex-wrap items-center justify-between gap-2">
-                        <span className="font-semibold text-[#1C1613]">
-                          Or pay using any UPI app ({formatINR(totals.total)} pre-filled)
+                    <div className="rounded-xl border border-[#EFE3E3] bg-[#FDFBF9] p-3.5 space-y-3 text-xs">
+                      <UpiQuickPayButtons
+                        upiAppLinks={upiAppLinks}
+                        formattedAmount={formatINR(totals.total)}
+                        activeApp={launchedUpiApp}
+                        onSelectApp={(app) => setLaunchedUpiApp(app)}
+                      />
+                      <div className="flex flex-wrap items-center justify-between gap-2 border-t border-[#EFE3E3] pt-2.5">
+                        <span className="text-[#593E43]">
+                          Or open any installed UPI app:
                         </span>
                         <a
                           href={upiAppLinks.all}
                           onClick={() => setLaunchedUpiApp('UPI App')}
                           aria-label={`Pay ${formatINR(totals.total)} via any UPI app`}
-                          className="inline-flex items-center gap-1.5 rounded-lg border border-[#C2410C] bg-white px-3 py-1.5 text-xs font-semibold text-[#C2410C] hover:bg-[#C2410C] hover:text-white transition-colors"
+                          className="inline-flex items-center gap-1.5 rounded-lg border border-[#B91C1C] bg-white px-3 py-1.5 text-xs font-semibold text-[#B91C1C] hover:bg-[#B91C1C] hover:text-white transition-colors"
                         >
                           <ExternalLink className="h-3.5 w-3.5" aria-hidden="true" />
                           <span>Pay via Any UPI App</span>
                         </a>
                       </div>
                       {launchedUpiApp && (
-                        <div className="flex flex-wrap items-center justify-between gap-2 rounded-lg border border-[#EAE1D8] bg-white px-3 py-2 text-[11px] text-[#574B44]">
+                        <div className="flex flex-wrap items-center justify-between gap-2 rounded-lg border border-[#EFE3E3] bg-white px-3 py-2 text-[11px] text-[#593E43]">
                           <span>
-                            Opening your UPI app selector with{' '}
-                            <strong className="text-[#1C1613] tabular-nums">{formatINR(totals.total)}</strong> pre-filled for{' '}
-                            <span className="font-mono-num text-[#1C1613]">{merchantVpa}</span>.
+                            Opening <strong className="text-[#241115]">{launchedUpiApp}</strong> with{' '}
+                            <strong className="text-[#241115] tabular-nums">{formatINR(totals.total)}</strong> pre-filled for{' '}
+                            <span className="font-mono-num text-[#241115]">{merchantVpa}</span>.
                           </span>
                           <button
                             type="button"
                             onClick={() => setUpiMode('qr')}
-                            className="font-semibold text-[#C2410C] hover:underline"
+                            className="font-semibold text-[#B91C1C] hover:underline"
                           >
                             Confirm via QR / App →
                           </button>
@@ -769,15 +776,15 @@ export const PaymentGatewayView: React.FC<PaymentGatewayViewProps> = ({
                   )}
                 </div>
               ) : (
-                <div className="rounded-xl border border-[#EAE1D8] bg-white p-5 flex flex-col sm:flex-row items-center gap-5">
-                  <div className="rounded-2xl border border-[#EAE1D8] bg-white p-3.5 shrink-0 text-center space-y-2.5 text-[#1C1613] shadow-sm">
+                <div className="rounded-xl border border-[#EFE3E3] bg-white p-5 flex flex-col sm:flex-row items-center gap-5">
+                  <div className="rounded-2xl border border-[#EFE3E3] bg-white p-3.5 shrink-0 text-center space-y-2.5 text-[#241115] shadow-sm">
                     <div className="flex items-center justify-between gap-2 text-[11px] font-semibold">
-                      <span className="uppercase tracking-wider text-[#6E6058]">UPI QR · Order</span>
-                      <span className="rounded-md border border-[#F3D5C0] bg-[#FFF8F3] px-2 py-0.5 font-mono-num text-[#C2410C] tabular-nums">
+                      <span className="uppercase tracking-wider text-[#755A60]">UPI QR · Order</span>
+                      <span className="rounded-md border border-[#F2C6C6] bg-[#FDF2F4] px-2 py-0.5 font-mono-num text-[#B91C1C] tabular-nums">
                         {formatINR(totals.total)}
                       </span>
                     </div>
-                    <div className="mx-auto w-48 h-48 rounded-xl border border-[#F3ECE4] bg-white p-2 flex items-center justify-center">
+                    <div className="mx-auto w-48 h-48 rounded-xl border border-[#F7EAEC] bg-white p-2 flex items-center justify-center">
                       {qrDataUrl ? (
                         <img
                           src={qrDataUrl}
@@ -785,11 +792,11 @@ export const PaymentGatewayView: React.FC<PaymentGatewayViewProps> = ({
                           className="h-44 w-44 rounded-lg block bg-white"
                         />
                       ) : (
-                        <QrCode className="h-24 w-24 text-[#1C1613]" aria-hidden="true" />
+                        <QrCode className="h-24 w-24 text-[#241115]" aria-hidden="true" />
                       )}
                     </div>
-                    <div className="flex items-center justify-between gap-2 border-t border-[#F3ECE4] pt-2 text-[11px]">
-                      <span className="font-mono-num font-semibold text-[#1C1613] truncate">
+                    <div className="flex items-center justify-between gap-2 border-t border-[#F7EAEC] pt-2 text-[11px]">
+                      <span className="font-mono-num font-semibold text-[#241115] truncate">
                         {merchantVpa}
                       </span>
                       <div className="flex items-center gap-1 shrink-0">
@@ -799,7 +806,7 @@ export const PaymentGatewayView: React.FC<PaymentGatewayViewProps> = ({
                             void handleCopyVpa();
                           }}
                           aria-label="Copy merchant UPI ID"
-                          className="inline-flex items-center gap-1 rounded border border-[#EAE1D8] bg-[#FCF9F5] px-1.5 py-0.5 text-[10px] font-semibold text-[#1C1613] hover:border-[#C2410C]"
+                          className="inline-flex items-center gap-1 rounded border border-[#EFE3E3] bg-[#FDFBF9] px-1.5 py-0.5 text-[10px] font-semibold text-[#241115] hover:border-[#B91C1C]"
                         >
                           {copiedVpa ? (
                             <>
@@ -818,7 +825,7 @@ export const PaymentGatewayView: React.FC<PaymentGatewayViewProps> = ({
                             type="button"
                             onClick={handleDownloadQr}
                             aria-label="Download UPI QR code with order amount"
-                            className="inline-flex items-center gap-1 rounded border border-[#EAE1D8] bg-[#FCF9F5] px-1.5 py-0.5 text-[10px] font-semibold text-[#1C1613] hover:border-[#C2410C]"
+                            className="inline-flex items-center gap-1 rounded border border-[#EFE3E3] bg-[#FDFBF9] px-1.5 py-0.5 text-[10px] font-semibold text-[#241115] hover:border-[#B91C1C]"
                           >
                             <Download className="h-3 w-3" aria-hidden="true" />
                             <span>Save</span>
@@ -829,24 +836,30 @@ export const PaymentGatewayView: React.FC<PaymentGatewayViewProps> = ({
                   </div>
                   <div className="space-y-3 text-xs flex-1 w-full">
                     <div className="space-y-1">
-                      <p className="text-sm font-semibold text-[#1C1613]">
+                      <p className="text-sm font-semibold text-[#241115]">
                         Scan QR to pay exact order value {formatINR(totals.total)}
                       </p>
-                      <p className="text-[#574B44]">
-                        Order amount (<strong className="text-[#1C1613] tabular-nums">{formatINR(totals.total)}</strong>) is pre-filled automatically in PhonePe, GPay, Paytm, or BHIM.
+                      <p className="text-[#593E43]">
+                        Order amount (<strong className="text-[#241115] tabular-nums">{formatINR(totals.total)}</strong>) is pre-filled automatically in PhonePe, GPay, Paytm, or any UPI app.
                       </p>
                     </div>
-                    <p className="text-[#6E6058]">
-                      Payee UPI ID: <strong className="font-mono-num text-[#1C1613]">{merchantVpa}</strong> · {merchantName}
+                    <p className="text-[#755A60]">
+                      Payee UPI ID: <strong className="font-mono-num text-[#241115]">{merchantVpa}</strong> · {merchantName}
                     </p>
                     {upiAppLinks && (
-                      <div className="space-y-2.5">
-                        <div className="flex flex-wrap items-center gap-2">
+                      <div className="space-y-3 rounded-xl border border-[#EFE3E3] bg-[#FDFBF9] p-3.5">
+                        <UpiQuickPayButtons
+                          upiAppLinks={upiAppLinks}
+                          formattedAmount={formatINR(totals.total)}
+                          activeApp={launchedUpiApp}
+                          onSelectApp={(app) => setLaunchedUpiApp(app)}
+                        />
+                        <div className="flex flex-wrap items-center gap-2 border-t border-[#EFE3E3] pt-2.5">
                           <a
                             href={upiAppLinks.all}
                             onClick={() => setLaunchedUpiApp('UPI App')}
                             aria-label={`Pay ${formatINR(totals.total)} via any UPI app`}
-                            className="inline-flex items-center gap-1.5 rounded-lg border border-[#C2410C] bg-[#FFF8F3] px-3.5 py-2 text-xs font-semibold text-[#C2410C] hover:bg-[#C2410C] hover:text-white transition-colors"
+                            className="inline-flex items-center gap-1.5 rounded-lg border border-[#B91C1C] bg-white px-3 py-1.5 text-[11px] font-semibold text-[#B91C1C] hover:bg-[#B91C1C] hover:text-white transition-colors"
                           >
                             <ExternalLink className="h-3.5 w-3.5" aria-hidden="true" />
                             <span>Pay via Any UPI App</span>
@@ -855,7 +868,7 @@ export const PaymentGatewayView: React.FC<PaymentGatewayViewProps> = ({
                             <button
                               type="button"
                               onClick={handleDownloadQr}
-                              className="inline-flex items-center gap-1.5 rounded-lg border border-[#EAE1D8] bg-white px-3.5 py-2 text-xs font-semibold text-[#1C1613] hover:border-[#1C1613]"
+                              className="inline-flex items-center gap-1.5 rounded-lg border border-[#EFE3E3] bg-white px-3 py-1.5 text-[11px] font-semibold text-[#241115] hover:border-[#241115]"
                             >
                               <Download className="h-3.5 w-3.5" aria-hidden="true" />
                               <span>Download QR</span>
@@ -865,16 +878,16 @@ export const PaymentGatewayView: React.FC<PaymentGatewayViewProps> = ({
                         {launchedUpiApp && (
                           <p
                             role="status"
-                            className="rounded-lg border border-[#EAE1D8] bg-[#FCF9F5] px-3 py-2 text-[11px] text-[#574B44]"
+                            className="rounded-lg border border-[#EFE3E3] bg-white px-3 py-2 text-[11px] text-[#593E43]"
                           >
-                            Opening your UPI app selector with{' '}
-                            <strong className="text-[#1C1613] tabular-nums">{formatINR(totals.total)}</strong> pre-filled for{' '}
-                            <span className="font-mono-num text-[#1C1613]">{merchantVpa}</span>. If your browser does not open a UPI app, scan the QR code and confirm below.
+                            Opening <strong className="text-[#241115]">{launchedUpiApp}</strong> with{' '}
+                            <strong className="text-[#241115] tabular-nums">{formatINR(totals.total)}</strong> pre-filled for{' '}
+                            <span className="font-mono-num text-[#241115]">{merchantVpa}</span>. If your browser does not open the app automatically, scan the QR code and confirm below.
                           </p>
                         )}
                       </div>
                     )}
-                    <label className="flex items-start gap-2 cursor-pointer text-[#1C1613]">
+                    <label className="flex items-start gap-2 cursor-pointer text-[#241115]">
                       <input
                         type="checkbox"
                         checked={qrConfirmed}
@@ -882,7 +895,7 @@ export const PaymentGatewayView: React.FC<PaymentGatewayViewProps> = ({
                           setQrConfirmed(e.target.checked);
                           clearFieldError('qrConfirmed');
                         }}
-                        className="mt-0.5 h-4 w-4 accent-[#C2410C]"
+                        className="mt-0.5 h-4 w-4 accent-[#B91C1C]"
                       />
                       <span>I have completed the UPI payment of {formatINR(totals.total)}.</span>
                     </label>
@@ -897,18 +910,18 @@ export const PaymentGatewayView: React.FC<PaymentGatewayViewProps> = ({
 
           {/* Sub-Page 2: Card Payment */}
           {method === 'Card' && (
-            <div className="space-y-4 border-t border-[#F3ECE4] pt-5">
+            <div className="space-y-4 border-t border-[#F7EAEC] pt-5">
               <div className="flex items-center justify-between gap-2">
-                <h2 className="font-display text-xl font-medium text-[#1C1613]">
+                <h2 className="font-display text-xl font-medium text-[#241115]">
                   Credit or Debit Card Details
                 </h2>
-                <span className="rounded-md border border-[#EAE1D8] bg-[#FCF9F5] px-2.5 py-1 text-[11px] font-semibold text-[#1C1613]">
+                <span className="rounded-md border border-[#EFE3E3] bg-[#FDFBF9] px-2.5 py-1 text-[11px] font-semibold text-[#241115]">
                   {cardNetwork}
                 </span>
               </div>
 
               <div>
-                <label htmlFor="pay-card-holder" className="block text-xs font-semibold text-[#1C1613] mb-1">
+                <label htmlFor="pay-card-holder" className="block text-xs font-semibold text-[#241115] mb-1">
                   Cardholder Full Name
                 </label>
                 <input
@@ -921,7 +934,7 @@ export const PaymentGatewayView: React.FC<PaymentGatewayViewProps> = ({
                     clearFieldError('cardHolder');
                   }}
                   placeholder="Name on card"
-                  className="w-full rounded-lg border border-[#EAE1D8] bg-[#FCF9F5] px-3.5 py-2.5 text-sm text-[#1C1613] focus:border-[#C2410C] focus:outline-none"
+                  className="w-full rounded-lg border border-[#EFE3E3] bg-[#FDFBF9] px-3.5 py-2.5 text-sm text-[#241115] focus:border-[#B91C1C] focus:outline-none"
                 />
                 {errors.cardHolder && (
                   <p className="mt-1 text-xs text-[#B91C1C]">{errors.cardHolder}</p>
@@ -929,7 +942,7 @@ export const PaymentGatewayView: React.FC<PaymentGatewayViewProps> = ({
               </div>
 
               <div>
-                <label htmlFor="pay-card-number" className="block text-xs font-semibold text-[#1C1613] mb-1">
+                <label htmlFor="pay-card-number" className="block text-xs font-semibold text-[#241115] mb-1">
                   Card Number
                 </label>
                 <input
@@ -944,7 +957,7 @@ export const PaymentGatewayView: React.FC<PaymentGatewayViewProps> = ({
                   }}
                   placeholder="4111 2222 3333 4444"
                   maxLength={23}
-                  className="w-full rounded-lg border border-[#EAE1D8] bg-[#FCF9F5] px-3.5 py-2.5 text-sm font-mono-num text-[#1C1613] focus:border-[#C2410C] focus:outline-none"
+                  className="w-full rounded-lg border border-[#EFE3E3] bg-[#FDFBF9] px-3.5 py-2.5 text-sm font-mono-num text-[#241115] focus:border-[#B91C1C] focus:outline-none"
                 />
                 {errors.cardNumber && (
                   <p className="mt-1 text-xs text-[#B91C1C]">{errors.cardNumber}</p>
@@ -953,7 +966,7 @@ export const PaymentGatewayView: React.FC<PaymentGatewayViewProps> = ({
 
               <div className="grid grid-cols-2 gap-3">
                 <div>
-                  <label htmlFor="pay-card-expiry" className="block text-xs font-semibold text-[#1C1613] mb-1">
+                  <label htmlFor="pay-card-expiry" className="block text-xs font-semibold text-[#241115] mb-1">
                     Expiry Date (MM/YY)
                   </label>
                   <input
@@ -968,7 +981,7 @@ export const PaymentGatewayView: React.FC<PaymentGatewayViewProps> = ({
                     }}
                     placeholder="08/29"
                     maxLength={5}
-                    className="w-full rounded-lg border border-[#EAE1D8] bg-[#FCF9F5] px-3.5 py-2.5 text-sm font-mono-num text-[#1C1613] focus:border-[#C2410C] focus:outline-none"
+                    className="w-full rounded-lg border border-[#EFE3E3] bg-[#FDFBF9] px-3.5 py-2.5 text-sm font-mono-num text-[#241115] focus:border-[#B91C1C] focus:outline-none"
                   />
                   {errors.cardExpiry && (
                     <p className="mt-1 text-xs text-[#B91C1C]">{errors.cardExpiry}</p>
@@ -976,7 +989,7 @@ export const PaymentGatewayView: React.FC<PaymentGatewayViewProps> = ({
                 </div>
 
                 <div>
-                  <label htmlFor="pay-card-cvv" className="block text-xs font-semibold text-[#1C1613] mb-1">
+                  <label htmlFor="pay-card-cvv" className="block text-xs font-semibold text-[#241115] mb-1">
                     CVV
                   </label>
                   <input
@@ -991,7 +1004,7 @@ export const PaymentGatewayView: React.FC<PaymentGatewayViewProps> = ({
                     }}
                     placeholder="•••"
                     maxLength={4}
-                    className="w-full rounded-lg border border-[#EAE1D8] bg-[#FCF9F5] px-3.5 py-2.5 text-sm font-mono-num text-[#1C1613] focus:border-[#C2410C] focus:outline-none"
+                    className="w-full rounded-lg border border-[#EFE3E3] bg-[#FDFBF9] px-3.5 py-2.5 text-sm font-mono-num text-[#241115] focus:border-[#B91C1C] focus:outline-none"
                   />
                   {errors.cardCvv && (
                     <p className="mt-1 text-xs text-[#B91C1C]">{errors.cardCvv}</p>
@@ -1003,20 +1016,20 @@ export const PaymentGatewayView: React.FC<PaymentGatewayViewProps> = ({
 
           {/* Sub-Page 3: Cash on Delivery */}
           {method === 'COD' && (
-            <div className="space-y-4 border-t border-[#F3ECE4] pt-5">
-              <h2 className="font-display text-xl font-medium text-[#1C1613]">
+            <div className="space-y-4 border-t border-[#F7EAEC] pt-5">
+              <h2 className="font-display text-xl font-medium text-[#241115]">
                 Cash or UPI on Delivery Confirmation
               </h2>
-              <div className="rounded-xl border border-[#EAE1D8] bg-[#FCF9F5] p-4 space-y-3 text-xs text-[#574B44]">
+              <div className="rounded-xl border border-[#EFE3E3] bg-[#FDFBF9] p-4 space-y-3 text-xs text-[#593E43]">
                 <p>
-                  Pay <strong className="text-[#1C1613]">{formatINR(totals.total)}</strong> via cash
+                  Pay <strong className="text-[#241115]">{formatINR(totals.total)}</strong> via cash
                   or courier UPI QR when your parcel reaches{' '}
-                  <strong className="text-[#1C1613]">
+                  <strong className="text-[#241115]">
                     {draft.city} — {draft.pinCode}
                   </strong>
                   . No extra COD surcharge applies.
                 </p>
-                <label className="flex items-start gap-2 cursor-pointer text-[#1C1613]">
+                <label className="flex items-start gap-2 cursor-pointer text-[#241115]">
                   <input
                     type="checkbox"
                     checked={codConfirmed}
@@ -1024,7 +1037,7 @@ export const PaymentGatewayView: React.FC<PaymentGatewayViewProps> = ({
                       setCodConfirmed(e.target.checked);
                       clearFieldError('codConfirmed');
                     }}
-                    className="mt-0.5 h-4 w-4 accent-[#C2410C]"
+                    className="mt-0.5 h-4 w-4 accent-[#B91C1C]"
                   />
                   <span>
                     Confirm order placement for Cash / UPI on delivery and receive email status
@@ -1039,8 +1052,8 @@ export const PaymentGatewayView: React.FC<PaymentGatewayViewProps> = ({
           )}
 
           {(method === 'UPI' || method === 'Card') && (
-            <div className="rounded-xl border border-[#EAE1D8] bg-[#FCF9F5] px-4 py-3 flex flex-wrap items-center justify-between gap-2 text-xs">
-              <div className="flex items-center gap-2 text-[#1C1613]">
+            <div className="rounded-xl border border-[#EFE3E3] bg-[#FDFBF9] px-4 py-3 flex flex-wrap items-center justify-between gap-2 text-xs">
+              <div className="flex items-center gap-2 text-[#241115]">
                 <Lock className="h-3.5 w-3.5 text-[#1E462A]" aria-hidden="true" />
                 <span>
                   Processed via <strong>Razorpay Gateway</strong> (
@@ -1048,7 +1061,7 @@ export const PaymentGatewayView: React.FC<PaymentGatewayViewProps> = ({
                 </span>
               </div>
               {activeRazorpayOrderId && (
-                <span className="font-mono-num text-[11px] text-[#6E6058]">
+                <span className="font-mono-num text-[11px] text-[#755A60]">
                   Order: {activeRazorpayOrderId}
                 </span>
               )}
@@ -1064,12 +1077,12 @@ export const PaymentGatewayView: React.FC<PaymentGatewayViewProps> = ({
             </div>
           )}
 
-          <div className="border-t border-[#F3ECE4] pt-5 space-y-3">
+          <div className="border-t border-[#F7EAEC] pt-5 space-y-3">
             <button
               id={method === 'UPI' || method === 'Card' ? 'rzp-button1' : undefined}
               type="submit"
               disabled={isProcessing || !orderGate.allowed}
-              className="w-full inline-flex items-center justify-center gap-2 rounded-lg bg-[#C2410C] px-6 py-3.5 text-sm font-semibold text-white transition-colors hover:bg-[#9A3412] disabled:opacity-60"
+              className="w-full inline-flex items-center justify-center gap-2 rounded-lg bg-[#B91C1C] px-6 py-3.5 text-sm font-semibold text-white transition-colors hover:bg-[#991B1B] disabled:opacity-60"
             >
               <ShieldCheck className="h-4 w-4" aria-hidden="true" />
               <span>
@@ -1084,24 +1097,24 @@ export const PaymentGatewayView: React.FC<PaymentGatewayViewProps> = ({
                       : `Pay ${formatINR(totals.total)} via Razorpay`}
               </span>
             </button>
-            <p className="text-[11px] text-[#6E6058] text-center">
+            <p className="text-[11px] text-[#755A60] text-center">
               Protected checkout · Automated order confirmation &amp; tracking updates sent to{' '}
-              <span className="text-[#1C1613] font-medium">{draft.email}</span>.
+              <span className="text-[#241115] font-medium">{draft.email}</span>.
             </p>
           </div>
         </form>
 
         {/* Right: Delivery & Order Summary */}
-        <aside className="lg:col-span-5 rounded-2xl border border-[#EAE1D8] bg-white p-5 sm:p-6 space-y-5">
-          <div className="border-b border-[#F3ECE4] pb-4 space-y-1">
-            <span className="text-xs font-semibold uppercase tracking-wider text-[#C2410C]">
+        <aside className="lg:col-span-5 rounded-2xl border border-[#EFE3E3] bg-white p-5 sm:p-6 space-y-5">
+          <div className="border-b border-[#F7EAEC] pb-4 space-y-1">
+            <span className="text-xs font-semibold uppercase tracking-wider text-[#B91C1C]">
               Delivering To
             </span>
-            <p className="text-sm font-semibold text-[#1C1613]">{draft.customerName}</p>
-            <p className="text-xs text-[#574B44]">
+            <p className="text-sm font-semibold text-[#241115]">{draft.customerName}</p>
+            <p className="text-xs text-[#593E43]">
               {draft.address}, {draft.city} — {draft.pinCode}
             </p>
-            <p className="text-xs text-[#6E6058]">Receipts &amp; updates: {draft.email}</p>
+            <p className="text-xs text-[#755A60]">Receipts &amp; updates: {draft.email}</p>
           </div>
 
           <div className="space-y-3 max-h-64 overflow-y-auto pr-1">
@@ -1114,23 +1127,23 @@ export const PaymentGatewayView: React.FC<PaymentGatewayViewProps> = ({
                   accentTone={item.accentTone}
                   imageUrl={item.imageUrl ?? PRODUCTS.find((p) => p.id === item.productId)?.imageUrl}
                   imageAlt={item.name}
-                  className="h-12 w-12 rounded-lg shrink-0 border border-[#EAE1D8]"
+                  className="h-12 w-12 rounded-lg shrink-0 border border-[#EFE3E3]"
                 />
                 <div className="min-w-0 flex-1">
-                  <p className="font-semibold text-[#1C1613] truncate">{item.name}</p>
-                  <p className="text-[#6E6058] truncate">
+                  <p className="font-semibold text-[#241115] truncate">{item.name}</p>
+                  <p className="text-[#755A60] truncate">
                     {item.variantLabel} · Qty {item.quantity}
                   </p>
                 </div>
-                <span className="font-semibold text-[#1C1613] tabular-nums shrink-0">
+                <span className="font-semibold text-[#241115] tabular-nums shrink-0">
                   {formatINR(item.price * item.quantity)}
                 </span>
               </div>
             ))}
           </div>
 
-          <div className="border-t border-[#F3ECE4] pt-4 space-y-1.5 text-xs tabular-nums">
-            <div className="flex justify-between text-[#6E6058]">
+          <div className="border-t border-[#F7EAEC] pt-4 space-y-1.5 text-xs tabular-nums">
+            <div className="flex justify-between text-[#755A60]">
               <span>Subtotal ({totals.itemCount} items)</span>
               <span>{formatINR(totals.subtotal)}</span>
             </div>
@@ -1141,16 +1154,16 @@ export const PaymentGatewayView: React.FC<PaymentGatewayViewProps> = ({
               </div>
             )}
             {totals.couponDiscount > 0 && (
-              <div className="flex justify-between text-[#C2410C]">
+              <div className="flex justify-between text-[#B91C1C]">
                 <span>Promo ({totals.couponCode})</span>
                 <span>−{formatINR(totals.couponDiscount)}</span>
               </div>
             )}
-            <div className="flex justify-between text-[#6E6058]">
+            <div className="flex justify-between text-[#755A60]">
               <span>Shipping</span>
               <span>{totals.shippingFee === 0 ? 'Free' : formatINR(totals.shippingFee)}</span>
             </div>
-            <div className="flex justify-between border-t border-[#EAE1D8] pt-2.5 text-base font-bold text-[#1C1613]">
+            <div className="flex justify-between border-t border-[#EFE3E3] pt-2.5 text-base font-bold text-[#241115]">
               <span>Total Payable</span>
               <span>{formatINR(totals.total)}</span>
             </div>

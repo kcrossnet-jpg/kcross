@@ -41,6 +41,7 @@ import {
   mapFirebaseAuthError,
   normalizePhoneNumberWithCountry,
   ORDER_TIMELINE_STEPS,
+  resolveBrandAutoDepartment,
   validateOtpCodeInput,
 } from './utils/storeLogic';
 import {
@@ -293,19 +294,7 @@ export default function App() {
   };
 
   const handleSelectBrand = (brandName: string, preferredCategory?: CategoryId) => {
-    const brandCategories = Array.from(
-      new Set(
-        PRODUCTS.filter((p) => p.brand.toLowerCase() === brandName.toLowerCase()).map(
-          (p) => p.category
-        )
-      )
-    );
-    const nextCategory =
-      preferredCategory && preferredCategory !== 'all' && brandCategories.includes(preferredCategory)
-        ? preferredCategory
-        : brandCategories.length === 1
-          ? brandCategories[0]
-          : 'all';
+    const nextCategory = resolveBrandAutoDepartment(PRODUCTS, brandName, preferredCategory);
     setCategory(nextCategory);
     setSubCategory('all');
     setBrandFilter(brandName);
@@ -361,7 +350,7 @@ export default function App() {
     message: string,
     cardStyle?: GiftCardStyleSelection
   ) => {
-    const editionLabel = cardStyle?.editionLabel || 'Espresso Signature';
+    const editionLabel = cardStyle?.editionLabel || 'Crimson Holiday';
     const key = `gift-${amount}-${recipientEmail}-${Date.now()}-${Math.random().toString(36).slice(2, 6)}`;
     setCart((prev) => [
       ...prev,
@@ -375,8 +364,8 @@ export default function App() {
         mrp: null,
         quantity: 1,
         visualForm: 'giftcard',
-        surfaceTone: cardStyle?.surfaceTone || '#FFF3EB',
-        accentTone: cardStyle?.accentTone || '#C2410C',
+        surfaceTone: cardStyle?.surfaceTone || '#FDF2F4',
+        accentTone: cardStyle?.accentTone || '#B91C1C',
         isGiftCard: true,
         giftRecipientEmail: recipientEmail,
         giftMessage: message,
@@ -902,19 +891,20 @@ export default function App() {
   const totals = calculateCartTotals(cart, appliedCoupon);
 
   return (
-    <div className="min-h-screen flex flex-col bg-[#FCF9F5] text-[#1C1613]">
+    <div className="min-h-screen flex flex-col bg-[#FDFBF9] text-[#241115]">
       {/* Slim Dismissible Announcement Bar (<= 34px) */}
       {showPromoBar && (
-        <div className="bg-[#1C1613] text-[#FCF9F5] text-xs px-4 py-1.5 flex items-center justify-center relative">
+        <div className="bg-[#6B0F1A] text-[#FDFBF9] text-xs px-4 py-1.5 flex items-center justify-center relative">
           <p className="truncate pr-6">
-            Free shipping over ₹999 · 100% Authentic &amp; Direct from Brands · Use code{' '}
-            <span className="font-mono-num text-[#FDBA74]">GLOW15</span>
+            <span className="font-semibold text-[#F4D59A]">Merry Christmas</span> · Free shipping
+            over ₹999 · 100% Authentic &amp; Direct from Brands · Use code{' '}
+            <span className="font-mono-num text-[#FCD38D]">GLOW15</span>
           </p>
           <button
             type="button"
             onClick={() => setShowPromoBar(false)}
             aria-label="Dismiss announcement"
-            className="absolute right-3 p-1 text-white/70 hover:text-white"
+            className="absolute right-3 p-1 text-white/75 hover:text-white"
           >
             <X className="h-3.5 w-3.5" />
           </button>
@@ -922,7 +912,7 @@ export default function App() {
       )}
 
       {/* Top Bar Contract: 3 zones */}
-      <header className="sticky top-0 z-30 border-b border-[#EAE1D8] bg-[#FCF9F5]/95 backdrop-blur">
+      <header className="sticky top-0 z-30 border-b border-[#EFE3E3] bg-[#FDFBF9]/95 backdrop-blur">
         <div className="mx-auto max-w-[1200px] px-3 sm:px-6 h-14 sm:h-16 flex items-center justify-between gap-2 sm:gap-5 lg:gap-8">
           {/* Zone 1: Brand logo + wordmark */}
           <a
@@ -931,20 +921,20 @@ export default function App() {
               e.preventDefault();
               navigate('home');
             }}
-            className="inline-flex items-center gap-1.5 sm:gap-2.5 font-display text-[15px] sm:text-lg lg:text-xl font-bold tracking-tight text-[#1C1613] whitespace-nowrap shrink-0"
+            className="inline-flex items-center gap-1.5 sm:gap-2.5 font-display text-[15px] sm:text-lg lg:text-xl font-bold tracking-tight text-[#241115] whitespace-nowrap shrink-0"
           >
             <img
               src="/assets/aistudio/imgi_5_images_e8c25121.jpg"
               alt="Kcross india"
               width={32}
               height={32}
-              className="h-7 w-7 sm:h-8 sm:w-8 rounded-md object-contain bg-white border border-[#EAE1D8] shrink-0"
+              className="h-7 w-7 sm:h-8 sm:w-8 rounded-md object-contain bg-white border border-[#EFE3E3] shrink-0"
             />
             <span>kcross india store</span>
           </a>
 
           {/* Zone 2: 5 concise single-line nav links */}
-          <nav className="hidden md:flex items-center gap-4 lg:gap-7 text-sm font-medium text-[#574B44]">
+          <nav className="hidden md:flex items-center gap-4 lg:gap-7 text-sm font-medium text-[#593E43]">
             {(
               [
                 ['catalog', 'Catalog'],
@@ -958,8 +948,8 @@ export default function App() {
                 key={key}
                 type="button"
                 onClick={() => navigate(key)}
-                className={`whitespace-nowrap shrink-0 transition-colors hover:text-[#1C1613] ${
-                  view === key ? 'text-[#C2410C] font-semibold' : ''
+                className={`whitespace-nowrap shrink-0 transition-colors hover:text-[#B91C1C] ${
+                  view === key ? 'text-[#B91C1C] font-semibold' : ''
                 }`}
               >
                 {label}
@@ -975,8 +965,8 @@ export default function App() {
               aria-label={authUser ? 'Open customer account' : 'Open customer login'}
               className={`inline-flex items-center gap-1 sm:gap-1.5 rounded-lg border px-2 sm:px-3.5 py-1.5 sm:py-2 text-[11px] sm:text-xs font-semibold whitespace-nowrap shrink-0 transition-colors ${
                 view === 'login'
-                  ? 'border-[#C2410C] bg-[#C2410C]/10 text-[#C2410C]'
-                  : 'border-[#EAE1D8] bg-white text-[#1C1613] hover:border-[#1C1613]'
+                  ? 'border-[#B91C1C] bg-[#B91C1C]/10 text-[#B91C1C]'
+                  : 'border-[#EFE3E3] bg-white text-[#241115] hover:border-[#B91C1C]'
               }`}
             >
               <UserIcon className="h-3.5 w-3.5 shrink-0" aria-hidden="true" />
@@ -990,7 +980,7 @@ export default function App() {
                 setIsBagOpen(true);
               }}
               aria-label={`Open shopping bag (${totals.itemCount} items)`}
-              className="inline-flex items-center gap-1 sm:gap-2 rounded-lg bg-[#1C1613] px-2.5 sm:px-4 py-1.5 sm:py-2 text-[11px] sm:text-xs font-semibold text-white whitespace-nowrap shrink-0 transition-colors hover:bg-[#332924]"
+              className="inline-flex items-center gap-1 sm:gap-2 rounded-lg bg-[#B91C1C] px-2.5 sm:px-4 py-1.5 sm:py-2 text-[11px] sm:text-xs font-semibold text-white whitespace-nowrap shrink-0 transition-colors hover:bg-[#991B1B]"
             >
               <ShoppingBag className="h-3.5 w-3.5 shrink-0" aria-hidden="true" />
               <span className="tabular-nums">Bag ({totals.itemCount})</span>
@@ -1001,7 +991,7 @@ export default function App() {
               onClick={() => setIsMobileMenuOpen((v) => !v)}
               aria-label="Toggle navigation menu"
               aria-expanded={isMobileMenuOpen}
-              className="md:hidden flex h-8 w-8 items-center justify-center rounded-lg border border-[#EAE1D8] bg-white text-[#1C1613] shrink-0"
+              className="md:hidden flex h-8 w-8 items-center justify-center rounded-lg border border-[#EFE3E3] bg-white text-[#241115] shrink-0"
             >
               {isMobileMenuOpen ? <X className="h-4 w-4" /> : <Menu className="h-4 w-4" />}
             </button>
@@ -1010,7 +1000,7 @@ export default function App() {
 
         {/* Mobile Drawer Nav */}
         {isMobileMenuOpen && (
-          <div className="md:hidden border-t border-[#EAE1D8] bg-white px-4 py-2 shadow-lg">
+          <div className="md:hidden border-t border-[#EFE3E3] bg-white px-4 py-2 shadow-lg">
             {(
               [
                 ['home', 'Home'],
@@ -1028,10 +1018,10 @@ export default function App() {
                 key={key}
                 type="button"
                 onClick={() => navigate(key)}
-                className={`block w-full text-left py-2.5 text-sm border-b border-[#F3ECE4] last:border-b-0 transition-colors ${
+                className={`block w-full text-left py-2.5 text-sm border-b border-[#F7EAEC] last:border-b-0 transition-colors ${
                   view === key
-                    ? 'font-semibold text-[#C2410C]'
-                    : 'font-medium text-[#1C1613]'
+                    ? 'font-semibold text-[#B91C1C]'
+                    : 'font-medium text-[#241115]'
                 }`}
               >
                 {label}
@@ -1045,17 +1035,17 @@ export default function App() {
       </header>
 
       {/* Non-sticky First Navigation Layer: Departments + Search + Wishlist */}
-      <div className="border-b border-[#EAE1D8] bg-white">
+      <div className="border-b border-[#EFE3E3] bg-white">
         <div className="mx-auto max-w-[1200px] px-4 sm:px-6 py-2.5 flex flex-wrap lg:flex-nowrap items-center justify-between gap-2.5 sm:gap-3">
-          <div className="flex flex-wrap items-center gap-x-3.5 sm:gap-x-4 gap-y-1 text-xs font-medium text-[#574B44]">
+          <div className="flex flex-wrap items-center gap-x-3.5 sm:gap-x-4 gap-y-1 text-xs font-medium text-[#593E43]">
             {CATEGORIES.map((cat) => (
               <button
                 key={cat.id}
                 type="button"
                 onClick={() => navigateCategory(cat.id, false)}
-                className={`whitespace-nowrap shrink-0 py-1 transition-colors hover:text-[#C2410C] ${
+                className={`whitespace-nowrap shrink-0 py-1 transition-colors hover:text-[#B91C1C] ${
                   view === 'catalog' && category === cat.id
-                    ? 'text-[#C2410C] font-semibold'
+                    ? 'text-[#B91C1C] font-semibold'
                     : ''
                 }`}
               >
@@ -1067,7 +1057,7 @@ export default function App() {
           <div className="flex items-center gap-3 w-full lg:w-auto">
             <form onSubmit={handleHeaderSearchSubmit} className="relative flex-1 lg:w-56">
               <Search
-                className="h-3.5 w-3.5 text-[#6E6058] absolute left-3 top-1/2 -translate-y-1/2"
+                className="h-3.5 w-3.5 text-[#755A60] absolute left-3 top-1/2 -translate-y-1/2"
                 aria-hidden="true"
               />
               <input
@@ -1086,7 +1076,7 @@ export default function App() {
                 }}
                 placeholder="Search brands & products"
                 aria-label="Search brands and products"
-                className="w-full rounded-lg border border-[#EAE1D8] bg-[#FCF9F5] pl-8 pr-3 py-1.5 text-xs text-[#1C1613] placeholder:text-[#8A7B72] focus:border-[#C2410C] focus:outline-none"
+                className="w-full rounded-lg border border-[#EFE3E3] bg-[#FDFBF9] pl-8 pr-3 py-1.5 text-xs text-[#241115] placeholder:text-[#8E7379] focus:border-[#B91C1C] focus:outline-none"
               />
             </form>
 
@@ -1094,11 +1084,11 @@ export default function App() {
               type="button"
               onClick={() => navigate('wishlist')}
               aria-label={`Open wishlist (${wishlistIds.length} saved)`}
-              className="inline-flex items-center gap-1.5 text-xs font-medium text-[#574B44] hover:text-[#C2410C] whitespace-nowrap shrink-0 py-1"
+              className="inline-flex items-center gap-1.5 text-xs font-medium text-[#593E43] hover:text-[#B91C1C] whitespace-nowrap shrink-0 py-1"
             >
               <Heart
                 className={`h-3.5 w-3.5 ${
-                  wishlistIds.length > 0 ? 'fill-[#C2410C] text-[#C2410C]' : ''
+                  wishlistIds.length > 0 ? 'fill-[#B91C1C] text-[#B91C1C]' : ''
                 }`}
                 aria-hidden="true"
               />
@@ -1254,7 +1244,7 @@ export default function App() {
       </main>
 
       {/* Clean Editorial Footer */}
-      <footer className="border-t border-[#EAE1D8] bg-white text-sm text-[#574B44]">
+      <footer className="border-t border-[#EFE3E3] bg-white text-sm text-[#593E43]">
         <div className="mx-auto max-w-[1200px] px-4 sm:px-6 py-10 sm:py-12 grid grid-cols-1 sm:grid-cols-3 lg:grid-cols-4 gap-8">
           <div className="sm:col-span-3 lg:col-span-1 space-y-2.5">
             <div className="inline-flex items-center gap-2.5">
@@ -1263,26 +1253,26 @@ export default function App() {
                 alt="Kcross india"
                 width={40}
                 height={40}
-                className="h-10 w-10 rounded-lg object-contain bg-white border border-[#EAE1D8] shrink-0"
+                className="h-10 w-10 rounded-lg object-contain bg-white border border-[#EFE3E3] shrink-0"
               />
-              <span className="font-display text-2xl font-semibold text-[#1C1613] block">
+              <span className="font-display text-2xl font-semibold text-[#241115] block">
                 kcross india store
               </span>
             </div>
-            <p className="text-xs text-[#6E6058] max-w-[32ch] leading-relaxed">
+            <p className="text-xs text-[#755A60] max-w-[32ch] leading-relaxed">
               Curated beauty, salon haircare, luxury fragrances &amp; in-store studio services
               across India.
             </p>
-            <p className="text-xs text-[#1C1613] font-medium pt-1">
+            <p className="text-xs text-[#241115] font-medium pt-1">
               <a
                 href="mailto:kcross.net@gmail.com"
-                className="hover:text-[#C2410C] transition-colors"
+                className="hover:text-[#B91C1C] transition-colors"
               >
                 kcross.net@gmail.com
               </a>
             </p>
             <div className="pt-1.5">
-              <p className="text-[11px] font-semibold uppercase tracking-wider text-[#6E6058] mb-2">
+              <p className="text-[11px] font-semibold uppercase tracking-wider text-[#755A60] mb-2">
                 Follow &amp; Connect
               </p>
               <SocialMediaLinks />
@@ -1291,7 +1281,7 @@ export default function App() {
           </div>
 
           <div>
-            <h3 className="font-sans text-xs font-semibold uppercase tracking-wider text-[#1C1613] mb-3">
+            <h3 className="font-sans text-xs font-semibold uppercase tracking-wider text-[#241115] mb-3">
               Departments
             </h3>
             <ul className="space-y-2 text-xs">
@@ -1300,7 +1290,7 @@ export default function App() {
                   <button
                     type="button"
                     onClick={() => navigateCategory(c.id, false)}
-                    className="hover:text-[#C2410C]"
+                    className="hover:text-[#B91C1C]"
                   >
                     {c.label}
                   </button>
@@ -1310,32 +1300,32 @@ export default function App() {
           </div>
 
           <div>
-            <h3 className="font-sans text-xs font-semibold uppercase tracking-wider text-[#1C1613] mb-3">
+            <h3 className="font-sans text-xs font-semibold uppercase tracking-wider text-[#241115] mb-3">
               Help &amp; Policies
             </h3>
             <ul className="space-y-2 text-xs">
               <li>
-                <button type="button" onClick={() => navigate('track-order')} className="hover:text-[#C2410C]">
+                <button type="button" onClick={() => navigate('track-order')} className="hover:text-[#B91C1C]">
                   Track Order
                 </button>
               </li>
               <li>
-                <button type="button" onClick={() => navigate('returns')} className="hover:text-[#C2410C]">
+                <button type="button" onClick={() => navigate('returns')} className="hover:text-[#B91C1C]">
                   Returns &amp; Cancellations
                 </button>
               </li>
               <li>
-                <button type="button" onClick={() => navigate('shipping')} className="hover:text-[#C2410C]">
+                <button type="button" onClick={() => navigate('shipping')} className="hover:text-[#B91C1C]">
                   Shipping Policy
                 </button>
               </li>
               <li>
-                <button type="button" onClick={() => navigate('faq')} className="hover:text-[#C2410C]">
+                <button type="button" onClick={() => navigate('faq')} className="hover:text-[#B91C1C]">
                   FAQs
                 </button>
               </li>
               <li>
-                <button type="button" onClick={() => navigate('contact')} className="hover:text-[#C2410C]">
+                <button type="button" onClick={() => navigate('contact')} className="hover:text-[#B91C1C]">
                   Contact Us / Help Centre
                 </button>
               </li>
@@ -1343,32 +1333,32 @@ export default function App() {
           </div>
 
           <div>
-            <h3 className="font-sans text-xs font-semibold uppercase tracking-wider text-[#1C1613] mb-3">
+            <h3 className="font-sans text-xs font-semibold uppercase tracking-wider text-[#241115] mb-3">
               Services &amp; Company
             </h3>
             <ul className="space-y-2 text-xs">
               <li>
-                <button type="button" onClick={() => navigate('login')} className="hover:text-[#C2410C]">
+                <button type="button" onClick={() => navigate('login')} className="hover:text-[#B91C1C]">
                   {authUser ? 'My Account' : 'Customer Login'}
                 </button>
               </li>
               <li>
-                <button type="button" onClick={() => navigate('services')} className="hover:text-[#C2410C]">
+                <button type="button" onClick={() => navigate('services')} className="hover:text-[#B91C1C]">
                   Find a Studio Store
                 </button>
               </li>
               <li>
-                <button type="button" onClick={() => navigate('gift-cards')} className="hover:text-[#C2410C]">
+                <button type="button" onClick={() => navigate('gift-cards')} className="hover:text-[#B91C1C]">
                   Gift Cards
                 </button>
               </li>
               <li>
-                <button type="button" onClick={() => navigate('our-story')} className="hover:text-[#C2410C]">
+                <button type="button" onClick={() => navigate('our-story')} className="hover:text-[#B91C1C]">
                   Our Story
                 </button>
               </li>
               <li>
-                <button type="button" onClick={() => navigate('ingredients')} className="hover:text-[#C2410C]">
+                <button type="button" onClick={() => navigate('ingredients')} className="hover:text-[#B91C1C]">
                   Ingredient Standards
                 </button>
               </li>
@@ -1376,7 +1366,7 @@ export default function App() {
           </div>
         </div>
 
-        <div className="border-t border-[#EAE1D8] px-4 sm:px-6 py-4 mx-auto max-w-[1200px] flex flex-wrap items-center justify-between gap-2 text-xs text-[#6E6058]">
+        <div className="border-t border-[#EFE3E3] px-4 sm:px-6 py-4 mx-auto max-w-[1200px] flex flex-wrap items-center justify-between gap-2 text-xs text-[#755A60]">
           <span>© 2026 kcross india store · kcrossindia.store. All rights reserved.</span>
           <span>100% Authentic · Direct Brand Sourcing · Pan-India Delivery</span>
         </div>
@@ -1426,7 +1416,7 @@ export default function App() {
         <div
           role="status"
           aria-live="polite"
-          className="fixed bottom-4 sm:bottom-5 left-1/2 -translate-x-1/2 z-50 max-w-[calc(100vw-2rem)] text-center rounded-lg bg-[#1C1613] px-4 py-2.5 text-xs font-medium text-white shadow-lg"
+          className="fixed bottom-4 sm:bottom-5 left-1/2 -translate-x-1/2 z-50 max-w-[calc(100vw-2rem)] text-center rounded-lg bg-[#3B0A14] border border-[#6E1626] px-4 py-2.5 text-xs font-medium text-white shadow-lg"
         >
           {toast}
         </div>

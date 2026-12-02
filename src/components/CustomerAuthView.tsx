@@ -291,8 +291,8 @@ export const CustomerAuthView: React.FC<CustomerAuthViewProps> = ({
   if (!authReady) {
     return (
       <section className="py-12 sm:py-16 max-w-4xl mx-auto">
-        <div className="rounded-2xl border border-[#EAE1D8] bg-white p-8 sm:p-12 text-center">
-          <p className="text-sm text-[#6E6058]">Checking customer session...</p>
+        <div className="rounded-2xl border border-[#EFE3E3] bg-white p-8 sm:p-12 text-center">
+          <p className="text-sm text-[#755A60]">Checking customer session...</p>
         </div>
       </section>
     );
@@ -301,23 +301,23 @@ export const CustomerAuthView: React.FC<CustomerAuthViewProps> = ({
   if (!authUser) {
     return (
       <section className="py-8 sm:py-12 space-y-8">
-        <div className="border-b border-[#EAE1D8] pb-5 sm:pb-6">
-          <p className="text-xs font-semibold uppercase tracking-wider text-[#C2410C]">
+        <div className="border-b border-[#EFE3E3] pb-5 sm:pb-6">
+          <p className="text-xs font-semibold uppercase tracking-wider text-[#B91C1C]">
             Customer Account
           </p>
-          <h1 className="mt-1 font-display text-3xl sm:text-4xl font-medium text-[#1C1613]">
+          <h1 className="mt-1 font-display text-3xl sm:text-4xl font-medium text-[#241115]">
             Login or Register
           </h1>
-          <p className="mt-1.5 text-sm text-[#6E6058] max-w-[62ch]">
+          <p className="mt-1.5 text-sm text-[#755A60] max-w-[62ch]">
             Sign in with your mobile phone number, use your Email ID, or continue with Google.
           </p>
         </div>
 
         <div className="grid grid-cols-1 lg:grid-cols-12 gap-6 sm:gap-8 items-stretch">
           {/* Left: Login / Register Card */}
-          <div className="lg:col-span-6 rounded-2xl border border-[#EAE1D8] bg-white p-6 sm:p-8 flex flex-col justify-between">
+          <div className="lg:col-span-6 rounded-2xl border border-[#EFE3E3] bg-white p-6 sm:p-8 flex flex-col justify-between">
             <div>
-              <span className="inline-flex items-center gap-1.5 text-xs font-semibold uppercase tracking-wider text-[#C2410C]">
+              <span className="inline-flex items-center gap-1.5 text-xs font-semibold uppercase tracking-wider text-[#B91C1C]">
                 <ShieldCheck className="h-4 w-4 shrink-0" aria-hidden="true" />
                 <span>Member Access</span>
               </span>
@@ -326,7 +326,7 @@ export const CustomerAuthView: React.FC<CustomerAuthViewProps> = ({
               <div
                 role="tablist"
                 aria-label="Sign-in method"
-                className="mt-4 grid grid-cols-2 gap-1.5 rounded-xl bg-[#F4ECE3] p-1"
+                className="mt-4 grid grid-cols-2 gap-1.5 rounded-xl bg-[#F7EAEC] p-1"
               >
                 <button
                   type="button"
@@ -335,8 +335,8 @@ export const CustomerAuthView: React.FC<CustomerAuthViewProps> = ({
                   onClick={() => switchAuthMethod('mobile')}
                   className={`inline-flex items-center justify-center gap-1.5 rounded-lg px-3 py-2.5 text-xs font-semibold transition-colors ${
                     authMethod === 'mobile'
-                      ? 'bg-white text-[#1C1613] shadow-sm'
-                      : 'text-[#574B44] hover:text-[#1C1613]'
+                      ? 'bg-white text-[#241115] shadow-sm'
+                      : 'text-[#593E43] hover:text-[#241115]'
                   }`}
                 >
                   <Phone className="h-3.5 w-3.5 shrink-0" aria-hidden="true" />
@@ -349,8 +349,8 @@ export const CustomerAuthView: React.FC<CustomerAuthViewProps> = ({
                   onClick={() => switchAuthMethod('email')}
                   className={`inline-flex items-center justify-center gap-1.5 rounded-lg px-3 py-2.5 text-xs font-semibold transition-colors ${
                     authMethod === 'email'
-                      ? 'bg-white text-[#1C1613] shadow-sm'
-                      : 'text-[#574B44] hover:text-[#1C1613]'
+                      ? 'bg-white text-[#241115] shadow-sm'
+                      : 'text-[#593E43] hover:text-[#241115]'
                   }`}
                 >
                   <Mail className="h-3.5 w-3.5 shrink-0" aria-hidden="true" />
@@ -361,7 +361,7 @@ export const CustomerAuthView: React.FC<CustomerAuthViewProps> = ({
               {requireLoginForOrder && (
                 <div
                   role="status"
-                  className="mt-4 rounded-xl border border-[#F3D8C7] bg-[#FFF8F3] p-3.5 text-xs text-[#7C2D12]"
+                  className="mt-4 rounded-xl border border-[#F2C6C6] bg-[#FDF2F4] p-3.5 text-xs text-[#7F1D1D]"
                 >
                   Please sign in to place your order. Your shopping bag items are saved and will open for checkout right after you sign in.
                 </div>
@@ -384,11 +384,11 @@ export const CustomerAuthView: React.FC<CustomerAuthViewProps> = ({
                       <div>
                         <label
                           htmlFor="auth-mobile"
-                          className="block text-xs font-semibold text-[#1C1613] mb-1.5"
+                          className="block text-xs font-semibold text-[#241115] mb-1.5"
                         >
                           Enter Mobile Phone Number
                         </label>
-                        <div className="flex items-stretch rounded-lg border border-[#EAE1D8] bg-[#FCF9F5] focus-within:border-[#C2410C]">
+                        <div className="flex items-stretch rounded-lg border border-[#EFE3E3] bg-[#FDFBF9] focus-within:border-[#B91C1C]">
                           <label htmlFor="auth-country-code" className="sr-only">
                             Country code
                           </label>
@@ -399,7 +399,7 @@ export const CustomerAuthView: React.FC<CustomerAuthViewProps> = ({
                               setCountryDialCode(e.target.value);
                               setMobileFieldError(null);
                             }}
-                            className="rounded-l-lg border-r border-[#EAE1D8] bg-[#F6EFE7] px-2.5 py-2.5 text-xs font-semibold text-[#1C1613] focus:outline-none"
+                            className="rounded-l-lg border-r border-[#EFE3E3] bg-[#F7EAEC] px-2.5 py-2.5 text-xs font-semibold text-[#241115] focus:outline-none"
                           >
                             {COUNTRY_CODES.map((c) => (
                               <option key={c.code} value={c.code}>
@@ -420,13 +420,13 @@ export const CustomerAuthView: React.FC<CustomerAuthViewProps> = ({
                             placeholder={
                               countryDialCode === '+91' ? '10-digit mobile number' : 'Mobile number'
                             }
-                            className="w-full rounded-r-lg bg-transparent px-3 py-2.5 text-sm font-mono-num text-[#1C1613] placeholder:text-[#8A7B72] focus:outline-none"
+                            className="w-full rounded-r-lg bg-transparent px-3 py-2.5 text-sm font-mono-num text-[#241115] placeholder:text-[#8E7379] focus:outline-none"
                           />
                         </div>
                         {mobileFieldError ? (
                           <p className="mt-1.5 text-xs text-[#B91C1C]">{mobileFieldError}</p>
                         ) : (
-                          <p className="mt-1.5 text-[11px] text-[#6E6058]">
+                          <p className="mt-1.5 text-[11px] text-[#755A60]">
                             We&apos;ll send a 6-digit SMS verification code to sign in with your
                             mobile phone.
                           </p>
@@ -437,7 +437,7 @@ export const CustomerAuthView: React.FC<CustomerAuthViewProps> = ({
                         id="sign-in-button"
                         type="submit"
                         disabled={isSigningIn}
-                        className="w-full rounded-lg bg-[#C2410C] px-5 py-3 text-sm font-semibold text-white transition-colors hover:bg-[#9A3412] disabled:opacity-60"
+                        className="w-full rounded-lg bg-[#B91C1C] px-5 py-3 text-sm font-semibold text-white transition-colors hover:bg-[#991B1B] disabled:opacity-60"
                       >
                         {isSigningIn ? 'Sending Code...' : 'Sign In with Mobile Phone'}
                       </button>
@@ -447,7 +447,7 @@ export const CustomerAuthView: React.FC<CustomerAuthViewProps> = ({
                       <div className="rounded-xl border border-[#C6DFCB] bg-[#F3FAF5] px-3.5 py-2.5 flex items-center justify-between gap-2 text-xs text-[#1E462A]">
                         <div>
                           <span>SMS code sent to </span>
-                          <span className="font-mono-num font-bold text-[#1C1613]">
+                          <span className="font-mono-num font-bold text-[#241115]">
                             {pendingPhoneLabel}
                           </span>
                         </div>
@@ -458,7 +458,7 @@ export const CustomerAuthView: React.FC<CustomerAuthViewProps> = ({
                             setMobileFieldError(null);
                             onResetPhoneOtp();
                           }}
-                          className="font-semibold text-[#C2410C] hover:underline"
+                          className="font-semibold text-[#B91C1C] hover:underline"
                         >
                           Change
                         </button>
@@ -467,7 +467,7 @@ export const CustomerAuthView: React.FC<CustomerAuthViewProps> = ({
                       <div>
                         <label
                           htmlFor="auth-otp"
-                          className="block text-xs font-semibold text-[#1C1613] mb-1.5"
+                          className="block text-xs font-semibold text-[#241115] mb-1.5"
                         >
                           6-Digit SMS Verification Code
                         </label>
@@ -484,7 +484,7 @@ export const CustomerAuthView: React.FC<CustomerAuthViewProps> = ({
                             setMobileFieldError(null);
                           }}
                           placeholder="••••••"
-                          className="w-full rounded-lg border border-[#EAE1D8] bg-[#FCF9F5] px-3 py-2.5 text-base tracking-[0.35em] font-mono-num text-[#1C1613] focus:border-[#C2410C] focus:outline-none"
+                          className="w-full rounded-lg border border-[#EFE3E3] bg-[#FDFBF9] px-3 py-2.5 text-base tracking-[0.35em] font-mono-num text-[#241115] focus:border-[#B91C1C] focus:outline-none"
                         />
                         {mobileFieldError && (
                           <p className="mt-1 text-xs text-[#B91C1C]">{mobileFieldError}</p>
@@ -494,10 +494,10 @@ export const CustomerAuthView: React.FC<CustomerAuthViewProps> = ({
                       <div>
                         <label
                           htmlFor="auth-otp-name"
-                          className="block text-xs font-semibold text-[#1C1613] mb-1.5"
+                          className="block text-xs font-semibold text-[#241115] mb-1.5"
                         >
                           Your Name{' '}
-                          <span className="font-normal text-[#6E6058]">
+                          <span className="font-normal text-[#755A60]">
                             (optional for new accounts)
                           </span>
                         </label>
@@ -508,7 +508,7 @@ export const CustomerAuthView: React.FC<CustomerAuthViewProps> = ({
                           value={otpNameInput}
                           onChange={(e) => setOtpNameInput(e.target.value)}
                           placeholder="Aarav Sharma"
-                          className="w-full rounded-lg border border-[#EAE1D8] bg-[#FCF9F5] px-3 py-2.5 text-sm text-[#1C1613] focus:border-[#C2410C] focus:outline-none"
+                          className="w-full rounded-lg border border-[#EFE3E3] bg-[#FDFBF9] px-3 py-2.5 text-sm text-[#241115] focus:border-[#B91C1C] focus:outline-none"
                         />
                       </div>
 
@@ -516,7 +516,7 @@ export const CustomerAuthView: React.FC<CustomerAuthViewProps> = ({
                         <button
                           type="submit"
                           disabled={isSigningIn}
-                          className="flex-1 rounded-lg bg-[#C2410C] px-5 py-3 text-sm font-semibold text-white transition-colors hover:bg-[#9A3412] disabled:opacity-60"
+                          className="flex-1 rounded-lg bg-[#B91C1C] px-5 py-3 text-sm font-semibold text-white transition-colors hover:bg-[#991B1B] disabled:opacity-60"
                         >
                           {isSigningIn ? 'Verifying...' : 'Verify & Sign In'}
                         </button>
@@ -533,7 +533,7 @@ export const CustomerAuthView: React.FC<CustomerAuthViewProps> = ({
                               setResendCooldown(30);
                             }
                           }}
-                          className="rounded-lg border border-[#D8CEC4] bg-white px-4 py-3 text-xs font-semibold text-[#1C1613] hover:border-[#1C1613] disabled:opacity-60 tabular-nums"
+                          className="rounded-lg border border-[#EFE3E3] bg-white px-4 py-3 text-xs font-semibold text-[#241115] hover:border-[#241115] disabled:opacity-60 tabular-nums"
                         >
                           {resendCooldown > 0 ? `Resend in ${resendCooldown}s` : 'Resend Code'}
                         </button>
@@ -547,9 +547,9 @@ export const CustomerAuthView: React.FC<CustomerAuthViewProps> = ({
               {/* Tab 2: Email ID Sign In / Register */}
               {authMethod === 'email' && (
                 <div className="mt-5 space-y-4">
-                  <div className="flex items-center justify-between border-b border-[#F3ECE4] pb-2.5">
-                    <span className="inline-flex items-center gap-1.5 text-xs font-semibold text-[#1C1613]">
-                      <Mail className="h-3.5 w-3.5 text-[#C2410C]" aria-hidden="true" />
+                  <div className="flex items-center justify-between border-b border-[#F7EAEC] pb-2.5">
+                    <span className="inline-flex items-center gap-1.5 text-xs font-semibold text-[#241115]">
+                      <Mail className="h-3.5 w-3.5 text-[#B91C1C]" aria-hidden="true" />
                       <span>
                         {emailMode === 'signin'
                           ? 'Sign in with Email ID'
@@ -559,7 +559,7 @@ export const CustomerAuthView: React.FC<CustomerAuthViewProps> = ({
                     <button
                       type="button"
                       onClick={() => switchEmailMode(emailMode === 'signin' ? 'register' : 'signin')}
-                      className="text-xs font-semibold text-[#C2410C] hover:underline"
+                      className="text-xs font-semibold text-[#B91C1C] hover:underline"
                     >
                       {emailMode === 'signin' ? 'Create Account' : 'Existing user? Sign In'}
                     </button>
@@ -579,7 +579,7 @@ export const CustomerAuthView: React.FC<CustomerAuthViewProps> = ({
                       <div>
                         <label
                           htmlFor="auth-email-name"
-                          className="block text-xs font-semibold text-[#1C1613] mb-1"
+                          className="block text-xs font-semibold text-[#241115] mb-1"
                         >
                           Full Name
                         </label>
@@ -590,7 +590,7 @@ export const CustomerAuthView: React.FC<CustomerAuthViewProps> = ({
                           value={emailFullName}
                           onChange={(e) => setEmailFullName(e.target.value)}
                           placeholder="Your full name"
-                          className="w-full rounded-lg border border-[#EAE1D8] bg-[#FCF9F5] px-3 py-2.5 text-sm text-[#1C1613] focus:border-[#C2410C] focus:outline-none"
+                          className="w-full rounded-lg border border-[#EFE3E3] bg-[#FDFBF9] px-3 py-2.5 text-sm text-[#241115] focus:border-[#B91C1C] focus:outline-none"
                         />
                         {emailErrors.fullName && (
                           <p className="mt-1 text-xs text-[#B91C1C]">{emailErrors.fullName}</p>
@@ -601,7 +601,7 @@ export const CustomerAuthView: React.FC<CustomerAuthViewProps> = ({
                     <div>
                       <label
                         htmlFor="auth-email"
-                        className="block text-xs font-semibold text-[#1C1613] mb-1"
+                        className="block text-xs font-semibold text-[#241115] mb-1"
                       >
                         Email ID
                       </label>
@@ -612,7 +612,7 @@ export const CustomerAuthView: React.FC<CustomerAuthViewProps> = ({
                         value={emailInput}
                         onChange={(e) => setEmailInput(e.target.value)}
                         placeholder="you@example.com"
-                        className="w-full rounded-lg border border-[#EAE1D8] bg-[#FCF9F5] px-3 py-2.5 text-sm text-[#1C1613] focus:border-[#C2410C] focus:outline-none"
+                        className="w-full rounded-lg border border-[#EFE3E3] bg-[#FDFBF9] px-3 py-2.5 text-sm text-[#241115] focus:border-[#B91C1C] focus:outline-none"
                       />
                       {emailErrors.email && (
                         <p className="mt-1 text-xs text-[#B91C1C]">{emailErrors.email}</p>
@@ -623,7 +623,7 @@ export const CustomerAuthView: React.FC<CustomerAuthViewProps> = ({
                       <div className="flex items-center justify-between mb-1">
                         <label
                           htmlFor="auth-password"
-                          className="block text-xs font-semibold text-[#1C1613]"
+                          className="block text-xs font-semibold text-[#241115]"
                         >
                           Password
                         </label>
@@ -632,7 +632,7 @@ export const CustomerAuthView: React.FC<CustomerAuthViewProps> = ({
                             type="button"
                             onClick={handleForgotPassword}
                             disabled={isSigningIn}
-                            className="text-[11px] font-semibold text-[#C2410C] hover:underline disabled:opacity-60"
+                            className="text-[11px] font-semibold text-[#B91C1C] hover:underline disabled:opacity-60"
                           >
                             Forgot password?
                           </button>
@@ -648,13 +648,13 @@ export const CustomerAuthView: React.FC<CustomerAuthViewProps> = ({
                           value={passwordInput}
                           onChange={(e) => setPasswordInput(e.target.value)}
                           placeholder="Minimum 6 characters"
-                          className="w-full rounded-lg border border-[#EAE1D8] bg-[#FCF9F5] pl-3 pr-10 py-2.5 text-sm text-[#1C1613] focus:border-[#C2410C] focus:outline-none"
+                          className="w-full rounded-lg border border-[#EFE3E3] bg-[#FDFBF9] pl-3 pr-10 py-2.5 text-sm text-[#241115] focus:border-[#B91C1C] focus:outline-none"
                         />
                         <button
                           type="button"
                           onClick={() => setShowPassword((v) => !v)}
                           aria-label={showPassword ? 'Hide password' : 'Show password'}
-                          className="absolute right-2.5 top-1/2 -translate-y-1/2 p-1 text-[#6E6058] hover:text-[#1C1613]"
+                          className="absolute right-2.5 top-1/2 -translate-y-1/2 p-1 text-[#755A60] hover:text-[#241115]"
                         >
                           {showPassword ? (
                             <EyeOff className="h-4 w-4" aria-hidden="true" />
@@ -671,7 +671,7 @@ export const CustomerAuthView: React.FC<CustomerAuthViewProps> = ({
                     <button
                       type="submit"
                       disabled={isSigningIn}
-                      className="w-full rounded-lg bg-[#C2410C] px-5 py-3 text-sm font-semibold text-white transition-colors hover:bg-[#9A3412] disabled:opacity-60"
+                      className="w-full rounded-lg bg-[#B91C1C] px-5 py-3 text-sm font-semibold text-white transition-colors hover:bg-[#991B1B] disabled:opacity-60"
                     >
                       {isSigningIn
                         ? emailMode === 'signin'
@@ -688,11 +688,11 @@ export const CustomerAuthView: React.FC<CustomerAuthViewProps> = ({
               {/* Divider + Social Sign-In (Google) */}
               <div className="mt-6">
                 <div className="relative flex items-center py-2">
-                  <div className="flex-grow border-t border-[#EAE1D8]" />
-                  <span className="mx-3 text-[11px] font-medium uppercase tracking-wider text-[#8A7B72]">
+                  <div className="flex-grow border-t border-[#EFE3E3]" />
+                  <span className="mx-3 text-[11px] font-medium uppercase tracking-wider text-[#8E7379]">
                     or continue with
                   </span>
-                  <div className="flex-grow border-t border-[#EAE1D8]" />
+                  <div className="flex-grow border-t border-[#EFE3E3]" />
                 </div>
 
                 <div className="mt-2">
@@ -700,7 +700,7 @@ export const CustomerAuthView: React.FC<CustomerAuthViewProps> = ({
                     type="button"
                     onClick={onSignInWithGoogle}
                     disabled={isSigningIn}
-                    className="w-full inline-flex items-center justify-center gap-3 rounded-lg border border-[#D8CEC4] bg-white px-5 py-2.5 text-sm font-semibold text-[#1C1613] transition-colors hover:border-[#1C1613] hover:bg-[#FCF9F5] disabled:opacity-60"
+                    className="w-full inline-flex items-center justify-center gap-3 rounded-lg border border-[#EFE3E3] bg-white px-5 py-2.5 text-sm font-semibold text-[#241115] transition-colors hover:border-[#241115] hover:bg-[#FDFBF9] disabled:opacity-60"
                   >
                     <svg className="h-4 w-4 shrink-0" viewBox="0 0 24 24" aria-hidden="true">
                       <path
@@ -714,15 +714,15 @@ export const CustomerAuthView: React.FC<CustomerAuthViewProps> = ({
               </div>
             </div>
 
-            <div className="mt-7 pt-5 border-t border-[#F3ECE4] space-y-3">
-              <p className="text-xs text-[#6E6058]">
+            <div className="mt-7 pt-5 border-t border-[#F7EAEC] space-y-3">
+              <p className="text-xs text-[#755A60]">
                 Browsing the store is open to everyone — customer login is required before placing any order.
               </p>
               <div className="flex flex-wrap items-center gap-4 text-xs font-semibold">
                 <button
                   type="button"
                   onClick={() => onNavigateView('track-order')}
-                  className="inline-flex items-center gap-1 text-[#C2410C] hover:underline"
+                  className="inline-flex items-center gap-1 text-[#B91C1C] hover:underline"
                 >
                   <span>Track Order</span>
                   <ArrowRight className="h-3.5 w-3.5" aria-hidden="true" />
@@ -730,7 +730,7 @@ export const CustomerAuthView: React.FC<CustomerAuthViewProps> = ({
                 <button
                   type="button"
                   onClick={() => onNavigateView('catalog')}
-                  className="inline-flex items-center gap-1 text-[#1C1613] hover:text-[#C2410C]"
+                  className="inline-flex items-center gap-1 text-[#241115] hover:text-[#B91C1C]"
                 >
                   <span>Browse Catalog</span>
                   <ArrowRight className="h-3.5 w-3.5" aria-hidden="true" />
@@ -741,9 +741,9 @@ export const CustomerAuthView: React.FC<CustomerAuthViewProps> = ({
           </div>
 
           {/* Right: Editorial Member Benefits */}
-          <div className="lg:col-span-6 rounded-2xl bg-[#1C1613] text-[#FCF9F5] p-6 sm:p-8 flex flex-col justify-between">
+          <div className="lg:col-span-6 rounded-2xl bg-[#3B0A14] text-[#FDFBF9] p-6 sm:p-8 flex flex-col justify-between">
             <div>
-              <div className="flex items-center gap-2 text-xs font-semibold uppercase tracking-wider text-[#FDBA74]">
+              <div className="flex items-center gap-2 text-xs font-semibold uppercase tracking-wider text-[#F4D59A]">
                 <Sparkles className="h-4 w-4 shrink-0" aria-hidden="true" />
                 <span>Inside Your Member Profile</span>
               </div>
@@ -753,12 +753,12 @@ export const CustomerAuthView: React.FC<CustomerAuthViewProps> = ({
 
               <div className="mt-6 space-y-5">
                 <div className="border-t border-white/15 pt-4 flex items-start gap-3">
-                  <Heart className="h-4 w-4 text-[#FDBA74] shrink-0 mt-0.5" aria-hidden="true" />
+                  <Heart className="h-4 w-4 text-[#F4D59A] shrink-0 mt-0.5" aria-hidden="true" />
                   <div>
                     <h3 className="font-sans text-sm font-semibold text-white">
                       Synced Beauty Wishlist
                     </h3>
-                    <p className="mt-0.5 text-xs text-[#DDD3CC] leading-relaxed">
+                    <p className="mt-0.5 text-xs text-[#EAD7DB] leading-relaxed">
                       Save cleansers, serums, salon haircare, and fragrances across your phone,
                       tablet, and computer.
                     </p>
@@ -766,12 +766,12 @@ export const CustomerAuthView: React.FC<CustomerAuthViewProps> = ({
                 </div>
 
                 <div className="border-t border-white/15 pt-4 flex items-start gap-3">
-                  <Package className="h-4 w-4 text-[#FDBA74] shrink-0 mt-0.5" aria-hidden="true" />
+                  <Package className="h-4 w-4 text-[#F4D59A] shrink-0 mt-0.5" aria-hidden="true" />
                   <div>
                     <h3 className="font-sans text-sm font-semibold text-white">
                       Order History &amp; Express Delivery Details
                     </h3>
-                    <p className="mt-0.5 text-xs text-[#DDD3CC] leading-relaxed">
+                    <p className="mt-0.5 text-xs text-[#EAD7DB] leading-relaxed">
                       Store your default street address, city, and PIN code for one-tap checkout
                       prefill and instant order lookup.
                     </p>
@@ -779,12 +779,12 @@ export const CustomerAuthView: React.FC<CustomerAuthViewProps> = ({
                 </div>
 
                 <div className="border-t border-white/15 pt-4 flex items-start gap-3">
-                  <Calendar className="h-4 w-4 text-[#FDBA74] shrink-0 mt-0.5" aria-hidden="true" />
+                  <Calendar className="h-4 w-4 text-[#F4D59A] shrink-0 mt-0.5" aria-hidden="true" />
                   <div>
                     <h3 className="font-sans text-sm font-semibold text-white">
                       Studio Consultations
                     </h3>
-                    <p className="mt-0.5 text-xs text-[#DDD3CC] leading-relaxed">
+                    <p className="mt-0.5 text-xs text-[#EAD7DB] leading-relaxed">
                       Keep all Bandra West, Lower Parel, Khan Market, Indiranagar &amp; Jubilee
                       Hills appointments organized in one place.
                     </p>
@@ -793,7 +793,7 @@ export const CustomerAuthView: React.FC<CustomerAuthViewProps> = ({
               </div>
             </div>
 
-            <p className="mt-6 pt-4 border-t border-white/15 text-xs text-[#DDD3CC]">
+            <p className="mt-6 pt-4 border-t border-white/15 text-xs text-[#EAD7DB]">
               Sign in with Mobile Phone, Email ID, or Google · Protected by private owner-only
               account storage.
             </p>
@@ -820,28 +820,28 @@ export const CustomerAuthView: React.FC<CustomerAuthViewProps> = ({
     <section className="py-8 sm:py-10 space-y-8">
 
       {/* Header + Sign Out */}
-      <div className="flex flex-wrap items-center justify-between gap-4 border-b border-[#EAE1D8] pb-6">
+      <div className="flex flex-wrap items-center justify-between gap-4 border-b border-[#EFE3E3] pb-6">
         <div className="flex items-center gap-4 min-w-0">
           {authUser.photoURL ? (
             <img
               src={authUser.photoURL}
               alt={profile?.displayName || authUser.displayName || 'Customer avatar'}
               referrerPolicy="no-referrer"
-              className="h-14 w-14 rounded-xl object-cover border border-[#EAE1D8] shrink-0"
+              className="h-14 w-14 rounded-xl object-cover border border-[#EFE3E3] shrink-0"
             />
           ) : (
-            <div className="h-14 w-14 rounded-xl bg-[#1C1613] text-white flex items-center justify-center font-display text-xl font-medium shrink-0">
+            <div className="h-14 w-14 rounded-xl bg-[#3B0A14] text-white flex items-center justify-center font-display text-xl font-medium shrink-0">
               {initials}
             </div>
           )}
           <div className="min-w-0">
-            <p className="text-xs font-semibold uppercase tracking-wider text-[#C2410C]">
+            <p className="text-xs font-semibold uppercase tracking-wider text-[#B91C1C]">
               Customer Account
             </p>
-            <h1 className="mt-0.5 font-display text-2xl sm:text-3xl font-medium text-[#1C1613] truncate">
+            <h1 className="mt-0.5 font-display text-2xl sm:text-3xl font-medium text-[#241115] truncate">
               {profile?.displayName || authUser.displayName || 'kcross india store Customer'}
             </h1>
-            <p className="text-xs sm:text-sm text-[#6E6058] truncate">{primaryIdentifier}</p>
+            <p className="text-xs sm:text-sm text-[#755A60] truncate">{primaryIdentifier}</p>
           </div>
         </div>
 
@@ -850,7 +850,7 @@ export const CustomerAuthView: React.FC<CustomerAuthViewProps> = ({
           <button
             type="button"
             onClick={onSignOut}
-            className="inline-flex items-center gap-2 rounded-lg border border-[#D8CEC4] bg-white px-4 py-2.5 text-xs font-semibold text-[#1C1613] transition-colors hover:border-[#1C1613]"
+            className="inline-flex items-center gap-2 rounded-lg border border-[#EFE3E3] bg-white px-4 py-2.5 text-xs font-semibold text-[#241115] transition-colors hover:border-[#241115]"
           >
             <LogOut className="h-3.5 w-3.5" aria-hidden="true" />
             <span>Sign Out</span>
@@ -860,52 +860,52 @@ export const CustomerAuthView: React.FC<CustomerAuthViewProps> = ({
 
       {/* Quick Account Stats */}
       <div className="grid grid-cols-1 sm:grid-cols-3 gap-4">
-        <div className="rounded-xl border border-[#EAE1D8] bg-white p-4 sm:p-5 flex items-center justify-between">
+        <div className="rounded-xl border border-[#EFE3E3] bg-white p-4 sm:p-5 flex items-center justify-between">
           <div>
-            <span className="text-xs text-[#6E6058]">Synced Orders</span>
-            <p className="mt-1 font-display text-2xl font-medium text-[#1C1613] tabular-nums">
+            <span className="text-xs text-[#755A60]">Synced Orders</span>
+            <p className="mt-1 font-display text-2xl font-medium text-[#241115] tabular-nums">
               {orders.length}
             </p>
           </div>
-          <Package className="h-5 w-5 text-[#C2410C]" aria-hidden="true" />
+          <Package className="h-5 w-5 text-[#B91C1C]" aria-hidden="true" />
         </div>
 
-        <div className="rounded-xl border border-[#EAE1D8] bg-white p-4 sm:p-5 flex items-center justify-between">
+        <div className="rounded-xl border border-[#EFE3E3] bg-white p-4 sm:p-5 flex items-center justify-between">
           <div>
-            <span className="text-xs text-[#6E6058]">Studio Appointments</span>
-            <p className="mt-1 font-display text-2xl font-medium text-[#1C1613] tabular-nums">
+            <span className="text-xs text-[#755A60]">Studio Appointments</span>
+            <p className="mt-1 font-display text-2xl font-medium text-[#241115] tabular-nums">
               {bookings.length}
             </p>
           </div>
-          <Calendar className="h-5 w-5 text-[#C2410C]" aria-hidden="true" />
+          <Calendar className="h-5 w-5 text-[#B91C1C]" aria-hidden="true" />
         </div>
 
         <button
           type="button"
           onClick={() => onNavigateView('wishlist')}
-          className="rounded-xl border border-[#EAE1D8] bg-white p-4 sm:p-5 flex items-center justify-between text-left transition-colors hover:border-[#C2410C]"
+          className="rounded-xl border border-[#EFE3E3] bg-white p-4 sm:p-5 flex items-center justify-between text-left transition-colors hover:border-[#B91C1C]"
         >
           <div>
-            <span className="text-xs text-[#6E6058]">Saved Wishlist</span>
-            <p className="mt-1 font-display text-2xl font-medium text-[#1C1613] tabular-nums">
+            <span className="text-xs text-[#755A60]">Saved Wishlist</span>
+            <p className="mt-1 font-display text-2xl font-medium text-[#241115] tabular-nums">
               {wishlistCount} items
             </p>
           </div>
-          <Heart className="h-5 w-5 text-[#C2410C]" aria-hidden="true" />
+          <Heart className="h-5 w-5 text-[#B91C1C]" aria-hidden="true" />
         </button>
       </div>
 
       <div className="grid grid-cols-1 lg:grid-cols-12 gap-6 sm:gap-8 items-start">
         {/* Saved Delivery Address Form */}
-        <div className="lg:col-span-5 rounded-2xl border border-[#EAE1D8] bg-white p-5 sm:p-6">
-          <div className="flex items-center gap-2 text-xs font-semibold uppercase tracking-wider text-[#C2410C]">
+        <div className="lg:col-span-5 rounded-2xl border border-[#EFE3E3] bg-white p-5 sm:p-6">
+          <div className="flex items-center gap-2 text-xs font-semibold uppercase tracking-wider text-[#B91C1C]">
             <MapPin className="h-4 w-4 shrink-0" aria-hidden="true" />
             <span>Express Checkout Profile</span>
           </div>
-          <h2 className="mt-1 font-display text-2xl font-medium text-[#1C1613]">
+          <h2 className="mt-1 font-display text-2xl font-medium text-[#241115]">
             Delivery Details
           </h2>
-          <p className="mt-1 text-xs text-[#6E6058]">
+          <p className="mt-1 text-xs text-[#755A60]">
             Used to prefill shipping details at checkout. Stored privately to your account.
           </p>
 
@@ -934,7 +934,7 @@ export const CustomerAuthView: React.FC<CustomerAuthViewProps> = ({
 
           <form onSubmit={handleProfileSubmit} noValidate className="mt-5 space-y-4">
             <div>
-              <label htmlFor="prof-name" className="block text-xs font-semibold text-[#1C1613] mb-1">
+              <label htmlFor="prof-name" className="block text-xs font-semibold text-[#241115] mb-1">
                 Full Name
               </label>
               <input
@@ -943,7 +943,7 @@ export const CustomerAuthView: React.FC<CustomerAuthViewProps> = ({
                 value={displayName}
                 onChange={(e) => setDisplayName(e.target.value)}
                 placeholder="Your full name"
-                className="w-full rounded-lg border border-[#EAE1D8] bg-[#FCF9F5] px-3 py-2.5 text-sm text-[#1C1613] focus:border-[#C2410C] focus:outline-none"
+                className="w-full rounded-lg border border-[#EFE3E3] bg-[#FDFBF9] px-3 py-2.5 text-sm text-[#241115] focus:border-[#B91C1C] focus:outline-none"
               />
               {formErrors.displayName && (
                 <p className="mt-1 text-xs text-[#B91C1C]">{formErrors.displayName}</p>
@@ -952,7 +952,7 @@ export const CustomerAuthView: React.FC<CustomerAuthViewProps> = ({
 
             <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
               <div>
-                <label htmlFor="prof-email" className="block text-xs font-semibold text-[#1C1613] mb-1">
+                <label htmlFor="prof-email" className="block text-xs font-semibold text-[#241115] mb-1">
                   Email ID
                 </label>
                 <input
@@ -961,7 +961,7 @@ export const CustomerAuthView: React.FC<CustomerAuthViewProps> = ({
                   value={profileEmail}
                   onChange={(e) => setProfileEmail(e.target.value)}
                   placeholder="you@example.com"
-                  className="w-full rounded-lg border border-[#EAE1D8] bg-[#FCF9F5] px-3 py-2.5 text-sm text-[#1C1613] focus:border-[#C2410C] focus:outline-none"
+                  className="w-full rounded-lg border border-[#EFE3E3] bg-[#FDFBF9] px-3 py-2.5 text-sm text-[#241115] focus:border-[#B91C1C] focus:outline-none"
                 />
                 {formErrors.email && (
                   <p className="mt-1 text-xs text-[#B91C1C]">{formErrors.email}</p>
@@ -969,7 +969,7 @@ export const CustomerAuthView: React.FC<CustomerAuthViewProps> = ({
               </div>
 
               <div>
-                <label htmlFor="prof-phone" className="block text-xs font-semibold text-[#1C1613] mb-1">
+                <label htmlFor="prof-phone" className="block text-xs font-semibold text-[#241115] mb-1">
                   Mobile Phone
                 </label>
                 <input
@@ -978,7 +978,7 @@ export const CustomerAuthView: React.FC<CustomerAuthViewProps> = ({
                   value={profilePhone}
                   onChange={(e) => setProfilePhone(e.target.value)}
                   placeholder="Enter mobile number with country code"
-                  className="w-full rounded-lg border border-[#EAE1D8] bg-[#FCF9F5] px-3 py-2.5 text-sm font-mono-num text-[#1C1613] focus:border-[#C2410C] focus:outline-none"
+                  className="w-full rounded-lg border border-[#EFE3E3] bg-[#FDFBF9] px-3 py-2.5 text-sm font-mono-num text-[#241115] focus:border-[#B91C1C] focus:outline-none"
                 />
                 {formErrors.phoneNumber && (
                   <p className="mt-1 text-xs text-[#B91C1C]">{formErrors.phoneNumber}</p>
@@ -987,7 +987,7 @@ export const CustomerAuthView: React.FC<CustomerAuthViewProps> = ({
             </div>
 
             <div>
-              <label htmlFor="prof-address" className="block text-xs font-semibold text-[#1C1613] mb-1">
+              <label htmlFor="prof-address" className="block text-xs font-semibold text-[#241115] mb-1">
                 Default Street Address
               </label>
               <textarea
@@ -996,7 +996,7 @@ export const CustomerAuthView: React.FC<CustomerAuthViewProps> = ({
                 value={defaultAddress}
                 onChange={(e) => setDefaultAddress(e.target.value)}
                 placeholder="Flat / House No., Building, Street"
-                className="w-full rounded-lg border border-[#EAE1D8] bg-[#FCF9F5] px-3 py-2 text-sm text-[#1C1613] focus:border-[#C2410C] focus:outline-none"
+                className="w-full rounded-lg border border-[#EFE3E3] bg-[#FDFBF9] px-3 py-2 text-sm text-[#241115] focus:border-[#B91C1C] focus:outline-none"
               />
               {formErrors.defaultAddress && (
                 <p className="mt-1 text-xs text-[#B91C1C]">{formErrors.defaultAddress}</p>
@@ -1005,7 +1005,7 @@ export const CustomerAuthView: React.FC<CustomerAuthViewProps> = ({
 
             <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
               <div>
-                <label htmlFor="prof-city" className="block text-xs font-semibold text-[#1C1613] mb-1">
+                <label htmlFor="prof-city" className="block text-xs font-semibold text-[#241115] mb-1">
                   City
                 </label>
                 <input
@@ -1014,7 +1014,7 @@ export const CustomerAuthView: React.FC<CustomerAuthViewProps> = ({
                   value={defaultCity}
                   onChange={(e) => setDefaultCity(e.target.value)}
                   placeholder="Mumbai"
-                  className="w-full rounded-lg border border-[#EAE1D8] bg-[#FCF9F5] px-3 py-2.5 text-sm text-[#1C1613] focus:border-[#C2410C] focus:outline-none"
+                  className="w-full rounded-lg border border-[#EFE3E3] bg-[#FDFBF9] px-3 py-2.5 text-sm text-[#241115] focus:border-[#B91C1C] focus:outline-none"
                 />
                 {formErrors.defaultCity && (
                   <p className="mt-1 text-xs text-[#B91C1C]">{formErrors.defaultCity}</p>
@@ -1022,7 +1022,7 @@ export const CustomerAuthView: React.FC<CustomerAuthViewProps> = ({
               </div>
 
               <div>
-                <label htmlFor="prof-pin" className="block text-xs font-semibold text-[#1C1613] mb-1">
+                <label htmlFor="prof-pin" className="block text-xs font-semibold text-[#241115] mb-1">
                   PIN Code
                 </label>
                 <input
@@ -1031,7 +1031,7 @@ export const CustomerAuthView: React.FC<CustomerAuthViewProps> = ({
                   value={defaultPinCode}
                   onChange={(e) => setDefaultPinCode(e.target.value)}
                   placeholder="400050"
-                  className="w-full rounded-lg border border-[#EAE1D8] bg-[#FCF9F5] px-3 py-2.5 text-sm font-mono-num text-[#1C1613] focus:border-[#C2410C] focus:outline-none"
+                  className="w-full rounded-lg border border-[#EFE3E3] bg-[#FDFBF9] px-3 py-2.5 text-sm font-mono-num text-[#241115] focus:border-[#B91C1C] focus:outline-none"
                 />
                 {formErrors.defaultPinCode && (
                   <p className="mt-1 text-xs text-[#B91C1C]">{formErrors.defaultPinCode}</p>
@@ -1042,7 +1042,7 @@ export const CustomerAuthView: React.FC<CustomerAuthViewProps> = ({
             <button
               type="submit"
               disabled={isSaving}
-              className="w-full rounded-lg bg-[#C2410C] px-5 py-3 text-sm font-semibold text-white transition-colors hover:bg-[#9A3412] disabled:opacity-60"
+              className="w-full rounded-lg bg-[#B91C1C] px-5 py-3 text-sm font-semibold text-white transition-colors hover:bg-[#991B1B] disabled:opacity-60"
             >
               {isSaving ? 'Saving Profile...' : 'Save Delivery Profile'}
             </button>
@@ -1058,22 +1058,22 @@ export const CustomerAuthView: React.FC<CustomerAuthViewProps> = ({
             onOpenGmailComposer={onOpenGmailComposer}
           />
 
-          <div className="rounded-2xl border border-[#EAE1D8] bg-white p-5 sm:p-6 space-y-4">
+          <div className="rounded-2xl border border-[#EFE3E3] bg-white p-5 sm:p-6 space-y-4">
             <div className="flex flex-wrap items-center justify-between gap-2">
-              <h2 className="font-display text-2xl font-medium text-[#1C1613]">
+              <h2 className="font-display text-2xl font-medium text-[#241115]">
                 Studio Appointments
               </h2>
               <button
                 type="button"
                 onClick={() => onNavigateView('services')}
-                className="text-xs font-semibold text-[#C2410C] hover:underline"
+                className="text-xs font-semibold text-[#B91C1C] hover:underline"
               >
                 Book Consultation →
               </button>
             </div>
 
             {bookings.length === 0 ? (
-              <p className="text-sm text-[#6E6058] py-4">
+              <p className="text-sm text-[#755A60] py-4">
                 No upcoming consultations booked yet. Reserve a complimentary skin, shade-match, or
                 fragrance session at our studios.
               </p>
@@ -1082,23 +1082,23 @@ export const CustomerAuthView: React.FC<CustomerAuthViewProps> = ({
                 {bookings.slice(0, 5).map((b) => (
                   <div
                     key={b.id}
-                    className="rounded-xl border border-[#EAE1D8] bg-[#FCF9F5] p-4 flex flex-wrap items-center justify-between gap-3"
+                    className="rounded-xl border border-[#EFE3E3] bg-[#FDFBF9] p-4 flex flex-wrap items-center justify-between gap-3"
                   >
                     <div className="min-w-0">
-                      <div className="flex items-center gap-2 text-xs text-[#6E6058]">
-                        <span className="font-mono-num font-semibold text-[#1C1613]">{b.id}</span>
+                      <div className="flex items-center gap-2 text-xs text-[#755A60]">
+                        <span className="font-mono-num font-semibold text-[#241115]">{b.id}</span>
                         <span aria-hidden="true">·</span>
                         <span className="font-semibold text-[#2E6F40]">{b.status}</span>
                       </div>
-                      <p className="mt-1 text-sm font-semibold text-[#1C1613]">{b.serviceName}</p>
-                      <p className="text-xs text-[#6E6058]">{b.storeName}</p>
+                      <p className="mt-1 text-sm font-semibold text-[#241115]">{b.serviceName}</p>
+                      <p className="text-xs text-[#755A60]">{b.storeName}</p>
                     </div>
                     <div className="flex items-center gap-3 ml-auto">
                       <div className="text-right text-xs tabular-nums">
-                        <p className="font-semibold text-[#1C1613]">{b.date}</p>
-                        <p className="text-[#6E6058]">{b.timeSlot}</p>
+                        <p className="font-semibold text-[#241115]">{b.date}</p>
+                        <p className="text-[#755A60]">{b.timeSlot}</p>
                         {b.phoneNumber && (
-                          <p className="text-[#6E6058] font-mono-num">{b.phoneNumber}</p>
+                          <p className="text-[#755A60] font-mono-num">{b.phoneNumber}</p>
                         )}
                       </div>
                       {onDeleteBooking && (
@@ -1107,7 +1107,7 @@ export const CustomerAuthView: React.FC<CustomerAuthViewProps> = ({
                           onClick={() => onDeleteBooking(b.id)}
                           aria-label={`Delete appointment ${b.id}`}
                           title="Delete appointment"
-                          className="p-2 rounded-lg border border-transparent text-[#6E6058] hover:text-[#B91C1C] hover:bg-[#FDF2F2] hover:border-[#F5C2C7] transition-colors shrink-0"
+                          className="p-2 rounded-lg border border-transparent text-[#755A60] hover:text-[#B91C1C] hover:bg-[#FDF2F2] hover:border-[#F5C2C7] transition-colors shrink-0"
                         >
                           <Trash2 className="h-4 w-4" aria-hidden="true" />
                         </button>

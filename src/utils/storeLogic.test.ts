@@ -398,7 +398,7 @@ test('every brand on Brands page and every product brand has a registered logo s
   const { BRANDS, PRODUCTS } = await import('../data/catalog');
   const { BRAND_LOGO_REGISTRY, getBrandLogoMeta } = await import('./brandLogos');
 
-  assert.equal(BRANDS.length, 84);
+  assert.equal(BRANDS.length, 89);
   for (const brand of BRANDS) {
     assert.ok(
       BRAND_LOGO_REGISTRY[brand.id],
@@ -424,7 +424,7 @@ test('all 15 + 50 imported fragrance products from CSV exist in Fragrance depart
     'prada-candy-florale-edt-for-women-80ml',
     'john-varvatos-nick-jonas-blue-bottle-edt-for-men-125ml',
     'john-varvatos-nick-jonas-red-bottle-edt-for-men-125ml',
-    'john-varvatos-artisan-blu-edt-for-men-125ml',
+    'artisan-blu-edt',
     'john-varvatos-artisan-acqua-edt-for-men-125ml',
     'coach-dreams-edp-for-women-90ml',
     'coach-floral-edp-for-women-90ml',
@@ -440,12 +440,11 @@ test('all 15 + 50 imported fragrance products from CSV exist in Fragrance depart
   const batch2Handles = [
     'paco-rabanne-ultraviolet-man-edt-100ml',
     'paco-rabanne-invictus-aqua-edt-for-men-100ml',
-    'paco-rabanne-xs-edt-for-men-100ml',
+    'xs-pour-homme-edt',
     'burberry-for-men-eau-de-toilette-100ml',
     'burberry-london--eau-de-toilette-100ml',
     'mr-burberry-eau-de-toilette-150ml',
     'burberry-touch-for-men-eau-de-toilette-100ml',
-    'burberry-london-for-men-eau-de-toilette-100ml',
     'burberry-brit-for-him-eau-de-toilette-100ml',
     'mr-burberry-eau-de-parfum-100ml',
     'mr-burberry-indigo-eau-de-toilette-100ml',
@@ -498,8 +497,8 @@ test('all 15 + 50 imported fragrance products from CSV exist in Fragrance depart
     'Gift Sets',
   ]);
   const fragranceProducts = filterProducts(PRODUCTS, { category: 'fragrance' });
-  assert.equal(PRODUCTS.length, 877);
-  assert.equal(fragranceProducts.length, 434);
+  assert.equal(PRODUCTS.length, 1026);
+  assert.equal(fragranceProducts.length, 583);
 
   for (const handle of [...batch1Handles, ...batch2Handles]) {
     const product = PRODUCTS.find((p) => p.slug === handle);
@@ -535,8 +534,8 @@ test('all 171 multi-department products from 4products_export map cleanly withou
     { slug: 'a0006-03-01-532ml', category: 'mom-baby', brand: 'Aveeno Baby' },
     { slug: 'd0004-01-200ml', category: 'mom-baby', brand: 'Dove Baby' },
     { slug: 'c0005-02-05-edp-80ml', category: 'fragrance', brand: 'Carolina Herrera' },
-    { slug: 'azzaro-wanted-by-night-eau-de-parfum-for-men-100-ml', category: 'fragrance', brand: 'Azzaro' },
-    { slug: 'calvin-klein-ck-one-for-men-women-eau-de-toilette-100-ml', category: 'fragrance', brand: 'Calvin Klein' },
+    { slug: 'wanted-by-night-edp', category: 'fragrance', brand: 'Azzaro' },
+    { slug: 'ck-one', category: 'fragrance', brand: 'Calvin Klein' },
     { slug: 'h0002-02-01-edp-100ml', category: 'fragrance', brand: 'Hugo Boss' },
     { slug: 'b0006-01-01', category: 'fragrance', brand: 'Brut' },
     { slug: 'bleu-de-chanel-eau-de-toilette-100ml', category: 'fragrance', brand: 'Chanel' },
@@ -1175,7 +1174,7 @@ test('19-digit card formatting, Amex/RuPay detection, UPI handle suggestions, me
 
 test('all 33 Davidoff fragrance products from CSV import cleanly into Fragrance with auto-department selection', () => {
   const davidoffAll = filterProducts(PRODUCTS, { category: 'all', brand: 'Davidoff' });
-  assert.equal(davidoffAll.length, 34); // 1 existing signature 200 ml + 33 CSV products
+  assert.equal(davidoffAll.length, 33); // 1 existing signature (bf-1) + 32 retained CSV products
   assert.ok(davidoffAll.every((p) => p.category === 'fragrance'));
   assert.ok(davidoffAll.every((p) => p.brand === 'Davidoff'));
   assert.ok(davidoffAll.every((p) => Boolean(p.imageUrl?.startsWith('https://cdn.shopify.com/'))));
@@ -1212,7 +1211,7 @@ test('all 33 Davidoff fragrance products from CSV import cleanly into Fragrance 
     subCategory: 'Eau de Toilette',
     brand: 'Davidoff',
   });
-  assert.equal(davidoffEdt.length, 20);
+  assert.equal(davidoffEdt.length, 19);
 
   for (const slug of [
     'the-brilliant-game',
@@ -1555,7 +1554,10 @@ test('all 103 retained fragrance products from Issey Miyake CSV import cleanly i
   const { BRANDS } = await import('../data/catalog');
   const { BRAND_LOGO_REGISTRY } = await import('./brandLogos');
 
-  const csvImported = PRODUCTS.filter((p) => Number(p.id.replace('bf-', '')) >= 775);
+  const csvImported = PRODUCTS.filter((p) => {
+    const numId = Number(p.id.replace('bf-', ''));
+    return numId >= 775 && numId <= 890;
+  });
   assert.equal(csvImported.length, 103);
   assert.ok(csvImported.every((p) => p.category === 'fragrance'));
 
@@ -1564,7 +1566,7 @@ test('all 103 retained fragrance products from Issey Miyake CSV import cleanly i
     'Issey Miyake': 38,
     'Mont Blanc': 19, // 2 existing + 17 retained CSV
     Moschino: 5,
-    'Paco Rabanne': 28, // 3 existing + 25 retained CSV
+    'Paco Rabanne': 27, // 2 existing + 25 retained CSV (bf-43 imageless duplicate removed)
     Prada: 9, // 2 existing + 7 CSV
     Valentino: 8,
     'Viktor & Rolf': 2,
@@ -1580,7 +1582,10 @@ test('all 103 retained fragrance products from Issey Miyake CSV import cleanly i
     );
     assert.ok(
       matches
-        .filter((p) => Number(p.id.replace('bf-', '')) >= 775)
+        .filter((p) => {
+          const numId = Number(p.id.replace('bf-', ''));
+          return numId >= 775 && numId <= 890;
+        })
         .every((p) => Boolean(p.imageUrl?.startsWith('https://cdn.shopify.com/'))),
       `${brandName} CSV-imported products must have valid HTTPS CDN images`
     );
@@ -1608,7 +1613,7 @@ test('all 103 retained fragrance products from Issey Miyake CSV import cleanly i
     combinedTotal += matches.length;
   }
 
-  assert.equal(combinedTotal, 110); // 103 retained CSV items + 7 pre-existing (2 Prada, 2 Mont Blanc, 3 Paco Rabanne)
+  assert.equal(combinedTotal, 109); // 103 retained CSV items + 6 pre-existing (2 Prada, 2 Mont Blanc, 2 Paco Rabanne)
 
   for (const removedSlug of [
     'cheap-chic-light-clouds-1-5ml-vial',
@@ -1650,5 +1655,217 @@ test('all 103 retained fragrance products from Issey Miyake CSV import cleanly i
   ]) {
     const product = PRODUCTS.find((p) => p.slug === slug && p.category === 'fragrance');
     assert.ok(product, `Missing Issey Miyake CSV product: ${slug}`);
+  }
+});
+
+test('all 81 luxury fragrance products from Giorgio Armani CSV import cleanly into Fragrance with auto-department brand selection', async () => {
+  const { BRANDS } = await import('../data/catalog');
+  const { BRAND_LOGO_REGISTRY } = await import('./brandLogos');
+  const { resolveBrandAutoDepartment } = await import('./storeLogic');
+
+  const csvImported = PRODUCTS.filter((p) => {
+    const numId = Number(p.id.replace('bf-', ''));
+    return numId >= 891 && numId <= 971;
+  });
+  assert.equal(csvImported.length, 81);
+  assert.ok(csvImported.every((p) => p.category === 'fragrance'));
+
+  const expectedBrandTotals: Record<string, number> = {
+    'Giorgio Armani': 43, // 43 CSV (duplicate placeholder bf-15 removed)
+    Iceberg: 1,
+    'John Varvatos': 8, // 3 pre-existing + 5 CSV (duplicate bf-30 removed)
+    'Kenneth Cole': 5,
+    'Ralph Lauren': 27,
+  };
+
+  let combinedTotal = 0;
+  for (const [brandName, expectedCount] of Object.entries(expectedBrandTotals)) {
+    const matches = filterProducts(PRODUCTS, { category: 'all', brand: brandName });
+    assert.equal(matches.length, expectedCount, `Unexpected count for ${brandName}`);
+    assert.ok(
+      matches.every((p) => p.category === 'fragrance'),
+      `${brandName} products should all resolve strictly to fragrance department for auto-selection`
+    );
+    assert.equal(
+      resolveBrandAutoDepartment(PRODUCTS, brandName),
+      'fragrance',
+      `${brandName} should auto-select fragrance department`
+    );
+    assert.ok(
+      matches
+        .filter((p) => Number(p.id.replace('bf-', '')) >= 891)
+        .every((p) => Boolean(p.imageUrl?.startsWith('https://cdn.shopify.com/'))),
+      `${brandName} CSV-imported products must have valid HTTPS CDN images`
+    );
+    assert.ok(
+      matches.every(
+        (p) =>
+          !/Fragkart|Goldkrest|Scentoholic|lrb\.|<[^>]+>|Pros\s*:|Cons\s*:|MRP\s*Rs|\uFFFD|Ã¡|Â/i.test(
+            p.description
+          )
+      ),
+      `${brandName} descriptions must be free of HTML/boilerplate/encoding artifacts`
+    );
+    assert.ok(
+      matches.every((p) => p.mrp === null || p.mrp > p.price),
+      `${brandName} MRP must exceed price`
+    );
+    assert.ok(
+      matches.every((p) =>
+        p.keyIngredients.every((n) => !/\b(?:top|mid|midd|middle|heart|base)\s*notes?\b/i.test(n))
+      ),
+      `${brandName} keyIngredients should contain clean fragrance notes only`
+    );
+
+    const brandRecord = BRANDS.find((b) => b.name === brandName);
+    assert.ok(brandRecord, `Missing BRANDS record for ${brandName}`);
+    assert.ok(BRAND_LOGO_REGISTRY[brandRecord.id], `Missing logo registry entry for ${brandName}`);
+    combinedTotal += matches.length;
+  }
+
+  assert.equal(combinedTotal, 84); // 81 CSV items + 3 pre-existing John Varvatos (bf-15 & bf-30 deduplicated)
+
+  // Unique slugs and IDs across the entire catalog
+  const slugSet = new Set(PRODUCTS.map((p) => p.slug));
+  const idSet = new Set(PRODUCTS.map((p) => p.id));
+  assert.equal(slugSet.size, PRODUCTS.length);
+  assert.equal(idSet.size, PRODUCTS.length);
+
+  for (const slug of [
+    'stronger-with-you-powerfully-edp',
+    'acqua-di-gio-absolu-set-of-3-edp-gift-set',
+    'si-passione',
+    'my-way',
+    'iceberg-twice-nero-for-him-edt',
+    'star-u-s-a-edt',
+    'artisan-blu-edt',
+    'reaction-edt',
+    'black-bold-edp',
+    'polo-red-edt',
+    'ralphs-club-elixir-parfum',
+    'polo-blue-parfum',
+    'polo-deep-blue-parfum',
+  ]) {
+    const product = PRODUCTS.find((p) => p.slug === slug && p.category === 'fragrance');
+    assert.ok(product, `Missing Giorgio Armani CSV product: ${slug}`);
+  }
+});
+
+test('all 88 luxury fragrance products from Azzaro CSV import cleanly into Fragrance with auto-department brand selection', async () => {
+  const { BRANDS } = await import('../data/catalog');
+  const { BRAND_LOGO_REGISTRY } = await import('./brandLogos');
+  const { resolveBrandAutoDepartment } = await import('./storeLogic');
+
+  const csvImported = PRODUCTS.filter((p) => {
+    const numId = Number(p.id.replace('bf-', ''));
+    return numId >= 972 && numId <= 1059;
+  });
+  assert.equal(csvImported.length, 82); // 88 minus 6 requested vials/miniatures
+  assert.ok(csvImported.every((p) => p.category === 'fragrance'));
+
+  const expectedBrandTotals: Record<string, number> = {
+    Azzaro: 21, // 4 pre-existing + 17 CSV (5 duplicates & 4 vials removed)
+    'Calvin Klein': 54, // 3 pre-existing + 51 CSV (4 duplicates removed)
+    Cartier: 13, // 15 minus 2 requested miniature/vial
+    Chloe: 1,
+  };
+
+  let combinedTotal = 0;
+  for (const [brandName, expectedCount] of Object.entries(expectedBrandTotals)) {
+    const matches = filterProducts(PRODUCTS, { category: 'all', brand: brandName });
+    assert.equal(matches.length, expectedCount, `Unexpected count for ${brandName}`);
+    assert.ok(
+      matches.every((p) => p.category === 'fragrance'),
+      `${brandName} products should all resolve strictly to fragrance department for auto-selection`
+    );
+    assert.equal(
+      resolveBrandAutoDepartment(PRODUCTS, brandName),
+      'fragrance',
+      `${brandName} should auto-select fragrance department`
+    );
+    assert.ok(
+      matches
+        .filter((p) => Number(p.id.replace('bf-', '')) >= 972)
+        .every((p) => Boolean(p.imageUrl?.startsWith('https://cdn.shopify.com/'))),
+      `${brandName} CSV-imported products must have valid HTTPS CDN images`
+    );
+    assert.ok(
+      matches.every(
+        (p) =>
+          !/Fragkart|Goldkrest|Scentoholic|lrb\.|<[^>]+>|Pros\s*:|Cons\s*:|MRP\s*Rs|\uFFFD|Ã¡|Â/i.test(
+            p.description
+          )
+      ),
+      `${brandName} descriptions must be free of HTML/boilerplate/encoding artifacts`
+    );
+    assert.ok(
+      matches.every((p) => p.mrp === null || p.mrp > p.price),
+      `${brandName} MRP must exceed price`
+    );
+    assert.ok(
+      matches.every((p) =>
+        p.keyIngredients.every((n) => !/\b(?:top|mid|midd|middle|heart|base)\s*notes?\b/i.test(n))
+      ),
+      `${brandName} keyIngredients should contain clean fragrance notes only`
+    );
+
+    const brandRecord = BRANDS.find((b) => b.name === brandName);
+    assert.ok(brandRecord, `Missing BRANDS record for ${brandName}`);
+    assert.ok(BRAND_LOGO_REGISTRY[brandRecord.id], `Missing logo registry entry for ${brandName}`);
+    combinedTotal += matches.length;
+  }
+
+  assert.equal(combinedTotal, 89); // 21 Azzaro + 54 Calvin Klein + 13 Cartier + 1 Chloe
+
+  // Explicitly removed products & deduplicated entries must not exist
+  for (const removedSlug of [
+    'declaration-3-5ml-miniature',
+    'declaration-dun-soir-1-5ml-vial',
+    'giorgio-armani-acqua-di-gio-edp',
+    'chrome-1-2ml-vial',
+    'wanted-by-night-1-2ml-vial',
+    'azzaro-pour-elle-extreme-1-5ml-vial',
+    'the-most-wanted-edt-intense-1-2ml-vial',
+    'azzaro-the-most-wanted-edp-intense',
+    'john-varvatos-artisan-blu-edt-for-men-125ml',
+    'paco-rabanne-xs-edt-for-men-100ml',
+    'burberry-london-for-men-eau-de-toilette-100ml',
+    'calvin-klein-euphoria-for-men-eau-de-toilette-100-ml',
+    'calvin-klein-ck-be-eau-de-toilette-for-men-100-ml',
+    'calvin-klein-ck-one-for-men-women-eau-de-toilette-100-ml',
+    'calvin-klein-eternity-aqua-for-men-eau-de-toilette-100-ml',
+    'azzaro-pour-homme-eau-de-toilette-for-men-100ml',
+    'azzaro-pour-homme-night-time-eau-de-toilette-for-men-100ml',
+    'azzaro-wanted-by-night-eau-de-parfum-for-men-100-ml',
+    'azzaro-chrome-eau-de-toilette-for-men-100-ml',
+    'cool-water-for-men-edt',
+  ]) {
+    assert.equal(
+      PRODUCTS.some((p) => p.slug === removedSlug),
+      false,
+      `Removed/duplicate product still present: ${removedSlug}`
+    );
+  }
+
+  // Unique slugs and IDs across the entire catalog
+  const slugSet = new Set(PRODUCTS.map((p) => p.slug));
+  const idSet = new Set(PRODUCTS.map((p) => p.id));
+  assert.equal(slugSet.size, PRODUCTS.length);
+  assert.equal(idSet.size, PRODUCTS.length);
+
+  for (const [slug, expectedSubCategory] of [
+    ['decibel-edt', 'Eau de Toilette'],
+    ['the-most-wanted-parfum', 'Eau de Parfum'],
+    ['azzaro-pour-homme-deostick', 'Deodorant'],
+    ['ck-one-deodorant', 'Deodorant'],
+    ['ck-one-edt-set-of-4-gift-set', 'Gift Sets'],
+    ['pasha-de-cartier-parfum', 'Eau de Parfum'],
+    ['declaration-eau-de-toilette', 'Eau de Toilette'],
+    ['pasha-de-cartier-edition-noire-edt', 'Eau de Toilette'],
+    ['love-story-edp', 'Eau de Parfum'],
+  ]) {
+    const product = PRODUCTS.find((p) => p.slug === slug && p.category === 'fragrance');
+    assert.ok(product, `Missing Azzaro CSV product: ${slug}`);
+    assert.equal(product.subCategory, expectedSubCategory, `Unexpected subCategory on ${slug}`);
   }
 });

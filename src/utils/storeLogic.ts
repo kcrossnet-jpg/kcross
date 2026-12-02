@@ -1045,3 +1045,33 @@ export function buildUpiAppDeepLinks(upiUri: string): UpiAppDeepLinks | null {
     bhim: `upi://pay?${query}`,
   };
 }
+
+export function resolveBrandAutoDepartment(
+  products: Product[],
+  brandName: string,
+  preferredCategory?: CategoryId
+): CategoryId {
+  const normalized = (brandName || '').trim().toLowerCase();
+  if (!normalized || normalized === 'all') {
+    return preferredCategory ?? 'all';
+  }
+  const brandDepts = Array.from(
+    new Set(
+      products
+        .filter((p) => p.brand.toLowerCase() === normalized)
+        .map((p) => p.category)
+    )
+  );
+  if (
+    preferredCategory &&
+    preferredCategory !== 'all' &&
+    brandDepts.includes(preferredCategory)
+  ) {
+    return preferredCategory;
+  }
+  if (brandDepts.length === 1) {
+    return brandDepts[0];
+  }
+  return 'all';
+}
+

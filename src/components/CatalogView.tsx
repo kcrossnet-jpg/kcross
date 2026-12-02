@@ -2,7 +2,7 @@ import React from 'react';
 import { RotateCcw, Search, SlidersHorizontal } from 'lucide-react';
 import { CATEGORIES, PRODUCTS } from '../data/catalog';
 import { CategoryId, Product } from '../types/store';
-import { filterProducts } from '../utils/storeLogic';
+import { filterProducts, resolveBrandAutoDepartment } from '../utils/storeLogic';
 import { ProductCard } from './ProductCard';
 
 interface CatalogViewProps {
@@ -72,15 +72,9 @@ export const CatalogView: React.FC<CatalogViewProps> = ({
     onChangeBrand(nextBrand);
     onChangeSubCategory('all');
     if (nextBrand !== 'all' && category === 'all') {
-      const brandDepts = Array.from(
-        new Set(
-          PRODUCTS.filter(
-            (p) => p.brand.toLowerCase() === nextBrand.toLowerCase()
-          ).map((p) => p.category)
-        )
-      );
-      if (brandDepts.length === 1) {
-        onChangeCategory(brandDepts[0]);
+      const autoDept = resolveBrandAutoDepartment(PRODUCTS, nextBrand);
+      if (autoDept !== 'all') {
+        onChangeCategory(autoDept);
       }
     }
   };
@@ -115,22 +109,22 @@ export const CatalogView: React.FC<CatalogViewProps> = ({
 
   return (
     <section className="py-8 sm:py-10 space-y-6 sm:space-y-8">
-      <div className="flex flex-wrap items-end justify-between gap-3 sm:gap-4 border-b border-[#EAE1D8] pb-5 sm:pb-6">
+      <div className="flex flex-wrap items-end justify-between gap-3 sm:gap-4 border-b border-[#EFE3E3] pb-5 sm:pb-6">
         <div>
-          <p className="text-xs font-semibold uppercase tracking-wider text-[#C2410C]">
+          <p className="text-xs font-semibold uppercase tracking-wider text-[#B91C1C]">
             {brand !== 'all' ? `${brand} Edit` : 'Complete Storefront Catalog'}
           </p>
-          <h1 className="mt-1 font-display text-3xl sm:text-4xl font-medium text-[#1C1613]">
+          <h1 className="mt-1 font-display text-3xl sm:text-4xl font-medium text-[#241115]">
             {activeCatInfo ? activeCatInfo.label : 'All Beauty Products'}
           </h1>
-          <p className="mt-1.5 text-sm text-[#6E6058]">
+          <p className="mt-1.5 text-sm text-[#755A60]">
             {activeCatInfo
               ? activeCatInfo.tagline
               : `Browse all ${PRODUCTS.length} curated skincare, makeup, haircare, fragrance, bath & appliance essentials.`}
           </p>
         </div>
 
-        <span className="text-sm font-medium text-[#6E6058] tabular-nums">
+        <span className="text-sm font-medium text-[#755A60] tabular-nums">
           Showing {results.length} of {PRODUCTS.length} products
         </span>
       </div>
@@ -142,8 +136,8 @@ export const CatalogView: React.FC<CatalogViewProps> = ({
           onClick={() => handleCategorySwitch('all')}
           className={`rounded-lg px-3.5 py-2 text-xs font-semibold transition-colors whitespace-nowrap ${
             category === 'all'
-              ? 'bg-[#1C1613] text-white'
-              : 'bg-white border border-[#EAE1D8] text-[#574B44] hover:border-[#1C1613]'
+              ? 'bg-[#241115] text-white'
+              : 'bg-white border border-[#EFE3E3] text-[#593E43] hover:border-[#241115]'
           }`}
         >
           All Departments
@@ -155,8 +149,8 @@ export const CatalogView: React.FC<CatalogViewProps> = ({
             onClick={() => handleCategorySwitch(cat.id)}
             className={`rounded-lg px-3.5 py-2 text-xs font-semibold transition-colors whitespace-nowrap ${
               category === cat.id
-                ? 'bg-[#C2410C] text-white'
-                : 'bg-white border border-[#EAE1D8] text-[#574B44] hover:border-[#1C1613]'
+                ? 'bg-[#B91C1C] text-white'
+                : 'bg-white border border-[#EFE3E3] text-[#593E43] hover:border-[#241115]'
             }`}
           >
             {cat.label}
@@ -167,14 +161,14 @@ export const CatalogView: React.FC<CatalogViewProps> = ({
       {/* Multi-department breakdown when a cross-department brand is active */}
       {!activeCatInfo && activeBrandDeptCounts.length > 1 && (
         <div className="flex flex-wrap items-center gap-1.5 text-xs">
-          <span className="text-[#6E6058] font-medium mr-1">
+          <span className="text-[#755A60] font-medium mr-1">
             {brand} in Departments:
           </span>
           <button
             type="button"
             onClick={() => handleCategorySwitch('all')}
             aria-pressed={category === 'all'}
-            className="px-2.5 py-1 rounded-md font-medium border border-[#1C1613] bg-[#1C1613] text-white"
+            className="px-2.5 py-1 rounded-md font-medium border border-[#241115] bg-[#241115] text-white"
           >
             All ({activeBrandDeptCounts.reduce((sum, e) => sum + e.count, 0)})
           </button>
@@ -183,7 +177,7 @@ export const CatalogView: React.FC<CatalogViewProps> = ({
               key={cat.id}
               type="button"
               onClick={() => handleCategorySwitch(cat.id)}
-              className="px-2.5 py-1 rounded-md font-medium border border-[#EAE1D8] bg-white text-[#574B44] hover:border-[#C2410C]"
+              className="px-2.5 py-1 rounded-md font-medium border border-[#EFE3E3] bg-white text-[#593E43] hover:border-[#B91C1C]"
             >
               {cat.label} ({count})
             </button>
@@ -194,14 +188,14 @@ export const CatalogView: React.FC<CatalogViewProps> = ({
       {/* Subcategories when a specific department is active */}
       {activeCatInfo && (
         <div className="flex flex-wrap items-center gap-2 text-xs">
-          <span className="text-[#6E6058] font-medium mr-1">Focus:</span>
+          <span className="text-[#755A60] font-medium mr-1">Focus:</span>
           <button
             type="button"
             onClick={() => onChangeSubCategory('all')}
             className={`px-2.5 py-1 rounded-md font-medium transition-colors ${
               subCategory === 'all'
-                ? 'bg-[#F3ECE4] text-[#1C1613]'
-                : 'text-[#6E6058] hover:text-[#1C1613]'
+                ? 'bg-[#F7EAEC] text-[#241115]'
+                : 'text-[#755A60] hover:text-[#241115]'
             }`}
           >
             All {activeCatInfo.label}
@@ -213,8 +207,8 @@ export const CatalogView: React.FC<CatalogViewProps> = ({
               onClick={() => onChangeSubCategory(sub)}
               className={`px-2.5 py-1 rounded-md font-medium transition-colors ${
                 subCategory.toLowerCase() === sub.toLowerCase()
-                  ? 'bg-[#F3ECE4] text-[#1C1613]'
-                  : 'text-[#6E6058] hover:text-[#1C1613]'
+                  ? 'bg-[#F7EAEC] text-[#241115]'
+                  : 'text-[#755A60] hover:text-[#241115]'
               }`}
             >
               {sub}
@@ -224,10 +218,10 @@ export const CatalogView: React.FC<CatalogViewProps> = ({
       )}
 
       {/* Search + Brand + Weekly Deal + Sort Controls */}
-      <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-12 gap-3 items-center bg-white border border-[#EAE1D8] rounded-xl p-3 sm:p-3.5">
+      <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-12 gap-3 items-center bg-white border border-[#EFE3E3] rounded-xl p-3 sm:p-3.5">
         <div className="sm:col-span-2 lg:col-span-5 relative">
           <Search
-            className="h-4 w-4 text-[#6E6058] absolute left-3 top-1/2 -translate-y-1/2"
+            className="h-4 w-4 text-[#755A60] absolute left-3 top-1/2 -translate-y-1/2"
             aria-hidden="true"
           />
           <input
@@ -236,7 +230,7 @@ export const CatalogView: React.FC<CatalogViewProps> = ({
             onChange={(e) => onChangeSearch(e.target.value)}
             placeholder="Search by product, brand, or ingredient (e.g. CeraVe, Colorbar, Chicco, Chopard)"
             aria-label="Search catalog products"
-            className="w-full rounded-lg border border-[#EAE1D8] bg-[#FCF9F5] pl-9 pr-3 py-2 text-sm text-[#1C1613] placeholder:text-[#8A7B72] focus:border-[#C2410C] focus:outline-none"
+            className="w-full rounded-lg border border-[#EFE3E3] bg-[#FDFBF9] pl-9 pr-3 py-2 text-sm text-[#241115] placeholder:text-[#8E7379] focus:border-[#B91C1C] focus:outline-none"
           />
         </div>
 
@@ -248,7 +242,7 @@ export const CatalogView: React.FC<CatalogViewProps> = ({
             id="brand-filter"
             value={brand}
             onChange={(e) => handleBrandSwitch(e.target.value)}
-            className="w-full rounded-lg border border-[#EAE1D8] bg-[#FCF9F5] px-3 py-2 text-sm text-[#1C1613] focus:border-[#C2410C] focus:outline-none"
+            className="w-full rounded-lg border border-[#EFE3E3] bg-[#FDFBF9] px-3 py-2 text-sm text-[#241115] focus:border-[#B91C1C] focus:outline-none"
           >
             <option value="all">All Brands ({uniqueBrands.length})</option>
             {uniqueBrands.map((b) => (
@@ -271,7 +265,7 @@ export const CatalogView: React.FC<CatalogViewProps> = ({
                 e.target.value as 'featured' | 'price-asc' | 'price-desc' | 'discount'
               )
             }
-            className="w-full rounded-lg border border-[#EAE1D8] bg-[#FCF9F5] px-3 py-2 text-sm text-[#1C1613] focus:border-[#C2410C] focus:outline-none"
+            className="w-full rounded-lg border border-[#EFE3E3] bg-[#FDFBF9] px-3 py-2 text-sm text-[#241115] focus:border-[#B91C1C] focus:outline-none"
           >
             <option value="featured">Sort: Featured</option>
             <option value="price-asc">Price: Low to High</option>
@@ -287,8 +281,8 @@ export const CatalogView: React.FC<CatalogViewProps> = ({
             aria-pressed={dealOnly}
             className={`inline-flex items-center gap-1.5 rounded-lg border px-3 py-2 text-xs font-semibold transition-colors whitespace-nowrap ${
               dealOnly
-                ? 'border-[#C2410C] bg-[#C2410C]/10 text-[#C2410C]'
-                : 'border-[#EAE1D8] bg-[#FCF9F5] text-[#574B44] hover:text-[#1C1613]'
+                ? 'border-[#B91C1C] bg-[#B91C1C]/10 text-[#B91C1C]'
+                : 'border-[#EFE3E3] bg-[#FDFBF9] text-[#593E43] hover:text-[#241115]'
             }`}
           >
             <SlidersHorizontal className="h-3.5 w-3.5" aria-hidden="true" />
@@ -300,7 +294,7 @@ export const CatalogView: React.FC<CatalogViewProps> = ({
               type="button"
               onClick={onResetFilters}
               aria-label="Reset all filters"
-              className="inline-flex items-center gap-1 rounded-lg px-2.5 py-2 text-xs font-semibold text-[#6E6058] hover:text-[#1C1613] whitespace-nowrap"
+              className="inline-flex items-center gap-1 rounded-lg px-2.5 py-2 text-xs font-semibold text-[#755A60] hover:text-[#241115] whitespace-nowrap"
             >
               <RotateCcw className="h-3.5 w-3.5" aria-hidden="true" />
               <span>Reset</span>
@@ -311,17 +305,17 @@ export const CatalogView: React.FC<CatalogViewProps> = ({
 
       {/* Results Grid or Empty State */}
       {results.length === 0 ? (
-        <div className="rounded-2xl border border-[#EAE1D8] bg-white p-8 sm:p-12 text-center">
-          <h2 className="font-display text-2xl font-medium text-[#1C1613]">
+        <div className="rounded-2xl border border-[#EFE3E3] bg-white p-8 sm:p-12 text-center">
+          <h2 className="font-display text-2xl font-medium text-[#241115]">
             No matching products found
           </h2>
-          <p className="mt-2 text-sm text-[#6E6058]">
+          <p className="mt-2 text-sm text-[#755A60]">
             Try clearing a filter or searching for brands like CeraVe, Avene, Carolina Herrera, BBlunt, or OLAPLEX.
           </p>
           <button
             type="button"
             onClick={onResetFilters}
-            className="mt-5 rounded-lg bg-[#1C1613] px-5 py-2.5 text-sm font-semibold text-white hover:bg-[#332924]"
+            className="mt-5 rounded-lg bg-[#B91C1C] px-5 py-2.5 text-sm font-semibold text-white hover:bg-[#991B1B]"
           >
             Reset Filters
           </button>

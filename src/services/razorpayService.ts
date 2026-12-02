@@ -193,7 +193,7 @@ export async function openLiveRazorpayCheckout(params: {
         ...(params.address ? { address: params.address.slice(0, 200) } : {}),
       },
       theme: {
-        color: '#C2410C',
+        color: '#B91C1C',
       },
       modal: {
         ondismiss: () => {

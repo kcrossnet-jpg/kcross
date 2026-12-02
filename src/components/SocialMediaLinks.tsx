@@ -75,7 +75,7 @@ export const SocialMediaLinks: React.FC<SocialMediaLinksProps> = ({
             {...(item.isExternal ? { target: '_blank', rel: 'noopener noreferrer' } : {})}
             aria-label={item.ariaLabel}
             title={item.label}
-            className={`inline-flex items-center gap-2 rounded-lg border border-[#EAE1D8] bg-white px-3.5 py-2 text-xs font-semibold text-[#1C1613] transition-colors ${ACCENT_STYLES[item.id]}`}
+            className={`inline-flex items-center gap-2 rounded-lg border border-[#EFE3E3] bg-white px-3.5 py-2 text-xs font-semibold text-[#241115] transition-colors ${ACCENT_STYLES[item.id]}`}
           >
             <SocialBrandIcon id={item.id} />
             <span>{item.label}</span>
@@ -94,7 +94,7 @@ export const SocialMediaLinks: React.FC<SocialMediaLinksProps> = ({
           {...(item.isExternal ? { target: '_blank', rel: 'noopener noreferrer' } : {})}
           aria-label={item.ariaLabel}
           title={item.label}
-          className={`inline-flex h-9 w-9 items-center justify-center rounded-lg border border-[#EAE1D8] bg-[#FCF9F5] text-[#1C1613] transition-colors ${ACCENT_STYLES[item.id]}`}
+          className={`inline-flex h-9 w-9 items-center justify-center rounded-lg border border-[#EFE3E3] bg-[#FDFBF9] text-[#241115] transition-colors ${ACCENT_STYLES[item.id]}`}
         >
           <SocialBrandIcon id={item.id} />
         </a>

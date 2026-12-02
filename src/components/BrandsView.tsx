@@ -32,15 +32,15 @@ export const BrandsView: React.FC<BrandsViewProps> = ({ onSelectBrand }) => {
 
   return (
     <section className="py-10 space-y-8">
-      <div className="flex flex-wrap items-end justify-between gap-4 border-b border-[#EAE1D8] pb-6">
+      <div className="flex flex-wrap items-end justify-between gap-4 border-b border-[#EFE3E3] pb-6">
         <div>
-          <p className="text-xs font-semibold uppercase tracking-wider text-[#C2410C]">
+          <p className="text-xs font-semibold uppercase tracking-wider text-[#B91C1C]">
             Authorized Retail Partners · {BRANDS.length} Brands
           </p>
-          <h1 className="mt-1 font-display text-3xl sm:text-4xl font-medium text-[#1C1613]">
+          <h1 className="mt-1 font-display text-3xl sm:text-4xl font-medium text-[#241115]">
             Curated Global &amp; Indian Brands
           </h1>
-          <p className="mt-1.5 text-sm text-[#6E6058] max-w-[60ch]">
+          <p className="mt-1.5 text-sm text-[#755A60] max-w-[60ch]">
             Every fragrance, bond-building hair formula, and dermatologist staple is sourced
             directly from authorized brand houses with batch traceability.
           </p>
@@ -54,7 +54,7 @@ export const BrandsView: React.FC<BrandsViewProps> = ({ onSelectBrand }) => {
             id="brands-dept-filter"
             value={department}
             onChange={(e) => setDepartment(e.target.value as CategoryId)}
-            className="rounded-lg border border-[#EAE1D8] bg-white px-3 py-2 text-xs font-semibold text-[#1C1613] focus:border-[#C2410C] focus:outline-none"
+            className="rounded-lg border border-[#EFE3E3] bg-white px-3 py-2 text-xs font-semibold text-[#241115] focus:border-[#B91C1C] focus:outline-none"
           >
             <option value="all">All Departments</option>
             {CATEGORIES.map((c) => (
@@ -64,7 +64,7 @@ export const BrandsView: React.FC<BrandsViewProps> = ({ onSelectBrand }) => {
             ))}
           </select>
 
-          <div className="flex flex-wrap gap-1.5 bg-[#F3ECE4] p-1 rounded-lg">
+          <div className="flex flex-wrap gap-1.5 bg-[#F7EAEC] p-1 rounded-lg">
             {tiers.map((t) => (
               <button
                 key={t}
@@ -72,8 +72,8 @@ export const BrandsView: React.FC<BrandsViewProps> = ({ onSelectBrand }) => {
                 onClick={() => setTier(t)}
                 className={`rounded-md px-3 py-1.5 text-xs font-semibold transition-colors whitespace-nowrap ${
                   tier === t
-                    ? 'bg-white text-[#1C1613] shadow-xs'
-                    : 'text-[#6E6058] hover:text-[#1C1613]'
+                    ? 'bg-white text-[#241115] shadow-xs'
+                    : 'text-[#755A60] hover:text-[#241115]'
                 }`}
               >
                 {t}
@@ -101,44 +101,44 @@ export const BrandsView: React.FC<BrandsViewProps> = ({ onSelectBrand }) => {
           return (
             <article
               key={brand.id}
-              className="flex flex-col justify-between rounded-xl border border-[#EAE1D8] bg-white p-5 transition-colors hover:border-[#C2410C]"
+              className="flex flex-col justify-between rounded-xl border border-[#EFE3E3] bg-white p-5 transition-colors hover:border-[#B91C1C]"
             >
               <div>
                 <button
                   type="button"
                   onClick={() => onSelectBrand(brand.name, preferredDept)}
                   aria-label={`Browse ${brand.name} in Catalog`}
-                  className="block w-full text-left focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#C2410C] rounded-lg"
+                  className="block w-full text-left focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#B91C1C] rounded-lg"
                 >
                   <BrandLogo brandId={brand.id} brandName={brand.name} />
                 </button>
 
-                <div className="mt-4 flex items-center justify-between gap-2 text-xs text-[#6E6058]">
-                  <span className="font-semibold text-[#C2410C]">{brand.tier}</span>
+                <div className="mt-4 flex items-center justify-between gap-2 text-xs text-[#755A60]">
+                  <span className="font-semibold text-[#B91C1C]">{brand.tier}</span>
                   <span>{depts.length > 0 ? depts.join(' · ') : brand.origin}</span>
                 </div>
-                <h2 className="mt-1.5 font-display text-lg font-semibold text-[#1C1613]">
+                <h2 className="mt-1.5 font-display text-lg font-semibold text-[#241115]">
                   <button
                     type="button"
                     onClick={() => onSelectBrand(brand.name, preferredDept)}
-                    className="text-left hover:text-[#C2410C] transition-colors focus-visible:outline-none focus-visible:underline"
+                    className="text-left hover:text-[#B91C1C] transition-colors focus-visible:outline-none focus-visible:underline"
                   >
                     {brand.name}
                   </button>
                 </h2>
-                <p className="mt-1.5 text-sm text-[#574B44] leading-relaxed">
+                <p className="mt-1.5 text-sm text-[#593E43] leading-relaxed">
                   {brand.specialty}
                 </p>
               </div>
 
-              <div className="mt-5 pt-4 border-t border-[#F5EFE8] flex items-center justify-between gap-3">
-                <span className="text-xs text-[#6E6058] truncate">
-                  Signature: <strong className="text-[#1C1613]">{brand.highlight}</strong>
+              <div className="mt-5 pt-4 border-t border-[#F7EAEC] flex items-center justify-between gap-3">
+                <span className="text-xs text-[#755A60] truncate">
+                  Signature: <strong className="text-[#241115]">{brand.highlight}</strong>
                 </span>
                 <button
                   type="button"
                   onClick={() => onSelectBrand(brand.name, preferredDept)}
-                  className="inline-flex items-center gap-1 text-xs font-semibold text-[#C2410C] hover:underline whitespace-nowrap shrink-0"
+                  className="inline-flex items-center gap-1 text-xs font-semibold text-[#B91C1C] hover:underline whitespace-nowrap shrink-0"
                 >
                   <span>{count > 0 ? `Shop (${count})` : 'Browse'}</span>
                   <ArrowRight className="h-3.5 w-3.5" aria-hidden="true" />

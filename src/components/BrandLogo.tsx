@@ -1900,6 +1900,78 @@ export const BrandLogo: React.FC<BrandLogoProps> = ({ brandId, brandName }) => {
           </svg>
         );
 
+      case 'iceberg':
+        return (
+          <svg viewBox="0 0 260 72" className="h-14 w-full max-w-[230px]" role="img" aria-label={`${brandName} logo`}>
+            <rect x="34" y="14" width="192" height="44" fill="none" stroke="#0284C7" strokeWidth="1.3" />
+            <text x="130" y="39" textAnchor="middle" fill="#0F172A" fontFamily={SANS} fontSize="22" fontWeight="800" letterSpacing="6.5">
+              ICEBERG
+            </text>
+            <text x="130" y="52" textAnchor="middle" fill="#0284C7" fontFamily={SANS} fontSize="6.8" fontWeight="700" letterSpacing="3.6">
+              MILANO · PARFUMS
+            </text>
+          </svg>
+        );
+
+      case 'kenneth-cole':
+        return (
+          <svg viewBox="0 0 260 72" className="h-14 w-full max-w-[230px]" role="img" aria-label={`${brandName} logo`}>
+            <rect x="28" y="20" width="32" height="32" fill="#141414" />
+            <text x="44" y="41" textAnchor="middle" fill="#FFFFFF" fontFamily={SANS} fontSize="13.5" fontWeight="700" letterSpacing="1">
+              KC
+            </text>
+            <text x="72" y="37" fill="#141414" fontFamily={SANS} fontSize="16.5" fontWeight="700" letterSpacing="2.8">
+              KENNETH COLE
+            </text>
+            <line x1="72" y1="43" x2="232" y2="43" stroke="#475569" strokeWidth="1.2" />
+            <text x="72" y="55" fill="#475569" fontFamily={SANS} fontSize="7" fontWeight="700" letterSpacing="3">
+              NEW YORK · FRAGRANCES
+            </text>
+          </svg>
+        );
+
+      case 'ralph-lauren':
+        return (
+          <svg viewBox="0 0 260 72" className="h-14 w-full max-w-[230px]" role="img" aria-label={`${brandName} logo`}>
+            <line x1="42" y1="15" x2="218" y2="15" stroke="#B48A3E" strokeWidth="1.1" />
+            <text x="130" y="39" textAnchor="middle" fill="#0B1F3A" fontFamily={SERIF} fontSize="21" fontWeight="700" letterSpacing="3.4">
+              RALPH LAUREN
+            </text>
+            <line x1="68" y1="45" x2="192" y2="45" stroke="#B48A3E" strokeWidth="0.9" />
+            <text x="130" y="57" textAnchor="middle" fill="#B48A3E" fontFamily={SANS} fontSize="6.8" fontWeight="700" letterSpacing="3.4">
+              NEW YORK · POLO FRAGRANCES
+            </text>
+          </svg>
+        );
+
+      case 'cartier':
+        return (
+          <svg viewBox="0 0 260 72" className="h-14 w-full max-w-[230px]" role="img" aria-label={`${brandName} logo`}>
+            <rect x="34" y="13" width="192" height="46" fill="none" stroke="#B48A3E" strokeWidth="1.1" />
+            <rect x="38" y="17" width="184" height="38" fill="none" stroke="#7F1D1D" strokeWidth="0.7" />
+            <text x="130" y="40" textAnchor="middle" fill="#7F1D1D" fontFamily={SERIF} fontStyle="italic" fontSize="25" fontWeight="700" letterSpacing="2.2">
+              Cartier
+            </text>
+            <text x="130" y="51" textAnchor="middle" fill="#926F22" fontFamily={SANS} fontSize="6.4" fontWeight="700" letterSpacing="3.6">
+              PARFUMS · PARIS
+            </text>
+          </svg>
+        );
+
+      case 'chloe':
+        return (
+          <svg viewBox="0 0 260 72" className="h-14 w-full max-w-[230px]" role="img" aria-label={`${brandName} logo`}>
+            <line x1="56" y1="16" x2="204" y2="16" stroke="#B47B56" strokeWidth="1" />
+            <text x="130" y="41" textAnchor="middle" fill="#292524" fontFamily={SERIF} fontSize="24" fontWeight="600" letterSpacing="4.5">
+              Chloé
+            </text>
+            <line x1="78" y1="47" x2="182" y2="47" stroke="#B47B56" strokeWidth="0.8" />
+            <text x="130" y="58" textAnchor="middle" fill="#8C5A3C" fontFamily={SANS} fontSize="6.6" fontWeight="700" letterSpacing="3.4">
+              MAISON DE PARFUM · PARIS
+            </text>
+          </svg>
+        );
+
       default:
         return (
           <svg
@@ -1939,7 +2011,7 @@ export const BrandLogo: React.FC<BrandLogoProps> = ({ brandId, brandName }) => {
     <div
       data-testid={`brand-logo-${brandId}`}
       style={{ backgroundColor: meta.surfaceColor }}
-      className="flex h-24 w-full items-center justify-center rounded-xl border border-[#EFE6DC] px-4 py-2"
+      className="flex h-24 w-full items-center justify-center rounded-xl border border-[#EFE3E3] px-4 py-2"
     >
       {renderSvg()}
     </div>

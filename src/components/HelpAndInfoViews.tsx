@@ -48,25 +48,25 @@ export const WishlistView: React.FC<WishlistViewProps> = ({
 
   return (
     <section className="py-10 space-y-8">
-      <div className="border-b border-[#EAE1D8] pb-6">
-        <p className="text-xs font-semibold uppercase tracking-wider text-[#C2410C]">Saved Edit</p>
-        <h1 className="mt-1 font-display text-3xl sm:text-4xl font-medium text-[#1C1613]">
+      <div className="border-b border-[#EFE3E3] pb-6">
+        <p className="text-xs font-semibold uppercase tracking-wider text-[#B91C1C]">Saved Edit</p>
+        <h1 className="mt-1 font-display text-3xl sm:text-4xl font-medium text-[#241115]">
           Your Wishlist ({savedProducts.length})
         </h1>
       </div>
 
       {savedProducts.length === 0 ? (
-        <div className="rounded-2xl border border-[#EAE1D8] bg-white p-8 sm:p-12 text-center space-y-3">
-          <h2 className="font-display text-2xl font-medium text-[#1C1613]">
+        <div className="rounded-2xl border border-[#EFE3E3] bg-white p-8 sm:p-12 text-center space-y-3">
+          <h2 className="font-display text-2xl font-medium text-[#241115]">
             No saved products yet
           </h2>
-          <p className="text-sm text-[#6E6058]">
+          <p className="text-sm text-[#755A60]">
             Tap the heart icon on any cleanser, fragrance, or hair tool to shortlist it here.
           </p>
           <button
             type="button"
             onClick={onBrowseCatalog}
-            className="mt-2 rounded-lg bg-[#C2410C] px-5 py-2.5 text-sm font-semibold text-white hover:bg-[#9A3412]"
+            className="mt-2 rounded-lg bg-[#B91C1C] px-5 py-2.5 text-sm font-semibold text-white hover:bg-[#991B1B]"
           >
             Explore Catalog
           </button>
@@ -171,14 +171,14 @@ export const TrackOrderView: React.FC<TrackOrderViewProps> = ({
 
   return (
     <section className="py-10 space-y-8 max-w-4xl">
-      <div className="border-b border-[#EAE1D8] pb-6">
-        <p className="text-xs font-semibold uppercase tracking-wider text-[#C2410C]">
+      <div className="border-b border-[#EFE3E3] pb-6">
+        <p className="text-xs font-semibold uppercase tracking-wider text-[#B91C1C]">
           Order Lookup &amp; Status Alerts
         </p>
-        <h1 className="mt-1 font-display text-3xl sm:text-4xl font-medium text-[#1C1613]">
+        <h1 className="mt-1 font-display text-3xl sm:text-4xl font-medium text-[#241115]">
           Track Your Order
         </h1>
-        <p className="mt-1.5 text-sm text-[#6E6058]">
+        <p className="mt-1.5 text-sm text-[#755A60]">
           View step-by-step fulfillment progress from Placed to Delivered along with automated email
           notification updates.
         </p>
@@ -194,11 +194,11 @@ export const TrackOrderView: React.FC<TrackOrderViewProps> = ({
           value={query}
           onChange={(e) => setQuery(e.target.value)}
           placeholder="e.g. LK-204518 or BF-104200"
-          className="flex-1 min-w-[220px] rounded-lg border border-[#EAE1D8] bg-white px-4 py-3 text-sm font-mono-num uppercase text-[#1C1613] focus:border-[#C2410C] focus:outline-none"
+          className="flex-1 min-w-[220px] rounded-lg border border-[#EFE3E3] bg-white px-4 py-3 text-sm font-mono-num uppercase text-[#241115] focus:border-[#B91C1C] focus:outline-none"
         />
         <button
           type="submit"
-          className="inline-flex items-center gap-2 rounded-lg bg-[#C2410C] px-5 py-3 text-sm font-semibold text-white hover:bg-[#9A3412]"
+          className="inline-flex items-center gap-2 rounded-lg bg-[#B91C1C] px-5 py-3 text-sm font-semibold text-white hover:bg-[#991B1B]"
         >
           <PackageSearch className="h-4 w-4" aria-hidden="true" />
           <span>Track Order</span>
@@ -207,7 +207,7 @@ export const TrackOrderView: React.FC<TrackOrderViewProps> = ({
 
       {recentOrders.length > 0 && (
         <div className="flex flex-wrap items-center gap-2 text-xs">
-          <span className="font-semibold text-[#6E6058]">Quick Select:</span>
+          <span className="font-semibold text-[#755A60]">Quick Select:</span>
           {recentOrders.map((ord) => {
             const active = found?.orderNumber === ord.orderNumber;
             const stage = getOrderStageLabel(ord.status);
@@ -222,12 +222,12 @@ export const TrackOrderView: React.FC<TrackOrderViewProps> = ({
                 }}
                 className={`inline-flex items-center gap-1.5 rounded-lg border px-3 py-1.5 font-mono-num transition-colors ${
                   active
-                    ? 'border-[#C2410C] bg-[#FFF8F3] text-[#C2410C] font-semibold'
-                    : 'border-[#EAE1D8] bg-white text-[#1C1613] hover:border-[#1C1613]'
+                    ? 'border-[#B91C1C] bg-[#FDF2F4] text-[#B91C1C] font-semibold'
+                    : 'border-[#EFE3E3] bg-white text-[#241115] hover:border-[#241115]'
                 }`}
               >
                 <span>{ord.orderNumber}</span>
-                <span className="font-sans text-[11px] text-[#6E6058]">· {stage}</span>
+                <span className="font-sans text-[11px] text-[#755A60]">· {stage}</span>
               </button>
             );
           })}
@@ -244,30 +244,30 @@ export const TrackOrderView: React.FC<TrackOrderViewProps> = ({
       {found && (
         <div className="space-y-6">
           {/* Header Summary Card */}
-          <div className="rounded-2xl border border-[#EAE1D8] bg-white p-6 space-y-5">
-            <div className="flex flex-wrap items-start justify-between gap-4 border-b border-[#F3ECE4] pb-4">
+          <div className="rounded-2xl border border-[#EFE3E3] bg-white p-6 space-y-5">
+            <div className="flex flex-wrap items-start justify-between gap-4 border-b border-[#F7EAEC] pb-4">
               <div>
                 <div className="flex flex-wrap items-center gap-2.5">
-                  <span className="font-mono-num text-lg font-bold text-[#1C1613]">
+                  <span className="font-mono-num text-lg font-bold text-[#241115]">
                     {found.orderNumber}
                   </span>
-                  <span className="rounded-md border border-[#FDBA74]/60 bg-[#FFF3EB] px-2.5 py-0.5 text-xs font-semibold text-[#C2410C]">
+                  <span className="rounded-md border border-[#F2C6C6] bg-[#FDF2F4] px-2.5 py-0.5 text-xs font-semibold text-[#B91C1C]">
                     {getOrderStageLabel(found.status)}
                   </span>
                 </div>
-                <p className="text-xs text-[#6E6058] mt-1">
+                <p className="text-xs text-[#755A60] mt-1">
                   Placed {formatOrderDate(found.placedAt)} · {found.estimatedDelivery}
                 </p>
               </div>
               <div className="text-left sm:text-right text-xs">
-                <p className="font-semibold text-[#1C1613]">
+                <p className="font-semibold text-[#241115]">
                   {found.paymentLabel || found.paymentMethod}
                 </p>
                 {found.paymentRef && (
-                  <p className="font-mono-num text-[#6E6058]">Ref: {found.paymentRef}</p>
+                  <p className="font-mono-num text-[#755A60]">Ref: {found.paymentRef}</p>
                 )}
-                <p className="inline-flex items-center gap-1 text-[#6E6058] mt-0.5">
-                  <MapPin className="h-3.5 w-3.5 text-[#C2410C]" aria-hidden="true" />
+                <p className="inline-flex items-center gap-1 text-[#755A60] mt-0.5">
+                  <MapPin className="h-3.5 w-3.5 text-[#B91C1C]" aria-hidden="true" />
                   <span>
                     {found.city} — {found.pinCode}
                   </span>
@@ -296,13 +296,13 @@ export const TrackOrderView: React.FC<TrackOrderViewProps> = ({
                         step.state === 'completed'
                           ? 'bg-[#1E462A]'
                           : step.state === 'current'
-                            ? 'bg-[#C2410C]'
-                            : 'bg-[#F5EFE8]'
+                            ? 'bg-[#B91C1C]'
+                            : 'bg-[#F7EAEC]'
                       }`}
                     />
                     <span
                       className={`block text-[11px] font-semibold ${
-                        done ? 'text-[#1C1613]' : 'text-[#8A7B72]'
+                        done ? 'text-[#241115]' : 'text-[#8E7379]'
                       }`}
                     >
                       {step.stage}
@@ -313,9 +313,9 @@ export const TrackOrderView: React.FC<TrackOrderViewProps> = ({
             </div>
 
             {/* Detailed Vertical Timeline UI */}
-            <div className="border-t border-[#F3ECE4] pt-5">
+            <div className="border-t border-[#F7EAEC] pt-5">
               <div className="flex flex-wrap items-center justify-between gap-3 mb-4">
-                <h2 className="font-display text-xl font-medium text-[#1C1613]">
+                <h2 className="font-display text-xl font-medium text-[#241115]">
                   Order Progress Timeline
                 </h2>
 
@@ -328,9 +328,9 @@ export const TrackOrderView: React.FC<TrackOrderViewProps> = ({
                     }}
                     aria-label={`Download PDF invoice for order ${found.orderNumber}`}
                     title="Download Tax Invoice PDF"
-                    className="inline-flex items-center gap-1.5 rounded-lg border border-[#D8CEC4] bg-white px-3.5 py-2 text-xs font-semibold text-[#1C1613] hover:border-[#C2410C] hover:text-[#C2410C]"
+                    className="inline-flex items-center gap-1.5 rounded-lg border border-[#EFE3E3] bg-white px-3.5 py-2 text-xs font-semibold text-[#241115] hover:border-[#B91C1C] hover:text-[#B91C1C]"
                   >
-                    <FileDown className="h-3.5 w-3.5 text-[#C2410C]" aria-hidden="true" />
+                    <FileDown className="h-3.5 w-3.5 text-[#B91C1C]" aria-hidden="true" />
                     <span>Download Invoice PDF</span>
                   </button>
                   {nextStatus && onAdvanceOrderStatus && (
@@ -338,7 +338,7 @@ export const TrackOrderView: React.FC<TrackOrderViewProps> = ({
                       type="button"
                       disabled={isSendingEmail}
                       onClick={() => void handleAdvanceStatus(found)}
-                      className="inline-flex items-center gap-1.5 rounded-lg bg-[#1C1613] px-3.5 py-2 text-xs font-semibold text-white hover:bg-[#332924] disabled:opacity-60"
+                      className="inline-flex items-center gap-1.5 rounded-lg bg-[#241115] px-3.5 py-2 text-xs font-semibold text-white hover:bg-[#3B1A20] disabled:opacity-60"
                     >
                       <span>
                         {isSendingEmail
@@ -352,7 +352,7 @@ export const TrackOrderView: React.FC<TrackOrderViewProps> = ({
                     <button
                       type="button"
                       onClick={() => onOpenGmailComposer(found)}
-                      className="inline-flex items-center gap-1.5 rounded-lg border border-[#C2410C] bg-[#FFF8F3] px-3.5 py-2 text-xs font-semibold text-[#C2410C] hover:bg-[#C2410C] hover:text-white transition-colors"
+                      className="inline-flex items-center gap-1.5 rounded-lg border border-[#B91C1C] bg-[#FDF2F4] px-3.5 py-2 text-xs font-semibold text-[#B91C1C] hover:bg-[#B91C1C] hover:text-white transition-colors"
                     >
                       <Mail className="h-3.5 w-3.5" aria-hidden="true" />
                       <span>Compose in Gmail</span>
@@ -363,9 +363,9 @@ export const TrackOrderView: React.FC<TrackOrderViewProps> = ({
                       type="button"
                       disabled={isSendingEmail}
                       onClick={() => void handleResendEmail(found)}
-                      className="inline-flex items-center gap-1.5 rounded-lg border border-[#EAE1D8] bg-[#FCF9F5] px-3.5 py-2 text-xs font-semibold text-[#1C1613] hover:border-[#C2410C] disabled:opacity-60"
+                      className="inline-flex items-center gap-1.5 rounded-lg border border-[#EFE3E3] bg-[#FDFBF9] px-3.5 py-2 text-xs font-semibold text-[#241115] hover:border-[#B91C1C] disabled:opacity-60"
                     >
-                      <Send className="h-3.5 w-3.5 text-[#C2410C]" aria-hidden="true" />
+                      <Send className="h-3.5 w-3.5 text-[#B91C1C]" aria-hidden="true" />
                       <span>Send Status Email</span>
                     </button>
                   )}
@@ -384,7 +384,7 @@ export const TrackOrderView: React.FC<TrackOrderViewProps> = ({
                         <div
                           aria-hidden="true"
                           className={`absolute left-[13px] top-7 bottom-0 w-0.5 ${
-                            isCompleted ? 'bg-[#1E462A]' : 'bg-[#EAE1D8]'
+                            isCompleted ? 'bg-[#1E462A]' : 'bg-[#EFE3E3]'
                           }`}
                         />
                       )}
@@ -394,8 +394,8 @@ export const TrackOrderView: React.FC<TrackOrderViewProps> = ({
                           isCompleted
                             ? 'border-[#1E462A] bg-[#1E462A] text-white'
                             : isCurrent
-                              ? 'border-[#C2410C] bg-[#FFF3EB] text-[#C2410C]'
-                              : 'border-[#D8CEC4] bg-white text-[#8A7B72]'
+                              ? 'border-[#B91C1C] bg-[#FDF2F4] text-[#B91C1C]'
+                              : 'border-[#EFE3E3] bg-white text-[#8E7379]'
                         }`}
                       >
                         {isCompleted ? (
@@ -412,19 +412,19 @@ export const TrackOrderView: React.FC<TrackOrderViewProps> = ({
                           <div className="flex items-center gap-2">
                             <span
                               className={`text-sm font-semibold ${
-                                step.state === 'upcoming' ? 'text-[#8A7B72]' : 'text-[#1C1613]'
+                                step.state === 'upcoming' ? 'text-[#8E7379]' : 'text-[#241115]'
                               }`}
                             >
                               {step.stage}
                             </span>
                             {isCurrent && (
-                              <span className="rounded-md bg-[#FFF3EB] px-2 py-0.5 text-[10px] font-semibold text-[#C2410C]">
+                              <span className="rounded-md bg-[#FDF2F4] px-2 py-0.5 text-[10px] font-semibold text-[#B91C1C]">
                                 Active Milestone
                               </span>
                             )}
                           </div>
                           {step.timestamp && (
-                            <span className="font-mono-num text-[11px] text-[#6E6058]">
+                            <span className="font-mono-num text-[11px] text-[#755A60]">
                               {formatOrderDate(step.timestamp)} ·{' '}
                               {new Date(step.timestamp).toLocaleTimeString('en-IN', {
                                 hour: '2-digit',
@@ -433,7 +433,7 @@ export const TrackOrderView: React.FC<TrackOrderViewProps> = ({
                             </span>
                           )}
                         </div>
-                        <p className="mt-1 text-xs text-[#574B44] leading-relaxed">
+                        <p className="mt-1 text-xs text-[#593E43] leading-relaxed">
                           {step.description}
                         </p>
                       </div>
@@ -445,21 +445,21 @@ export const TrackOrderView: React.FC<TrackOrderViewProps> = ({
           </div>
 
           {/* Automated Email Notifications Card */}
-          <div className="rounded-2xl border border-[#EAE1D8] bg-white p-6 space-y-4">
-            <div className="flex flex-wrap items-center justify-between gap-2 border-b border-[#F3ECE4] pb-3.5">
+          <div className="rounded-2xl border border-[#EFE3E3] bg-white p-6 space-y-4">
+            <div className="flex flex-wrap items-center justify-between gap-2 border-b border-[#F7EAEC] pb-3.5">
               <div className="flex items-center gap-2">
-                <BellRing className="h-4 w-4 text-[#C2410C]" aria-hidden="true" />
-                <h2 className="font-display text-xl font-medium text-[#1C1613]">
+                <BellRing className="h-4 w-4 text-[#B91C1C]" aria-hidden="true" />
+                <h2 className="font-display text-xl font-medium text-[#241115]">
                   Automated Order Status Emails
                 </h2>
               </div>
-              <span className="text-xs text-[#6E6058]">
-                Recipient: <strong className="text-[#1C1613]">{found.email}</strong>
+              <span className="text-xs text-[#755A60]">
+                Recipient: <strong className="text-[#241115]">{found.email}</strong>
               </span>
             </div>
 
             {notifications.length === 0 ? (
-              <div className="rounded-xl border border-[#EAE1D8] bg-[#FCF9F5] p-4 flex flex-wrap items-center justify-between gap-3 text-xs text-[#574B44]">
+              <div className="rounded-xl border border-[#EFE3E3] bg-[#FDFBF9] p-4 flex flex-wrap items-center justify-between gap-3 text-xs text-[#593E43]">
                 <span>
                   Automatic email trigger fires on order placement and every status change (
                   <strong>Placed</strong>, <strong>Processing</strong>, <strong>Shipped</strong>,{' '}
@@ -470,7 +470,7 @@ export const TrackOrderView: React.FC<TrackOrderViewProps> = ({
                     type="button"
                     disabled={isSendingEmail}
                     onClick={() => void handleResendEmail(found)}
-                    className="rounded-lg border border-[#1C1613] bg-white px-3 py-1.5 font-semibold text-[#1C1613] hover:bg-[#1C1613] hover:text-white transition-colors"
+                    className="rounded-lg border border-[#241115] bg-white px-3 py-1.5 font-semibold text-[#241115] hover:bg-[#241115] hover:text-white transition-colors"
                   >
                     Trigger {getOrderStageLabel(found.status)} Email
                   </button>
@@ -486,9 +486,9 @@ export const TrackOrderView: React.FC<TrackOrderViewProps> = ({
                     <div className="flex items-start gap-2.5 min-w-0 flex-1">
                       <Mail className="h-4 w-4 text-[#1E462A] shrink-0 mt-0.5" aria-hidden="true" />
                       <div className="min-w-0 space-y-0.5">
-                        <p className="font-semibold text-[#1C1613]">{notif.subject}</p>
+                        <p className="font-semibold text-[#241115]">{notif.subject}</p>
                         <p className="text-[#2D5A3B]">{notif.previewText}</p>
-                        <p className="text-[11px] text-[#574B44]">
+                        <p className="text-[11px] text-[#593E43]">
                           To: {notif.recipientEmail} · Stage: <strong>{notif.stage}</strong>
                         </p>
                       </div>
@@ -506,15 +506,15 @@ export const TrackOrderView: React.FC<TrackOrderViewProps> = ({
           </div>
 
           {/* Items with Thumbnails */}
-          <div className="rounded-2xl border border-[#EAE1D8] bg-white p-6 space-y-4">
-            <h2 className="font-display text-xl font-medium text-[#1C1613]">
+          <div className="rounded-2xl border border-[#EFE3E3] bg-white p-6 space-y-4">
+            <h2 className="font-display text-xl font-medium text-[#241115]">
               Items in Order ({resolvedItems.reduce((s, it) => s + (it.quantity || 1), 0)})
             </h2>
             <ul className="space-y-2.5">
               {resolvedItems.map((item) => (
                 <li
                   key={item.key}
-                  className="flex items-center gap-3 rounded-xl border border-[#F3ECE4] bg-[#FCF9F5] p-3 text-sm"
+                  className="flex items-center gap-3 rounded-xl border border-[#F7EAEC] bg-[#FDFBF9] p-3 text-sm"
                 >
                   <ProductArt
                     form={item.visualForm}
@@ -523,24 +523,24 @@ export const TrackOrderView: React.FC<TrackOrderViewProps> = ({
                     accentTone={item.accentTone}
                     imageUrl={item.imageUrl}
                     imageAlt={item.name}
-                    className="h-14 w-14 rounded-lg border border-[#EAE1D8] shrink-0"
+                    className="h-14 w-14 rounded-lg border border-[#EFE3E3] shrink-0"
                   />
                   <div className="min-w-0 flex-1">
-                    <p className="text-[11px] font-semibold uppercase tracking-wider text-[#6E6058]">
+                    <p className="text-[11px] font-semibold uppercase tracking-wider text-[#755A60]">
                       {item.brand}
                     </p>
-                    <p className="font-semibold text-[#1C1613] truncate">{item.name}</p>
-                    <p className="text-xs text-[#6E6058]">
+                    <p className="font-semibold text-[#241115] truncate">{item.name}</p>
+                    <p className="text-xs text-[#755A60]">
                       {item.variantLabel} × {item.quantity}
                     </p>
                   </div>
-                  <span className="font-semibold text-[#1C1613] tabular-nums shrink-0">
+                  <span className="font-semibold text-[#241115] tabular-nums shrink-0">
                     {formatINR(item.price * item.quantity)}
                   </span>
                 </li>
               ))}
             </ul>
-            <div className="flex justify-between border-t border-[#EAE1D8] pt-3.5 text-base font-bold text-[#1C1613] tabular-nums">
+            <div className="flex justify-between border-t border-[#EFE3E3] pt-3.5 text-base font-bold text-[#241115] tabular-nums">
               <span>Order Total</span>
               <span>{formatINR(found.total)}</span>
             </div>
@@ -573,18 +573,18 @@ export const ContactView: React.FC = () => {
 
   return (
     <section className="py-10 space-y-8 max-w-2xl">
-      <div className="border-b border-[#EAE1D8] pb-6">
-        <p className="text-xs font-semibold uppercase tracking-wider text-[#C2410C]">
+      <div className="border-b border-[#EFE3E3] pb-6">
+        <p className="text-xs font-semibold uppercase tracking-wider text-[#B91C1C]">
           Customer Care
         </p>
-        <h1 className="mt-1 font-display text-3xl sm:text-4xl font-medium text-[#1C1613]">
+        <h1 className="mt-1 font-display text-3xl sm:text-4xl font-medium text-[#241115]">
           Contact Us &amp; Help Centre
         </h1>
-        <p className="mt-1.5 text-sm text-[#6E6058]">
+        <p className="mt-1.5 text-sm text-[#755A60]">
           Reach our beauty advisors at{' '}
           <a
             href="mailto:kcross.net@gmail.com"
-            className="font-semibold text-[#1C1613] hover:text-[#C2410C] transition-colors"
+            className="font-semibold text-[#241115] hover:text-[#B91C1C] transition-colors"
           >
             kcross.net@gmail.com
           </a>{' '}
@@ -608,10 +608,10 @@ export const ContactView: React.FC = () => {
       <form
         onSubmit={handleSubmit}
         noValidate
-        className="rounded-2xl border border-[#EAE1D8] bg-white p-6 space-y-4"
+        className="rounded-2xl border border-[#EFE3E3] bg-white p-6 space-y-4"
       >
         <div>
-          <label htmlFor="contact-name" className="block text-xs font-semibold text-[#1C1613] mb-1">
+          <label htmlFor="contact-name" className="block text-xs font-semibold text-[#241115] mb-1">
             Name
           </label>
           <input
@@ -619,14 +619,14 @@ export const ContactView: React.FC = () => {
             type="text"
             value={name}
             onChange={(e) => setName(e.target.value)}
-            className="w-full rounded-lg border border-[#EAE1D8] bg-[#FCF9F5] px-3.5 py-2.5 text-sm focus:border-[#C2410C] focus:outline-none"
+            className="w-full rounded-lg border border-[#EFE3E3] bg-[#FDFBF9] px-3.5 py-2.5 text-sm focus:border-[#B91C1C] focus:outline-none"
           />
           {errors.name && <p className="mt-1 text-xs text-[#B91C1C]">{errors.name}</p>}
         </div>
 
         <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
           <div>
-            <label htmlFor="contact-email" className="block text-xs font-semibold text-[#1C1613] mb-1">
+            <label htmlFor="contact-email" className="block text-xs font-semibold text-[#241115] mb-1">
               Email
             </label>
             <input
@@ -634,20 +634,20 @@ export const ContactView: React.FC = () => {
               type="email"
               value={email}
               onChange={(e) => setEmail(e.target.value)}
-              className="w-full rounded-lg border border-[#EAE1D8] bg-[#FCF9F5] px-3.5 py-2.5 text-sm focus:border-[#C2410C] focus:outline-none"
+              className="w-full rounded-lg border border-[#EFE3E3] bg-[#FDFBF9] px-3.5 py-2.5 text-sm focus:border-[#B91C1C] focus:outline-none"
             />
             {errors.email && <p className="mt-1 text-xs text-[#B91C1C]">{errors.email}</p>}
           </div>
 
           <div>
-            <label htmlFor="contact-topic" className="block text-xs font-semibold text-[#1C1613] mb-1">
+            <label htmlFor="contact-topic" className="block text-xs font-semibold text-[#241115] mb-1">
               Topic
             </label>
             <select
               id="contact-topic"
               value={topic}
               onChange={(e) => setTopic(e.target.value)}
-              className="w-full rounded-lg border border-[#EAE1D8] bg-[#FCF9F5] px-3.5 py-2.5 text-sm focus:border-[#C2410C] focus:outline-none"
+              className="w-full rounded-lg border border-[#EFE3E3] bg-[#FDFBF9] px-3.5 py-2.5 text-sm focus:border-[#B91C1C] focus:outline-none"
             >
               <option>Order &amp; Shipping</option>
               <option>Returns &amp; Refunds</option>
@@ -658,7 +658,7 @@ export const ContactView: React.FC = () => {
         </div>
 
         <div>
-          <label htmlFor="contact-message" className="block text-xs font-semibold text-[#1C1613] mb-1">
+          <label htmlFor="contact-message" className="block text-xs font-semibold text-[#241115] mb-1">
             Message
           </label>
           <textarea
@@ -667,14 +667,14 @@ export const ContactView: React.FC = () => {
             value={message}
             onChange={(e) => setMessage(e.target.value)}
             placeholder="Include your order ID or product question..."
-            className="w-full rounded-lg border border-[#EAE1D8] bg-[#FCF9F5] px-3.5 py-2.5 text-sm focus:border-[#C2410C] focus:outline-none"
+            className="w-full rounded-lg border border-[#EFE3E3] bg-[#FDFBF9] px-3.5 py-2.5 text-sm focus:border-[#B91C1C] focus:outline-none"
           />
           {errors.message && <p className="mt-1 text-xs text-[#B91C1C]">{errors.message}</p>}
         </div>
 
         <button
           type="submit"
-          className="rounded-lg bg-[#C2410C] px-6 py-3 text-sm font-semibold text-white hover:bg-[#9A3412]"
+          className="rounded-lg bg-[#B91C1C] px-6 py-3 text-sm font-semibold text-white hover:bg-[#991B1B]"
         >
           Send Message
         </button>
@@ -706,9 +706,9 @@ export const FaqView: React.FC = () => {
 
   return (
     <section className="py-10 space-y-6 max-w-3xl">
-      <div className="border-b border-[#EAE1D8] pb-6">
-        <p className="text-xs font-semibold uppercase tracking-wider text-[#C2410C]">Help</p>
-        <h1 className="mt-1 font-display text-3xl sm:text-4xl font-medium text-[#1C1613]">
+      <div className="border-b border-[#EFE3E3] pb-6">
+        <p className="text-xs font-semibold uppercase tracking-wider text-[#B91C1C]">Help</p>
+        <h1 className="mt-1 font-display text-3xl sm:text-4xl font-medium text-[#241115]">
           Frequently Asked Questions
         </h1>
       </div>
@@ -719,23 +719,23 @@ export const FaqView: React.FC = () => {
           return (
             <div
               key={item.q}
-              className="rounded-xl border border-[#EAE1D8] bg-white overflow-hidden"
+              className="rounded-xl border border-[#EFE3E3] bg-white overflow-hidden"
             >
               <button
                 type="button"
                 aria-expanded={open}
                 onClick={() => setOpenIdx(open ? null : idx)}
-                className="w-full flex items-center justify-between gap-4 px-5 py-4 text-left font-semibold text-sm text-[#1C1613]"
+                className="w-full flex items-center justify-between gap-4 px-5 py-4 text-left font-semibold text-sm text-[#241115]"
               >
                 <span>{item.q}</span>
                 <ChevronDown
-                  className={`h-4 w-4 text-[#6E6058] shrink-0 transition-transform ${
+                  className={`h-4 w-4 text-[#755A60] shrink-0 transition-transform ${
                     open ? 'rotate-180' : ''
                   }`}
                 />
               </button>
               {open && (
-                <div className="px-5 pb-4 text-sm text-[#574B44] leading-relaxed border-t border-[#F3ECE4] pt-3">
+                <div className="px-5 pb-4 text-sm text-[#593E43] leading-relaxed border-t border-[#F7EAEC] pt-3">
                   {item.a}
                 </div>
               )}
@@ -805,23 +805,23 @@ export const EditorialPolicyView: React.FC<{
 
   return (
     <section className="py-10 space-y-6 max-w-3xl">
-      <div className="border-b border-[#EAE1D8] pb-6">
-        <p className="text-xs font-semibold uppercase tracking-wider text-[#C2410C]">
+      <div className="border-b border-[#EFE3E3] pb-6">
+        <p className="text-xs font-semibold uppercase tracking-wider text-[#B91C1C]">
           {copy.eyebrow}
         </p>
-        <h1 className="mt-1 font-display text-3xl sm:text-4xl font-medium text-[#1C1613]">
+        <h1 className="mt-1 font-display text-3xl sm:text-4xl font-medium text-[#241115]">
           {copy.title}
         </h1>
       </div>
 
-      <div className="space-y-4 text-sm text-[#574B44] leading-relaxed">
+      <div className="space-y-4 text-sm text-[#593E43] leading-relaxed">
         {copy.paragraphs.map((p) => (
           <p key={p}>{p}</p>
         ))}
         <ul className="space-y-2.5 pt-2">
           {copy.bullets.map((b) => (
-            <li key={b} className="flex items-start gap-2.5 text-[#1C1613]">
-              <Check className="h-4 w-4 text-[#C2410C] shrink-0 mt-0.5" aria-hidden="true" />
+            <li key={b} className="flex items-start gap-2.5 text-[#241115]">
+              <Check className="h-4 w-4 text-[#B91C1C] shrink-0 mt-0.5" aria-hidden="true" />
               <span>{b}</span>
             </li>
           ))}

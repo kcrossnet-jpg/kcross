@@ -79,13 +79,16 @@ export const ProductArt: React.FC<ProductArtProps> = ({
   }
 
   if (form === 'giftcard') {
-    const isLightCard = surfaceTone.toUpperCase() === '#FCF9F5';
+    const isLightCard = surfaceTone.toUpperCase() === '#FCF9F5' || surfaceTone.toUpperCase() === '#FDFBF9';
     const isOrangeCard = accentTone.toUpperCase() === '#9A3412';
-    const cardBg = isOrangeCard
-      ? 'bg-gradient-to-br from-[#C2410C] via-[#EA580C] to-[#9A3412] text-white border-[#FDBA74]/50'
-      : isLightCard
-        ? 'bg-[#FCF9F5] text-[#1C1613] border-[#D8CEC4]'
-        : 'bg-gradient-to-br from-[#1C1613] via-[#2B201B] to-[#1C1613] text-[#FCF9F5] border-[#FDBA74]/40';
+    const isCrimsonCard = accentTone.toUpperCase() === '#B91C1C' || accentTone.toUpperCase() === '#991B1B';
+    const cardBg = isCrimsonCard
+      ? 'bg-gradient-to-br from-[#6B0F1A] via-[#991B1B] to-[#3B0A14] text-[#FDFBF9] border-[#F4D59A]/45'
+      : isOrangeCard
+        ? 'bg-gradient-to-br from-[#C2410C] via-[#EA580C] to-[#9A3412] text-white border-[#FDBA74]/50'
+        : isLightCard
+          ? 'bg-[#FDFBF9] text-[#241115] border-[#D9C5C8]'
+          : 'bg-gradient-to-br from-[#1C1613] via-[#2B201B] to-[#1C1613] text-[#FCF9F5] border-[#F4D59A]/40';
 
     return (
       <div
@@ -96,7 +99,7 @@ export const ProductArt: React.FC<ProductArtProps> = ({
         <div
           className={`relative w-full h-full rounded-lg border p-1.5 flex flex-col items-center justify-center gap-1 shadow-sm ${cardBg}`}
         >
-          <div className="h-8 w-8 sm:h-9 sm:w-9 rounded-md bg-white p-0.5 shadow-sm border border-[#EAE1D8]/80 flex items-center justify-center shrink-0">
+          <div className="h-8 w-8 sm:h-9 sm:w-9 rounded-md bg-white p-0.5 shadow-sm border border-[#EFE3E3]/80 flex items-center justify-center shrink-0">
             <img
               src="/assets/aistudio/imgi_5_images_e8c25121.jpg"
               alt="Kcross india"
@@ -105,7 +108,7 @@ export const ProductArt: React.FC<ProductArtProps> = ({
           </div>
           <span
             className={`text-[7.5px] font-semibold uppercase tracking-[0.16em] leading-none whitespace-nowrap ${
-              isLightCard ? 'text-[#C2410C]' : 'text-[#FFF3EB]'
+              isLightCard ? 'text-[#B91C1C]' : 'text-[#F4D59A]'
             }`}
           >
             E-GIFT CARD

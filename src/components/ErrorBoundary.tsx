@@ -43,19 +43,19 @@ export class ErrorBoundary extends React.Component<
     }
 
     return (
-      <div className="min-h-screen bg-[#FCF9F5] text-[#1C1613] flex items-center justify-center p-6">
-        <div className="max-w-md w-full rounded-2xl border border-[#EAE1D8] bg-white p-7 sm:p-8 shadow-sm space-y-4">
-          <p className="text-xs font-semibold uppercase tracking-wider text-[#C2410C]">
+      <div className="min-h-screen bg-[#FDFBF9] text-[#241115] flex items-center justify-center p-6">
+        <div className="max-w-md w-full rounded-2xl border border-[#EFE3E3] bg-white p-7 sm:p-8 shadow-sm space-y-4">
+          <p className="text-xs font-semibold uppercase tracking-wider text-[#B91C1C]">
             kcross india store
           </p>
-          <h1 className="font-display text-2xl font-bold text-[#1C1613]">
+          <h1 className="font-display text-2xl font-bold text-[#241115]">
             Something interrupted your session
           </h1>
-          <p className="text-sm text-[#574B44] leading-relaxed">{this.state.message}</p>
+          <p className="text-sm text-[#593E43] leading-relaxed">{this.state.message}</p>
           <button
             type="button"
             onClick={() => window.location.reload()}
-            className="w-full rounded-lg bg-[#C2410C] px-5 py-3 text-sm font-semibold text-white transition-colors hover:bg-[#9A3412]"
+            className="w-full rounded-lg bg-[#B91C1C] px-5 py-3 text-sm font-semibold text-white transition-colors hover:bg-[#991B1B]"
           >
             Reload Storefront
           </button>
