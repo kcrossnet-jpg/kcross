@@ -56,6 +56,7 @@ interface PaymentGatewayViewProps {
   appliedCoupon: string | null;
   authReady: boolean;
   isAuthenticated: boolean;
+  authUserUid?: string | null;
   draft: PendingCheckoutDraft | null;
   latestNotification?: OrderEmailNotification | null;
   onEditDelivery: () => void;
@@ -71,6 +72,7 @@ export const PaymentGatewayView: React.FC<PaymentGatewayViewProps> = ({
   appliedCoupon,
   authReady,
   isAuthenticated,
+  authUserUid = null,
   draft,
   latestNotification,
   onEditDelivery,
@@ -121,6 +123,13 @@ export const PaymentGatewayView: React.FC<PaymentGatewayViewProps> = ({
       active = false;
     };
   }, []);
+
+  useEffect(() => {
+    setConfirmedOrder(null);
+    setCardHolder(draft?.customerName ?? '');
+    setErrors({});
+    setGatewayError(null);
+  }, [authUserUid, isAuthenticated]);
 
   useEffect(() => {
     const prevDraft = prevDraftRef.current;
@@ -524,6 +533,7 @@ export const PaymentGatewayView: React.FC<PaymentGatewayViewProps> = ({
       const placedAt = new Date().toISOString();
       const placedStep = ORDER_TIMELINE_STEPS[0];
       const newOrder: OrderRecord = {
+        ...(authUserUid ? { uid: authUserUid } : {}),
         orderNumber,
         placedAt,
         status: 'Confirmed',

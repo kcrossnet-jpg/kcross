@@ -94,6 +94,7 @@ export interface BeautyService {
 
 export interface ServiceBooking {
   id: string;
+  uid?: string;
   serviceId: string;
   serviceName: string;
   storeId: string;
@@ -223,6 +224,7 @@ export interface RazorpayVerifyResponse {
 }
 
 export interface OrderRecord {
+  uid?: string;
   orderNumber: string;
   placedAt: string;
   status: 'Confirmed' | 'Packed' | 'In Transit' | 'Delivered';

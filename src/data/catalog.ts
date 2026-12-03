@@ -99,7 +99,7 @@ export const BRANDS: BrandInfo[] = [
     origin: 'Paris & London',
     tier: 'Luxury',
     specialty: 'Millésime heritage fragrances crafted with rare natural essences',
-    highlight: 'Aventus Millésime Eau de Parfum',
+    highlight: 'Royal Oud EDP & Jardin d’Amalfi EDP',
   },
   {
     id: 'cetaphil',
@@ -155,7 +155,7 @@ export const BRANDS: BrandInfo[] = [
     origin: 'Professional Salon Tools',
     tier: 'Salon Pro',
     specialty: 'Ergonomic thermal straighteners, blow brushes & split-end trimmers',
-    highlight: 'No More Split Ends Trimmer',
+    highlight: 'Blow Brush Ceramic, Curlers & No More Split Ends Trimmer',
   },
   {
     id: 'pac-cosmetics',
@@ -259,7 +259,7 @@ export const BRANDS: BrandInfo[] = [
     origin: 'Paris, France',
     tier: 'Luxury',
     specialty: 'Sculptural metallics, energetic marine woods, and avant-garde ambergris blends',
-    highlight: 'Invictus Aqua, Ultraviolet & XS EDT',
+    highlight: 'Invictus Aqua, 1 Million & XS EDT',
   },
   {
     id: 'burberry',
@@ -797,9 +797,17 @@ export const BRANDS: BrandInfo[] = [
     specialty: 'Ergonomic lightweight salon hair dryers, blow brushes & heat styling appliances',
     highlight: 'Ultralight 2000 Hair Dryer - Orange',
   },
+  {
+    id: 'ikonic-professional',
+    name: 'Ikonic Professional',
+    origin: 'Mumbai, India',
+    tier: 'Salon Pro',
+    specialty: 'Salon-grade nano-titanium straighteners, BLDC & high-wattage dryers, curling tongs & clippers',
+    highlight: 'Pro Titanium Shine, Blaze 2000W & Pro 2800+ Dryer',
+  },
 ];
 
-export const PRODUCTS: Product[] = [
+const CORE_PRODUCTS: Product[] = [
   {
     id: 'bf-1',
     slug: 'davidoff-cool-water-edt-200-ml',
@@ -931,55 +939,6 @@ export const PRODUCTS: Product[] = [
       { label: 'Sand Beige 02', price: 349, mrp: 499, swatchHex: '#DFB695' },
       { label: 'Honey Spice 04', price: 349, mrp: 499, swatchHex: '#C28B67' },
     ],
-  },
-  {
-    id: 'bf-6',
-    slug: 'alan-truman-no-more-split-ends-trimmer',
-    category: 'appliances',
-    subCategory: 'Grooming & Trimmers',
-    brand: 'Alan Truman',
-    name: 'No More Split Ends Automatic Trimmer',
-    subtitle: 'Cordless · Preserves Length While Trimming',
-    price: 2999,
-    mrp: 4499,
-    tag: 'Weekly Deal',
-    rating: 4.6,
-    reviewCount: 193,
-    inStock: true,
-    visualForm: 'appliance',
-    surfaceTone: '#EAE8E6',
-    accentTone: '#2E292B',
-    description:
-      'Precision-guided dual-blade trimmer that safely snips only brittle, frayed split ends along the hair shaft without sacrificing overall length.',
-    keyIngredients: ['Ceramic-Coated Rotary Blades', 'USB-C Rechargeable Li-Ion Cell', '1/8" & 1/4" Spacer Guides'],
-    howToUse: 'Feed dry, detangled, straight sections slowly through the guide chamber from root to tip.',
-    variants: [
-      { label: 'Obsidian Matte Black', price: 2999, mrp: 4499, swatchHex: '#252223' },
-      { label: 'Rose Champagne', price: 3199, mrp: 4699, swatchHex: '#C89B96' },
-    ],
-  },
-  {
-    id: 'bf-7',
-    slug: 'alan-truman-blow-brush-ceramic',
-    category: 'appliances',
-    subCategory: 'Hair Styling Tools',
-    brand: 'Alan Truman',
-    name: 'The Blow Brush Ceramic Volumizer',
-    subtitle: '1200W · Ionic Tourmaline Oval Barrel',
-    price: 2699,
-    mrp: 3699,
-    tag: 'Salon Pro',
-    rating: 4.8,
-    reviewCount: 510,
-    inStock: true,
-    visualForm: 'appliance',
-    surfaceTone: '#EFECE9',
-    accentTone: '#3F3A3D',
-    description:
-      'One-step drying and smoothing brush with ionic tourmaline barrel and tangle-free tufted bristles for salon-bouncy blowouts at home.',
-    keyIngredients: ['Tourmaline Ceramic Barrel', '3 Heat & Speed Settings', '360° Swivel Cord'],
-    howToUse: 'Towel-dry hair to 70% dampness, section, and glide from roots to ends with slight tension.',
-    variants: [{ label: 'Original Matte Black', price: 2699, mrp: 3699 }],
   },
   {
     id: 'bf-8',
@@ -1114,8 +1073,8 @@ export const PRODUCTS: Product[] = [
     brand: "L'Oréal Professionnel",
     name: 'Serie Expert Vitamino Color Shampoo',
     subtitle: '300 ml · Resveratrol Colour Radiance',
-    price: 790,
-    mrp: 895,
+    price: 680,
+    mrp: 845,
     tag: 'Salon Pro',
     rating: 4.7,
     reviewCount: 430,
@@ -1123,12 +1082,21 @@ export const PRODUCTS: Product[] = [
     visualForm: 'shampoo',
     surfaceTone: '#F7EBEF',
     accentTone: '#B84A6E',
+    imageUrl:
+      'https://media.beautiful.in/media/catalog/product/cache/7c9a3bac3226bb16a4e00479967ed6c2/8/9/8901526509225-1.jpg',
+    galleryImages: [
+      'https://media.beautiful.in/media/catalog/product/cache/7c9a3bac3226bb16a4e00479967ed6c2/8/9/8901526509225-1.jpg',
+      'https://media.beautiful.in/media/catalog/product/cache/7c9a3bac3226bb16a4e00479967ed6c2/8/9/8901526509225-2.jpg',
+      'https://media.beautiful.in/media/catalog/product/cache/7c9a3bac3226bb16a4e00479967ed6c2/8/9/8901526509225-3.jpg',
+      'https://media.beautiful.in/media/catalog/product/cache/7c9a3bac3226bb16a4e00479967ed6c2/8/9/8901526509225-4.jpg',
+      'https://media.beautiful.in/media/catalog/product/cache/7c9a3bac3226bb16a4e00479967ed6c2/8/9/8901526509225-5.jpg',
+    ],
     description:
       'Salon-grade colour-protecting shampoo powered by resveratrol antioxidants to shield dyed hair from UV fading for up to 8 weeks.',
     keyIngredients: ['Resveratrol Polyphenols', 'Panthenol', 'Salicylic Acid'],
     howToUse: 'Emulsify through wet hair, massage scalp gently for 1 minute, and rinse thoroughly.',
     variants: [
-      { label: '300 ml Shampoo', price: 790, mrp: 895 },
+      { label: '300 ml Shampoo', price: 680, mrp: 845 },
       { label: '500 ml Salon Pack', price: 1190, mrp: 1350 },
     ],
   },
@@ -1154,32 +1122,6 @@ export const PRODUCTS: Product[] = [
     keyIngredients: ['Beeswax', 'Carnauba Wax', 'Emollient Conditioning Esters'],
     howToUse: 'Warm a pea-sized amount between palms and sculpt through dry hair.',
     variants: [{ label: '85 ml Jar', price: 880, mrp: 990 }],
-  },
-  {
-    id: 'bf-17',
-    slug: 'creed-aventus-millesime-edp',
-    category: 'fragrance',
-    subCategory: 'Eau de Parfum',
-    brand: 'Creed',
-    name: 'Aventus Millésime Eau de Parfum',
-    subtitle: '100 ml · Bergamot, Birch & Ambergris',
-    price: 26500,
-    mrp: 29500,
-    tag: 'Luxury',
-    rating: 5.0,
-    reviewCount: 94,
-    inStock: true,
-    visualForm: 'perfume',
-    surfaceTone: '#EDEDED',
-    accentTone: '#262324',
-    description:
-      'Celebrated French millésime eau de parfum pairing crisp hand-picked Calabrian bergamot and blackcurrant with smoky birch and oakmoss.',
-    keyIngredients: ['Calabrian Bergamot', 'Blackcurrant', 'Smoky Birch', 'Oakmoss & Ambergris'],
-    howToUse: 'Apply 1–2 sprays to chest or wrists; allow natural dry-down without rubbing.',
-    variants: [
-      { label: '100 ml EDP', price: 26500, mrp: 29500 },
-      { label: '50 ml EDP', price: 18900, mrp: 21000 },
-    ],
   },
   {
     id: 'bf-18',
@@ -1756,29 +1698,6 @@ export const PRODUCTS: Product[] = [
     keyIngredients: ['French Lavender & Rosemary', 'Lemon Verbena', 'Juniper & Leather', 'Oakmoss & Sandalwood'],
     howToUse: 'Spray lightly across neck, shoulders, and wrists for timeless fougère longevity.',
     variants: [{ label: '100 ml EDT', price: 2750, mrp: null }],
-  },
-  {
-    id: 'bf-41',
-    slug: 'paco-rabanne-ultraviolet-man-edt-100ml',
-    category: 'fragrance',
-    subCategory: 'Eau de Toilette',
-    brand: 'Paco Rabanne',
-    name: 'Paco Rabanne Ultraviolet Man EDT',
-    subtitle: '100 ml · Liquid Mint, Vetiver & Luminous Grey Amber',
-    price: 3850,
-    mrp: 5500,
-    tag: 'Weekly Deal',
-    rating: 4.8,
-    reviewCount: 164,
-    inStock: true,
-    visualForm: 'perfume',
-    surfaceTone: '#EEEAF5',
-    accentTone: '#4C2B73',
-    description:
-      'Avant-garde masculine eau de toilette spotlighting organic grey amber heightened by crisp green mint, organic vetiver, and sensual oakmoss in its signature glass-silicone spray flacon.',
-    keyIngredients: ['Liquid Mint', 'Organic Vetiver', 'Crystal Oakmoss', 'Luminous Grey Amber'],
-    howToUse: 'Mist onto collar and wrists from 15 cm away for vibrant amber-woody projection.',
-    variants: [{ label: '100 ml EDT', price: 3850, mrp: 5500 }],
   },
   {
     id: 'bf-42',
@@ -2529,98 +2448,6 @@ export const PRODUCTS: Product[] = [
     variants: [{ label: '105 ml EDP', price: 2399, mrp: 2999 }],
   },
   {
-    id: 'bf-71',
-    slug: 'armaf-legasi-eau-de-parfum-for-women-100ml',
-    category: 'fragrance',
-    subCategory: 'Eau de Parfum',
-    brand: 'Armaf',
-    name: 'Armaf Legasi Eau De Parfum For Women',
-    subtitle: '100 ml · Peach, Litchi, Jasmine & Cashmere Cedar',
-    price: 945,
-    mrp: 1350,
-    tag: 'Weekly Deal',
-    rating: 4.7,
-    reviewCount: 92,
-    inStock: true,
-    visualForm: 'perfume',
-    surfaceTone: '#F7EFEF',
-    accentTone: '#9C5260',
-    description:
-      'Delicate fruity-floral eau de parfum opening with lively bergamot, lemon, peach, and litchi before unfolding into jasmine, lily of the valley, spiced apple, musk, and cedarwood.',
-    keyIngredients: ['Peach & Litchi', 'Jasmine & Lily of the Valley', 'Crisp Apple', 'Sandalwood & Musk'],
-    howToUse: 'Apply to wrists and neck after dressing for cheerful floral-fruity wear.',
-    variants: [{ label: '100 ml EDP', price: 945, mrp: 1350 }],
-  },
-  {
-    id: 'bf-72',
-    slug: 'armaf-legasi-eau-de-parfum-for-men-100ml',
-    category: 'fragrance',
-    subCategory: 'Eau de Parfum',
-    brand: 'Armaf',
-    name: 'Armaf Legasi Eau De Parfum For Men',
-    subtitle: '100 ml · Lavender, Petitgrain, Sage & Oakmoss',
-    price: 945,
-    mrp: 1350,
-    tag: 'Weekly Deal',
-    rating: 4.8,
-    reviewCount: 118,
-    inStock: true,
-    visualForm: 'perfume',
-    surfaceTone: '#EEEFF2',
-    accentTone: '#49505C',
-    description:
-      'Classic tailored woody-musky fougère opening with French lavender, rosemary, and petitgrain over rose, jasmine, galbanum, and clary sage on a base of cedar, sandalwood, and oakmoss.',
-    keyIngredients: ['Lavender & Petitgrain', 'Rosemary & Clary Sage', 'Sandalwood & Cedar', 'Musk & Oakmoss'],
-    howToUse: 'Spray onto collar and pulse zones for refined all-day poise.',
-    variants: [{ label: '100 ml EDP', price: 945, mrp: 1350 }],
-  },
-  {
-    id: 'bf-73',
-    slug: 'armaf-the-warrior-eau-de-toilette-for-men-100ml',
-    category: 'fragrance',
-    subCategory: 'Eau de Toilette',
-    brand: 'Armaf',
-    name: 'Armaf The Warrior Eau De Toilette For Men',
-    subtitle: '100 ml · Aromatic Lavender, Florals & Patchouli',
-    price: 877,
-    mrp: 1350,
-    tag: 'Weekly Deal',
-    rating: 4.7,
-    reviewCount: 84,
-    inStock: true,
-    visualForm: 'perfume',
-    surfaceTone: '#ECECEB',
-    accentTone: '#383A36',
-    description:
-      'Enigmatic woody aromatic eau de toilette where naturally masculine lavender cascades into a modern floral heart anchored by a bold, earthy patchouli structure.',
-    keyIngredients: ['Crushed Lavender', 'Modern Floral Accord', 'Earthy Patchouli', 'Warm Woods'],
-    howToUse: 'Mist onto chest and wrists for bold daily projection.',
-    variants: [{ label: '100 ml EDT', price: 877, mrp: 1350 }],
-  },
-  {
-    id: 'bf-74',
-    slug: 'armaf-tag-him-pour-homme-eau-de-toilette-for-men-100ml',
-    category: 'fragrance',
-    subCategory: 'Eau de Toilette',
-    brand: 'Armaf',
-    name: 'Armaf Tag Him Pour Homme EDT for Men',
-    subtitle: '100 ml · Grapefruit, Pink Pepper, Ginger & Cedar',
-    price: 877,
-    mrp: 1350,
-    tag: 'Weekly Deal',
-    rating: 4.8,
-    reviewCount: 176,
-    inStock: true,
-    visualForm: 'perfume',
-    surfaceTone: '#EAECEE',
-    accentTone: '#2E3B4E',
-    description:
-      'Energizing aromatic woody eau de toilette combining bright lemon, grapefruit, and lavender with crisp pink pepper, fresh ginger, cedarwood, vetiver, and warm amber dry-down.',
-    keyIngredients: ['Lemon & Grapefruit', 'Pink Pepper & Ginger', 'Lavender & Cedar', 'Vetiver & Amber'],
-    howToUse: 'Spray on neck and wrists before work or evening social plans.',
-    variants: [{ label: '100 ml EDT', price: 877, mrp: 1350 }],
-  },
-  {
     id: 'bf-75',
     slug: 'the-pride-of-armaf-pour-homme-edp-for-men-100ml',
     category: 'fragrance',
@@ -2741,53 +2568,6 @@ export const PRODUCTS: Product[] = [
     variants: [{ label: '100 ml EDP', price: 877, mrp: 1350 }],
   },
   {
-    id: 'bf-80',
-    slug: 'armaf-radical-eau-de-parfum-for-women-100ml',
-    category: 'fragrance',
-    subCategory: 'Eau de Parfum',
-    brand: 'Armaf',
-    name: 'Armaf Radical Eau De Parfum For Women',
-    subtitle: '100 ml · Spiced Cinnamon, Geranium, Incense & Amber',
-    price: 1019,
-    mrp: 1699,
-    tag: 'Weekly Deal',
-    rating: 4.7,
-    reviewCount: 79,
-    inStock: true,
-    visualForm: 'perfume',
-    imageUrl: 'https://cdn.shopify.com/s/files/1/0285/1763/0090/files/armaf-radical-eau-de-parfum-for-women-100ml.jpg?v=1630661210',
-    surfaceTone: '#F3ECE8',
-    accentTone: '#6B402D',
-    description:
-      'Alluring spicy-woody Radical Brown eau de parfum uniting intense cinnamon, cracked pepper, and lemon zest with warm lavender, geranium, smoky incense, tobacco accord, and musky amber.',
-    keyIngredients: ['Cinnamon & Pepper', 'Lavender & Geranium', 'Smoky Incense', 'Amber & Musk'],
-    howToUse: 'Spray lightly on pulse points for warm, spiced evening radiance.',
-    variants: [{ label: '100 ml EDP', price: 1019, mrp: 1699 }],
-  },
-  {
-    id: 'bf-81',
-    slug: 'armaf-odyssey-homme-black-eau-de-parfum-for-men-100ml',
-    category: 'fragrance',
-    subCategory: 'Eau de Parfum',
-    brand: 'Armaf',
-    name: 'Armaf Odyssey Homme Black EDP For Men',
-    subtitle: '100 ml · Vanilla Bean, Spiced Amber & Leather',
-    price: 1012,
-    mrp: 1350,
-    tag: 'Weekly Deal',
-    rating: 4.8,
-    reviewCount: 143,
-    inStock: true,
-    visualForm: 'perfume',
-    surfaceTone: '#EAEAEA',
-    accentTone: '#1F1F21',
-    description:
-      'Deep obsidian-housed oriental eau de parfum pairing creamy Madagascar vanilla and warm amber with spiced iris, jasmine, and supple leather for sleek evening longevity.',
-    keyIngredients: ['Warm Amber', 'Madagascar Vanilla', 'Iris & Oriental Spices', 'Supple Leather'],
-    howToUse: 'Apply to neck and chest for rich evening projection.',
-    variants: [{ label: '100 ml EDP', price: 1012, mrp: 1350 }],
-  },
-  {
     id: 'bf-82',
     slug: 'armaf-hunter-eau-de-parfum-for-men-100ml',
     category: 'fragrance',
@@ -2812,29 +2592,6 @@ export const PRODUCTS: Product[] = [
     variants: [{ label: '100 ml EDP', price: 934, mrp: 1699 }],
   },
   {
-    id: 'bf-83',
-    slug: 'armaf-high-street-eau-de-parfum-for-women-100ml',
-    category: 'fragrance',
-    subCategory: 'Eau de Parfum',
-    brand: 'Armaf',
-    name: 'Armaf High Street Eau De Parfum for Women',
-    subtitle: '100 ml · Magnolia, Honeysuckle & Tangy Raspberry',
-    price: 810,
-    mrp: 1350,
-    tag: 'Weekly Deal',
-    rating: 4.7,
-    reviewCount: 88,
-    inStock: true,
-    visualForm: 'perfume',
-    surfaceTone: '#F7EDF2',
-    accentTone: '#A6466F',
-    description:
-      'Chic blooming floral eau de parfum marrying fresh sparkling citrus, magnolia blossom, honeysuckle, and tangy raspberry with velvety cashmere wood, amber, and soft musk.',
-    keyIngredients: ['Sparkling Citrus', 'Magnolia & Honeysuckle', 'Tangy Raspberry', 'Cashmere Wood & Musk'],
-    howToUse: 'Mist over pulse points for luminous city daytime freshness.',
-    variants: [{ label: '100 ml EDP', price: 810, mrp: 1350 }],
-  },
-  {
     id: 'bf-84',
     slug: 'armaf-vanity-femme-essence-eau-de-parfum-for-women-100ml',
     category: 'fragrance',
@@ -2857,29 +2614,6 @@ export const PRODUCTS: Product[] = [
     keyIngredients: ['Bitter Orange & Peach', 'Freesia & Orange Blossom', 'Rose & Magnolia', 'Vanilla, Musk & Amber'],
     howToUse: 'Apply to wrists and collarbone for uplifting floral-fruity charm.',
     variants: [{ label: '100 ml EDP', price: 810, mrp: 1350 }],
-  },
-  {
-    id: 'bf-85',
-    slug: 'armaf-derby-club-house-blue-eau-de-toilette-100ml',
-    category: 'fragrance',
-    subCategory: 'Eau de Toilette',
-    brand: 'Armaf',
-    name: 'Armaf Derby Club House Blue Eau De Toilette',
-    subtitle: '100 ml · Lavender, Patchouli, Tonka & White Amber',
-    price: 810,
-    mrp: 1350,
-    tag: 'Weekly Deal',
-    rating: 4.7,
-    reviewCount: 95,
-    inStock: true,
-    visualForm: 'perfume',
-    surfaceTone: '#E8EEF5',
-    accentTone: '#294F7A',
-    description:
-      'Pure aromatic-fougere eau de toilette opening with natural French lavender and bergamot over an intriguing heart of patchouli and black woods, rounded by tonka bean, white amber, and vanilla.',
-    keyIngredients: ['Lavender & Bergamot', 'Patchouli & Black Woods', 'Tonka Bean', 'White Amber & Vanilla'],
-    howToUse: 'Spray on neck and wrists for smooth everyday freshness.',
-    variants: [{ label: '100 ml EDT', price: 810, mrp: 1350 }],
   },
   {
     id: 'bf-86',
@@ -2985,29 +2719,6 @@ export const PRODUCTS: Product[] = [
       'Bold, citrus-driven niche eau de parfum balanced by an aromatic floral heart and the musky, earthy warmth of rich patchouli.',
     keyIngredients: ['Zesty Citrus', 'Aromatic Florals', 'Rich Patchouli', 'Warm Musk'],
     howToUse: 'Mist onto collar and wrists for sharp day-to-evening distinction.',
-    variants: [{ label: '100 ml EDP', price: 1749, mrp: 2499 }],
-  },
-  {
-    id: 'bf-90',
-    slug: 'armaf-niche-bucephalus-xi-eau-de-parfum-for-men-100ml',
-    category: 'fragrance',
-    subCategory: 'Eau de Parfum',
-    brand: 'Armaf',
-    name: 'Armaf Niche Bucephalus-XI EDP for Men',
-    subtitle: '100 ml · Rose, Jasmine, Vanilla & Ambergris',
-    price: 1749,
-    mrp: 2499,
-    tag: 'Weekly Deal',
-    rating: 4.8,
-    reviewCount: 97,
-    inStock: true,
-    visualForm: 'perfume',
-    surfaceTone: '#F3EFEA',
-    accentTone: '#614D3B',
-    description:
-      'Sophisticated niche signature opening with sparkling freshness into an opulent heart of rose and jasmine before climaxing in a sensual base of clean musk, vanilla, and ambergris.',
-    keyIngredients: ['Sparkling Citrus', 'Rose & Jasmine', 'Creamy Vanilla', 'Musk & Ambergris'],
-    howToUse: 'Spray lightly on pulse points for long-lasting noble sillage.',
     variants: [{ label: '100 ml EDP', price: 1749, mrp: 2499 }],
   },
   {
@@ -17662,30 +17373,6 @@ export const PRODUCTS: Product[] = [
     variants: [{"label":"100 ml","price":9899,"mrp":12999}],
   },
   {
-    id: "bf-724",
-    slug: "pleasures-summer-bouquet-edp-vintage",
-    category: "fragrance",
-    subCategory: "Eau de Parfum",
-    brand: "Estee Lauder",
-    name: "Pleasures Summer Bouquet EDP (Vintage) (100 ml)",
-    subtitle: "100 ml · Violet, Lily",
-    price: 9099,
-    mrp: 9600,
-    tag: "Bestseller",
-    rating: 4.9,
-    reviewCount: 179,
-    inStock: true,
-    visualForm: "perfume",
-    surfaceTone: "#F2ECF5",
-    accentTone: "#4C1D95",
-    imageUrl: "https://cdn.shopify.com/s/files/1/0553/6858/1293/products/Pleasures_Summer_bouquet_woman_EDP_100_ml_Double.jpg?v=1706344012",
-    galleryImages: ["https://cdn.shopify.com/s/files/1/0553/6858/1293/products/Pleasures_Summer_bouquet_woman_EDP_100_ml_Double.jpg?v=1706344012"],
-    description: "Pleasures Summer Bouquet by Estee Lauder is a Floral Fruity fragrance for women. Pleasures Summer Bouquet was launched in 2006. Top notes are Violet, Lily, Pepper, Tuberose and Freesia, middle notes are Peony, Lilac, Jasmine, Rose, Berry Fruits, Geranium and Lily-of-the-Valley, base notes are Cedar, Patchouli, Musk and Sandalwood. It is an EDP Concentrated Perfume.",
-    keyIngredients: ["Violet","Lily","Pepper","Tuberose","Freesia"],
-    howToUse: "Mist lightly onto warm pulse points—wrists, collarbone, and behind the ears—from 15 cm away.",
-    variants: [{"label":"100 ml","price":9099,"mrp":9600}],
-  },
-  {
     id: "bf-725",
     slug: "pleasures-pop-edp-vintage",
     category: "fragrance",
@@ -23134,30 +22821,6 @@ export const PRODUCTS: Product[] = [
     variants: [{"label":"125 ml","price":6149,"mrp":8500}],
   },
   {
-    id: "bf-965",
-    slug: "polo-red-rush-1-2ml-vial",
-    category: "fragrance",
-    subCategory: "Eau de Toilette",
-    brand: "Ralph Lauren",
-    name: "Polo Red Rush EDT Vial 1.2 ml",
-    subtitle: "1.2 ml · Pineapple, Mandarin Orange",
-    price: 199,
-    mrp: 399,
-    tag: "Weekly Deal",
-    rating: 4.9,
-    reviewCount: 120,
-    inStock: true,
-    visualForm: "perfume",
-    surfaceTone: "#E8EEF5",
-    accentTone: "#2E5B88",
-    imageUrl: "https://cdn.shopify.com/s/files/1/0494/5353/1290/products/Polo_Red_rush_man_1.2_ml_open.jpg?v=1680772658",
-    galleryImages: ["https://cdn.shopify.com/s/files/1/0494/5353/1290/products/Polo_Red_rush_man_1.2_ml_open.jpg?v=1680772658"],
-    description: "Polo Red Rush (Vial Perfume 1.2 ml) by Ralph Lauren is a Aromatic Fruity fragrance for men. This is a new fragrance. Polo Red Rush was launched in 2018. Top notes are Pineapple, Mandarin Orange, Lemon and Grapefruit, middle notes are Mint, Red Apple, Orange Blossom, Saffron and Lavender, base notes are Musk, Coffee and Cedar. It is an EDT Concentrated Vial Perfume.",
-    keyIngredients: ["Pineapple","Mandarin Orange","Lemon","Grapefruit","Mint"],
-    howToUse: "Mist lightly onto warm pulse points—wrists, collarbone, and behind the ears—from 15 cm away.",
-    variants: [{"label":"1.2 ml","price":199,"mrp":399}],
-  },
-  {
     id: "bf-966",
     slug: "polo-supreme-cashmere",
     category: "fragrance",
@@ -28067,7 +27730,11563 @@ export const PRODUCTS: Product[] = [
       "Select your desired heat and speed setting, attach the concentrator nozzle for sleek tension drying or a diffuser for curls, and finish with the Cool Shot button to lock in shine.",
     variants: [{ label: "Orange · 2000W", price: 1845, mrp: 2300, swatchHex: "#FF6B1A" }],
   },
+  {
+    id: "bf-1176",
+    slug: "ikonic-professional-hair-straightener-glam-black",
+    category: "appliances",
+    subCategory: "Hair Styling Tools",
+    brand: "Ikonic Professional",
+    name: "Hair Straightener Glam (Black)",
+    subtitle: "Black · Frizz-Free Negative Ion Tech · Adjustable Temperature Control",
+    price: 3502,
+    mrp: 4250,
+    tag: "Salon Pro",
+    rating: 4.8,
+    reviewCount: 54,
+    inStock: true,
+    visualForm: "appliance",
+    surfaceTone: "#F3F1ED",
+    accentTone: "#B45309",
+    imageUrl: "https://media.beautiful.in/media/catalog/product/cache/7c9a3bac3226bb16a4e00479967ed6c2/8/9/8904231000421-1.jpg",
+    galleryImages: ["https://media.beautiful.in/media/catalog/product/cache/7c9a3bac3226bb16a4e00479967ed6c2/8/9/8904231000421-1.jpg","https://media.beautiful.in/media/catalog/product/cache/7c9a3bac3226bb16a4e00479967ed6c2/8/9/8904231000421-2.jpg","https://media.beautiful.in/media/catalog/product/cache/7c9a3bac3226bb16a4e00479967ed6c2/8/9/8904231000421-3.jpg","https://media.beautiful.in/media/catalog/product/cache/7c9a3bac3226bb16a4e00479967ed6c2/8/9/8904231000421-4.jpg","https://media.beautiful.in/media/catalog/product/cache/7c9a3bac3226bb16a4e00479967ed6c2/8/9/8904231000421-5.jpg","https://media.beautiful.in/media/catalog/product/cache/7c9a3bac3226bb16a4e00479967ed6c2/8/9/8904231000421-6.jpg"],
+    description: "The IKONIC GLAM is a highly versatile straightener, specializing in straightening, curls, flicks and waves as well. Equipped with negative ion technology, it eliminates static and frizz while providing a sleek and glossy finish.",
+    keyIngredients: ["Frizz-Free Negative Ion Tech","Adjustable Temperature Control","Floating Snag-Free Plates","360° Tangle-Free Swivel Cord"],
+    howToUse: "Pre-heat on dry, heat-protected hair to suit your texture, divide into clean sections, and glide steadily from roots to ends for glossy alignment.",
+    variants: [{"label":"Black","price":3502,"mrp":4250,"swatchHex":"#18181B"}],
+  },
+  {
+    id: "bf-1177",
+    slug: "ikonic-professional-hair-straightener-s3-black",
+    category: "appliances",
+    subCategory: "Hair Styling Tools",
+    brand: "Ikonic Professional",
+    name: "Hair Straightener S3 (Black)",
+    subtitle: "Black · Ceramic Heat Distribution · Adjustable Temperature Control",
+    price: 4326,
+    mrp: 5250,
+    tag: "Bestseller",
+    rating: 4.7,
+    reviewCount: 77,
+    inStock: true,
+    visualForm: "appliance",
+    surfaceTone: "#F3F1ED",
+    accentTone: "#B45309",
+    imageUrl: "https://media.beautiful.in/media/catalog/product/cache/7c9a3bac3226bb16a4e00479967ed6c2/8/9/8904231002753-1.jpg",
+    galleryImages: ["https://media.beautiful.in/media/catalog/product/cache/7c9a3bac3226bb16a4e00479967ed6c2/8/9/8904231002753-1.jpg","https://media.beautiful.in/media/catalog/product/cache/7c9a3bac3226bb16a4e00479967ed6c2/8/9/8904231002753-2.jpg","https://media.beautiful.in/media/catalog/product/cache/7c9a3bac3226bb16a4e00479967ed6c2/8/9/8904231002753-3.jpg","https://media.beautiful.in/media/catalog/product/cache/7c9a3bac3226bb16a4e00479967ed6c2/8/9/8904231002753-4.jpg","https://media.beautiful.in/media/catalog/product/cache/7c9a3bac3226bb16a4e00479967ed6c2/8/9/8904231002753-5.jpg","https://media.beautiful.in/media/catalog/product/cache/7c9a3bac3226bb16a4e00479967ed6c2/8/9/8904231002753-6.jpg"],
+    description: "The IKONIC ceramic flat iron plates disperses heat evenly and enables you to carry out styling efficiently. It seals cuticles to lock in moisture and leaves the hair smooth and shiny.",
+    keyIngredients: ["Ceramic Heat Distribution","Adjustable Temperature Control","Floating Snag-Free Plates","360° Tangle-Free Swivel Cord"],
+    howToUse: "Pre-heat on dry, heat-protected hair to suit your texture, divide into clean sections, and glide steadily from roots to ends for glossy alignment.",
+    variants: [{"label":"Black","price":4326,"mrp":5250,"swatchHex":"#18181B"}],
+  },
+  {
+    id: "bf-1178",
+    slug: "ikonic-professional-hair-straightener-straight-black",
+    category: "appliances",
+    subCategory: "Hair Styling Tools",
+    brand: "Ikonic Professional",
+    name: "Hair Straightener Straight (Black)",
+    subtitle: "Black · Nano Titanium Floating Plates · Ceramic Heat Distribution",
+    price: 5356,
+    mrp: 6500,
+    tag: "Luxury",
+    rating: 4.9,
+    reviewCount: 100,
+    inStock: true,
+    visualForm: "appliance",
+    surfaceTone: "#F3F1ED",
+    accentTone: "#B45309",
+    imageUrl: "https://media.beautiful.in/media/catalog/product/cache/7c9a3bac3226bb16a4e00479967ed6c2/8/9/8904231000148-1.jpg",
+    galleryImages: ["https://media.beautiful.in/media/catalog/product/cache/7c9a3bac3226bb16a4e00479967ed6c2/8/9/8904231000148-1.jpg","https://media.beautiful.in/media/catalog/product/cache/7c9a3bac3226bb16a4e00479967ed6c2/8/9/8904231000148-2.jpg","https://media.beautiful.in/media/catalog/product/cache/7c9a3bac3226bb16a4e00479967ed6c2/8/9/8904231000148-3.jpg","https://media.beautiful.in/media/catalog/product/cache/7c9a3bac3226bb16a4e00479967ed6c2/8/9/8904231000148-4.jpg","https://media.beautiful.in/media/catalog/product/cache/7c9a3bac3226bb16a4e00479967ed6c2/8/9/8904231000148-5.jpg","https://media.beautiful.in/media/catalog/product/cache/7c9a3bac3226bb16a4e00479967ed6c2/8/9/8904231000148-6.jpg"],
+    description: "With a sleek curved design for easier control, the advanced ceramic pro straightener makes straightening and curling easier and faster than ever. It's adjustable temperature control and advanced floating ceramic plates with nano titanium technology makes for a smoother, faster performance.",
+    keyIngredients: ["Nano Titanium Floating Plates","Ceramic Heat Distribution","Adjustable Temperature Control","Floating Snag-Free Plates"],
+    howToUse: "Pre-heat on dry, heat-protected hair to suit your texture, divide into clean sections, and glide steadily from roots to ends for glossy alignment.",
+    variants: [{"label":"Black","price":5356,"mrp":6500,"swatchHex":"#18181B"}],
+  },
+  {
+    id: "bf-1179",
+    slug: "ikonic-professional-hair-dryer-blaze-black",
+    category: "appliances",
+    subCategory: "Hair Styling Tools",
+    brand: "Ikonic Professional",
+    name: "Hair Dryer Blaze (Black)",
+    subtitle: "Black · 2000W High-Power Motor · Multiple Heat & Speed Settings",
+    price: 2365,
+    mrp: 2950,
+    tag: "Salon Pro",
+    rating: 4.6,
+    reviewCount: 123,
+    inStock: true,
+    visualForm: "appliance",
+    surfaceTone: "#F3F1ED",
+    accentTone: "#B45309",
+    imageUrl: "https://media.beautiful.in/media/catalog/product/cache/7c9a3bac3226bb16a4e00479967ed6c2/8/9/8904231000759-1.jpg",
+    galleryImages: ["https://media.beautiful.in/media/catalog/product/cache/7c9a3bac3226bb16a4e00479967ed6c2/8/9/8904231000759-1.jpg","https://media.beautiful.in/media/catalog/product/cache/7c9a3bac3226bb16a4e00479967ed6c2/8/9/8904231000759-2.jpg","https://media.beautiful.in/media/catalog/product/cache/7c9a3bac3226bb16a4e00479967ed6c2/8/9/8904231000759-3.jpg","https://media.beautiful.in/media/catalog/product/cache/7c9a3bac3226bb16a4e00479967ed6c2/8/9/8904231000759-4.jpg"],
+    description: "Blaze through your everyday styling with this 2000W powerhouse hair dryer that gives you a salon quality blowout at home. It comes with 2 heat and 2 speed settings giving you perfect control in creating any hairstyle.",
+    keyIngredients: ["2000W High-Power Motor","Multiple Heat & Speed Settings","Concentrator Airflow Nozzle","Salon-Length Swivel Cord"],
+    howToUse: "Towel-dry hair to 70% moisture, select your preferred heat and airflow speed, attach the concentrator nozzle for sleek blowouts, and finish with Cool Shot.",
+    variants: [{"label":"Black","price":2365,"mrp":2950,"swatchHex":"#18181B"}],
+  },
+  {
+    id: "bf-1180",
+    slug: "ikonic-professional-vibe-plus-hair-straightener-teal",
+    category: "appliances",
+    subCategory: "Hair Styling Tools",
+    brand: "Ikonic Professional",
+    name: "Vibe Plus Hair Straightener (Teal)",
+    subtitle: "Teal · 72W High-Power Motor · Ceramic Heat Distribution",
+    price: 5125,
+    mrp: 6400,
+    tag: "Bestseller",
+    rating: 4.8,
+    reviewCount: 146,
+    inStock: true,
+    visualForm: "appliance",
+    surfaceTone: "#F3F1ED",
+    accentTone: "#B45309",
+    imageUrl: "https://media.beautiful.in/media/catalog/product/cache/7c9a3bac3226bb16a4e00479967ed6c2/8/9/8904231014633-1.png",
+    galleryImages: ["https://media.beautiful.in/media/catalog/product/cache/7c9a3bac3226bb16a4e00479967ed6c2/8/9/8904231014633-1.png","https://media.beautiful.in/media/catalog/product/cache/7c9a3bac3226bb16a4e00479967ed6c2/8/9/8904231014633-2.png","https://media.beautiful.in/media/catalog/product/cache/7c9a3bac3226bb16a4e00479967ed6c2/8/9/8904231014633-3.png","https://media.beautiful.in/media/catalog/product/cache/7c9a3bac3226bb16a4e00479967ed6c2/8/9/8904231014633-4.png"],
+    description: "Introducing the Vibe+ Hair Straightener with 72W of power. This versatile styling tool comes in three stunning colors (white, peach, and teal) and offers a range of features for creating beautiful hairstyles. With overheat protection, a side lock switch, and a professional-length swivel cord, it provides convenience and safety. The LED temperature display and adjustable temperature settings (ranging from 130 to 235 degrees Celsius) cater to different hair textures and styles. The floating ceramic plates ensure even heat distribution, minimizing the risk of hot spots and damage. With the PTC heater and ionic technology, you can reduce frizz, enhance shine, and seal cuticles, resulting in sleek and transformed locks. Enjoy effortless styling and optimal results with the Vibe+ Hair Straightener's wide plates and advanced features. • Overheat Protection: The safety feature ensures that the hair straightener automatically turns off after 60 minutes of inactivity • Side lock Switch: Allows you to securely lock the plates together when the straightener is not in use. • Professional lengthened swivel cord: provides flexibility and ease of use, allowing you to move the straightener around without the cord tangling or getting in the way. • LED Temperature Display: Allows you to easily monitor and adjust the heat settings according to your preferences and hair type. • Adjustable temperature Settings: The adjustable settings typically start from 130 degrees Celsius and go up to 235 degrees Celsius, providing versatility for different hair textures and styles. • Floating ceramic Plates: The ceramic material ensures even heat distribution, minimizing the risk of hot spots that could damage the hair. The floating plates adjust to the hair strands, providing consistent pressure and smooth gliding for effective straightening. • PTC Heater: PTC heaters are known for their fast heat-up time and temperature stability. They maintain a constant heat level throughout the straightening process, ensuring efficient performance and preventing excessive heat exposure to the hair. • Ionic technology: Helps in reducing frizz, enhances shine, seals cuticles, retains moisture, and speeds up the styling process. Wider Plates (4.5CM): Effortless styling with wide plates for faster straightening. Advanced heat distribution ensures optimal results. designed with advanced heat distribution for even styling. Enjoy a seamless straightening experience and effortlessly transform your hair into sleek, beautiful locks. Rating: 110-240V~50hz-60hz 72W.",
+    keyIngredients: ["72W High-Power Motor","Ceramic Heat Distribution","Frizz-Free Negative Ion Tech","Rapid PTC Heater Recovery"],
+    howToUse: "Pre-heat on dry, heat-protected hair to suit your texture, divide into clean sections, and glide steadily from roots to ends for glossy alignment.",
+    variants: [{"label":"Teal","price":5125,"mrp":6400,"swatchHex":"#0D9488"}],
+  },
+  {
+    id: "bf-1181",
+    slug: "ikonic-professional-crimper-s9-hair-styler-black-crew",
+    category: "appliances",
+    subCategory: "Hair Styling Tools",
+    brand: "Ikonic Professional",
+    name: "Crimper S9+ Hair Styler (Black)",
+    subtitle: "Black · Frizz-Free Negative Ion Tech · Rapid PTC Heater Recovery",
+    price: 4885,
+    mrp: 6100,
+    tag: "New",
+    rating: 4.8,
+    reviewCount: 169,
+    inStock: true,
+    visualForm: "appliance",
+    surfaceTone: "#F3F1ED",
+    accentTone: "#B45309",
+    imageUrl: "https://media.beautiful.in/media/catalog/product/cache/7c9a3bac3226bb16a4e00479967ed6c2/8/9/8904231000179-1.png",
+    galleryImages: ["https://media.beautiful.in/media/catalog/product/cache/7c9a3bac3226bb16a4e00479967ed6c2/8/9/8904231000179-1.png","https://media.beautiful.in/media/catalog/product/cache/7c9a3bac3226bb16a4e00479967ed6c2/8/9/8904231000179-2.png","https://media.beautiful.in/media/catalog/product/cache/7c9a3bac3226bb16a4e00479967ed6c2/8/9/8904231000179-3.png","https://media.beautiful.in/media/catalog/product/cache/7c9a3bac3226bb16a4e00479967ed6c2/8/9/8904231000179-4.png"],
+    description: "This Ikonic s9+ hair styler lifts your hair and provides volume instantly. The ergonomic design features a professional wider plate, giving you a more subtle effect. It also has a 360 degree long professional swivel cord that allows full freedom of movement for suited styling. Professional wider plate with crimper function. Professional PTC Heater for immediate heat up and rapid heat recovery. Adjustable temperature dial settings up to 230°C for all hair types. Tourmaline technology for effortless results in one go. Negative ion technology eliminates static and frizz. Sleek ergonomic design. Single voltage. Extra-long 9 feet professional length cord and 360° swivel tangle-free cord.",
+    keyIngredients: ["Frizz-Free Negative Ion Tech","Rapid PTC Heater Recovery","360° Salon Swivel Cord","Adjustable Temperature Control"],
+    howToUse: "Work through dry, detangled hair in horizontal sections near the roots or lengths, clamping gently for 3–5 seconds per pass to build textured volume.",
+    variants: [{"label":"Black","price":4885,"mrp":6100,"swatchHex":"#18181B"}],
+  },
+  {
+    id: "bf-1182",
+    slug: "ikonic-professional-hair-straightener-slim-titanium-shine-black",
+    category: "appliances",
+    subCategory: "Hair Styling Tools",
+    brand: "Ikonic Professional",
+    name: "Hair Straightener Slim Titanium Shine (Black)",
+    subtitle: "Black · Nano Titanium Floating Plates · Ceramic Heat Distribution",
+    price: 5712,
+    mrp: 8500,
+    tag: "Luxury",
+    rating: 4.7,
+    reviewCount: 192,
+    inStock: true,
+    visualForm: "appliance",
+    surfaceTone: "#F3F1ED",
+    accentTone: "#B45309",
+    imageUrl: "https://media.beautiful.in/media/catalog/product/cache/7c9a3bac3226bb16a4e00479967ed6c2/8/9/8904231000131-1.jpg",
+    galleryImages: ["https://media.beautiful.in/media/catalog/product/cache/7c9a3bac3226bb16a4e00479967ed6c2/8/9/8904231000131-1.jpg","https://media.beautiful.in/media/catalog/product/cache/7c9a3bac3226bb16a4e00479967ed6c2/8/9/8904231000131-2.jpg","https://media.beautiful.in/media/catalog/product/cache/7c9a3bac3226bb16a4e00479967ed6c2/8/9/8904231000131-3.jpg","https://media.beautiful.in/media/catalog/product/cache/7c9a3bac3226bb16a4e00479967ed6c2/8/9/8904231000131-4.jpg"],
+    description: "IKONIC's Slim Titanium Shine has longer plates for styling longer, thicker, and afro Caribbean hair. This hair straightener is ultra-fast, heats up with instant recovery, and is primed with a one-hour auto shut off function and professional PTC and dual ceramic heaters.",
+    keyIngredients: ["Nano Titanium Floating Plates","Ceramic Heat Distribution","1-Hour Auto Shut-Off","Rapid PTC Heater Recovery"],
+    howToUse: "Pre-heat on dry, heat-protected hair to suit your texture, divide into clean sections, and glide steadily from roots to ends for glossy alignment.",
+    variants: [{"label":"Black","price":5712,"mrp":8500,"swatchHex":"#18181B"}],
+  },
+  {
+    id: "bf-1183",
+    slug: "ikonic-professional-hair-straightener-gleam-rose-gold",
+    category: "appliances",
+    subCategory: "Hair Styling Tools",
+    brand: "Ikonic Professional",
+    name: "Hair Straightener Gleam (Rose Gold)",
+    subtitle: "Rose Gold · Far-Infrared Gentle Heat · Adjustable Temperature Control",
+    price: 6405,
+    mrp: 8000,
+    tag: "Luxury",
+    rating: 4.9,
+    reviewCount: 215,
+    inStock: true,
+    visualForm: "appliance",
+    surfaceTone: "#F3F1ED",
+    accentTone: "#B45309",
+    imageUrl: "https://media.beautiful.in/media/catalog/product/cache/7c9a3bac3226bb16a4e00479967ed6c2/8/9/8904231000483-1.jpg",
+    galleryImages: ["https://media.beautiful.in/media/catalog/product/cache/7c9a3bac3226bb16a4e00479967ed6c2/8/9/8904231000483-1.jpg","https://media.beautiful.in/media/catalog/product/cache/7c9a3bac3226bb16a4e00479967ed6c2/8/9/8904231000483-2.jpg","https://media.beautiful.in/media/catalog/product/cache/7c9a3bac3226bb16a4e00479967ed6c2/8/9/8904231000483-3.jpg","https://media.beautiful.in/media/catalog/product/cache/7c9a3bac3226bb16a4e00479967ed6c2/8/9/8904231000483-4.jpg","https://media.beautiful.in/media/catalog/product/cache/7c9a3bac3226bb16a4e00479967ed6c2/8/9/8904231000483-5.jpg"],
+    description: "The IKONIC Gleam has super-slim and extremely durable rose gold plates for styling longer, thicker hair. These plates emit gentle, far-infrared heat that is kinder to hair, heats it from the inside out and eliminates frizz.",
+    keyIngredients: ["Far-Infrared Gentle Heat","Adjustable Temperature Control","Floating Snag-Free Plates","360° Tangle-Free Swivel Cord"],
+    howToUse: "Pre-heat on dry, heat-protected hair to suit your texture, divide into clean sections, and glide steadily from roots to ends for glossy alignment.",
+    variants: [{"label":"Rose Gold","price":6405,"mrp":8000,"swatchHex":"#D4A373"}],
+  },
+  {
+    id: "bf-1184",
+    slug: "ikonic-professional-hair-straightener-pro-titanium-shine",
+    category: "appliances",
+    subCategory: "Hair Styling Tools",
+    brand: "Ikonic Professional",
+    name: "Hair Straightener Pro Titanium Shine",
+    subtitle: "Signature Salon Edition · Nano Titanium Floating Plates · Ceramic Heat Distribution",
+    price: 6375,
+    mrp: 8500,
+    tag: "Luxury",
+    rating: 4.6,
+    reviewCount: 238,
+    inStock: true,
+    visualForm: "appliance",
+    surfaceTone: "#F3F1ED",
+    accentTone: "#B45309",
+    imageUrl: "https://media.beautiful.in/media/catalog/product/cache/7c9a3bac3226bb16a4e00479967ed6c2/8/9/8904231000124-1.jpg",
+    galleryImages: ["https://media.beautiful.in/media/catalog/product/cache/7c9a3bac3226bb16a4e00479967ed6c2/8/9/8904231000124-1.jpg","https://media.beautiful.in/media/catalog/product/cache/7c9a3bac3226bb16a4e00479967ed6c2/8/9/8904231000124-2.jpg","https://media.beautiful.in/media/catalog/product/cache/7c9a3bac3226bb16a4e00479967ed6c2/8/9/8904231000124-3.jpg","https://media.beautiful.in/media/catalog/product/cache/7c9a3bac3226bb16a4e00479967ed6c2/8/9/8904231000124-4.jpg","https://media.beautiful.in/media/catalog/product/cache/7c9a3bac3226bb16a4e00479967ed6c2/8/9/8904231000124-5.jpg","https://media.beautiful.in/media/catalog/product/cache/7c9a3bac3226bb16a4e00479967ed6c2/8/9/8904231000124-6.jpg"],
+    description: "IKONIC's Slim Titanium Shine has longer plates for styling longer, thicker, and afro Caribbean hair. This hair straightener is ultra fast, heats up with instant recovery and is primed with a one-hour auto shut off function and professional PTC and dual ceramic heaters.",
+    keyIngredients: ["Nano Titanium Floating Plates","Ceramic Heat Distribution","1-Hour Auto Shut-Off","Rapid PTC Heater Recovery"],
+    howToUse: "Pre-heat on dry, heat-protected hair to suit your texture, divide into clean sections, and glide steadily from roots to ends for glossy alignment.",
+    variants: [{"label":"Signature Salon Edition","price":6375,"mrp":8500,"swatchHex":"#18181B"}],
+  },
+  {
+    id: "bf-1185",
+    slug: "ikonic-professional-hair-straightener-supremo-black",
+    category: "appliances",
+    subCategory: "Hair Styling Tools",
+    brand: "Ikonic Professional",
+    name: "Hair Straightener Supremo (Black)",
+    subtitle: "Black · Nano Titanium Floating Plates · Frizz-Free Negative Ion Tech",
+    price: 6750,
+    mrp: 9000,
+    tag: "Luxury",
+    rating: 4.8,
+    reviewCount: 71,
+    inStock: true,
+    visualForm: "appliance",
+    surfaceTone: "#F3F1ED",
+    accentTone: "#B45309",
+    imageUrl: "https://media.beautiful.in/media/catalog/product/cache/7c9a3bac3226bb16a4e00479967ed6c2/8/9/8904231000834-1.jpg",
+    galleryImages: ["https://media.beautiful.in/media/catalog/product/cache/7c9a3bac3226bb16a4e00479967ed6c2/8/9/8904231000834-1.jpg","https://media.beautiful.in/media/catalog/product/cache/7c9a3bac3226bb16a4e00479967ed6c2/8/9/8904231000834-2.jpg","https://media.beautiful.in/media/catalog/product/cache/7c9a3bac3226bb16a4e00479967ed6c2/8/9/8904231000834-3.jpg","https://media.beautiful.in/media/catalog/product/cache/7c9a3bac3226bb16a4e00479967ed6c2/8/9/8904231000834-4.jpg","https://media.beautiful.in/media/catalog/product/cache/7c9a3bac3226bb16a4e00479967ed6c2/8/9/8904231000834-5.jpg"],
+    description: "Titanium coated plates emit gentle heat giving hair a glossy,sleek and shiny finish.Titanium coated plates instantly heat upto 230 in just 50 seconds.Ion generator emits negative ions to reduce dramatically reduce static and frizz without damaging the hair.Safe to use on chemically treated hair and minimise any damage.LED digital for accurate temperature control.Titanium plates heat up quickly and evenly providing smooth and frizz free results for all types of hair.Shuts off automatically after (60 mins).Rubberished body for comfortable grip and control.",
+    keyIngredients: ["Nano Titanium Floating Plates","Frizz-Free Negative Ion Tech","Digital LED Temperature Display","Adjustable Temperature Control"],
+    howToUse: "Pre-heat on dry, heat-protected hair to suit your texture, divide into clean sections, and glide steadily from roots to ends for glossy alignment.",
+    variants: [{"label":"Black","price":6750,"mrp":9000,"swatchHex":"#18181B"}],
+  },
+  {
+    id: "bf-1186",
+    slug: "ikonic-professional-hair-dryer-superstar-black",
+    category: "appliances",
+    subCategory: "Hair Styling Tools",
+    brand: "Ikonic Professional",
+    name: "Hair Dryer Superstar (Black)",
+    subtitle: "Black · Multiple Heat & Speed Settings · Concentrator Airflow Nozzle",
+    price: 1445,
+    mrp: 1800,
+    tag: "Bestseller",
+    rating: 4.8,
+    reviewCount: 94,
+    inStock: true,
+    visualForm: "appliance",
+    surfaceTone: "#F3F1ED",
+    accentTone: "#B45309",
+    imageUrl: "https://media.beautiful.in/media/catalog/product/cache/7c9a3bac3226bb16a4e00479967ed6c2/8/9/8904231000704-1.jpg",
+    galleryImages: ["https://media.beautiful.in/media/catalog/product/cache/7c9a3bac3226bb16a4e00479967ed6c2/8/9/8904231000704-1.jpg","https://media.beautiful.in/media/catalog/product/cache/7c9a3bac3226bb16a4e00479967ed6c2/8/9/8904231000704-2.jpg"],
+    description: "The compact size and lightweight design of the Mini Dryer makes it the perfect travel companion. This styling tool is small yet powerful enough to help you achieve shiny, smooth hair.",
+    keyIngredients: ["Multiple Heat & Speed Settings","Concentrator Airflow Nozzle","Salon-Length Swivel Cord","High-Velocity AC Airflow"],
+    howToUse: "Towel-dry hair to 70% moisture, select your preferred heat and airflow speed, attach the concentrator nozzle for sleek blowouts, and finish with Cool Shot.",
+    variants: [{"label":"Black","price":1445,"mrp":1800,"swatchHex":"#18181B"}],
+  },
+  {
+    id: "bf-1187",
+    slug: "ikonic-professional-hair-dryer-2800-black",
+    category: "appliances",
+    subCategory: "Hair Styling Tools",
+    brand: "Ikonic Professional",
+    name: "Hair Dryer 2800 (Black)",
+    subtitle: "Black · 2800W High-Power Motor · Cool Shot Style Lock",
+    price: 5005,
+    mrp: 6250,
+    tag: "New",
+    rating: 4.7,
+    reviewCount: 117,
+    inStock: true,
+    visualForm: "appliance",
+    surfaceTone: "#F3F1ED",
+    accentTone: "#B45309",
+    imageUrl: "https://media.beautiful.in/media/catalog/product/cache/7c9a3bac3226bb16a4e00479967ed6c2/8/9/8904231004573-1.jpg",
+    galleryImages: ["https://media.beautiful.in/media/catalog/product/cache/7c9a3bac3226bb16a4e00479967ed6c2/8/9/8904231004573-1.jpg","https://media.beautiful.in/media/catalog/product/cache/7c9a3bac3226bb16a4e00479967ed6c2/8/9/8904231004573-2.jpg","https://media.beautiful.in/media/catalog/product/cache/7c9a3bac3226bb16a4e00479967ed6c2/8/9/8904231004573-3.jpg","https://media.beautiful.in/media/catalog/product/cache/7c9a3bac3226bb16a4e00479967ed6c2/8/9/8904231004573-4.jpg"],
+    description: "¥ Rating: 220V-240V-50HZ-60HZ 240oW ~ 2800W ¥ 4 heat and 2 speed combination plus cool shot option ¥ Overheating protection device ¥ 2.8M lengthened cord for flexibility ¥ Hang-up loop for convenient storage ¥ Low noise functioning: ensures minimal noise while styling ¥ Extra power: equipped with a powerful AC motor with 2400W Ð 2800W strength for high performance professional blowouts. ¥ Overheat protection: Allows the tool to automatically shut down in case of over-heating. ¥ Nozzles: two interchangeable nozzles condense airflow to the targeted area. ¥ Flexible cord: High copper density cable for sustainability.",
+    keyIngredients: ["2800W High-Power Motor","Cool Shot Style Lock","Built-In Overheat Protection","Multiple Heat & Speed Settings"],
+    howToUse: "Towel-dry hair to 70% moisture, select your preferred heat and airflow speed, attach the concentrator nozzle for sleek blowouts, and finish with Cool Shot.",
+    variants: [{"label":"Black","price":5005,"mrp":6250,"swatchHex":"#18181B"}],
+  },
+  {
+    id: "bf-1188",
+    slug: "ikonic-professional-hair-dryer-dynamite",
+    category: "appliances",
+    subCategory: "Hair Styling Tools",
+    brand: "Ikonic Professional",
+    name: "Hair Dryer Dynamite",
+    subtitle: "Signature Salon Edition · 2800W High-Power Motor · Cool Shot Style Lock",
+    price: 7012,
+    mrp: 9350,
+    tag: "Luxury",
+    rating: 4.9,
+    reviewCount: 140,
+    inStock: true,
+    visualForm: "appliance",
+    surfaceTone: "#F3F1ED",
+    accentTone: "#B45309",
+    imageUrl: "https://media.beautiful.in/media/catalog/product/cache/7c9a3bac3226bb16a4e00479967ed6c2/8/9/8904231004580-1.jpg",
+    galleryImages: ["https://media.beautiful.in/media/catalog/product/cache/7c9a3bac3226bb16a4e00479967ed6c2/8/9/8904231004580-1.jpg","https://media.beautiful.in/media/catalog/product/cache/7c9a3bac3226bb16a4e00479967ed6c2/8/9/8904231004580-2.jpg","https://media.beautiful.in/media/catalog/product/cache/7c9a3bac3226bb16a4e00479967ed6c2/8/9/8904231004580-3.jpg","https://media.beautiful.in/media/catalog/product/cache/7c9a3bac3226bb16a4e00479967ed6c2/8/9/8904231004580-4.jpg"],
+    description: "¥ Rating: 220V-240V-50HZ-60HZ 240oW ~ 2800W ¥ 4 heat and 2 speed combination plus cool shot option ¥ Overheating protection device ¥ 2 big & 2 small nozzles for any hairstyling need ¥ 3M lengthened cord for flexibility ¥ Hang-up loop for convenient storage ¥ Professional high speed AC motor for extreme velocity, maximum concentrated airflow speed and high temperature. ¥ Low noise functioning: ensures minimal noise while styling ¥ Extra power: equipped with a powerful AC motor with 2400W Ð 2800W strength for high performance professional blowouts. ¥ Overheat protection: Allows the tool to automatically shut down in case of over-heating. ¥ Nozzles: two interchangeable nozzles condense airflow to the targeted area. ¥ Flexible cord: High copper density cable for sustainability.",
+    keyIngredients: ["2800W High-Power Motor","Cool Shot Style Lock","Built-In Overheat Protection","Multiple Heat & Speed Settings"],
+    howToUse: "Towel-dry hair to 70% moisture, select your preferred heat and airflow speed, attach the concentrator nozzle for sleek blowouts, and finish with Cool Shot.",
+    variants: [{"label":"Signature Salon Edition","price":7012,"mrp":9350,"swatchHex":"#18181B"}],
+  },
+  {
+    id: "bf-1189",
+    slug: "ikonic-professional-hair-dryer-2100-pro-black",
+    category: "appliances",
+    subCategory: "Hair Styling Tools",
+    brand: "Ikonic Professional",
+    name: "Hair Dryer 2100 Pro (Black)",
+    subtitle: "Black · 2100W High-Power Motor · Multiple Heat & Speed Settings",
+    price: 2865,
+    mrp: 3575,
+    tag: "Bestseller",
+    rating: 4.6,
+    reviewCount: 163,
+    inStock: true,
+    visualForm: "appliance",
+    surfaceTone: "#F3F1ED",
+    accentTone: "#B45309",
+    imageUrl: "https://media.beautiful.in/media/catalog/product/cache/7c9a3bac3226bb16a4e00479967ed6c2/8/9/8904231012691-1.jpg",
+    galleryImages: ["https://media.beautiful.in/media/catalog/product/cache/7c9a3bac3226bb16a4e00479967ed6c2/8/9/8904231012691-1.jpg","https://media.beautiful.in/media/catalog/product/cache/7c9a3bac3226bb16a4e00479967ed6c2/8/9/8904231012691-2.jpg","https://media.beautiful.in/media/catalog/product/cache/7c9a3bac3226bb16a4e00479967ed6c2/8/9/8904231012691-3.jpg","https://media.beautiful.in/media/catalog/product/cache/7c9a3bac3226bb16a4e00479967ed6c2/8/9/8904231012691-4.jpg","https://media.beautiful.in/media/catalog/product/cache/7c9a3bac3226bb16a4e00479967ed6c2/8/9/8904231012691-5.jpg"],
+    description: "The PRO 2100 comes with added power and superior technology. This dryer protects your hair from harmful heat by producing high air flow at a constant temperature. In addition to this, its high performance motor offers an extra long life plus superior air speed.",
+    keyIngredients: ["2100W High-Power Motor","Multiple Heat & Speed Settings","Concentrator Airflow Nozzle","Salon-Length Swivel Cord"],
+    howToUse: "Towel-dry hair to 70% moisture, select your preferred heat and airflow speed, attach the concentrator nozzle for sleek blowouts, and finish with Cool Shot.",
+    variants: [{"label":"Black","price":2865,"mrp":3575,"swatchHex":"#18181B"}],
+  },
+  {
+    id: "bf-1190",
+    slug: "ikonic-professional-hair-dryer-2500-pro-black",
+    category: "appliances",
+    subCategory: "Hair Styling Tools",
+    brand: "Ikonic Professional",
+    name: "Hair Dryer 2500+ Pro (Black)",
+    subtitle: "Black · Built-In Overheat Protection · Multiple Heat & Speed Settings",
+    price: 5005,
+    mrp: 6250,
+    tag: "New",
+    rating: 4.8,
+    reviewCount: 186,
+    inStock: true,
+    visualForm: "appliance",
+    surfaceTone: "#F3F1ED",
+    accentTone: "#B45309",
+    imageUrl: "https://media.beautiful.in/media/catalog/product/cache/7c9a3bac3226bb16a4e00479967ed6c2/8/9/8904231000223-1.jpg",
+    galleryImages: ["https://media.beautiful.in/media/catalog/product/cache/7c9a3bac3226bb16a4e00479967ed6c2/8/9/8904231000223-1.jpg","https://media.beautiful.in/media/catalog/product/cache/7c9a3bac3226bb16a4e00479967ed6c2/8/9/8904231000223-2.jpg","https://media.beautiful.in/media/catalog/product/cache/7c9a3bac3226bb16a4e00479967ed6c2/8/9/8904231000223-3.jpg","https://media.beautiful.in/media/catalog/product/cache/7c9a3bac3226bb16a4e00479967ed6c2/8/9/8904231000223-4.jpg","https://media.beautiful.in/media/catalog/product/cache/7c9a3bac3226bb16a4e00479967ed6c2/8/9/8904231000223-5.jpg","https://media.beautiful.in/media/catalog/product/cache/7c9a3bac3226bb16a4e00479967ed6c2/8/9/8904231000223-6.jpg"],
+    description: "The PRO 2500+ hair dryer is equipped with a high performance motor for extreme velocity and maximum concentrated air flow speed. By producing high air flow at a constant temperature, this dryer protects your hair from harmful heat, offers an extra long life and is equipped with a overheating potection device, to ensure your safety.",
+    keyIngredients: ["Built-In Overheat Protection","Multiple Heat & Speed Settings","Concentrator Airflow Nozzle","Salon-Length Swivel Cord"],
+    howToUse: "Towel-dry hair to 70% moisture, select your preferred heat and airflow speed, attach the concentrator nozzle for sleek blowouts, and finish with Cool Shot.",
+    variants: [{"label":"Black","price":5005,"mrp":6250,"swatchHex":"#18181B"}],
+  },
+  {
+    id: "bf-1191",
+    slug: "ikonic-professional-hair-dryer-2500-pro-white",
+    category: "appliances",
+    subCategory: "Hair Styling Tools",
+    brand: "Ikonic Professional",
+    name: "Hair Dryer 2500+ Pro (White)",
+    subtitle: "White · Built-In Overheat Protection · Multiple Heat & Speed Settings",
+    price: 5005,
+    mrp: 6250,
+    tag: "Salon Pro",
+    rating: 4.8,
+    reviewCount: 209,
+    inStock: true,
+    visualForm: "appliance",
+    surfaceTone: "#F3F1ED",
+    accentTone: "#B45309",
+    imageUrl: "https://media.beautiful.in/media/catalog/product/cache/7c9a3bac3226bb16a4e00479967ed6c2/8/9/8904231000254-1.jpg",
+    galleryImages: ["https://media.beautiful.in/media/catalog/product/cache/7c9a3bac3226bb16a4e00479967ed6c2/8/9/8904231000254-1.jpg","https://media.beautiful.in/media/catalog/product/cache/7c9a3bac3226bb16a4e00479967ed6c2/8/9/8904231000254-2.jpg","https://media.beautiful.in/media/catalog/product/cache/7c9a3bac3226bb16a4e00479967ed6c2/8/9/8904231000254-3.jpg","https://media.beautiful.in/media/catalog/product/cache/7c9a3bac3226bb16a4e00479967ed6c2/8/9/8904231000254-4.jpg","https://media.beautiful.in/media/catalog/product/cache/7c9a3bac3226bb16a4e00479967ed6c2/8/9/8904231000254-5.jpg"],
+    description: "The PRO 2500+ hair dryer is equipped with a high performance motor for extreme velocity and maximum concentrated air flow speed. By producing high air flow at a constant temperature, this dryer protects your hair from harmful heat, offers an extra long life and is equipped with a overheating potection device, to ensure your safety.",
+    keyIngredients: ["Built-In Overheat Protection","Multiple Heat & Speed Settings","Concentrator Airflow Nozzle","Salon-Length Swivel Cord"],
+    howToUse: "Towel-dry hair to 70% moisture, select your preferred heat and airflow speed, attach the concentrator nozzle for sleek blowouts, and finish with Cool Shot.",
+    variants: [{"label":"White","price":5005,"mrp":6250,"swatchHex":"#E4E4E7"}],
+  },
+  {
+    id: "bf-1192",
+    slug: "ikonic-professional-hair-dryer-storm-black",
+    category: "appliances",
+    subCategory: "Hair Styling Tools",
+    brand: "Ikonic Professional",
+    name: "Hair Dryer Storm (Black)",
+    subtitle: "Black · 2000W High-Power Motor · Cool Shot Style Lock",
+    price: 2365,
+    mrp: 2950,
+    tag: "Bestseller",
+    rating: 4.7,
+    reviewCount: 232,
+    inStock: true,
+    visualForm: "appliance",
+    surfaceTone: "#F3F1ED",
+    accentTone: "#B45309",
+    imageUrl: "https://media.beautiful.in/media/catalog/product/cache/7c9a3bac3226bb16a4e00479967ed6c2/8/9/8904231000865-1.jpg",
+    galleryImages: ["https://media.beautiful.in/media/catalog/product/cache/7c9a3bac3226bb16a4e00479967ed6c2/8/9/8904231000865-1.jpg","https://media.beautiful.in/media/catalog/product/cache/7c9a3bac3226bb16a4e00479967ed6c2/8/9/8904231000865-2.jpg","https://media.beautiful.in/media/catalog/product/cache/7c9a3bac3226bb16a4e00479967ed6c2/8/9/8904231000865-3.jpg","https://media.beautiful.in/media/catalog/product/cache/7c9a3bac3226bb16a4e00479967ed6c2/8/9/8904231000865-4.jpg","https://media.beautiful.in/media/catalog/product/cache/7c9a3bac3226bb16a4e00479967ed6c2/8/9/8904231000865-5.jpg"],
+    description: "This 2000W powerful hair dryer will take your hair by Storm giving you the power to style your own hair like a pro. Apart from its trendy design, adjustable heat and speed settings it comes with a cool shot button that provides a burst of cool air, the perfect way to set and finish any hairstyle.",
+    keyIngredients: ["2000W High-Power Motor","Cool Shot Style Lock","Multiple Heat & Speed Settings","Concentrator Airflow Nozzle"],
+    howToUse: "Towel-dry hair to 70% moisture, select your preferred heat and airflow speed, attach the concentrator nozzle for sleek blowouts, and finish with Cool Shot.",
+    variants: [{"label":"Black","price":2365,"mrp":2950,"swatchHex":"#18181B"}],
+  },
+  {
+    id: "bf-1193",
+    slug: "ikonic-luxure-hair-dryer-black",
+    category: "appliances",
+    subCategory: "Hair Styling Tools",
+    brand: "Ikonic Professional",
+    name: "Luxure Hair Dryer (Black)",
+    subtitle: "Black · 1400W High-Power Motor · Multiple Heat & Speed Settings",
+    price: 2250,
+    mrp: 3000,
+    tag: "New",
+    rating: 4.9,
+    reviewCount: 65,
+    inStock: true,
+    visualForm: "appliance",
+    surfaceTone: "#F3F1ED",
+    accentTone: "#B45309",
+    imageUrl: "https://media.beautiful.in/media/catalog/product/cache/7c9a3bac3226bb16a4e00479967ed6c2/8/9/8904231000612-1.jpg",
+    galleryImages: ["https://media.beautiful.in/media/catalog/product/cache/7c9a3bac3226bb16a4e00479967ed6c2/8/9/8904231000612-1.jpg","https://media.beautiful.in/media/catalog/product/cache/7c9a3bac3226bb16a4e00479967ed6c2/8/9/8904231000612-2.jpg","https://media.beautiful.in/media/catalog/product/cache/7c9a3bac3226bb16a4e00479967ed6c2/8/9/8904231000612-3.jpg","https://media.beautiful.in/media/catalog/product/cache/7c9a3bac3226bb16a4e00479967ed6c2/8/9/8904231000612-4.jpg"],
+    description: "Sleek and Lightweight design for maximum airflow. 1400 watts for incredible fast drying. Two Level heat settings. Unique nozzle attachment for concentrated airflow. Compact design, ideal for travel.",
+    keyIngredients: ["1400W High-Power Motor","Multiple Heat & Speed Settings","Concentrator Airflow Nozzle","Salon-Length Swivel Cord"],
+    howToUse: "Towel-dry hair to 70% moisture, select your preferred heat and airflow speed, attach the concentrator nozzle for sleek blowouts, and finish with Cool Shot.",
+    variants: [{"label":"Black","price":2250,"mrp":3000,"swatchHex":"#18181B"}],
+  },
+  {
+    id: "bf-1194",
+    slug: "ikonic-professional-hair-dryer-2200-red-black",
+    category: "appliances",
+    subCategory: "Hair Styling Tools",
+    brand: "Ikonic Professional",
+    name: "Hair Dryer 2200 (Red & Black)",
+    subtitle: "Red & Black · 2200W High-Power Motor · Multiple Heat & Speed Settings",
+    price: 3765,
+    mrp: 4700,
+    tag: "Salon Pro",
+    rating: 4.6,
+    reviewCount: 88,
+    inStock: true,
+    visualForm: "appliance",
+    surfaceTone: "#F3F1ED",
+    accentTone: "#B45309",
+    imageUrl: "https://media.beautiful.in/media/catalog/product/cache/7c9a3bac3226bb16a4e00479967ed6c2/8/9/8904231000216-1.jpg",
+    galleryImages: ["https://media.beautiful.in/media/catalog/product/cache/7c9a3bac3226bb16a4e00479967ed6c2/8/9/8904231000216-1.jpg","https://media.beautiful.in/media/catalog/product/cache/7c9a3bac3226bb16a4e00479967ed6c2/8/9/8904231000216-2.jpg","https://media.beautiful.in/media/catalog/product/cache/7c9a3bac3226bb16a4e00479967ed6c2/8/9/8904231000216-3.jpg","https://media.beautiful.in/media/catalog/product/cache/7c9a3bac3226bb16a4e00479967ed6c2/8/9/8904231000216-4.jpg","https://media.beautiful.in/media/catalog/product/cache/7c9a3bac3226bb16a4e00479967ed6c2/8/9/8904231000216-5.jpg","https://media.beautiful.in/media/catalog/product/cache/7c9a3bac3226bb16a4e00479967ed6c2/8/9/8904231000216-6.jpg"],
+    description: "This professional device is equipped with a super powerful and lightweight motor for seamless performance. Special attention has been on maximum air flow, light weight, and short drying times.",
+    keyIngredients: ["2200W High-Power Motor","Multiple Heat & Speed Settings","Concentrator Airflow Nozzle","Salon-Length Swivel Cord"],
+    howToUse: "Towel-dry hair to 70% moisture, select your preferred heat and airflow speed, attach the concentrator nozzle for sleek blowouts, and finish with Cool Shot.",
+    variants: [{"label":"Red & Black","price":3765,"mrp":4700,"swatchHex":"#B91C1C"}],
+  },
+  {
+    id: "bf-1195",
+    slug: "ikonic-professional-hair-dryer-evolution-black",
+    category: "appliances",
+    subCategory: "Hair Styling Tools",
+    brand: "Ikonic Professional",
+    name: "Hair Dryer Evolution (Black)",
+    subtitle: "Black · 1800W High-Power Motor · Frizz-Free Negative Ion Tech",
+    price: 5605,
+    mrp: 7000,
+    tag: "Luxury",
+    rating: 4.8,
+    reviewCount: 111,
+    inStock: true,
+    visualForm: "appliance",
+    surfaceTone: "#F3F1ED",
+    accentTone: "#B45309",
+    imageUrl: "https://media.beautiful.in/media/catalog/product/cache/7c9a3bac3226bb16a4e00479967ed6c2/8/9/8904231004597-1.jpg",
+    galleryImages: ["https://media.beautiful.in/media/catalog/product/cache/7c9a3bac3226bb16a4e00479967ed6c2/8/9/8904231004597-1.jpg","https://media.beautiful.in/media/catalog/product/cache/7c9a3bac3226bb16a4e00479967ed6c2/8/9/8904231004597-2.jpg","https://media.beautiful.in/media/catalog/product/cache/7c9a3bac3226bb16a4e00479967ed6c2/8/9/8904231004597-3.jpg","https://media.beautiful.in/media/catalog/product/cache/7c9a3bac3226bb16a4e00479967ed6c2/8/9/8904231004597-4.jpg"],
+    description: "Ionization technology for smooth frizz-free hair quickly at lower temperatures 1800 watts for incredibly fast drying with maximum airflow Sleek compact and lightweight design, ideal for travel Two level heat settings Unique nozzle attachment for concentrated airflow: Low interchangeable nozzles condense airflow to the targeted area. Superpower: quipped with a powerful motor that goes upto 1800w to give quick and easy blowouts. Overheat protection: allows the tool to automatically shut down in case of over-heating or after 60 mins if inactivity. Ionic technology: ion generator emits negative ions to dramatically reduce static and frizz and adds shine without damaging the hair.",
+    keyIngredients: ["1800W High-Power Motor","Frizz-Free Negative Ion Tech","Built-In Overheat Protection","Multiple Heat & Speed Settings"],
+    howToUse: "Towel-dry hair to 70% moisture, select your preferred heat and airflow speed, attach the concentrator nozzle for sleek blowouts, and finish with Cool Shot.",
+    variants: [{"label":"Black","price":5605,"mrp":7000,"swatchHex":"#18181B"}],
+  },
+  {
+    id: "bf-1196",
+    slug: "ikonic-professional-mini-curling-tong-pink",
+    category: "appliances",
+    subCategory: "Hair Styling Tools",
+    brand: "Ikonic Professional",
+    name: "Mini Curling Tong (Pink)",
+    subtitle: "Pink · Even Ceramic Barrel Heat · Quick Heat-Up Safety Tip",
+    price: 925,
+    mrp: 1150,
+    tag: "New",
+    rating: 4.8,
+    reviewCount: 134,
+    inStock: true,
+    visualForm: "appliance",
+    surfaceTone: "#F3F1ED",
+    accentTone: "#B45309",
+    imageUrl: "https://media.beautiful.in/media/catalog/product/cache/7c9a3bac3226bb16a4e00479967ed6c2/8/9/8904231000414-1.jpg",
+    galleryImages: ["https://media.beautiful.in/media/catalog/product/cache/7c9a3bac3226bb16a4e00479967ed6c2/8/9/8904231000414-1.jpg","https://media.beautiful.in/media/catalog/product/cache/7c9a3bac3226bb16a4e00479967ed6c2/8/9/8904231000414-2.jpg","https://media.beautiful.in/media/catalog/product/cache/7c9a3bac3226bb16a4e00479967ed6c2/8/9/8904231000414-3.jpg","https://media.beautiful.in/media/catalog/product/cache/7c9a3bac3226bb16a4e00479967ed6c2/8/9/8904231000414-4.jpg"],
+    description: "The compact size and lightweight design of the Mini Tong make it the perfect travel companion. This styling tool heats up fast to help you achieve smooth curls.",
+    keyIngredients: ["Even Ceramic Barrel Heat","Quick Heat-Up Safety Tip","360° Salon Swivel Cord","Natural Curl & Wave Finish"],
+    howToUse: "Pre-heat to suit your hair texture, wrap dry heat-protected sections smoothly around the barrel, hold for 5–8 seconds, and let curls cool before finger-combing.",
+    variants: [{"label":"Pink","price":925,"mrp":1150,"swatchHex":"#EC4899"}],
+  },
+  {
+    id: "bf-1197",
+    slug: "ikonic-professional-curling-tong-ct-16-black",
+    category: "appliances",
+    subCategory: "Hair Styling Tools",
+    brand: "Ikonic Professional",
+    name: "Curling Tong CT 16 (Black)",
+    subtitle: "Black · Ceramic Heat Distribution · Even Ceramic Barrel Heat",
+    price: 3205,
+    mrp: 4000,
+    tag: "Salon Pro",
+    rating: 4.7,
+    reviewCount: 157,
+    inStock: true,
+    visualForm: "appliance",
+    surfaceTone: "#F3F1ED",
+    accentTone: "#B45309",
+    imageUrl: "https://media.beautiful.in/media/catalog/product/cache/7c9a3bac3226bb16a4e00479967ed6c2/8/9/8904231000025-1.jpg",
+    galleryImages: ["https://media.beautiful.in/media/catalog/product/cache/7c9a3bac3226bb16a4e00479967ed6c2/8/9/8904231000025-1.jpg","https://media.beautiful.in/media/catalog/product/cache/7c9a3bac3226bb16a4e00479967ed6c2/8/9/8904231000025-2.jpg","https://media.beautiful.in/media/catalog/product/cache/7c9a3bac3226bb16a4e00479967ed6c2/8/9/8904231000025-3.jpg","https://media.beautiful.in/media/catalog/product/cache/7c9a3bac3226bb16a4e00479967ed6c2/8/9/8904231000025-4.jpg"],
+    description: "The unique ceramic barrel of the Curler ensures that the tong heats up fast and gives a smooth and shiny finish. The ceramic barrel distributes heat evenly and resultantly helps you create more natural curls.(Press & hold the start button for 3 seconds for it to start.).",
+    keyIngredients: ["Ceramic Heat Distribution","Even Ceramic Barrel Heat","Quick Heat-Up Safety Tip","360° Salon Swivel Cord"],
+    howToUse: "Pre-heat to suit your hair texture, wrap dry heat-protected sections smoothly around the barrel, hold for 5–8 seconds, and let curls cool before finger-combing.",
+    variants: [{"label":"Black","price":3205,"mrp":4000,"swatchHex":"#18181B"}],
+  },
+  {
+    id: "bf-1198",
+    slug: "ikonic-professional-curling-tong-ct-19-black",
+    category: "appliances",
+    subCategory: "Hair Styling Tools",
+    brand: "Ikonic Professional",
+    name: "Curling Tong CT 19 (Black)",
+    subtitle: "Black · Ceramic Heat Distribution · Even Ceramic Barrel Heat",
+    price: 3205,
+    mrp: 4000,
+    tag: "Bestseller",
+    rating: 4.9,
+    reviewCount: 180,
+    inStock: true,
+    visualForm: "appliance",
+    surfaceTone: "#F3F1ED",
+    accentTone: "#B45309",
+    imageUrl: "https://media.beautiful.in/media/catalog/product/cache/7c9a3bac3226bb16a4e00479967ed6c2/8/9/8904231000032-1.jpg",
+    galleryImages: ["https://media.beautiful.in/media/catalog/product/cache/7c9a3bac3226bb16a4e00479967ed6c2/8/9/8904231000032-1.jpg","https://media.beautiful.in/media/catalog/product/cache/7c9a3bac3226bb16a4e00479967ed6c2/8/9/8904231000032-2.jpg","https://media.beautiful.in/media/catalog/product/cache/7c9a3bac3226bb16a4e00479967ed6c2/8/9/8904231000032-3.jpg","https://media.beautiful.in/media/catalog/product/cache/7c9a3bac3226bb16a4e00479967ed6c2/8/9/8904231000032-4.jpg"],
+    description: "A trendy limited edition collection for lovers of fashion. The unique smart black ceramic barrel of the curler in rapid heating of the tong and give a smooth and shiny finish. The ceramic barrel distributes heat evenly and resultantly helps you create more natural curls.",
+    keyIngredients: ["Ceramic Heat Distribution","Even Ceramic Barrel Heat","Quick Heat-Up Safety Tip","360° Salon Swivel Cord"],
+    howToUse: "Pre-heat to suit your hair texture, wrap dry heat-protected sections smoothly around the barrel, hold for 5–8 seconds, and let curls cool before finger-combing.",
+    variants: [{"label":"Black","price":3205,"mrp":4000,"swatchHex":"#18181B"}],
+  },
+  {
+    id: "bf-1199",
+    slug: "ikonic-professional-curling-tong-ct-22-black",
+    category: "appliances",
+    subCategory: "Hair Styling Tools",
+    brand: "Ikonic Professional",
+    name: "Curling Tong CT 22 (Black)",
+    subtitle: "Black · Ceramic Heat Distribution · Even Ceramic Barrel Heat",
+    price: 3205,
+    mrp: 4000,
+    tag: "New",
+    rating: 4.6,
+    reviewCount: 203,
+    inStock: true,
+    visualForm: "appliance",
+    surfaceTone: "#F3F1ED",
+    accentTone: "#B45309",
+    imageUrl: "https://media.beautiful.in/media/catalog/product/cache/7c9a3bac3226bb16a4e00479967ed6c2/8/9/8904231000049-1.jpg",
+    galleryImages: ["https://media.beautiful.in/media/catalog/product/cache/7c9a3bac3226bb16a4e00479967ed6c2/8/9/8904231000049-1.jpg","https://media.beautiful.in/media/catalog/product/cache/7c9a3bac3226bb16a4e00479967ed6c2/8/9/8904231000049-2.jpg","https://media.beautiful.in/media/catalog/product/cache/7c9a3bac3226bb16a4e00479967ed6c2/8/9/8904231000049-3.jpg","https://media.beautiful.in/media/catalog/product/cache/7c9a3bac3226bb16a4e00479967ed6c2/8/9/8904231000049-4.jpg"],
+    description: "The unique ceramic barrel of the Curler ensures that the tong heats up fast and gives a smooth and shiny finish. The ceramic barrel distributes heat evenly and resultantly helps you create more natural curls.(Press & hold the start button for 3 seconds for it to start.).",
+    keyIngredients: ["Ceramic Heat Distribution","Even Ceramic Barrel Heat","Quick Heat-Up Safety Tip","360° Salon Swivel Cord"],
+    howToUse: "Pre-heat to suit your hair texture, wrap dry heat-protected sections smoothly around the barrel, hold for 5–8 seconds, and let curls cool before finger-combing.",
+    variants: [{"label":"Black","price":3205,"mrp":4000,"swatchHex":"#18181B"}],
+  },
+  {
+    id: "bf-1200",
+    slug: "ikonic-professional-curling-tong-ct-25-black",
+    category: "appliances",
+    subCategory: "Hair Styling Tools",
+    brand: "Ikonic Professional",
+    name: "Curling Tong CT 25 (Black)",
+    subtitle: "Black · Ceramic Heat Distribution · Even Ceramic Barrel Heat",
+    price: 3205,
+    mrp: 4000,
+    tag: "Salon Pro",
+    rating: 4.8,
+    reviewCount: 226,
+    inStock: true,
+    visualForm: "appliance",
+    surfaceTone: "#F3F1ED",
+    accentTone: "#B45309",
+    imageUrl: "https://media.beautiful.in/media/catalog/product/cache/7c9a3bac3226bb16a4e00479967ed6c2/8/9/8904231000056-1.jpg",
+    galleryImages: ["https://media.beautiful.in/media/catalog/product/cache/7c9a3bac3226bb16a4e00479967ed6c2/8/9/8904231000056-1.jpg","https://media.beautiful.in/media/catalog/product/cache/7c9a3bac3226bb16a4e00479967ed6c2/8/9/8904231000056-2.jpg","https://media.beautiful.in/media/catalog/product/cache/7c9a3bac3226bb16a4e00479967ed6c2/8/9/8904231000056-3.jpg"],
+    description: "A trendy limited edition collection for lovers of fashion. The unique smart black ceramic barrel of the curler in rapid heating of the tong and give a smooth and shiny finish. The ceramic barrel distributes heat evenly and resultantly helps you create more natural curls.",
+    keyIngredients: ["Ceramic Heat Distribution","Even Ceramic Barrel Heat","Quick Heat-Up Safety Tip","360° Salon Swivel Cord"],
+    howToUse: "Pre-heat to suit your hair texture, wrap dry heat-protected sections smoothly around the barrel, hold for 5–8 seconds, and let curls cool before finger-combing.",
+    variants: [{"label":"Black","price":3205,"mrp":4000,"swatchHex":"#18181B"}],
+  },
+  {
+    id: "bf-1201",
+    slug: "ikonic-professional-curling-tong-ct-28-black",
+    category: "appliances",
+    subCategory: "Hair Styling Tools",
+    brand: "Ikonic Professional",
+    name: "Curling Tong CT 28 (Black)",
+    subtitle: "Black · Ceramic Heat Distribution · Even Ceramic Barrel Heat",
+    price: 3205,
+    mrp: 4000,
+    tag: "Bestseller",
+    rating: 4.8,
+    reviewCount: 59,
+    inStock: true,
+    visualForm: "appliance",
+    surfaceTone: "#F3F1ED",
+    accentTone: "#B45309",
+    imageUrl: "https://media.beautiful.in/media/catalog/product/cache/7c9a3bac3226bb16a4e00479967ed6c2/8/9/8904231000063-1.jpg",
+    galleryImages: ["https://media.beautiful.in/media/catalog/product/cache/7c9a3bac3226bb16a4e00479967ed6c2/8/9/8904231000063-1.jpg","https://media.beautiful.in/media/catalog/product/cache/7c9a3bac3226bb16a4e00479967ed6c2/8/9/8904231000063-2.jpg","https://media.beautiful.in/media/catalog/product/cache/7c9a3bac3226bb16a4e00479967ed6c2/8/9/8904231000063-3.jpg","https://media.beautiful.in/media/catalog/product/cache/7c9a3bac3226bb16a4e00479967ed6c2/8/9/8904231000063-4.jpg"],
+    description: "The unique ceramic shine-infused barrel of the IKONIC Curling tong ensures that the tong heats up fast and gives a smooth and shiny finish. The ceramic barrel distributes heat evenly and resultantly helps you create natural looking curls. (Press & hold the start button for 3 seconds for it to start.).",
+    keyIngredients: ["Ceramic Heat Distribution","Even Ceramic Barrel Heat","Quick Heat-Up Safety Tip","360° Salon Swivel Cord"],
+    howToUse: "Pre-heat to suit your hair texture, wrap dry heat-protected sections smoothly around the barrel, hold for 5–8 seconds, and let curls cool before finger-combing.",
+    variants: [{"label":"Black","price":3205,"mrp":4000,"swatchHex":"#18181B"}],
+  },
+  {
+    id: "bf-1202",
+    slug: "ikonic-professional-conical-tong-cnt-19-black",
+    category: "appliances",
+    subCategory: "Hair Styling Tools",
+    brand: "Ikonic Professional",
+    name: "Conical Tong CNT 19 (Black)",
+    subtitle: "Black · Even Ceramic Barrel Heat · Quick Heat-Up Safety Tip",
+    price: 3325,
+    mrp: 4150,
+    tag: "New",
+    rating: 4.7,
+    reviewCount: 82,
+    inStock: true,
+    visualForm: "appliance",
+    surfaceTone: "#F3F1ED",
+    accentTone: "#B45309",
+    imageUrl: "https://media.beautiful.in/media/catalog/product/cache/7c9a3bac3226bb16a4e00479967ed6c2/8/9/8904231000070-1.jpg",
+    galleryImages: ["https://media.beautiful.in/media/catalog/product/cache/7c9a3bac3226bb16a4e00479967ed6c2/8/9/8904231000070-1.jpg","https://media.beautiful.in/media/catalog/product/cache/7c9a3bac3226bb16a4e00479967ed6c2/8/9/8904231000070-2.jpg","https://media.beautiful.in/media/catalog/product/cache/7c9a3bac3226bb16a4e00479967ed6c2/8/9/8904231000070-3.jpg","https://media.beautiful.in/media/catalog/product/cache/7c9a3bac3226bb16a4e00479967ed6c2/8/9/8904231000070-4.jpg"],
+    description: "The conical curling wand gives you total control and flexibility to express your creative flair. Simply wrap the hair around the barrel to create classic curls, flicks, and soft waves in seconds. It certainly deserves to be in every Hair Stylist's kit.(Press & hold the start button for 3 seconds for it to start.).",
+    keyIngredients: ["Even Ceramic Barrel Heat","Quick Heat-Up Safety Tip","360° Salon Swivel Cord","Natural Curl & Wave Finish"],
+    howToUse: "Pre-heat to suit your hair texture, wrap dry heat-protected sections smoothly around the barrel, hold for 5–8 seconds, and let curls cool before finger-combing.",
+    variants: [{"label":"Black","price":3325,"mrp":4150,"swatchHex":"#18181B"}],
+  },
+  {
+    id: "bf-1203",
+    slug: "ikonic-professional-conical-tong-cnt-25-black",
+    category: "appliances",
+    subCategory: "Hair Styling Tools",
+    brand: "Ikonic Professional",
+    name: "Conical Tong CNT 25 (Black)",
+    subtitle: "Black · Even Ceramic Barrel Heat · Quick Heat-Up Safety Tip",
+    price: 3605,
+    mrp: 4375,
+    tag: "Salon Pro",
+    rating: 4.9,
+    reviewCount: 105,
+    inStock: true,
+    visualForm: "appliance",
+    surfaceTone: "#F3F1ED",
+    accentTone: "#B45309",
+    imageUrl: "https://media.beautiful.in/media/catalog/product/cache/7c9a3bac3226bb16a4e00479967ed6c2/8/9/8904231000087-1.jpg",
+    galleryImages: ["https://media.beautiful.in/media/catalog/product/cache/7c9a3bac3226bb16a4e00479967ed6c2/8/9/8904231000087-1.jpg","https://media.beautiful.in/media/catalog/product/cache/7c9a3bac3226bb16a4e00479967ed6c2/8/9/8904231000087-2.jpg","https://media.beautiful.in/media/catalog/product/cache/7c9a3bac3226bb16a4e00479967ed6c2/8/9/8904231000087-3.jpg","https://media.beautiful.in/media/catalog/product/cache/7c9a3bac3226bb16a4e00479967ed6c2/8/9/8904231000087-4.jpg"],
+    description: "The conical curling wand gives you total control and flexibility to express your creative flair. Simply wrap the hair around the barrel to create classic curls, flicks, and soft waves in seconds. It certainly deserves to be in every Hair Stylist's kit.(Press & hold the start button for 3 seconds for it to start.).",
+    keyIngredients: ["Even Ceramic Barrel Heat","Quick Heat-Up Safety Tip","360° Salon Swivel Cord","Natural Curl & Wave Finish"],
+    howToUse: "Pre-heat to suit your hair texture, wrap dry heat-protected sections smoothly around the barrel, hold for 5–8 seconds, and let curls cool before finger-combing.",
+    variants: [{"label":"Black","price":3605,"mrp":4375,"swatchHex":"#18181B"}],
+  },
+  {
+    id: "bf-1204",
+    slug: "ikonic-professional-hot-wand-black",
+    category: "appliances",
+    subCategory: "Hair Styling Tools",
+    brand: "Ikonic Professional",
+    name: "Hot Wand (Black)",
+    subtitle: "Black · Far-Infrared Gentle Heat · 360° Salon Swivel Cord",
+    price: 3325,
+    mrp: 4150,
+    tag: "Bestseller",
+    rating: 4.6,
+    reviewCount: 128,
+    inStock: true,
+    visualForm: "appliance",
+    surfaceTone: "#F3F1ED",
+    accentTone: "#B45309",
+    imageUrl: "https://media.beautiful.in/media/catalog/product/cache/7c9a3bac3226bb16a4e00479967ed6c2/8/9/8904231000636-1.jpg",
+    galleryImages: ["https://media.beautiful.in/media/catalog/product/cache/7c9a3bac3226bb16a4e00479967ed6c2/8/9/8904231000636-1.jpg","https://media.beautiful.in/media/catalog/product/cache/7c9a3bac3226bb16a4e00479967ed6c2/8/9/8904231000636-2.jpg","https://media.beautiful.in/media/catalog/product/cache/7c9a3bac3226bb16a4e00479967ed6c2/8/9/8904231000636-3.jpg"],
+    description: "The IKONIC Hot wand offers the ultimate in comfort while you style, wave and curl. With a 3 meter professional swivel cord and an excellent ergonomic design for far infrared heat, it ensures that neither your hand nor your body is stressed during the most intensive styling session.(Press & hold the start button for 3 seconds for it to start.).",
+    keyIngredients: ["Far-Infrared Gentle Heat","360° Salon Swivel Cord","Even Ceramic Barrel Heat","Quick Heat-Up Safety Tip"],
+    howToUse: "Pre-heat to suit your hair texture, wrap dry heat-protected sections smoothly around the barrel, hold for 5–8 seconds, and let curls cool before finger-combing.",
+    variants: [{"label":"Black","price":3325,"mrp":4150,"swatchHex":"#18181B"}],
+  },
+  {
+    id: "bf-1205",
+    slug: "ikonic-professional-multi-tongs-black",
+    category: "appliances",
+    subCategory: "Hair Styling Tools",
+    brand: "Ikonic Professional",
+    name: "Multi Tongs (Black)",
+    subtitle: "Black · Even Ceramic Barrel Heat · Quick Heat-Up Safety Tip",
+    price: 6805,
+    mrp: 8500,
+    tag: "Luxury",
+    rating: 4.8,
+    reviewCount: 151,
+    inStock: true,
+    visualForm: "appliance",
+    surfaceTone: "#F3F1ED",
+    accentTone: "#B45309",
+    imageUrl: "https://media.beautiful.in/media/catalog/product/cache/7c9a3bac3226bb16a4e00479967ed6c2/8/9/8904231000100-1.jpg",
+    galleryImages: ["https://media.beautiful.in/media/catalog/product/cache/7c9a3bac3226bb16a4e00479967ed6c2/8/9/8904231000100-1.jpg","https://media.beautiful.in/media/catalog/product/cache/7c9a3bac3226bb16a4e00479967ed6c2/8/9/8904231000100-2.jpg","https://media.beautiful.in/media/catalog/product/cache/7c9a3bac3226bb16a4e00479967ed6c2/8/9/8904231000100-3.jpg","https://media.beautiful.in/media/catalog/product/cache/7c9a3bac3226bb16a4e00479967ed6c2/8/9/8904231000100-4.jpg"],
+    description: "This multi tong curler provides you the flexibility to switch from one barrel to another for creating multiple styles. Each barrel is designed with precision and suits your requirement perfectly.",
+    keyIngredients: ["Even Ceramic Barrel Heat","Quick Heat-Up Safety Tip","360° Salon Swivel Cord","Natural Curl & Wave Finish"],
+    howToUse: "Pre-heat to suit your hair texture, wrap dry heat-protected sections smoothly around the barrel, hold for 5–8 seconds, and let curls cool before finger-combing.",
+    variants: [{"label":"Black","price":6805,"mrp":8500,"swatchHex":"#18181B"}],
+  },
+  {
+    id: "bf-1206",
+    slug: "ikonic-hot-brush-burgundy-straightener",
+    category: "appliances",
+    subCategory: "Hair Styling Tools",
+    brand: "Ikonic Professional",
+    name: "Hot Brush Burgundy Straightener",
+    subtitle: "Burgundy · Adjustable Temperature Control · Floating Snag-Free Plates",
+    price: 4875,
+    mrp: 6500,
+    tag: "Luxury",
+    rating: 4.8,
+    reviewCount: 174,
+    inStock: true,
+    visualForm: "appliance",
+    surfaceTone: "#F3F1ED",
+    accentTone: "#B45309",
+    imageUrl: "https://media.beautiful.in/media/catalog/product/cache/7c9a3bac3226bb16a4e00479967ed6c2/8/9/8904231000940-1.png",
+    galleryImages: ["https://media.beautiful.in/media/catalog/product/cache/7c9a3bac3226bb16a4e00479967ed6c2/8/9/8904231000940-1.png","https://media.beautiful.in/media/catalog/product/cache/7c9a3bac3226bb16a4e00479967ed6c2/8/9/8904231000940-2.png","https://media.beautiful.in/media/catalog/product/cache/7c9a3bac3226bb16a4e00479967ed6c2/8/9/8904231000940-3.png"],
+    description: "50 Secs Heat-Up Time For Quick Hairstyling, Unique Bristle Architecture For Volume And Bounce, Rubberised Body For Comfortable Grip And Control, Static-Free Bristles To Glide Through Your Hair Making It Glossy And Frizz Free, Smart Design To Protect Your Scalp From Damage And Burns.",
+    keyIngredients: ["Adjustable Temperature Control","Floating Snag-Free Plates","360° Tangle-Free Swivel Cord","Salon-Grade Ceramic Heater"],
+    howToUse: "Pre-heat on dry, heat-protected hair to suit your texture, divide into clean sections, and glide steadily from roots to ends for glossy alignment.",
+    variants: [{"label":"Burgundy","price":4875,"mrp":6500,"swatchHex":"#7F1D1D"}],
+  },
+  {
+    id: "bf-1207",
+    slug: "ikonic-pro-curl-hair-curler",
+    category: "appliances",
+    subCategory: "Hair Styling Tools",
+    brand: "Ikonic Professional",
+    name: "Pro Curl Hair Curler",
+    subtitle: "Signature Salon Edition · Ceramic Heat Distribution · Far-Infrared Gentle Heat",
+    price: 4725,
+    mrp: 5900,
+    tag: "Bestseller",
+    rating: 4.7,
+    reviewCount: 197,
+    inStock: true,
+    visualForm: "appliance",
+    surfaceTone: "#F3F1ED",
+    accentTone: "#B45309",
+    imageUrl: "https://media.beautiful.in/media/catalog/product/cache/7c9a3bac3226bb16a4e00479967ed6c2/8/9/8904231004566-1.png",
+    galleryImages: ["https://media.beautiful.in/media/catalog/product/cache/7c9a3bac3226bb16a4e00479967ed6c2/8/9/8904231004566-1.png","https://media.beautiful.in/media/catalog/product/cache/7c9a3bac3226bb16a4e00479967ed6c2/8/9/8904231004566-2.png","https://media.beautiful.in/media/catalog/product/cache/7c9a3bac3226bb16a4e00479967ed6c2/8/9/8904231004566-3.png","https://media.beautiful.in/media/catalog/product/cache/7c9a3bac3226bb16a4e00479967ed6c2/8/9/8904231004566-4.png"],
+    description: "• LCD Digital Temperature Display • Quick Heat Up • Temperature Locking Feature • Cool Shot Option For Setting Curls That Last Longer • 1 Hour Auto Shut-Off • Adjustable Temperature Settings – Lets You Adjust The Temperature According To Your Various Styling Needs • Instant Heat Up – Ceramic Infrared Plates Heat Up Quickly And Provides An Extremely Even Heat Distribution • Overheat Protection – Allows The Tool To Automatically Shut Down In Case Of Over Heating • Swivel Cord – A 360 Degree Swivel 9ft Power Cord That Rotates To Prevent Twisting And Tangling Of The Cord While In Use.",
+    keyIngredients: ["Ceramic Heat Distribution","Far-Infrared Gentle Heat","Cool Shot Style Lock","1-Hour Auto Shut-Off"],
+    howToUse: "Pre-heat to suit your hair texture, wrap dry heat-protected sections smoothly around the barrel, hold for 5–8 seconds, and let curls cool before finger-combing.",
+    variants: [{"label":"Signature Salon Edition","price":4725,"mrp":5900,"swatchHex":"#18181B"}],
+  },
+  {
+    id: "bf-1208",
+    slug: "ikonic-pro-cut-hair-clipper-black-silver",
+    category: "appliances",
+    subCategory: "Grooming & Trimmers",
+    brand: "Ikonic Professional",
+    name: "Pro Cut Hair Clipper - Black & Silver",
+    subtitle: "Black & Silver · Nano Titanium Floating Plates · Skin-Safe Ceramic Blades",
+    price: 5700,
+    mrp: 7600,
+    tag: "Luxury",
+    rating: 4.9,
+    reviewCount: 220,
+    inStock: true,
+    visualForm: "appliance",
+    surfaceTone: "#EAECEF",
+    accentTone: "#27272A",
+    imageUrl: "https://media.beautiful.in/media/catalog/product/cache/7c9a3bac3226bb16a4e00479967ed6c2/8/9/8904231000339-1.png",
+    galleryImages: ["https://media.beautiful.in/media/catalog/product/cache/7c9a3bac3226bb16a4e00479967ed6c2/8/9/8904231000339-1.png","https://media.beautiful.in/media/catalog/product/cache/7c9a3bac3226bb16a4e00479967ed6c2/8/9/8904231000339-2.png","https://media.beautiful.in/media/catalog/product/cache/7c9a3bac3226bb16a4e00479967ed6c2/8/9/8904231000339-3.png","https://media.beautiful.in/media/catalog/product/cache/7c9a3bac3226bb16a4e00479967ed6c2/8/9/8904231000339-4.png"],
+    description: "The Ikonic Pro Cut hair clipper for men has a stainless steel fixed blade + Titanium coated Ceramic movable blade, designed for more precision and premium cutting performance. A powerful rotary motor (7000 RPM) can keep the stable rapid cutting speed even to meet the thickest hair. Enables you to cut dry/wet hair in one stroke, no more snagging or pulling. The speed and trim of the length of the hair clipper is 4 levels micro lengths adjustable- (1.0/1.3/1.6/1.9mm). Comes with 6PCS Comb Guide (1.5, 3, 4.5, 6, 10, 13mm). Perfect for hair clipping & detail trimming, moustaches, sideburns, goatees, stubble, other face & body hair. Cordless/Corded Pro Cut hair clippers for men, built-in 2200mAh Li-ion battery offers up to 300min long-last clipping time after 3 hours fully charged. With LCD indicator to show the battery level. Comes with USB charging. Can be used as Cordless or Corded both ways.",
+    keyIngredients: ["Nano Titanium Floating Plates","Skin-Safe Ceramic Blades","Fast Recharge Battery","Precision Zero-Pull Blades"],
+    howToUse: "Attach your preferred comb guard length, trim cleanly against the direction of hair growth in smooth even strokes, and clean blades after each session.",
+    variants: [{"label":"Black & Silver","price":5700,"mrp":7600,"swatchHex":"#52525B"}],
+  },
+  {
+    id: "bf-1209",
+    slug: "ikonic-professional-vibe-hair-straightener-teal",
+    category: "appliances",
+    subCategory: "Hair Styling Tools",
+    brand: "Ikonic Professional",
+    name: "Vibe Hair Straightener (Teal)",
+    subtitle: "Teal · 50W High-Power Motor · Ceramic Heat Distribution",
+    price: 4725,
+    mrp: 6250,
+    tag: "Salon Pro",
+    rating: 4.6,
+    reviewCount: 243,
+    inStock: true,
+    visualForm: "appliance",
+    surfaceTone: "#F3F1ED",
+    accentTone: "#B45309",
+    imageUrl: "https://media.beautiful.in/media/catalog/product/cache/7c9a3bac3226bb16a4e00479967ed6c2/8/9/8904231014596-1.png",
+    galleryImages: ["https://media.beautiful.in/media/catalog/product/cache/7c9a3bac3226bb16a4e00479967ed6c2/8/9/8904231014596-1.png","https://media.beautiful.in/media/catalog/product/cache/7c9a3bac3226bb16a4e00479967ed6c2/8/9/8904231014596-2.png","https://media.beautiful.in/media/catalog/product/cache/7c9a3bac3226bb16a4e00479967ed6c2/8/9/8904231014596-3.png","https://media.beautiful.in/media/catalog/product/cache/7c9a3bac3226bb16a4e00479967ed6c2/8/9/8904231014596-4.png"],
+    description: "Introducing the Vibe Hair Straightener, a high-performance styling tool with a power rating of 50W. Available in three captivating colors (white, peach, and teal), this straightener is designed to create stunning hairstyles. With features like overheat protection, a side lock switch, and a professional-length swivel cord, it offers convenience and safety. The adjustable temperature settings, floating ceramic plates, and ionic technology ensure efficient and effective straightening, while retaining moisture and reducing frizz. Get ready to unleash your hair's full potential with the Vibe Hair Straightener. • Overheat Protection: The safety feature ensures that the hair straightener automatically turns off after 60 minutes of inactivity • Side lock Switch: Allows you to securely lock the plates together when the straightener is not in use. • Professional lengthened swivel cord: provides flexibility and ease of use, allowing you to move the straightener around without the cord tangling or getting in the way. • LED Temperature Display: Allows you to easily monitor and adjust the heat settings according to your preferences and hair type. • Adjustable temperature Settings: The adjustable settings typically start from 130 degrees Celsius and go up to 235 degrees Celsius, providing versatility for different hair textures and styles. • Floating ceramic Plates: The ceramic material ensures even heat distribution, minimizing the risk of hot spots that could damage the hair. The floating plates adjust to the hair strands, providing consistent pressure and smooth gliding for effective straightening. • PTC Heater: PTC heaters are known for their fast heat-up time and temperature stability. They maintain a constant heat level throughout the straightening process, ensuring efficient performance and preventing excessive heat exposure to the hair. • Ionic technology: Helps in reducing frizz, enhances shine, seals cuticles, retains moisture, and speeds up the styling process. Rating: 110-240V~50hz-60hz 50W.",
+    keyIngredients: ["50W High-Power Motor","Ceramic Heat Distribution","Frizz-Free Negative Ion Tech","Rapid PTC Heater Recovery"],
+    howToUse: "Pre-heat on dry, heat-protected hair to suit your texture, divide into clean sections, and glide steadily from roots to ends for glossy alignment.",
+    variants: [{"label":"Teal","price":4725,"mrp":6250,"swatchHex":"#0D9488"}],
+  },
+  {
+    id: "bf-1210",
+    slug: "ikonic-professional-vibe-plus-hair-straightener-peach",
+    category: "appliances",
+    subCategory: "Hair Styling Tools",
+    brand: "Ikonic Professional",
+    name: "Vibe Plus Hair Straightener (Peach)",
+    subtitle: "Peach · 72W High-Power Motor · Ceramic Heat Distribution",
+    price: 4995,
+    mrp: 6400,
+    tag: "Bestseller",
+    rating: 4.8,
+    reviewCount: 76,
+    inStock: true,
+    visualForm: "appliance",
+    surfaceTone: "#F3F1ED",
+    accentTone: "#B45309",
+    imageUrl: "https://media.beautiful.in/media/catalog/product/cache/7c9a3bac3226bb16a4e00479967ed6c2/8/9/8904231014626-1.png",
+    galleryImages: ["https://media.beautiful.in/media/catalog/product/cache/7c9a3bac3226bb16a4e00479967ed6c2/8/9/8904231014626-1.png","https://media.beautiful.in/media/catalog/product/cache/7c9a3bac3226bb16a4e00479967ed6c2/8/9/8904231014626-2.png","https://media.beautiful.in/media/catalog/product/cache/7c9a3bac3226bb16a4e00479967ed6c2/8/9/8904231014626-3.png","https://media.beautiful.in/media/catalog/product/cache/7c9a3bac3226bb16a4e00479967ed6c2/8/9/8904231014626-4.png"],
+    description: "Introducing the Vibe+ Hair Straightener with 72W of power. This versatile styling tool comes in three stunning colors (white, peach, and teal) and offers a range of features for creating beautiful hairstyles. With overheat protection, a side lock switch, and a professional-length swivel cord, it provides convenience and safety. The LED temperature display and adjustable temperature settings (ranging from 130 to 235 degrees Celsius) cater to different hair textures and styles. The floating ceramic plates ensure even heat distribution, minimizing the risk of hot spots and damage. With the PTC heater and ionic technology, you can reduce frizz, enhance shine, and seal cuticles, resulting in sleek and transformed locks. Enjoy effortless styling and optimal results with the Vibe+ Hair Straightener's wide plates and advanced features. • Overheat Protection: The safety feature ensures that the hair straightener automatically turns off after 60 minutes of inactivity • Side lock Switch: Allows you to securely lock the plates together when the straightener is not in use. • Professional lengthened swivel cord: provides flexibility and ease of use, allowing you to move the straightener around without the cord tangling or getting in the way. • LED Temperature Display: Allows you to easily monitor and adjust the heat settings according to your preferences and hair type. • Adjustable temperature Settings: The adjustable settings typically start from 130 degrees Celsius and go up to 235 degrees Celsius, providing versatility for different hair textures and styles. • Floating ceramic Plates: The ceramic material ensures even heat distribution, minimizing the risk of hot spots that could damage the hair. The floating plates adjust to the hair strands, providing consistent pressure and smooth gliding for effective straightening. • PTC Heater: PTC heaters are known for their fast heat-up time and temperature stability. They maintain a constant heat level throughout the straightening process, ensuring efficient performance and preventing excessive heat exposure to the hair. • Ionic technology: Helps in reducing frizz, enhances shine, seals cuticles, retains moisture, and speeds up the styling process. Wider Plates (4.5CM): Effortless styling with wide plates for faster straightening. Advanced heat distribution ensures optimal results. designed with advanced heat distribution for even styling. Enjoy a seamless straightening experience and effortlessly transform your hair into sleek, beautiful locks. Rating: 110-240V~50hz-60hz 72W.",
+    keyIngredients: ["72W High-Power Motor","Ceramic Heat Distribution","Frizz-Free Negative Ion Tech","Rapid PTC Heater Recovery"],
+    howToUse: "Pre-heat on dry, heat-protected hair to suit your texture, divide into clean sections, and glide steadily from roots to ends for glossy alignment.",
+    variants: [{"label":"Peach","price":4995,"mrp":6400,"swatchHex":"#FB923C"}],
+  },
+  {
+    id: "bf-1211",
+    slug: "ikonic-professional-conical-tong-hair-curler-cnt-19-emerald",
+    category: "appliances",
+    subCategory: "Hair Styling Tools",
+    brand: "Ikonic Professional",
+    name: "Conical Tong Hair Curler - CNT 19 - Emerald",
+    subtitle: "Emerald · Ceramic Heat Distribution · 360° Salon Swivel Cord",
+    price: 3112,
+    mrp: 4150,
+    tag: "New",
+    rating: 4.8,
+    reviewCount: 99,
+    inStock: true,
+    visualForm: "appliance",
+    surfaceTone: "#F3F1ED",
+    accentTone: "#B45309",
+    imageUrl: "https://media.beautiful.in/media/catalog/product/cache/7c9a3bac3226bb16a4e00479967ed6c2/8/9/8904231014541-1.png",
+    galleryImages: ["https://media.beautiful.in/media/catalog/product/cache/7c9a3bac3226bb16a4e00479967ed6c2/8/9/8904231014541-1.png","https://media.beautiful.in/media/catalog/product/cache/7c9a3bac3226bb16a4e00479967ed6c2/8/9/8904231014541-2.png","https://media.beautiful.in/media/catalog/product/cache/7c9a3bac3226bb16a4e00479967ed6c2/8/9/8904231014541-3.png","https://media.beautiful.in/media/catalog/product/cache/7c9a3bac3226bb16a4e00479967ed6c2/8/9/8904231014541-4.png"],
+    description: ". Ceramic shine infused barrel. Let’s you create tight or loose curls, open waves, and flicks, seamlessly. No spoon or spring lever for quick, easy styling . Heat ready indicator system. Salon length swivel cord. Soft touch rubber handles for comfort and control in use.",
+    keyIngredients: ["Ceramic Heat Distribution","360° Salon Swivel Cord","Even Ceramic Barrel Heat","Quick Heat-Up Safety Tip"],
+    howToUse: "Pre-heat to suit your hair texture, wrap dry heat-protected sections smoothly around the barrel, hold for 5–8 seconds, and let curls cool before finger-combing.",
+    variants: [{"label":"Emerald","price":3112,"mrp":4150,"swatchHex":"#059669"}],
+  },
+  {
+    id: "bf-1212",
+    slug: "ikonic-professional-curling-tong-ct-32-black",
+    category: "appliances",
+    subCategory: "Hair Styling Tools",
+    brand: "Ikonic Professional",
+    name: "Curling Tong CT-32 (Black)",
+    subtitle: "Black · Ceramic Heat Distribution · Even Ceramic Barrel Heat",
+    price: 3375,
+    mrp: 4500,
+    tag: "Salon Pro",
+    rating: 4.7,
+    reviewCount: 122,
+    inStock: true,
+    visualForm: "appliance",
+    surfaceTone: "#F3F1ED",
+    accentTone: "#B45309",
+    imageUrl: "https://media.beautiful.in/media/catalog/product/cache/7c9a3bac3226bb16a4e00479967ed6c2/8/9/8904231000551-1.png",
+    galleryImages: ["https://media.beautiful.in/media/catalog/product/cache/7c9a3bac3226bb16a4e00479967ed6c2/8/9/8904231000551-1.png","https://media.beautiful.in/media/catalog/product/cache/7c9a3bac3226bb16a4e00479967ed6c2/8/9/8904231000551-2.png","https://media.beautiful.in/media/catalog/product/cache/7c9a3bac3226bb16a4e00479967ed6c2/8/9/8904231000551-3.png","https://media.beautiful.in/media/catalog/product/cache/7c9a3bac3226bb16a4e00479967ed6c2/8/9/8904231000551-4.png","https://media.beautiful.in/media/catalog/product/cache/7c9a3bac3226bb16a4e00479967ed6c2/8/9/8904231000551-5.png"],
+    description: "Get obsessed with this trendy limited edition collection from Ikonic; curling tong 32. Simply wrap the hair around the black ceramic barrel and it will give you a glossy wave just-walked-out-of-the-blow- dry-bar look. The ceramic shine infused barrel of this hair curler helps spread heat evenly and is designed to help defend hair against heat damage while still delivering on shiny-finish curls. Ceramic shine infused barrel. Heat ready indicator system. Comfort grip rubber handle. Integrated safety stand. Winner at Vogue Beauty Awards 2022- best of hair styling tools.",
+    keyIngredients: ["Ceramic Heat Distribution","Even Ceramic Barrel Heat","Quick Heat-Up Safety Tip","360° Salon Swivel Cord"],
+    howToUse: "Pre-heat to suit your hair texture, wrap dry heat-protected sections smoothly around the barrel, hold for 5–8 seconds, and let curls cool before finger-combing.",
+    variants: [{"label":"Black","price":3375,"mrp":4500,"swatchHex":"#18181B"}],
+  },
+  {
+    id: "bf-1213",
+    slug: "ikonic-professional-curling-tong-ct-38-black",
+    category: "appliances",
+    subCategory: "Hair Styling Tools",
+    brand: "Ikonic Professional",
+    name: "Curling Tong CT-38 (Black)",
+    subtitle: "Black · Ceramic Heat Distribution · 1-Hour Auto Shut-Off",
+    price: 3071,
+    mrp: 4500,
+    tag: "Bestseller",
+    rating: 4.9,
+    reviewCount: 145,
+    inStock: true,
+    visualForm: "appliance",
+    surfaceTone: "#F3F1ED",
+    accentTone: "#B45309",
+    imageUrl: "https://media.beautiful.in/media/catalog/product/cache/7c9a3bac3226bb16a4e00479967ed6c2/8/9/8904231000568-1.png",
+    galleryImages: ["https://media.beautiful.in/media/catalog/product/cache/7c9a3bac3226bb16a4e00479967ed6c2/8/9/8904231000568-1.png","https://media.beautiful.in/media/catalog/product/cache/7c9a3bac3226bb16a4e00479967ed6c2/8/9/8904231000568-2.png","https://media.beautiful.in/media/catalog/product/cache/7c9a3bac3226bb16a4e00479967ed6c2/8/9/8904231000568-3.png","https://media.beautiful.in/media/catalog/product/cache/7c9a3bac3226bb16a4e00479967ed6c2/8/9/8904231000568-4.png","https://media.beautiful.in/media/catalog/product/cache/7c9a3bac3226bb16a4e00479967ed6c2/8/9/8904231000568-5.png"],
+    description: "The unique ceramic shine-infused barrel of the IKONIC Curling tong ensures that the tong heats up fast and gives a smooth and shiny finish. The ceramic barrel distributes heat evenly and resultantly helps you create natural looking curls. (Press & hold the start button for 3 seconds for it to start.) . Heat ready indicator system . Comfort grip rubber handle, Salon length swivel cord . Auto shut off Function curling tong automatically shut off after 60 minutes without use . Tourmaline Ceramic Barrel with Cool Tip makes the curler barrel offer smoother, harder and long lasting curls.",
+    keyIngredients: ["Ceramic Heat Distribution","1-Hour Auto Shut-Off","360° Salon Swivel Cord","Even Ceramic Barrel Heat"],
+    howToUse: "Pre-heat to suit your hair texture, wrap dry heat-protected sections smoothly around the barrel, hold for 5–8 seconds, and let curls cool before finger-combing.",
+    variants: [{"label":"Black","price":3071,"mrp":4500,"swatchHex":"#18181B"}],
+  },
+  {
+    id: "bf-1214",
+    slug: "ikonic-professional-s3-ceramic-hair-straightener-blue-black",
+    category: "appliances",
+    subCategory: "Hair Styling Tools",
+    brand: "Ikonic Professional",
+    name: "S3+ Ceramic Hair Straightener (Blue & Black)",
+    subtitle: "Blue & Black · Ceramic Heat Distribution · Frizz-Free Negative Ion Tech",
+    price: 3725,
+    mrp: 4650,
+    tag: "New",
+    rating: 4.6,
+    reviewCount: 168,
+    inStock: true,
+    visualForm: "appliance",
+    surfaceTone: "#F3F1ED",
+    accentTone: "#B45309",
+    imageUrl: "https://media.beautiful.in/media/catalog/product/cache/7c9a3bac3226bb16a4e00479967ed6c2/8/9/8904231002760-1.png",
+    galleryImages: ["https://media.beautiful.in/media/catalog/product/cache/7c9a3bac3226bb16a4e00479967ed6c2/8/9/8904231002760-1.png","https://media.beautiful.in/media/catalog/product/cache/7c9a3bac3226bb16a4e00479967ed6c2/8/9/8904231002760-2.png","https://media.beautiful.in/media/catalog/product/cache/7c9a3bac3226bb16a4e00479967ed6c2/8/9/8904231002760-3.png","https://media.beautiful.in/media/catalog/product/cache/7c9a3bac3226bb16a4e00479967ed6c2/8/9/8904231002760-4.png"],
+    description: "Keep your hair game strong with this all-rounder professional hair straightener that not only effortlessly straightens your hair but also creates bouncy curls or beachy waves. It has got wide floating plates that guarantee perfect alignment during hair styling. Plus, thanks to the negative ions technology that helps remove the static charges causing frizz and help retain moisture in the hair; additionally enhancing shine to the hair and giving it a voluminous look. Key Digital temperature control- Adjustable heat temperature control up to 235 degrees Tourmaline Ceramic plates- Effortless and smooth glide Swivel cord – A 360 degree swivel cord for immense flexibility.",
+    keyIngredients: ["Ceramic Heat Distribution","Frizz-Free Negative Ion Tech","360° Salon Swivel Cord","Adjustable Temperature Control"],
+    howToUse: "Pre-heat on dry, heat-protected hair to suit your texture, divide into clean sections, and glide steadily from roots to ends for glossy alignment.",
+    variants: [{"label":"Blue & Black","price":3725,"mrp":4650,"swatchHex":"#1D4ED8"}],
+  },
+  {
+    id: "bf-1215",
+    slug: "ikonic-professional-ikonic-s3-hair-straightener-emerald",
+    category: "appliances",
+    subCategory: "Hair Styling Tools",
+    brand: "Ikonic Professional",
+    name: "S3+ Hair Straightener - Emerald",
+    subtitle: "Emerald · Ceramic Heat Distribution · Frizz-Free Negative Ion Tech",
+    price: 3487,
+    mrp: 4650,
+    tag: "Salon Pro",
+    rating: 4.8,
+    reviewCount: 191,
+    inStock: true,
+    visualForm: "appliance",
+    surfaceTone: "#F3F1ED",
+    accentTone: "#B45309",
+    imageUrl: "https://media.beautiful.in/media/catalog/product/cache/7c9a3bac3226bb16a4e00479967ed6c2/8/9/8904231014473-1.png",
+    galleryImages: ["https://media.beautiful.in/media/catalog/product/cache/7c9a3bac3226bb16a4e00479967ed6c2/8/9/8904231014473-1.png","https://media.beautiful.in/media/catalog/product/cache/7c9a3bac3226bb16a4e00479967ed6c2/8/9/8904231014473-2.png","https://media.beautiful.in/media/catalog/product/cache/7c9a3bac3226bb16a4e00479967ed6c2/8/9/8904231014473-3.png","https://media.beautiful.in/media/catalog/product/cache/7c9a3bac3226bb16a4e00479967ed6c2/8/9/8904231014473-4.png"],
+    description: "Keep your hair game strong with this all-rounder professional hair straightener that not only effortlessly straightens your hair but also creates bouncy curls or beachy waves. It has got wide floating plates that guarantee perfect alignment during hair styling. Plus, thanks to the negative ions technology that helps remove the static charges causing frizz and help retain moisture in the hair; additionally enhancing shine to the hair and giving it a voluminous look. Key Digital temperature control- Adjustable heat temperature control up to 235 degrees Tourmaline Ceramic plates- Effortless and smooth glide Swivel cord – A 360 degree swivel cord for immense flexibility.",
+    keyIngredients: ["Ceramic Heat Distribution","Frizz-Free Negative Ion Tech","360° Salon Swivel Cord","Adjustable Temperature Control"],
+    howToUse: "Pre-heat on dry, heat-protected hair to suit your texture, divide into clean sections, and glide steadily from roots to ends for glossy alignment.",
+    variants: [{"label":"Emerald","price":3487,"mrp":4650,"swatchHex":"#059669"}],
+  },
+  {
+    id: "bf-1216",
+    slug: "ikonic-professional-speedy-hair-dryer-red-black",
+    category: "appliances",
+    subCategory: "Hair Styling Tools",
+    brand: "Ikonic Professional",
+    name: "Speedy Hair Dryer (Red & Black)",
+    subtitle: "Red & Black · 2000W High-Power Motor · Built-In Overheat Protection",
+    price: 2225,
+    mrp: 2775,
+    tag: "Bestseller",
+    rating: 4.8,
+    reviewCount: 214,
+    inStock: true,
+    visualForm: "appliance",
+    surfaceTone: "#F3F1ED",
+    accentTone: "#B45309",
+    imageUrl: "https://media.beautiful.in/media/catalog/product/cache/7c9a3bac3226bb16a4e00479967ed6c2/8/9/8904231002838-1.png",
+    galleryImages: ["https://media.beautiful.in/media/catalog/product/cache/7c9a3bac3226bb16a4e00479967ed6c2/8/9/8904231002838-1.png","https://media.beautiful.in/media/catalog/product/cache/7c9a3bac3226bb16a4e00479967ed6c2/8/9/8904231002838-2.png","https://media.beautiful.in/media/catalog/product/cache/7c9a3bac3226bb16a4e00479967ed6c2/8/9/8904231002838-3.png"],
+    description: "Get salon-level blowouts with the Ikonic’s powerful and best-selling blow dryer that gives you either a straight silky hair or nice, voluminous curls. It’s lightweight, holds 2000 watts of power, and has an aesthetic ergonomic design. Fully equipped with a safety automatic overheat shut down, Ikonic is compact with a comfortable-grip handle and can be carried around anywhere. High velocity motor Rating: 220V-240V-50Hz-60Hz 1800-2000W 2-way speed control & 3-way temperature control Low sound emission Aesthetic ergonomic design Built-in overheating protection device 2.5 meters lengthened cord.",
+    keyIngredients: ["2000W High-Power Motor","Built-In Overheat Protection","Multiple Heat & Speed Settings","Concentrator Airflow Nozzle"],
+    howToUse: "Towel-dry hair to 70% moisture, select your preferred heat and airflow speed, attach the concentrator nozzle for sleek blowouts, and finish with Cool Shot.",
+    variants: [{"label":"Red & Black","price":2225,"mrp":2775,"swatchHex":"#B91C1C"}],
+  },
+  {
+    id: "bf-1217",
+    slug: "ikonic-professional-speedy-hair-dryer-black-green",
+    category: "appliances",
+    subCategory: "Hair Styling Tools",
+    brand: "Ikonic Professional",
+    name: "Speedy Hair Dryer (Black & Green)",
+    subtitle: "Black & Green · 2000W High-Power Motor · Built-In Overheat Protection",
+    price: 2305,
+    mrp: 2950,
+    tag: "New",
+    rating: 4.7,
+    reviewCount: 237,
+    inStock: true,
+    visualForm: "appliance",
+    surfaceTone: "#F3F1ED",
+    accentTone: "#B45309",
+    imageUrl: "https://media.beautiful.in/media/catalog/product/cache/7c9a3bac3226bb16a4e00479967ed6c2/8/9/8904231002821-1.png",
+    galleryImages: ["https://media.beautiful.in/media/catalog/product/cache/7c9a3bac3226bb16a4e00479967ed6c2/8/9/8904231002821-1.png","https://media.beautiful.in/media/catalog/product/cache/7c9a3bac3226bb16a4e00479967ed6c2/8/9/8904231002821-2.png","https://media.beautiful.in/media/catalog/product/cache/7c9a3bac3226bb16a4e00479967ed6c2/8/9/8904231002821-3.png","https://media.beautiful.in/media/catalog/product/cache/7c9a3bac3226bb16a4e00479967ed6c2/8/9/8904231002821-4.png"],
+    description: "Get salon-level blowouts with the Ikonic’s powerful and best-selling blow dryer that gives you either a straight silky hair or nice, voluminous curls. It’s lightweight, holds 2000 watts of power, and has an aesthetic ergonomic design. Fully equipped with a safety automatic overheat shut down, Ikonic is compact with a comfortable-grip handle and can be carried around anywhere. High velocity motor Rating: 220V-240V-50Hz-60Hz 1800-2000W 2-way speed control & 3-way temperature control Low sound emission Aesthetic ergonomic design Built-in overheating protection device 2.5 meters lengthened cord.",
+    keyIngredients: ["2000W High-Power Motor","Built-In Overheat Protection","Multiple Heat & Speed Settings","Concentrator Airflow Nozzle"],
+    howToUse: "Towel-dry hair to 70% moisture, select your preferred heat and airflow speed, attach the concentrator nozzle for sleek blowouts, and finish with Cool Shot.",
+    variants: [{"label":"Black & Green","price":2305,"mrp":2950,"swatchHex":"#15803D"}],
+  },
+  {
+    id: "bf-1218",
+    slug: "ikonic-professional-beard-and-body-trimmer-grey-black",
+    category: "appliances",
+    subCategory: "Grooming & Trimmers",
+    brand: "Ikonic Professional",
+    name: "Beard And Body Trimmer (Grey & Black)",
+    subtitle: "Grey & Black · Skin-Safe Ceramic Blades · Fast Recharge Battery",
+    price: 1765,
+    mrp: 2200,
+    tag: "Salon Pro",
+    rating: 4.9,
+    reviewCount: 70,
+    inStock: true,
+    visualForm: "appliance",
+    surfaceTone: "#EAECEF",
+    accentTone: "#27272A",
+    imageUrl: "https://media.beautiful.in/media/catalog/product/cache/7c9a3bac3226bb16a4e00479967ed6c2/8/9/8904231093027-1.png",
+    galleryImages: ["https://media.beautiful.in/media/catalog/product/cache/7c9a3bac3226bb16a4e00479967ed6c2/8/9/8904231093027-1.png","https://media.beautiful.in/media/catalog/product/cache/7c9a3bac3226bb16a4e00479967ed6c2/8/9/8904231093027-2.png","https://media.beautiful.in/media/catalog/product/cache/7c9a3bac3226bb16a4e00479967ed6c2/8/9/8904231093027-3.png"],
+    description: "Ikonic Me Beard & body hair trimmer for men is equipped with advanced ceramic blades which reduced the risk of cuts, fewer pulled hairs, and skin irritation. This body groomer come with USB or dock station for quick charging, and rechargeable battery delivering 90 minutes cordless use after full charge. • Runtime Upto 90 Mins • Low noise • Ceramic Blades • Comb attachment (3-6-9mm) • LED Spotting Light • Charging Dock.",
+    keyIngredients: ["Skin-Safe Ceramic Blades","Fast Recharge Battery","Digital LED Temperature Display","Precision Zero-Pull Blades"],
+    howToUse: "Attach your preferred comb guard length, trim cleanly against the direction of hair growth in smooth even strokes, and clean blades after each session.",
+    variants: [{"label":"Grey & Black","price":1765,"mrp":2200,"swatchHex":"#4B5563"}],
+  },
+  {
+    id: "bf-1219",
+    slug: "ikonic-pro-2800-hair-dryer-black",
+    category: "appliances",
+    subCategory: "Hair Styling Tools",
+    brand: "Ikonic Professional",
+    name: "Pro 2800+ Hair Dryer - Black",
+    subtitle: "Black · 2800W High-Power Motor · Brushless DC Long-Life Motor",
+    price: 7005,
+    mrp: 8750,
+    tag: "Luxury",
+    rating: 4.6,
+    reviewCount: 93,
+    inStock: true,
+    visualForm: "appliance",
+    surfaceTone: "#F3F1ED",
+    accentTone: "#B45309",
+    imageUrl: "https://media.beautiful.in/media/catalog/product/cache/7c9a3bac3226bb16a4e00479967ed6c2/8/9/8904231012707-1.jpg",
+    galleryImages: ["https://media.beautiful.in/media/catalog/product/cache/7c9a3bac3226bb16a4e00479967ed6c2/8/9/8904231012707-1.jpg","https://media.beautiful.in/media/catalog/product/cache/7c9a3bac3226bb16a4e00479967ed6c2/8/9/8904231012707-2.jpg","https://media.beautiful.in/media/catalog/product/cache/7c9a3bac3226bb16a4e00479967ed6c2/8/9/8904231012707-3.jpg"],
+    description: "Brushless DC Motor: The PRO 2800+ Hair Dryer features a high-performance Brushless DC Motor that extends the motor's lifespan by 2.5 times, ensuring durability and longevity. Low Noise Function: Enjoy a quiet and peaceful styling experience with the low noise function of this hair dryer, allowing you to dry your hair without disturbing others or causing unnecessary noise. Lightweight Design: Weighing just 100 grams lighter than comparable models, the PRO 2800+ Hair Dryer offers effortless handling and reduces strain during extended styling sessions.Interchangeable Nozzles: This hair dryer includes two interchangeable nozzles, allowing you to concentrate and condense the airflow to specific areas for precise styling, while maintaining optimal control. Diffuser Attachment: The PRO 2800+ comes with a diffuser attachment that spreads the airstream over a wider area in a controlled manner, perfect for enhancing natural curls or adding volume and texture to your hair. Versatile Heat and Speed Settings: With three heat and two speed settings, along with a cool shot function, this hair dryer offers flexibility to customize your styling preferences and achieve desired results. Long Lifespan: Designed for durability, the PRO 2800+ Hair Dryer has a remarkable lifespan of up to 3000 working hours, ensuring reliable performance over an extended period of time.",
+    keyIngredients: ["2800W High-Power Motor","Brushless DC Long-Life Motor","Cool Shot Style Lock","Digital LED Temperature Display"],
+    howToUse: "Towel-dry hair to 70% moisture, select your preferred heat and airflow speed, attach the concentrator nozzle for sleek blowouts, and finish with Cool Shot.",
+    variants: [{"label":"Black","price":7005,"mrp":8750,"swatchHex":"#18181B"}],
+  },
+  {
+    id: "bf-1220",
+    slug: "ikonic-titanium-crimp-black",
+    category: "appliances",
+    subCategory: "Hair Styling Tools",
+    brand: "Ikonic Professional",
+    name: "Titanium Crimp Black",
+    subtitle: "Black · Nano Titanium Floating Plates · Ceramic Heat Distribution",
+    price: 4725,
+    mrp: 6000,
+    tag: "New",
+    rating: 4.8,
+    reviewCount: 116,
+    inStock: true,
+    visualForm: "appliance",
+    surfaceTone: "#F3F1ED",
+    accentTone: "#B45309",
+    imageUrl: "https://media.beautiful.in/media/catalog/product/cache/7c9a3bac3226bb16a4e00479967ed6c2/8/9/8904231000186-1.jpg",
+    galleryImages: ["https://media.beautiful.in/media/catalog/product/cache/7c9a3bac3226bb16a4e00479967ed6c2/8/9/8904231000186-1.jpg","https://media.beautiful.in/media/catalog/product/cache/7c9a3bac3226bb16a4e00479967ed6c2/8/9/8904231000186-2.jpg","https://media.beautiful.in/media/catalog/product/cache/7c9a3bac3226bb16a4e00479967ed6c2/8/9/8904231000186-3.jpg"],
+    description: "About this item Mini Ceramic Heating Plates Which Gives The Hair Crimper Effects And Makes Them Look More Layered 230 degree celsius , Electric Hair Styler Ideal For Travel And Carry Around Slikpro Care For Less Heat Exposure.",
+    keyIngredients: ["Nano Titanium Floating Plates","Ceramic Heat Distribution","Adjustable Temperature Control","Floating Snag-Free Plates"],
+    howToUse: "Work through dry, detangled hair in horizontal sections near the roots or lengths, clamping gently for 3–5 seconds per pass to build textured volume.",
+    variants: [{"label":"Black","price":4725,"mrp":6000,"swatchHex":"#18181B"}],
+  },
 ];
+
+const ALAN_TRUMAN_PRODUCTS: Product[] = [
+  {
+      "id": "bf-1221",
+      "slug": "alan-truman-volumo-hair-styler-45-mm",
+      "category": "appliances",
+      "subCategory": "Hair Styling Tools",
+      "brand": "Alan Truman",
+      "name": "Volumo Hair Styler 45 MM",
+      "subtitle": "45 MM · Tourmaline Ceramic Thermal Barrel",
+      "price": 5200,
+      "mrp": 6499,
+      "tag": "Salon Pro",
+      "rating": 4.5,
+      "reviewCount": 42,
+      "inStock": true,
+      "visualForm": "appliance",
+      "surfaceTone": "#F6F3F1",
+      "accentTone": "#C97A40",
+      "imageUrl": "https://media.beautiful.in/media/catalog/product/cache/7c9a3bac3226bb16a4e00479967ed6c2/6/c/6cfe55f0650380054874_1.avif",
+      "galleryImages": [
+          "https://media.beautiful.in/media/catalog/product/cache/7c9a3bac3226bb16a4e00479967ed6c2/6/c/6cfe55f0650380054874_1.avif",
+          "https://media.beautiful.in/media/catalog/product/cache/7c9a3bac3226bb16a4e00479967ed6c2/6/c/6cfe55f0650380054874_2.avif",
+          "https://media.beautiful.in/media/catalog/product/cache/7c9a3bac3226bb16a4e00479967ed6c2/6/c/6cfe55f0650380054874_3.avif",
+          "https://media.beautiful.in/media/catalog/product/cache/7c9a3bac3226bb16a4e00479967ed6c2/s/h/shopping_1__4.jpg",
+          "https://media.beautiful.in/media/catalog/product/cache/7c9a3bac3226bb16a4e00479967ed6c2/s/h/shopping_3__4.jpg",
+          "https://media.beautiful.in/media/catalog/product/cache/7c9a3bac3226bb16a4e00479967ed6c2/s/h/shopping_7.jpg"
+      ],
+      "description": "Alan Truman Volumo: Curl, Wave, Volumise Effortlessly. The Alan Truman Volumo is a clever mix of a curling rod and a volumising brush. Whether you want soft curls, relaxed waves, or a big, bouncy blowout, Volumo helps you get the look without the fuss of traditional tools.Why choose the Volumo?If you find curling irons with clips stressful or tricky to use, Volumo is your go-to solution. It takes away the need to use both hands constantly or switch between multiple tools.No more curling your hair with a barrel curler, then brushing it out to get volume only to still be unsure of the final look. Volumo gives you defined, voluminous hair in one simple step.",
+      "keyIngredients": [
+          "Tourmaline Ceramic Thermal Barrel",
+          "Antistatic Nylon & Tufted Bristles",
+          "360° Tangle-Free Swivel Cord",
+          "Ergonomic Soft-Grip Handle"
+      ],
+      "howToUse": "Prep damp, detangled hair with heat protectant, section hair, and glide from roots to ends while rotating gently for smooth blowout volume.",
+      "variants": [
+          {
+              "label": "45 MM",
+              "price": 5200,
+              "mrp": 6499,
+              "swatchHex": "#18181B"
+          }
+      ]
+  },
+  {
+      "id": "bf-1222",
+      "slug": "alan-truman-compact-blow-brush-pink",
+      "category": "appliances",
+      "subCategory": "Hair Styling Tools",
+      "brand": "Alan Truman",
+      "name": "Compact Blow Brush Pink",
+      "subtitle": "Pink · Tourmaline Ceramic Thermal Barrel",
+      "price": 3005,
+      "mrp": 3999,
+      "tag": "Salon Pro",
+      "rating": 4.8,
+      "reviewCount": 51,
+      "inStock": true,
+      "visualForm": "appliance",
+      "surfaceTone": "#F6F3F1",
+      "accentTone": "#C97A40",
+      "imageUrl": "https://media.beautiful.in/media/catalog/product/cache/7c9a3bac3226bb16a4e00479967ed6c2/6/5/650380053792-1.png",
+      "galleryImages": [
+          "https://media.beautiful.in/media/catalog/product/cache/7c9a3bac3226bb16a4e00479967ed6c2/6/5/650380053792-1.png",
+          "https://media.beautiful.in/media/catalog/product/cache/7c9a3bac3226bb16a4e00479967ed6c2/6/5/650380053792-2.png",
+          "https://media.beautiful.in/media/catalog/product/cache/7c9a3bac3226bb16a4e00479967ed6c2/6/5/650380053792-3.png",
+          "https://media.beautiful.in/media/catalog/product/cache/7c9a3bac3226bb16a4e00479967ed6c2/6/5/650380053792-4.png",
+          "https://media.beautiful.in/media/catalog/product/cache/7c9a3bac3226bb16a4e00479967ed6c2/6/5/650380053792-5.png",
+          "https://media.beautiful.in/media/catalog/product/cache/7c9a3bac3226bb16a4e00479967ed6c2/6/5/650380053792-6.png",
+          "https://media.beautiful.in/media/catalog/product/cache/7c9a3bac3226bb16a4e00479967ed6c2/6/5/650380053792-7.png",
+          "https://media.beautiful.in/media/catalog/product/cache/7c9a3bac3226bb16a4e00479967ed6c2/6/5/650380053792-8.png"
+      ],
+      "description": "Designed for women on the go! Alan Truman Blow Brush is action packed with features that imbibe the core value of the brand",
+      "keyIngredients": [
+          "Tourmaline Ceramic Thermal Barrel",
+          "Antistatic Nylon & Tufted Bristles",
+          "360° Tangle-Free Swivel Cord",
+          "Ergonomic Soft-Grip Handle"
+      ],
+      "howToUse": "Prep damp, detangled hair with heat protectant, section hair, and glide from roots to ends while rotating gently for smooth blowout volume.",
+      "variants": [
+          {
+              "label": "Pink",
+              "price": 3005,
+              "mrp": 3999,
+              "swatchHex": "#F472B6"
+          }
+      ]
+  },
+  {
+      "id": "bf-1223",
+      "slug": "alan-truman-blow-brush-hot-brush-in-one-straighten",
+      "category": "appliances",
+      "subCategory": "Hair Styling Tools",
+      "brand": "Alan Truman",
+      "name": "Blow Brush & Hot Brush In One Straighten",
+      "subtitle": "Standard · Tourmaline Ceramic Thermal Barrel",
+      "price": 5605,
+      "mrp": 6999,
+      "tag": "Salon Pro",
+      "rating": 4.6,
+      "reviewCount": 60,
+      "inStock": true,
+      "visualForm": "appliance",
+      "surfaceTone": "#F6F3F1",
+      "accentTone": "#C97A40",
+      "imageUrl": "https://media.beautiful.in/media/catalog/product/cache/7c9a3bac3226bb16a4e00479967ed6c2/f/-/f-9vqg9vv-1162179-1.avif",
+      "galleryImages": [
+          "https://media.beautiful.in/media/catalog/product/cache/7c9a3bac3226bb16a4e00479967ed6c2/f/-/f-9vqg9vv-1162179-1.avif",
+          "https://media.beautiful.in/media/catalog/product/cache/7c9a3bac3226bb16a4e00479967ed6c2/i/e/ielitwp0of-1162179-3.avif",
+          "https://media.beautiful.in/media/catalog/product/cache/7c9a3bac3226bb16a4e00479967ed6c2/s/0/s0tsacdgol-1162179-6.avif",
+          "https://media.beautiful.in/media/catalog/product/cache/7c9a3bac3226bb16a4e00479967ed6c2/u/k/ukyiqllgq-1162179-2.avif",
+          "https://media.beautiful.in/media/catalog/product/cache/7c9a3bac3226bb16a4e00479967ed6c2/y/s/yswhvd9l3-1162179-5.avif",
+          "https://media.beautiful.in/media/catalog/product/cache/7c9a3bac3226bb16a4e00479967ed6c2/w/b/wbimgrlk_d-1162179-4.jpg",
+          "https://media.beautiful.in/media/catalog/product/cache/7c9a3bac3226bb16a4e00479967ed6c2/y/s/yswhvd9l3-1162179-5.jpg"
+      ],
+      "description": "Achieve salon-perfect hair instantly with the Alan Truman Blow Styling Brush-Blow Dryer Brush+Hair Straightener Hot Brush in One with Storage Case. This all-in-one tool combines a blow dryer, styling brush, and hair straightener, offering effortless styling. Its 72mm barrel, infused with argan oil and tourmaline ceramic coating, ensures frizz-free, smooth hair with every use. The powerful 2800 RPM motor, and multiple heat and speed settings, allow you to dry, style, and straighten your hair quickly and efficiently. Plus, its 2.5m salon-grade swivel cord will ensure a hassle-free styling experience. Key Features &amp; Benefits:.",
+      "keyIngredients": [
+          "Tourmaline Ceramic Thermal Barrel",
+          "Antistatic Nylon & Tufted Bristles",
+          "360° Tangle-Free Swivel Cord",
+          "Ergonomic Soft-Grip Handle"
+      ],
+      "howToUse": "Prep damp, detangled hair with heat protectant, section hair, and glide from roots to ends while rotating gently for smooth blowout volume.",
+      "variants": [
+          {
+              "label": "Standard",
+              "price": 5605,
+              "mrp": 6999,
+              "swatchHex": "#18181B"
+          }
+      ]
+  },
+  {
+      "id": "bf-1224",
+      "slug": "alan-truman-the-big-volume-set-blow-hair-dryer-brush",
+      "category": "appliances",
+      "subCategory": "Hair Styling Tools",
+      "brand": "Alan Truman",
+      "name": "The Big Volume Set Blow Hair Dryer Brush",
+      "subtitle": "Standard · 1800W Salon AC Motor",
+      "price": 6000,
+      "mrp": 7499,
+      "tag": "Salon Pro",
+      "rating": 4.9,
+      "reviewCount": 69,
+      "inStock": true,
+      "visualForm": "appliance",
+      "surfaceTone": "#F6F3F1",
+      "accentTone": "#C97A40",
+      "imageUrl": "https://media.beautiful.in/media/catalog/product/cache/7c9a3bac3226bb16a4e00479967ed6c2/1/2/12_5a1d2ce6-4363-4f42-986a-767c3e22b429.jpg",
+      "galleryImages": [
+          "https://media.beautiful.in/media/catalog/product/cache/7c9a3bac3226bb16a4e00479967ed6c2/1/2/12_5a1d2ce6-4363-4f42-986a-767c3e22b429.jpg",
+          "https://media.beautiful.in/media/catalog/product/cache/7c9a3bac3226bb16a4e00479967ed6c2/1/3/13_b322479f-0388-42fe-8010-c5f1e870c2f8.jpg",
+          "https://media.beautiful.in/media/catalog/product/cache/7c9a3bac3226bb16a4e00479967ed6c2/1/4/14_dd7cc07c-c57f-482a-a421-a6afb563876c.jpg",
+          "https://media.beautiful.in/media/catalog/product/cache/7c9a3bac3226bb16a4e00479967ed6c2/2/0/20241010_213329_1.jpg",
+          "https://media.beautiful.in/media/catalog/product/cache/7c9a3bac3226bb16a4e00479967ed6c2/2/_/2_60b27e18-aac0-42a8-a4a6-cf47cea04943_1_.jpg",
+          "https://media.beautiful.in/media/catalog/product/cache/7c9a3bac3226bb16a4e00479967ed6c2/2/_/2_60b27e18-aac0-42a8-a4a6-cf47cea04943.jpg",
+          "https://media.beautiful.in/media/catalog/product/cache/7c9a3bac3226bb16a4e00479967ed6c2/3/_/3_bce40047-5065-4cb8-8e9b-cb6d498ff038.jpg",
+          "https://media.beautiful.in/media/catalog/product/cache/7c9a3bac3226bb16a4e00479967ed6c2/4/_/4_1ca6a641-b3c7-4813-ab63-5aa52163097b.jpg"
+      ],
+      "description": "The Alan Truman Multi-Blow is an amazing Blow Brush upgrade for those gals looking for a multi-styling tool. It comes with a curler, small diameter rounded oval blow brush, large diameter flat oval brush attachments. Attachment heads explained:. Large flat-oval head: For long hair, relaxed flat blowdries. Small rounded-head: For short hair, big waves and relaxed salon-like defined blowdries. Curl head: For relaxed waves moulded with hot air without using extreme heat. Features:. 1100 W powerful light-weight DC motor. Beginner-friendly and huge time saver for everyday use. Unique airflow vents ,enhanced design for faster drying and better coverage.",
+      "keyIngredients": [
+          "1800W Salon AC Motor",
+          "Wide Volumizing Diffuser Included",
+          "Tourmaline Ceramic Heat",
+          "Cool Shot & Dual Speeds"
+      ],
+      "howToUse": "Towel-dry hair to 70% moisture, select heat and speed controls, attach the nozzle or diffuser for lift, and finish with cool airflow.",
+      "variants": [
+          {
+              "label": "Standard",
+              "price": 6000,
+              "mrp": 7499,
+              "swatchHex": "#18181B"
+          }
+      ]
+  },
+  {
+      "id": "bf-1225",
+      "slug": "alan-truman-the-blow-brush-oh-so-gold",
+      "category": "appliances",
+      "subCategory": "Hair Styling Tools",
+      "brand": "Alan Truman",
+      "name": "The Blow Brush Oh So Gold",
+      "subtitle": "Oh So Gold · Tourmaline Ceramic Thermal Barrel",
+      "price": 3405,
+      "mrp": 4250,
+      "tag": "Weekly Deal",
+      "rating": 4.7,
+      "reviewCount": 78,
+      "inStock": true,
+      "visualForm": "appliance",
+      "surfaceTone": "#F6F3F1",
+      "accentTone": "#C97A40",
+      "imageUrl": "https://media.beautiful.in/media/catalog/product/cache/7c9a3bac3226bb16a4e00479967ed6c2/6/5/650380053761-1.png",
+      "galleryImages": [
+          "https://media.beautiful.in/media/catalog/product/cache/7c9a3bac3226bb16a4e00479967ed6c2/6/5/650380053761-1.png",
+          "https://media.beautiful.in/media/catalog/product/cache/7c9a3bac3226bb16a4e00479967ed6c2/6/5/650380053761-2.png",
+          "https://media.beautiful.in/media/catalog/product/cache/7c9a3bac3226bb16a4e00479967ed6c2/6/5/650380053761-3.png",
+          "https://media.beautiful.in/media/catalog/product/cache/7c9a3bac3226bb16a4e00479967ed6c2/6/5/650380053761-4.png",
+          "https://media.beautiful.in/media/catalog/product/cache/7c9a3bac3226bb16a4e00479967ed6c2/6/5/650380053761-5.png",
+          "https://media.beautiful.in/media/catalog/product/cache/7c9a3bac3226bb16a4e00479967ed6c2/6/5/650380053761-6.png",
+          "https://media.beautiful.in/media/catalog/product/cache/7c9a3bac3226bb16a4e00479967ed6c2/6/5/650380053761-7.png",
+          "https://media.beautiful.in/media/catalog/product/cache/7c9a3bac3226bb16a4e00479967ed6c2/6/5/650380053761-8.png"
+      ],
+      "description": "Designed for women on the go! Alan Truman Blow Brush is action packed with features that imbibe the core value of the brand",
+      "keyIngredients": [
+          "Tourmaline Ceramic Thermal Barrel",
+          "Antistatic Nylon & Tufted Bristles",
+          "360° Tangle-Free Swivel Cord",
+          "Ergonomic Soft-Grip Handle"
+      ],
+      "howToUse": "Prep damp, detangled hair with heat protectant, section hair, and glide from roots to ends while rotating gently for smooth blowout volume.",
+      "variants": [
+          {
+              "label": "Oh So Gold",
+              "price": 3405,
+              "mrp": 4250,
+              "swatchHex": "#D4AF37"
+          }
+      ]
+  },
+  {
+      "id": "bf-1226",
+      "slug": "alan-truman-professional-black-ceramic-brush-set",
+      "category": "appliances",
+      "subCategory": "Hair Styling Tools",
+      "brand": "Alan Truman",
+      "name": "Professional Black Ceramic Brush Set",
+      "subtitle": "Obsidian Black · Tourmaline Ceramic Thermal Barrel",
+      "price": 3199,
+      "mrp": 3999,
+      "tag": "Weekly Deal",
+      "rating": 4.5,
+      "reviewCount": 87,
+      "inStock": true,
+      "visualForm": "appliance",
+      "surfaceTone": "#F6F3F1",
+      "accentTone": "#C97A40",
+      "imageUrl": "https://media.beautiful.in/media/catalog/product/cache/7c9a3bac3226bb16a4e00479967ed6c2/7/1/712383469588-1.png",
+      "galleryImages": [
+          "https://media.beautiful.in/media/catalog/product/cache/7c9a3bac3226bb16a4e00479967ed6c2/7/1/712383469588-1.png",
+          "https://media.beautiful.in/media/catalog/product/cache/7c9a3bac3226bb16a4e00479967ed6c2/7/1/712383469588-2.png",
+          "https://media.beautiful.in/media/catalog/product/cache/7c9a3bac3226bb16a4e00479967ed6c2/7/1/712383469588-3.png",
+          "https://media.beautiful.in/media/catalog/product/cache/7c9a3bac3226bb16a4e00479967ed6c2/7/1/712383469588-4.png",
+          "https://media.beautiful.in/media/catalog/product/cache/7c9a3bac3226bb16a4e00479967ed6c2/7/1/712383469588-5.png",
+          "https://media.beautiful.in/media/catalog/product/cache/7c9a3bac3226bb16a4e00479967ed6c2/7/1/712383469588-6.png",
+          "https://media.beautiful.in/media/catalog/product/cache/7c9a3bac3226bb16a4e00479967ed6c2/7/1/712383469588-7.png",
+          "https://media.beautiful.in/media/catalog/product/cache/7c9a3bac3226bb16a4e00479967ed6c2/7/1/712383469588-8.png"
+      ],
+      "description": "Hair styling made easy with Alan Truman Black Ceramic Blow-drying Brushes & Paddle Brush. One of the affordable offerings by Alan Truman to make your styling better. This hair styling product gives an ultimate comforting feel while you style. It is sturdy, robust, strong, ready to take the load of everyday drudgery of blow-drying and blow styling. It has high-quality flame sealed nylon bristles that give frizz-free, shiny and glossy hair. It is a lightweight tool with anti-static construction and an excellent ergonomic design to make sure that neither your hand nor your body is stressed during the most intensive styling session.",
+      "keyIngredients": [
+          "Tourmaline Ceramic Thermal Barrel",
+          "Antistatic Nylon & Tufted Bristles",
+          "360° Tangle-Free Swivel Cord",
+          "Ergonomic Soft-Grip Handle"
+      ],
+      "howToUse": "Pair with your hair dryer on damp sectioned hair, tensioning roots and rolling lengths toward the ends for bouncy studio volume and shine.",
+      "variants": [
+          {
+              "label": "Obsidian Black",
+              "price": 3199,
+              "mrp": 3999,
+              "swatchHex": "#18181B"
+          }
+      ]
+  },
+  {
+      "id": "bf-1227",
+      "slug": "alan-truman-blow-mould-brush-large",
+      "category": "appliances",
+      "subCategory": "Hair Styling Tools",
+      "brand": "Alan Truman",
+      "name": "Blow & Mould Brush - Large",
+      "subtitle": "Large · Tourmaline Ceramic Thermal Barrel",
+      "price": 1199,
+      "mrp": 1499,
+      "tag": "Weekly Deal",
+      "rating": 4.8,
+      "reviewCount": 96,
+      "inStock": true,
+      "visualForm": "appliance",
+      "surfaceTone": "#F6F3F1",
+      "accentTone": "#C97A40",
+      "imageUrl": "https://media.beautiful.in/media/catalog/product/cache/7c9a3bac3226bb16a4e00479967ed6c2/6/5/650380053815-1.png",
+      "galleryImages": [
+          "https://media.beautiful.in/media/catalog/product/cache/7c9a3bac3226bb16a4e00479967ed6c2/6/5/650380053815-1.png",
+          "https://media.beautiful.in/media/catalog/product/cache/7c9a3bac3226bb16a4e00479967ed6c2/6/5/650380053815-2.png",
+          "https://media.beautiful.in/media/catalog/product/cache/7c9a3bac3226bb16a4e00479967ed6c2/6/5/650380053815-3.png",
+          "https://media.beautiful.in/media/catalog/product/cache/7c9a3bac3226bb16a4e00479967ed6c2/6/5/650380053815-4.png",
+          "https://media.beautiful.in/media/catalog/product/cache/7c9a3bac3226bb16a4e00479967ed6c2/6/5/650380053815-5.png",
+          "https://media.beautiful.in/media/catalog/product/cache/7c9a3bac3226bb16a4e00479967ed6c2/6/5/650380053815-6.png",
+          "https://media.beautiful.in/media/catalog/product/cache/7c9a3bac3226bb16a4e00479967ed6c2/6/5/650380053815-7.png",
+          "https://media.beautiful.in/media/catalog/product/cache/7c9a3bac3226bb16a4e00479967ed6c2/6/5/650380053815-8.png"
+      ],
+      "description": "Hairstyling made easy with Alan Truman Blow & Mould Brush. One of the affordable offerings by Alan Truman to make your styling better. This hair styling product gives an ultimate comforting feel while you style. It is sturdy, robust, strong, ready to take the load of everyday drudgery of blow-drying and blow styling without the need of going to the salon. It has high-quality nylon bristles that give frizz-free, shiny and glossy hair at the convenience of your home. It is a lightweight tool with anti-static construction and an excellent ergonomic design to make sure that neither your hand nor your body is stressed during the most intensive styling session.",
+      "keyIngredients": [
+          "Tourmaline Ceramic Thermal Barrel",
+          "Antistatic Nylon & Tufted Bristles",
+          "360° Tangle-Free Swivel Cord",
+          "Ergonomic Soft-Grip Handle"
+      ],
+      "howToUse": "Pair with your hair dryer on damp sectioned hair, tensioning roots and rolling lengths toward the ends for bouncy studio volume and shine.",
+      "variants": [
+          {
+              "label": "Large",
+              "price": 1199,
+              "mrp": 1499,
+              "swatchHex": "#18181B"
+          }
+      ]
+  },
+  {
+      "id": "bf-1228",
+      "slug": "alan-truman-blow-mould-brush-medium",
+      "category": "appliances",
+      "subCategory": "Hair Styling Tools",
+      "brand": "Alan Truman",
+      "name": "Blow & Mould Brush - Medium",
+      "subtitle": "Medium · Tourmaline Ceramic Thermal Barrel",
+      "price": 1079,
+      "mrp": 1349,
+      "tag": "Weekly Deal",
+      "rating": 4.6,
+      "reviewCount": 105,
+      "inStock": true,
+      "visualForm": "appliance",
+      "surfaceTone": "#F6F3F1",
+      "accentTone": "#C97A40",
+      "imageUrl": "https://media.beautiful.in/media/catalog/product/cache/7c9a3bac3226bb16a4e00479967ed6c2/6/5/650380053808-1.png",
+      "galleryImages": [
+          "https://media.beautiful.in/media/catalog/product/cache/7c9a3bac3226bb16a4e00479967ed6c2/6/5/650380053808-1.png",
+          "https://media.beautiful.in/media/catalog/product/cache/7c9a3bac3226bb16a4e00479967ed6c2/6/5/650380053808-2.png",
+          "https://media.beautiful.in/media/catalog/product/cache/7c9a3bac3226bb16a4e00479967ed6c2/6/5/650380053808-3.png",
+          "https://media.beautiful.in/media/catalog/product/cache/7c9a3bac3226bb16a4e00479967ed6c2/6/5/650380053808-4.png",
+          "https://media.beautiful.in/media/catalog/product/cache/7c9a3bac3226bb16a4e00479967ed6c2/6/5/650380053808-5.png",
+          "https://media.beautiful.in/media/catalog/product/cache/7c9a3bac3226bb16a4e00479967ed6c2/6/5/650380053808-6.png",
+          "https://media.beautiful.in/media/catalog/product/cache/7c9a3bac3226bb16a4e00479967ed6c2/6/5/650380053808-7.png",
+          "https://media.beautiful.in/media/catalog/product/cache/7c9a3bac3226bb16a4e00479967ed6c2/6/5/650380053808-8.png"
+      ],
+      "description": "Hairstyling made easy with Alan Truman Blow & Mould Brush. One of the affordable offerings by Alan Truman to make your styling better. This hair styling product gives an ultimate comforting feel while you style. It is sturdy, robust, strong, ready to take the load of everyday drudgery of blow-drying and blow styling without the need of going to the salon. It has high-quality nylon bristles that give frizz-free, shiny and glossy hair at the convenience of your home. It is a lightweight tool with anti-static construction and an excellent ergonomic design to make sure that neither your hand nor your body is stressed during the most intensive styling session.",
+      "keyIngredients": [
+          "Tourmaline Ceramic Thermal Barrel",
+          "Antistatic Nylon & Tufted Bristles",
+          "360° Tangle-Free Swivel Cord",
+          "Ergonomic Soft-Grip Handle"
+      ],
+      "howToUse": "Pair with your hair dryer on damp sectioned hair, tensioning roots and rolling lengths toward the ends for bouncy studio volume and shine.",
+      "variants": [
+          {
+              "label": "Medium",
+              "price": 1079,
+              "mrp": 1349,
+              "swatchHex": "#18181B"
+          }
+      ]
+  },
+  {
+      "id": "bf-1229",
+      "slug": "alan-truman-gold-ceramic-blow-drying-brush-medium-45mm",
+      "category": "appliances",
+      "subCategory": "Hair Styling Tools",
+      "brand": "Alan Truman",
+      "name": "Gold Ceramic Blow-Drying Brush-Medium (45mm)",
+      "subtitle": "Gold · Medium · Tourmaline Ceramic Thermal Barrel",
+      "price": 783,
+      "mrp": 949,
+      "tag": "Bestseller",
+      "rating": 4.9,
+      "reviewCount": 114,
+      "inStock": true,
+      "visualForm": "appliance",
+      "surfaceTone": "#F6F3F1",
+      "accentTone": "#C97A40",
+      "imageUrl": "https://media.beautiful.in/media/catalog/product/cache/7c9a3bac3226bb16a4e00479967ed6c2/7/1/712383469373-1.jpg",
+      "galleryImages": [
+          "https://media.beautiful.in/media/catalog/product/cache/7c9a3bac3226bb16a4e00479967ed6c2/7/1/712383469373-1.jpg",
+          "https://media.beautiful.in/media/catalog/product/cache/7c9a3bac3226bb16a4e00479967ed6c2/7/1/712383469373-2.jpg",
+          "https://media.beautiful.in/media/catalog/product/cache/7c9a3bac3226bb16a4e00479967ed6c2/7/1/712383469373-3.jpg",
+          "https://media.beautiful.in/media/catalog/product/cache/7c9a3bac3226bb16a4e00479967ed6c2/7/1/712383469373-4.jpg",
+          "https://media.beautiful.in/media/catalog/product/cache/7c9a3bac3226bb16a4e00479967ed6c2/7/1/712383469373-5.jpg",
+          "https://media.beautiful.in/media/catalog/product/cache/7c9a3bac3226bb16a4e00479967ed6c2/7/1/712383469373-6.jpg",
+          "https://media.beautiful.in/media/catalog/product/cache/7c9a3bac3226bb16a4e00479967ed6c2/7/1/712383469373-7.jpg",
+          "https://media.beautiful.in/media/catalog/product/cache/7c9a3bac3226bb16a4e00479967ed6c2/7/1/712383469373-8.jpg"
+      ],
+      "description": "Hair styling made easy with Alan Truman Gold Ceramic Blow-drying Brush. One of the affordable offerings by Alan Truman to make your styling better. This hair styling product gives an ultimate comforting feel while you style. It is sturdy, robust, strong, ready to take the load of everyday drudgery of blow-drying and blow styling without the need of going to the salon. It has high-quality flame sealed nylon bristles that give frizz-free, shiny and glossy hair at the convenience of your home. It is a lightweight tool with anti-static construction and an excellent ergonomic design to make sure that neither your hand nor your body is stressed during the most intensive styling session.",
+      "keyIngredients": [
+          "Tourmaline Ceramic Thermal Barrel",
+          "Antistatic Nylon & Tufted Bristles",
+          "360° Tangle-Free Swivel Cord",
+          "Ergonomic Soft-Grip Handle"
+      ],
+      "howToUse": "Pair with your hair dryer on damp sectioned hair, tensioning roots and rolling lengths toward the ends for bouncy studio volume and shine.",
+      "variants": [
+          {
+              "label": "Gold · Medium",
+              "price": 783,
+              "mrp": 949,
+              "swatchHex": "#D4AF37"
+          }
+      ]
+  },
+  {
+      "id": "bf-1230",
+      "slug": "alan-truman-gold-ceramic-blow-drying-brush-large-53mm",
+      "category": "appliances",
+      "subCategory": "Hair Styling Tools",
+      "brand": "Alan Truman",
+      "name": "Gold Ceramic Blow-Drying Brush-Large (53mm)",
+      "subtitle": "Gold · Large · Tourmaline Ceramic Thermal Barrel",
+      "price": 798,
+      "mrp": 949,
+      "tag": "Bestseller",
+      "rating": 4.7,
+      "reviewCount": 123,
+      "inStock": true,
+      "visualForm": "appliance",
+      "surfaceTone": "#F6F3F1",
+      "accentTone": "#C97A40",
+      "imageUrl": "https://media.beautiful.in/media/catalog/product/cache/7c9a3bac3226bb16a4e00479967ed6c2/7/1/712383469366-1.jpg",
+      "galleryImages": [
+          "https://media.beautiful.in/media/catalog/product/cache/7c9a3bac3226bb16a4e00479967ed6c2/7/1/712383469366-1.jpg",
+          "https://media.beautiful.in/media/catalog/product/cache/7c9a3bac3226bb16a4e00479967ed6c2/7/1/712383469366-2.jpg",
+          "https://media.beautiful.in/media/catalog/product/cache/7c9a3bac3226bb16a4e00479967ed6c2/7/1/712383469366-3.jpg",
+          "https://media.beautiful.in/media/catalog/product/cache/7c9a3bac3226bb16a4e00479967ed6c2/7/1/712383469366-4.jpg",
+          "https://media.beautiful.in/media/catalog/product/cache/7c9a3bac3226bb16a4e00479967ed6c2/7/1/712383469366-5.jpg",
+          "https://media.beautiful.in/media/catalog/product/cache/7c9a3bac3226bb16a4e00479967ed6c2/7/1/712383469366-6.jpg",
+          "https://media.beautiful.in/media/catalog/product/cache/7c9a3bac3226bb16a4e00479967ed6c2/7/1/712383469366-7.jpg",
+          "https://media.beautiful.in/media/catalog/product/cache/7c9a3bac3226bb16a4e00479967ed6c2/7/1/712383469366-8.jpg"
+      ],
+      "description": "Hairstyling made easy with Alan Truman Gold Ceramic Blow-drying Brush. One of the affordable offerings by Alan Truman to make your styling better. This hair styling product gives an ultimate comforting feel while you style. It is sturdy, robust, strong, ready to take the load of everyday drudgery of blow-drying and blow styling without the need of going to the salon. It has high-quality nylon bristles that give frizz-free, shiny and glossy hair at the convenience of your home. It is a lightweight tool with anti-static construction and an excellent ergonomic design to make sure that neither your hand nor your body is stressed during the most intensive styling session.",
+      "keyIngredients": [
+          "Tourmaline Ceramic Thermal Barrel",
+          "Antistatic Nylon & Tufted Bristles",
+          "360° Tangle-Free Swivel Cord",
+          "Ergonomic Soft-Grip Handle"
+      ],
+      "howToUse": "Pair with your hair dryer on damp sectioned hair, tensioning roots and rolling lengths toward the ends for bouncy studio volume and shine.",
+      "variants": [
+          {
+              "label": "Gold · Large",
+              "price": 798,
+              "mrp": 949,
+              "swatchHex": "#D4AF37"
+          }
+      ]
+  },
+  {
+      "id": "bf-1231",
+      "slug": "alan-truman-no-more-split-ends-automatic-split-end-trimmer",
+      "category": "appliances",
+      "subCategory": "Grooming & Trimmers",
+      "brand": "Alan Truman",
+      "name": "No More Split Ends - Automatic Split End Trimmer",
+      "subtitle": "Standard · Rotary Split-End Micro Blades",
+      "price": 4805,
+      "mrp": 5999,
+      "tag": "Weekly Deal",
+      "rating": 4.5,
+      "reviewCount": 132,
+      "inStock": true,
+      "visualForm": "appliance",
+      "surfaceTone": "#F6F3F1",
+      "accentTone": "#C97A40",
+      "imageUrl": "https://media.beautiful.in/media/catalog/product/cache/7c9a3bac3226bb16a4e00479967ed6c2/6/5/650380053297-1.png",
+      "galleryImages": [
+          "https://media.beautiful.in/media/catalog/product/cache/7c9a3bac3226bb16a4e00479967ed6c2/6/5/650380053297-1.png",
+          "https://media.beautiful.in/media/catalog/product/cache/7c9a3bac3226bb16a4e00479967ed6c2/6/5/650380053297-2.png",
+          "https://media.beautiful.in/media/catalog/product/cache/7c9a3bac3226bb16a4e00479967ed6c2/6/5/650380053297-3.png",
+          "https://media.beautiful.in/media/catalog/product/cache/7c9a3bac3226bb16a4e00479967ed6c2/6/5/650380053297-5.png",
+          "https://media.beautiful.in/media/catalog/product/cache/7c9a3bac3226bb16a4e00479967ed6c2/6/5/650380053297-6.png",
+          "https://media.beautiful.in/media/catalog/product/cache/7c9a3bac3226bb16a4e00479967ed6c2/6/5/650380053297-7.png",
+          "https://media.beautiful.in/media/catalog/product/cache/7c9a3bac3226bb16a4e00479967ed6c2/6/5/650380053297-8.png",
+          "https://media.beautiful.in/media/catalog/product/cache/7c9a3bac3226bb16a4e00479967ed6c2/6/5/650380053297-9.png"
+      ],
+      "description": "Say goodbye to split ends and flyaway hair! If split ends had you worried, we have a solution on hand. The Alan Truman NMSE (No More Split Ends) is a perfect solution to excessive split-ends and flyaway hair. With a one-time investment and a few occasional trims, you have saved yourself a lot of traveling & waiting time at the salon plus a lot of money. What is it actually? It is a trimmer which chops off split-ends and fly away hair which could potentially become split ends. It doesn",
+      "keyIngredients": [
+          "Rotary Split-End Micro Blades",
+          "Transparent Hair Catcher Chamber",
+          "Cordless Rechargeable Design",
+          "Length-Preserving Spacer Guide"
+      ],
+      "howToUse": "Section clean, dry, detangled hair cleanly and glide small strands through the enclosed rotary guide chamber from mid-lengths to ends to snip frayed split ends.",
+      "variants": [
+          {
+              "label": "Standard",
+              "price": 4805,
+              "mrp": 5999,
+              "swatchHex": "#18181B"
+          }
+      ]
+  },
+  {
+      "id": "bf-1232",
+      "slug": "alan-truman-float-the-styler-with-suspended-plates",
+      "category": "appliances",
+      "subCategory": "Hair Styling Tools",
+      "brand": "Alan Truman",
+      "name": "Float-The Styler With Suspended Plates",
+      "subtitle": "Standard · Tourmaline-Infused Ceramic Plates",
+      "price": 2999,
+      "mrp": 3749,
+      "tag": "Weekly Deal",
+      "rating": 4.8,
+      "reviewCount": 141,
+      "inStock": true,
+      "visualForm": "appliance",
+      "surfaceTone": "#F6F3F1",
+      "accentTone": "#C97A40",
+      "imageUrl": "https://media.beautiful.in/media/catalog/product/cache/7c9a3bac3226bb16a4e00479967ed6c2/6/5/650380053259-1.png",
+      "galleryImages": [
+          "https://media.beautiful.in/media/catalog/product/cache/7c9a3bac3226bb16a4e00479967ed6c2/6/5/650380053259-1.png",
+          "https://media.beautiful.in/media/catalog/product/cache/7c9a3bac3226bb16a4e00479967ed6c2/6/5/650380053259-2.png",
+          "https://media.beautiful.in/media/catalog/product/cache/7c9a3bac3226bb16a4e00479967ed6c2/6/5/650380053259-3.png",
+          "https://media.beautiful.in/media/catalog/product/cache/7c9a3bac3226bb16a4e00479967ed6c2/6/5/650380053259-4.png",
+          "https://media.beautiful.in/media/catalog/product/cache/7c9a3bac3226bb16a4e00479967ed6c2/6/5/650380053259-5.png",
+          "https://media.beautiful.in/media/catalog/product/cache/7c9a3bac3226bb16a4e00479967ed6c2/6/5/650380053259-6.png",
+          "https://media.beautiful.in/media/catalog/product/cache/7c9a3bac3226bb16a4e00479967ed6c2/6/5/650380053259-7.png",
+          "https://media.beautiful.in/media/catalog/product/cache/7c9a3bac3226bb16a4e00479967ed6c2/6/5/650380053259-8.png"
+      ],
+      "description": "Say yes to the closest and smoothest styling ever! If you have been looking for a styler that gets close, really close to each strand of hair while styling, then this is the right tool for you. It also helps get the job done in less time due to more contact with the hair. Since the plates are air suspended on a silicon holder, the body remains cool throughout. What is it actually? A hair straightener in which plates are not fitted into the body but are air-suspended on a silicon holder.",
+      "keyIngredients": [
+          "Tourmaline-Infused Ceramic Plates",
+          "Floating Snag-Free Styling Edges",
+          "Rapid Heat-Up Element",
+          "360° Swivel Cord"
+      ],
+      "howToUse": "Apply heat protectant to dry, detangled hair, work through 1-inch sections from root to tip in one steady glide, and lock style with serum.",
+      "variants": [
+          {
+              "label": "Standard",
+              "price": 2999,
+              "mrp": 3749,
+              "swatchHex": "#18181B"
+          }
+      ]
+  },
+  {
+      "id": "bf-1233",
+      "slug": "alan-truman-blush-pink-styler",
+      "category": "appliances",
+      "subCategory": "Hair Styling Tools",
+      "brand": "Alan Truman",
+      "name": "Blush Pink Styler",
+      "subtitle": "Blush Pink · Tourmaline-Infused Ceramic Plates",
+      "price": 2399,
+      "mrp": 2999,
+      "tag": "Weekly Deal",
+      "rating": 4.6,
+      "reviewCount": 150,
+      "inStock": true,
+      "visualForm": "appliance",
+      "surfaceTone": "#F6F3F1",
+      "accentTone": "#C97A40",
+      "imageUrl": "https://media.beautiful.in/media/catalog/product/cache/7c9a3bac3226bb16a4e00479967ed6c2/6/5/650380053365-1.png",
+      "galleryImages": [
+          "https://media.beautiful.in/media/catalog/product/cache/7c9a3bac3226bb16a4e00479967ed6c2/6/5/650380053365-1.png",
+          "https://media.beautiful.in/media/catalog/product/cache/7c9a3bac3226bb16a4e00479967ed6c2/6/5/650380053365-2.png"
+      ],
+      "description": "Alan Truman Bush Pink Styler is one of the affordable offerings. It has tourmaline-infused ceramic plates which reduce frizz and makes hair surprisingly smooth and straight. It comes with super-floating technology for no-pull styling. Pro-variable temperature range allows to style different hair types. 3 meter | 360",
+      "keyIngredients": [
+          "Tourmaline-Infused Ceramic Plates",
+          "Floating Snag-Free Styling Edges",
+          "Rapid Heat-Up Element",
+          "360° Swivel Cord"
+      ],
+      "howToUse": "Apply heat protectant to dry, detangled hair, work through 1-inch sections from root to tip in one steady glide, and lock style with serum.",
+      "variants": [
+          {
+              "label": "Blush Pink",
+              "price": 2399,
+              "mrp": 2999,
+              "swatchHex": "#F9A8D4"
+          }
+      ]
+  },
+  {
+      "id": "bf-1234",
+      "slug": "alan-truman-airflow-curl-n-straight",
+      "category": "appliances",
+      "subCategory": "Hair Styling Tools",
+      "brand": "Alan Truman",
+      "name": "Airflow curl-n-straight",
+      "subtitle": "Standard · Tourmaline-Infused Ceramic Plates",
+      "price": 4799,
+      "mrp": 5999,
+      "tag": "Weekly Deal",
+      "rating": 4.9,
+      "reviewCount": 159,
+      "inStock": true,
+      "visualForm": "appliance",
+      "surfaceTone": "#F6F3F1",
+      "accentTone": "#C97A40",
+      "imageUrl": "https://media.beautiful.in/media/catalog/product/cache/7c9a3bac3226bb16a4e00479967ed6c2/6/5/650380053938-1.jpg",
+      "galleryImages": [
+          "https://media.beautiful.in/media/catalog/product/cache/7c9a3bac3226bb16a4e00479967ed6c2/6/5/650380053938-1.jpg",
+          "https://media.beautiful.in/media/catalog/product/cache/7c9a3bac3226bb16a4e00479967ed6c2/6/5/650380053938-2.jpg",
+          "https://media.beautiful.in/media/catalog/product/cache/7c9a3bac3226bb16a4e00479967ed6c2/6/5/650380053938-3.jpg",
+          "https://media.beautiful.in/media/catalog/product/cache/7c9a3bac3226bb16a4e00479967ed6c2/6/5/650380053938-4.jpg",
+          "https://media.beautiful.in/media/catalog/product/cache/7c9a3bac3226bb16a4e00479967ed6c2/6/5/650380053938-5.jpg"
+      ],
+      "description": "The Alan Truman Airflow curl-n-straight is a revolutionary tool that curls, straightens and sets hair while you style. It is a 2-in-1 hair curler & straightener designed for all hair types. It easily creates big bombshell curls, waves and straight sleek looks in a matter of minutes! Unique floating V-shape opening featuring, 88 ionic tiny air vents with 360",
+      "keyIngredients": [
+          "Tourmaline-Infused Ceramic Plates",
+          "Floating Snag-Free Styling Edges",
+          "Rapid Heat-Up Element",
+          "360° Swivel Cord"
+      ],
+      "howToUse": "Apply heat protectant to dry, detangled hair, work through 1-inch sections from root to tip in one steady glide, and lock style with serum.",
+      "variants": [
+          {
+              "label": "Standard",
+              "price": 4799,
+              "mrp": 5999,
+              "swatchHex": "#18181B"
+          }
+      ]
+  },
+  {
+      "id": "bf-1235",
+      "slug": "alan-truman-super-glide-wide-styler",
+      "category": "appliances",
+      "subCategory": "Hair Styling Tools",
+      "brand": "Alan Truman",
+      "name": "Super-glide Wide Styler",
+      "subtitle": "Standard · Tourmaline-Infused Ceramic Plates",
+      "price": 5599,
+      "mrp": 6999,
+      "tag": "Weekly Deal",
+      "rating": 4.7,
+      "reviewCount": 168,
+      "inStock": true,
+      "visualForm": "appliance",
+      "surfaceTone": "#F6F3F1",
+      "accentTone": "#C97A40",
+      "imageUrl": "https://media.beautiful.in/media/catalog/product/cache/7c9a3bac3226bb16a4e00479967ed6c2/7/1/712383468529-1.png",
+      "galleryImages": [
+          "https://media.beautiful.in/media/catalog/product/cache/7c9a3bac3226bb16a4e00479967ed6c2/7/1/712383468529-1.png",
+          "https://media.beautiful.in/media/catalog/product/cache/7c9a3bac3226bb16a4e00479967ed6c2/7/1/712383468529-2.png",
+          "https://media.beautiful.in/media/catalog/product/cache/7c9a3bac3226bb16a4e00479967ed6c2/7/1/712383468529-3.png",
+          "https://media.beautiful.in/media/catalog/product/cache/7c9a3bac3226bb16a4e00479967ed6c2/7/1/712383468529-4.png",
+          "https://media.beautiful.in/media/catalog/product/cache/7c9a3bac3226bb16a4e00479967ed6c2/7/1/712383468529-5.png",
+          "https://media.beautiful.in/media/catalog/product/cache/7c9a3bac3226bb16a4e00479967ed6c2/7/1/712383468529-6.png",
+          "https://media.beautiful.in/media/catalog/product/cache/7c9a3bac3226bb16a4e00479967ed6c2/7/1/712383468529-7.png",
+          "https://media.beautiful.in/media/catalog/product/cache/7c9a3bac3226bb16a4e00479967ed6c2/7/1/712383468529-8.png"
+      ],
+      "description": "Wide plates for quicker styling and easier control on medium to very long hair. If saving time is the first thing on your mind, then wide plates are for you. Wide plates give you more contact surface with hair and hence you can finish your styling in less time. Long, thick and coarse hair needs more grip and control, that",
+      "keyIngredients": [
+          "Tourmaline-Infused Ceramic Plates",
+          "Floating Snag-Free Styling Edges",
+          "Rapid Heat-Up Element",
+          "360° Swivel Cord"
+      ],
+      "howToUse": "Apply heat protectant to dry, detangled hair, work through 1-inch sections from root to tip in one steady glide, and lock style with serum.",
+      "variants": [
+          {
+              "label": "Standard",
+              "price": 5599,
+              "mrp": 6999,
+              "swatchHex": "#18181B"
+          }
+      ]
+  },
+  {
+      "id": "bf-1236",
+      "slug": "alan-truman-tourmaline-ceramic-classic-styler-green",
+      "category": "appliances",
+      "subCategory": "Hair Styling Tools",
+      "brand": "Alan Truman",
+      "name": "Tourmaline Ceramic Classic Styler - Green",
+      "subtitle": "Mint Green · Tourmaline-Infused Ceramic Plates",
+      "price": 2399,
+      "mrp": 2999,
+      "tag": "Weekly Deal",
+      "rating": 4.5,
+      "reviewCount": 177,
+      "inStock": true,
+      "visualForm": "appliance",
+      "surfaceTone": "#F6F3F1",
+      "accentTone": "#C97A40",
+      "imageUrl": "https://media.beautiful.in/media/catalog/product/cache/7c9a3bac3226bb16a4e00479967ed6c2/7/1/712383468109-1.png",
+      "galleryImages": [
+          "https://media.beautiful.in/media/catalog/product/cache/7c9a3bac3226bb16a4e00479967ed6c2/7/1/712383468109-1.png",
+          "https://media.beautiful.in/media/catalog/product/cache/7c9a3bac3226bb16a4e00479967ed6c2/7/1/712383468109-2.png",
+          "https://media.beautiful.in/media/catalog/product/cache/7c9a3bac3226bb16a4e00479967ed6c2/7/1/712383468109-3.png",
+          "https://media.beautiful.in/media/catalog/product/cache/7c9a3bac3226bb16a4e00479967ed6c2/7/1/712383468109-4.png",
+          "https://media.beautiful.in/media/catalog/product/cache/7c9a3bac3226bb16a4e00479967ed6c2/7/1/712383468109-5.png",
+          "https://media.beautiful.in/media/catalog/product/cache/7c9a3bac3226bb16a4e00479967ed6c2/7/1/712383468109-6.png",
+          "https://media.beautiful.in/media/catalog/product/cache/7c9a3bac3226bb16a4e00479967ed6c2/7/1/712383468109-7.png",
+          "https://media.beautiful.in/media/catalog/product/cache/7c9a3bac3226bb16a4e00479967ed6c2/7/1/712383468109-8.png"
+      ],
+      "description": "Alan Truman Classic Tourmaline Ceramic Styler - Mint Green is one of the affordable offerings. It has tourmaline-infused ceramic plates which reduce frizz and makes hair surprisingly smooth and straight. It comes with super-floating technology for no-pull styling. Pro-variable temperature range allows to style different hair types. 3 meter | 360",
+      "keyIngredients": [
+          "Tourmaline-Infused Ceramic Plates",
+          "Floating Snag-Free Styling Edges",
+          "Rapid Heat-Up Element",
+          "360° Swivel Cord"
+      ],
+      "howToUse": "Apply heat protectant to dry, detangled hair, work through 1-inch sections from root to tip in one steady glide, and lock style with serum.",
+      "variants": [
+          {
+              "label": "Mint Green",
+              "price": 2399,
+              "mrp": 2999,
+              "swatchHex": "#86EFAC"
+          }
+      ]
+  },
+  {
+      "id": "bf-1237",
+      "slug": "alan-truman-hot-pink-styler",
+      "category": "appliances",
+      "subCategory": "Hair Styling Tools",
+      "brand": "Alan Truman",
+      "name": "Hot Pink Styler",
+      "subtitle": "Hot Pink · Tourmaline-Infused Ceramic Plates",
+      "price": 3205,
+      "mrp": 3999,
+      "tag": "Weekly Deal",
+      "rating": 4.8,
+      "reviewCount": 186,
+      "inStock": true,
+      "visualForm": "appliance",
+      "surfaceTone": "#F6F3F1",
+      "accentTone": "#C97A40",
+      "imageUrl": "https://media.beautiful.in/media/catalog/product/cache/7c9a3bac3226bb16a4e00479967ed6c2/7/1/712383468598-1.png",
+      "galleryImages": [
+          "https://media.beautiful.in/media/catalog/product/cache/7c9a3bac3226bb16a4e00479967ed6c2/7/1/712383468598-1.png",
+          "https://media.beautiful.in/media/catalog/product/cache/7c9a3bac3226bb16a4e00479967ed6c2/7/1/712383468598-2.png",
+          "https://media.beautiful.in/media/catalog/product/cache/7c9a3bac3226bb16a4e00479967ed6c2/7/1/712383468598-3.png",
+          "https://media.beautiful.in/media/catalog/product/cache/7c9a3bac3226bb16a4e00479967ed6c2/7/1/712383468598-4.png",
+          "https://media.beautiful.in/media/catalog/product/cache/7c9a3bac3226bb16a4e00479967ed6c2/7/1/712383468598-5.png",
+          "https://media.beautiful.in/media/catalog/product/cache/7c9a3bac3226bb16a4e00479967ed6c2/7/1/712383468598-6.png",
+          "https://media.beautiful.in/media/catalog/product/cache/7c9a3bac3226bb16a4e00479967ed6c2/7/1/712383468598-7.png",
+          "https://media.beautiful.in/media/catalog/product/cache/7c9a3bac3226bb16a4e00479967ed6c2/7/1/712383468598-8.png"
+      ],
+      "description": "Wide plates for quicker styling and easier control on medium to very long hair. If saving time is the first thing on your mind, then wide plates are for you. Wide plates give you more contact surface with hair and hence you can finish your styling in lesser time. Long, thick and coarse hair need more grip and control, that",
+      "keyIngredients": [
+          "Tourmaline-Infused Ceramic Plates",
+          "Floating Snag-Free Styling Edges",
+          "Rapid Heat-Up Element",
+          "360° Swivel Cord"
+      ],
+      "howToUse": "Apply heat protectant to dry, detangled hair, work through 1-inch sections from root to tip in one steady glide, and lock style with serum.",
+      "variants": [
+          {
+              "label": "Hot Pink",
+              "price": 3205,
+              "mrp": 3999,
+              "swatchHex": "#EC4899"
+          }
+      ]
+  },
+  {
+      "id": "bf-1238",
+      "slug": "alan-truman-at-104-soft-pink-tourmaline-ceramic-straightener",
+      "category": "appliances",
+      "subCategory": "Hair Styling Tools",
+      "brand": "Alan Truman",
+      "name": "AT-104 Soft Pink Tourmaline Ceramic Straightener",
+      "subtitle": "Soft Pink · Tourmaline-Infused Ceramic Plates",
+      "price": 2399,
+      "mrp": 2999,
+      "tag": "Weekly Deal",
+      "rating": 4.6,
+      "reviewCount": 195,
+      "inStock": true,
+      "visualForm": "appliance",
+      "surfaceTone": "#F6F3F1",
+      "accentTone": "#C97A40",
+      "imageUrl": "https://media.beautiful.in/media/catalog/product/cache/7c9a3bac3226bb16a4e00479967ed6c2/7/1/712383468819-1.png",
+      "galleryImages": [
+          "https://media.beautiful.in/media/catalog/product/cache/7c9a3bac3226bb16a4e00479967ed6c2/7/1/712383468819-1.png",
+          "https://media.beautiful.in/media/catalog/product/cache/7c9a3bac3226bb16a4e00479967ed6c2/7/1/712383468819-2.png",
+          "https://media.beautiful.in/media/catalog/product/cache/7c9a3bac3226bb16a4e00479967ed6c2/7/1/712383468819-3.png",
+          "https://media.beautiful.in/media/catalog/product/cache/7c9a3bac3226bb16a4e00479967ed6c2/7/1/712383468819-4.png",
+          "https://media.beautiful.in/media/catalog/product/cache/7c9a3bac3226bb16a4e00479967ed6c2/7/1/712383468819-5.png",
+          "https://media.beautiful.in/media/catalog/product/cache/7c9a3bac3226bb16a4e00479967ed6c2/7/1/712383468819-6.png",
+          "https://media.beautiful.in/media/catalog/product/cache/7c9a3bac3226bb16a4e00479967ed6c2/7/1/712383468819-7.png",
+          "https://media.beautiful.in/media/catalog/product/cache/7c9a3bac3226bb16a4e00479967ed6c2/7/1/712383468819-8.png"
+      ],
+      "description": "Alan Truman AT-104 Soft Pink Styler is one of the affordable offerings by Alan Truman. It has premium black tourmaline ceramic plates. Comes with 1-inch rounded edges plate for convenient curling and straightening. Manual temperature dial for easy selection and control with 80",
+      "keyIngredients": [
+          "Tourmaline-Infused Ceramic Plates",
+          "Floating Snag-Free Styling Edges",
+          "Rapid Heat-Up Element",
+          "360° Swivel Cord"
+      ],
+      "howToUse": "Apply heat protectant to dry, detangled hair, work through 1-inch sections from root to tip in one steady glide, and lock style with serum.",
+      "variants": [
+          {
+              "label": "Soft Pink",
+              "price": 2399,
+              "mrp": 2999,
+              "swatchHex": "#FBCFE8"
+          }
+      ]
+  },
+  {
+      "id": "bf-1239",
+      "slug": "alan-truman-force-7799-1800w-super-powerful-ac-motor-hair-dryer-with-large-diffuser-jade-green",
+      "category": "appliances",
+      "subCategory": "Hair Styling Tools",
+      "brand": "Alan Truman",
+      "name": "Force 7799 - 1800W Super Powerful AC Motor Hair Dryer with Large Diffuser- Jade Green",
+      "subtitle": "Jade Green · 1800W · 1800W Salon AC Motor",
+      "price": 2820,
+      "mrp": 3749,
+      "tag": "Weekly Deal",
+      "rating": 4.9,
+      "reviewCount": 204,
+      "inStock": true,
+      "visualForm": "appliance",
+      "surfaceTone": "#F6F3F1",
+      "accentTone": "#C97A40",
+      "imageUrl": "https://media.beautiful.in/media/catalog/product/cache/7c9a3bac3226bb16a4e00479967ed6c2/6/5/650380053358-1.png",
+      "galleryImages": [
+          "https://media.beautiful.in/media/catalog/product/cache/7c9a3bac3226bb16a4e00479967ed6c2/6/5/650380053358-1.png",
+          "https://media.beautiful.in/media/catalog/product/cache/7c9a3bac3226bb16a4e00479967ed6c2/6/5/650380053358-2.png",
+          "https://media.beautiful.in/media/catalog/product/cache/7c9a3bac3226bb16a4e00479967ed6c2/6/5/650380053358-3.png",
+          "https://media.beautiful.in/media/catalog/product/cache/7c9a3bac3226bb16a4e00479967ed6c2/6/5/650380053358-4.png",
+          "https://media.beautiful.in/media/catalog/product/cache/7c9a3bac3226bb16a4e00479967ed6c2/6/5/650380053358-5.png",
+          "https://media.beautiful.in/media/catalog/product/cache/7c9a3bac3226bb16a4e00479967ed6c2/6/5/650380053358-6.png",
+          "https://media.beautiful.in/media/catalog/product/cache/7c9a3bac3226bb16a4e00479967ed6c2/6/5/650380053358-7.png",
+          "https://media.beautiful.in/media/catalog/product/cache/7c9a3bac3226bb16a4e00479967ed6c2/6/5/650380053358-8.png"
+      ],
+      "description": "Force 7799 is one of the everyday use offerings from Alan Truman. Sturdy, robust, strong, ready to take the load of everyday drudgery of blow-drying and blow styling, this dryer is bound to be your styling companion forever. What",
+      "keyIngredients": [
+          "1800W Salon AC Motor",
+          "Wide Volumizing Diffuser Included",
+          "Tourmaline Ceramic Heat",
+          "Cool Shot & Dual Speeds"
+      ],
+      "howToUse": "Towel-dry hair to 70% moisture, select heat and speed controls, attach the nozzle or diffuser for lift, and finish with cool airflow.",
+      "variants": [
+          {
+              "label": "Jade Green · 1800W",
+              "price": 2820,
+              "mrp": 3749,
+              "swatchHex": "#10B981"
+          }
+      ]
+  },
+  {
+      "id": "bf-1240",
+      "slug": "alan-truman-tourmaline-ceramic-wand-medium-25-13mm",
+      "category": "appliances",
+      "subCategory": "Hair Styling Tools",
+      "brand": "Alan Truman",
+      "name": "Tourmaline Ceramic Wand - Medium (25-13mm)",
+      "subtitle": "Medium · Extended Tourmaline Ceramic Barrel",
+      "price": 2399,
+      "mrp": 2999,
+      "tag": "Weekly Deal",
+      "rating": 4.7,
+      "reviewCount": 213,
+      "inStock": true,
+      "visualForm": "appliance",
+      "surfaceTone": "#F6F3F1",
+      "accentTone": "#C97A40",
+      "imageUrl": "https://media.beautiful.in/media/catalog/product/cache/7c9a3bac3226bb16a4e00479967ed6c2/7/1/712383468901-1.png",
+      "galleryImages": [
+          "https://media.beautiful.in/media/catalog/product/cache/7c9a3bac3226bb16a4e00479967ed6c2/7/1/712383468901-1.png",
+          "https://media.beautiful.in/media/catalog/product/cache/7c9a3bac3226bb16a4e00479967ed6c2/7/1/712383468901-2.png",
+          "https://media.beautiful.in/media/catalog/product/cache/7c9a3bac3226bb16a4e00479967ed6c2/7/1/712383468901-3.png",
+          "https://media.beautiful.in/media/catalog/product/cache/7c9a3bac3226bb16a4e00479967ed6c2/7/1/712383468901-4.png",
+          "https://media.beautiful.in/media/catalog/product/cache/7c9a3bac3226bb16a4e00479967ed6c2/7/1/712383468901-5.png",
+          "https://media.beautiful.in/media/catalog/product/cache/7c9a3bac3226bb16a4e00479967ed6c2/7/1/712383468901-6.png",
+          "https://media.beautiful.in/media/catalog/product/cache/7c9a3bac3226bb16a4e00479967ed6c2/7/1/712383468901-7.png",
+          "https://media.beautiful.in/media/catalog/product/cache/7c9a3bac3226bb16a4e00479967ed6c2/7/1/712383468901-8.png"
+      ],
+      "description": "Alan Truman Tourmaline Ceramic Wand 25-13mm (Medium) is one of the affordable offerings. The barrel of Alan Truman Tourmaline Ceramic Wand is longer than usual wands for professional finish look at home while the tourmaline helps prevent white spots and prevent damage to the shaft of the hair. It comes with a tourmaline ceramic barrel with a diameter of 25-13mm. It is especially designed to cause least amount of strain on your hands and body while styling. It comes with a barrel of Pro length of 14.5cm suitable for short to very long hair. It has a very economic price range for the quality and feel of the product and is surely bound to become your favourite product once used.",
+      "keyIngredients": [
+          "Extended Tourmaline Ceramic Barrel",
+          "Fast Steady Heat Distribution",
+          "Cool-Tip Protective End",
+          "360° Swivel Salon Cord"
+      ],
+      "howToUse": "Wrap dry hair sections evenly around the preheated barrel for 8–10 seconds using the cool tip or glove, release cleanly, and allow curls to cool before finger-combing.",
+      "variants": [
+          {
+              "label": "Medium",
+              "price": 2399,
+              "mrp": 2999,
+              "swatchHex": "#18181B"
+          }
+      ]
+  },
+  {
+      "id": "bf-1241",
+      "slug": "alan-truman-tourmaline-ceramic-wand-large-32-19mm",
+      "category": "appliances",
+      "subCategory": "Hair Styling Tools",
+      "brand": "Alan Truman",
+      "name": "Tourmaline Ceramic Wand - Large (32-19mm)",
+      "subtitle": "Large · Extended Tourmaline Ceramic Barrel",
+      "price": 2399,
+      "mrp": 2999,
+      "tag": "Weekly Deal",
+      "rating": 4.5,
+      "reviewCount": 222,
+      "inStock": true,
+      "visualForm": "appliance",
+      "surfaceTone": "#F6F3F1",
+      "accentTone": "#C97A40",
+      "imageUrl": "https://media.beautiful.in/media/catalog/product/cache/7c9a3bac3226bb16a4e00479967ed6c2/7/1/712383468918-1.png",
+      "galleryImages": [
+          "https://media.beautiful.in/media/catalog/product/cache/7c9a3bac3226bb16a4e00479967ed6c2/7/1/712383468918-1.png",
+          "https://media.beautiful.in/media/catalog/product/cache/7c9a3bac3226bb16a4e00479967ed6c2/7/1/712383468918-2.png",
+          "https://media.beautiful.in/media/catalog/product/cache/7c9a3bac3226bb16a4e00479967ed6c2/7/1/712383468918-3.png",
+          "https://media.beautiful.in/media/catalog/product/cache/7c9a3bac3226bb16a4e00479967ed6c2/7/1/712383468918-4.png",
+          "https://media.beautiful.in/media/catalog/product/cache/7c9a3bac3226bb16a4e00479967ed6c2/7/1/712383468918-5.png",
+          "https://media.beautiful.in/media/catalog/product/cache/7c9a3bac3226bb16a4e00479967ed6c2/7/1/712383468918-6.png",
+          "https://media.beautiful.in/media/catalog/product/cache/7c9a3bac3226bb16a4e00479967ed6c2/7/1/712383468918-7.png",
+          "https://media.beautiful.in/media/catalog/product/cache/7c9a3bac3226bb16a4e00479967ed6c2/7/1/712383468918-8.png"
+      ],
+      "description": "Alan Truman Tourmaline Ceramic Wand 32-19mm (Medium) is one of the affordable offerings. The barrel of Alan Truman Tourmaline Ceramic Wand is longer than usual wands for professional finish look at home while the tourmaline helps prevent white spots and prevent damage to the shaft of the hair. It comes with a tourmaline ceramic barrel with a diameter of 32-19mm. It is especially designed to cause least amount of strain on your hands and body while styling. It comes with a barrel of Pro length of 14.5cm suitable for short to very long hair. It has a very economic price range for the quality and feel of the product and is surely bound to become your favourite product once used.",
+      "keyIngredients": [
+          "Extended Tourmaline Ceramic Barrel",
+          "Fast Steady Heat Distribution",
+          "Cool-Tip Protective End",
+          "360° Swivel Salon Cord"
+      ],
+      "howToUse": "Wrap dry hair sections evenly around the preheated barrel for 8–10 seconds using the cool tip or glove, release cleanly, and allow curls to cool before finger-combing.",
+      "variants": [
+          {
+              "label": "Large",
+              "price": 2399,
+              "mrp": 2999,
+              "swatchHex": "#18181B"
+          }
+      ]
+  },
+  {
+      "id": "bf-1242",
+      "slug": "alan-truman-gold-ceramic-wand-x-large-38-25mm",
+      "category": "appliances",
+      "subCategory": "Hair Styling Tools",
+      "brand": "Alan Truman",
+      "name": "Gold Ceramic Wand X-Large (38-25mm)",
+      "subtitle": "Gold · X-Large · Extended Tourmaline Ceramic Barrel",
+      "price": 4399,
+      "mrp": 5499,
+      "tag": "Weekly Deal",
+      "rating": 4.8,
+      "reviewCount": 231,
+      "inStock": true,
+      "visualForm": "appliance",
+      "surfaceTone": "#F6F3F1",
+      "accentTone": "#C97A40",
+      "imageUrl": "https://media.beautiful.in/media/catalog/product/cache/7c9a3bac3226bb16a4e00479967ed6c2/6/5/650380053396-1.png",
+      "galleryImages": [
+          "https://media.beautiful.in/media/catalog/product/cache/7c9a3bac3226bb16a4e00479967ed6c2/6/5/650380053396-1.png",
+          "https://media.beautiful.in/media/catalog/product/cache/7c9a3bac3226bb16a4e00479967ed6c2/6/5/650380053396-2.png",
+          "https://media.beautiful.in/media/catalog/product/cache/7c9a3bac3226bb16a4e00479967ed6c2/6/5/650380053396-3.png",
+          "https://media.beautiful.in/media/catalog/product/cache/7c9a3bac3226bb16a4e00479967ed6c2/6/5/650380053396-4.png",
+          "https://media.beautiful.in/media/catalog/product/cache/7c9a3bac3226bb16a4e00479967ed6c2/6/5/650380053396-5.png",
+          "https://media.beautiful.in/media/catalog/product/cache/7c9a3bac3226bb16a4e00479967ed6c2/6/5/650380053396-6.png",
+          "https://media.beautiful.in/media/catalog/product/cache/7c9a3bac3226bb16a4e00479967ed6c2/6/5/650380053396-7.png",
+          "https://media.beautiful.in/media/catalog/product/cache/7c9a3bac3226bb16a4e00479967ed6c2/6/5/650380053396-8.png"
+      ],
+      "description": "Hair Styling made easy! Alan Truman Gold Ceramic Wand is one of the affordable offerings. This hair styling product gives the goodness of Argan Oil while you style, wave and curl. It is sturdy, robust, strong and ready to take the load of everyday drudgery of styling. It is bound to be your styling companion forever as it is easy, safe to use. It comes with a 38-25mm conical ceramic barrel for healthy, natural shiny results. It comes with Ultra-Even Heating system that has no hot spot and evenly heats the barrel in just no time. It has an excellent ergonomic design to make sure that neither your hand nor your body is stressed during the most intensive styling session.",
+      "keyIngredients": [
+          "Extended Tourmaline Ceramic Barrel",
+          "Fast Steady Heat Distribution",
+          "Cool-Tip Protective End",
+          "360° Swivel Salon Cord"
+      ],
+      "howToUse": "Wrap dry hair sections evenly around the preheated barrel for 8–10 seconds using the cool tip or glove, release cleanly, and allow curls to cool before finger-combing.",
+      "variants": [
+          {
+              "label": "Gold · X-Large",
+              "price": 4399,
+              "mrp": 5499,
+              "swatchHex": "#D4AF37"
+          }
+      ]
+  },
+  {
+      "id": "bf-1243",
+      "slug": "alan-truman-gold-ceramic-wand-large-32-19mm",
+      "category": "appliances",
+      "subCategory": "Hair Styling Tools",
+      "brand": "Alan Truman",
+      "name": "Gold Ceramic Wand Large (32-19mm)",
+      "subtitle": "Gold · Large · Extended Tourmaline Ceramic Barrel",
+      "price": 4399,
+      "mrp": 5499,
+      "tag": "Weekly Deal",
+      "rating": 4.6,
+      "reviewCount": 240,
+      "inStock": true,
+      "visualForm": "appliance",
+      "surfaceTone": "#F6F3F1",
+      "accentTone": "#C97A40",
+      "imageUrl": "https://media.beautiful.in/media/catalog/product/cache/7c9a3bac3226bb16a4e00479967ed6c2/6/5/650380053419-1.png",
+      "galleryImages": [
+          "https://media.beautiful.in/media/catalog/product/cache/7c9a3bac3226bb16a4e00479967ed6c2/6/5/650380053419-1.png",
+          "https://media.beautiful.in/media/catalog/product/cache/7c9a3bac3226bb16a4e00479967ed6c2/6/5/650380053419-2.png",
+          "https://media.beautiful.in/media/catalog/product/cache/7c9a3bac3226bb16a4e00479967ed6c2/6/5/650380053419-3.png",
+          "https://media.beautiful.in/media/catalog/product/cache/7c9a3bac3226bb16a4e00479967ed6c2/6/5/650380053419-4.png",
+          "https://media.beautiful.in/media/catalog/product/cache/7c9a3bac3226bb16a4e00479967ed6c2/6/5/650380053419-5.png",
+          "https://media.beautiful.in/media/catalog/product/cache/7c9a3bac3226bb16a4e00479967ed6c2/6/5/650380053419-6.png",
+          "https://media.beautiful.in/media/catalog/product/cache/7c9a3bac3226bb16a4e00479967ed6c2/6/5/650380053419-7.png",
+          "https://media.beautiful.in/media/catalog/product/cache/7c9a3bac3226bb16a4e00479967ed6c2/6/5/650380053419-8.png"
+      ],
+      "description": "Hair Styling made easy! Alan Truman Gold Ceramic Wand is one of the affordable offerings. This hair styling product gives the goodness of Argan Oil while you style, wave and curl. It is sturdy, robust, strong and ready to take the load of everyday drudgery of styling. It is bound to be your styling companion forever as it is easy, safe to use. It comes with a 32-19mm conical ceramic barrel for healthy, natural shiny results. It comes with Ultra-Even Heating system that has no hot spot and evenly heats the barrel in just no time. It has an excellent ergonomic design to make sure that neither your hand nor your body is stressed during the most intensive styling session.",
+      "keyIngredients": [
+          "Extended Tourmaline Ceramic Barrel",
+          "Fast Steady Heat Distribution",
+          "Cool-Tip Protective End",
+          "360° Swivel Salon Cord"
+      ],
+      "howToUse": "Wrap dry hair sections evenly around the preheated barrel for 8–10 seconds using the cool tip or glove, release cleanly, and allow curls to cool before finger-combing.",
+      "variants": [
+          {
+              "label": "Gold · Large",
+              "price": 4399,
+              "mrp": 5499,
+              "swatchHex": "#D4AF37"
+          }
+      ]
+  },
+  {
+      "id": "bf-1244",
+      "slug": "alan-truman-gold-ceramic-wand-medium-25-13mm",
+      "category": "appliances",
+      "subCategory": "Hair Styling Tools",
+      "brand": "Alan Truman",
+      "name": "Gold Ceramic Wand Medium (25-13mm)",
+      "subtitle": "Gold · Medium · Extended Tourmaline Ceramic Barrel",
+      "price": 4399,
+      "mrp": 5499,
+      "tag": "Weekly Deal",
+      "rating": 4.9,
+      "reviewCount": 249,
+      "inStock": true,
+      "visualForm": "appliance",
+      "surfaceTone": "#F6F3F1",
+      "accentTone": "#C97A40",
+      "imageUrl": "https://media.beautiful.in/media/catalog/product/cache/7c9a3bac3226bb16a4e00479967ed6c2/6/5/650380053402-1.png",
+      "galleryImages": [
+          "https://media.beautiful.in/media/catalog/product/cache/7c9a3bac3226bb16a4e00479967ed6c2/6/5/650380053402-1.png",
+          "https://media.beautiful.in/media/catalog/product/cache/7c9a3bac3226bb16a4e00479967ed6c2/6/5/650380053402-2.png",
+          "https://media.beautiful.in/media/catalog/product/cache/7c9a3bac3226bb16a4e00479967ed6c2/6/5/650380053402-3.png",
+          "https://media.beautiful.in/media/catalog/product/cache/7c9a3bac3226bb16a4e00479967ed6c2/6/5/650380053402-4.png",
+          "https://media.beautiful.in/media/catalog/product/cache/7c9a3bac3226bb16a4e00479967ed6c2/6/5/650380053402-5.png",
+          "https://media.beautiful.in/media/catalog/product/cache/7c9a3bac3226bb16a4e00479967ed6c2/6/5/650380053402-7.png",
+          "https://media.beautiful.in/media/catalog/product/cache/7c9a3bac3226bb16a4e00479967ed6c2/6/5/650380053402-8.png",
+          "https://media.beautiful.in/media/catalog/product/cache/7c9a3bac3226bb16a4e00479967ed6c2/6/5/650380053402-9.png"
+      ],
+      "description": "Hair Styling made easy! Alan Truman Gold Ceramic Wand is one of the affordable offerings. This hair styling product gives the goodness of Argan Oil while you style, wave and curl. It is sturdy, robust, strong and ready to take the load of everyday drudgery of styling. It is bound to be your styling companion forever as it is easy, safe to use. It comes with a 25-13mm conical ceramic barrel for healthy, natural shiny results. It comes with Ultra-Even Heating system that has no hot spot and evenly heats the barrel in just no time. It has an excellent ergonomic design to make sure that neither your hand nor your body is stressed during the most intensive styling session.",
+      "keyIngredients": [
+          "Extended Tourmaline Ceramic Barrel",
+          "Fast Steady Heat Distribution",
+          "Cool-Tip Protective End",
+          "360° Swivel Salon Cord"
+      ],
+      "howToUse": "Wrap dry hair sections evenly around the preheated barrel for 8–10 seconds using the cool tip or glove, release cleanly, and allow curls to cool before finger-combing.",
+      "variants": [
+          {
+              "label": "Gold · Medium",
+              "price": 4399,
+              "mrp": 5499,
+              "swatchHex": "#D4AF37"
+          }
+      ]
+  },
+  {
+      "id": "bf-1245",
+      "slug": "alan-truman-argan-gold-wand-x-large-38-25mm",
+      "category": "appliances",
+      "subCategory": "Hair Styling Tools",
+      "brand": "Alan Truman",
+      "name": "Argan Gold Wand X-Large (38-25mm)",
+      "subtitle": "Gold · X-Large · Extended Tourmaline Ceramic Barrel",
+      "price": 4399,
+      "mrp": 5499,
+      "tag": "Weekly Deal",
+      "rating": 4.7,
+      "reviewCount": 258,
+      "inStock": true,
+      "visualForm": "appliance",
+      "surfaceTone": "#F6F3F1",
+      "accentTone": "#C97A40",
+      "imageUrl": "https://media.beautiful.in/media/catalog/product/cache/7c9a3bac3226bb16a4e00479967ed6c2/6/5/650380053587-1.png",
+      "galleryImages": [
+          "https://media.beautiful.in/media/catalog/product/cache/7c9a3bac3226bb16a4e00479967ed6c2/6/5/650380053587-1.png",
+          "https://media.beautiful.in/media/catalog/product/cache/7c9a3bac3226bb16a4e00479967ed6c2/6/5/650380053587-2.png",
+          "https://media.beautiful.in/media/catalog/product/cache/7c9a3bac3226bb16a4e00479967ed6c2/6/5/650380053587-3.png",
+          "https://media.beautiful.in/media/catalog/product/cache/7c9a3bac3226bb16a4e00479967ed6c2/6/5/650380053587-4.png",
+          "https://media.beautiful.in/media/catalog/product/cache/7c9a3bac3226bb16a4e00479967ed6c2/6/5/650380053587-5.png",
+          "https://media.beautiful.in/media/catalog/product/cache/7c9a3bac3226bb16a4e00479967ed6c2/6/5/650380053587-6.png",
+          "https://media.beautiful.in/media/catalog/product/cache/7c9a3bac3226bb16a4e00479967ed6c2/6/5/650380053587-7.png",
+          "https://media.beautiful.in/media/catalog/product/cache/7c9a3bac3226bb16a4e00479967ed6c2/6/5/650380053587-8.png"
+      ],
+      "description": "Hair Styling made easy! Alan Truman Argan Gold Wand is one of the affordable offerings. This hair styling product gives the goodness of Argan Oil while you style, wave and curl. It is sturdy, robust, strong and ready to take the load of everyday drudgery of styling. It is bound to be your styling companion forever as it is easy, safe to use. It comes with a 38-25mm conical ceramic barrel for healthy, natural shiny results. It comes with Ultra-Even Heating system that has no hot spot and evenly heats the barrel in just no time. It has an excellent ergonomic design to make sure that neither your hand nor your body is stressed during the most intensive styling session.",
+      "keyIngredients": [
+          "Extended Tourmaline Ceramic Barrel",
+          "Fast Steady Heat Distribution",
+          "Cool-Tip Protective End",
+          "360° Swivel Salon Cord"
+      ],
+      "howToUse": "Wrap dry hair sections evenly around the preheated barrel for 8–10 seconds using the cool tip or glove, release cleanly, and allow curls to cool before finger-combing.",
+      "variants": [
+          {
+              "label": "Gold · X-Large",
+              "price": 4399,
+              "mrp": 5499,
+              "swatchHex": "#D4AF37"
+          }
+      ]
+  },
+  {
+      "id": "bf-1246",
+      "slug": "alan-truman-argan-gold-wand-large-32-19mm",
+      "category": "appliances",
+      "subCategory": "Hair Styling Tools",
+      "brand": "Alan Truman",
+      "name": "Argan Gold Wand Large (32-19mm)",
+      "subtitle": "Gold · Large · Extended Tourmaline Ceramic Barrel",
+      "price": 4399,
+      "mrp": 5499,
+      "tag": "Weekly Deal",
+      "rating": 4.5,
+      "reviewCount": 267,
+      "inStock": true,
+      "visualForm": "appliance",
+      "surfaceTone": "#F6F3F1",
+      "accentTone": "#C97A40",
+      "imageUrl": "https://media.beautiful.in/media/catalog/product/cache/7c9a3bac3226bb16a4e00479967ed6c2/7/1/712383468963-1.png",
+      "galleryImages": [
+          "https://media.beautiful.in/media/catalog/product/cache/7c9a3bac3226bb16a4e00479967ed6c2/7/1/712383468963-1.png",
+          "https://media.beautiful.in/media/catalog/product/cache/7c9a3bac3226bb16a4e00479967ed6c2/7/1/712383468963-2.png",
+          "https://media.beautiful.in/media/catalog/product/cache/7c9a3bac3226bb16a4e00479967ed6c2/7/1/712383468963-3.png",
+          "https://media.beautiful.in/media/catalog/product/cache/7c9a3bac3226bb16a4e00479967ed6c2/7/1/712383468963-4.png",
+          "https://media.beautiful.in/media/catalog/product/cache/7c9a3bac3226bb16a4e00479967ed6c2/7/1/712383468963-5.png",
+          "https://media.beautiful.in/media/catalog/product/cache/7c9a3bac3226bb16a4e00479967ed6c2/7/1/712383468963-6.png",
+          "https://media.beautiful.in/media/catalog/product/cache/7c9a3bac3226bb16a4e00479967ed6c2/7/1/712383468963-7.png",
+          "https://media.beautiful.in/media/catalog/product/cache/7c9a3bac3226bb16a4e00479967ed6c2/7/1/712383468963-8.png"
+      ],
+      "description": "Hair Styling made easy! Alan Truman Argan Gold Wand is one of the affordable offerings. This hair styling product gives the goodness of Argan Oil while you style, wave and curl. It is sturdy, robust, strong and ready to take the load of everyday drudgery of styling. It is bound to be your styling companion forever as it is easy, safe to use. It comes with a 32-19mm conical ceramic barrel for healthy, natural shiny results. It comes with Ultra-Even Heating system that has no hot spot and evenly heats the barrel in just no time. It has an excellent ergonomic design to make sure that neither your hand nor your body is stressed during the most intensive styling session.",
+      "keyIngredients": [
+          "Extended Tourmaline Ceramic Barrel",
+          "Fast Steady Heat Distribution",
+          "Cool-Tip Protective End",
+          "360° Swivel Salon Cord"
+      ],
+      "howToUse": "Wrap dry hair sections evenly around the preheated barrel for 8–10 seconds using the cool tip or glove, release cleanly, and allow curls to cool before finger-combing.",
+      "variants": [
+          {
+              "label": "Gold · Large",
+              "price": 4399,
+              "mrp": 5499,
+              "swatchHex": "#D4AF37"
+          }
+      ]
+  },
+  {
+      "id": "bf-1247",
+      "slug": "alan-truman-ceramic-tourmaline-curler-22mm",
+      "category": "appliances",
+      "subCategory": "Hair Styling Tools",
+      "brand": "Alan Truman",
+      "name": "Ceramic Tourmaline Curler - 22mm",
+      "subtitle": "22mm · Extended Tourmaline Ceramic Barrel",
+      "price": 3190,
+      "mrp": 4250,
+      "tag": "Weekly Deal",
+      "rating": 4.8,
+      "reviewCount": 276,
+      "inStock": true,
+      "visualForm": "appliance",
+      "surfaceTone": "#F6F3F1",
+      "accentTone": "#C97A40",
+      "imageUrl": "https://media.beautiful.in/media/catalog/product/cache/7c9a3bac3226bb16a4e00479967ed6c2/7/1/712383469519-1.png",
+      "galleryImages": [
+          "https://media.beautiful.in/media/catalog/product/cache/7c9a3bac3226bb16a4e00479967ed6c2/7/1/712383469519-1.png",
+          "https://media.beautiful.in/media/catalog/product/cache/7c9a3bac3226bb16a4e00479967ed6c2/7/1/712383469519-2.png",
+          "https://media.beautiful.in/media/catalog/product/cache/7c9a3bac3226bb16a4e00479967ed6c2/7/1/712383469519-3.png",
+          "https://media.beautiful.in/media/catalog/product/cache/7c9a3bac3226bb16a4e00479967ed6c2/7/1/712383469519-4.png",
+          "https://media.beautiful.in/media/catalog/product/cache/7c9a3bac3226bb16a4e00479967ed6c2/7/1/712383469519-5.png",
+          "https://media.beautiful.in/media/catalog/product/cache/7c9a3bac3226bb16a4e00479967ed6c2/7/1/712383469519-6.png",
+          "https://media.beautiful.in/media/catalog/product/cache/7c9a3bac3226bb16a4e00479967ed6c2/7/1/712383469519-7.png",
+          "https://media.beautiful.in/media/catalog/product/cache/7c9a3bac3226bb16a4e00479967ed6c2/7/1/712383469519-8.png"
+      ],
+      "description": "Alan Truman Ceramic Tourmaline Curler is one of the affordable offerings. The barrel of Alan Truman Ceramic Tourmaline Curler is longer than usual curlers for professional finish look at home while the tourmaline helps prevent white spots and prevent damage to the shaft of the hair. It comes with a tourmaline ceramic barrel with a diameter of 22mm. It is especially designed to cause least amount of strain on your hands and body while styling. It comes with a barrel of Pro length of 21cm suitable for short to very long hair. It has a very economic price range for the quality and feel of the product and is surely bound to become your favourite product once used.",
+      "keyIngredients": [
+          "Extended Tourmaline Ceramic Barrel",
+          "Fast Steady Heat Distribution",
+          "Cool-Tip Protective End",
+          "360° Swivel Salon Cord"
+      ],
+      "howToUse": "Wrap dry hair sections evenly around the preheated barrel for 8–10 seconds using the cool tip or glove, release cleanly, and allow curls to cool before finger-combing.",
+      "variants": [
+          {
+              "label": "22mm",
+              "price": 3190,
+              "mrp": 4250,
+              "swatchHex": "#18181B"
+          }
+      ]
+  },
+  {
+      "id": "bf-1248",
+      "slug": "alan-truman-round-stick-curler-10mm",
+      "category": "appliances",
+      "subCategory": "Hair Styling Tools",
+      "brand": "Alan Truman",
+      "name": "Round Stick Curler (10mm)",
+      "subtitle": "10mm · Extended Tourmaline Ceramic Barrel",
+      "price": 2799,
+      "mrp": 3499,
+      "tag": "Weekly Deal",
+      "rating": 4.6,
+      "reviewCount": 285,
+      "inStock": true,
+      "visualForm": "appliance",
+      "surfaceTone": "#F6F3F1",
+      "accentTone": "#C97A40",
+      "imageUrl": "https://media.beautiful.in/media/catalog/product/cache/7c9a3bac3226bb16a4e00479967ed6c2/7/1/712383469762-1.jpg",
+      "galleryImages": [
+          "https://media.beautiful.in/media/catalog/product/cache/7c9a3bac3226bb16a4e00479967ed6c2/7/1/712383469762-1.jpg",
+          "https://media.beautiful.in/media/catalog/product/cache/7c9a3bac3226bb16a4e00479967ed6c2/7/1/712383469762-2.jpg",
+          "https://media.beautiful.in/media/catalog/product/cache/7c9a3bac3226bb16a4e00479967ed6c2/7/1/712383469762-3.jpg"
+      ],
+      "description": "Get a new, styled look with Alan Truman Round Stick. One of the affordable offerings by Alan Truman to make your styling easy. The Alan Truman Round Stick is a super slim curling wand made circular in shape. It is like a thin curling rod without a clip. It comes with a variable temperature capability which allows you to achieve any hairstyle on any hair type. It is not just a curler. It is an extremely versatile styling tool. This multi-styler can be used to get styles like skinny curls, corkscrew curls, bouncy spring curls, tight Afro curls, loose flat waves, loose curls, normal curls etc. Alan Truman brings to you innovative, high-performance hair styling products and accessories.",
+      "keyIngredients": [
+          "Extended Tourmaline Ceramic Barrel",
+          "Fast Steady Heat Distribution",
+          "Cool-Tip Protective End",
+          "360° Swivel Salon Cord"
+      ],
+      "howToUse": "Wrap dry hair sections evenly around the preheated barrel for 8–10 seconds using the cool tip or glove, release cleanly, and allow curls to cool before finger-combing.",
+      "variants": [
+          {
+              "label": "10mm",
+              "price": 2799,
+              "mrp": 3499,
+              "swatchHex": "#18181B"
+          }
+      ]
+  },
+  {
+      "id": "bf-1249",
+      "slug": "alan-truman-the-waver-all-gold",
+      "category": "appliances",
+      "subCategory": "Hair Styling Tools",
+      "brand": "Alan Truman",
+      "name": "The Waver - All Gold",
+      "subtitle": "All Gold · Extended Tourmaline Ceramic Barrel",
+      "price": 4799,
+      "mrp": 5999,
+      "tag": "Weekly Deal",
+      "rating": 4.9,
+      "reviewCount": 294,
+      "inStock": true,
+      "visualForm": "appliance",
+      "surfaceTone": "#F6F3F1",
+      "accentTone": "#C97A40",
+      "imageUrl": "https://media.beautiful.in/media/catalog/product/cache/7c9a3bac3226bb16a4e00479967ed6c2/6/5/650380053518-1.png",
+      "galleryImages": [
+          "https://media.beautiful.in/media/catalog/product/cache/7c9a3bac3226bb16a4e00479967ed6c2/6/5/650380053518-1.png",
+          "https://media.beautiful.in/media/catalog/product/cache/7c9a3bac3226bb16a4e00479967ed6c2/6/5/650380053518-2.png"
+      ],
+      "description": "Say yes to fabulous beach waves today! If trendy beach waves and volume are the first thing on your mind when you think of hair, you have come to the right product selection baby. The Waver is a combination of three alternate curling rods into one. It works like a large crimper with rods. Now you don",
+      "keyIngredients": [
+          "Extended Tourmaline Ceramic Barrel",
+          "Fast Steady Heat Distribution",
+          "Cool-Tip Protective End",
+          "360° Swivel Salon Cord"
+      ],
+      "howToUse": "Wrap dry hair sections evenly around the preheated barrel for 8–10 seconds using the cool tip or glove, release cleanly, and allow curls to cool before finger-combing.",
+      "variants": [
+          {
+              "label": "All Gold",
+              "price": 4799,
+              "mrp": 5999,
+              "swatchHex": "#D4AF37"
+          }
+      ]
+  },
+  {
+      "id": "bf-1250",
+      "slug": "alan-truman-wide-crimper",
+      "category": "appliances",
+      "subCategory": "Hair Styling Tools",
+      "brand": "Alan Truman",
+      "name": "Wide Crimper",
+      "subtitle": "Standard · Tourmaline Ceramic Crimping Plates",
+      "price": 4005,
+      "mrp": 4999,
+      "tag": "Weekly Deal",
+      "rating": 4.7,
+      "reviewCount": 303,
+      "inStock": true,
+      "visualForm": "appliance",
+      "surfaceTone": "#F6F3F1",
+      "accentTone": "#C97A40",
+      "imageUrl": "https://media.beautiful.in/media/catalog/product/cache/7c9a3bac3226bb16a4e00479967ed6c2/7/1/712383468093-1.png",
+      "galleryImages": [
+          "https://media.beautiful.in/media/catalog/product/cache/7c9a3bac3226bb16a4e00479967ed6c2/7/1/712383468093-1.png",
+          "https://media.beautiful.in/media/catalog/product/cache/7c9a3bac3226bb16a4e00479967ed6c2/7/1/712383468093-2.png",
+          "https://media.beautiful.in/media/catalog/product/cache/7c9a3bac3226bb16a4e00479967ed6c2/7/1/712383468093-3.png",
+          "https://media.beautiful.in/media/catalog/product/cache/7c9a3bac3226bb16a4e00479967ed6c2/7/1/712383468093-4.png",
+          "https://media.beautiful.in/media/catalog/product/cache/7c9a3bac3226bb16a4e00479967ed6c2/7/1/712383468093-5.png",
+          "https://media.beautiful.in/media/catalog/product/cache/7c9a3bac3226bb16a4e00479967ed6c2/7/1/712383468093-6.png",
+          "https://media.beautiful.in/media/catalog/product/cache/7c9a3bac3226bb16a4e00479967ed6c2/7/1/712383468093-7.png",
+          "https://media.beautiful.in/media/catalog/product/cache/7c9a3bac3226bb16a4e00479967ed6c2/7/1/712383468093-8.png"
+      ],
+      "description": "The Alan Truman Crimper is fitted with Ceramic Crimping plate's. The ceramic coating on the plates enables even and consistent heat across the plates thus avoiding hot spots and cold spots. This helps in crimping hair in a single press without having to wait for a few seconds after the press and thus helps avoid damages and burns. Alan Truman brings to you innovative, high performance hair styling products and accessories. With an extensive product range, Alan Truman has been successfully catering to professional hair stylists all across the globe with their exceptional quality salon care products and hair styling tools.",
+      "keyIngredients": [
+          "Tourmaline Ceramic Crimping Plates",
+          "Uniform Fast Heat Recovery",
+          "Frizz-Control Ionic Coating",
+          "Cool-Tip Heat Insulation"
+      ],
+      "howToUse": "Apply thermal protectant to dry, brushed hair, clamp sections along the roots or lengths for 3–5 seconds per pass to create defined crimp texture.",
+      "variants": [
+          {
+              "label": "Standard",
+              "price": 4005,
+              "mrp": 4999,
+              "swatchHex": "#18181B"
+          }
+      ]
+  },
+  {
+      "id": "bf-1251",
+      "slug": "alan-truman-krimp-it-baby-mini-crimper-orange-green",
+      "category": "appliances",
+      "subCategory": "Hair Styling Tools",
+      "brand": "Alan Truman",
+      "name": "Krimp It Baby Mini Crimper - Orange & Green",
+      "subtitle": "Mint Green · Tourmaline Ceramic Crimping Plates",
+      "price": 1199,
+      "mrp": 1499,
+      "tag": "Weekly Deal",
+      "rating": 4.5,
+      "reviewCount": 312,
+      "inStock": true,
+      "visualForm": "appliance",
+      "surfaceTone": "#F6F3F1",
+      "accentTone": "#C97A40",
+      "imageUrl": "https://media.beautiful.in/media/catalog/product/cache/7c9a3bac3226bb16a4e00479967ed6c2/6/5/650380053266-1.png",
+      "galleryImages": [
+          "https://media.beautiful.in/media/catalog/product/cache/7c9a3bac3226bb16a4e00479967ed6c2/6/5/650380053266-1.png",
+          "https://media.beautiful.in/media/catalog/product/cache/7c9a3bac3226bb16a4e00479967ed6c2/6/5/650380053266-2.png",
+          "https://media.beautiful.in/media/catalog/product/cache/7c9a3bac3226bb16a4e00479967ed6c2/6/5/650380053266-3.png",
+          "https://media.beautiful.in/media/catalog/product/cache/7c9a3bac3226bb16a4e00479967ed6c2/6/5/650380053266-4.png",
+          "https://media.beautiful.in/media/catalog/product/cache/7c9a3bac3226bb16a4e00479967ed6c2/6/5/650380053266-5.png",
+          "https://media.beautiful.in/media/catalog/product/cache/7c9a3bac3226bb16a4e00479967ed6c2/6/5/650380053266-6.png",
+          "https://media.beautiful.in/media/catalog/product/cache/7c9a3bac3226bb16a4e00479967ed6c2/6/5/650380053266-7.png",
+          "https://media.beautiful.in/media/catalog/product/cache/7c9a3bac3226bb16a4e00479967ed6c2/6/5/650380053266-8.png"
+      ],
+      "description": "The Alan Truman Crimper is fitted with Tourmaline Ceramic Crimping plate's. The ceramic coating on the plates enables even and consistent heat across the plates thus avoiding hot spots and cold spots. This helps in crimping hair in a single press without having to wait for a few seconds after the press and thus helps avoid damages and burns. Alan Truman brings to you innovative, high performance hair styling products and accessories. With an extensive product range, Alan Truman has been successfully catering to professional hair stylists all across the globe with their exceptional quality salon care products and hair styling tools.",
+      "keyIngredients": [
+          "Tourmaline Ceramic Crimping Plates",
+          "Uniform Fast Heat Recovery",
+          "Frizz-Control Ionic Coating",
+          "Cool-Tip Heat Insulation"
+      ],
+      "howToUse": "Apply thermal protectant to dry, brushed hair, clamp sections along the roots or lengths for 3–5 seconds per pass to create defined crimp texture.",
+      "variants": [
+          {
+              "label": "Mint Green",
+              "price": 1199,
+              "mrp": 1499,
+              "swatchHex": "#86EFAC"
+          }
+      ]
+  },
+  {
+      "id": "bf-1252",
+      "slug": "alan-truman-the-blow-brush-mint-green",
+      "category": "appliances",
+      "subCategory": "Hair Styling Tools",
+      "brand": "Alan Truman",
+      "name": "The Blow Brush - Mint Green",
+      "subtitle": "Mint Green · Tourmaline Ceramic Thermal Barrel",
+      "price": 2999,
+      "mrp": 3749,
+      "tag": "Weekly Deal",
+      "rating": 4.8,
+      "reviewCount": 321,
+      "inStock": true,
+      "visualForm": "appliance",
+      "surfaceTone": "#F6F3F1",
+      "accentTone": "#C97A40",
+      "imageUrl": "https://media.beautiful.in/media/catalog/product/cache/7c9a3bac3226bb16a4e00479967ed6c2/6/5/650380053891-1.jpg",
+      "galleryImages": [
+          "https://media.beautiful.in/media/catalog/product/cache/7c9a3bac3226bb16a4e00479967ed6c2/6/5/650380053891-1.jpg",
+          "https://media.beautiful.in/media/catalog/product/cache/7c9a3bac3226bb16a4e00479967ed6c2/6/5/650380053891-2.png",
+          "https://media.beautiful.in/media/catalog/product/cache/7c9a3bac3226bb16a4e00479967ed6c2/6/5/650380053891-3.png",
+          "https://media.beautiful.in/media/catalog/product/cache/7c9a3bac3226bb16a4e00479967ed6c2/6/5/650380053891-4.png",
+          "https://media.beautiful.in/media/catalog/product/cache/7c9a3bac3226bb16a4e00479967ed6c2/6/5/650380053891-5.png",
+          "https://media.beautiful.in/media/catalog/product/cache/7c9a3bac3226bb16a4e00479967ed6c2/6/5/650380053891-6.png",
+          "https://media.beautiful.in/media/catalog/product/cache/7c9a3bac3226bb16a4e00479967ed6c2/6/5/650380053891-7.png",
+          "https://media.beautiful.in/media/catalog/product/cache/7c9a3bac3226bb16a4e00479967ed6c2/6/5/650380053891-8.png"
+      ],
+      "description": "Designed for women on the go! Alan Truman Blow Brush is action packed with features that imbibe the core value of the brand",
+      "keyIngredients": [
+          "Tourmaline Ceramic Thermal Barrel",
+          "Antistatic Nylon & Tufted Bristles",
+          "360° Tangle-Free Swivel Cord",
+          "Ergonomic Soft-Grip Handle"
+      ],
+      "howToUse": "Prep damp, detangled hair with heat protectant, section hair, and glide from roots to ends while rotating gently for smooth blowout volume.",
+      "variants": [
+          {
+              "label": "Mint Green",
+              "price": 2999,
+              "mrp": 3749,
+              "swatchHex": "#86EFAC"
+          }
+      ]
+  },
+  {
+      "id": "bf-1253",
+      "slug": "alan-truman-compact-blow-brush-gold",
+      "category": "appliances",
+      "subCategory": "Hair Styling Tools",
+      "brand": "Alan Truman",
+      "name": "Compact Blow Brush - Gold",
+      "subtitle": "Gold · Tourmaline Ceramic Thermal Barrel",
+      "price": 3200,
+      "mrp": 3999,
+      "tag": "Weekly Deal",
+      "rating": 4.6,
+      "reviewCount": 330,
+      "inStock": true,
+      "visualForm": "appliance",
+      "surfaceTone": "#F6F3F1",
+      "accentTone": "#C97A40",
+      "imageUrl": "https://media.beautiful.in/media/catalog/product/cache/7c9a3bac3226bb16a4e00479967ed6c2/6/5/650380053907-1.png",
+      "galleryImages": [
+          "https://media.beautiful.in/media/catalog/product/cache/7c9a3bac3226bb16a4e00479967ed6c2/6/5/650380053907-1.png",
+          "https://media.beautiful.in/media/catalog/product/cache/7c9a3bac3226bb16a4e00479967ed6c2/6/5/650380053907-2.png",
+          "https://media.beautiful.in/media/catalog/product/cache/7c9a3bac3226bb16a4e00479967ed6c2/6/5/650380053907-3.png",
+          "https://media.beautiful.in/media/catalog/product/cache/7c9a3bac3226bb16a4e00479967ed6c2/6/5/650380053907-4.png",
+          "https://media.beautiful.in/media/catalog/product/cache/7c9a3bac3226bb16a4e00479967ed6c2/6/5/650380053907-5.png",
+          "https://media.beautiful.in/media/catalog/product/cache/7c9a3bac3226bb16a4e00479967ed6c2/6/5/650380053907-6.png",
+          "https://media.beautiful.in/media/catalog/product/cache/7c9a3bac3226bb16a4e00479967ed6c2/6/5/650380053907-7.png",
+          "https://media.beautiful.in/media/catalog/product/cache/7c9a3bac3226bb16a4e00479967ed6c2/6/5/650380053907-8.png"
+      ],
+      "description": "Designed for women on the go! Alan Truman Blow Brush is action packed with features that imbibe the core value of the brand",
+      "keyIngredients": [
+          "Tourmaline Ceramic Thermal Barrel",
+          "Antistatic Nylon & Tufted Bristles",
+          "360° Tangle-Free Swivel Cord",
+          "Ergonomic Soft-Grip Handle"
+      ],
+      "howToUse": "Prep damp, detangled hair with heat protectant, section hair, and glide from roots to ends while rotating gently for smooth blowout volume.",
+      "variants": [
+          {
+              "label": "Gold",
+              "price": 3200,
+              "mrp": 3999,
+              "swatchHex": "#D4AF37"
+          }
+      ]
+  },
+  {
+      "id": "bf-1254",
+      "slug": "alan-truman-the-blow-brush-grey-gold-ceramic",
+      "category": "appliances",
+      "subCategory": "Hair Styling Tools",
+      "brand": "Alan Truman",
+      "name": "The Blow Brush Grey Gold Ceramic",
+      "subtitle": "Grey Gold · Tourmaline Ceramic Thermal Barrel",
+      "price": 3005,
+      "mrp": 3999,
+      "tag": "Weekly Deal",
+      "rating": 4.9,
+      "reviewCount": 339,
+      "inStock": true,
+      "visualForm": "appliance",
+      "surfaceTone": "#F6F3F1",
+      "accentTone": "#C97A40",
+      "imageUrl": "https://media.beautiful.in/media/catalog/product/cache/7c9a3bac3226bb16a4e00479967ed6c2/7/1/712383468086-1.jpg",
+      "galleryImages": [
+          "https://media.beautiful.in/media/catalog/product/cache/7c9a3bac3226bb16a4e00479967ed6c2/7/1/712383468086-1.jpg",
+          "https://media.beautiful.in/media/catalog/product/cache/7c9a3bac3226bb16a4e00479967ed6c2/7/1/712383468086-2.png",
+          "https://media.beautiful.in/media/catalog/product/cache/7c9a3bac3226bb16a4e00479967ed6c2/7/1/712383468086-3.png",
+          "https://media.beautiful.in/media/catalog/product/cache/7c9a3bac3226bb16a4e00479967ed6c2/7/1/712383468086-4.png",
+          "https://media.beautiful.in/media/catalog/product/cache/7c9a3bac3226bb16a4e00479967ed6c2/7/1/712383468086-5.png",
+          "https://media.beautiful.in/media/catalog/product/cache/7c9a3bac3226bb16a4e00479967ed6c2/7/1/712383468086-6.png",
+          "https://media.beautiful.in/media/catalog/product/cache/7c9a3bac3226bb16a4e00479967ed6c2/7/1/712383468086-7.png",
+          "https://media.beautiful.in/media/catalog/product/cache/7c9a3bac3226bb16a4e00479967ed6c2/7/1/712383468086-8.png"
+      ],
+      "description": "Designed for women on the go! Alan Truman Blow Brush is action packed with features that imbibe the core value of the brand",
+      "keyIngredients": [
+          "Tourmaline Ceramic Thermal Barrel",
+          "Antistatic Nylon & Tufted Bristles",
+          "360° Tangle-Free Swivel Cord",
+          "Ergonomic Soft-Grip Handle"
+      ],
+      "howToUse": "Prep damp, detangled hair with heat protectant, section hair, and glide from roots to ends while rotating gently for smooth blowout volume.",
+      "variants": [
+          {
+              "label": "Grey Gold",
+              "price": 3005,
+              "mrp": 3999,
+              "swatchHex": "#9CA3AF"
+          }
+      ]
+  },
+  {
+      "id": "bf-1255",
+      "slug": "alan-truman-the-blow-brush-pink",
+      "category": "appliances",
+      "subCategory": "Hair Styling Tools",
+      "brand": "Alan Truman",
+      "name": "The Blow Brush - Pink",
+      "subtitle": "Pink · Tourmaline Ceramic Thermal Barrel",
+      "price": 3005,
+      "mrp": 3999,
+      "tag": "Weekly Deal",
+      "rating": 4.7,
+      "reviewCount": 348,
+      "inStock": true,
+      "visualForm": "appliance",
+      "surfaceTone": "#F6F3F1",
+      "accentTone": "#C97A40",
+      "imageUrl": "https://media.beautiful.in/media/catalog/product/cache/7c9a3bac3226bb16a4e00479967ed6c2/7/1/712383469045-1.jpg",
+      "galleryImages": [
+          "https://media.beautiful.in/media/catalog/product/cache/7c9a3bac3226bb16a4e00479967ed6c2/7/1/712383469045-1.jpg",
+          "https://media.beautiful.in/media/catalog/product/cache/7c9a3bac3226bb16a4e00479967ed6c2/7/1/712383469045-2.png",
+          "https://media.beautiful.in/media/catalog/product/cache/7c9a3bac3226bb16a4e00479967ed6c2/7/1/712383469045-3.png",
+          "https://media.beautiful.in/media/catalog/product/cache/7c9a3bac3226bb16a4e00479967ed6c2/7/1/712383469045-4.png",
+          "https://media.beautiful.in/media/catalog/product/cache/7c9a3bac3226bb16a4e00479967ed6c2/7/1/712383469045-5.png",
+          "https://media.beautiful.in/media/catalog/product/cache/7c9a3bac3226bb16a4e00479967ed6c2/7/1/712383469045-6.png",
+          "https://media.beautiful.in/media/catalog/product/cache/7c9a3bac3226bb16a4e00479967ed6c2/7/1/712383469045-7.png",
+          "https://media.beautiful.in/media/catalog/product/cache/7c9a3bac3226bb16a4e00479967ed6c2/7/1/712383469045-8.png"
+      ],
+      "description": "Designed for women on the go! Alan Truman Blow Brush is action packed with features that imbibe the core value of the brand",
+      "keyIngredients": [
+          "Tourmaline Ceramic Thermal Barrel",
+          "Antistatic Nylon & Tufted Bristles",
+          "360° Tangle-Free Swivel Cord",
+          "Ergonomic Soft-Grip Handle"
+      ],
+      "howToUse": "Prep damp, detangled hair with heat protectant, section hair, and glide from roots to ends while rotating gently for smooth blowout volume.",
+      "variants": [
+          {
+              "label": "Pink",
+              "price": 3005,
+              "mrp": 3999,
+              "swatchHex": "#F472B6"
+          }
+      ]
+  },
+  {
+      "id": "bf-1256",
+      "slug": "alan-truman-the-blow-brush-silver-ceramic",
+      "category": "appliances",
+      "subCategory": "Hair Styling Tools",
+      "brand": "Alan Truman",
+      "name": "The Blow Brush Silver Ceramic",
+      "subtitle": "Silver Ceramic · Tourmaline Ceramic Thermal Barrel",
+      "price": 3090,
+      "mrp": 3999,
+      "tag": "Weekly Deal",
+      "rating": 4.5,
+      "reviewCount": 357,
+      "inStock": true,
+      "visualForm": "appliance",
+      "surfaceTone": "#F6F3F1",
+      "accentTone": "#C97A40",
+      "imageUrl": "https://media.beautiful.in/media/catalog/product/cache/7c9a3bac3226bb16a4e00479967ed6c2/7/1/712383468079-1.jpg",
+      "galleryImages": [
+          "https://media.beautiful.in/media/catalog/product/cache/7c9a3bac3226bb16a4e00479967ed6c2/7/1/712383468079-1.jpg",
+          "https://media.beautiful.in/media/catalog/product/cache/7c9a3bac3226bb16a4e00479967ed6c2/7/1/712383468079-2.png",
+          "https://media.beautiful.in/media/catalog/product/cache/7c9a3bac3226bb16a4e00479967ed6c2/7/1/712383468079-3.png",
+          "https://media.beautiful.in/media/catalog/product/cache/7c9a3bac3226bb16a4e00479967ed6c2/7/1/712383468079-4.png",
+          "https://media.beautiful.in/media/catalog/product/cache/7c9a3bac3226bb16a4e00479967ed6c2/7/1/712383468079-5.png",
+          "https://media.beautiful.in/media/catalog/product/cache/7c9a3bac3226bb16a4e00479967ed6c2/7/1/712383468079-6.png",
+          "https://media.beautiful.in/media/catalog/product/cache/7c9a3bac3226bb16a4e00479967ed6c2/7/1/712383468079-7.png",
+          "https://media.beautiful.in/media/catalog/product/cache/7c9a3bac3226bb16a4e00479967ed6c2/7/1/712383468079-8.png"
+      ],
+      "description": "Designed for women on the go! Alan Truman Blow Brush is action packed with features that imbibe the core value of the brand",
+      "keyIngredients": [
+          "Tourmaline Ceramic Thermal Barrel",
+          "Antistatic Nylon & Tufted Bristles",
+          "360° Tangle-Free Swivel Cord",
+          "Ergonomic Soft-Grip Handle"
+      ],
+      "howToUse": "Prep damp, detangled hair with heat protectant, section hair, and glide from roots to ends while rotating gently for smooth blowout volume.",
+      "variants": [
+          {
+              "label": "Silver Ceramic",
+              "price": 3090,
+              "mrp": 3999,
+              "swatchHex": "#CBD5E1"
+          }
+      ]
+  },
+  {
+      "id": "bf-1257",
+      "slug": "alan-truman-nt-100-nose-trimmer",
+      "category": "appliances",
+      "subCategory": "Grooming & Trimmers",
+      "brand": "Alan Truman",
+      "name": "NT-100 Nose Trimmer",
+      "subtitle": "Standard · Hypoallergenic Stainless Rotary Blades",
+      "price": 672,
+      "mrp": 799,
+      "tag": "Bestseller",
+      "rating": 4.8,
+      "reviewCount": 366,
+      "inStock": true,
+      "visualForm": "appliance",
+      "surfaceTone": "#F6F3F1",
+      "accentTone": "#C97A40",
+      "imageUrl": "https://media.beautiful.in/media/catalog/product/cache/7c9a3bac3226bb16a4e00479967ed6c2/7/1/712383468383-1.png",
+      "galleryImages": [
+          "https://media.beautiful.in/media/catalog/product/cache/7c9a3bac3226bb16a4e00479967ed6c2/7/1/712383468383-1.png",
+          "https://media.beautiful.in/media/catalog/product/cache/7c9a3bac3226bb16a4e00479967ed6c2/7/1/712383468383-2.png",
+          "https://media.beautiful.in/media/catalog/product/cache/7c9a3bac3226bb16a4e00479967ed6c2/7/1/712383468383-3.png",
+          "https://media.beautiful.in/media/catalog/product/cache/7c9a3bac3226bb16a4e00479967ed6c2/7/1/712383468383-4.png",
+          "https://media.beautiful.in/media/catalog/product/cache/7c9a3bac3226bb16a4e00479967ed6c2/7/1/712383468383-5.png",
+          "https://media.beautiful.in/media/catalog/product/cache/7c9a3bac3226bb16a4e00479967ed6c2/7/1/712383468383-6.png",
+          "https://media.beautiful.in/media/catalog/product/cache/7c9a3bac3226bb16a4e00479967ed6c2/7/1/712383468383-7.png",
+          "https://media.beautiful.in/media/catalog/product/cache/7c9a3bac3226bb16a4e00479967ed6c2/7/1/712383468383-8.png"
+      ],
+      "description": "You are not alone. Many have. Thank you for acknowledging the fact that ear and nose hair are a problem. However small! You have taken an important step towards your personal hygiene by purchasing this trimmer. Nose and ear hair is not an embarrassing issue, it is an extremely sensitive issue due to the human anatomy. Our nose has extremely sensitive nerve endings. These nerve-ending are not only vital for our body, but also delicate. Which means your nose trimmer better be well constructed. We have taken every precaution to ensure that the complete cutting mechanism of the trimmer is concealed in 360 degree surgical stainless steel cylinder. You don",
+      "keyIngredients": [
+          "Hypoallergenic Stainless Rotary Blades",
+          "Washable Detachable Head",
+          "Travel-Safe Rounded Guard",
+          "Compact Cordless Body"
+      ],
+      "howToUse": "Switch on the rotary trimmer and gently guide the guarded rounded tip inside nostrils or outer ear contour using circular motions, then rinse the detachable head.",
+      "variants": [
+          {
+              "label": "Standard",
+              "price": 672,
+              "mrp": 799,
+              "swatchHex": "#18181B"
+          }
+      ]
+  },
+];
+
+const LOREAL_PRO_PRODUCTS: Product[] = [
+  {
+    "id": "bf-1258",
+    "slug": "l-oreal-professionnel-tecni-art-flex-blowdry-150ml",
+    "category": "hair",
+    "subCategory": "Styling",
+    "brand": "L'Oréal Professionnel",
+    "name": "Tecni.Art Flex Blowdry 10-in-1 cream (150 ml)",
+    "subtitle": "150 ml · L’Oréal Professionnel Care",
+    "price": 840,
+    "mrp": 990,
+    "tag": "Salon Pro",
+    "rating": 4.7,
+    "reviewCount": 42,
+    "inStock": true,
+    "visualForm": "shampoo",
+    "surfaceTone": "#F4F5F7",
+    "accentTone": "#2C3E50",
+    "imageUrl": "https://media.beautiful.in/media/catalog/product/cache/7c9a3bac3226bb16a4e00479967ed6c2/s/h/shop-cb-04100-01-blow-dry-fluidifier-cream---150ml--1.jpg",
+    "description": "Professional runway styling formula delivering weightless hold, workable texture, and humidity-shielded definition with zero sticky residue.",
+    "keyIngredients": [
+      "Flexible Styling Polymers",
+      "Humidity-Control Shield",
+      "Thermo-Protective Conditioning"
+    ],
+    "howToUse": "Work a small amount between palms and distribute evenly through damp or dry hair to shape, smooth, and lock your finished style.",
+    "variants": [
+      {
+        "label": "150 ml",
+        "price": 840,
+        "mrp": 990
+      }
+    ]
+  },
+  {
+    "id": "bf-1259",
+    "slug": "texture-loreal-professionnel",
+    "category": "hair",
+    "subCategory": "Styling",
+    "brand": "L'Oréal Professionnel",
+    "name": "Tecni.Art Trans Former Texture Force 3 Gel To Foam Gel-en-mousse (150 ml)",
+    "subtitle": "150 ml · L’Oréal Professionnel Care",
+    "price": 1050,
+    "mrp": null,
+    "tag": "Salon Pro",
+    "rating": 4.7,
+    "reviewCount": 42,
+    "inStock": true,
+    "visualForm": "mist",
+    "surfaceTone": "#F4F5F7",
+    "accentTone": "#2C3E50",
+    "imageUrl": "https://media.beautiful.in/media/catalog/product/cache/7c9a3bac3226bb16a4e00479967ed6c2/3/0/30157750__27563_1_.jpg",
+    "galleryImages": [
+      "https://media.beautiful.in/media/catalog/product/cache/7c9a3bac3226bb16a4e00479967ed6c2/3/0/30157750__27563_1_.jpg",
+      "https://media.beautiful.in/media/catalog/product/cache/7c9a3bac3226bb16a4e00479967ed6c2/l/-/l-oreal-tecni-art-transformer-texture-gel-to-foam-5-1oz_94dca0e0-0c4d-4195-a52d-8c8d4b84e7a5.18775a5b01f334dc9968e9ba218f73ab_360x_1_.jpg",
+      "https://media.beautiful.in/media/catalog/product/cache/7c9a3bac3226bb16a4e00479967ed6c2/l/o/loreal-professionnel-tna-restage-trans-gel-150ml-1186-639-0150_3_1800x1800.jpg"
+    ],
+    "description": "Gel TRANSFORMER GEL TECNIART L'Oréal Professionnel Tecni.ART Transformer Gel is the first multi-use gel-to-foam styler that you can transform in your hands. Super versatile, it works from a light hold control gel to a volume foam.",
+    "keyIngredients": [
+      "Flexible Styling Polymers",
+      "Humidity-Control Shield",
+      "Thermo-Protective Conditioning"
+    ],
+    "howToUse": "Work a small amount between palms and distribute evenly through damp or dry hair to shape, smooth, and lock your finished style.",
+    "variants": [
+      {
+        "label": "150 ml",
+        "price": 1050,
+        "mrp": null
+      }
+    ]
+  },
+  {
+    "id": "bf-1260",
+    "slug": "lor-al-professionnel-paris-tecni-art-new-transformer-lotion-gives-volume",
+    "category": "hair",
+    "subCategory": "Styling",
+    "brand": "L'Oréal Professionnel",
+    "name": "Tecni.Art Trans Former Texture Force 3 (150 ml)",
+    "subtitle": "150 ml · L’Oréal Professionnel Care",
+    "price": 1180,
+    "mrp": 1200,
+    "tag": "Salon Pro",
+    "rating": 4.7,
+    "reviewCount": 42,
+    "inStock": true,
+    "visualForm": "shampoo",
+    "surfaceTone": "#F4F5F7",
+    "accentTone": "#2C3E50",
+    "imageUrl": "https://media.beautiful.in/media/catalog/product/cache/7c9a3bac3226bb16a4e00479967ed6c2/1/_/1_front.jpg",
+    "galleryImages": [
+      "https://media.beautiful.in/media/catalog/product/cache/7c9a3bac3226bb16a4e00479967ed6c2/1/_/1_front.jpg",
+      "https://media.beautiful.in/media/catalog/product/cache/7c9a3bac3226bb16a4e00479967ed6c2/2/_/2_benefits.jpg",
+      "https://media.beautiful.in/media/catalog/product/cache/7c9a3bac3226bb16a4e00479967ed6c2/3/_/3_how_to.jpg"
+    ],
+    "description": "The new Transformer Lotion is the first liquid-to-paste styler that you can transform in your hands. The lotion is incredibly versatile, working from a heat-protective blowdry lotion to a texturizing fiber paste. HOW TO USE: Can be used on wet hair as a blowdry lotion to prepare and protect.",
+    "keyIngredients": [
+      "Flexible Styling Polymers",
+      "Humidity-Control Shield",
+      "Thermo-Protective Conditioning"
+    ],
+    "howToUse": "Work a small amount between palms and distribute evenly through damp or dry hair to shape, smooth, and lock your finished style.",
+    "variants": [
+      {
+        "label": "150 ml",
+        "price": 1180,
+        "mrp": 1200
+      }
+    ]
+  },
+  {
+    "id": "bf-1261",
+    "slug": "l-or-al-professionnel-vitamino-color-spectrum-shampoo-for-color-treated-hair-1500ml-1-5l",
+    "category": "hair",
+    "subCategory": "Shampoo & Bond Care",
+    "brand": "L'Oréal Professionnel",
+    "name": "Vitamino Color Spectrum Shampoo For Color-Treated Hair (1500 ml)",
+    "subtitle": "1500 ml · L’Oréal Professionnel Care",
+    "price": 4250,
+    "mrp": 4500,
+    "tag": "Salon Pro",
+    "rating": 4.7,
+    "reviewCount": 42,
+    "inStock": true,
+    "visualForm": "shampoo",
+    "surfaceTone": "#F4F5F7",
+    "accentTone": "#2C3E50",
+    "imageUrl": "https://media.beautiful.in/media/catalog/product/cache/7c9a3bac3226bb16a4e00479967ed6c2/l/-/l-oreal-professionnel-vitamino-color-spectrum-shampoo-1500ml-1-5l.jpg",
+    "galleryImages": [
+      "https://media.beautiful.in/media/catalog/product/cache/7c9a3bac3226bb16a4e00479967ed6c2/l/-/l-oreal-professionnel-vitamino-color-spectrum-shampoo-1500ml-1-5l.jpg",
+      "https://media.beautiful.in/media/catalog/product/cache/7c9a3bac3226bb16a4e00479967ed6c2/v/i/vitamino-color-spectrum-shampoo-300ml-3-ezgif.com-webp-to-jpg-converter_1.jpg",
+      "https://media.beautiful.in/media/catalog/product/cache/7c9a3bac3226bb16a4e00479967ed6c2/v/i/vitamino-color-spectrum-shampoo-300ml-4-ezgif.com-webp-to-jpg-converter_1.jpg",
+      "https://media.beautiful.in/media/catalog/product/cache/7c9a3bac3226bb16a4e00479967ed6c2/v/i/vitaminocolorspectrumshampoo300ml-5-ezgif.com-webp-to-jpg-converter_1.jpg"
+    ],
+    "description": "Lock in your day 1 colour vibrancy for up to 100 days with Vitamino Color Spectrum Professional Shampoo by L'Oréal Professionnel. Formulated with Ferulic Acid + Citric Acid, the system locks dyes in the hair fibre to protect all 5 of the colour dimensions.",
+    "keyIngredients": [
+      "Resveratrol Polyphenols",
+      "Panthenol",
+      "UV Colour-Shield Filter"
+    ],
+    "howToUse": "Emulsify through wet scalp and hair, massage into a rich lather for 1 minute, and rinse cleanly with lukewarm water.",
+    "variants": [
+      {
+        "label": "1500 ml",
+        "price": 4250,
+        "mrp": 4500
+      }
+    ]
+  },
+  {
+    "id": "bf-1262",
+    "slug": "l-oreal-professionnel-absolut-repair-oil-wheat-germ-oil-90-ml",
+    "category": "hair",
+    "subCategory": "Styling",
+    "brand": "L'Oréal Professionnel",
+    "name": "Absolut Repair Oil Wheat Germ Oil (90 ml)",
+    "subtitle": "90 ml · L’Oréal Professionnel Care",
+    "price": 1386,
+    "mrp": 1550,
+    "tag": "Salon Pro",
+    "rating": 4.7,
+    "reviewCount": 42,
+    "inStock": true,
+    "visualForm": "serum",
+    "surfaceTone": "#F4F5F7",
+    "accentTone": "#2C3E50",
+    "imageUrl": "https://media.beautiful.in/media/catalog/product/cache/7c9a3bac3226bb16a4e00479967ed6c2/6/1/610tangmdwl._sl1500_.jpg",
+    "galleryImages": [
+      "https://media.beautiful.in/media/catalog/product/cache/7c9a3bac3226bb16a4e00479967ed6c2/6/1/610tangmdwl._sl1500_.jpg",
+      "https://media.beautiful.in/media/catalog/product/cache/7c9a3bac3226bb16a4e00479967ed6c2/6/1/61udddj3opl._sl1500_.jpg",
+      "https://media.beautiful.in/media/catalog/product/cache/7c9a3bac3226bb16a4e00479967ed6c2/6/1/619w8dhhwgl._sl1500_.jpg",
+      "https://media.beautiful.in/media/catalog/product/cache/7c9a3bac3226bb16a4e00479967ed6c2/6/1/6180-lqmbtl._sl1500_.jpg",
+      "https://media.beautiful.in/media/catalog/product/cache/7c9a3bac3226bb16a4e00479967ed6c2/6/1/61o8lqv0ujl._sl1500_.jpg",
+      "https://media.beautiful.in/media/catalog/product/cache/7c9a3bac3226bb16a4e00479967ed6c2/7/1/71sdetfdlul._sl1500_.jpg",
+      "https://media.beautiful.in/media/catalog/product/cache/7c9a3bac3226bb16a4e00479967ed6c2/6/1/6184nus-hel._sl1500_.jpg",
+      "https://media.beautiful.in/media/catalog/product/cache/7c9a3bac3226bb16a4e00479967ed6c2/5/1/51bhjdwzuul._sl1500_.jpg",
+      "https://media.beautiful.in/media/catalog/product/cache/7c9a3bac3226bb16a4e00479967ed6c2/7/1/71fgv392k8l._sl1500_.jpg"
+    ],
+    "description": "Revive damaged and dry hair with the Absolut Repair 10-in-1 perfecting multipurpose oil. Leave-in the L'Oréal Professionnel Absolut Repair oil to achieve repaired and resurfaced hair, with a lightweight touch.",
+    "keyIngredients": [
+      "Gold Quinoa Extract",
+      "Wheat Germ Protein",
+      "Resurfacing Lipids"
+    ],
+    "howToUse": "Warm 1–2 pumps between palms and smooth evenly through damp or dry mid-lengths and ends to boost shine and tame frizz.",
+    "variants": [
+      {
+        "label": "90 ml",
+        "price": 1386,
+        "mrp": 1550
+      }
+    ]
+  },
+  {
+    "id": "bf-1263",
+    "slug": "l-oreal-professionel-tecni-art-pli-force-4-thermo-modelling-spray-190-ml",
+    "category": "hair",
+    "subCategory": "Styling",
+    "brand": "L'Oréal Professionnel",
+    "name": "Tecni.Art PLI Force 4 Thermo Modelling Spray (190 ml)",
+    "subtitle": "190 ml · L’Oréal Professionnel Care",
+    "price": 945,
+    "mrp": 1050,
+    "tag": "Salon Pro",
+    "rating": 4.7,
+    "reviewCount": 42,
+    "inStock": true,
+    "visualForm": "mist",
+    "surfaceTone": "#F4F5F7",
+    "accentTone": "#2C3E50",
+    "imageUrl": "https://media.beautiful.in/media/catalog/product/cache/7c9a3bac3226bb16a4e00479967ed6c2/1/_/1_3.jpg",
+    "galleryImages": [
+      "https://media.beautiful.in/media/catalog/product/cache/7c9a3bac3226bb16a4e00479967ed6c2/1/_/1_3.jpg",
+      "https://media.beautiful.in/media/catalog/product/cache/7c9a3bac3226bb16a4e00479967ed6c2/2/_/2_1.jpg",
+      "https://media.beautiful.in/media/catalog/product/cache/7c9a3bac3226bb16a4e00479967ed6c2/3/_/3_1.jpg"
+    ],
+    "description": "The Tecni.ART Flex Pli 190ml by L'Oréal Professionnel is a heat-activated spray that gives shape, and memory to the hair. Flex Pli can also be used as a styling primer. Gives shape and memory to the hair. Provides hair with a soft texture and natural feel. HAIRSTYLE: Wavy or soft blowdries, wave-set styles.",
+    "keyIngredients": [
+      "Flexible Styling Polymers",
+      "Humidity-Control Shield",
+      "Thermo-Protective Conditioning"
+    ],
+    "howToUse": "Mist evenly from 25–30 cm onto damp hair before heat styling or over finished dry looks to lock hold and shine.",
+    "variants": [
+      {
+        "label": "190 ml",
+        "price": 945,
+        "mrp": 1050
+      }
+    ]
+  },
+  {
+    "id": "bf-1264",
+    "slug": "l-oreal-professionnel-scalp-rebalancing-scrub-mask-150ml",
+    "category": "hair",
+    "subCategory": "Masks & Treatments",
+    "brand": "L'Oréal Professionnel",
+    "name": "Scalp rebalancing scrub mask (150 ml)",
+    "subtitle": "150 ml · L’Oréal Professionnel Care",
+    "price": 898,
+    "mrp": 950,
+    "tag": "Salon Pro",
+    "rating": 4.7,
+    "reviewCount": 42,
+    "inStock": true,
+    "visualForm": "jar",
+    "surfaceTone": "#F4F5F7",
+    "accentTone": "#2C3E50",
+    "imageUrl": "https://media.beautiful.in/media/catalog/product/cache/7c9a3bac3226bb16a4e00479967ed6c2/0/1/01-hair-spa-scalp-scrub-1920x1920.jpg",
+    "galleryImages": [
+      "https://media.beautiful.in/media/catalog/product/cache/7c9a3bac3226bb16a4e00479967ed6c2/0/1/01-hair-spa-scalp-scrub-1920x1920.jpg",
+      "https://media.beautiful.in/media/catalog/product/cache/7c9a3bac3226bb16a4e00479967ed6c2/6/9/6941594516062.jpg"
+    ],
+    "description": "The Pioneer In Professional In-salon Treatments NOURISH YOUR HAIR Is exfoliation good for your scalp? The answer is yes. Scalp exfoliation helps enhance scalp and hair health by exfoliating dead skin cells, excess oil, dandruff, dry skin, pollutants, and other impurities.",
+    "keyIngredients": [
+      "4% AHA / BHA Purifier",
+      "Niacinamide",
+      "Piroctone Olamine / Kaolin Clay"
+    ],
+    "howToUse": "Apply directly onto wet scalp, massage in gentle circular motions for 3–5 minutes as a purifying treatment, then rinse well.",
+    "variants": [
+      {
+        "label": "150 ml",
+        "price": 898,
+        "mrp": 950
+      }
+    ]
+  },
+  {
+    "id": "bf-1265",
+    "slug": "l-oreal-professionnel-curl-expression-intense-moisturizing-and-hydrating-mask-250ml",
+    "category": "hair",
+    "subCategory": "Masks & Treatments",
+    "brand": "L'Oréal Professionnel",
+    "name": "Curl Expression Intense Moisturizing And Hydrating Mask (250 ml)",
+    "subtitle": "250 ml · L’Oréal Professionnel Care",
+    "price": 1440,
+    "mrp": 1600,
+    "tag": "Salon Pro",
+    "rating": 4.7,
+    "reviewCount": 42,
+    "inStock": true,
+    "visualForm": "jar",
+    "surfaceTone": "#F4F5F7",
+    "accentTone": "#2C3E50",
+    "imageUrl": "https://media.beautiful.in/media/catalog/product/cache/7c9a3bac3226bb16a4e00479967ed6c2/a/a/aa03436loraa00000112_11.jpg",
+    "galleryImages": [
+      "https://media.beautiful.in/media/catalog/product/cache/7c9a3bac3226bb16a4e00479967ed6c2/a/a/aa03436loraa00000112_11.jpg",
+      "https://media.beautiful.in/media/catalog/product/cache/7c9a3bac3226bb16a4e00479967ed6c2/a/a/aa03436loraa00000112_2.jpg",
+      "https://media.beautiful.in/media/catalog/product/cache/7c9a3bac3226bb16a4e00479967ed6c2/a/a/aa03436loraa00000112_9.jpg",
+      "https://media.beautiful.in/media/catalog/product/cache/7c9a3bac3226bb16a4e00479967ed6c2/a/a/aa03436loraa00000112_8.jpg",
+      "https://media.beautiful.in/media/catalog/product/cache/7c9a3bac3226bb16a4e00479967ed6c2/a/a/aa03436loraa00000112_7.jpg"
+    ],
+    "description": "Deeply hydrates & pre-detangles curls for 2x shinier hair. Curl Expression intensive moisturizer rich mask is designed to treat curls and coils, the pro way. It intensively hydrates and pre-detangles curls and coils for an even and tamed result with a luxurious feel.",
+    "keyIngredients": [
+      "Plant-Based Glycerin",
+      "Urea H Hydration Complex",
+      "Hibiscus Seed Extract"
+    ],
+    "howToUse": "Work through shampooed, towel-dried lengths and ends, leave on for 3–5 minutes (or 10–15 minutes with steam for creambaths), and rinse thoroughly.",
+    "variants": [
+      {
+        "label": "250 ml",
+        "price": 1440,
+        "mrp": 1600
+      }
+    ]
+  },
+  {
+    "id": "bf-1266",
+    "slug": "l-oreal-professionnel-vitamino-color-spectrum-mask-for-all-colored-hair-500ml",
+    "category": "hair",
+    "subCategory": "Masks & Treatments",
+    "brand": "L'Oréal Professionnel",
+    "name": "Vitamino Color Spectrum Mask For All Colored Hair (500 ml)",
+    "subtitle": "500 ml · L’Oréal Professionnel Care",
+    "price": 2250,
+    "mrp": 2500,
+    "tag": "Salon Pro",
+    "rating": 4.7,
+    "reviewCount": 42,
+    "inStock": true,
+    "visualForm": "jar",
+    "surfaceTone": "#F4F5F7",
+    "accentTone": "#2C3E50",
+    "imageUrl": "https://media.beautiful.in/media/catalog/product/cache/7c9a3bac3226bb16a4e00479967ed6c2/0/6/065189_ac1a2-500_500.jpg",
+    "galleryImages": [
+      "https://media.beautiful.in/media/catalog/product/cache/7c9a3bac3226bb16a4e00479967ed6c2/0/6/065189_ac1a2-500_500.jpg",
+      "https://media.beautiful.in/media/catalog/product/cache/7c9a3bac3226bb16a4e00479967ed6c2/0/6/065189-3_e99f2-500_500.jpg",
+      "https://media.beautiful.in/media/catalog/product/cache/7c9a3bac3226bb16a4e00479967ed6c2/0/6/065189-1_3e0d0-500_500.jpg"
+    ],
+    "description": "L'Oréal Professionnel Vitamino Color Spectrum Mask for all colored hair is a moisturizing mask with Ferulic acid + Citric acid for colored hair that moisturizes hair fiber and locks in day 1 color vibrancy up to 100 days. The result on all 5 color dimensions and leaves hair stronger and smoother.",
+    "keyIngredients": [
+      "Resveratrol Polyphenols",
+      "Panthenol",
+      "UV Colour-Shield Filter"
+    ],
+    "howToUse": "Work through shampooed, towel-dried lengths and ends, leave on for 3–5 minutes (or 10–15 minutes with steam for creambaths), and rinse thoroughly.",
+    "variants": [
+      {
+        "label": "500 ml",
+        "price": 2250,
+        "mrp": 2500
+      }
+    ]
+  },
+  {
+    "id": "bf-1267",
+    "slug": "l-oreal-professionnel-vitamino-color-spectrum-mask-for-all-colored-hair-250ml",
+    "category": "hair",
+    "subCategory": "Masks & Treatments",
+    "brand": "L'Oréal Professionnel",
+    "name": "Vitamino Color Spectrum Mask For All Colored Hair (250 ml)",
+    "subtitle": "250 ml · L’Oréal Professionnel Care",
+    "price": 1440,
+    "mrp": 1600,
+    "tag": "Salon Pro",
+    "rating": 4.7,
+    "reviewCount": 42,
+    "inStock": true,
+    "visualForm": "jar",
+    "surfaceTone": "#F4F5F7",
+    "accentTone": "#2C3E50",
+    "imageUrl": "https://media.beautiful.in/media/catalog/product/cache/7c9a3bac3226bb16a4e00479967ed6c2/6/1/61oxgxqlkdl._sl1500_.jpg",
+    "galleryImages": [
+      "https://media.beautiful.in/media/catalog/product/cache/7c9a3bac3226bb16a4e00479967ed6c2/6/1/61oxgxqlkdl._sl1500_.jpg",
+      "https://media.beautiful.in/media/catalog/product/cache/7c9a3bac3226bb16a4e00479967ed6c2/6/1/61projqlvhl._sl1500_.jpg",
+      "https://media.beautiful.in/media/catalog/product/cache/7c9a3bac3226bb16a4e00479967ed6c2/6/1/61qbyyvltol._sl1500_.jpg",
+      "https://media.beautiful.in/media/catalog/product/cache/7c9a3bac3226bb16a4e00479967ed6c2/6/1/61rlqrsayxl._sl1500_.jpg",
+      "https://media.beautiful.in/media/catalog/product/cache/7c9a3bac3226bb16a4e00479967ed6c2/5/1/515y4e0xnxl._sl1500_.jpg",
+      "https://media.beautiful.in/media/catalog/product/cache/7c9a3bac3226bb16a4e00479967ed6c2/7/1/711tbl5jzyl._sl1500_.jpg",
+      "https://media.beautiful.in/media/catalog/product/cache/7c9a3bac3226bb16a4e00479967ed6c2/7/1/712bxmbxrvl._sl1500_.jpg"
+    ],
+    "description": "L'Oréal Professionnel Vitamino Color Spectrum Mask for all colored hair is a moisturizing mask with Ferulic acid + Citric acid for colored hair that moisturizes hair fiber and locks in day 1 color vibrancy up to 100 days. The result on all 5 color dimensions and leaves hair stronger and smoother.",
+    "keyIngredients": [
+      "Resveratrol Polyphenols",
+      "Panthenol",
+      "UV Colour-Shield Filter"
+    ],
+    "howToUse": "Work through shampooed, towel-dried lengths and ends, leave on for 3–5 minutes (or 10–15 minutes with steam for creambaths), and rinse thoroughly.",
+    "variants": [
+      {
+        "label": "250 ml",
+        "price": 1440,
+        "mrp": 1600
+      }
+    ]
+  },
+  {
+    "id": "bf-1268",
+    "slug": "l-oreal-professionnel-curl-expression-intense-moisturizing-cleansing-shampoo-300ml",
+    "category": "hair",
+    "subCategory": "Shampoo & Bond Care",
+    "brand": "L'Oréal Professionnel",
+    "name": "Curl Expression Intense Moisturizing Cleansing Shampoo (300 ml)",
+    "subtitle": "300 ml · L’Oréal Professionnel Care",
+    "price": 1341,
+    "mrp": 1490,
+    "tag": "Salon Pro",
+    "rating": 4.7,
+    "reviewCount": 42,
+    "inStock": true,
+    "visualForm": "shampoo",
+    "surfaceTone": "#F4F5F7",
+    "accentTone": "#2C3E50",
+    "imageUrl": "https://media.beautiful.in/media/catalog/product/cache/7c9a3bac3226bb16a4e00479967ed6c2/1/-/1-slider.jpg",
+    "galleryImages": [
+      "https://media.beautiful.in/media/catalog/product/cache/7c9a3bac3226bb16a4e00479967ed6c2/1/-/1-slider.jpg",
+      "https://media.beautiful.in/media/catalog/product/cache/7c9a3bac3226bb16a4e00479967ed6c2/2/-/2-slider.jpg",
+      "https://media.beautiful.in/media/catalog/product/cache/7c9a3bac3226bb16a4e00479967ed6c2/3/-/3-slider.jpg",
+      "https://media.beautiful.in/media/catalog/product/cache/7c9a3bac3226bb16a4e00479967ed6c2/5/-/5-slider.jpg",
+      "https://media.beautiful.in/media/catalog/product/cache/7c9a3bac3226bb16a4e00479967ed6c2/8/-/8-slider.jpg"
+    ],
+    "description": "Curl Expression intense moisturizing cleansing cream shampoo is designed to cleanse curls and coils, the pro way. It gently cleanses hair while providing intense and long lasting hydration. Curls and coils look healthy and are easy to detangle, ready for mask application.",
+    "keyIngredients": [
+      "Plant-Based Glycerin",
+      "Urea H Hydration Complex",
+      "Hibiscus Seed Extract"
+    ],
+    "howToUse": "Emulsify through wet scalp and hair, massage into a rich lather for 1 minute, and rinse cleanly with lukewarm water.",
+    "variants": [
+      {
+        "label": "300 ml",
+        "price": 1341,
+        "mrp": 1490
+      }
+    ]
+  },
+  {
+    "id": "bf-1269",
+    "slug": "l-oreal-vitamino-color-spectrum-shampoo-300ml",
+    "category": "hair",
+    "subCategory": "Shampoo & Bond Care",
+    "brand": "L'Oréal Professionnel",
+    "name": "Vitamino Color Spectrum Shampoo (300 ml)",
+    "subtitle": "300 ml · L’Oréal Professionnel Care",
+    "price": 1341,
+    "mrp": 1490,
+    "tag": "Salon Pro",
+    "rating": 4.7,
+    "reviewCount": 42,
+    "inStock": true,
+    "visualForm": "shampoo",
+    "surfaceTone": "#F4F5F7",
+    "accentTone": "#2C3E50",
+    "imageUrl": "https://media.beautiful.in/media/catalog/product/cache/7c9a3bac3226bb16a4e00479967ed6c2/a/a/aa03436loraa00000114_12.avif",
+    "galleryImages": [
+      "https://media.beautiful.in/media/catalog/product/cache/7c9a3bac3226bb16a4e00479967ed6c2/a/a/aa03436loraa00000114_12.avif",
+      "https://media.beautiful.in/media/catalog/product/cache/7c9a3bac3226bb16a4e00479967ed6c2/a/a/aa03436loraa00000114_2.avif",
+      "https://media.beautiful.in/media/catalog/product/cache/7c9a3bac3226bb16a4e00479967ed6c2/a/a/aa03436loraa00000114_3.avif",
+      "https://media.beautiful.in/media/catalog/product/cache/7c9a3bac3226bb16a4e00479967ed6c2/a/a/aa03436loraa00000114_4.avif",
+      "https://media.beautiful.in/media/catalog/product/cache/7c9a3bac3226bb16a4e00479967ed6c2/a/a/aa03436loraa00000114_6.avif",
+      "https://media.beautiful.in/media/catalog/product/cache/7c9a3bac3226bb16a4e00479967ed6c2/a/a/aa03436loraa00000114_7.avif",
+      "https://media.beautiful.in/media/catalog/product/cache/7c9a3bac3226bb16a4e00479967ed6c2/a/a/aa03436loraa00000114_10.avif"
+    ],
+    "description": "An ultra caring shampoo for colored hair that cleanses fiber gently & thoroughly. System helps to lock in your day 1 color vibrancy up to 100 days . The result on all 5 color dimensions : ultra high glass shine, rich and vibrant colors. Hair is cleansed, instantly nourished & stronger.",
+    "keyIngredients": [
+      "Resveratrol Polyphenols",
+      "Panthenol",
+      "UV Colour-Shield Filter"
+    ],
+    "howToUse": "Emulsify through wet scalp and hair, massage into a rich lather for 1 minute, and rinse cleanly with lukewarm water.",
+    "variants": [
+      {
+        "label": "300 ml",
+        "price": 1341,
+        "mrp": 1490
+      }
+    ]
+  },
+  {
+    "id": "bf-1270",
+    "slug": "l-oreal-professionnel-absolut-repair-molecular-concentrated-repairing-pre-treatment-190-ml",
+    "category": "hair",
+    "subCategory": "Shampoo & Bond Care",
+    "brand": "L'Oréal Professionnel",
+    "name": "Absolut Repair Molecular Concentrated Repairing Pre-treatment (190 ml)",
+    "subtitle": "190 ml · L’Oréal Professionnel Care",
+    "price": 1900,
+    "mrp": 2000,
+    "tag": "Salon Pro",
+    "rating": 4.7,
+    "reviewCount": 42,
+    "inStock": true,
+    "visualForm": "serum",
+    "surfaceTone": "#F4F5F7",
+    "accentTone": "#2C3E50",
+    "imageUrl": "https://media.beautiful.in/media/catalog/product/cache/7c9a3bac3226bb16a4e00479967ed6c2/3/4/3474637153618_en_01.jpg",
+    "galleryImages": [
+      "https://media.beautiful.in/media/catalog/product/cache/7c9a3bac3226bb16a4e00479967ed6c2/3/4/3474637153618_en_01.jpg",
+      "https://media.beautiful.in/media/catalog/product/cache/7c9a3bac3226bb16a4e00479967ed6c2/3/4/3474637153618_en_04.jpg",
+      "https://media.beautiful.in/media/catalog/product/cache/7c9a3bac3226bb16a4e00479967ed6c2/3/4/3474637153618_en_02.jpg",
+      "https://media.beautiful.in/media/catalog/product/cache/7c9a3bac3226bb16a4e00479967ed6c2/3/4/3474637153618_en_03.jpg"
+    ],
+    "description": "SCIENTIFIC DISCOVERY - MOLECULAR REPAIR] When hair is damaged, its molecular structure, composed of peptides, is compromised. Hair breaks, becomes elastic, with no movement. But most peptides are too big to be reinjected into the fibre, making damage almost irreversible.",
+    "keyIngredients": [
+      "2% Peptides Bonder",
+      "5 Amino Acids Complex",
+      "Macromolecular Fibre Repair"
+    ],
+    "howToUse": "Spray through damp hair section by section before shampooing, massage gently without rinsing, then follow with Molecular cleanser.",
+    "variants": [
+      {
+        "label": "190 ml",
+        "price": 1900,
+        "mrp": 2000
+      }
+    ]
+  },
+  {
+    "id": "bf-1271",
+    "slug": "l-oreal-professionnel-absolut-repair-molecular-masque-500-ml",
+    "category": "hair",
+    "subCategory": "Masks & Treatments",
+    "brand": "L'Oréal Professionnel",
+    "name": "Absolut Repair Molecular Hair Masque (500 ml)",
+    "subtitle": "500 ml · L’Oréal Professionnel Care",
+    "price": 2457,
+    "mrp": 2600,
+    "tag": "Salon Pro",
+    "rating": 4.7,
+    "reviewCount": 42,
+    "inStock": true,
+    "visualForm": "jar",
+    "surfaceTone": "#F4F5F7",
+    "accentTone": "#2C3E50",
+    "imageUrl": "https://media.beautiful.in/media/catalog/product/cache/7c9a3bac3226bb16a4e00479967ed6c2/s/h/shop-cb-04961-02-absolut-repair-molecular-mask---500ml--1.jpg",
+    "description": "Absolut Repair Molecular Mask from L'Oréal Professionnel is an innovative mask developed to rebuild and repair damaged hair at a molecular level. Its advanced formula penetrates deeply into the hair cortex, restoring structural damage and returning hair to its natural strength and elasticity.",
+    "keyIngredients": [
+      "2% Peptides Bonder",
+      "5 Amino Acids Complex",
+      "Macromolecular Fibre Repair"
+    ],
+    "howToUse": "Work through shampooed, towel-dried lengths and ends, leave on for 3–5 minutes (or 10–15 minutes with steam for creambaths), and rinse thoroughly.",
+    "variants": [
+      {
+        "label": "500 ml",
+        "price": 2457,
+        "mrp": 2600
+      }
+    ]
+  },
+  {
+    "id": "bf-1272",
+    "slug": "l-oreal-professionnel-absolut-repair-molecular-deep-repairing-hair-rinse-off-serum-for-damaged-hair",
+    "category": "hair",
+    "subCategory": "Masks & Treatments",
+    "brand": "L'Oréal Professionnel",
+    "name": "Absolut Repair Molecular Deep Repairing Hair Rinse-off Serum for Damaged Hair",
+    "subtitle": "250 ml · L’Oréal Professionnel Care",
+    "price": 1386,
+    "mrp": 1650,
+    "tag": "Salon Pro",
+    "rating": 4.7,
+    "reviewCount": 42,
+    "inStock": true,
+    "visualForm": "serum",
+    "surfaceTone": "#F4F5F7",
+    "accentTone": "#2C3E50",
+    "imageUrl": "https://media.beautiful.in/media/catalog/product/cache/7c9a3bac3226bb16a4e00479967ed6c2/5/1/51veqlug50l.jpg",
+    "galleryImages": [
+      "https://media.beautiful.in/media/catalog/product/cache/7c9a3bac3226bb16a4e00479967ed6c2/5/1/51veqlug50l.jpg",
+      "https://media.beautiful.in/media/catalog/product/cache/7c9a3bac3226bb16a4e00479967ed6c2/5/1/51hrg2nxttl.jpg",
+      "https://media.beautiful.in/media/catalog/product/cache/7c9a3bac3226bb16a4e00479967ed6c2/4/1/41lnmlkzkhl.jpg",
+      "https://media.beautiful.in/media/catalog/product/cache/7c9a3bac3226bb16a4e00479967ed6c2/4/1/41hlozy6cyl.jpg",
+      "https://media.beautiful.in/media/catalog/product/cache/7c9a3bac3226bb16a4e00479967ed6c2/6/1/61iwhhvddhl.jpg",
+      "https://media.beautiful.in/media/catalog/product/cache/7c9a3bac3226bb16a4e00479967ed6c2/6/1/61ava5tqq6l.jpg",
+      "https://media.beautiful.in/media/catalog/product/cache/7c9a3bac3226bb16a4e00479967ed6c2/6/1/61xgddbx_jl.jpg",
+      "https://media.beautiful.in/media/catalog/product/cache/7c9a3bac3226bb16a4e00479967ed6c2/6/1/61s8uhlewal.jpg",
+      "https://media.beautiful.in/media/catalog/product/cache/7c9a3bac3226bb16a4e00479967ed6c2/8/1/81qioinetfl.jpg"
+    ],
+    "description": "Features: Very damaged hair Repair up to 2 years of damage, in one use and get +86% smoothness. *Instrumental test on the fiber macromolecular structure after application of Absolut Repair Molecular shampoo, rinse-off serum & leave-in mask.",
+    "keyIngredients": [
+      "2% Peptides Bonder",
+      "5 Amino Acids Complex",
+      "Macromolecular Fibre Repair"
+    ],
+    "howToUse": "Divide wet shampooed hair into 2 sections, distribute 2–3 pumps per section through lengths for 1–2 minutes, then rinse thoroughly.",
+    "variants": [
+      {
+        "label": "250 ml",
+        "price": 1386,
+        "mrp": 1650
+      }
+    ]
+  },
+  {
+    "id": "bf-1273",
+    "slug": "loreal-professionnel-xtenso-care-serum-50-ml",
+    "category": "hair",
+    "subCategory": "Styling",
+    "brand": "L'Oréal Professionnel",
+    "name": "XTenso Care Serum (50 ml)",
+    "subtitle": "50 ml · L’Oréal Professionnel Care",
+    "price": 709,
+    "mrp": 795,
+    "tag": "Salon Pro",
+    "rating": 4.7,
+    "reviewCount": 42,
+    "inStock": true,
+    "visualForm": "serum",
+    "surfaceTone": "#F4F5F7",
+    "accentTone": "#2C3E50",
+    "imageUrl": "https://media.beautiful.in/media/catalog/product/cache/7c9a3bac3226bb16a4e00479967ed6c2/l/o/lor_pro-xtenso-serum.png",
+    "description": "With anti-breakage and anti-dryness action, this nutri-reconstructor serum nourishes straightened hair, respecting the fiber integrity. The Prokeratin-Incell fusion recharges depleted moisture levels and controls volume.",
+    "keyIngredients": [
+      "Pro-Keratin + Incell",
+      "Asta-Care Antioxidant Complex",
+      "Nutri-Smoothing Lipids"
+    ],
+    "howToUse": "Warm 1–2 pumps between palms and smooth evenly through damp or dry mid-lengths and ends to boost shine and tame frizz.",
+    "variants": [
+      {
+        "label": "50 ml",
+        "price": 709,
+        "mrp": 795
+      }
+    ]
+  },
+  {
+    "id": "bf-1274",
+    "slug": "loreal-professionnel-serie-expert-resveratrol-vitamino-color-mask-490gm",
+    "category": "hair",
+    "subCategory": "Masks & Treatments",
+    "brand": "L'Oréal Professionnel",
+    "name": "Serie Expert Resveratrol Vitamino Color Mask ( g)",
+    "subtitle": "490 g · L’Oréal Professionnel Care",
+    "price": 1559,
+    "mrp": 1650,
+    "tag": "Salon Pro",
+    "rating": 4.7,
+    "reviewCount": 42,
+    "inStock": true,
+    "visualForm": "jar",
+    "surfaceTone": "#F4F5F7",
+    "accentTone": "#2C3E50",
+    "imageUrl": "https://media.beautiful.in/media/catalog/product/cache/7c9a3bac3226bb16a4e00479967ed6c2/l/_/l_orealprofessionnelserieexpertresveratrolvitaminocolormask_490gm.jpg",
+    "galleryImages": [
+      "https://media.beautiful.in/media/catalog/product/cache/7c9a3bac3226bb16a4e00479967ed6c2/l/_/l_orealprofessionnelserieexpertresveratrolvitaminocolormask_490gm.jpg",
+      "https://media.beautiful.in/media/catalog/product/cache/7c9a3bac3226bb16a4e00479967ed6c2/0/5/05a0e6e8901526401611_aa3.jpg",
+      "https://media.beautiful.in/media/catalog/product/cache/7c9a3bac3226bb16a4e00479967ed6c2/0/5/05a0e6e8901526401611_aa4.jpg",
+      "https://media.beautiful.in/media/catalog/product/cache/7c9a3bac3226bb16a4e00479967ed6c2/0/5/05a0e6e8901526401611_aa5.jpg"
+    ],
+    "description": "L’Oreal Professionnel Resveratrol vitamino color mask is specially created to protect coloured hair or chemically treated hair. The masque protects hair against daily exposure to the sun’s harmful rays and pollution.",
+    "keyIngredients": [
+      "Resveratrol Polyphenols",
+      "Panthenol",
+      "UV Colour-Shield Filter"
+    ],
+    "howToUse": "Work through shampooed, towel-dried lengths and ends, leave on for 3–5 minutes (or 10–15 minutes with steam for creambaths), and rinse thoroughly.",
+    "variants": [
+      {
+        "label": "490 g",
+        "price": 1559,
+        "mrp": 1650
+      }
+    ]
+  },
+  {
+    "id": "bf-1275",
+    "slug": "loreal-paris-professionnel-xtenso-oleoshape-oil-trio-smoothing-cream-extra-resistant-hair-400ml",
+    "category": "hair",
+    "subCategory": "Colour & Beard",
+    "brand": "L'Oréal Professionnel",
+    "name": "Xtenso Oleoshape Oil Trio Smoothing Cream Extra Resistant Hair (400 ml)",
+    "subtitle": "400 ml · Professional Salon Formula",
+    "price": 1520,
+    "mrp": 1600,
+    "tag": "Salon Pro",
+    "rating": 4.7,
+    "reviewCount": 42,
+    "inStock": true,
+    "visualForm": "serum",
+    "surfaceTone": "#F5F2EE",
+    "accentTone": "#7C4D3A",
+    "imageUrl": "https://media.beautiful.in/media/catalog/product/cache/7c9a3bac3226bb16a4e00479967ed6c2/i/m/image_349db402-5f29-47ad-a0de-f43caf8dc2a9.jpg",
+    "description": "For: Permed Hair, Damaged Hair, Colored Hair, Chemically Treated Hair For Men & Women Type: Smooth hair, straight hair, long, thick, shine, Rebounding.",
+    "keyIngredients": [
+      "Pro-Keratin + Incell",
+      "Asta-Care Antioxidant Complex",
+      "Nutri-Smoothing Lipids"
+    ],
+    "howToUse": "Follow professional strand-test diagnostic steps carefully; process on sectioned hair, neutralize completely, and rinse thoroughly.",
+    "variants": [
+      {
+        "label": "400 ml",
+        "price": 1520,
+        "mrp": 1600
+      }
+    ]
+  },
+  {
+    "id": "bf-1276",
+    "slug": "loreal-paris-professional-dia-activateur-9-vol-2-7-developer-1000ml",
+    "category": "hair",
+    "subCategory": "Colour & Beard",
+    "brand": "L'Oréal Professionnel",
+    "name": "Dia Activateur 9 Vol. 2.7% Developer (1000 ml)",
+    "subtitle": "1000 ml · Professional Salon Formula",
+    "price": 756,
+    "mrp": 800,
+    "tag": "Salon Pro",
+    "rating": 4.7,
+    "reviewCount": 42,
+    "inStock": true,
+    "visualForm": "shampoo",
+    "surfaceTone": "#F5F2EE",
+    "accentTone": "#7C4D3A",
+    "imageUrl": "https://media.beautiful.in/media/catalog/product/cache/7c9a3bac3226bb16a4e00479967ed6c2/l/o/loreal-professionnel-dia-activateur-9-vol.-2.7-developer-1000ml.jpg",
+    "galleryImages": [
+      "https://media.beautiful.in/media/catalog/product/cache/7c9a3bac3226bb16a4e00479967ed6c2/l/o/loreal-professionnel-dia-activateur-9-vol.-2.7-developer-1000ml.jpg",
+      "https://media.beautiful.in/media/catalog/product/cache/7c9a3bac3226bb16a4e00479967ed6c2/d/i/dia_activator_100_ml_2686105c-3721-4dd8-9479-9574082525bf.png",
+      "https://media.beautiful.in/media/catalog/product/cache/7c9a3bac3226bb16a4e00479967ed6c2/l/o/loreal-professionnel-dia-activateur-9-vol.-2.7-developer-1000mln.jpg"
+    ],
+    "description": "Loreal Professional Dia Developer 9 Volume 2.7% is great for colour-treated hair. Sensitized hair. For more luminous colour;. For corrective colour/pre-colouration. For permed, smoothed, or straightened hair. For refreshing and toning highlights.",
+    "keyIngredients": [
+      "Buffered Peroxide Matrix",
+      "Protective Oil Emulsion",
+      "Precision Lift Builders"
+    ],
+    "howToUse": "Mix strictly in a non-metallic bowl per recommended colour ratio until creamy, apply evenly to dry hair, develop, emulsify, and rinse clean.",
+    "variants": [
+      {
+        "label": "1000 ml",
+        "price": 756,
+        "mrp": 800
+      }
+    ]
+  },
+  {
+    "id": "bf-1277",
+    "slug": "loreal-paris-xtenso-oil-trio-extra-resistant-hair-straightening-cream-125-ml",
+    "category": "hair",
+    "subCategory": "Colour & Beard",
+    "brand": "L'Oréal Professionnel",
+    "name": "Xtenso Hair Straightening Cream & Neutralizer Combo 125 ml + 125 ml",
+    "subtitle": "125 ml + 125 ml · Professional Salon Formula",
+    "price": 677,
+    "mrp": 715,
+    "tag": "Salon Pro",
+    "rating": 4.7,
+    "reviewCount": 42,
+    "inStock": true,
+    "visualForm": "shampoo",
+    "surfaceTone": "#F5F2EE",
+    "accentTone": "#7C4D3A",
+    "imageUrl": "https://media.beautiful.in/media/catalog/product/cache/7c9a3bac3226bb16a4e00479967ed6c2/l/o/loralxtensooleoshaperefillpouches-1790867911611.webp",
+    "description": "Description It has been packed under hygienic conditions, making it highly beneficial for you. Please read the instructions on the package before L‚Oreal Professionel reinvents the in-salon permanent straightening experience with the all new X-Tenso Oleoshape.",
+    "keyIngredients": [
+      "Pro-Keratin + Incell",
+      "Asta-Care Antioxidant Complex",
+      "Nutri-Smoothing Lipids"
+    ],
+    "howToUse": "Follow professional strand-test diagnostic steps carefully; process on sectioned hair, neutralize completely, and rinse thoroughly.",
+    "variants": [
+      {
+        "label": "125 ml + 125 ml",
+        "price": 677,
+        "mrp": 715
+      }
+    ]
+  },
+  {
+    "id": "bf-1278",
+    "slug": "loreal-professional-xtenso-smoothing-resistant-hair-straightener-125ml",
+    "category": "hair",
+    "subCategory": "Colour & Beard",
+    "brand": "L'Oréal Professionnel",
+    "name": "Xtenso Smoothing Resistant Hair Straightener (125 ml)",
+    "subtitle": "125 ml · Professional Salon Formula",
+    "price": 677,
+    "mrp": 715,
+    "tag": "Salon Pro",
+    "rating": 4.7,
+    "reviewCount": 42,
+    "inStock": true,
+    "visualForm": "shampoo",
+    "surfaceTone": "#F5F2EE",
+    "accentTone": "#7C4D3A",
+    "imageUrl": "https://media.beautiful.in/media/catalog/product/cache/7c9a3bac3226bb16a4e00479967ed6c2/6/9/6923700907278.jpg",
+    "description": "Description Professionel reinvents the in-salon permanent straightening experience with the all new X-Tenso Oleoshape. A breakthrough formulation, the services provide intense care as it transforms & straightens even the most resistant hair.",
+    "keyIngredients": [
+      "Pro-Keratin + Incell",
+      "Asta-Care Antioxidant Complex",
+      "Nutri-Smoothing Lipids"
+    ],
+    "howToUse": "Follow professional strand-test diagnostic steps carefully; process on sectioned hair, neutralize completely, and rinse thoroughly.",
+    "variants": [
+      {
+        "label": "125 ml",
+        "price": 677,
+        "mrp": 715
+      }
+    ]
+  },
+  {
+    "id": "bf-1279",
+    "slug": "loreal-professionnel-density-advanced-scalp-advanced-for-thinning-hair-1500ml",
+    "category": "hair",
+    "subCategory": "Shampoo & Bond Care",
+    "brand": "L'Oréal Professionnel",
+    "name": "Density Advanced Scalp Advanced For Thinning Hair (1500 ml)",
+    "subtitle": "1500 ml · L’Oréal Professionnel Care",
+    "price": 2850,
+    "mrp": 3000,
+    "tag": "Salon Pro",
+    "rating": 4.7,
+    "reviewCount": 42,
+    "inStock": true,
+    "visualForm": "shampoo",
+    "surfaceTone": "#F4F5F7",
+    "accentTone": "#2C3E50",
+    "imageUrl": "https://media.beautiful.in/media/catalog/product/cache/7c9a3bac3226bb16a4e00479967ed6c2/o/l/old-2023-10-22t172446.155.png",
+    "description": "Targeted dermo-purifying scalp care developed with salon professionals to rebalance sebum, soothe sensitivity, and support fuller-looking hair.",
+    "keyIngredients": [
+      "4% AHA / BHA Purifier",
+      "Niacinamide",
+      "Piroctone Olamine / Kaolin Clay"
+    ],
+    "howToUse": "Emulsify through wet scalp and hair, massage into a rich lather for 1 minute, and rinse cleanly with lukewarm water.",
+    "variants": [
+      {
+        "label": "1500 ml",
+        "price": 2850,
+        "mrp": 3000
+      }
+    ]
+  },
+  {
+    "id": "bf-1280",
+    "slug": "l-oreal-professionnel-dia-color-4-brown",
+    "category": "hair",
+    "subCategory": "Colour & Beard",
+    "brand": "L'Oréal Professionnel",
+    "name": "Dia Color - 4 Brown",
+    "subtitle": "50 ml Tube · Professional Salon Formula",
+    "price": 452,
+    "mrp": 475,
+    "tag": "Salon Pro",
+    "rating": 4.7,
+    "reviewCount": 42,
+    "inStock": true,
+    "visualForm": "shampoo",
+    "surfaceTone": "#F5F2EE",
+    "accentTone": "#7C4D3A",
+    "imageUrl": "https://media.beautiful.in/media/catalog/product/cache/7c9a3bac3226bb16a4e00479967ed6c2/d/i/dia-hair-color-1_1.jpg",
+    "galleryImages": [
+      "https://media.beautiful.in/media/catalog/product/cache/7c9a3bac3226bb16a4e00479967ed6c2/d/i/dia-hair-color-1_1.jpg",
+      "https://media.beautiful.in/media/catalog/product/cache/7c9a3bac3226bb16a4e00479967ed6c2/3/4/3474637206871_en_01.jpg",
+      "https://media.beautiful.in/media/catalog/product/cache/7c9a3bac3226bb16a4e00479967ed6c2/d/i/diacolor_en_02_1.jpg",
+      "https://media.beautiful.in/media/catalog/product/cache/7c9a3bac3226bb16a4e00479967ed6c2/d/i/diacolor_en_12_3.jpg",
+      "https://media.beautiful.in/media/catalog/product/cache/7c9a3bac3226bb16a4e00479967ed6c2/d/i/diacolor_en_09_2.jpg",
+      "https://media.beautiful.in/media/catalog/product/cache/7c9a3bac3226bb16a4e00479967ed6c2/d/i/diacolor_en_11_3.jpg",
+      "https://media.beautiful.in/media/catalog/product/cache/7c9a3bac3226bb16a4e00479967ed6c2/d/i/diacolor_en_10_1.jpg"
+    ],
+    "description": "WHAT IT IS: Dia color is an alkaline demi-permanent gloss colour with no ammonia. The portfolio includes 100% true-to-tone natural reflects. Formulated with up to 91% natural origin ingredients, and up to 70% grey coverage. It provides 3x more shine and enhances hair vibrancy.",
+    "keyIngredients": [
+      "Ammonia-Free Alkaline System",
+      "Shea Butter",
+      "Melanin-Inspired Shine Actives"
+    ],
+    "howToUse": "Mix the colour tube 1:1 or 1:1.5 with the compatible L’Oréal Professionnel developer, apply from roots to lengths, process for 20–35 minutes, and rinse thoroughly.",
+    "variants": [
+      {
+        "label": "50 ml Tube",
+        "price": 452,
+        "mrp": 475
+      }
+    ]
+  },
+  {
+    "id": "bf-1281",
+    "slug": "l-oreal-professionnel-dia-color-3-dark-brown",
+    "category": "hair",
+    "subCategory": "Colour & Beard",
+    "brand": "L'Oréal Professionnel",
+    "name": "Dia Color - 3 Dark Brown",
+    "subtitle": "50 ml Tube · Professional Salon Formula",
+    "price": 452,
+    "mrp": 475,
+    "tag": "Salon Pro",
+    "rating": 4.7,
+    "reviewCount": 42,
+    "inStock": true,
+    "visualForm": "shampoo",
+    "surfaceTone": "#F5F2EE",
+    "accentTone": "#7C4D3A",
+    "imageUrl": "https://media.beautiful.in/media/catalog/product/cache/7c9a3bac3226bb16a4e00479967ed6c2/d/i/dia-hair-color-1_ee18dd7c-3be1-453d-8d04-e333cd4a1256_1_.jpg",
+    "galleryImages": [
+      "https://media.beautiful.in/media/catalog/product/cache/7c9a3bac3226bb16a4e00479967ed6c2/d/i/dia-hair-color-1_ee18dd7c-3be1-453d-8d04-e333cd4a1256_1_.jpg",
+      "https://media.beautiful.in/media/catalog/product/cache/7c9a3bac3226bb16a4e00479967ed6c2/3/4/3474637206864_en_01.jpg",
+      "https://media.beautiful.in/media/catalog/product/cache/7c9a3bac3226bb16a4e00479967ed6c2/d/i/diacolor_en_12_2.jpg",
+      "https://media.beautiful.in/media/catalog/product/cache/7c9a3bac3226bb16a4e00479967ed6c2/d/i/diacolor_en_11_2.jpg",
+      "https://media.beautiful.in/media/catalog/product/cache/7c9a3bac3226bb16a4e00479967ed6c2/d/i/diacolor_en_09_1.jpg",
+      "https://media.beautiful.in/media/catalog/product/cache/7c9a3bac3226bb16a4e00479967ed6c2/d/i/diacolor_en_10.jpg"
+    ],
+    "description": "WHAT IT IS: Dia color is an alkaline demi-permanent gloss colour with no ammonia. The portfolio includes 100% true-to-tone natural reflects. Formulated with up to 91% natural origin ingredients, and up to 70% grey coverage. It provides 3x more shine and enhances hair vibrancy.",
+    "keyIngredients": [
+      "Ammonia-Free Alkaline System",
+      "Shea Butter",
+      "Melanin-Inspired Shine Actives"
+    ],
+    "howToUse": "Mix the colour tube 1:1 or 1:1.5 with the compatible L’Oréal Professionnel developer, apply from roots to lengths, process for 20–35 minutes, and rinse thoroughly.",
+    "variants": [
+      {
+        "label": "50 ml Tube",
+        "price": 452,
+        "mrp": 475
+      }
+    ]
+  },
+  {
+    "id": "bf-1282",
+    "slug": "l-oreal-professionnel-dia-color-1-black",
+    "category": "hair",
+    "subCategory": "Colour & Beard",
+    "brand": "L'Oréal Professionnel",
+    "name": "Dia Color - 1 Black",
+    "subtitle": "50 ml Tube · Professional Salon Formula",
+    "price": 452,
+    "mrp": 475,
+    "tag": "Salon Pro",
+    "rating": 4.7,
+    "reviewCount": 42,
+    "inStock": true,
+    "visualForm": "shampoo",
+    "surfaceTone": "#F5F2EE",
+    "accentTone": "#7C4D3A",
+    "imageUrl": "https://media.beautiful.in/media/catalog/product/cache/7c9a3bac3226bb16a4e00479967ed6c2/l/o/loreal-professionnel-dia-richesse-ammonia-free-colour-1-natural-black-50ml.jpg",
+    "galleryImages": [
+      "https://media.beautiful.in/media/catalog/product/cache/7c9a3bac3226bb16a4e00479967ed6c2/l/o/loreal-professionnel-dia-richesse-ammonia-free-colour-1-natural-black-50ml.jpg",
+      "https://media.beautiful.in/media/catalog/product/cache/7c9a3bac3226bb16a4e00479967ed6c2/3/4/3474637208554_en_01.jpg",
+      "https://media.beautiful.in/media/catalog/product/cache/7c9a3bac3226bb16a4e00479967ed6c2/d/i/diacolor_en_12_1.jpg",
+      "https://media.beautiful.in/media/catalog/product/cache/7c9a3bac3226bb16a4e00479967ed6c2/d/i/diacolor_en_11_1.jpg",
+      "https://media.beautiful.in/media/catalog/product/cache/7c9a3bac3226bb16a4e00479967ed6c2/d/i/diacolor_en_09.jpg"
+    ],
+    "description": "WHAT IT IS: Dia color is an alkaline demi-permanent gloss colour with no ammonia. The portfolio includes 100% true-to-tone natural reflects. Formulated with up to 91% natural origin ingredients, and up to 70% grey coverage. It provides 3x more shine and enhances hair vibrancy.",
+    "keyIngredients": [
+      "Ammonia-Free Alkaline System",
+      "Shea Butter",
+      "Melanin-Inspired Shine Actives"
+    ],
+    "howToUse": "Mix the colour tube 1:1 or 1:1.5 with the compatible L’Oréal Professionnel developer, apply from roots to lengths, process for 20–35 minutes, and rinse thoroughly.",
+    "variants": [
+      {
+        "label": "50 ml Tube",
+        "price": 452,
+        "mrp": 475
+      }
+    ]
+  },
+  {
+    "id": "bf-1283",
+    "slug": "l-oreal-professionnel-dia-color-6-dark-blonde",
+    "category": "hair",
+    "subCategory": "Colour & Beard",
+    "brand": "L'Oréal Professionnel",
+    "name": "Dia Color - 6 Dark Blonde",
+    "subtitle": "50 ml Tube · Professional Salon Formula",
+    "price": 452,
+    "mrp": 475,
+    "tag": "Salon Pro",
+    "rating": 4.7,
+    "reviewCount": 42,
+    "inStock": true,
+    "visualForm": "shampoo",
+    "surfaceTone": "#F5F2EE",
+    "accentTone": "#7C4D3A",
+    "imageUrl": "https://media.beautiful.in/media/catalog/product/cache/7c9a3bac3226bb16a4e00479967ed6c2/d/i/dia-hair-color-1.jpg",
+    "galleryImages": [
+      "https://media.beautiful.in/media/catalog/product/cache/7c9a3bac3226bb16a4e00479967ed6c2/d/i/dia-hair-color-1.jpg",
+      "https://media.beautiful.in/media/catalog/product/cache/7c9a3bac3226bb16a4e00479967ed6c2/3/4/3474637206895_en_01.jpg",
+      "https://media.beautiful.in/media/catalog/product/cache/7c9a3bac3226bb16a4e00479967ed6c2/d/i/diacolor_en_02.jpg",
+      "https://media.beautiful.in/media/catalog/product/cache/7c9a3bac3226bb16a4e00479967ed6c2/d/i/diacolor_en_12.jpg",
+      "https://media.beautiful.in/media/catalog/product/cache/7c9a3bac3226bb16a4e00479967ed6c2/d/i/diacolor_en_11.jpg"
+    ],
+    "description": "WHAT IT IS: Dia color is an alkaline demi-permanent gloss colour with no ammonia. The portfolio includes 100% true-to-tone natural reflects. Formulated with up to 91% natural origin ingredients, and up to 70% grey coverage. It provides 3x more shine and enhances hair vibrancy.",
+    "keyIngredients": [
+      "Ammonia-Free Alkaline System",
+      "Shea Butter",
+      "Melanin-Inspired Shine Actives"
+    ],
+    "howToUse": "Mix the colour tube 1:1 or 1:1.5 with the compatible L’Oréal Professionnel developer, apply from roots to lengths, process for 20–35 minutes, and rinse thoroughly.",
+    "variants": [
+      {
+        "label": "50 ml Tube",
+        "price": 452,
+        "mrp": 475
+      }
+    ]
+  },
+  {
+    "id": "bf-1284",
+    "slug": "l-oreal-professionnel-smooth-hair-spa-creambath-490-g",
+    "category": "hair",
+    "subCategory": "Masks & Treatments",
+    "brand": "L'Oréal Professionnel",
+    "name": "Smooth Hair Spa Creambath (490 g)",
+    "subtitle": "490 g · L’Oréal Professionnel Care",
+    "price": 760,
+    "mrp": 800,
+    "tag": "Salon Pro",
+    "rating": 4.7,
+    "reviewCount": 42,
+    "inStock": true,
+    "visualForm": "jar",
+    "surfaceTone": "#F4F5F7",
+    "accentTone": "#2C3E50",
+    "imageUrl": "https://media.beautiful.in/media/catalog/product/cache/7c9a3bac3226bb16a4e00479967ed6c2/8/9/8901526609154-2.jpg",
+    "galleryImages": [
+      "https://media.beautiful.in/media/catalog/product/cache/7c9a3bac3226bb16a4e00479967ed6c2/8/9/8901526609154-2.jpg",
+      "https://media.beautiful.in/media/catalog/product/cache/7c9a3bac3226bb16a4e00479967ed6c2/8/9/8901526609154-1.jpg"
+    ],
+    "description": "FOR MANAGEABLE & NOURISHED HAIR Thick hair is undoubtedly a boon, but it can also lead to certain frustrating woes like tangles, coarseness, knots, frizz, and not to mention lackluster hair. However, smoothing for hair is now easy with the L'Oréal Professionnel Hair Spa smoothing creambath.",
+    "keyIngredients": [
+      "Water Lily Extract",
+      "Purified Tea Tree / Botanical Oils",
+      "Cationic Moisture Agents"
+    ],
+    "howToUse": "Work through shampooed, towel-dried lengths and ends, leave on for 3–5 minutes (or 10–15 minutes with steam for creambaths), and rinse thoroughly.",
+    "variants": [
+      {
+        "label": "490 g",
+        "price": 760,
+        "mrp": 800
+      }
+    ]
+  },
+  {
+    "id": "bf-1285",
+    "slug": "l-oreal-professionnel-anti-dandruff-hair-spa-concentrate-6x8-ml",
+    "category": "hair",
+    "subCategory": "Masks & Treatments",
+    "brand": "L'Oréal Professionnel",
+    "name": "Anti-Dandruff Hair Spa Concentrate (6x8 ml)",
+    "subtitle": "6x8 ml · L’Oréal Professionnel Care",
+    "price": 793,
+    "mrp": 840,
+    "tag": "Salon Pro",
+    "rating": 4.7,
+    "reviewCount": 42,
+    "inStock": true,
+    "visualForm": "serum",
+    "surfaceTone": "#F4F5F7",
+    "accentTone": "#2C3E50",
+    "imageUrl": "https://media.beautiful.in/media/catalog/product/cache/7c9a3bac3226bb16a4e00479967ed6c2/6/9/6941594516055-1.jpg",
+    "description": "The Pioneer in Professional In-salon Treatments PURIFYING ANTI-DANDRUFF CONCENTRATE FOR DRY & SENSITIVE SCALP Presenting L'Oréal Professionnel Hair Spa purifying concentrate – the mighty purifying partner for scalp suffering from dandruff and flakes.",
+    "keyIngredients": [
+      "Water Lily Extract",
+      "Purified Tea Tree / Botanical Oils",
+      "Cationic Moisture Agents"
+    ],
+    "howToUse": "Part towel-dried hair and apply evenly directly onto the scalp, massaging gently with fingertips without rinsing.",
+    "variants": [
+      {
+        "label": "6x8 ml",
+        "price": 793,
+        "mrp": 840
+      }
+    ]
+  },
+  {
+    "id": "bf-1286",
+    "slug": "l-oreal-professionnel-hydrate-hair-spa-concentrate-6x8-ml",
+    "category": "hair",
+    "subCategory": "Masks & Treatments",
+    "brand": "L'Oréal Professionnel",
+    "name": "Hydrate Hair Spa Concentrate (6x8 ml)",
+    "subtitle": "6x8 ml · L’Oréal Professionnel Care",
+    "price": 793,
+    "mrp": 840,
+    "tag": "Salon Pro",
+    "rating": 4.7,
+    "reviewCount": 42,
+    "inStock": true,
+    "visualForm": "serum",
+    "surfaceTone": "#F4F5F7",
+    "accentTone": "#2C3E50",
+    "imageUrl": "https://media.beautiful.in/media/catalog/product/cache/7c9a3bac3226bb16a4e00479967ed6c2/6/9/6941594516048-2.jpg",
+    "description": "L'Oréal Professionnel hydrating concentrate for dry and sensitive scalp is enriched with moisturizing agents like glycerin and purified water to enhance the hair and scalp hydration levels.",
+    "keyIngredients": [
+      "Water Lily Extract",
+      "Purified Tea Tree / Botanical Oils",
+      "Cationic Moisture Agents"
+    ],
+    "howToUse": "Part towel-dried hair and apply evenly directly onto the scalp, massaging gently with fingertips without rinsing.",
+    "variants": [
+      {
+        "label": "6x8 ml",
+        "price": 793,
+        "mrp": 840
+      }
+    ]
+  },
+  {
+    "id": "bf-1287",
+    "slug": "l-oreal-professionnel-nourish-hair-spa-creambath-490-g",
+    "category": "hair",
+    "subCategory": "Masks & Treatments",
+    "brand": "L'Oréal Professionnel",
+    "name": "Nourish Hair Spa Creambath (490 g)",
+    "subtitle": "490 g · L’Oréal Professionnel Care",
+    "price": 760,
+    "mrp": 800,
+    "tag": "Salon Pro",
+    "rating": 4.7,
+    "reviewCount": 42,
+    "inStock": true,
+    "visualForm": "jar",
+    "surfaceTone": "#F4F5F7",
+    "accentTone": "#2C3E50",
+    "imageUrl": "https://media.beautiful.in/media/catalog/product/cache/7c9a3bac3226bb16a4e00479967ed6c2/u/n/untitleddesign_8_1100x.jpg",
+    "galleryImages": [
+      "https://media.beautiful.in/media/catalog/product/cache/7c9a3bac3226bb16a4e00479967ed6c2/u/n/untitleddesign_8_1100x.jpg",
+      "https://media.beautiful.in/media/catalog/product/cache/7c9a3bac3226bb16a4e00479967ed6c2/n/o/nourishing-creambath-onstage_900x.jpg"
+    ],
+    "description": "L'Oreal Professionnel Hair Spa Deep Nourishing Creambath (490gm) Nourished, Rehydrated & Soft & shiny With Water lily to nourish the hair and reveal shine. Suitable for Dry hair Enriched with Water Lily and purified water, this deep nourishing creambath intensely nourishes your hair from inside and out.",
+    "keyIngredients": [
+      "Water Lily Extract",
+      "Purified Tea Tree / Botanical Oils",
+      "Cationic Moisture Agents"
+    ],
+    "howToUse": "Work through shampooed, towel-dried lengths and ends, leave on for 3–5 minutes (or 10–15 minutes with steam for creambaths), and rinse thoroughly.",
+    "variants": [
+      {
+        "label": "490 g",
+        "price": 760,
+        "mrp": 800
+      }
+    ]
+  },
+  {
+    "id": "bf-1288",
+    "slug": "l-oreal-professionnel-dx-hair-spa-creambath-490-g",
+    "category": "hair",
+    "subCategory": "Masks & Treatments",
+    "brand": "L'Oréal Professionnel",
+    "name": "DX Hair Spa Creambath (490 g)",
+    "subtitle": "490 g · L’Oréal Professionnel Care",
+    "price": 760,
+    "mrp": 800,
+    "tag": "Salon Pro",
+    "rating": 4.7,
+    "reviewCount": 42,
+    "inStock": true,
+    "visualForm": "jar",
+    "surfaceTone": "#F4F5F7",
+    "accentTone": "#2C3E50",
+    "imageUrl": "https://media.beautiful.in/media/catalog/product/cache/7c9a3bac3226bb16a4e00479967ed6c2/8/9/8901526609147.jpg",
+    "description": "The L'Oréal Professionnel Hair Spa DX Creambath is an ultimate protector for oily hair. Enriched with tea tree oil and purified water, this professional detoxifying creambath aims to intensely cleanse the scalp by removing scalp flakes and controlling scalp sweat.",
+    "keyIngredients": [
+      "Water Lily Extract",
+      "Purified Tea Tree / Botanical Oils",
+      "Cationic Moisture Agents"
+    ],
+    "howToUse": "Work through shampooed, towel-dried lengths and ends, leave on for 3–5 minutes (or 10–15 minutes with steam for creambaths), and rinse thoroughly.",
+    "variants": [
+      {
+        "label": "490 g",
+        "price": 760,
+        "mrp": 800
+      }
+    ]
+  },
+  {
+    "id": "bf-1289",
+    "slug": "l-oreal-professionnel-repair-hair-spa-creambath-490-g",
+    "category": "hair",
+    "subCategory": "Masks & Treatments",
+    "brand": "L'Oréal Professionnel",
+    "name": "Repair Hair Spa Creambath (490 g)",
+    "subtitle": "490 g · L’Oréal Professionnel Care",
+    "price": 750,
+    "mrp": 800,
+    "tag": "Salon Pro",
+    "rating": 4.7,
+    "reviewCount": 42,
+    "inStock": true,
+    "visualForm": "jar",
+    "surfaceTone": "#F4F5F7",
+    "accentTone": "#2C3E50",
+    "imageUrl": "https://media.beautiful.in/media/catalog/product/cache/7c9a3bac3226bb16a4e00479967ed6c2/p/a/packshot-image-repairing-creambath-2.jpg",
+    "description": "The Pioneer In Professional In-salon Treatments FOR SOFT, SMOOTH & SHINY HAIR Bleaching, chemical dyes, and using hot styling tools can damage the hair.",
+    "keyIngredients": [
+      "Water Lily Extract",
+      "Purified Tea Tree / Botanical Oils",
+      "Cationic Moisture Agents"
+    ],
+    "howToUse": "Work through shampooed, towel-dried lengths and ends, leave on for 3–5 minutes (or 10–15 minutes with steam for creambaths), and rinse thoroughly.",
+    "variants": [
+      {
+        "label": "490 g",
+        "price": 750,
+        "mrp": 800
+      }
+    ]
+  },
+  {
+    "id": "bf-1290",
+    "slug": "l-oreal-professionnel-absolut-repair-molecular-masque-250-ml",
+    "category": "hair",
+    "subCategory": "Masks & Treatments",
+    "brand": "L'Oréal Professionnel",
+    "name": "Absolut Repair Molecular Masque (250 ml)",
+    "subtitle": "250 ml · L’Oréal Professionnel Care",
+    "price": 1386,
+    "mrp": 1650,
+    "tag": "Salon Pro",
+    "rating": 4.7,
+    "reviewCount": 42,
+    "inStock": true,
+    "visualForm": "jar",
+    "surfaceTone": "#F4F5F7",
+    "accentTone": "#2C3E50",
+    "imageUrl": "https://media.beautiful.in/media/catalog/product/cache/7c9a3bac3226bb16a4e00479967ed6c2/3/4/3474637217891-10.jpg",
+    "galleryImages": [
+      "https://media.beautiful.in/media/catalog/product/cache/7c9a3bac3226bb16a4e00479967ed6c2/3/4/3474637217891-10.jpg",
+      "https://media.beautiful.in/media/catalog/product/cache/7c9a3bac3226bb16a4e00479967ed6c2/3/4/3474637217891-11.jpg",
+      "https://media.beautiful.in/media/catalog/product/cache/7c9a3bac3226bb16a4e00479967ed6c2/3/4/3474637217891-8.jpg",
+      "https://media.beautiful.in/media/catalog/product/cache/7c9a3bac3226bb16a4e00479967ed6c2/3/4/3474637217891-9.jpg",
+      "https://media.beautiful.in/media/catalog/product/cache/7c9a3bac3226bb16a4e00479967ed6c2/3/4/3474637217891-6.jpg",
+      "https://media.beautiful.in/media/catalog/product/cache/7c9a3bac3226bb16a4e00479967ed6c2/3/4/3474637217891-7.jpg",
+      "https://media.beautiful.in/media/catalog/product/cache/7c9a3bac3226bb16a4e00479967ed6c2/3/4/3474637217891-4.jpg",
+      "https://media.beautiful.in/media/catalog/product/cache/7c9a3bac3226bb16a4e00479967ed6c2/3/4/3474637217891-1.jpg",
+      "https://media.beautiful.in/media/catalog/product/cache/7c9a3bac3226bb16a4e00479967ed6c2/3/4/3474637217891-2.jpg",
+      "https://media.beautiful.in/media/catalog/product/cache/7c9a3bac3226bb16a4e00479967ed6c2/3/4/3474637217891-5.jpg",
+      "https://media.beautiful.in/media/catalog/product/cache/7c9a3bac3226bb16a4e00479967ed6c2/3/4/3474637217891-3.jpg"
+    ],
+    "description": "Repair your damaged hair at the molecular level with the revolutionary L'Oréal Professionnel Absolut Repair Molecular professional mask. Damaged hair undergoes massive molecular structural alterations which causes the hair to become weak. But not anymore!",
+    "keyIngredients": [
+      "2% Peptides Bonder",
+      "5 Amino Acids Complex",
+      "Macromolecular Fibre Repair"
+    ],
+    "howToUse": "Work through shampooed, towel-dried lengths and ends, leave on for 3–5 minutes (or 10–15 minutes with steam for creambaths), and rinse thoroughly.",
+    "variants": [
+      {
+        "label": "250 ml",
+        "price": 1386,
+        "mrp": 1650
+      }
+    ]
+  },
+  {
+    "id": "bf-1291",
+    "slug": "l-oreal-professionnel-xtenso-care-keratin-repair-asta-care-masque-196-gm",
+    "category": "hair",
+    "subCategory": "Masks & Treatments",
+    "brand": "L'Oréal Professionnel",
+    "name": "Xtenso Care Keratin Repair + Asta-Care Masque (196 g)",
+    "subtitle": "196 g · L’Oréal Professionnel Care",
+    "price": 1150,
+    "mrp": 1350,
+    "tag": "Salon Pro",
+    "rating": 4.7,
+    "reviewCount": 42,
+    "inStock": true,
+    "visualForm": "jar",
+    "surfaceTone": "#F4F5F7",
+    "accentTone": "#2C3E50",
+    "imageUrl": "https://media.beautiful.in/media/catalog/product/cache/7c9a3bac3226bb16a4e00479967ed6c2/8/9/8901526529308-6.jpg",
+    "galleryImages": [
+      "https://media.beautiful.in/media/catalog/product/cache/7c9a3bac3226bb16a4e00479967ed6c2/8/9/8901526529308-6.jpg",
+      "https://media.beautiful.in/media/catalog/product/cache/7c9a3bac3226bb16a4e00479967ed6c2/8/9/8901526529308-7.jpg",
+      "https://media.beautiful.in/media/catalog/product/cache/7c9a3bac3226bb16a4e00479967ed6c2/8/9/8901526529308-8.jpg",
+      "https://media.beautiful.in/media/catalog/product/cache/7c9a3bac3226bb16a4e00479967ed6c2/8/9/8901526529308-9.jpg",
+      "https://media.beautiful.in/media/catalog/product/cache/7c9a3bac3226bb16a4e00479967ed6c2/8/9/8901526529308-2.jpg",
+      "https://media.beautiful.in/media/catalog/product/cache/7c9a3bac3226bb16a4e00479967ed6c2/8/9/8901526529308-3.jpg",
+      "https://media.beautiful.in/media/catalog/product/cache/7c9a3bac3226bb16a4e00479967ed6c2/8/9/8901526529308-4.jpg",
+      "https://media.beautiful.in/media/catalog/product/cache/7c9a3bac3226bb16a4e00479967ed6c2/8/9/8901526529308-5.jpg",
+      "https://media.beautiful.in/media/catalog/product/cache/7c9a3bac3226bb16a4e00479967ed6c2/8/9/8901526529308-1.jpg"
+    ],
+    "description": "Breathe life into your dull hair with the L'Oreal Professionnel Xtenso Care Sulfate-Free Hair Mask (196ml)! This sulfate-free hair mask is enriched with keratin to help strengthen hair and add shine. It helps reduce the appearance of frizziness to offer you smooth and soft tresses in minutes.",
+    "keyIngredients": [
+      "Pro-Keratin + Incell",
+      "Asta-Care Antioxidant Complex",
+      "Nutri-Smoothing Lipids"
+    ],
+    "howToUse": "Work through shampooed, towel-dried lengths and ends, leave on for 3–5 minutes (or 10–15 minutes with steam for creambaths), and rinse thoroughly.",
+    "variants": [
+      {
+        "label": "196 g",
+        "price": 1150,
+        "mrp": 1350
+      }
+    ]
+  },
+  {
+    "id": "bf-1292",
+    "slug": "l-oreal-professionnel-xtenso-care-pro-keratin-incell-masque-196-gm",
+    "category": "hair",
+    "subCategory": "Masks & Treatments",
+    "brand": "L'Oréal Professionnel",
+    "name": "Xtenso Care Pro-Keratin + Incell Masque (196 g)",
+    "subtitle": "196 g · L’Oréal Professionnel Care",
+    "price": 751,
+    "mrp": 890,
+    "tag": "Salon Pro",
+    "rating": 4.7,
+    "reviewCount": 42,
+    "inStock": true,
+    "visualForm": "jar",
+    "surfaceTone": "#F4F5F7",
+    "accentTone": "#2C3E50",
+    "imageUrl": "https://media.beautiful.in/media/catalog/product/cache/7c9a3bac3226bb16a4e00479967ed6c2/8/9/8901526403356-8.jpg",
+    "galleryImages": [
+      "https://media.beautiful.in/media/catalog/product/cache/7c9a3bac3226bb16a4e00479967ed6c2/8/9/8901526403356-8.jpg",
+      "https://media.beautiful.in/media/catalog/product/cache/7c9a3bac3226bb16a4e00479967ed6c2/8/9/8901526403356-9.jpg",
+      "https://media.beautiful.in/media/catalog/product/cache/7c9a3bac3226bb16a4e00479967ed6c2/8/9/8901526403356-6.jpg",
+      "https://media.beautiful.in/media/catalog/product/cache/7c9a3bac3226bb16a4e00479967ed6c2/8/9/8901526403356-7.jpg",
+      "https://media.beautiful.in/media/catalog/product/cache/7c9a3bac3226bb16a4e00479967ed6c2/8/9/8901526403356-4.jpg",
+      "https://media.beautiful.in/media/catalog/product/cache/7c9a3bac3226bb16a4e00479967ed6c2/8/9/8901526403356-5.jpg",
+      "https://media.beautiful.in/media/catalog/product/cache/7c9a3bac3226bb16a4e00479967ed6c2/8/9/8901526403356-2.jpg",
+      "https://media.beautiful.in/media/catalog/product/cache/7c9a3bac3226bb16a4e00479967ed6c2/8/9/8901526403356-3.jpg",
+      "https://media.beautiful.in/media/catalog/product/cache/7c9a3bac3226bb16a4e00479967ed6c2/8/9/8901526403356-1.jpg"
+    ],
+    "description": "Nutri-reconstructor mask for strength, nourishment and manageability *Instrumental test shampoo + mask + leave-in vs. non - conditioning shampoo.",
+    "keyIngredients": [
+      "Pro-Keratin + Incell",
+      "Asta-Care Antioxidant Complex",
+      "Nutri-Smoothing Lipids"
+    ],
+    "howToUse": "Work through shampooed, towel-dried lengths and ends, leave on for 3–5 minutes (or 10–15 minutes with steam for creambaths), and rinse thoroughly.",
+    "variants": [
+      {
+        "label": "196 g",
+        "price": 751,
+        "mrp": 890
+      }
+    ]
+  },
+  {
+    "id": "bf-1293",
+    "slug": "l-oreal-professionnel-scalp-advanced-anti-gras-oiliness-2-in-1-clay-250-ml",
+    "category": "hair",
+    "subCategory": "Masks & Treatments",
+    "brand": "L'Oréal Professionnel",
+    "name": "Scalp Advanced Anti Gras Oiliness 2-in-1 Clay (250 ml)",
+    "subtitle": "250 ml · L’Oréal Professionnel Care",
+    "price": 1050,
+    "mrp": 1250,
+    "tag": "Salon Pro",
+    "rating": 4.7,
+    "reviewCount": 42,
+    "inStock": true,
+    "visualForm": "serum",
+    "surfaceTone": "#F4F5F7",
+    "accentTone": "#2C3E50",
+    "imageUrl": "https://media.beautiful.in/media/catalog/product/cache/7c9a3bac3226bb16a4e00479967ed6c2/3/4/3474637090531-8.jpg",
+    "galleryImages": [
+      "https://media.beautiful.in/media/catalog/product/cache/7c9a3bac3226bb16a4e00479967ed6c2/3/4/3474637090531-8.jpg",
+      "https://media.beautiful.in/media/catalog/product/cache/7c9a3bac3226bb16a4e00479967ed6c2/3/4/3474637090531-6.jpg",
+      "https://media.beautiful.in/media/catalog/product/cache/7c9a3bac3226bb16a4e00479967ed6c2/3/4/3474637090531-7.jpg",
+      "https://media.beautiful.in/media/catalog/product/cache/7c9a3bac3226bb16a4e00479967ed6c2/3/4/3474637090531-5.jpg",
+      "https://media.beautiful.in/media/catalog/product/cache/7c9a3bac3226bb16a4e00479967ed6c2/3/4/3474637090531-4.jpg",
+      "https://media.beautiful.in/media/catalog/product/cache/7c9a3bac3226bb16a4e00479967ed6c2/3/4/3474637090531-3.jpg",
+      "https://media.beautiful.in/media/catalog/product/cache/7c9a3bac3226bb16a4e00479967ed6c2/3/4/3474637090531-2.jpg",
+      "https://media.beautiful.in/media/catalog/product/cache/7c9a3bac3226bb16a4e00479967ed6c2/3/4/3474637090531-1.jpg"
+    ],
+    "description": "Keep your scalp clean and oil-free with the L'Oreal Professionnel Scalp Advanced Anti-Oiliness 2-In-1 Deep Purifier Clay Mask (250ml). This versatile clay mask helps to unclog pores and deeply purify your hair while adding volume. It is gentle on the scalp and does not strip away its natural oils.",
+    "keyIngredients": [
+      "4% AHA / BHA Purifier",
+      "Niacinamide",
+      "Piroctone Olamine / Kaolin Clay"
+    ],
+    "howToUse": "Apply directly onto wet scalp, massage in gentle circular motions for 3–5 minutes as a purifying treatment, then rinse well.",
+    "variants": [
+      {
+        "label": "250 ml",
+        "price": 1050,
+        "mrp": 1250
+      }
+    ]
+  },
+  {
+    "id": "bf-1294",
+    "slug": "l-oreal-professionnel-scalp-advanced-anti-gras-oiliness-2-in-1-clay-500-ml",
+    "category": "hair",
+    "subCategory": "Masks & Treatments",
+    "brand": "L'Oréal Professionnel",
+    "name": "Scalp Advanced Anti Gras Oiliness 2-in-1 Clay (500 ml)",
+    "subtitle": "500 ml · L’Oréal Professionnel Care",
+    "price": 1330,
+    "mrp": 1400,
+    "tag": "Salon Pro",
+    "rating": 4.7,
+    "reviewCount": 42,
+    "inStock": true,
+    "visualForm": "serum",
+    "surfaceTone": "#F4F5F7",
+    "accentTone": "#2C3E50",
+    "imageUrl": "https://media.beautiful.in/media/catalog/product/cache/7c9a3bac3226bb16a4e00479967ed6c2/3/4/3474637090555-1.jpg",
+    "galleryImages": [
+      "https://media.beautiful.in/media/catalog/product/cache/7c9a3bac3226bb16a4e00479967ed6c2/3/4/3474637090555-1.jpg",
+      "https://media.beautiful.in/media/catalog/product/cache/7c9a3bac3226bb16a4e00479967ed6c2/3/4/3474637090555-2.jpg",
+      "https://media.beautiful.in/media/catalog/product/cache/7c9a3bac3226bb16a4e00479967ed6c2/3/4/3474637090555-4.jpg",
+      "https://media.beautiful.in/media/catalog/product/cache/7c9a3bac3226bb16a4e00479967ed6c2/3/4/3474637090555-5.jpg",
+      "https://media.beautiful.in/media/catalog/product/cache/7c9a3bac3226bb16a4e00479967ed6c2/3/4/3474637090555-3.jpg"
+    ],
+    "description": "L'Oréal Professionnel Serie Expert Scalp Advanced Anti-Oiliness 2-In-1 Clay 500ml is a multi-purpose clay that eliminates excess sebum. In this sense, this product has an incredible formula that targets the needs of oily hair. Most importantly, it can be used in two different ways.",
+    "keyIngredients": [
+      "4% AHA / BHA Purifier",
+      "Niacinamide",
+      "Piroctone Olamine / Kaolin Clay"
+    ],
+    "howToUse": "Apply directly onto wet scalp, massage in gentle circular motions for 3–5 minutes as a purifying treatment, then rinse well.",
+    "variants": [
+      {
+        "label": "500 ml",
+        "price": 1330,
+        "mrp": 1400
+      }
+    ]
+  },
+  {
+    "id": "bf-1295",
+    "slug": "l-oreal-professionnel-liss-unlimited-prokeratin-mask-490-gm",
+    "category": "hair",
+    "subCategory": "Masks & Treatments",
+    "brand": "L'Oréal Professionnel",
+    "name": "Liss Unlimited Prokeratin Mask (490 g)",
+    "subtitle": "490 g · L’Oréal Professionnel Care",
+    "price": 1559,
+    "mrp": 1650,
+    "tag": "Salon Pro",
+    "rating": 4.7,
+    "reviewCount": 42,
+    "inStock": true,
+    "visualForm": "jar",
+    "surfaceTone": "#F4F5F7",
+    "accentTone": "#2C3E50",
+    "imageUrl": "https://media.beautiful.in/media/catalog/product/cache/7c9a3bac3226bb16a4e00479967ed6c2/8/9/8901526509249-1.jpg",
+    "galleryImages": [
+      "https://media.beautiful.in/media/catalog/product/cache/7c9a3bac3226bb16a4e00479967ed6c2/8/9/8901526509249-1.jpg",
+      "https://media.beautiful.in/media/catalog/product/cache/7c9a3bac3226bb16a4e00479967ed6c2/8/9/8901526509249-2.jpg",
+      "https://media.beautiful.in/media/catalog/product/cache/7c9a3bac3226bb16a4e00479967ed6c2/8/9/8901526509249-3.jpg",
+      "https://media.beautiful.in/media/catalog/product/cache/7c9a3bac3226bb16a4e00479967ed6c2/8/9/8901526509249-4.jpg"
+    ],
+    "description": "L'Oréal Professionnel Série Expert Liss Unlimited Mask offers the best way to care for straight and rebellious hair. This luscious hair mask will not only nourish the hair but also help to keep it straight and disciplined for longer.",
+    "keyIngredients": [
+      "Pro-Keratin Complex",
+      "Kukui Nut Oil",
+      "Evening Primrose Oil"
+    ],
+    "howToUse": "Work through shampooed, towel-dried lengths and ends, leave on for 3–5 minutes (or 10–15 minutes with steam for creambaths), and rinse thoroughly.",
+    "variants": [
+      {
+        "label": "490 g",
+        "price": 1559,
+        "mrp": 1650
+      }
+    ]
+  },
+  {
+    "id": "bf-1296",
+    "slug": "l-oreal-professionnel-xtenso-care-pro-keratin-incell-mask-490-gm",
+    "category": "hair",
+    "subCategory": "Masks & Treatments",
+    "brand": "L'Oréal Professionnel",
+    "name": "Xtenso Care Pro Keratin + Incell Mask (490 g)",
+    "subtitle": "490 g · L’Oréal Professionnel Care",
+    "price": 1559,
+    "mrp": 1650,
+    "tag": "Salon Pro",
+    "rating": 4.7,
+    "reviewCount": 42,
+    "inStock": true,
+    "visualForm": "jar",
+    "surfaceTone": "#F4F5F7",
+    "accentTone": "#2C3E50",
+    "imageUrl": "https://media.beautiful.in/media/catalog/product/cache/7c9a3bac3226bb16a4e00479967ed6c2/8/9/8901526403493-6.jpg",
+    "galleryImages": [
+      "https://media.beautiful.in/media/catalog/product/cache/7c9a3bac3226bb16a4e00479967ed6c2/8/9/8901526403493-6.jpg",
+      "https://media.beautiful.in/media/catalog/product/cache/7c9a3bac3226bb16a4e00479967ed6c2/8/9/8901526403493-1.jpg",
+      "https://media.beautiful.in/media/catalog/product/cache/7c9a3bac3226bb16a4e00479967ed6c2/8/9/8901526403493-5.jpg",
+      "https://media.beautiful.in/media/catalog/product/cache/7c9a3bac3226bb16a4e00479967ed6c2/8/9/8901526403493-3.jpg",
+      "https://media.beautiful.in/media/catalog/product/cache/7c9a3bac3226bb16a4e00479967ed6c2/8/9/8901526403493-4.jpg",
+      "https://media.beautiful.in/media/catalog/product/cache/7c9a3bac3226bb16a4e00479967ed6c2/8/9/8901526403493-2.jpg"
+    ],
+    "description": "L'Oréal Professionnel Xtenso Care mask provides long-lasting damage repair and improved hair manageability. Its key ingredients, Ceramide and Pro-Keratin, help to restore hair structure from the inside out and restore a healthy look and feel to over-processed hair.",
+    "keyIngredients": [
+      "Pro-Keratin + Incell",
+      "Asta-Care Antioxidant Complex",
+      "Nutri-Smoothing Lipids"
+    ],
+    "howToUse": "Work through shampooed, towel-dried lengths and ends, leave on for 3–5 minutes (or 10–15 minutes with steam for creambaths), and rinse thoroughly.",
+    "variants": [
+      {
+        "label": "490 g",
+        "price": 1559,
+        "mrp": 1650
+      }
+    ]
+  },
+  {
+    "id": "bf-1297",
+    "slug": "l-oreal-professionnel-metal-dx-mask-500-ml",
+    "category": "hair",
+    "subCategory": "Masks & Treatments",
+    "brand": "L'Oréal Professionnel",
+    "name": "Metal DX Mask (500 ml)",
+    "subtitle": "500 ml · L’Oréal Professionnel Care",
+    "price": 2375,
+    "mrp": 2500,
+    "tag": "Salon Pro",
+    "rating": 4.7,
+    "reviewCount": 42,
+    "inStock": true,
+    "visualForm": "jar",
+    "surfaceTone": "#F4F5F7",
+    "accentTone": "#2C3E50",
+    "imageUrl": "https://media.beautiful.in/media/catalog/product/cache/7c9a3bac3226bb16a4e00479967ed6c2/3/0/30165717-1.jpg",
+    "galleryImages": [
+      "https://media.beautiful.in/media/catalog/product/cache/7c9a3bac3226bb16a4e00479967ed6c2/3/0/30165717-1.jpg",
+      "https://media.beautiful.in/media/catalog/product/cache/7c9a3bac3226bb16a4e00479967ed6c2/3/0/30165717-2.jpg",
+      "https://media.beautiful.in/media/catalog/product/cache/7c9a3bac3226bb16a4e00479967ed6c2/3/0/30165717-3.jpg",
+      "https://media.beautiful.in/media/catalog/product/cache/7c9a3bac3226bb16a4e00479967ed6c2/3/0/30165717-4.jpg",
+      "https://media.beautiful.in/media/catalog/product/cache/7c9a3bac3226bb16a4e00479967ed6c2/3/0/30165717-5.jpg",
+      "https://media.beautiful.in/media/catalog/product/cache/7c9a3bac3226bb16a4e00479967ed6c2/3/0/30165717-6.jpg"
+    ],
+    "description": "L'Oréal Professionnel Série Expert Metal Detox Mask is a professional hair mask for color-treated hair. This mask will not only nourish and soften the hair but also protect it from metal particles. The accumulation of metal particles on the hair depends on many aspects.",
+    "keyIngredients": [
+      "Glicoamine Neutralizer",
+      "Ionène Conditioning Care",
+      "Anti-Deposit Shield"
+    ],
+    "howToUse": "Work through shampooed, towel-dried lengths and ends, leave on for 3–5 minutes (or 10–15 minutes with steam for creambaths), and rinse thoroughly.",
+    "variants": [
+      {
+        "label": "500 ml",
+        "price": 2375,
+        "mrp": 2500
+      }
+    ]
+  },
+  {
+    "id": "bf-1298",
+    "slug": "l-oreal-professionnel-xtenso-care-keratin-repair-asta-care-shampoo-250-ml",
+    "category": "hair",
+    "subCategory": "Shampoo & Bond Care",
+    "brand": "L'Oréal Professionnel",
+    "name": "Xtenso Care Keratin Repair + Asta-Care Shampoo (250 ml)",
+    "subtitle": "250 ml · L’Oréal Professionnel Care",
+    "price": 1030,
+    "mrp": 1175,
+    "tag": "Salon Pro",
+    "rating": 4.7,
+    "reviewCount": 42,
+    "inStock": true,
+    "visualForm": "shampoo",
+    "surfaceTone": "#F4F5F7",
+    "accentTone": "#2C3E50",
+    "imageUrl": "https://media.beautiful.in/media/catalog/product/cache/7c9a3bac3226bb16a4e00479967ed6c2/8/9/8901526529322-6.jpg",
+    "galleryImages": [
+      "https://media.beautiful.in/media/catalog/product/cache/7c9a3bac3226bb16a4e00479967ed6c2/8/9/8901526529322-6.jpg",
+      "https://media.beautiful.in/media/catalog/product/cache/7c9a3bac3226bb16a4e00479967ed6c2/8/9/8901526529322-7.jpg",
+      "https://media.beautiful.in/media/catalog/product/cache/7c9a3bac3226bb16a4e00479967ed6c2/8/9/8901526529322-8.jpg",
+      "https://media.beautiful.in/media/catalog/product/cache/7c9a3bac3226bb16a4e00479967ed6c2/8/9/8901526529322-9.jpg",
+      "https://media.beautiful.in/media/catalog/product/cache/7c9a3bac3226bb16a4e00479967ed6c2/8/9/8901526529322-2.jpg",
+      "https://media.beautiful.in/media/catalog/product/cache/7c9a3bac3226bb16a4e00479967ed6c2/8/9/8901526529322-3.jpg",
+      "https://media.beautiful.in/media/catalog/product/cache/7c9a3bac3226bb16a4e00479967ed6c2/8/9/8901526529322-4.jpg",
+      "https://media.beautiful.in/media/catalog/product/cache/7c9a3bac3226bb16a4e00479967ed6c2/8/9/8901526529322-5.jpg",
+      "https://media.beautiful.in/media/catalog/product/cache/7c9a3bac3226bb16a4e00479967ed6c2/8/9/8901526529322-1.jpg"
+    ],
+    "description": "Sulfate-free shampoo for gentle cleansing, frizz control and shine *Without sulfate surfactants. Ideal for Men and Women.",
+    "keyIngredients": [
+      "Pro-Keratin + Incell",
+      "Asta-Care Antioxidant Complex",
+      "Nutri-Smoothing Lipids"
+    ],
+    "howToUse": "Emulsify through wet scalp and hair, massage into a rich lather for 1 minute, and rinse cleanly with lukewarm water.",
+    "variants": [
+      {
+        "label": "250 ml",
+        "price": 1030,
+        "mrp": 1175
+      }
+    ]
+  },
+  {
+    "id": "bf-1299",
+    "slug": "l-oreal-professionnel-xtenso-care-pro-keratin-incell-shampoo-250-ml",
+    "category": "hair",
+    "subCategory": "Shampoo & Bond Care",
+    "brand": "L'Oréal Professionnel",
+    "name": "Xtenso Care Pro Keratin + Incell Shampoo (250 ml)",
+    "subtitle": "250 ml · L’Oréal Professionnel Care",
+    "price": 621,
+    "mrp": 690,
+    "tag": "Salon Pro",
+    "rating": 4.7,
+    "reviewCount": 42,
+    "inStock": true,
+    "visualForm": "shampoo",
+    "surfaceTone": "#F4F5F7",
+    "accentTone": "#2C3E50",
+    "imageUrl": "https://media.beautiful.in/media/catalog/product/cache/7c9a3bac3226bb16a4e00479967ed6c2/8/9/8901526403868-9.jpg",
+    "galleryImages": [
+      "https://media.beautiful.in/media/catalog/product/cache/7c9a3bac3226bb16a4e00479967ed6c2/8/9/8901526403868-9.jpg",
+      "https://media.beautiful.in/media/catalog/product/cache/7c9a3bac3226bb16a4e00479967ed6c2/8/9/8901526403868-6.jpg",
+      "https://media.beautiful.in/media/catalog/product/cache/7c9a3bac3226bb16a4e00479967ed6c2/8/9/8901526403868-7.jpg",
+      "https://media.beautiful.in/media/catalog/product/cache/7c9a3bac3226bb16a4e00479967ed6c2/8/9/8901526403868-8.jpg",
+      "https://media.beautiful.in/media/catalog/product/cache/7c9a3bac3226bb16a4e00479967ed6c2/8/9/8901526403868-4.jpg",
+      "https://media.beautiful.in/media/catalog/product/cache/7c9a3bac3226bb16a4e00479967ed6c2/8/9/8901526403868-5.jpg",
+      "https://media.beautiful.in/media/catalog/product/cache/7c9a3bac3226bb16a4e00479967ed6c2/8/9/8901526403868-1.jpg",
+      "https://media.beautiful.in/media/catalog/product/cache/7c9a3bac3226bb16a4e00479967ed6c2/8/9/8901526403868-2.jpg",
+      "https://media.beautiful.in/media/catalog/product/cache/7c9a3bac3226bb16a4e00479967ed6c2/8/9/8901526403868-3.jpg"
+    ],
+    "description": "Nutri-reconstructor shampoo for strength, nourishment and manageability Instrumental test shampoo + mask + leave-in vs. non - conditioning shampoo.",
+    "keyIngredients": [
+      "Pro-Keratin + Incell",
+      "Asta-Care Antioxidant Complex",
+      "Nutri-Smoothing Lipids"
+    ],
+    "howToUse": "Emulsify through wet scalp and hair, massage into a rich lather for 1 minute, and rinse cleanly with lukewarm water.",
+    "variants": [
+      {
+        "label": "250 ml",
+        "price": 621,
+        "mrp": 690
+      }
+    ]
+  },
+  {
+    "id": "bf-1300",
+    "slug": "l-oreal-professionnel-scalp-advanced-anti-gras-oiliness-shampoo-300-ml",
+    "category": "hair",
+    "subCategory": "Shampoo & Bond Care",
+    "brand": "L'Oréal Professionnel",
+    "name": "Scalp Advanced Anti Gras Oiliness Shampoo (300 ml)",
+    "subtitle": "300 ml · L’Oréal Professionnel Care",
+    "price": 922,
+    "mrp": 1120,
+    "tag": "Salon Pro",
+    "rating": 4.7,
+    "reviewCount": 42,
+    "inStock": true,
+    "visualForm": "serum",
+    "surfaceTone": "#F4F5F7",
+    "accentTone": "#2C3E50",
+    "imageUrl": "https://media.beautiful.in/media/catalog/product/cache/7c9a3bac3226bb16a4e00479967ed6c2/3/4/3474637106461-13.jpg",
+    "galleryImages": [
+      "https://media.beautiful.in/media/catalog/product/cache/7c9a3bac3226bb16a4e00479967ed6c2/3/4/3474637106461-13.jpg",
+      "https://media.beautiful.in/media/catalog/product/cache/7c9a3bac3226bb16a4e00479967ed6c2/3/4/3474637106461-14.jpg",
+      "https://media.beautiful.in/media/catalog/product/cache/7c9a3bac3226bb16a4e00479967ed6c2/3/4/3474637106461-11.jpg",
+      "https://media.beautiful.in/media/catalog/product/cache/7c9a3bac3226bb16a4e00479967ed6c2/3/4/3474637106461-12.jpg",
+      "https://media.beautiful.in/media/catalog/product/cache/7c9a3bac3226bb16a4e00479967ed6c2/3/4/3474637106461-9.jpg",
+      "https://media.beautiful.in/media/catalog/product/cache/7c9a3bac3226bb16a4e00479967ed6c2/3/4/3474637106461-10.jpg",
+      "https://media.beautiful.in/media/catalog/product/cache/7c9a3bac3226bb16a4e00479967ed6c2/3/4/3474637106461-8.jpg",
+      "https://media.beautiful.in/media/catalog/product/cache/7c9a3bac3226bb16a4e00479967ed6c2/3/4/3474637106461-7.jpg",
+      "https://media.beautiful.in/media/catalog/product/cache/7c9a3bac3226bb16a4e00479967ed6c2/3/4/3474637106461-6.jpg",
+      "https://media.beautiful.in/media/catalog/product/cache/7c9a3bac3226bb16a4e00479967ed6c2/3/4/3474637106461-4.jpg",
+      "https://media.beautiful.in/media/catalog/product/cache/7c9a3bac3226bb16a4e00479967ed6c2/3/4/3474637106461-5.jpg",
+      "https://media.beautiful.in/media/catalog/product/cache/7c9a3bac3226bb16a4e00479967ed6c2/3/4/3474637106461-3.jpg",
+      "https://media.beautiful.in/media/catalog/product/cache/7c9a3bac3226bb16a4e00479967ed6c2/3/4/3474637106461-1.jpg",
+      "https://media.beautiful.in/media/catalog/product/cache/7c9a3bac3226bb16a4e00479967ed6c2/3/4/3474637106461-2.jpg"
+    ],
+    "description": "Scalp Advanced Anti-oiliness Dermo-purifier shampoo was targeted-formulated for oily scalps. This lightweight gel purifies the scalp and the fiber from residue, sweat and oil for a fresher and cleaner feel.",
+    "keyIngredients": [
+      "4% AHA / BHA Purifier",
+      "Niacinamide",
+      "Piroctone Olamine / Kaolin Clay"
+    ],
+    "howToUse": "Emulsify through wet scalp and hair, massage into a rich lather for 1 minute, and rinse cleanly with lukewarm water.",
+    "variants": [
+      {
+        "label": "300 ml",
+        "price": 922,
+        "mrp": 1120
+      }
+    ]
+  },
+  {
+    "id": "bf-1301",
+    "slug": "l-oreal-professionnel-absolut-repair-molecular-shampoo-300-ml",
+    "category": "hair",
+    "subCategory": "Shampoo & Bond Care",
+    "brand": "L'Oréal Professionnel",
+    "name": "Absolut Repair Molecular Shampoo (300 ml)",
+    "subtitle": "300 ml · L’Oréal Professionnel Care",
+    "price": 1340,
+    "mrp": 1490,
+    "tag": "Salon Pro",
+    "rating": 4.7,
+    "reviewCount": 42,
+    "inStock": true,
+    "visualForm": "shampoo",
+    "surfaceTone": "#F4F5F7",
+    "accentTone": "#2C3E50",
+    "imageUrl": "https://media.beautiful.in/media/catalog/product/cache/7c9a3bac3226bb16a4e00479967ed6c2/3/4/3474637153533-10.jpg",
+    "galleryImages": [
+      "https://media.beautiful.in/media/catalog/product/cache/7c9a3bac3226bb16a4e00479967ed6c2/3/4/3474637153533-10.jpg",
+      "https://media.beautiful.in/media/catalog/product/cache/7c9a3bac3226bb16a4e00479967ed6c2/3/4/3474637153533-9.jpg",
+      "https://media.beautiful.in/media/catalog/product/cache/7c9a3bac3226bb16a4e00479967ed6c2/3/4/3474637153533-7.jpg",
+      "https://media.beautiful.in/media/catalog/product/cache/7c9a3bac3226bb16a4e00479967ed6c2/3/4/3474637153533-8.jpg",
+      "https://media.beautiful.in/media/catalog/product/cache/7c9a3bac3226bb16a4e00479967ed6c2/3/4/3474637153533-6.jpg",
+      "https://media.beautiful.in/media/catalog/product/cache/7c9a3bac3226bb16a4e00479967ed6c2/3/4/3474637153533-4.jpg",
+      "https://media.beautiful.in/media/catalog/product/cache/7c9a3bac3226bb16a4e00479967ed6c2/3/4/3474637153533-5.jpg",
+      "https://media.beautiful.in/media/catalog/product/cache/7c9a3bac3226bb16a4e00479967ed6c2/3/4/3474637153533-2.jpg",
+      "https://media.beautiful.in/media/catalog/product/cache/7c9a3bac3226bb16a4e00479967ed6c2/3/4/3474637153533-3.jpg",
+      "https://media.beautiful.in/media/catalog/product/cache/7c9a3bac3226bb16a4e00479967ed6c2/3/4/3474637153533-1.jpg"
+    ],
+    "description": "This patented shampoo by L'Oréal Professionnel, formulated with Peptides bonder + 5 Amino acid, repairs hair macro-molecular structure. Hair is stronger and nourished, with improved elasticity, movement, and +86% smoothness.",
+    "keyIngredients": [
+      "2% Peptides Bonder",
+      "5 Amino Acids Complex",
+      "Macromolecular Fibre Repair"
+    ],
+    "howToUse": "Emulsify through wet scalp and hair, massage into a rich lather for 1 minute, and rinse cleanly with lukewarm water.",
+    "variants": [
+      {
+        "label": "300 ml",
+        "price": 1340,
+        "mrp": 1490
+      }
+    ]
+  },
+  {
+    "id": "bf-1302",
+    "slug": "l-oreal-professionnel-scalp-adcanced-anti-dandruff-shampoo-300-ml",
+    "category": "hair",
+    "subCategory": "Shampoo & Bond Care",
+    "brand": "L'Oréal Professionnel",
+    "name": "Scalp Advanced Anti Dandruff Shampoo (300 ml)",
+    "subtitle": "300 ml · L’Oréal Professionnel Care",
+    "price": 891,
+    "mrp": 990,
+    "tag": "Salon Pro",
+    "rating": 4.7,
+    "reviewCount": 42,
+    "inStock": true,
+    "visualForm": "shampoo",
+    "surfaceTone": "#F4F5F7",
+    "accentTone": "#2C3E50",
+    "imageUrl": "https://media.beautiful.in/media/catalog/product/cache/7c9a3bac3226bb16a4e00479967ed6c2/8/9/8901526509317-8.jpg",
+    "galleryImages": [
+      "https://media.beautiful.in/media/catalog/product/cache/7c9a3bac3226bb16a4e00479967ed6c2/8/9/8901526509317-8.jpg",
+      "https://media.beautiful.in/media/catalog/product/cache/7c9a3bac3226bb16a4e00479967ed6c2/8/9/8901526509317-9.jpg",
+      "https://media.beautiful.in/media/catalog/product/cache/7c9a3bac3226bb16a4e00479967ed6c2/8/9/8901526509317-5.jpg",
+      "https://media.beautiful.in/media/catalog/product/cache/7c9a3bac3226bb16a4e00479967ed6c2/8/9/8901526509317-6.jpg",
+      "https://media.beautiful.in/media/catalog/product/cache/7c9a3bac3226bb16a4e00479967ed6c2/8/9/8901526509317-7.jpg",
+      "https://media.beautiful.in/media/catalog/product/cache/7c9a3bac3226bb16a4e00479967ed6c2/8/9/8901526509317-2.jpg",
+      "https://media.beautiful.in/media/catalog/product/cache/7c9a3bac3226bb16a4e00479967ed6c2/8/9/8901526509317-3.jpg",
+      "https://media.beautiful.in/media/catalog/product/cache/7c9a3bac3226bb16a4e00479967ed6c2/8/9/8901526509317-4.jpg",
+      "https://media.beautiful.in/media/catalog/product/cache/7c9a3bac3226bb16a4e00479967ed6c2/8/9/8901526509317-1.jpg"
+    ],
+    "description": "Shower your hair with love with the L'Oreal Professionnel Scalp Advanced Anti-Dandruff Dermo-Clarifier Shampoo (300ml). Made with keratin, this creamy and lightweight shampoo helps to control dandruff.",
+    "keyIngredients": [
+      "4% AHA / BHA Purifier",
+      "Niacinamide",
+      "Piroctone Olamine / Kaolin Clay"
+    ],
+    "howToUse": "Emulsify through wet scalp and hair, massage into a rich lather for 1 minute, and rinse cleanly with lukewarm water.",
+    "variants": [
+      {
+        "label": "300 ml",
+        "price": 891,
+        "mrp": 990
+      }
+    ]
+  },
+  {
+    "id": "bf-1303",
+    "slug": "loreal-professionnel-diactivateur-20-vol-6-developer-1000-ml",
+    "category": "hair",
+    "subCategory": "Colour & Beard",
+    "brand": "L'Oréal Professionnel",
+    "name": "Diactivateur 20 Vol. 6% Developer (1000 ml)",
+    "subtitle": "1000 ml · Professional Salon Formula",
+    "price": 793,
+    "mrp": 840,
+    "tag": "Salon Pro",
+    "rating": 4.7,
+    "reviewCount": 42,
+    "inStock": true,
+    "visualForm": "shampoo",
+    "surfaceTone": "#F5F2EE",
+    "accentTone": "#7C4D3A",
+    "imageUrl": "https://media.beautiful.in/media/catalog/product/cache/7c9a3bac3226bb16a4e00479967ed6c2/8/9/8901526407767-main.webp",
+    "description": "Dia Activateur 20 Vol. 6% Developer – L'Oreal Professionnel Mix in a 1:1 ration with Dia Richesse Color Tube Wear suitable single use gloves for application Follow the indicated proportions mentioned on the pack Do not use metal tools (Suggested for L'Oreal Professionnel Dia Richesse Hair Color Range).",
+    "keyIngredients": [
+      "Buffered Peroxide Matrix",
+      "Protective Oil Emulsion",
+      "Precision Lift Builders"
+    ],
+    "howToUse": "Mix strictly in a non-metallic bowl per recommended colour ratio until creamy, apply evenly to dry hair, develop, emulsify, and rinse clean.",
+    "variants": [
+      {
+        "label": "1000 ml",
+        "price": 793,
+        "mrp": 840
+      }
+    ]
+  },
+  {
+    "id": "bf-1304",
+    "slug": "loreal-professionnel-oxydant-creme-20-vol-6-developer-1000-ml",
+    "category": "hair",
+    "subCategory": "Colour & Beard",
+    "brand": "L'Oréal Professionnel",
+    "name": "Oxydant Crème 20 Vol. 6% Developer (1000 ml)",
+    "subtitle": "1000 ml · Professional Salon Formula",
+    "price": 755,
+    "mrp": 840,
+    "tag": "Salon Pro",
+    "rating": 4.7,
+    "reviewCount": 42,
+    "inStock": true,
+    "visualForm": "shampoo",
+    "surfaceTone": "#F5F2EE",
+    "accentTone": "#7C4D3A",
+    "imageUrl": "https://media.beautiful.in/media/catalog/product/cache/7c9a3bac3226bb16a4e00479967ed6c2/8/9/8901526404216_en_01.jpg",
+    "galleryImages": [
+      "https://media.beautiful.in/media/catalog/product/cache/7c9a3bac3226bb16a4e00479967ed6c2/8/9/8901526404216_en_01.jpg",
+      "https://media.beautiful.in/media/catalog/product/cache/7c9a3bac3226bb16a4e00479967ed6c2/8/9/8901526404216_en_05.jpg",
+      "https://media.beautiful.in/media/catalog/product/cache/7c9a3bac3226bb16a4e00479967ed6c2/8/9/8901526404216_en_04.jpg"
+    ],
+    "description": "Loreal Oxydant Creme Developer 20 Vol 6% is a permanent developing creme that is mixed with hair color to \"lift\" the hair to the desired color. The creme developer is made for professional stylists and should be used in a salon environment. The higher the volume, the lighter the tone of colored hair.",
+    "keyIngredients": [
+      "Buffered Peroxide Matrix",
+      "Protective Oil Emulsion",
+      "Precision Lift Builders"
+    ],
+    "howToUse": "Mix strictly in a non-metallic bowl per recommended colour ratio until creamy, apply evenly to dry hair, develop, emulsify, and rinse clean.",
+    "variants": [
+      {
+        "label": "1000 ml",
+        "price": 755,
+        "mrp": 840
+      }
+    ]
+  },
+  {
+    "id": "bf-1305",
+    "slug": "loreal-professionnel-xtenso-care-pro-keratin-incell-shampoo-1500-ml",
+    "category": "hair",
+    "subCategory": "Shampoo & Bond Care",
+    "brand": "L'Oréal Professionnel",
+    "name": "Xtenso Care Pro-Keratin + Incell Shampoo (1500 ml)",
+    "subtitle": "1500 ml · L’Oréal Professionnel Care",
+    "price": 2645,
+    "mrp": null,
+    "tag": "Salon Pro",
+    "rating": 4.7,
+    "reviewCount": 42,
+    "inStock": true,
+    "visualForm": "shampoo",
+    "surfaceTone": "#F4F5F7",
+    "accentTone": "#2C3E50",
+    "imageUrl": "https://media.beautiful.in/media/catalog/product/cache/7c9a3bac3226bb16a4e00479967ed6c2/8/9/8901526403516-main.webp",
+    "description": "Want to give your straightened hair some much-needed attention? Try the L'Oréal Hair Xtenso Shampoo and see the result for yourself. L'Oréal Professionnel Xtenso Care Shampoo is formulated for straightened hair to ensure that your beautiful tresses receive the best cleansing action and nourishment.",
+    "keyIngredients": [
+      "Pro-Keratin + Incell",
+      "Asta-Care Antioxidant Complex",
+      "Nutri-Smoothing Lipids"
+    ],
+    "howToUse": "Emulsify through wet scalp and hair, massage into a rich lather for 1 minute, and rinse cleanly with lukewarm water.",
+    "variants": [
+      {
+        "label": "1500 ml",
+        "price": 2645,
+        "mrp": null
+      }
+    ]
+  },
+  {
+    "id": "bf-1306",
+    "slug": "loreal-professionnel-metal-dx-shampoo-1500-ml",
+    "category": "hair",
+    "subCategory": "Shampoo & Bond Care",
+    "brand": "L'Oréal Professionnel",
+    "name": "Metal DX Shampoo (1500 ml)",
+    "subtitle": "1500 ml · L’Oréal Professionnel Care",
+    "price": 4275,
+    "mrp": 4500,
+    "tag": "Salon Pro",
+    "rating": 4.7,
+    "reviewCount": 42,
+    "inStock": true,
+    "visualForm": "shampoo",
+    "surfaceTone": "#F4F5F7",
+    "accentTone": "#2C3E50",
+    "imageUrl": "https://media.beautiful.in/media/catalog/product/cache/7c9a3bac3226bb16a4e00479967ed6c2/3/0/30163393-main.jpg",
+    "galleryImages": [
+      "https://media.beautiful.in/media/catalog/product/cache/7c9a3bac3226bb16a4e00479967ed6c2/3/0/30163393-main.jpg",
+      "https://media.beautiful.in/media/catalog/product/cache/7c9a3bac3226bb16a4e00479967ed6c2/3/0/30163393-2.jpg"
+    ],
+    "description": "Metal Detox anti-metal cleansing cream shampoo detoxifies hair after any color, balayage or lightening service.Metal inside the fiber creates both a risk of breakage and it negatively impacts color results during color, balayage and lightening services.The generous rich cream transforms in a concentrated.",
+    "keyIngredients": [
+      "Glicoamine Neutralizer",
+      "Ionène Conditioning Care",
+      "Anti-Deposit Shield"
+    ],
+    "howToUse": "Emulsify through wet scalp and hair, massage into a rich lather for 1 minute, and rinse cleanly with lukewarm water.",
+    "variants": [
+      {
+        "label": "1500 ml",
+        "price": 4275,
+        "mrp": 4500
+      }
+    ]
+  },
+  {
+    "id": "bf-1307",
+    "slug": "loreal-professionnel-liss-unlimited-shampoo-1500-ml",
+    "category": "hair",
+    "subCategory": "Shampoo & Bond Care",
+    "brand": "L'Oréal Professionnel",
+    "name": "Liss Unlimited Shampoo (1500 ml)",
+    "subtitle": "1500 ml · L’Oréal Professionnel Care",
+    "price": 2513,
+    "mrp": 2645,
+    "tag": "Salon Pro",
+    "rating": 4.7,
+    "reviewCount": 42,
+    "inStock": true,
+    "visualForm": "shampoo",
+    "surfaceTone": "#F4F5F7",
+    "accentTone": "#2C3E50",
+    "imageUrl": "https://media.beautiful.in/media/catalog/product/cache/7c9a3bac3226bb16a4e00479967ed6c2/8/9/8901526509256-main.jpg",
+    "galleryImages": [
+      "https://media.beautiful.in/media/catalog/product/cache/7c9a3bac3226bb16a4e00479967ed6c2/8/9/8901526509256-main.jpg",
+      "https://media.beautiful.in/media/catalog/product/cache/7c9a3bac3226bb16a4e00479967ed6c2/8/9/8901526509256-2.jpg",
+      "https://media.beautiful.in/media/catalog/product/cache/7c9a3bac3226bb16a4e00479967ed6c2/8/9/8901526509256-3.jpg"
+    ],
+    "description": "Transform your hair washing routine into a luxurious salon experience with L'Oreal Professionnel Liss Unlimited Shampoo. Specially crafted to provide the ultimate salon feel, this shampoo is enriched with advanced technologies and nourishing ingredients for unparalleled moisturization and smoothness.",
+    "keyIngredients": [
+      "Pro-Keratin Complex",
+      "Kukui Nut Oil",
+      "Evening Primrose Oil"
+    ],
+    "howToUse": "Emulsify through wet scalp and hair, massage into a rich lather for 1 minute, and rinse cleanly with lukewarm water.",
+    "variants": [
+      {
+        "label": "1500 ml",
+        "price": 2513,
+        "mrp": 2645
+      }
+    ]
+  },
+  {
+    "id": "bf-1308",
+    "slug": "loreal-professionnel-inforcer-shampoo-1500-ml",
+    "category": "hair",
+    "subCategory": "Shampoo & Bond Care",
+    "brand": "L'Oréal Professionnel",
+    "name": "Inforcer Shampoo (1500 ml)",
+    "subtitle": "1500 ml · L’Oréal Professionnel Care",
+    "price": 2375,
+    "mrp": 2500,
+    "tag": "Salon Pro",
+    "rating": 4.7,
+    "reviewCount": 42,
+    "inStock": true,
+    "visualForm": "shampoo",
+    "surfaceTone": "#F4F5F7",
+    "accentTone": "#2C3E50",
+    "imageUrl": "https://media.beautiful.in/media/catalog/product/cache/7c9a3bac3226bb16a4e00479967ed6c2/8/9/8901526509294-main.webp",
+    "description": "Introduction of the new L'Oréal Professional series Expert Inforcer Shampoo, to strengthen brittle hair. This strengthening shampoo, enriched with biotin and B6 vitamins, was developed to fight breakages and split ends and to make hair soft and healthy.",
+    "keyIngredients": [
+      "Vitamin B6",
+      "Biotin",
+      "Anti-Breakage Conditioning Complex"
+    ],
+    "howToUse": "Emulsify through wet scalp and hair, massage into a rich lather for 1 minute, and rinse cleanly with lukewarm water.",
+    "variants": [
+      {
+        "label": "1500 ml",
+        "price": 2375,
+        "mrp": 2500
+      }
+    ]
+  },
+  {
+    "id": "bf-1309",
+    "slug": "loreal-professionnel-vitamino-color-shampoo-1500-ml",
+    "category": "hair",
+    "subCategory": "Shampoo & Bond Care",
+    "brand": "L'Oréal Professionnel",
+    "name": "Vitamino Color Shampoo (1500 ml)",
+    "subtitle": "1500 ml · L’Oréal Professionnel Care",
+    "price": 2315,
+    "mrp": 2450,
+    "tag": "Salon Pro",
+    "rating": 4.7,
+    "reviewCount": 42,
+    "inStock": true,
+    "visualForm": "shampoo",
+    "surfaceTone": "#F4F5F7",
+    "accentTone": "#2C3E50",
+    "imageUrl": "https://media.beautiful.in/media/catalog/product/cache/7c9a3bac3226bb16a4e00479967ed6c2/8/9/8901526509218-main.jpg",
+    "description": "A shampoo that mildly removes impurities from hair but doesn't ward off your hair color. The L'Oreal Professionnel Vitamino Color Shampoo with Incell Hydro-Resist technology double locks the hair color for a long lasting shine without making the hair texture dry and rough.",
+    "keyIngredients": [
+      "Resveratrol Polyphenols",
+      "Panthenol",
+      "UV Colour-Shield Filter"
+    ],
+    "howToUse": "Emulsify through wet scalp and hair, massage into a rich lather for 1 minute, and rinse cleanly with lukewarm water.",
+    "variants": [
+      {
+        "label": "1500 ml",
+        "price": 2315,
+        "mrp": 2450
+      }
+    ]
+  },
+  {
+    "id": "bf-1310",
+    "slug": "loreal-professionnel-absolut-repair-shampoo-1500-ml",
+    "category": "hair",
+    "subCategory": "Shampoo & Bond Care",
+    "brand": "L'Oréal Professionnel",
+    "name": "Absolut Repair Shampoo (1500 ml)",
+    "subtitle": "1500 ml · L’Oréal Professionnel Care",
+    "price": 2513,
+    "mrp": 2645,
+    "tag": "Salon Pro",
+    "rating": 4.7,
+    "reviewCount": 42,
+    "inStock": true,
+    "visualForm": "shampoo",
+    "surfaceTone": "#F4F5F7",
+    "accentTone": "#2C3E50",
+    "imageUrl": "https://media.beautiful.in/media/catalog/product/cache/7c9a3bac3226bb16a4e00479967ed6c2/8/9/8901526509379-main.jpg",
+    "description": "Suffering from very damaged hair? Looking for a Shampoo that will restore hair's health? Look no further than L'Oreal Professionnel Absolut Repair Shampoo (1500Ml), A Deep Conditioning Shampoo That Has Been Inspired By Skincare Treatments.",
+    "keyIngredients": [
+      "Gold Quinoa Extract",
+      "Wheat Germ Protein",
+      "Resurfacing Lipids"
+    ],
+    "howToUse": "Emulsify through wet scalp and hair, massage into a rich lather for 1 minute, and rinse cleanly with lukewarm water.",
+    "variants": [
+      {
+        "label": "1500 ml",
+        "price": 2513,
+        "mrp": 2645
+      }
+    ]
+  },
+  {
+    "id": "bf-1311",
+    "slug": "loreal-professionnel-absolut-repair-molecular-shampoo-1500-ml",
+    "category": "hair",
+    "subCategory": "Shampoo & Bond Care",
+    "brand": "L'Oréal Professionnel",
+    "name": "Absolut Repair Molecular Shampoo (1500 ml)",
+    "subtitle": "1500 ml · L’Oréal Professionnel Care",
+    "price": 4275,
+    "mrp": 4500,
+    "tag": "Salon Pro",
+    "rating": 4.7,
+    "reviewCount": 42,
+    "inStock": true,
+    "visualForm": "shampoo",
+    "surfaceTone": "#F4F5F7",
+    "accentTone": "#2C3E50",
+    "imageUrl": "https://media.beautiful.in/media/catalog/product/cache/7c9a3bac3226bb16a4e00479967ed6c2/3/4/3474637188207-main.jpg",
+    "description": "Loreal Absolut Repair Molecular Shampoo 1500ml by L'Oréal Professionnel is an innovation in hair care, patented to repair the macromolecular structure of hair. Its unique formula, enriched with the powerful Bond Repairer and 5 amino acids, provides deep cleansing while strengthening the strands.",
+    "keyIngredients": [
+      "2% Peptides Bonder",
+      "5 Amino Acids Complex",
+      "Macromolecular Fibre Repair"
+    ],
+    "howToUse": "Emulsify through wet scalp and hair, massage into a rich lather for 1 minute, and rinse cleanly with lukewarm water.",
+    "variants": [
+      {
+        "label": "1500 ml",
+        "price": 4275,
+        "mrp": 4500
+      }
+    ]
+  },
+  {
+    "id": "bf-1312",
+    "slug": "loreal-professionnel-scalp-advanced-anti-dandruff-shampoo-1500-ml",
+    "category": "hair",
+    "subCategory": "Shampoo & Bond Care",
+    "brand": "L'Oréal Professionnel",
+    "name": "Scalp Advanced Anti Dandruff Shampoo (1500 ml)",
+    "subtitle": "1500 ml · L’Oréal Professionnel Care",
+    "price": 2850,
+    "mrp": 3000,
+    "tag": "Salon Pro",
+    "rating": 4.7,
+    "reviewCount": 42,
+    "inStock": true,
+    "visualForm": "shampoo",
+    "surfaceTone": "#F4F5F7",
+    "accentTone": "#2C3E50",
+    "imageUrl": "https://media.beautiful.in/media/catalog/product/cache/7c9a3bac3226bb16a4e00479967ed6c2/8/9/8901526509324-main.webp",
+    "description": "Experience intense cleaning with L'Oréal Professionnel Scalp Advanced Shampoo. Formulated with anti-plastic-microbeads technology, this shampoo effectively cleans and protects your scalp for long-lasting results. You can expect your scalp to feel cleaner, more energized and balanced.",
+    "keyIngredients": [
+      "4% AHA / BHA Purifier",
+      "Niacinamide",
+      "Piroctone Olamine / Kaolin Clay"
+    ],
+    "howToUse": "Emulsify through wet scalp and hair, massage into a rich lather for 1 minute, and rinse cleanly with lukewarm water.",
+    "variants": [
+      {
+        "label": "1500 ml",
+        "price": 2850,
+        "mrp": 3000
+      }
+    ]
+  },
+  {
+    "id": "bf-1313",
+    "slug": "loreal-professionnel-tecni-art-liss-control-force-2-150ml",
+    "category": "hair",
+    "subCategory": "Styling",
+    "brand": "L'Oréal Professionnel",
+    "name": "Tecni.Art Liss Control Force 2 (150 ml)",
+    "subtitle": "150 ml · L’Oréal Professionnel Care",
+    "price": 935,
+    "mrp": 1100,
+    "tag": "Salon Pro",
+    "rating": 4.7,
+    "reviewCount": 42,
+    "inStock": true,
+    "visualForm": "shampoo",
+    "surfaceTone": "#F4F5F7",
+    "accentTone": "#2C3E50",
+    "imageUrl": "https://media.beautiful.in/media/catalog/product/cache/7c9a3bac3226bb16a4e00479967ed6c2/6/1/61cqzmy02rl._sx466_.jpg",
+    "description": "Description A smoothing lightweight cream that smooths and manages the look of unruly or frizzy hair with 24 hours of humidity protection and a built-in UV filter. Use to define curls and waves or smooth out hair during a blow-dry. How to use: Apply 1 to 2 small drops onto washed and towel-dried hair.",
+    "keyIngredients": [
+      "Flexible Styling Polymers",
+      "Humidity-Control Shield",
+      "Thermo-Protective Conditioning"
+    ],
+    "howToUse": "Work a small amount between palms and distribute evenly through damp or dry hair to shape, smooth, and lock your finished style.",
+    "variants": [
+      {
+        "label": "150 ml",
+        "price": 935,
+        "mrp": 1100
+      }
+    ]
+  },
+  {
+    "id": "bf-1314",
+    "slug": "loreal-professionnel-tecni-art-full-volume-extra-mousse-250ml",
+    "category": "hair",
+    "subCategory": "Styling",
+    "brand": "L'Oréal Professionnel",
+    "name": "Tecni.Art Full Volume Extra Mousse (250 ml)",
+    "subtitle": "250 ml · L’Oréal Professionnel Care",
+    "price": 890,
+    "mrp": 990,
+    "tag": "Salon Pro",
+    "rating": 4.7,
+    "reviewCount": 42,
+    "inStock": true,
+    "visualForm": "mist",
+    "surfaceTone": "#F4F5F7",
+    "accentTone": "#2C3E50",
+    "imageUrl": "https://media.beautiful.in/media/catalog/product/cache/7c9a3bac3226bb16a4e00479967ed6c2/3/0/30165120-1.jpg",
+    "galleryImages": [
+      "https://media.beautiful.in/media/catalog/product/cache/7c9a3bac3226bb16a4e00479967ed6c2/3/0/30165120-1.jpg",
+      "https://media.beautiful.in/media/catalog/product/cache/7c9a3bac3226bb16a4e00479967ed6c2/i/m/images_1__1.jpg",
+      "https://media.beautiful.in/media/catalog/product/cache/7c9a3bac3226bb16a4e00479967ed6c2/i/m/images_1_1.jpg",
+      "https://media.beautiful.in/media/catalog/product/cache/7c9a3bac3226bb16a4e00479967ed6c2/3/0/30165120_en_01.jpg"
+    ],
+    "description": "L'Oréal Professionnel Tecni. ART Full Volume Extra is an extra strong hold, blow-dry volume mousse. Volume actives, ceramides and UV filters give movement-boosting action on the hair fibre with protection from sun-exposure. Creates big boudoir hair and overall volume without weighing the hair down.",
+    "keyIngredients": [
+      "Flexible Styling Polymers",
+      "Humidity-Control Shield",
+      "Thermo-Protective Conditioning"
+    ],
+    "howToUse": "Work a small amount between palms and distribute evenly through damp or dry hair to shape, smooth, and lock your finished style.",
+    "variants": [
+      {
+        "label": "250 ml",
+        "price": 890,
+        "mrp": 990
+      }
+    ]
+  },
+  {
+    "id": "bf-1315",
+    "slug": "loreal-professionnel-tecni-art-web-force-5-150ml",
+    "category": "hair",
+    "subCategory": "Styling",
+    "brand": "L'Oréal Professionnel",
+    "name": "Tecni.Art Web Force 5 (150 ml)",
+    "subtitle": "150 ml · L’Oréal Professionnel Care",
+    "price": 935,
+    "mrp": 990,
+    "tag": "Salon Pro",
+    "rating": 4.7,
+    "reviewCount": 42,
+    "inStock": true,
+    "visualForm": "shampoo",
+    "surfaceTone": "#F4F5F7",
+    "accentTone": "#2C3E50",
+    "imageUrl": "https://media.beautiful.in/media/catalog/product/cache/7c9a3bac3226bb16a4e00479967ed6c2/t/e/tecni-art-flex-web-slider-1.jpg",
+    "galleryImages": [
+      "https://media.beautiful.in/media/catalog/product/cache/7c9a3bac3226bb16a4e00479967ed6c2/t/e/tecni-art-flex-web-slider-1.jpg",
+      "https://media.beautiful.in/media/catalog/product/cache/7c9a3bac3226bb16a4e00479967ed6c2/t/e/tecni-art-flex-web-slider-2.jpg",
+      "https://media.beautiful.in/media/catalog/product/cache/7c9a3bac3226bb16a4e00479967ed6c2/t/e/tecni-art-flex-web-slider-3.jpg",
+      "https://media.beautiful.in/media/catalog/product/cache/7c9a3bac3226bb16a4e00479967ed6c2/t/e/tecni-art-flex-web-slider-4.jpg",
+      "https://media.beautiful.in/media/catalog/product/cache/7c9a3bac3226bb16a4e00479967ed6c2/t/e/tecni-art-flex-web-slider-5.jpg",
+      "https://media.beautiful.in/media/catalog/product/cache/7c9a3bac3226bb16a4e00479967ed6c2/t/e/tecni-art-flex-web-slider-6.jpg"
+    ],
+    "description": "Introducing L'Oréal Professional Tecni Art Web Force 5, the ultimate styling product for achieving strong and long-lasting hairstyles. With its innovative formula and advanced technology, this 150ml masterpiece will transform your hair styling routine and take your looks to new heights.",
+    "keyIngredients": [
+      "Flexible Styling Polymers",
+      "Humidity-Control Shield",
+      "Thermo-Protective Conditioning"
+    ],
+    "howToUse": "Work a small amount between palms and distribute evenly through damp or dry hair to shape, smooth, and lock your finished style.",
+    "variants": [
+      {
+        "label": "150 ml",
+        "price": 935,
+        "mrp": 990
+      }
+    ]
+  },
+  {
+    "id": "bf-1316",
+    "slug": "loreal-professionnel-tecni-art-fix-max-gel-force-6-200-ml",
+    "category": "hair",
+    "subCategory": "Styling",
+    "brand": "L'Oréal Professionnel",
+    "name": "Tecni.Art Fix Max Gel Force 6 (200 ml)",
+    "subtitle": "200 ml · L’Oréal Professionnel Care",
+    "price": 841,
+    "mrp": 990,
+    "tag": "Salon Pro",
+    "rating": 4.7,
+    "reviewCount": 42,
+    "inStock": true,
+    "visualForm": "shampoo",
+    "surfaceTone": "#F4F5F7",
+    "accentTone": "#2C3E50",
+    "imageUrl": "https://media.beautiful.in/media/catalog/product/cache/7c9a3bac3226bb16a4e00479967ed6c2/3/0/30165519-1.jpg",
+    "galleryImages": [
+      "https://media.beautiful.in/media/catalog/product/cache/7c9a3bac3226bb16a4e00479967ed6c2/3/0/30165519-1.jpg",
+      "https://media.beautiful.in/media/catalog/product/cache/7c9a3bac3226bb16a4e00479967ed6c2/s/h/shop-cb-00080-04-fix-max---200ml--1.jpg",
+      "https://media.beautiful.in/media/catalog/product/cache/7c9a3bac3226bb16a4e00479967ed6c2/i/m/images_1__2.jpg"
+    ],
+    "description": "Loreal Professional Tecni Art Fix Max Shaping Gel comes with a pleasant and refreshing frangrance. The gel itself is used for slicked back or spiky hairstyles. Made with Alcohol Denat and Fragrance this Shaping Gel leaves your hair smelling nice.",
+    "keyIngredients": [
+      "Flexible Styling Polymers",
+      "Humidity-Control Shield",
+      "Thermo-Protective Conditioning"
+    ],
+    "howToUse": "Work a small amount between palms and distribute evenly through damp or dry hair to shape, smooth, and lock your finished style.",
+    "variants": [
+      {
+        "label": "200 ml",
+        "price": 841,
+        "mrp": 990
+      }
+    ]
+  },
+  {
+    "id": "bf-1317",
+    "slug": "l-oreal-professionnel-serie-expert-aminexil-advanced-anti-hair-loss-activator-serum-90ml",
+    "category": "hair",
+    "subCategory": "Masks & Treatments",
+    "brand": "L'Oréal Professionnel",
+    "name": "Serie Expert Aminexil Advanced Anti-Hair Loss Activator Serum (90 ml)",
+    "subtitle": "90 ml · L’Oréal Professionnel Care",
+    "price": 2990,
+    "mrp": 3150,
+    "tag": "Salon Pro",
+    "rating": 4.7,
+    "reviewCount": 42,
+    "inStock": true,
+    "visualForm": "serum",
+    "surfaceTone": "#F4F5F7",
+    "accentTone": "#2C3E50",
+    "imageUrl": "https://media.beautiful.in/media/catalog/product/cache/7c9a3bac3226bb16a4e00479967ed6c2/3/4/3474637106331-1.png",
+    "description": "Introducing L'Oréal Professionnel's Aminexil Advanced Anti-Hair Loss Activator Serum aéé your ultimate solution to reduce hair loss to get healthy, voluminous hair.",
+    "keyIngredients": [
+      "1.5% Aminexil",
+      "Omega-6 Nutri-Complex",
+      "Niacinamide + Vitamin PP"
+    ],
+    "howToUse": "Part towel-dried hair and apply evenly directly onto the scalp, massaging gently with fingertips without rinsing.",
+    "variants": [
+      {
+        "label": "90 ml",
+        "price": 2990,
+        "mrp": 3150
+      }
+    ]
+  },
+  {
+    "id": "bf-1318",
+    "slug": "l-oreal-professionnel-serie-expert-absolut-repair-hair-mask-490gm",
+    "category": "hair",
+    "subCategory": "Masks & Treatments",
+    "brand": "L'Oréal Professionnel",
+    "name": "Serie Expert Absolut Repair Hair Mask ( g)",
+    "subtitle": "490 g · L’Oréal Professionnel Care",
+    "price": 1559,
+    "mrp": 1650,
+    "tag": "Salon Pro",
+    "rating": 4.7,
+    "reviewCount": 42,
+    "inStock": true,
+    "visualForm": "jar",
+    "surfaceTone": "#F4F5F7",
+    "accentTone": "#2C3E50",
+    "imageUrl": "https://media.beautiful.in/media/catalog/product/cache/7c9a3bac3226bb16a4e00479967ed6c2/8/9/8901526509362-1.jpg",
+    "galleryImages": [
+      "https://media.beautiful.in/media/catalog/product/cache/7c9a3bac3226bb16a4e00479967ed6c2/8/9/8901526509362-1.jpg",
+      "https://media.beautiful.in/media/catalog/product/cache/7c9a3bac3226bb16a4e00479967ed6c2/8/9/8901526509362-2.jpg",
+      "https://media.beautiful.in/media/catalog/product/cache/7c9a3bac3226bb16a4e00479967ed6c2/8/9/8901526509362-3.jpg",
+      "https://media.beautiful.in/media/catalog/product/cache/7c9a3bac3226bb16a4e00479967ed6c2/8/9/8901526509362-4.jpg"
+    ],
+    "description": "L'Oréal Professionnel Serie Expert Absolut Repair Instant Resurfacing Masque Deeply repairs and nourishes the weakened hair fiber, leaving your hair fully reconstructed, soft, shiny, softer and easier to detangle. Apply to towel dry-dried hair and leave for 3-5 minutes before rinsing thoroughly.",
+    "keyIngredients": [
+      "Gold Quinoa Extract",
+      "Wheat Germ Protein",
+      "Resurfacing Lipids"
+    ],
+    "howToUse": "Work through shampooed, towel-dried lengths and ends, leave on for 3–5 minutes (or 10–15 minutes with steam for creambaths), and rinse thoroughly.",
+    "variants": [
+      {
+        "label": "490 g",
+        "price": 1559,
+        "mrp": 1650
+      }
+    ]
+  },
+  {
+    "id": "bf-1319",
+    "slug": "l-oreal-professionnel-serie-expert-inforcer-b6-biotin-mask-490gm",
+    "category": "hair",
+    "subCategory": "Masks & Treatments",
+    "brand": "L'Oréal Professionnel",
+    "name": "Serie Expert Inforcer B6 + Biotin Mask ( g)",
+    "subtitle": "490 g · L’Oréal Professionnel Care",
+    "price": 1510,
+    "mrp": 1590,
+    "tag": "Salon Pro",
+    "rating": 4.7,
+    "reviewCount": 42,
+    "inStock": true,
+    "visualForm": "jar",
+    "surfaceTone": "#F4F5F7",
+    "accentTone": "#2C3E50",
+    "imageUrl": "https://media.beautiful.in/media/catalog/product/cache/7c9a3bac3226bb16a4e00479967ed6c2/8/9/8901526509287-1.jpg",
+    "galleryImages": [
+      "https://media.beautiful.in/media/catalog/product/cache/7c9a3bac3226bb16a4e00479967ed6c2/8/9/8901526509287-1.jpg",
+      "https://media.beautiful.in/media/catalog/product/cache/7c9a3bac3226bb16a4e00479967ed6c2/8/9/8901526509287-2.jpg",
+      "https://media.beautiful.in/media/catalog/product/cache/7c9a3bac3226bb16a4e00479967ed6c2/8/9/8901526509287-3.jpg",
+      "https://media.beautiful.in/media/catalog/product/cache/7c9a3bac3226bb16a4e00479967ed6c2/8/9/8901526509287-4.jpg",
+      "https://media.beautiful.in/media/catalog/product/cache/7c9a3bac3226bb16a4e00479967ed6c2/8/9/8901526509287-5.jpg"
+    ],
+    "description": "DESCRIPTION Expert Care mask for weak, brittle hair to reinforce strength &; reduce split ends. Enriched with the power of Vitamin B6 and Biotin, L'Oréal Professionnel Serie Expert Inforcer Strengthening Hair Mask reduces hair breakage and split ends, leaving hair stronger and easier to detangle.",
+    "keyIngredients": [
+      "Vitamin B6",
+      "Biotin",
+      "Anti-Breakage Conditioning Complex"
+    ],
+    "howToUse": "Work through shampooed, towel-dried lengths and ends, leave on for 3–5 minutes (or 10–15 minutes with steam for creambaths), and rinse thoroughly.",
+    "variants": [
+      {
+        "label": "490 g",
+        "price": 1510,
+        "mrp": 1590
+      }
+    ]
+  },
+  {
+    "id": "bf-1320",
+    "slug": "l-oreal-professionnel-serie-expert-metal-dx-anti-metal-cleansing-cream-shampoo-300-ml",
+    "category": "hair",
+    "subCategory": "Shampoo & Bond Care",
+    "brand": "L'Oréal Professionnel",
+    "name": "Serie Expert Metal DX Anti-Metal Cleansing Cream Shampoo (300 ML)",
+    "subtitle": "300 ml · L’Oréal Professionnel Care",
+    "price": 1260,
+    "mrp": 1400,
+    "tag": "Salon Pro",
+    "rating": 4.7,
+    "reviewCount": 42,
+    "inStock": true,
+    "visualForm": "shampoo",
+    "surfaceTone": "#F4F5F7",
+    "accentTone": "#2C3E50",
+    "imageUrl": "https://media.beautiful.in/media/catalog/product/cache/7c9a3bac3226bb16a4e00479967ed6c2/3/0/30163188-1.jpg",
+    "galleryImages": [
+      "https://media.beautiful.in/media/catalog/product/cache/7c9a3bac3226bb16a4e00479967ed6c2/3/0/30163188-1.jpg",
+      "https://media.beautiful.in/media/catalog/product/cache/7c9a3bac3226bb16a4e00479967ed6c2/3/0/30163188-2.jpg",
+      "https://media.beautiful.in/media/catalog/product/cache/7c9a3bac3226bb16a4e00479967ed6c2/3/0/30163188-3.jpg",
+      "https://media.beautiful.in/media/catalog/product/cache/7c9a3bac3226bb16a4e00479967ed6c2/3/0/30163188-4.jpg",
+      "https://media.beautiful.in/media/catalog/product/cache/7c9a3bac3226bb16a4e00479967ed6c2/3/0/30163188-5.jpg",
+      "https://media.beautiful.in/media/catalog/product/cache/7c9a3bac3226bb16a4e00479967ed6c2/3/0/30163188-6.jpg",
+      "https://media.beautiful.in/media/catalog/product/cache/7c9a3bac3226bb16a4e00479967ed6c2/3/0/30163188-7.jpg",
+      "https://media.beautiful.in/media/catalog/product/cache/7c9a3bac3226bb16a4e00479967ed6c2/3/0/30163188-8.jpg",
+      "https://media.beautiful.in/media/catalog/product/cache/7c9a3bac3226bb16a4e00479967ed6c2/3/0/30163188-9.jpg"
+    ],
+    "description": "The level of metal in hair varies, depending on hair porosity and on the water quality where we live. This patented technology with no sulfate is enriched with Glicoamine, a molecule small enough to penetrate and neutralize metal INSIDE the fiber. Hair is healthy looking and recovers its shine.",
+    "keyIngredients": [
+      "Glicoamine Neutralizer",
+      "Ionène Conditioning Care",
+      "Anti-Deposit Shield"
+    ],
+    "howToUse": "Emulsify through wet scalp and hair, massage into a rich lather for 1 minute, and rinse cleanly with lukewarm water.",
+    "variants": [
+      {
+        "label": "300 ml",
+        "price": 1260,
+        "mrp": 1400
+      }
+    ]
+  },
+  {
+    "id": "bf-1321",
+    "slug": "l-oreal-professionnel-serie-expert-metal-dx-anti-deposit-protector-mask-250-ml",
+    "category": "hair",
+    "subCategory": "Masks & Treatments",
+    "brand": "L'Oréal Professionnel",
+    "name": "Serie Expert Metal DX Anti-Deposit Protector Mask (250 ml)",
+    "subtitle": "250 ml · L’Oréal Professionnel Care",
+    "price": 1386,
+    "mrp": 1650,
+    "tag": "Salon Pro",
+    "rating": 4.7,
+    "reviewCount": 42,
+    "inStock": true,
+    "visualForm": "jar",
+    "surfaceTone": "#F4F5F7",
+    "accentTone": "#2C3E50",
+    "imageUrl": "https://media.beautiful.in/media/catalog/product/cache/7c9a3bac3226bb16a4e00479967ed6c2/3/0/30163362-1.jpg",
+    "galleryImages": [
+      "https://media.beautiful.in/media/catalog/product/cache/7c9a3bac3226bb16a4e00479967ed6c2/3/0/30163362-1.jpg",
+      "https://media.beautiful.in/media/catalog/product/cache/7c9a3bac3226bb16a4e00479967ed6c2/3/0/30163362-2.jpg",
+      "https://media.beautiful.in/media/catalog/product/cache/7c9a3bac3226bb16a4e00479967ed6c2/3/0/30163362-3.jpg",
+      "https://media.beautiful.in/media/catalog/product/cache/7c9a3bac3226bb16a4e00479967ed6c2/3/0/30163362-4.jpg",
+      "https://media.beautiful.in/media/catalog/product/cache/7c9a3bac3226bb16a4e00479967ed6c2/3/0/30163362-5.jpg",
+      "https://media.beautiful.in/media/catalog/product/cache/7c9a3bac3226bb16a4e00479967ed6c2/3/0/30163362-6.jpg",
+      "https://media.beautiful.in/media/catalog/product/cache/7c9a3bac3226bb16a4e00479967ed6c2/3/0/30163362-7.jpg",
+      "https://media.beautiful.in/media/catalog/product/cache/7c9a3bac3226bb16a4e00479967ed6c2/3/0/30163362-8.jpg",
+      "https://media.beautiful.in/media/catalog/product/cache/7c9a3bac3226bb16a4e00479967ed6c2/3/0/30163362-9.jpg"
+    ],
+    "description": "L'Oréal Professionnel Série Expert Metal Detox Mask is a professional hair mask for color-treated hair. This mask will not only nourish and soften the hair but also protect it from metal particles. The accumulation of metal particles on the hair depends on many aspects.",
+    "keyIngredients": [
+      "Glicoamine Neutralizer",
+      "Ionène Conditioning Care",
+      "Anti-Deposit Shield"
+    ],
+    "howToUse": "Work through shampooed, towel-dried lengths and ends, leave on for 3–5 minutes (or 10–15 minutes with steam for creambaths), and rinse thoroughly.",
+    "variants": [
+      {
+        "label": "250 ml",
+        "price": 1386,
+        "mrp": 1650
+      }
+    ]
+  },
+  {
+    "id": "bf-1322",
+    "slug": "l-oreal-professionnel-serie-expert-vitamino-color-masque-250-ml",
+    "category": "hair",
+    "subCategory": "Masks & Treatments",
+    "brand": "L'Oréal Professionnel",
+    "name": "Serie Expert Vitamino Color Masque (250 ml)",
+    "subtitle": "250 ml · L’Oréal Professionnel Care",
+    "price": 840,
+    "mrp": 999,
+    "tag": "Salon Pro",
+    "rating": 4.7,
+    "reviewCount": 42,
+    "inStock": true,
+    "visualForm": "jar",
+    "surfaceTone": "#F4F5F7",
+    "accentTone": "#2C3E50",
+    "imageUrl": "https://media.beautiful.in/media/catalog/product/cache/7c9a3bac3226bb16a4e00479967ed6c2/8/9/8901526509195-1.jpg",
+    "galleryImages": [
+      "https://media.beautiful.in/media/catalog/product/cache/7c9a3bac3226bb16a4e00479967ed6c2/8/9/8901526509195-1.jpg",
+      "https://media.beautiful.in/media/catalog/product/cache/7c9a3bac3226bb16a4e00479967ed6c2/8/9/8901526509195-2.jpg",
+      "https://media.beautiful.in/media/catalog/product/cache/7c9a3bac3226bb16a4e00479967ed6c2/8/9/8901526509195-3.jpg",
+      "https://media.beautiful.in/media/catalog/product/cache/7c9a3bac3226bb16a4e00479967ed6c2/8/9/8901526509195-4.jpg",
+      "https://media.beautiful.in/media/catalog/product/cache/7c9a3bac3226bb16a4e00479967ed6c2/8/9/8901526509195-5.jpg",
+      "https://media.beautiful.in/media/catalog/product/cache/7c9a3bac3226bb16a4e00479967ed6c2/8/9/8901526509195-6.jpg",
+      "https://media.beautiful.in/media/catalog/product/cache/7c9a3bac3226bb16a4e00479967ed6c2/8/9/8901526509195-7.jpg",
+      "https://media.beautiful.in/media/catalog/product/cache/7c9a3bac3226bb16a4e00479967ed6c2/8/9/8901526509195-8.jpg",
+      "https://media.beautiful.in/media/catalog/product/cache/7c9a3bac3226bb16a4e00479967ed6c2/8/9/8901526509195-9.jpg",
+      "https://media.beautiful.in/media/catalog/product/cache/7c9a3bac3226bb16a4e00479967ed6c2/8/9/8901526509195-10.jpg"
+    ],
+    "description": "L'Oréal Professionnel Serie Expert Vitamino Color Color Radiance Masque Fight the fade with the nourishing Vitamino Colour A-OX Gel-Masque targets weakened and damaged areas of coloured hair and wraps them a lightweight film to protect against every day wear and tear.",
+    "keyIngredients": [
+      "Resveratrol Polyphenols",
+      "Panthenol",
+      "UV Colour-Shield Filter"
+    ],
+    "howToUse": "Work through shampooed, towel-dried lengths and ends, leave on for 3–5 minutes (or 10–15 minutes with steam for creambaths), and rinse thoroughly.",
+    "variants": [
+      {
+        "label": "250 ml",
+        "price": 840,
+        "mrp": 999
+      }
+    ]
+  },
+  {
+    "id": "bf-1323",
+    "slug": "l-oreal-professionnel-serie-expert-silver-shampoo-300-ml",
+    "category": "hair",
+    "subCategory": "Shampoo & Bond Care",
+    "brand": "L'Oréal Professionnel",
+    "name": "Serie Expert Silver Shampoo (300 ml)",
+    "subtitle": "300 ml · L’Oréal Professionnel Care",
+    "price": 667,
+    "mrp": 795,
+    "tag": "Salon Pro",
+    "rating": 4.7,
+    "reviewCount": 42,
+    "inStock": true,
+    "visualForm": "shampoo",
+    "surfaceTone": "#F4F5F7",
+    "accentTone": "#2C3E50",
+    "imageUrl": "https://media.beautiful.in/media/catalog/product/cache/7c9a3bac3226bb16a4e00479967ed6c2/3/4/3474636974115-1.jpg",
+    "galleryImages": [
+      "https://media.beautiful.in/media/catalog/product/cache/7c9a3bac3226bb16a4e00479967ed6c2/3/4/3474636974115-1.jpg",
+      "https://media.beautiful.in/media/catalog/product/cache/7c9a3bac3226bb16a4e00479967ed6c2/3/4/3474636974115-2.jpg",
+      "https://media.beautiful.in/media/catalog/product/cache/7c9a3bac3226bb16a4e00479967ed6c2/3/4/3474636974115-3.jpg",
+      "https://media.beautiful.in/media/catalog/product/cache/7c9a3bac3226bb16a4e00479967ed6c2/3/4/3474636974115-4.jpg",
+      "https://media.beautiful.in/media/catalog/product/cache/7c9a3bac3226bb16a4e00479967ed6c2/3/4/3474636974115-5.jpg",
+      "https://media.beautiful.in/media/catalog/product/cache/7c9a3bac3226bb16a4e00479967ed6c2/3/4/3474636974115-6.jpg"
+    ],
+    "description": "L'Oréal Professionnel Serie Expert Silver Neutralising Shampoo Showcase the beauty of grey, white or light blonde hair with our number one colour clarifying purple shampoo. The neutralising system, enriched with magnesium and anti-yellowing agents, counteracts unwanted brassy tones.",
+    "keyIngredients": [
+      "Violet / Blue Calibrated Dyes",
+      "Amino Acids",
+      "Gentle Surfactant Base"
+    ],
+    "howToUse": "Emulsify through wet scalp and hair, massage into a rich lather for 1 minute, and rinse cleanly with lukewarm water.",
+    "variants": [
+      {
+        "label": "300 ml",
+        "price": 667,
+        "mrp": 795
+      }
+    ]
+  },
+  {
+    "id": "bf-1324",
+    "slug": "l-oreal-professionnel-serie-expert-liss-unlimited-shampoo-300-ml",
+    "category": "hair",
+    "subCategory": "Shampoo & Bond Care",
+    "brand": "L'Oréal Professionnel",
+    "name": "Serie Expert Liss Unlimited Shampoo (300 ml)",
+    "subtitle": "300 ml · L’Oréal Professionnel Care",
+    "price": 667,
+    "mrp": 795,
+    "tag": "Salon Pro",
+    "rating": 4.7,
+    "reviewCount": 42,
+    "inStock": true,
+    "visualForm": "shampoo",
+    "surfaceTone": "#F4F5F7",
+    "accentTone": "#2C3E50",
+    "imageUrl": "https://media.beautiful.in/media/catalog/product/cache/7c9a3bac3226bb16a4e00479967ed6c2/8/9/8901526509263-1.jpg",
+    "galleryImages": [
+      "https://media.beautiful.in/media/catalog/product/cache/7c9a3bac3226bb16a4e00479967ed6c2/8/9/8901526509263-1.jpg",
+      "https://media.beautiful.in/media/catalog/product/cache/7c9a3bac3226bb16a4e00479967ed6c2/8/9/8901526509263-2.jpg",
+      "https://media.beautiful.in/media/catalog/product/cache/7c9a3bac3226bb16a4e00479967ed6c2/8/9/8901526509263-3.jpg",
+      "https://media.beautiful.in/media/catalog/product/cache/7c9a3bac3226bb16a4e00479967ed6c2/8/9/8901526509263-4.jpg",
+      "https://media.beautiful.in/media/catalog/product/cache/7c9a3bac3226bb16a4e00479967ed6c2/8/9/8901526509263-5.jpg",
+      "https://media.beautiful.in/media/catalog/product/cache/7c9a3bac3226bb16a4e00479967ed6c2/8/9/8901526509263-6.jpg",
+      "https://media.beautiful.in/media/catalog/product/cache/7c9a3bac3226bb16a4e00479967ed6c2/8/9/8901526509263-7.jpg",
+      "https://media.beautiful.in/media/catalog/product/cache/7c9a3bac3226bb16a4e00479967ed6c2/8/9/8901526509263-8.jpg",
+      "https://media.beautiful.in/media/catalog/product/cache/7c9a3bac3226bb16a4e00479967ed6c2/8/9/8901526509263-9.jpg"
+    ],
+    "description": "L'Oréal Professionnel Serie Expert Liss Unlimited Intense Smoothing Shampoo Only your hairdresser can give your rebellious hair the right amount of nourishment and Pro-Keratin, to help discipline your hair for 4 days. Discover the Liss Unlimited Shampoo by exclusively in L'Oréal Professionnel salons.",
+    "keyIngredients": [
+      "Pro-Keratin Complex",
+      "Kukui Nut Oil",
+      "Evening Primrose Oil"
+    ],
+    "howToUse": "Emulsify through wet scalp and hair, massage into a rich lather for 1 minute, and rinse cleanly with lukewarm water.",
+    "variants": [
+      {
+        "label": "300 ml",
+        "price": 667,
+        "mrp": 795
+      }
+    ]
+  },
+  {
+    "id": "bf-1325",
+    "slug": "l-oreal-professionnel-serie-expert-liss-unlimited-serum-125-ml",
+    "category": "hair",
+    "subCategory": "Styling",
+    "brand": "L'Oréal Professionnel",
+    "name": "Serie Expert Liss Unlimited Serum (125 ml)",
+    "subtitle": "125 ml · L’Oréal Professionnel Care",
+    "price": 1112,
+    "mrp": 1200,
+    "tag": "Salon Pro",
+    "rating": 4.7,
+    "reviewCount": 42,
+    "inStock": true,
+    "visualForm": "serum",
+    "surfaceTone": "#F4F5F7",
+    "accentTone": "#2C3E50",
+    "imageUrl": "https://media.beautiful.in/media/catalog/product/cache/7c9a3bac3226bb16a4e00479967ed6c2/8/9/8901526541317-1.jpeg",
+    "galleryImages": [
+      "https://media.beautiful.in/media/catalog/product/cache/7c9a3bac3226bb16a4e00479967ed6c2/8/9/8901526541317-1.jpeg",
+      "https://media.beautiful.in/media/catalog/product/cache/7c9a3bac3226bb16a4e00479967ed6c2/8/9/8901526541317-2.jpeg",
+      "https://media.beautiful.in/media/catalog/product/cache/7c9a3bac3226bb16a4e00479967ed6c2/8/9/8901526541317-3.jpeg"
+    ],
+    "description": "L'Oréal Professionnel Serie Expert Liss Unlimited Shine Perfecting Blow Dry Oil Serum The Liss Unlimited Shine Perfecting Blow-Dry Oil contains smoothing agents to provide a long-lasting, anti-humidity shield which controls your hair and keeps it frizz-free.",
+    "keyIngredients": [
+      "Pro-Keratin Complex",
+      "Kukui Nut Oil",
+      "Evening Primrose Oil"
+    ],
+    "howToUse": "Warm 1–2 pumps between palms and smooth evenly through damp or dry mid-lengths and ends to boost shine and tame frizz.",
+    "variants": [
+      {
+        "label": "125 ml",
+        "price": 1112,
+        "mrp": 1200
+      }
+    ]
+  },
+  {
+    "id": "bf-1326",
+    "slug": "l-oreal-professionnel-serie-expert-liss-unlimited-masque-250-ml",
+    "category": "hair",
+    "subCategory": "Masks & Treatments",
+    "brand": "L'Oréal Professionnel",
+    "name": "Serie Expert Liss Unlimited Masque (250 ml)",
+    "subtitle": "250 ml · L’Oréal Professionnel Care",
+    "price": 891,
+    "mrp": 990,
+    "tag": "Salon Pro",
+    "rating": 4.7,
+    "reviewCount": 42,
+    "inStock": true,
+    "visualForm": "jar",
+    "surfaceTone": "#F4F5F7",
+    "accentTone": "#2C3E50",
+    "imageUrl": "https://media.beautiful.in/media/catalog/product/cache/7c9a3bac3226bb16a4e00479967ed6c2/8/9/8901526509232-1.jpg",
+    "galleryImages": [
+      "https://media.beautiful.in/media/catalog/product/cache/7c9a3bac3226bb16a4e00479967ed6c2/8/9/8901526509232-1.jpg",
+      "https://media.beautiful.in/media/catalog/product/cache/7c9a3bac3226bb16a4e00479967ed6c2/8/9/8901526509232-2.jpg",
+      "https://media.beautiful.in/media/catalog/product/cache/7c9a3bac3226bb16a4e00479967ed6c2/8/9/8901526509232-3.jpg",
+      "https://media.beautiful.in/media/catalog/product/cache/7c9a3bac3226bb16a4e00479967ed6c2/8/9/8901526509232-4.jpg",
+      "https://media.beautiful.in/media/catalog/product/cache/7c9a3bac3226bb16a4e00479967ed6c2/8/9/8901526509232-5.jpg",
+      "https://media.beautiful.in/media/catalog/product/cache/7c9a3bac3226bb16a4e00479967ed6c2/8/9/8901526509232-6.jpg",
+      "https://media.beautiful.in/media/catalog/product/cache/7c9a3bac3226bb16a4e00479967ed6c2/8/9/8901526509232-7.jpg",
+      "https://media.beautiful.in/media/catalog/product/cache/7c9a3bac3226bb16a4e00479967ed6c2/8/9/8901526509232-8.jpg",
+      "https://media.beautiful.in/media/catalog/product/cache/7c9a3bac3226bb16a4e00479967ed6c2/8/9/8901526509232-9.jpg",
+      "https://media.beautiful.in/media/catalog/product/cache/7c9a3bac3226bb16a4e00479967ed6c2/8/9/8901526509232-10.jpg"
+    ],
+    "description": "L'Oréal Professionnel Serie Expert Liss Unlimited Intense Smoothing Masque This luscious smoothing hair masque nourishes, smoothes and protects your hair fibers against humidity. Luxuriously bathing your hair in hydration, polishing its surface and providing an effectiv humidity blocker.",
+    "keyIngredients": [
+      "Pro-Keratin Complex",
+      "Kukui Nut Oil",
+      "Evening Primrose Oil"
+    ],
+    "howToUse": "Work through shampooed, towel-dried lengths and ends, leave on for 3–5 minutes (or 10–15 minutes with steam for creambaths), and rinse thoroughly.",
+    "variants": [
+      {
+        "label": "250 ml",
+        "price": 891,
+        "mrp": 990
+      }
+    ]
+  },
+  {
+    "id": "bf-1327",
+    "slug": "l-oreal-professionnel-serie-expert-inforcer-shampoo-300-ml",
+    "category": "hair",
+    "subCategory": "Shampoo & Bond Care",
+    "brand": "L'Oréal Professionnel",
+    "name": "Serie Expert Inforcer Shampoo (300 ml)",
+    "subtitle": "300 ml · L’Oréal Professionnel Care",
+    "price": 672,
+    "mrp": 795,
+    "tag": "Salon Pro",
+    "rating": 4.7,
+    "reviewCount": 42,
+    "inStock": true,
+    "visualForm": "shampoo",
+    "surfaceTone": "#F4F5F7",
+    "accentTone": "#2C3E50",
+    "imageUrl": "https://media.beautiful.in/media/catalog/product/cache/7c9a3bac3226bb16a4e00479967ed6c2/8/9/8901526509300-1.jpg",
+    "galleryImages": [
+      "https://media.beautiful.in/media/catalog/product/cache/7c9a3bac3226bb16a4e00479967ed6c2/8/9/8901526509300-1.jpg",
+      "https://media.beautiful.in/media/catalog/product/cache/7c9a3bac3226bb16a4e00479967ed6c2/8/9/8901526509300-2.jpg",
+      "https://media.beautiful.in/media/catalog/product/cache/7c9a3bac3226bb16a4e00479967ed6c2/8/9/8901526509300-3.jpg",
+      "https://media.beautiful.in/media/catalog/product/cache/7c9a3bac3226bb16a4e00479967ed6c2/8/9/8901526509300-4.jpg",
+      "https://media.beautiful.in/media/catalog/product/cache/7c9a3bac3226bb16a4e00479967ed6c2/8/9/8901526509300-5.jpg",
+      "https://media.beautiful.in/media/catalog/product/cache/7c9a3bac3226bb16a4e00479967ed6c2/8/9/8901526509300-6.jpg"
+    ],
+    "description": "L'Oréal Professionnel Serie Expert Inforcer Strengthening Anti-Breakage Shampoo Inforcer reinforcing shampoo is designed to target breakage and split ends, leaving hair soft and healthy. With continued use the Inforcer Shampoo helps your hair to become more resistant and stronger.",
+    "keyIngredients": [
+      "Vitamin B6",
+      "Biotin",
+      "Anti-Breakage Conditioning Complex"
+    ],
+    "howToUse": "Emulsify through wet scalp and hair, massage into a rich lather for 1 minute, and rinse cleanly with lukewarm water.",
+    "variants": [
+      {
+        "label": "300 ml",
+        "price": 672,
+        "mrp": 795
+      }
+    ]
+  },
+  {
+    "id": "bf-1328",
+    "slug": "l-oreal-professionnel-serie-expert-inforcer-masque-250-ml",
+    "category": "hair",
+    "subCategory": "Masks & Treatments",
+    "brand": "L'Oréal Professionnel",
+    "name": "Serie Expert Inforcer Masque (250 ml)",
+    "subtitle": "250 ml · L’Oréal Professionnel Care",
+    "price": 891,
+    "mrp": 990,
+    "tag": "Salon Pro",
+    "rating": 4.7,
+    "reviewCount": 42,
+    "inStock": true,
+    "visualForm": "jar",
+    "surfaceTone": "#F4F5F7",
+    "accentTone": "#2C3E50",
+    "imageUrl": "https://media.beautiful.in/media/catalog/product/cache/7c9a3bac3226bb16a4e00479967ed6c2/8/9/8901526509270-1.jpg",
+    "galleryImages": [
+      "https://media.beautiful.in/media/catalog/product/cache/7c9a3bac3226bb16a4e00479967ed6c2/8/9/8901526509270-1.jpg",
+      "https://media.beautiful.in/media/catalog/product/cache/7c9a3bac3226bb16a4e00479967ed6c2/8/9/8901526509270-2.jpg",
+      "https://media.beautiful.in/media/catalog/product/cache/7c9a3bac3226bb16a4e00479967ed6c2/8/9/8901526509270-3.jpg",
+      "https://media.beautiful.in/media/catalog/product/cache/7c9a3bac3226bb16a4e00479967ed6c2/8/9/8901526509270-4.jpg",
+      "https://media.beautiful.in/media/catalog/product/cache/7c9a3bac3226bb16a4e00479967ed6c2/8/9/8901526509270-5.jpg",
+      "https://media.beautiful.in/media/catalog/product/cache/7c9a3bac3226bb16a4e00479967ed6c2/8/9/8901526509270-6.jpg"
+    ],
+    "description": "L'Oréal Professionnel Serie Expert Inforcer Strengthening Anti-Breakage Masque Inforcer Masque, for strengthening fragile hair. With a Biotin and B6 vitamin-enriched boost, this reinforcing masque is designed to target breakage and split ends, leaving hair soft and healthy.",
+    "keyIngredients": [
+      "Vitamin B6",
+      "Biotin",
+      "Anti-Breakage Conditioning Complex"
+    ],
+    "howToUse": "Work through shampooed, towel-dried lengths and ends, leave on for 3–5 minutes (or 10–15 minutes with steam for creambaths), and rinse thoroughly.",
+    "variants": [
+      {
+        "label": "250 ml",
+        "price": 891,
+        "mrp": 990
+      }
+    ]
+  },
+  {
+    "id": "bf-1329",
+    "slug": "l-oreal-professionnel-serie-expert-density-advanced-shampoo-300-ml",
+    "category": "hair",
+    "subCategory": "Shampoo & Bond Care",
+    "brand": "L'Oréal Professionnel",
+    "name": "Serie Expert Density Advanced Shampoo (300 ml)",
+    "subtitle": "300 ml · L’Oréal Professionnel Care",
+    "price": 667,
+    "mrp": 795,
+    "tag": "Salon Pro",
+    "rating": 4.7,
+    "reviewCount": 42,
+    "inStock": true,
+    "visualForm": "shampoo",
+    "surfaceTone": "#F4F5F7",
+    "accentTone": "#2C3E50",
+    "imageUrl": "https://media.beautiful.in/media/catalog/product/cache/7c9a3bac3226bb16a4e00479967ed6c2/8/9/8901526509331-1.jpg",
+    "galleryImages": [
+      "https://media.beautiful.in/media/catalog/product/cache/7c9a3bac3226bb16a4e00479967ed6c2/8/9/8901526509331-1.jpg",
+      "https://media.beautiful.in/media/catalog/product/cache/7c9a3bac3226bb16a4e00479967ed6c2/8/9/8901526509331-2.jpg"
+    ],
+    "description": "L'Oréal Professionnel Serie Expert Density Advanced Bodifying Shampoo This anti-thinning densifying shampoo for fine hair helps nourish the roots, restore vitality and give the feeling of renewed density to thinning hair.",
+    "keyIngredients": [
+      "1.5% Aminexil",
+      "Omega-6 Nutri-Complex",
+      "Niacinamide + Vitamin PP"
+    ],
+    "howToUse": "Emulsify through wet scalp and hair, massage into a rich lather for 1 minute, and rinse cleanly with lukewarm water.",
+    "variants": [
+      {
+        "label": "300 ml",
+        "price": 667,
+        "mrp": 795
+      }
+    ]
+  },
+  {
+    "id": "bf-1330",
+    "slug": "l-oreal-professionnel-serie-expert-absolut-repair-shampoo-300-ml",
+    "category": "hair",
+    "subCategory": "Shampoo & Bond Care",
+    "brand": "L'Oréal Professionnel",
+    "name": "Serie Expert Absolut Repair Shampoo (300 ml)",
+    "subtitle": "300 ml · L’Oréal Professionnel Care",
+    "price": 667,
+    "mrp": 795,
+    "tag": "Salon Pro",
+    "rating": 4.7,
+    "reviewCount": 42,
+    "inStock": true,
+    "visualForm": "shampoo",
+    "surfaceTone": "#F4F5F7",
+    "accentTone": "#2C3E50",
+    "imageUrl": "https://media.beautiful.in/media/catalog/product/cache/7c9a3bac3226bb16a4e00479967ed6c2/8/9/8901526509386-1.jpg",
+    "galleryImages": [
+      "https://media.beautiful.in/media/catalog/product/cache/7c9a3bac3226bb16a4e00479967ed6c2/8/9/8901526509386-1.jpg",
+      "https://media.beautiful.in/media/catalog/product/cache/7c9a3bac3226bb16a4e00479967ed6c2/8/9/8901526509386-2.jpg",
+      "https://media.beautiful.in/media/catalog/product/cache/7c9a3bac3226bb16a4e00479967ed6c2/8/9/8901526509386-3.jpg",
+      "https://media.beautiful.in/media/catalog/product/cache/7c9a3bac3226bb16a4e00479967ed6c2/8/9/8901526509386-4.jpg",
+      "https://media.beautiful.in/media/catalog/product/cache/7c9a3bac3226bb16a4e00479967ed6c2/8/9/8901526509386-5.jpg",
+      "https://media.beautiful.in/media/catalog/product/cache/7c9a3bac3226bb16a4e00479967ed6c2/8/9/8901526509386-6.jpg"
+    ],
+    "description": "L'Oréal Professionnel Serie Expert Absolut Repair Instant Resurfacing Shampoo Repairs and strengthens the weakened parts of the hair fiber. Damaged and weakened hair feels reconstructed and transformed.",
+    "keyIngredients": [
+      "Gold Quinoa Extract",
+      "Wheat Germ Protein",
+      "Resurfacing Lipids"
+    ],
+    "howToUse": "Emulsify through wet scalp and hair, massage into a rich lather for 1 minute, and rinse cleanly with lukewarm water.",
+    "variants": [
+      {
+        "label": "300 ml",
+        "price": 667,
+        "mrp": 795
+      }
+    ]
+  },
+  {
+    "id": "bf-1331",
+    "slug": "l-oreal-professionnel-serie-expert-absolut-repair-masque-250-ml",
+    "category": "hair",
+    "subCategory": "Masks & Treatments",
+    "brand": "L'Oréal Professionnel",
+    "name": "Serie Expert Absolut Repair Masque (250 ml)",
+    "subtitle": "250 ml · L’Oréal Professionnel Care",
+    "price": 840,
+    "mrp": 999,
+    "tag": "Salon Pro",
+    "rating": 4.7,
+    "reviewCount": 42,
+    "inStock": true,
+    "visualForm": "jar",
+    "surfaceTone": "#F4F5F7",
+    "accentTone": "#2C3E50",
+    "imageUrl": "https://media.beautiful.in/media/catalog/product/cache/7c9a3bac3226bb16a4e00479967ed6c2/8/9/8901526509355-1.jpg",
+    "galleryImages": [
+      "https://media.beautiful.in/media/catalog/product/cache/7c9a3bac3226bb16a4e00479967ed6c2/8/9/8901526509355-1.jpg",
+      "https://media.beautiful.in/media/catalog/product/cache/7c9a3bac3226bb16a4e00479967ed6c2/8/9/8901526509355-2.jpg",
+      "https://media.beautiful.in/media/catalog/product/cache/7c9a3bac3226bb16a4e00479967ed6c2/8/9/8901526509355-3.jpg",
+      "https://media.beautiful.in/media/catalog/product/cache/7c9a3bac3226bb16a4e00479967ed6c2/8/9/8901526509355-4.jpg",
+      "https://media.beautiful.in/media/catalog/product/cache/7c9a3bac3226bb16a4e00479967ed6c2/8/9/8901526509355-5.jpg",
+      "https://media.beautiful.in/media/catalog/product/cache/7c9a3bac3226bb16a4e00479967ed6c2/8/9/8901526509355-6.jpg"
+    ],
+    "description": "L'Oréal Professionnel Serie Expert Absolut Repair Instant Resurfacing Masque Deeply repairs and nourishes the weakened hair fiber, leaving your hair fully reconstructed, soft, shiny, softer and easier to detangle. Apply to towel dry-dried hair and leave for 3-5 minutes before rinsing thoroughly.",
+    "keyIngredients": [
+      "Gold Quinoa Extract",
+      "Wheat Germ Protein",
+      "Resurfacing Lipids"
+    ],
+    "howToUse": "Work through shampooed, towel-dried lengths and ends, leave on for 3–5 minutes (or 10–15 minutes with steam for creambaths), and rinse thoroughly.",
+    "variants": [
+      {
+        "label": "250 ml",
+        "price": 840,
+        "mrp": 999
+      }
+    ]
+  },
+  {
+    "id": "bf-1332",
+    "slug": "anti-grease-shampoo-loreal-professionnel-expert",
+    "category": "hair",
+    "subCategory": "Shampoo & Bond Care",
+    "brand": "L'Oréal Professionnel",
+    "name": "Scalp Advanced Anti-Oiliness Shampoo for Oily Scalp, Less scalp sebum, 4% AHA (1500 ml)",
+    "subtitle": "1500 ml · L’Oréal Professionnel Care",
+    "price": 2700,
+    "mrp": 3000,
+    "tag": "Salon Pro",
+    "rating": 4.7,
+    "reviewCount": 42,
+    "inStock": true,
+    "visualForm": "serum",
+    "surfaceTone": "#F4F5F7",
+    "accentTone": "#2C3E50",
+    "imageUrl": "https://media.beautiful.in/media/catalog/product/cache/7c9a3bac3226bb16a4e00479967ed6c2/0/0/001953952-1_optimised.jpg",
+    "galleryImages": [
+      "https://media.beautiful.in/media/catalog/product/cache/7c9a3bac3226bb16a4e00479967ed6c2/0/0/001953952-1_optimised.jpg",
+      "https://media.beautiful.in/media/catalog/product/cache/7c9a3bac3226bb16a4e00479967ed6c2/0/0/001953952-2_optimised.jpg",
+      "https://media.beautiful.in/media/catalog/product/cache/7c9a3bac3226bb16a4e00479967ed6c2/0/0/001953952-3_optimised.jpg",
+      "https://media.beautiful.in/media/catalog/product/cache/7c9a3bac3226bb16a4e00479967ed6c2/0/0/001953952-4_optimised.jpg",
+      "https://media.beautiful.in/media/catalog/product/cache/7c9a3bac3226bb16a4e00479967ed6c2/0/0/001953952-5_optimised.jpg",
+      "https://media.beautiful.in/media/catalog/product/cache/7c9a3bac3226bb16a4e00479967ed6c2/0/0/001953952-6_optimised.jpg",
+      "https://media.beautiful.in/media/catalog/product/cache/7c9a3bac3226bb16a4e00479967ed6c2/0/0/001953952-7_optimised.jpg",
+      "https://media.beautiful.in/media/catalog/product/cache/7c9a3bac3226bb16a4e00479967ed6c2/0/0/001953952-8_optimised.jpg",
+      "https://media.beautiful.in/media/catalog/product/cache/7c9a3bac3226bb16a4e00479967ed6c2/0/0/001953952-9_optimised.jpg"
+    ],
+    "description": "Highlights Loreal Serie Expert Scalp Advanced Anti-Oiliness Dermo Purifier Shampoo 1500ml About this item Product Description Loreal Serie Expert Scalp Advanced Anti-Oiliness Dermo Purifier Shampoo 1500ml Ingredients Potassium Sorbate Directions On wet scalp & hair; Gently emulsify; Rinse Ingredients.",
+    "keyIngredients": [
+      "4% AHA / BHA Purifier",
+      "Niacinamide",
+      "Piroctone Olamine / Kaolin Clay"
+    ],
+    "howToUse": "Emulsify through wet scalp and hair, massage into a rich lather for 1 minute, and rinse cleanly with lukewarm water.",
+    "variants": [
+      {
+        "label": "1500 ml",
+        "price": 2700,
+        "mrp": 3000
+      }
+    ]
+  },
+  {
+    "id": "bf-1333",
+    "slug": "l-oreal-professionnel-paris-volume-dust-provides-weightless-volume",
+    "category": "hair",
+    "subCategory": "Styling",
+    "brand": "L'Oréal Professionnel",
+    "name": "Volume Dust Texture Powder 7 g",
+    "subtitle": "7 g · L’Oréal Professionnel Care",
+    "price": 1134,
+    "mrp": 1200,
+    "tag": "Salon Pro",
+    "rating": 4.7,
+    "reviewCount": 42,
+    "inStock": true,
+    "visualForm": "mist",
+    "surfaceTone": "#F4F5F7",
+    "accentTone": "#2C3E50",
+    "imageUrl": "https://media.beautiful.in/media/catalog/product/cache/7c9a3bac3226bb16a4e00479967ed6c2/5/_/5_1.jpg",
+    "galleryImages": [
+      "https://media.beautiful.in/media/catalog/product/cache/7c9a3bac3226bb16a4e00479967ed6c2/5/_/5_1.jpg",
+      "https://media.beautiful.in/media/catalog/product/cache/7c9a3bac3226bb16a4e00479967ed6c2/4/_/4_1.jpg",
+      "https://media.beautiful.in/media/catalog/product/cache/7c9a3bac3226bb16a4e00479967ed6c2/3/_/3_2.jpg",
+      "https://media.beautiful.in/media/catalog/product/cache/7c9a3bac3226bb16a4e00479967ed6c2/2/_/2_2.jpg",
+      "https://media.beautiful.in/media/catalog/product/cache/7c9a3bac3226bb16a4e00479967ed6c2/1/_/1_3_2.jpg"
+    ],
+    "description": "Professional runway styling formula delivering weightless hold, workable texture, and humidity-shielded definition with zero sticky residue.",
+    "keyIngredients": [
+      "Flexible Styling Polymers",
+      "Humidity-Control Shield",
+      "Thermo-Protective Conditioning"
+    ],
+    "howToUse": "Sprinkle a small pinch lightly onto dry roots and work through with fingertips for instant lift and matte volume.",
+    "variants": [
+      {
+        "label": "7 g",
+        "price": 1134,
+        "mrp": 1200
+      }
+    ]
+  },
+  {
+    "id": "bf-1334",
+    "slug": "l-oreal-professionnel-paris-dulcia-advanced-ionene-g-2-sensitized-hair-long-last-perm-200ml",
+    "category": "hair",
+    "subCategory": "Colour & Beard",
+    "brand": "L'Oréal Professionnel",
+    "name": "Dulcia Advanced Ionene G 2 Sensitized Hair Long Last Perm (200 ml)",
+    "subtitle": "200 ml · Professional Salon Formula",
+    "price": 630,
+    "mrp": 700,
+    "tag": "Salon Pro",
+    "rating": 4.7,
+    "reviewCount": 42,
+    "inStock": true,
+    "visualForm": "shampoo",
+    "surfaceTone": "#F5F2EE",
+    "accentTone": "#7C4D3A",
+    "imageUrl": "https://media.beautiful.in/media/catalog/product/cache/7c9a3bac3226bb16a4e00479967ed6c2/u/n/untitled_design_3_.png",
+    "description": "Long-lasting salon waving and perm lotion powered by Ionène G conditioning technology to protect keratin integrity while building resilient curls.",
+    "keyIngredients": [
+      "Ionène G Conditioning Complex",
+      "Buffered Thioglycolate Base",
+      "Wave-Locking Care Agents"
+    ],
+    "howToUse": "Follow professional strand-test diagnostic steps carefully; process on sectioned hair, neutralize completely, and rinse thoroughly.",
+    "variants": [
+      {
+        "label": "200 ml",
+        "price": 630,
+        "mrp": 700
+      }
+    ]
+  },
+  {
+    "id": "bf-1335",
+    "slug": "l-oreal-professionnel-paris-dulcia-advanced-ionene-g-0-resistant-hair-long-last-perm-200ml",
+    "category": "hair",
+    "subCategory": "Colour & Beard",
+    "brand": "L'Oréal Professionnel",
+    "name": "Dulcia Advanced Ionene G 0 Resistant Hair Long Last Perm (200 ml)",
+    "subtitle": "200 ml · Professional Salon Formula",
+    "price": 625,
+    "mrp": 665,
+    "tag": "Salon Pro",
+    "rating": 4.7,
+    "reviewCount": 42,
+    "inStock": true,
+    "visualForm": "shampoo",
+    "surfaceTone": "#F5F2EE",
+    "accentTone": "#7C4D3A",
+    "imageUrl": "https://media.beautiful.in/media/catalog/product/cache/7c9a3bac3226bb16a4e00479967ed6c2/u/n/untitled_design_2_.png",
+    "description": "L'oreal Professionnel Dulcia Advanced Perm System 0 is designed to gently yet effectively create long-lasting waves and curls on the most resistant hair types.",
+    "keyIngredients": [
+      "Ionène G Conditioning Complex",
+      "Buffered Thioglycolate Base",
+      "Wave-Locking Care Agents"
+    ],
+    "howToUse": "Follow professional strand-test diagnostic steps carefully; process on sectioned hair, neutralize completely, and rinse thoroughly.",
+    "variants": [
+      {
+        "label": "200 ml",
+        "price": 625,
+        "mrp": 665
+      }
+    ]
+  },
+  {
+    "id": "bf-1336",
+    "slug": "l-oreal-paris-homme-mat-matt-sculpting-pomade-80ml-2-7oz",
+    "category": "hair",
+    "subCategory": "Styling",
+    "brand": "L'Oréal Professionnel",
+    "name": "Homme Mat Matt Sculpting Pomade (80 ml)",
+    "subtitle": "80 ml · L’Oréal Professionnel Care",
+    "price": 950,
+    "mrp": 1000,
+    "tag": "Salon Pro",
+    "rating": 4.7,
+    "reviewCount": 42,
+    "inStock": true,
+    "visualForm": "jar",
+    "surfaceTone": "#F4F5F7",
+    "accentTone": "#2C3E50",
+    "imageUrl": "https://media.beautiful.in/media/catalog/product/cache/7c9a3bac3226bb16a4e00479967ed6c2/4/1/416ie4dgswl.jpg",
+    "galleryImages": [
+      "https://media.beautiful.in/media/catalog/product/cache/7c9a3bac3226bb16a4e00479967ed6c2/4/1/416ie4dgswl.jpg",
+      "https://media.beautiful.in/media/catalog/product/cache/7c9a3bac3226bb16a4e00479967ed6c2/6/1/61jcsau9w_l.jpg",
+      "https://media.beautiful.in/media/catalog/product/cache/7c9a3bac3226bb16a4e00479967ed6c2/5/1/51iynihqodl.jpg",
+      "https://media.beautiful.in/media/catalog/product/cache/7c9a3bac3226bb16a4e00479967ed6c2/6/1/61tzkr9kell.jpg",
+      "https://media.beautiful.in/media/catalog/product/cache/7c9a3bac3226bb16a4e00479967ed6c2/6/1/61y7ps57dhl.jpg",
+      "https://media.beautiful.in/media/catalog/product/cache/7c9a3bac3226bb16a4e00479967ed6c2/7/1/71ezfbcda3l.jpg"
+    ],
+    "description": "Features: L'oreal homme mat matte sculpting pomade L'oreal paris product Hair product Flexible, malleable texture gives directional styling with a matte effect ideal for unstructured, tousled looks the more you work the product into the hair, the better the result.",
+    "keyIngredients": [
+      "Flexible Styling Polymers",
+      "Humidity-Control Shield",
+      "Thermo-Protective Conditioning"
+    ],
+    "howToUse": "Work a small amount between palms and distribute evenly through damp or dry hair to shape, smooth, and lock your finished style.",
+    "variants": [
+      {
+        "label": "80 ml",
+        "price": 950,
+        "mrp": 1000
+      }
+    ]
+  },
+  {
+    "id": "bf-1337",
+    "slug": "loreal-professionnel-serie-expert-absolut-repair-serum-50-ml",
+    "category": "hair",
+    "subCategory": "Styling",
+    "brand": "L'Oréal Professionnel",
+    "name": "Serie Expert Absolut Repair Serum (50 ml)",
+    "subtitle": "50 ml · L’Oréal Professionnel Care",
+    "price": 575,
+    "mrp": 620,
+    "tag": "Salon Pro",
+    "rating": 4.7,
+    "reviewCount": 42,
+    "inStock": true,
+    "visualForm": "serum",
+    "surfaceTone": "#F4F5F7",
+    "accentTone": "#2C3E50",
+    "imageUrl": "https://media.beautiful.in/media/catalog/product/cache/7c9a3bac3226bb16a4e00479967ed6c2/l/o/lor_pro-serie_expert-absolut_repair-serum_6f8e29ff-cebd-4699-b7ae-cf2ff9164eaf.png",
+    "description": "Loreal Professionnel Serie Expert Absolut Repair Nourishing Serum With this professional nourishing serum, your damaged hair looks instantly softer and shinier - as if renewed! Its non-greasy formula leaves hair more manageable and softer to the touch.",
+    "keyIngredients": [
+      "Gold Quinoa Extract",
+      "Wheat Germ Protein",
+      "Resurfacing Lipids"
+    ],
+    "howToUse": "Warm 1–2 pumps between palms and smooth evenly through damp or dry mid-lengths and ends to boost shine and tame frizz.",
+    "variants": [
+      {
+        "label": "50 ml",
+        "price": 575,
+        "mrp": 620
+      }
+    ]
+  },
+  {
+    "id": "bf-1338",
+    "slug": "loreal-professionnel-serie-expert-liss-unlimited-cream-150-ml",
+    "category": "hair",
+    "subCategory": "Styling",
+    "brand": "L'Oréal Professionnel",
+    "name": "Serie Expert Liss Unlimited Cream (150 ml)",
+    "subtitle": "150 ml · L’Oréal Professionnel Care",
+    "price": 495,
+    "mrp": 535,
+    "tag": "Salon Pro",
+    "rating": 4.7,
+    "reviewCount": 42,
+    "inStock": true,
+    "visualForm": "shampoo",
+    "surfaceTone": "#F4F5F7",
+    "accentTone": "#2C3E50",
+    "imageUrl": "https://media.beautiful.in/media/catalog/product/cache/7c9a3bac3226bb16a4e00479967ed6c2/l/o/lor_pro-serie_expert-liss_unlimited-leave_in_adfed723-1172-4223-a4f0-138282f4aeaf.png",
+    "description": "Loreal Professionnel Serie Expert Liss Unlimited Smoothing Cream With the Liss Unlimited Smoothing Cream offered exclusively in L'Oréal Professionnel salons, you'll experience a unique blow-drying treatment leaving your frizzy and rebellious hair silky smooth and protected.",
+    "keyIngredients": [
+      "Pro-Keratin Complex",
+      "Kukui Nut Oil",
+      "Evening Primrose Oil"
+    ],
+    "howToUse": "Work a small amount between palms and distribute evenly through damp or dry hair to shape, smooth, and lock your finished style.",
+    "variants": [
+      {
+        "label": "150 ml",
+        "price": 495,
+        "mrp": 535
+      }
+    ]
+  },
+  {
+    "id": "bf-1339",
+    "slug": "loreal-professionnel-serie-expert-nutrifier-shampoo-300-ml",
+    "category": "hair",
+    "subCategory": "Shampoo & Bond Care",
+    "brand": "L'Oréal Professionnel",
+    "name": "Serie Expert Nutrifier Shampoo (300 ml)",
+    "subtitle": "300 ml · L’Oréal Professionnel Care",
+    "price": 708,
+    "mrp": 745,
+    "tag": "Salon Pro",
+    "rating": 4.7,
+    "reviewCount": 42,
+    "inStock": true,
+    "visualForm": "shampoo",
+    "surfaceTone": "#F4F5F7",
+    "accentTone": "#2C3E50",
+    "imageUrl": "https://media.beautiful.in/media/catalog/product/cache/7c9a3bac3226bb16a4e00479967ed6c2/l/o/lor_pro-serie_expert-nutrifier-sha_a35221ff-7fec-4c3c-a389-10eb6f81bae9.png",
+    "description": "Loreal Professionnel Serie Expert Nutrifier Nourishing System Shampoo Constructed with glycerol and coconut oil, the Serie Expert Nutrifier shampoo offers just the right dose of nourishment to dry hair. Glycerol helps to hydrate and nourish, while coconut oil brings shine to the hair.",
+    "keyIngredients": [
+      "Pro-Keratin Amino Complex",
+      "Salon Conditioning Lipids",
+      "Gentle Cleansing Base"
+    ],
+    "howToUse": "Emulsify through wet scalp and hair, massage into a rich lather for 1 minute, and rinse cleanly with lukewarm water.",
+    "variants": [
+      {
+        "label": "300 ml",
+        "price": 708,
+        "mrp": 745
+      }
+    ]
+  },
+  {
+    "id": "bf-1340",
+    "slug": "loreal-professionnel-serie-expert-vitamino-color-conditioner-200-ml",
+    "category": "hair",
+    "subCategory": "Shampoo & Bond Care",
+    "brand": "L'Oréal Professionnel",
+    "name": "Serie Expert Vitamino Color Conditioner (200 ml)",
+    "subtitle": "200 ml · L’Oréal Professionnel Care",
+    "price": 663,
+    "mrp": 700,
+    "tag": "Salon Pro",
+    "rating": 4.7,
+    "reviewCount": 42,
+    "inStock": true,
+    "visualForm": "shampoo",
+    "surfaceTone": "#F4F5F7",
+    "accentTone": "#2C3E50",
+    "imageUrl": "https://media.beautiful.in/media/catalog/product/cache/7c9a3bac3226bb16a4e00479967ed6c2/l/o/lor_pro-serie_expert-vitamino_color-con_34e037fc-76c5-45b2-81ef-52ead1e01494.png",
+    "description": "Loreal Professionnel Serie Expert Vitamino Color Color Radiance Conditioner Fight the fade with the rich texture of the Vitamino Colour A-OX Conditioner that leaves coloured hair easier to detangle and smoother, while protecting the colour with the AOX technology.",
+    "keyIngredients": [
+      "Resveratrol Polyphenols",
+      "Panthenol",
+      "UV Colour-Shield Filter"
+    ],
+    "howToUse": "Apply evenly through towel-dried lengths after shampooing, detangle with fingers for 2–3 minutes, and rinse thoroughly.",
+    "variants": [
+      {
+        "label": "200 ml",
+        "price": 663,
+        "mrp": 700
+      }
+    ]
+  },
+  {
+    "id": "bf-1341",
+    "slug": "loreal-professionnel-mhythic-oil-shampoo-for-thick-hair-250-ml",
+    "category": "hair",
+    "subCategory": "Shampoo & Bond Care",
+    "brand": "L'Oréal Professionnel",
+    "name": "Mythic Oil Shampoo for Thick Hair (250 ml)",
+    "subtitle": "250 ml · L’Oréal Professionnel Care",
+    "price": 988,
+    "mrp": 1040,
+    "tag": "Salon Pro",
+    "rating": 4.7,
+    "reviewCount": 42,
+    "inStock": true,
+    "visualForm": "serum",
+    "surfaceTone": "#F4F5F7",
+    "accentTone": "#2C3E50",
+    "imageUrl": "https://media.beautiful.in/media/catalog/product/cache/7c9a3bac3226bb16a4e00479967ed6c2/l/o/lor_pro-mhythic_oil-sha-250ml_d0a73903-18cd-44cd-a990-668b7e1298b7.jpg",
+    "description": "L'Oreal Professionnel Mythic Oil Shampoo is inspired by the tradition of Indian oil bathing, this is the hairdresser’s secret for nourished hair with discipline and shine.",
+    "keyIngredients": [
+      "Argan Oil",
+      "Ginger Essential Oil",
+      "Osmanthus Extract"
+    ],
+    "howToUse": "Emulsify through wet scalp and hair, massage into a rich lather for 1 minute, and rinse cleanly with lukewarm water.",
+    "variants": [
+      {
+        "label": "250 ml",
+        "price": 988,
+        "mrp": 1040
+      }
+    ]
+  },
+  {
+    "id": "bf-1342",
+    "slug": "loreal-professionnel-mhythic-oil-rich-masque-for-thick-hair-200-ml",
+    "category": "hair",
+    "subCategory": "Masks & Treatments",
+    "brand": "L'Oréal Professionnel",
+    "name": "Mythic Oil Rich Masque for Thick Hair(200 ml)",
+    "subtitle": "200 ml · L’Oréal Professionnel Care",
+    "price": 1028,
+    "mrp": 1080,
+    "tag": "Salon Pro",
+    "rating": 4.7,
+    "reviewCount": 42,
+    "inStock": true,
+    "visualForm": "serum",
+    "surfaceTone": "#F4F5F7",
+    "accentTone": "#2C3E50",
+    "imageUrl": "https://media.beautiful.in/media/catalog/product/cache/7c9a3bac3226bb16a4e00479967ed6c2/l/o/lor_pro-mhythic_oil-masq-200ml_2fcab717-f83a-4707-9ff3-533c874d84ae.jpg",
+    "description": "L'Oreal Professionnel Oil rich hair masque intensely nourishes and smoothens dry, thick and unmanageable hair. Highly concentrated in fairly traded Argan oil & infused with Myrrh extract, this rich buttery hair mask disciplines unruly, thick hair with an instant, deep nutrition. Volume is controlled.",
+    "keyIngredients": [
+      "Argan Oil",
+      "Ginger Essential Oil",
+      "Osmanthus Extract"
+    ],
+    "howToUse": "Work through shampooed, towel-dried lengths and ends, leave on for 3–5 minutes (or 10–15 minutes with steam for creambaths), and rinse thoroughly.",
+    "variants": [
+      {
+        "label": "200 ml",
+        "price": 1028,
+        "mrp": 1080
+      }
+    ]
+  },
+  {
+    "id": "bf-1343",
+    "slug": "loreal-professionnel-mhythic-oil-huile-originale-oil-for-all-hair-types-100-ml",
+    "category": "hair",
+    "subCategory": "Styling",
+    "brand": "L'Oréal Professionnel",
+    "name": "Mythic Oil Huile Originale Oil for All Hair Types (100 ml)",
+    "subtitle": "100 ml · L’Oréal Professionnel Care",
+    "price": 1093,
+    "mrp": 1150,
+    "tag": "Salon Pro",
+    "rating": 4.7,
+    "reviewCount": 42,
+    "inStock": true,
+    "visualForm": "serum",
+    "surfaceTone": "#F4F5F7",
+    "accentTone": "#2C3E50",
+    "imageUrl": "https://media.beautiful.in/media/catalog/product/cache/7c9a3bac3226bb16a4e00479967ed6c2/l/o/lor_pro-mhythic_oil-all_hair_type_b29727ed-952f-4e13-a34a-b1b8374b73c6.jpg",
+    "description": "The Mythic Oil Huile Originale has argan oil, a precious oil extracted from the legendary Moroccan argan tree. Argan oil has been used for centuries leaving hair soft and shiny. Its lightweight and fluid texture is ideal for detangling after cleansing, and it adds radiance before or after blow-drying.",
+    "keyIngredients": [
+      "Argan Oil",
+      "Ginger Essential Oil",
+      "Osmanthus Extract"
+    ],
+    "howToUse": "Warm 1–2 pumps between palms and smooth evenly through damp or dry mid-lengths and ends to boost shine and tame frizz.",
+    "variants": [
+      {
+        "label": "100 ml",
+        "price": 1093,
+        "mrp": 1150
+      }
+    ]
+  },
+  {
+    "id": "bf-1344",
+    "slug": "loreal-professionnel-serie-expert-glycerin-curl-contour-masque-250-ml",
+    "category": "hair",
+    "subCategory": "Masks & Treatments",
+    "brand": "L'Oréal Professionnel",
+    "name": "Serie Expert Glycerin Curl Contour Masque (250 ml)",
+    "subtitle": "250 ml · L’Oréal Professionnel Care",
+    "price": 855,
+    "mrp": 900,
+    "tag": "Salon Pro",
+    "rating": 4.7,
+    "reviewCount": 42,
+    "inStock": true,
+    "visualForm": "jar",
+    "surfaceTone": "#F4F5F7",
+    "accentTone": "#2C3E50",
+    "imageUrl": "https://media.beautiful.in/media/catalog/product/cache/7c9a3bac3226bb16a4e00479967ed6c2/6/1/61eaqwxjpls._ac_ss1000.jpg",
+    "description": "L'oreal Professionnel Serie Expert Curl Contour Masque is specifically designed to nourish and define curly and wavy hair.",
+    "keyIngredients": [
+      "Pro-Keratin Amino Complex",
+      "Salon Conditioning Lipids",
+      "Gentle Cleansing Base"
+    ],
+    "howToUse": "Work through shampooed, towel-dried lengths and ends, leave on for 3–5 minutes (or 10–15 minutes with steam for creambaths), and rinse thoroughly.",
+    "variants": [
+      {
+        "label": "250 ml",
+        "price": 855,
+        "mrp": 900
+      }
+    ]
+  },
+  {
+    "id": "bf-1345",
+    "slug": "l-oreal-professionnel-serie-expert-curl-contour-glycerine-shampoo-300ml",
+    "category": "hair",
+    "subCategory": "Shampoo & Bond Care",
+    "brand": "L'Oréal Professionnel",
+    "name": "Serie Expert Curl Contour Glycerine Shampoo (300 ml)",
+    "subtitle": "300 ml · L’Oréal Professionnel Care",
+    "price": 670,
+    "mrp": 695,
+    "tag": "Salon Pro",
+    "rating": 4.7,
+    "reviewCount": 42,
+    "inStock": true,
+    "visualForm": "shampoo",
+    "surfaceTone": "#F4F5F7",
+    "accentTone": "#2C3E50",
+    "imageUrl": "https://media.beautiful.in/media/catalog/product/cache/7c9a3bac3226bb16a4e00479967ed6c2/u/n/untitled-design-2021-03-06t171701.382.jpg",
+    "description": "L’Oreal Professionnel Serie Expert Curl Contour Shampoo is designed to add hydration and definition to naturally curly or wavy hair. Its lightweight consistency works to enhance curl shape, definition and boost movement.",
+    "keyIngredients": [
+      "Pro-Keratin Amino Complex",
+      "Salon Conditioning Lipids",
+      "Gentle Cleansing Base"
+    ],
+    "howToUse": "Emulsify through wet scalp and hair, massage into a rich lather for 1 minute, and rinse cleanly with lukewarm water.",
+    "variants": [
+      {
+        "label": "300 ml",
+        "price": 670,
+        "mrp": 695
+      }
+    ]
+  },
+  {
+    "id": "bf-1346",
+    "slug": "loreal-professional-inoa-care-masque-196gm",
+    "category": "hair",
+    "subCategory": "Masks & Treatments",
+    "brand": "L'Oréal Professionnel",
+    "name": "INOA Care Masque ( g)",
+    "subtitle": "196 g · L’Oréal Professionnel Care",
+    "price": 1140,
+    "mrp": 1200,
+    "tag": "Salon Pro",
+    "rating": 4.7,
+    "reviewCount": 42,
+    "inStock": true,
+    "visualForm": "jar",
+    "surfaceTone": "#F4F5F7",
+    "accentTone": "#2C3E50",
+    "imageUrl": "https://media.beautiful.in/media/catalog/product/cache/7c9a3bac3226bb16a4e00479967ed6c2/l/_/l_orealprofessionalinoacaremasque_196gm.jpg",
+    "description": "The protective formula, enriched with argan oil and green tea extracts intensely nourishes and protect INOA colour treated hair, leaving your hair silky.",
+    "keyIngredients": [
+      "Oil Delivery System (ODS²)",
+      "Ammonia-Free Lipid Core",
+      "High-Fidelity Micro-Pigments"
+    ],
+    "howToUse": "Work through shampooed, towel-dried lengths and ends, leave on for 3–5 minutes (or 10–15 minutes with steam for creambaths), and rinse thoroughly.",
+    "variants": [
+      {
+        "label": "196 g",
+        "price": 1140,
+        "mrp": 1200
+      }
+    ]
+  },
+  {
+    "id": "bf-1347",
+    "slug": "loreal-professionnel-for-dark-brown-hair-shampoo-300-ml",
+    "category": "hair",
+    "subCategory": "Shampoo & Bond Care",
+    "brand": "L'Oréal Professionnel",
+    "name": "For Dark Brown Hair Shampoo (300 ml)",
+    "subtitle": "300 ml · L’Oréal Professionnel Care",
+    "price": 1140,
+    "mrp": 1200,
+    "tag": "Salon Pro",
+    "rating": 4.7,
+    "reviewCount": 42,
+    "inStock": true,
+    "visualForm": "shampoo",
+    "surfaceTone": "#F4F5F7",
+    "accentTone": "#2C3E50",
+    "imageUrl": "https://media.beautiful.in/media/catalog/product/cache/7c9a3bac3226bb16a4e00479967ed6c2/l/o/loreal-professionnel-green-shampoo-300-ml-1186-721-0300_1.jpg",
+    "description": "Professional red tones neutralizing cream shampoo for dark brown hair. Formulated with green dyes, this creamy formula instantly neutralizes undesired red undertones and intensely nourishes the fiber without weighing it down. Hair is soft and the color refreshed and radiant. Use: Apply evenly on wet hair.",
+    "keyIngredients": [
+      "Violet / Blue Calibrated Dyes",
+      "Amino Acids",
+      "Gentle Surfactant Base"
+    ],
+    "howToUse": "Emulsify through wet scalp and hair, massage into a rich lather for 1 minute, and rinse cleanly with lukewarm water.",
+    "variants": [
+      {
+        "label": "300 ml",
+        "price": 1140,
+        "mrp": 1200
+      }
+    ]
+  },
+  {
+    "id": "bf-1348",
+    "slug": "loreal-professionnel-for-light-brown-hair-shampoo-300-ml",
+    "category": "hair",
+    "subCategory": "Shampoo & Bond Care",
+    "brand": "L'Oréal Professionnel",
+    "name": "For Light Brown Hair Shampoo (300 ml)",
+    "subtitle": "300 ml · L’Oréal Professionnel Care",
+    "price": 1140,
+    "mrp": 1200,
+    "tag": "Salon Pro",
+    "rating": 4.7,
+    "reviewCount": 42,
+    "inStock": true,
+    "visualForm": "shampoo",
+    "surfaceTone": "#F4F5F7",
+    "accentTone": "#2C3E50",
+    "imageUrl": "https://media.beautiful.in/media/catalog/product/cache/7c9a3bac3226bb16a4e00479967ed6c2/l/-/l-oreal-professionnel-chroma-creme-ash-shampoo-300ml-light-to-medium-brown-hair-shampoo.jpg",
+    "galleryImages": [
+      "https://media.beautiful.in/media/catalog/product/cache/7c9a3bac3226bb16a4e00479967ed6c2/l/-/l-oreal-professionnel-chroma-creme-ash-shampoo-300ml-light-to-medium-brown-hair-shampoo.jpg",
+      "https://media.beautiful.in/media/catalog/product/cache/7c9a3bac3226bb16a4e00479967ed6c2/l/o/loreal-professionnel-blue-shampoo-300-ml-1186-720-0300_2.jpg",
+      "https://media.beautiful.in/media/catalog/product/cache/7c9a3bac3226bb16a4e00479967ed6c2/l/o/loreal-professionnel-blue-shampoo-300-ml-1186-720-0300_3.jpg",
+      "https://media.beautiful.in/media/catalog/product/cache/7c9a3bac3226bb16a4e00479967ed6c2/l/o/loreal-professionnel-blue-shampoo-300-ml-1186-720-0300_7.jpg"
+    ],
+    "description": "L'Oréal Professionnel Série Expert Chroma Crème Blue Shampoo 300ml has the ability to neutralize certain unwanted undertones especially from brown to light brown hair. In this case, this shampoo not only washes the hair deeply but also neutralizes orange tones.",
+    "keyIngredients": [
+      "Violet / Blue Calibrated Dyes",
+      "Amino Acids",
+      "Gentle Surfactant Base"
+    ],
+    "howToUse": "Emulsify through wet scalp and hair, massage into a rich lather for 1 minute, and rinse cleanly with lukewarm water.",
+    "variants": [
+      {
+        "label": "300 ml",
+        "price": 1140,
+        "mrp": 1200
+      }
+    ]
+  },
+  {
+    "id": "bf-1349",
+    "slug": "loreal-professionnel-chroma-creme-for-blonde-hair-shampoo-300-ml",
+    "category": "hair",
+    "subCategory": "Shampoo & Bond Care",
+    "brand": "L'Oréal Professionnel",
+    "name": "Chroma Creme For Blonde Hair Shampoo (300 ml)",
+    "subtitle": "300 ml · L’Oréal Professionnel Care",
+    "price": 1140,
+    "mrp": 1200,
+    "tag": "Salon Pro",
+    "rating": 4.7,
+    "reviewCount": 42,
+    "inStock": true,
+    "visualForm": "shampoo",
+    "surfaceTone": "#F4F5F7",
+    "accentTone": "#2C3E50",
+    "imageUrl": "https://media.beautiful.in/media/catalog/product/cache/7c9a3bac3226bb16a4e00479967ed6c2/c/h/chroma_creme_purple_product_packshot_700x700_a71eefdf-7f8e-44df-a2d3-d29299b62cb6.png",
+    "description": "Chroma Crème is a trio of neutralizing cream shampoos that provide instant color correction tailored to all hair colors, with intense care. Freshly colored hair contains a mix of primary color dyes. After a few washes, some of the dyes fades. Warm reflects such as yellow, orange or red reappear.",
+    "keyIngredients": [
+      "Violet / Blue Calibrated Dyes",
+      "Amino Acids",
+      "Gentle Surfactant Base"
+    ],
+    "howToUse": "Emulsify through wet scalp and hair, massage into a rich lather for 1 minute, and rinse cleanly with lukewarm water.",
+    "variants": [
+      {
+        "label": "300 ml",
+        "price": 1140,
+        "mrp": 1200
+      }
+    ]
+  },
+  {
+    "id": "bf-1350",
+    "slug": "loreal-professionnel-serie-expert-inforcer-b6-biotin-inforcer-smoothing-leave-in-cream-150-ml",
+    "category": "hair",
+    "subCategory": "Styling",
+    "brand": "L'Oréal Professionnel",
+    "name": "Serie Expert Inforcer B6 + Biotin Inforcer Smoothing Leave In Cream (150 ml)",
+    "subtitle": "150 ml · L’Oréal Professionnel Care",
+    "price": 560,
+    "mrp": 590,
+    "tag": "Salon Pro",
+    "rating": 4.7,
+    "reviewCount": 42,
+    "inStock": true,
+    "visualForm": "shampoo",
+    "surfaceTone": "#F4F5F7",
+    "accentTone": "#2C3E50",
+    "imageUrl": "https://media.beautiful.in/media/catalog/product/cache/7c9a3bac3226bb16a4e00479967ed6c2/6/1/61stdjbvr1l._sl1500.jpg",
+    "galleryImages": [
+      "https://media.beautiful.in/media/catalog/product/cache/7c9a3bac3226bb16a4e00479967ed6c2/6/1/61stdjbvr1l._sl1500.jpg",
+      "https://media.beautiful.in/media/catalog/product/cache/7c9a3bac3226bb16a4e00479967ed6c2/6/1/618d8ibz3ql._sl1500.jpg"
+    ],
+    "description": "Serie Expert Inforcer Anti-Breakage Cream is a detangling smoothing leave-in to reduce hair breakage from brushing and styling. Infused with vitamin B6 and Biotin it nourishes hair to become healthier and stronger.",
+    "keyIngredients": [
+      "Vitamin B6",
+      "Biotin",
+      "Anti-Breakage Conditioning Complex"
+    ],
+    "howToUse": "Work a small amount between palms and distribute evenly through damp or dry hair to shape, smooth, and lock your finished style.",
+    "variants": [
+      {
+        "label": "150 ml",
+        "price": 560,
+        "mrp": 590
+      }
+    ]
+  },
+  {
+    "id": "bf-1351",
+    "slug": "loreal-professionnel-pro-longer-10-in-1-professional-cream-multi-benefit-leave-in-treatment-150ml0",
+    "category": "hair",
+    "subCategory": "Styling",
+    "brand": "L'Oréal Professionnel",
+    "name": "Pro Longer 10-in-1 Professional Cream, Multi-benefit Leave In treatment (150 ml)",
+    "subtitle": "150 ml · L’Oréal Professionnel Care",
+    "price": 603,
+    "mrp": 650,
+    "tag": "Salon Pro",
+    "rating": 4.7,
+    "reviewCount": 42,
+    "inStock": true,
+    "visualForm": "shampoo",
+    "surfaceTone": "#F4F5F7",
+    "accentTone": "#2C3E50",
+    "imageUrl": "https://media.beautiful.in/media/catalog/product/cache/7c9a3bac3226bb16a4e00479967ed6c2/4/1/41ehe-cw_zl._sl1000.jpg",
+    "galleryImages": [
+      "https://media.beautiful.in/media/catalog/product/cache/7c9a3bac3226bb16a4e00479967ed6c2/4/1/41ehe-cw_zl._sl1000.jpg",
+      "https://media.beautiful.in/media/catalog/product/cache/7c9a3bac3226bb16a4e00479967ed6c2/5/1/51jqndxvu1l._sl1000.jpg",
+      "https://media.beautiful.in/media/catalog/product/cache/7c9a3bac3226bb16a4e00479967ed6c2/5/1/51vyk5cqtfl._sl1000.jpg",
+      "https://media.beautiful.in/media/catalog/product/cache/7c9a3bac3226bb16a4e00479967ed6c2/5/1/51sn_nkfngl._sl1000.jpg",
+      "https://media.beautiful.in/media/catalog/product/cache/7c9a3bac3226bb16a4e00479967ed6c2/6/1/61x6dfdi8dl._sl1000.jpg",
+      "https://media.beautiful.in/media/catalog/product/cache/7c9a3bac3226bb16a4e00479967ed6c2/5/1/51sflq0lnul._sl1000.jpg"
+    ],
+    "description": "Heat protection up to 230°C Reduces hair breakage and split ends Strengthens the hair fiber Ideal for those with fine/thinning hair.",
+    "keyIngredients": [
+      "Filler-A100 Complex",
+      "Amino Acids",
+      "Cuticle-Sealing Polymers"
+    ],
+    "howToUse": "Work a small amount between palms and distribute evenly through damp or dry hair to shape, smooth, and lock your finished style.",
+    "variants": [
+      {
+        "label": "150 ml",
+        "price": 603,
+        "mrp": 650
+      }
+    ]
+  },
+  {
+    "id": "bf-1352",
+    "slug": "loreal-professionnel-paris-blond-studio-lightening-powder-500gm",
+    "category": "hair",
+    "subCategory": "Colour & Beard",
+    "brand": "L'Oréal Professionnel",
+    "name": "Blond Studio Lightening Powder ( g)",
+    "subtitle": "500 g · Professional Salon Formula",
+    "price": 1729,
+    "mrp": 1820,
+    "tag": "Salon Pro",
+    "rating": 4.7,
+    "reviewCount": 42,
+    "inStock": true,
+    "visualForm": "shampoo",
+    "surfaceTone": "#F5F2EE",
+    "accentTone": "#7C4D3A",
+    "imageUrl": "https://media.beautiful.in/media/catalog/product/cache/7c9a3bac3226bb16a4e00479967ed6c2/l/_/l_orealprofessionnelparisblondstudiolighteningpowder_500gm.jpg",
+    "description": "Blond Studio 8 Bonder Inside is a ready-to-use two-in-one powder that bonds & lightens hair up to 8 levels of lift. The powder is composed of a bonder with the highest concentration of citric acid and glycine bonding complex to protect bonds and keep the hair strong while lightening.",
+    "keyIngredients": [
+      "Buffered Peroxide Matrix",
+      "Protective Oil Emulsion",
+      "Precision Lift Builders"
+    ],
+    "howToUse": "Mix the colour tube 1:1 or 1:1.5 with the compatible L’Oréal Professionnel developer, apply from roots to lengths, process for 20–35 minutes, and rinse thoroughly.",
+    "variants": [
+      {
+        "label": "500 g",
+        "price": 1729,
+        "mrp": 1820
+      }
+    ]
+  },
+  {
+    "id": "bf-1353",
+    "slug": "loreal-paris-professionnel-xtenso-oleoshape-oil-trio-smoothing-cream-resistant-hair-400ml",
+    "category": "hair",
+    "subCategory": "Colour & Beard",
+    "brand": "L'Oréal Professionnel",
+    "name": "Xtenso Oleoshape Oil Trio Smoothing Cream Resistant Hair (400 ml)",
+    "subtitle": "400 ml · Professional Salon Formula",
+    "price": 1600,
+    "mrp": null,
+    "tag": "Salon Pro",
+    "rating": 4.7,
+    "reviewCount": 42,
+    "inStock": true,
+    "visualForm": "serum",
+    "surfaceTone": "#F5F2EE",
+    "accentTone": "#7C4D3A",
+    "imageUrl": "https://media.beautiful.in/media/catalog/product/cache/7c9a3bac3226bb16a4e00479967ed6c2/i/m/image_88ef1d0a-ef6b-4894-8b5d-632f37b5c53e.jpg",
+    "description": "L’Oreal Professionnel reinvents the in-salon permanent straightening experience with the all new X-Tenso Oleoshape. A breakthrough formulation, the services provide intense care as it transforms & straightens even the most resistant hair.",
+    "keyIngredients": [
+      "Pro-Keratin + Incell",
+      "Asta-Care Antioxidant Complex",
+      "Nutri-Smoothing Lipids"
+    ],
+    "howToUse": "Follow professional strand-test diagnostic steps carefully; process on sectioned hair, neutralize completely, and rinse thoroughly.",
+    "variants": [
+      {
+        "label": "400 ml",
+        "price": 1600,
+        "mrp": null
+      }
+    ]
+  },
+  {
+    "id": "bf-1354",
+    "slug": "loreal-professionnel-infinium-extra-strong-300-ml",
+    "category": "hair",
+    "subCategory": "Styling",
+    "brand": "L'Oréal Professionnel",
+    "name": "Infinium Extra Strong (300 ml)",
+    "subtitle": "300 ml · L’Oréal Professionnel Care",
+    "price": 765,
+    "mrp": null,
+    "tag": "Salon Pro",
+    "rating": 4.7,
+    "reviewCount": 42,
+    "inStock": true,
+    "visualForm": "mist",
+    "surfaceTone": "#F4F5F7",
+    "accentTone": "#2C3E50",
+    "imageUrl": "https://media.beautiful.in/media/catalog/product/cache/7c9a3bac3226bb16a4e00479967ed6c2/a/l/aloe_4f0d3c6a-08bc-4fd6-80d5-4b1f9ebf5da0.webp",
+    "description": "Borders loose, professional hairspray The backSTAGE and icon. Extra strong. New formula for all your creations: defined, voluminous, Zerzaust or Gekrepptfeinstes, professional Sprühverhaltensofor Tiger hold without clogging, ultra dry, no visible Rückständebe Sonderer shine protection against Luftfeuchtigke.",
+    "keyIngredients": [
+      "Flexible Styling Polymers",
+      "Humidity-Control Shield",
+      "Thermo-Protective Conditioning"
+    ],
+    "howToUse": "Mist evenly from 25–30 cm onto damp hair before heat styling or over finished dry looks to lock hold and shine.",
+    "variants": [
+      {
+        "label": "300 ml",
+        "price": 765,
+        "mrp": null
+      }
+    ]
+  },
+  {
+    "id": "bf-1355",
+    "slug": "loreal-professionnel-blond-studio-30vol-9-oil-developer-1000ml",
+    "category": "hair",
+    "subCategory": "Colour & Beard",
+    "brand": "L'Oréal Professionnel",
+    "name": "Blond Studio 30VOL 9% Oil Developer (1000 ml)",
+    "subtitle": "1000 ml · Professional Salon Formula",
+    "price": 1205,
+    "mrp": 1250,
+    "tag": "Salon Pro",
+    "rating": 4.7,
+    "reviewCount": 42,
+    "inStock": true,
+    "visualForm": "serum",
+    "surfaceTone": "#F5F2EE",
+    "accentTone": "#7C4D3A",
+    "imageUrl": "https://media.beautiful.in/media/catalog/product/cache/7c9a3bac3226bb16a4e00479967ed6c2/g/t/gt_2_9a18c5e8-29c0-4f5c-b709-a5538157cd15.png",
+    "description": "Blond Studio Oil Developer 30 VOL. 1000ml is oil-enriched to enhance the overall performance of the 9-level lightener. This oil is responsible for boosting the lift and keeping the lightener result predictable. It is our way to achieve up to 9 levels of lift quicker, with lower volume developers.",
+    "keyIngredients": [
+      "Buffered Peroxide Matrix",
+      "Protective Oil Emulsion",
+      "Precision Lift Builders"
+    ],
+    "howToUse": "Mix strictly in a non-metallic bowl per recommended colour ratio until creamy, apply evenly to dry hair, develop, emulsify, and rinse clean.",
+    "variants": [
+      {
+        "label": "1000 ml",
+        "price": 1205,
+        "mrp": 1250
+      }
+    ]
+  },
+  {
+    "id": "bf-1356",
+    "slug": "loreal-professionnel-aminexil-1-5-advanced-anti-hair-loss-programme-10x6",
+    "category": "hair",
+    "subCategory": "Masks & Treatments",
+    "brand": "L'Oréal Professionnel",
+    "name": "Aminexil 1.5% Advanced Anti-Hair Loss Programme (10x6)",
+    "subtitle": "Standard · L’Oréal Professionnel Care",
+    "price": 1853,
+    "mrp": 1950,
+    "tag": "Salon Pro",
+    "rating": 4.7,
+    "reviewCount": 42,
+    "inStock": true,
+    "visualForm": "serum",
+    "surfaceTone": "#F4F5F7",
+    "accentTone": "#2C3E50",
+    "imageUrl": "https://media.beautiful.in/media/catalog/product/cache/7c9a3bac3226bb16a4e00479967ed6c2/1/4/149e0443474630467668a_9.jpg",
+    "galleryImages": [
+      "https://media.beautiful.in/media/catalog/product/cache/7c9a3bac3226bb16a4e00479967ed6c2/1/4/149e0443474630467668a_9.jpg",
+      "https://media.beautiful.in/media/catalog/product/cache/7c9a3bac3226bb16a4e00479967ed6c2/1/4/149e0443474630467668a_2.jpg",
+      "https://media.beautiful.in/media/catalog/product/cache/7c9a3bac3226bb16a4e00479967ed6c2/1/4/149e0443474630467668a_1.jpg",
+      "https://media.beautiful.in/media/catalog/product/cache/7c9a3bac3226bb16a4e00479967ed6c2/1/4/149e0443474630467668a_3.jpg",
+      "https://media.beautiful.in/media/catalog/product/cache/7c9a3bac3226bb16a4e00479967ed6c2/1/4/149e0443474630467668a_4.jpg"
+    ],
+    "description": "Description AMINEXIL ADVANCED ANTI-HAIR LOSS ACTIVATOR PROGRAMME Struggling with hair fall issues? Trust the L'Oréal Professionnel Aminexil Advanced Anti-Hair Loss Activator Programme and say goodbye to sad hair fall days.",
+    "keyIngredients": [
+      "1.5% Aminexil",
+      "Omega-6 Nutri-Complex",
+      "Niacinamide + Vitamin PP"
+    ],
+    "howToUse": "Part towel-dried hair and apply evenly directly onto the scalp, massaging gently with fingertips without rinsing.",
+    "variants": [
+      {
+        "label": "Standard",
+        "price": 1853,
+        "mrp": 1950
+      }
+    ]
+  },
+  {
+    "id": "bf-1357",
+    "slug": "loreal-professionnel-mythic-oil-rich-masque-for-thick-hair-490-g",
+    "category": "hair",
+    "subCategory": "Masks & Treatments",
+    "brand": "L'Oréal Professionnel",
+    "name": "Mythic Oil Rich Masque For Thick Hair (490 g)",
+    "subtitle": "490 g · L’Oréal Professionnel Care",
+    "price": 1320,
+    "mrp": 1345,
+    "tag": "Salon Pro",
+    "rating": 4.7,
+    "reviewCount": 42,
+    "inStock": true,
+    "visualForm": "serum",
+    "surfaceTone": "#F4F5F7",
+    "accentTone": "#2C3E50",
+    "imageUrl": "https://media.beautiful.in/media/catalog/product/cache/7c9a3bac3226bb16a4e00479967ed6c2/4/8/484723a.jpg",
+    "description": "L'Oreal Professionnel Mythic Oil Rich Masque for Thick Hair 490g : L’oreal professionnel oil rich hair masque intensely nourishes and smoothens dry, thick and unmanageable hair.",
+    "keyIngredients": [
+      "Argan Oil",
+      "Ginger Essential Oil",
+      "Osmanthus Extract"
+    ],
+    "howToUse": "Work through shampooed, towel-dried lengths and ends, leave on for 3–5 minutes (or 10–15 minutes with steam for creambaths), and rinse thoroughly.",
+    "variants": [
+      {
+        "label": "490 g",
+        "price": 1320,
+        "mrp": 1345
+      }
+    ]
+  },
+  {
+    "id": "bf-1358",
+    "slug": "loreal-professionnel-paris-mythic-oil-shampoo-1500-ml",
+    "category": "hair",
+    "subCategory": "Shampoo & Bond Care",
+    "brand": "L'Oréal Professionnel",
+    "name": "Mythic Oil Shampoo (1500 ml)",
+    "subtitle": "1500 ml · L’Oréal Professionnel Care",
+    "price": 1950,
+    "mrp": 2000,
+    "tag": "Salon Pro",
+    "rating": 4.7,
+    "reviewCount": 42,
+    "inStock": true,
+    "visualForm": "serum",
+    "surfaceTone": "#F4F5F7",
+    "accentTone": "#2C3E50",
+    "imageUrl": "https://media.beautiful.in/media/catalog/product/cache/7c9a3bac3226bb16a4e00479967ed6c2/u/n/untitleddesign_17.jpg",
+    "description": "Product Description L'Oreal Professionnel Mythic Oil Shampoo is enriched with the same sublime blend of oils as their luxurious Mythic Oil. It's designed to cleanse and refresh hair and leave it with, of course, beautiful shine, but also tamed and calmed into a manageable gorgeousness.",
+    "keyIngredients": [
+      "Argan Oil",
+      "Ginger Essential Oil",
+      "Osmanthus Extract"
+    ],
+    "howToUse": "Emulsify through wet scalp and hair, massage into a rich lather for 1 minute, and rinse cleanly with lukewarm water.",
+    "variants": [
+      {
+        "label": "1500 ml",
+        "price": 1950,
+        "mrp": 2000
+      }
+    ]
+  },
+  {
+    "id": "bf-1359",
+    "slug": "l-oreal-professionnel-paris-serie-expert-aminexil-advanced-roll-on-42x6ml",
+    "category": "hair",
+    "subCategory": "Masks & Treatments",
+    "brand": "L'Oréal Professionnel",
+    "name": "Serie Expert Aminexil Advanced Roll-On (42 x 6 ml)",
+    "subtitle": "42 x 6 ml · L’Oréal Professionnel Care",
+    "price": 6125,
+    "mrp": 6620,
+    "tag": "Salon Pro",
+    "rating": 4.7,
+    "reviewCount": 42,
+    "inStock": true,
+    "visualForm": "serum",
+    "surfaceTone": "#F4F5F7",
+    "accentTone": "#2C3E50",
+    "imageUrl": "https://media.beautiful.in/media/catalog/product/cache/7c9a3bac3226bb16a4e00479967ed6c2/5/1/51pzbs2t80l._sl1080_.jpg",
+    "galleryImages": [
+      "https://media.beautiful.in/media/catalog/product/cache/7c9a3bac3226bb16a4e00479967ed6c2/5/1/51pzbs2t80l._sl1080_.jpg",
+      "https://media.beautiful.in/media/catalog/product/cache/7c9a3bac3226bb16a4e00479967ed6c2/l/o/loreal-professionnel-se-aminexil-advanced-anti-hair-loss-activator-42x6ml-3-1678288640.webp",
+      "https://media.beautiful.in/media/catalog/product/cache/7c9a3bac3226bb16a4e00479967ed6c2/l/o/loreal-professionnel-se-aminexil-advanced-anti-hair-loss-activator-42x6ml-4-1678288640.webp",
+      "https://media.beautiful.in/media/catalog/product/cache/7c9a3bac3226bb16a4e00479967ed6c2/l/o/loreal-professionnel-se-aminexil-advanced-anti-hair-loss-activator-42x6ml-5-1678288640.webp"
+    ],
+    "description": "Description The L’Oréal Professionnel Paris Serie Expert Aminexil Advanced Roll-On is a breakthrough solution for those struggling with hair loss and thinning hair.",
+    "keyIngredients": [
+      "1.5% Aminexil",
+      "Omega-6 Nutri-Complex",
+      "Niacinamide + Vitamin PP"
+    ],
+    "howToUse": "Part towel-dried hair and apply evenly directly onto the scalp, massaging gently with fingertips without rinsing.",
+    "variants": [
+      {
+        "label": "42 x 6 ml",
+        "price": 6125,
+        "mrp": 6620
+      }
+    ]
+  },
+  {
+    "id": "bf-1360",
+    "slug": "loreal-professionnel-serie-expert-nutrifier-dd-balm-40ml",
+    "category": "hair",
+    "subCategory": "Styling",
+    "brand": "L'Oréal Professionnel",
+    "name": "Serie Expert Nutrifier DD Balm (40 ml)",
+    "subtitle": "40 ml · L’Oréal Professionnel Care",
+    "price": 538,
+    "mrp": 575,
+    "tag": "Salon Pro",
+    "rating": 4.7,
+    "reviewCount": 42,
+    "inStock": true,
+    "visualForm": "shampoo",
+    "surfaceTone": "#F4F5F7",
+    "accentTone": "#2C3E50",
+    "imageUrl": "https://media.beautiful.in/media/catalog/product/cache/7c9a3bac3226bb16a4e00479967ed6c2/u/n/untitleddesign_6_d4d7770e-1c51-4850-abe9-2d90217394eb.png",
+    "galleryImages": [
+      "https://media.beautiful.in/media/catalog/product/cache/7c9a3bac3226bb16a4e00479967ed6c2/u/n/untitleddesign_6_d4d7770e-1c51-4850-abe9-2d90217394eb.png",
+      "https://media.beautiful.in/media/catalog/product/cache/7c9a3bac3226bb16a4e00479967ed6c2/u/n/untitleddesign_7_b9d053dd-9ca1-4eec-86ea-4a5ec8d59567.png"
+    ],
+    "description": "Dryness-defense balm for mid-lengths and ends. A professional formula containing glycerol and coconut oil in a rich texture to leave hair feeling nourished. Ends feel softer, more supple and shinier. Apply on dry ends and style as usual. Do not rinse. Use with other Nutrifier products for best results.",
+    "keyIngredients": [
+      "Flexible Styling Polymers",
+      "Humidity-Control Shield",
+      "Thermo-Protective Conditioning"
+    ],
+    "howToUse": "Work a small amount between palms and distribute evenly through damp or dry hair to shape, smooth, and lock your finished style.",
+    "variants": [
+      {
+        "label": "40 ml",
+        "price": 538,
+        "mrp": 575
+      }
+    ]
+  },
+  {
+    "id": "bf-1361",
+    "slug": "l-oreal-professionnel-dia-richesse-6-34-honey-chestnut",
+    "category": "hair",
+    "subCategory": "Colour & Beard",
+    "brand": "L'Oréal Professionnel",
+    "name": "Dia Richesse: 6.34 Honey Chestnut",
+    "subtitle": "50 ml Tube · Professional Salon Formula",
+    "price": 437,
+    "mrp": 460,
+    "tag": "Salon Pro",
+    "rating": 4.7,
+    "reviewCount": 42,
+    "inStock": true,
+    "visualForm": "shampoo",
+    "surfaceTone": "#F5F2EE",
+    "accentTone": "#7C4D3A",
+    "imageUrl": "https://media.beautiful.in/media/catalog/product/cache/7c9a3bac3226bb16a4e00479967ed6c2/l/o/loreal-dia-richesse-6.34-honey-chestnut-50ml-fileminimizer.jpg",
+    "galleryImages": [
+      "https://media.beautiful.in/media/catalog/product/cache/7c9a3bac3226bb16a4e00479967ed6c2/l/o/loreal-dia-richesse-6.34-honey-chestnut-50ml-fileminimizer.jpg",
+      "https://media.beautiful.in/media/catalog/product/cache/7c9a3bac3226bb16a4e00479967ed6c2/3/4/3474630398894_en_1.jpg",
+      "https://media.beautiful.in/media/catalog/product/cache/7c9a3bac3226bb16a4e00479967ed6c2/3/2/32746-dia-richesse-pdp-assets_3_2000pxsq_v1.jpg",
+      "https://media.beautiful.in/media/catalog/product/cache/7c9a3bac3226bb16a4e00479967ed6c2/3/2/32746-dia-richesse-pdp-assets_2_2000pxsq_v1.jpg"
+    ],
+    "description": "WHAT IT IS DIA Richesse is a gentle tone-on-tone ammonia-free semi-permanent haircolor that blends first greys or adds natural color veil, while providing deep, rich subtle reflects and exceptional softness and shine.",
+    "keyIngredients": [
+      "Ammonia-Free Alkaline System",
+      "Shea Butter",
+      "Melanin-Inspired Shine Actives"
+    ],
+    "howToUse": "Mix the colour tube 1:1 or 1:1.5 with the compatible L’Oréal Professionnel developer, apply from roots to lengths, process for 20–35 minutes, and rinse thoroughly.",
+    "variants": [
+      {
+        "label": "50 ml Tube",
+        "price": 437,
+        "mrp": 460
+      }
+    ]
+  },
+  {
+    "id": "bf-1362",
+    "slug": "l-oreal-professionnel-dia-richesse-4-20-iridescent-burgundy",
+    "category": "hair",
+    "subCategory": "Colour & Beard",
+    "brand": "L'Oréal Professionnel",
+    "name": "Dia Richesse: 4.20 Iridescent Burgundy",
+    "subtitle": "50 ml Tube · Professional Salon Formula",
+    "price": 436,
+    "mrp": 460,
+    "tag": "Salon Pro",
+    "rating": 4.7,
+    "reviewCount": 42,
+    "inStock": true,
+    "visualForm": "shampoo",
+    "surfaceTone": "#F5F2EE",
+    "accentTone": "#7C4D3A",
+    "imageUrl": "https://media.beautiful.in/media/catalog/product/cache/7c9a3bac3226bb16a4e00479967ed6c2/d/i/diarichesse-4204vvv-iridescent-burgundy-violinecosmetic-world-372504_1280x_1.jpg",
+    "galleryImages": [
+      "https://media.beautiful.in/media/catalog/product/cache/7c9a3bac3226bb16a4e00479967ed6c2/d/i/diarichesse-4204vvv-iridescent-burgundy-violinecosmetic-world-372504_1280x_1.jpg",
+      "https://media.beautiful.in/media/catalog/product/cache/7c9a3bac3226bb16a4e00479967ed6c2/d/i/diarichesse-4204vvv-iridescent-burgundy-violinecosmetic-world-942672_1280x.jpg"
+    ],
+    "description": "L'Oreal Professionnel Diarichesse 4.20/4VVV Iridescent Burgundy Violine L'Oreal DIA Richesse color line is a trusted choice for stylists worldwide, designed to elevate salon experiences and transform hair with stunning results.",
+    "keyIngredients": [
+      "Ammonia-Free Alkaline System",
+      "Shea Butter",
+      "Melanin-Inspired Shine Actives"
+    ],
+    "howToUse": "Mix the colour tube 1:1 or 1:1.5 with the compatible L’Oréal Professionnel developer, apply from roots to lengths, process for 20–35 minutes, and rinse thoroughly.",
+    "variants": [
+      {
+        "label": "50 ml Tube",
+        "price": 436,
+        "mrp": 460
+      }
+    ]
+  },
+  {
+    "id": "bf-1363",
+    "slug": "l-oreal-professionnel-5-force-strong-hold-matt-clay-50-ml",
+    "category": "hair",
+    "subCategory": "Styling",
+    "brand": "L'Oréal Professionnel",
+    "name": "Homme 5 Force Strong Hold Matt Clay (50 ml)",
+    "subtitle": "50 ml · L’Oréal Professionnel Care",
+    "price": 900,
+    "mrp": 1000,
+    "tag": "Salon Pro",
+    "rating": 4.7,
+    "reviewCount": 42,
+    "inStock": true,
+    "visualForm": "jar",
+    "surfaceTone": "#F4F5F7",
+    "accentTone": "#2C3E50",
+    "imageUrl": "https://media.beautiful.in/media/catalog/product/cache/7c9a3bac3226bb16a4e00479967ed6c2/3/4/3474630287273-1.jpg",
+    "galleryImages": [
+      "https://media.beautiful.in/media/catalog/product/cache/7c9a3bac3226bb16a4e00479967ed6c2/3/4/3474630287273-1.jpg",
+      "https://media.beautiful.in/media/catalog/product/cache/7c9a3bac3226bb16a4e00479967ed6c2/3/4/3474630287273-2.jpg",
+      "https://media.beautiful.in/media/catalog/product/cache/7c9a3bac3226bb16a4e00479967ed6c2/3/4/3474630287273-3.jpg"
+    ],
+    "description": "L'oreal Professionnel Homme 5 Force Strong Hold Matt Clay Style your hair effortlessly with the L'oreal Professionel Homme-Clay strong hold 50ml. Designed to hold your hairstyle for a long time, this clay allows you to create different styles and helps you to pull them off throughout the day.",
+    "keyIngredients": [
+      "Flexible Styling Polymers",
+      "Humidity-Control Shield",
+      "Thermo-Protective Conditioning"
+    ],
+    "howToUse": "Work a small amount between palms and distribute evenly through damp or dry hair to shape, smooth, and lock your finished style.",
+    "variants": [
+      {
+        "label": "50 ml",
+        "price": 900,
+        "mrp": 1000
+      }
+    ]
+  },
+  {
+    "id": "bf-1364",
+    "slug": "l-oreal-professionnel-homme-force-3-sculpte-sculpting-fibre-paste-clay-150-ml",
+    "category": "hair",
+    "subCategory": "Styling",
+    "brand": "L'Oréal Professionnel",
+    "name": "Homme Force 3 Sculpte Sculpting Fibre Paste Clay (150 ml)",
+    "subtitle": "150 ml · L’Oréal Professionnel Care",
+    "price": 876,
+    "mrp": 1000,
+    "tag": "Salon Pro",
+    "rating": 4.7,
+    "reviewCount": 42,
+    "inStock": true,
+    "visualForm": "jar",
+    "surfaceTone": "#F4F5F7",
+    "accentTone": "#2C3E50",
+    "imageUrl": "https://media.beautiful.in/media/catalog/product/cache/7c9a3bac3226bb16a4e00479967ed6c2/3/4/3474630160897-1.jpg",
+    "galleryImages": [
+      "https://media.beautiful.in/media/catalog/product/cache/7c9a3bac3226bb16a4e00479967ed6c2/3/4/3474630160897-1.jpg",
+      "https://media.beautiful.in/media/catalog/product/cache/7c9a3bac3226bb16a4e00479967ed6c2/3/4/3474630160897-2.jpg",
+      "https://media.beautiful.in/media/catalog/product/cache/7c9a3bac3226bb16a4e00479967ed6c2/3/4/3474630160897-3.jpg",
+      "https://media.beautiful.in/media/catalog/product/cache/7c9a3bac3226bb16a4e00479967ed6c2/3/4/3474630160897-4.jpg",
+      "https://media.beautiful.in/media/catalog/product/cache/7c9a3bac3226bb16a4e00479967ed6c2/3/4/3474630160897-6.jpg",
+      "https://media.beautiful.in/media/catalog/product/cache/7c9a3bac3226bb16a4e00479967ed6c2/3/4/3474630160897-5.jpg",
+      "https://media.beautiful.in/media/catalog/product/cache/7c9a3bac3226bb16a4e00479967ed6c2/3/4/3474630160897-7.jpg"
+    ],
+    "description": "A men's sculpting paste that provides a natural shine and sculpts the hair with flexible hold. Key Benefits: Provides light hold. Has a reworkable texture and delivers a shiny finish.",
+    "keyIngredients": [
+      "Flexible Styling Polymers",
+      "Humidity-Control Shield",
+      "Thermo-Protective Conditioning"
+    ],
+    "howToUse": "Work a small amount between palms and distribute evenly through damp or dry hair to shape, smooth, and lock your finished style.",
+    "variants": [
+      {
+        "label": "150 ml",
+        "price": 876,
+        "mrp": 1000
+      }
+    ]
+  },
+  {
+    "id": "bf-1365",
+    "slug": "l-oreal-professionnel-pro-longer-mask-490-gm",
+    "category": "hair",
+    "subCategory": "Masks & Treatments",
+    "brand": "L'Oréal Professionnel",
+    "name": "Pro Longer Mask (490 g)",
+    "subtitle": "490 g · L’Oréal Professionnel Care",
+    "price": 1425,
+    "mrp": 1500,
+    "tag": "Salon Pro",
+    "rating": 4.7,
+    "reviewCount": 42,
+    "inStock": true,
+    "visualForm": "jar",
+    "surfaceTone": "#F4F5F7",
+    "accentTone": "#2C3E50",
+    "imageUrl": "https://media.beautiful.in/media/catalog/product/cache/7c9a3bac3226bb16a4e00479967ed6c2/8/9/8901526594184-1.jpg",
+    "galleryImages": [
+      "https://media.beautiful.in/media/catalog/product/cache/7c9a3bac3226bb16a4e00479967ed6c2/8/9/8901526594184-1.jpg",
+      "https://media.beautiful.in/media/catalog/product/cache/7c9a3bac3226bb16a4e00479967ed6c2/8/9/8901526594184-2.jpg",
+      "https://media.beautiful.in/media/catalog/product/cache/7c9a3bac3226bb16a4e00479967ed6c2/8/9/8901526594184-3.jpg",
+      "https://media.beautiful.in/media/catalog/product/cache/7c9a3bac3226bb16a4e00479967ed6c2/8/9/8901526594184-4.jpg"
+    ],
+    "description": "L'Oréal Professionnel Série Expert Pro Longer Mask was specially developed to care for long hair with thinning ends. The professional formula will not only make the hair thicker and stronger but also help to visibly reduce split ends.",
+    "keyIngredients": [
+      "Filler-A100 Complex",
+      "Amino Acids",
+      "Cuticle-Sealing Polymers"
+    ],
+    "howToUse": "Work through shampooed, towel-dried lengths and ends, leave on for 3–5 minutes (or 10–15 minutes with steam for creambaths), and rinse thoroughly.",
+    "variants": [
+      {
+        "label": "490 g",
+        "price": 1425,
+        "mrp": 1500
+      }
+    ]
+  },
+  {
+    "id": "bf-1366",
+    "slug": "l-oreal-professionnel-scalp-adcanced-anti-inconfort-discomfort-shampoo-300-ml",
+    "category": "hair",
+    "subCategory": "Shampoo & Bond Care",
+    "brand": "L'Oréal Professionnel",
+    "name": "Scalp Advanced Anti-Inconfort Discomfort Shampoo (300 ml)",
+    "subtitle": "300 ml · L’Oréal Professionnel Care",
+    "price": 805,
+    "mrp": 895,
+    "tag": "Salon Pro",
+    "rating": 4.7,
+    "reviewCount": 42,
+    "inStock": true,
+    "visualForm": "shampoo",
+    "surfaceTone": "#F4F5F7",
+    "accentTone": "#2C3E50",
+    "imageUrl": "https://media.beautiful.in/media/catalog/product/cache/7c9a3bac3226bb16a4e00479967ed6c2/3/4/3474637090470-2.jpg",
+    "galleryImages": [
+      "https://media.beautiful.in/media/catalog/product/cache/7c9a3bac3226bb16a4e00479967ed6c2/3/4/3474637090470-2.jpg",
+      "https://media.beautiful.in/media/catalog/product/cache/7c9a3bac3226bb16a4e00479967ed6c2/3/4/3474637090470-3.jpg",
+      "https://media.beautiful.in/media/catalog/product/cache/7c9a3bac3226bb16a4e00479967ed6c2/3/4/3474637090470-4.jpg",
+      "https://media.beautiful.in/media/catalog/product/cache/7c9a3bac3226bb16a4e00479967ed6c2/3/4/3474637090470-5.jpg",
+      "https://media.beautiful.in/media/catalog/product/cache/7c9a3bac3226bb16a4e00479967ed6c2/3/4/3474637090470-6.jpg",
+      "https://media.beautiful.in/media/catalog/product/cache/7c9a3bac3226bb16a4e00479967ed6c2/3/4/3474637090470-7.jpg",
+      "https://media.beautiful.in/media/catalog/product/cache/7c9a3bac3226bb16a4e00479967ed6c2/3/4/3474637090470-8.jpg",
+      "https://media.beautiful.in/media/catalog/product/cache/7c9a3bac3226bb16a4e00479967ed6c2/3/4/3474637090470-10.jpg",
+      "https://media.beautiful.in/media/catalog/product/cache/7c9a3bac3226bb16a4e00479967ed6c2/3/4/3474637090470-1.jpg",
+      "https://media.beautiful.in/media/catalog/product/cache/7c9a3bac3226bb16a4e00479967ed6c2/3/4/3474637090470-9.jpg"
+    ],
+    "description": "L'Oréal Professionnel Serie Expert Scalp Advanced Anti-Discomfort Shampoo 300ml is a soothing shampoo that was specifically formulated for sensitive scalps prone to itching.",
+    "keyIngredients": [
+      "4% AHA / BHA Purifier",
+      "Niacinamide",
+      "Piroctone Olamine / Kaolin Clay"
+    ],
+    "howToUse": "Emulsify through wet scalp and hair, massage into a rich lather for 1 minute, and rinse cleanly with lukewarm water.",
+    "variants": [
+      {
+        "label": "300 ml",
+        "price": 805,
+        "mrp": 895
+      }
+    ]
+  },
+  {
+    "id": "bf-1367",
+    "slug": "loreal-professionnel-oxydant-creme-40-vol-12-developer-1000-ml",
+    "category": "hair",
+    "subCategory": "Colour & Beard",
+    "brand": "L'Oréal Professionnel",
+    "name": "Oxydant Crème 40 Vol. 12% Developer (1000 ml)",
+    "subtitle": "1000 ml · Professional Salon Formula",
+    "price": 725,
+    "mrp": 800,
+    "tag": "Salon Pro",
+    "rating": 4.7,
+    "reviewCount": 42,
+    "inStock": true,
+    "visualForm": "shampoo",
+    "surfaceTone": "#F5F2EE",
+    "accentTone": "#7C4D3A",
+    "imageUrl": "https://media.beautiful.in/media/catalog/product/cache/7c9a3bac3226bb16a4e00479967ed6c2/8/9/8901526404230-main.jpg",
+    "description": "L'Oreal Oxydant Creme Developer 40 Vol 12% is a permanent developing creme that is mixed with hair color to \"lift\" the hair to the desired color. The creme developer is made for professional stylists and should be used in a salon environment. The higher the volume, the lighter the tone of colored hair.",
+    "keyIngredients": [
+      "Buffered Peroxide Matrix",
+      "Protective Oil Emulsion",
+      "Precision Lift Builders"
+    ],
+    "howToUse": "Mix strictly in a non-metallic bowl per recommended colour ratio until creamy, apply evenly to dry hair, develop, emulsify, and rinse clean.",
+    "variants": [
+      {
+        "label": "1000 ml",
+        "price": 725,
+        "mrp": 800
+      }
+    ]
+  },
+  {
+    "id": "bf-1368",
+    "slug": "loreal-professionnel-xtenso-care-kratin-repair-asta-care-shampoo-1500-ml",
+    "category": "hair",
+    "subCategory": "Shampoo & Bond Care",
+    "brand": "L'Oréal Professionnel",
+    "name": "Xtenso Care Keratin Repair + Asta-Care Shampoo (1500 ml)",
+    "subtitle": "1500 ml · L’Oréal Professionnel Care",
+    "price": 2781,
+    "mrp": 3000,
+    "tag": "Salon Pro",
+    "rating": 4.7,
+    "reviewCount": 42,
+    "inStock": true,
+    "visualForm": "shampoo",
+    "surfaceTone": "#F4F5F7",
+    "accentTone": "#2C3E50",
+    "imageUrl": "https://media.beautiful.in/media/catalog/product/cache/7c9a3bac3226bb16a4e00479967ed6c2/8/9/8901526536719-main.png",
+    "galleryImages": [
+      "https://media.beautiful.in/media/catalog/product/cache/7c9a3bac3226bb16a4e00479967ed6c2/8/9/8901526536719-main.png",
+      "https://media.beautiful.in/media/catalog/product/cache/7c9a3bac3226bb16a4e00479967ed6c2/8/9/8901526536719-2.png",
+      "https://media.beautiful.in/media/catalog/product/cache/7c9a3bac3226bb16a4e00479967ed6c2/8/9/8901526536719-3.png",
+      "https://media.beautiful.in/media/catalog/product/cache/7c9a3bac3226bb16a4e00479967ed6c2/8/9/8901526536719-4.png"
+    ],
+    "description": "L'Oreal Professional Xtenso Sulfate Free Shampoo 1500ml offers intense hydration for improved hair health and a sleeker, smoother look. Formulated to prevent split ends, reduce frizz and preserve hair color, this 1500ml shampoo is gentle on all hair types.",
+    "keyIngredients": [
+      "Pro-Keratin + Incell",
+      "Asta-Care Antioxidant Complex",
+      "Nutri-Smoothing Lipids"
+    ],
+    "howToUse": "Emulsify through wet scalp and hair, massage into a rich lather for 1 minute, and rinse cleanly with lukewarm water.",
+    "variants": [
+      {
+        "label": "1500 ml",
+        "price": 2781,
+        "mrp": 3000
+      }
+    ]
+  },
+  {
+    "id": "bf-1369",
+    "slug": "loreal-professionnel-scalp-advanced-anti-incofort-discomfort-shampoo-1500-ml",
+    "category": "hair",
+    "subCategory": "Shampoo & Bond Care",
+    "brand": "L'Oréal Professionnel",
+    "name": "Scalp Advanced Anti-Inconfort Discomfort Shampoo (1500 ml)",
+    "subtitle": "1500 ml · L’Oréal Professionnel Care",
+    "price": 2850,
+    "mrp": 3000,
+    "tag": "Salon Pro",
+    "rating": 4.7,
+    "reviewCount": 42,
+    "inStock": true,
+    "visualForm": "shampoo",
+    "surfaceTone": "#F4F5F7",
+    "accentTone": "#2C3E50",
+    "imageUrl": "https://media.beautiful.in/media/catalog/product/cache/7c9a3bac3226bb16a4e00479967ed6c2/3/4/3474637090517-main.png",
+    "galleryImages": [
+      "https://media.beautiful.in/media/catalog/product/cache/7c9a3bac3226bb16a4e00479967ed6c2/3/4/3474637090517-main.png",
+      "https://media.beautiful.in/media/catalog/product/cache/7c9a3bac3226bb16a4e00479967ed6c2/3/4/3474637090517-2.png",
+      "https://media.beautiful.in/media/catalog/product/cache/7c9a3bac3226bb16a4e00479967ed6c2/3/4/3474637090517-3.png"
+    ],
+    "description": "L'Oréal Professionnel ScalpAdvanced AntiDiscomfort Shampoo 1500 ml, This lightweight gel gently cleanses while soothing and calming sensitive scalps. Hair is soft, radiant and hydrated. Scalp is skin, but a much more complex one.",
+    "keyIngredients": [
+      "4% AHA / BHA Purifier",
+      "Niacinamide",
+      "Piroctone Olamine / Kaolin Clay"
+    ],
+    "howToUse": "Emulsify through wet scalp and hair, massage into a rich lather for 1 minute, and rinse cleanly with lukewarm water.",
+    "variants": [
+      {
+        "label": "1500 ml",
+        "price": 2850,
+        "mrp": 3000
+      }
+    ]
+  },
+  {
+    "id": "bf-1370",
+    "slug": "loreal-professionnel-pro-longer-shampoo-1500-ml",
+    "category": "hair",
+    "subCategory": "Shampoo & Bond Care",
+    "brand": "L'Oréal Professionnel",
+    "name": "Pro Longer Shampoo (1500 ml)",
+    "subtitle": "1500 ml · L’Oréal Professionnel Care",
+    "price": 2375,
+    "mrp": 2500,
+    "tag": "Salon Pro",
+    "rating": 4.7,
+    "reviewCount": 42,
+    "inStock": true,
+    "visualForm": "shampoo",
+    "surfaceTone": "#F4F5F7",
+    "accentTone": "#2C3E50",
+    "imageUrl": "https://media.beautiful.in/media/catalog/product/cache/7c9a3bac3226bb16a4e00479967ed6c2/8/9/8901526594191-main.webp",
+    "description": "Loreal Pro Longer Shampoo 1500ml Powered by a patented technology FILLER A-100 and Amino Acid, the Serie Expert Pro Longer Lengths Renewing Shampoo is the perfect treatment for hair suffering from thinned ends.",
+    "keyIngredients": [
+      "Filler-A100 Complex",
+      "Amino Acids",
+      "Cuticle-Sealing Polymers"
+    ],
+    "howToUse": "Emulsify through wet scalp and hair, massage into a rich lather for 1 minute, and rinse cleanly with lukewarm water.",
+    "variants": [
+      {
+        "label": "1500 ml",
+        "price": 2375,
+        "mrp": 2500
+      }
+    ]
+  },
+  {
+    "id": "bf-1371",
+    "slug": "loreal-professionnel-inoa-warm-brown-warm-beige-hair-color",
+    "category": "hair",
+    "subCategory": "Colour & Beard",
+    "brand": "L'Oréal Professionnel",
+    "name": "iNOA - Warm Brown / Warm Beige Hair Color",
+    "subtitle": "6 Salon Shades · Permanent Professional Formula",
+    "price": 557,
+    "mrp": 585,
+    "tag": "Salon Pro",
+    "rating": 4.7,
+    "reviewCount": 42,
+    "inStock": true,
+    "visualForm": "shampoo",
+    "surfaceTone": "#F5F2EE",
+    "accentTone": "#7C4D3A",
+    "imageUrl": "https://media.beautiful.in/media/catalog/product/cache/7c9a3bac3226bb16a4e00479967ed6c2/p/r/productimage-loreal-pro-inoa-tube-plain.jpg",
+    "description": "Ammonia-free, odorless permanent hair color for a unique hair coloring experience. Hair is respected, and the scalp is treated gently. Experience natural reflections, sublime shine, and perfect coverage. *96% of women are convinced by INOA AMMONIA FREE COVERING Coverage of up to 100% white hair.",
+    "keyIngredients": [
+      "Oil Delivery System (ODS²)",
+      "Ammonia-Free Lipid Core",
+      "High-Fidelity Micro-Pigments"
+    ],
+    "howToUse": "Mix the colour tube 1:1 or 1:1.5 with the compatible L’Oréal Professionnel developer, apply from roots to lengths, process for 20–35 minutes, and rinse thoroughly.",
+    "variants": [
+      {
+        "label": "5.32 - Light Golden",
+        "price": 557,
+        "mrp": 585,
+        "swatchHex": "#9A7238"
+      },
+      {
+        "label": "6.34 - Dark Golden Copper Blonde",
+        "price": 557,
+        "mrp": 585,
+        "swatchHex": "#9D4C25"
+      },
+      {
+        "label": "5.35 - Light Golden Mahogany Brown",
+        "price": 565,
+        "mrp": null,
+        "swatchHex": "#5F2C27"
+      },
+      {
+        "label": "4.35 - Golden Mahogany Brown",
+        "price": 537,
+        "mrp": 565,
+        "swatchHex": "#5F2C27"
+      },
+      {
+        "label": "6.32 - Dark Golden Iridescent Blonde",
+        "price": 540,
+        "mrp": 565,
+        "swatchHex": "#5B253B"
+      },
+      {
+        "label": "7.35 - Golden Mahogany Blonde",
+        "price": 565,
+        "mrp": null,
+        "swatchHex": "#5F2C27"
+      }
+    ]
+  },
+  {
+    "id": "bf-1372",
+    "slug": "loreal-professionnel-inoa-red-mahogany-hair-color",
+    "category": "hair",
+    "subCategory": "Colour & Beard",
+    "brand": "L'Oréal Professionnel",
+    "name": "iNOA - Red / Mahogany Hair Color",
+    "subtitle": "3 Salon Shades · Permanent Professional Formula",
+    "price": 565,
+    "mrp": null,
+    "tag": "Salon Pro",
+    "rating": 4.7,
+    "reviewCount": 42,
+    "inStock": true,
+    "visualForm": "shampoo",
+    "surfaceTone": "#F5F2EE",
+    "accentTone": "#7C4D3A",
+    "imageUrl": "https://media.beautiful.in/media/catalog/product/cache/7c9a3bac3226bb16a4e00479967ed6c2/p/r/productimage-loreal-pro-inoa-tube-plain.jpg",
+    "description": "Ammonia-free, odorless permanent hair color for a unique hair coloring experience. Hair is respected, and the scalp is treated gently. Experience natural reflections, sublime shine, and perfect coverage. *96% of women are convinced by INOA AMMONIA FREE COVERING Coverage of up to 100% white hair.",
+    "keyIngredients": [
+      "Oil Delivery System (ODS²)",
+      "Ammonia-Free Lipid Core",
+      "High-Fidelity Micro-Pigments"
+    ],
+    "howToUse": "Mix the colour tube 1:1 or 1:1.5 with the compatible L’Oréal Professionnel developer, apply from roots to lengths, process for 20–35 minutes, and rinse thoroughly.",
+    "variants": [
+      {
+        "label": "4.56 - Mahogany Red Brown",
+        "price": 565,
+        "mrp": null,
+        "swatchHex": "#7E2027"
+      },
+      {
+        "label": "5.5 - Light Mahogany Brown",
+        "price": 551,
+        "mrp": 585,
+        "swatchHex": "#5F2C27"
+      },
+      {
+        "label": "5.62 - Light Extra Iridescent Red Brown",
+        "price": 557,
+        "mrp": 585,
+        "swatchHex": "#7E2027"
+      }
+    ]
+  },
+  {
+    "id": "bf-1373",
+    "slug": "loreal-professionnel-inoa-natural-basic-hair-color",
+    "category": "hair",
+    "subCategory": "Colour & Beard",
+    "brand": "L'Oréal Professionnel",
+    "name": "iNOA - Natural Basic Hair Color",
+    "subtitle": "10 Salon Shades · Permanent Professional Formula",
+    "price": 540,
+    "mrp": 565,
+    "tag": "Salon Pro",
+    "rating": 4.7,
+    "reviewCount": 42,
+    "inStock": true,
+    "visualForm": "shampoo",
+    "surfaceTone": "#F5F2EE",
+    "accentTone": "#7C4D3A",
+    "imageUrl": "https://media.beautiful.in/media/catalog/product/cache/7c9a3bac3226bb16a4e00479967ed6c2/p/r/productimage-loreal-pro-inoa-tube-plain.jpg",
+    "description": "Ammonia-free, odorless permanent hair color for a unique hair coloring experience. Hair is respected, and the scalp is treated gently. Experience natural reflections, sublime shine, and perfect coverage. *96% of women are convinced by INOA AMMONIA FREE COVERING Coverage of up to 100% white hair.",
+    "keyIngredients": [
+      "Oil Delivery System (ODS²)",
+      "Ammonia-Free Lipid Core",
+      "High-Fidelity Micro-Pigments"
+    ],
+    "howToUse": "Mix the colour tube 1:1 or 1:1.5 with the compatible L’Oréal Professionnel developer, apply from roots to lengths, process for 20–35 minutes, and rinse thoroughly.",
+    "variants": [
+      {
+        "label": "3 - Dark Brown",
+        "price": 540,
+        "mrp": 565,
+        "swatchHex": "#382920"
+      },
+      {
+        "label": "5.0 - Deep Cover Light Brown",
+        "price": 540,
+        "mrp": 565,
+        "swatchHex": "#674B36"
+      },
+      {
+        "label": "1 Black",
+        "price": 540,
+        "mrp": 565,
+        "swatchHex": "#181615"
+      },
+      {
+        "label": "4.0 - Deep Cover Brown",
+        "price": 540,
+        "mrp": 565,
+        "swatchHex": "#4E3829"
+      },
+      {
+        "label": "2 - Darkest Brown",
+        "price": 540,
+        "mrp": 565,
+        "swatchHex": "#261E19"
+      },
+      {
+        "label": "6 - Dark Blonde",
+        "price": 565,
+        "mrp": null,
+        "swatchHex": "#7E6143"
+      },
+      {
+        "label": "7 - Blonde",
+        "price": 551,
+        "mrp": 585,
+        "swatchHex": "#9E7F56"
+      },
+      {
+        "label": "5 - Light Brown",
+        "price": 565,
+        "mrp": null,
+        "swatchHex": "#674B36"
+      },
+      {
+        "label": "4 - Brown",
+        "price": 540,
+        "mrp": 565,
+        "swatchHex": "#4E3829"
+      },
+      {
+        "label": "3.0 - Deep Cover Dark Brown",
+        "price": 540,
+        "mrp": 565,
+        "swatchHex": "#382920"
+      }
+    ]
+  },
+  {
+    "id": "bf-1374",
+    "slug": "loreal-professionnel-inoa-mocha-hair-color",
+    "category": "hair",
+    "subCategory": "Colour & Beard",
+    "brand": "L'Oréal Professionnel",
+    "name": "iNOA - Mocha Hair Color",
+    "subtitle": "2 Salon Shades · Permanent Professional Formula",
+    "price": 557,
+    "mrp": 585,
+    "tag": "Salon Pro",
+    "rating": 4.7,
+    "reviewCount": 42,
+    "inStock": true,
+    "visualForm": "shampoo",
+    "surfaceTone": "#F5F2EE",
+    "accentTone": "#7C4D3A",
+    "imageUrl": "https://media.beautiful.in/media/catalog/product/cache/7c9a3bac3226bb16a4e00479967ed6c2/p/r/productimage-loreal-pro-inoa-tube-plain.jpg",
+    "description": "Ammonia-free, odorless permanent hair color for a unique hair coloring experience. Hair is respected, and the scalp is treated gently. Experience natural reflections, sublime shine, and perfect coverage. *96% of women are convinced by INOA AMMONIA FREE COVERING Coverage of up to 100% white hair.",
+    "keyIngredients": [
+      "Oil Delivery System (ODS²)",
+      "Ammonia-Free Lipid Core",
+      "High-Fidelity Micro-Pigments"
+    ],
+    "howToUse": "Mix the colour tube 1:1 or 1:1.5 with the compatible L’Oréal Professionnel developer, apply from roots to lengths, process for 20–35 minutes, and rinse thoroughly.",
+    "variants": [
+      {
+        "label": "5.18 - Light Mocha Brown",
+        "price": 557,
+        "mrp": 585,
+        "swatchHex": "#553D32"
+      },
+      {
+        "label": "4.8 - Mocha Brown",
+        "price": 536,
+        "mrp": 585,
+        "swatchHex": "#553D32"
+      }
+    ]
+  },
+  {
+    "id": "bf-1375",
+    "slug": "loreal-professionnel-inoa-matte-hair-color",
+    "category": "hair",
+    "subCategory": "Colour & Beard",
+    "brand": "L'Oréal Professionnel",
+    "name": "iNOA - Matte Hair Color",
+    "subtitle": "5.17 - Light Ash Cool Brown · Professional Salon Formula",
+    "price": 530,
+    "mrp": null,
+    "tag": "Salon Pro",
+    "rating": 4.7,
+    "reviewCount": 42,
+    "inStock": true,
+    "visualForm": "shampoo",
+    "surfaceTone": "#F5F2EE",
+    "accentTone": "#7C4D3A",
+    "imageUrl": "https://media.beautiful.in/media/catalog/product/cache/7c9a3bac3226bb16a4e00479967ed6c2/p/r/productimage-loreal-pro-inoa-tube-plain.jpg",
+    "description": "Ammonia-free, odorless permanent hair color for a unique hair coloring experience. Hair is respected, and the scalp is treated gently. Experience natural reflections, sublime shine, and perfect coverage. *96% of women are convinced by INOA AMMONIA FREE COVERING Coverage of up to 100% white hair.",
+    "keyIngredients": [
+      "Oil Delivery System (ODS²)",
+      "Ammonia-Free Lipid Core",
+      "High-Fidelity Micro-Pigments"
+    ],
+    "howToUse": "Mix the colour tube 1:1 or 1:1.5 with the compatible L’Oréal Professionnel developer, apply from roots to lengths, process for 20–35 minutes, and rinse thoroughly.",
+    "variants": [
+      {
+        "label": "5.17 - Light Ash Cool Brown",
+        "price": 530,
+        "mrp": null,
+        "swatchHex": "#5B4D42"
+      }
+    ]
+  },
+  {
+    "id": "bf-1376",
+    "slug": "loreal-professionnel-inoa-gold-hair-color",
+    "category": "hair",
+    "subCategory": "Colour & Beard",
+    "brand": "L'Oréal Professionnel",
+    "name": "iNOA - Gold Hair Color",
+    "subtitle": "4 Salon Shades · Permanent Professional Formula",
+    "price": 540,
+    "mrp": 565,
+    "tag": "Salon Pro",
+    "rating": 4.7,
+    "reviewCount": 42,
+    "inStock": true,
+    "visualForm": "shampoo",
+    "surfaceTone": "#F5F2EE",
+    "accentTone": "#7C4D3A",
+    "imageUrl": "https://media.beautiful.in/media/catalog/product/cache/7c9a3bac3226bb16a4e00479967ed6c2/p/r/productimage-loreal-pro-inoa-tube-plain.jpg",
+    "description": "Ammonia-free, odorless permanent hair color for a unique hair coloring experience. Hair is respected, and the scalp is treated gently. Experience natural reflections, sublime shine, and perfect coverage. *96% of women are convinced by INOA AMMONIA FREE COVERING Coverage of up to 100% white hair.",
+    "keyIngredients": [
+      "Oil Delivery System (ODS²)",
+      "Ammonia-Free Lipid Core",
+      "High-Fidelity Micro-Pigments"
+    ],
+    "howToUse": "Mix the colour tube 1:1 or 1:1.5 with the compatible L’Oréal Professionnel developer, apply from roots to lengths, process for 20–35 minutes, and rinse thoroughly.",
+    "variants": [
+      {
+        "label": "6.3 - Dark Golden Blonde",
+        "price": 540,
+        "mrp": 565,
+        "swatchHex": "#9A7238"
+      },
+      {
+        "label": "8.3 - Light Golden Blonde",
+        "price": 551,
+        "mrp": 585,
+        "swatchHex": "#9A7238"
+      },
+      {
+        "label": "5.3 - Light Golden Brown",
+        "price": 565,
+        "mrp": null,
+        "swatchHex": "#9A7238"
+      },
+      {
+        "label": "4.3 - Golden Brown",
+        "price": 540,
+        "mrp": 565,
+        "swatchHex": "#9A7238"
+      }
+    ]
+  },
+  {
+    "id": "bf-1377",
+    "slug": "loreal-professionnel-inoa-copper-hair-color",
+    "category": "hair",
+    "subCategory": "Colour & Beard",
+    "brand": "L'Oréal Professionnel",
+    "name": "iNOA - Copper Hair Color",
+    "subtitle": "4.45 - Copper Mahogany Brown · Professional Salon Formula",
+    "price": 540,
+    "mrp": 565,
+    "tag": "Salon Pro",
+    "rating": 4.7,
+    "reviewCount": 42,
+    "inStock": true,
+    "visualForm": "shampoo",
+    "surfaceTone": "#F5F2EE",
+    "accentTone": "#7C4D3A",
+    "imageUrl": "https://media.beautiful.in/media/catalog/product/cache/7c9a3bac3226bb16a4e00479967ed6c2/p/r/productimage-loreal-pro-inoa-tube-plain.jpg",
+    "description": "Ammonia-free, odorless permanent hair color for a unique hair coloring experience. Hair is respected, and the scalp is treated gently. Experience natural reflections, sublime shine, and perfect coverage. *96% of women are convinced by INOA AMMONIA FREE COVERING Coverage of up to 100% white hair.",
+    "keyIngredients": [
+      "Oil Delivery System (ODS²)",
+      "Ammonia-Free Lipid Core",
+      "High-Fidelity Micro-Pigments"
+    ],
+    "howToUse": "Mix the colour tube 1:1 or 1:1.5 with the compatible L’Oréal Professionnel developer, apply from roots to lengths, process for 20–35 minutes, and rinse thoroughly.",
+    "variants": [
+      {
+        "label": "4.45 - Copper Mahogany Brown",
+        "price": 540,
+        "mrp": 565,
+        "swatchHex": "#5F2C27"
+      }
+    ]
+  },
+  {
+    "id": "bf-1378",
+    "slug": "loreal-professionnel-inoa-cool-brown-cool-beige-hair-color",
+    "category": "hair",
+    "subCategory": "Colour & Beard",
+    "brand": "L'Oréal Professionnel",
+    "name": "iNOA - Cool Brown / Cool Beige Hair Color",
+    "subtitle": "6 Salon Shades · Permanent Professional Formula",
+    "price": 540,
+    "mrp": 565,
+    "tag": "Salon Pro",
+    "rating": 4.7,
+    "reviewCount": 42,
+    "inStock": true,
+    "visualForm": "shampoo",
+    "surfaceTone": "#F5F2EE",
+    "accentTone": "#7C4D3A",
+    "imageUrl": "https://media.beautiful.in/media/catalog/product/cache/7c9a3bac3226bb16a4e00479967ed6c2/p/r/productimage-loreal-pro-inoa-tube-plain.jpg",
+    "description": "Ammonia-free, odorless permanent hair color for a unique hair coloring experience. Hair is respected, and the scalp is treated gently. Experience natural reflections, sublime shine, and perfect coverage. *96% of women are convinced by INOA AMMONIA FREE COVERING Coverage of up to 100% white hair.",
+    "keyIngredients": [
+      "Oil Delivery System (ODS²)",
+      "Ammonia-Free Lipid Core",
+      "High-Fidelity Micro-Pigments"
+    ],
+    "howToUse": "Mix the colour tube 1:1 or 1:1.5 with the compatible L’Oréal Professionnel developer, apply from roots to lengths, process for 20–35 minutes, and rinse thoroughly.",
+    "variants": [
+      {
+        "label": "7.13 - Ash Golden Blonde",
+        "price": 540,
+        "mrp": 565,
+        "swatchHex": "#9A7238"
+      },
+      {
+        "label": "6.23 - Dark Iridescent Golden",
+        "price": 551,
+        "mrp": 585,
+        "swatchHex": "#5B253B"
+      },
+      {
+        "label": "4.15 - Ash Mahogany Brown",
+        "price": 565,
+        "mrp": null,
+        "swatchHex": "#5F2C27"
+      },
+      {
+        "label": "5.15 - Light Ash Mahogany Brown",
+        "price": 557,
+        "mrp": 585,
+        "swatchHex": "#5F2C27"
+      },
+      {
+        "label": "5.25 - Light Iridescsnt Mahogany Brown",
+        "price": 551,
+        "mrp": 585,
+        "swatchHex": "#5F2C27"
+      },
+      {
+        "label": "5.12 - Light Ash Iridescent Brown",
+        "price": 557,
+        "mrp": 585,
+        "swatchHex": "#5B253B"
+      }
+    ]
+  },
+  {
+    "id": "bf-1379",
+    "slug": "loreal-professionnel-inoa-cool-bronze-hair-color",
+    "category": "hair",
+    "subCategory": "Colour & Beard",
+    "brand": "L'Oréal Professionnel",
+    "name": "iNOA - Cool Bronze Hair Color",
+    "subtitle": "60 g Tube · Professional Salon Formula",
+    "price": 485,
+    "mrp": null,
+    "tag": "Salon Pro",
+    "rating": 4.7,
+    "reviewCount": 42,
+    "inStock": true,
+    "visualForm": "shampoo",
+    "surfaceTone": "#F5F2EE",
+    "accentTone": "#7C4D3A",
+    "imageUrl": "https://media.beautiful.in/media/catalog/product/cache/7c9a3bac3226bb16a4e00479967ed6c2/p/r/productimage-loreal-pro-inoa-tube-plain.jpg",
+    "description": "Ammonia-free, odorless permanent hair color for a unique hair coloring experience. Hair is respected, and the scalp is treated gently. Experience natural reflections, sublime shine, and perfect coverage. *96% of women are convinced by INOA AMMONIA FREE COVERING Coverage of up to 100% white hair.",
+    "keyIngredients": [
+      "Oil Delivery System (ODS²)",
+      "Ammonia-Free Lipid Core",
+      "High-Fidelity Micro-Pigments"
+    ],
+    "howToUse": "Mix the colour tube 1:1 or 1:1.5 with the compatible L’Oréal Professionnel developer, apply from roots to lengths, process for 20–35 minutes, and rinse thoroughly.",
+    "variants": [
+      {
+        "label": "60 g Tube",
+        "price": 485,
+        "mrp": null
+      }
+    ]
+  },
+  {
+    "id": "bf-1380",
+    "slug": "loreal-professionnel-inoa-burgundy-iridescent-hair-color",
+    "category": "hair",
+    "subCategory": "Colour & Beard",
+    "brand": "L'Oréal Professionnel",
+    "name": "iNOA - Burgundy / Iridescent Hair Color",
+    "subtitle": "2 Salon Shades · Permanent Professional Formula",
+    "price": 540,
+    "mrp": 565,
+    "tag": "Salon Pro",
+    "rating": 4.7,
+    "reviewCount": 42,
+    "inStock": true,
+    "visualForm": "shampoo",
+    "surfaceTone": "#F5F2EE",
+    "accentTone": "#7C4D3A",
+    "imageUrl": "https://media.beautiful.in/media/catalog/product/cache/7c9a3bac3226bb16a4e00479967ed6c2/p/r/productimage-loreal-pro-inoa-tube-plain.jpg",
+    "description": "Ammonia-free, odorless permanent hair color for a unique hair coloring experience. Hair is respected, and the scalp is treated gently. Experience natural reflections, sublime shine, and perfect coverage. *96% of women are convinced by INOA AMMONIA FREE COVERING Coverage of up to 100% white hair.",
+    "keyIngredients": [
+      "Oil Delivery System (ODS²)",
+      "Ammonia-Free Lipid Core",
+      "High-Fidelity Micro-Pigments"
+    ],
+    "howToUse": "Mix the colour tube 1:1 or 1:1.5 with the compatible L’Oréal Professionnel developer, apply from roots to lengths, process for 20–35 minutes, and rinse thoroughly.",
+    "variants": [
+      {
+        "label": "4.20 - Extra Burgundy Brown",
+        "price": 540,
+        "mrp": 565,
+        "swatchHex": "#5B253B"
+      },
+      {
+        "label": "4.26 - Iridescent Red Brown",
+        "price": 565,
+        "mrp": null,
+        "swatchHex": "#7E2027"
+      }
+    ]
+  },
+  {
+    "id": "bf-1381",
+    "slug": "loreal-professionnel-majirel-cool-cover-ash-hair-color",
+    "category": "hair",
+    "subCategory": "Colour & Beard",
+    "brand": "L'Oréal Professionnel",
+    "name": "Majirel - Cool Cover / Ash Hair Color",
+    "subtitle": "7 Salon Shades · Permanent Professional Formula",
+    "price": 380,
+    "mrp": 400,
+    "tag": "Salon Pro",
+    "rating": 4.7,
+    "reviewCount": 42,
+    "inStock": true,
+    "visualForm": "shampoo",
+    "surfaceTone": "#F5F2EE",
+    "accentTone": "#7C4D3A",
+    "imageUrl": "https://media.beautiful.in/media/catalog/product/cache/7c9a3bac3226bb16a4e00479967ed6c2/p/r/productimage-loreal-pro-majirel-cool_cover.jpg",
+    "galleryImages": [
+      "https://media.beautiful.in/media/catalog/product/cache/7c9a3bac3226bb16a4e00479967ed6c2/p/r/productimage-loreal-pro-majirel-cool_cover.jpg",
+      "https://media.beautiful.in/media/catalog/product/cache/7c9a3bac3226bb16a4e00479967ed6c2/p/r/productimage-loreal-pro-majirel-cool_cover-3.jpg"
+    ],
+    "description": "Please be advised that product packaging is subject to updates without prior notice. For precise details, kindly refer to the final packaging or feel free to reach out to our support team for further information.",
+    "keyIngredients": [
+      "Ionène G Polymer",
+      "Incell Lipid Complex",
+      "Micro-Cationic Pigments"
+    ],
+    "howToUse": "Mix the colour tube 1:1 or 1:1.5 with the compatible L’Oréal Professionnel developer, apply from roots to lengths, process for 20–35 minutes, and rinse thoroughly.",
+    "variants": [
+      {
+        "label": "4.3 Cool Cover Golden Brown",
+        "price": 380,
+        "mrp": 400,
+        "swatchHex": "#9A7238"
+      },
+      {
+        "label": "5.1 Cool Cover Ash Light Brown",
+        "price": 415,
+        "mrp": 440,
+        "swatchHex": "#5B4D42"
+      },
+      {
+        "label": "7.1 Cool Cover Ash Blonde",
+        "price": 420,
+        "mrp": 440,
+        "swatchHex": "#9E8D78"
+      },
+      {
+        "label": "7.11 Cool Cover True Ash Blonde",
+        "price": 420,
+        "mrp": 440,
+        "swatchHex": "#CBBBA4"
+      },
+      {
+        "label": "9.11 Cool Cover True Ash Very Light Blonde",
+        "price": 418,
+        "mrp": 440,
+        "swatchHex": "#CBBBA4"
+      },
+      {
+        "label": "7.17 Cool Cover Matte Ash Blonde",
+        "price": 420,
+        "mrp": 440,
+        "swatchHex": "#9E8D78"
+      },
+      {
+        "label": "6.11 True Ash Dark Blonde",
+        "price": 420,
+        "mrp": 440,
+        "swatchHex": "#CBBBA4"
+      }
+    ]
+  },
+  {
+    "id": "bf-1382",
+    "slug": "loreal-professionnel-majirel-majirel-lift-high-lift-hair-color",
+    "category": "hair",
+    "subCategory": "Colour & Beard",
+    "brand": "L'Oréal Professionnel",
+    "name": "Majirel - Majirel Lift / High Lift Hair Color",
+    "subtitle": "7 Salon Shades · Permanent Professional Formula",
+    "price": 453,
+    "mrp": 485,
+    "tag": "Salon Pro",
+    "rating": 4.7,
+    "reviewCount": 42,
+    "inStock": true,
+    "visualForm": "shampoo",
+    "surfaceTone": "#F5F2EE",
+    "accentTone": "#7C4D3A",
+    "imageUrl": "https://media.beautiful.in/media/catalog/product/cache/7c9a3bac3226bb16a4e00479967ed6c2/p/r/productimage-loreal-pro-majirel-lift.jpg",
+    "description": "Please be advised that product packaging is subject to updates without prior notice. For precise details, kindly refer to the final packaging or feel free to reach out to our support team for further information.",
+    "keyIngredients": [
+      "Ionène G Polymer",
+      "Incell Lipid Complex",
+      "Micro-Cationic Pigments"
+    ],
+    "howToUse": "Mix the colour tube 1:1 or 1:1.5 with the compatible L’Oréal Professionnel developer, apply from roots to lengths, process for 20–35 minutes, and rinse thoroughly.",
+    "variants": [
+      {
+        "label": "900S Majirel Highlift Ultra Light Blonde",
+        "price": 453,
+        "mrp": 485,
+        "swatchHex": "#DFC8A2"
+      },
+      {
+        "label": "11.06 Majirel Lift Soft Red Light Brown",
+        "price": 443,
+        "mrp": 475,
+        "swatchHex": "#7E2027"
+      },
+      {
+        "label": "12.1 Majirel Lift Ash Very Light Brown",
+        "price": 455,
+        "mrp": 475,
+        "swatchHex": "#CBBBA4"
+      },
+      {
+        "label": "12.3 Majirel Lift Golden Very Light Brown",
+        "price": 462,
+        "mrp": 485,
+        "swatchHex": "#9A7238"
+      },
+      {
+        "label": "12.5 Majirel Lift Mahogany Very Light Brown",
+        "price": 462,
+        "mrp": 485,
+        "swatchHex": "#5F2C27"
+      },
+      {
+        "label": "12.7 Majirel Lift Matte Very Light Brown",
+        "price": 462,
+        "mrp": 485,
+        "swatchHex": "#CBBBA4"
+      },
+      {
+        "label": "13 Majirel Lift Lightest Brown",
+        "price": 462,
+        "mrp": 485,
+        "swatchHex": "#DFC8A2"
+      }
+    ]
+  },
+  {
+    "id": "bf-1383",
+    "slug": "loreal-professionnel-majirel-iridescent-hair-color",
+    "category": "hair",
+    "subCategory": "Colour & Beard",
+    "brand": "L'Oréal Professionnel",
+    "name": "Majirel - Iridescent Hair Color",
+    "subtitle": "2 Salon Shades · Permanent Professional Formula",
+    "price": 400,
+    "mrp": 420,
+    "tag": "Salon Pro",
+    "rating": 4.7,
+    "reviewCount": 42,
+    "inStock": true,
+    "visualForm": "shampoo",
+    "surfaceTone": "#F5F2EE",
+    "accentTone": "#7C4D3A",
+    "description": "Please be advised that product packaging is subject to updates without prior notice. For precise details, kindly refer to the final packaging or feel free to reach out to our support team for further information.",
+    "keyIngredients": [
+      "Ionène G Polymer",
+      "Incell Lipid Complex",
+      "Micro-Cationic Pigments"
+    ],
+    "howToUse": "Mix the colour tube 1:1 or 1:1.5 with the compatible L’Oréal Professionnel developer, apply from roots to lengths, process for 20–35 minutes, and rinse thoroughly.",
+    "variants": [
+      {
+        "label": "4.26 Red Iridescent Brown",
+        "price": 400,
+        "mrp": 420,
+        "swatchHex": "#7E2027"
+      },
+      {
+        "label": "4.20 Majirouge Intense Iridescent Brown",
+        "price": 445,
+        "mrp": 485,
+        "swatchHex": "#7E2027"
+      }
+    ]
+  },
+  {
+    "id": "bf-1384",
+    "slug": "loreal-professionnel-majirel-cool-brown-mocha-hair-color",
+    "category": "hair",
+    "subCategory": "Colour & Beard",
+    "brand": "L'Oréal Professionnel",
+    "name": "Majirel - Cool Brown Mocha Hair Color",
+    "subtitle": "8 Salon Shades · Permanent Professional Formula",
+    "price": 460,
+    "mrp": 485,
+    "tag": "Salon Pro",
+    "rating": 4.7,
+    "reviewCount": 42,
+    "inStock": true,
+    "visualForm": "shampoo",
+    "surfaceTone": "#F5F2EE",
+    "accentTone": "#7C4D3A",
+    "imageUrl": "https://media.beautiful.in/media/catalog/product/cache/7c9a3bac3226bb16a4e00479967ed6c2/p/r/productimage-loreal-pro-majirel-mocha-main.jpg",
+    "description": "Please be advised that product packaging is subject to updates without prior notice. For precise details, kindly refer to the final packaging or feel free to reach out to our support team for further information.",
+    "keyIngredients": [
+      "Ionène G Polymer",
+      "Incell Lipid Complex",
+      "Micro-Cationic Pigments"
+    ],
+    "howToUse": "Mix the colour tube 1:1 or 1:1.5 with the compatible L’Oréal Professionnel developer, apply from roots to lengths, process for 20–35 minutes, and rinse thoroughly.",
+    "variants": [
+      {
+        "label": "5.15 Mahogany Ash Light Blonde",
+        "price": 460,
+        "mrp": 485,
+        "swatchHex": "#5F2C27"
+      },
+      {
+        "label": "4.15 Mahogany Ash Brown",
+        "price": 460,
+        "mrp": 485,
+        "swatchHex": "#5F2C27"
+      },
+      {
+        "label": "5.52 Iridescent Mahogany Light Brown",
+        "price": 448,
+        "mrp": 485,
+        "swatchHex": "#5B253B"
+      },
+      {
+        "label": "6.13 Golden Ash Dark Blonde",
+        "price": 445,
+        "mrp": 485,
+        "swatchHex": "#9A7238"
+      },
+      {
+        "label": "6.52 Iridescent Mahogany Dark Blonde",
+        "price": 399,
+        "mrp": 420,
+        "swatchHex": "#5B253B"
+      },
+      {
+        "label": "7.23 Golden Iridescent Blonde",
+        "price": 445,
+        "mrp": 485,
+        "swatchHex": "#5B253B"
+      },
+      {
+        "label": "5.8 Mocha Light Brown",
+        "price": 445,
+        "mrp": 485,
+        "swatchHex": "#553D32"
+      },
+      {
+        "label": "6.8 Mocha Dark Blonde",
+        "price": 445,
+        "mrp": 485,
+        "swatchHex": "#553D32"
+      }
+    ]
+  },
+  {
+    "id": "bf-1385",
+    "slug": "loreal-professionnel-majirel-red-hair-color",
+    "category": "hair",
+    "subCategory": "Colour & Beard",
+    "brand": "L'Oréal Professionnel",
+    "name": "Majirel - Red Hair Color",
+    "subtitle": "6 Salon Shades · Permanent Professional Formula",
+    "price": 448,
+    "mrp": 485,
+    "tag": "Salon Pro",
+    "rating": 4.7,
+    "reviewCount": 42,
+    "inStock": true,
+    "visualForm": "shampoo",
+    "surfaceTone": "#F5F2EE",
+    "accentTone": "#7C4D3A",
+    "imageUrl": "https://media.beautiful.in/media/catalog/product/cache/7c9a3bac3226bb16a4e00479967ed6c2/p/r/productimage-loreal-pro-majirel-red.jpg",
+    "description": "Please be advised that product packaging is subject to updates without prior notice. For precise details, kindly refer to the final packaging or feel free to reach out to our support team for further information.",
+    "keyIngredients": [
+      "Ionène G Polymer",
+      "Incell Lipid Complex",
+      "Micro-Cationic Pigments"
+    ],
+    "howToUse": "Mix the colour tube 1:1 or 1:1.5 with the compatible L’Oréal Professionnel developer, apply from roots to lengths, process for 20–35 minutes, and rinse thoroughly.",
+    "variants": [
+      {
+        "label": "4.56 Red Mahogany Brown",
+        "price": 448,
+        "mrp": 485,
+        "swatchHex": "#7E2027"
+      },
+      {
+        "label": "5.5 Mahogany Light Brown",
+        "price": 453,
+        "mrp": 485,
+        "swatchHex": "#5F2C27"
+      },
+      {
+        "label": "5.60 Red Light Brown",
+        "price": 399,
+        "mrp": 420,
+        "swatchHex": "#7E2027"
+      },
+      {
+        "label": "6.62 Iridescent Red Dark Blonde",
+        "price": 399,
+        "mrp": 420,
+        "swatchHex": "#7E2027"
+      },
+      {
+        "label": "Majirel Rouge Magenta Majicontrast Magenta Red",
+        "price": 510,
+        "mrp": 550,
+        "swatchHex": "#7E2027"
+      },
+      {
+        "label": "Majirel Rouge Majicontrast Red",
+        "price": 520,
+        "mrp": 550,
+        "swatchHex": "#7E2027"
+      }
+    ]
+  },
+  {
+    "id": "bf-1386",
+    "slug": "loreal-professionnel-majirel-gold-copper-hair-color",
+    "category": "hair",
+    "subCategory": "Colour & Beard",
+    "brand": "L'Oréal Professionnel",
+    "name": "Majirel - Gold Copper Hair Color",
+    "subtitle": "7 Salon Shades · Permanent Professional Formula",
+    "price": 462,
+    "mrp": 485,
+    "tag": "Salon Pro",
+    "rating": 4.7,
+    "reviewCount": 42,
+    "inStock": true,
+    "visualForm": "shampoo",
+    "surfaceTone": "#F5F2EE",
+    "accentTone": "#7C4D3A",
+    "imageUrl": "https://media.beautiful.in/media/catalog/product/cache/7c9a3bac3226bb16a4e00479967ed6c2/p/r/productimage-loreal-pro-majirel-gold_copper.jpg",
+    "description": "Please be advised that product packaging is subject to updates without prior notice. For precise details, kindly refer to the final packaging or feel free to reach out to our support team for further information.",
+    "keyIngredients": [
+      "Ionène G Polymer",
+      "Incell Lipid Complex",
+      "Micro-Cationic Pigments"
+    ],
+    "howToUse": "Mix the colour tube 1:1 or 1:1.5 with the compatible L’Oréal Professionnel developer, apply from roots to lengths, process for 20–35 minutes, and rinse thoroughly.",
+    "variants": [
+      {
+        "label": "4.3 Golden Brown",
+        "price": 462,
+        "mrp": 485,
+        "swatchHex": "#9A7238"
+      },
+      {
+        "label": "5.30 Golden Light Brown",
+        "price": 460,
+        "mrp": 485,
+        "swatchHex": "#9A7238"
+      },
+      {
+        "label": "6.3 Golden Dark Blonde",
+        "price": 460,
+        "mrp": 485,
+        "swatchHex": "#9A7238"
+      },
+      {
+        "label": "8.3 Golden Light Blonde",
+        "price": 457,
+        "mrp": 485,
+        "swatchHex": "#9A7238"
+      },
+      {
+        "label": "4.45 Mahogany Copper Brown",
+        "price": 460,
+        "mrp": 485,
+        "swatchHex": "#5F2C27"
+      },
+      {
+        "label": "7.4 Copper Blonde",
+        "price": 457,
+        "mrp": 485,
+        "swatchHex": "#9D4C25"
+      },
+      {
+        "label": "6.45 Mahogany Dark Copper Blonde",
+        "price": 448,
+        "mrp": 485,
+        "swatchHex": "#5F2C27"
+      }
+    ]
+  },
+  {
+    "id": "bf-1387",
+    "slug": "loreal-professionnel-majirel-warm-brown-hair-color",
+    "category": "hair",
+    "subCategory": "Colour & Beard",
+    "brand": "L'Oréal Professionnel",
+    "name": "Majirel - Warm Brown Hair Color",
+    "subtitle": "6 Salon Shades · Permanent Professional Formula",
+    "price": 445,
+    "mrp": 485,
+    "tag": "Salon Pro",
+    "rating": 4.7,
+    "reviewCount": 42,
+    "inStock": true,
+    "visualForm": "shampoo",
+    "surfaceTone": "#F5F2EE",
+    "accentTone": "#7C4D3A",
+    "imageUrl": "https://media.beautiful.in/media/catalog/product/cache/7c9a3bac3226bb16a4e00479967ed6c2/p/r/productimage-loreal-pro-majirel-warm_brown.jpg",
+    "description": "Please be advised that product packaging is subject to updates without prior notice. For precise details, kindly refer to the final packaging or feel free to reach out to our support team for further information.",
+    "keyIngredients": [
+      "Ionène G Polymer",
+      "Incell Lipid Complex",
+      "Micro-Cationic Pigments"
+    ],
+    "howToUse": "Mix the colour tube 1:1 or 1:1.5 with the compatible L’Oréal Professionnel developer, apply from roots to lengths, process for 20–35 minutes, and rinse thoroughly.",
+    "variants": [
+      {
+        "label": "6.34 Copper Gold Dark Blonde",
+        "price": 445,
+        "mrp": 485,
+        "swatchHex": "#9D4C25"
+      },
+      {
+        "label": "8.31 Ash Golden Light Blonde",
+        "price": 457,
+        "mrp": 485,
+        "swatchHex": "#9A7238"
+      },
+      {
+        "label": "5.35 Mahogany Light Brown",
+        "price": 445,
+        "mrp": 485,
+        "swatchHex": "#5F2C27"
+      },
+      {
+        "label": "4.35 Mahogany Golden Brown",
+        "price": 445,
+        "mrp": 485,
+        "swatchHex": "#5F2C27"
+      },
+      {
+        "label": "7.35 Mahogany Golden Blonde",
+        "price": 448,
+        "mrp": 485,
+        "swatchHex": "#5F2C27"
+      },
+      {
+        "label": "8.34 Copper Gold Light Blonde",
+        "price": 448,
+        "mrp": 485,
+        "swatchHex": "#9D4C25"
+      }
+    ]
+  },
+  {
+    "id": "bf-1388",
+    "slug": "loreal-professionnel-majirel-fundamental-hair-color",
+    "category": "hair",
+    "subCategory": "Colour & Beard",
+    "brand": "L'Oréal Professionnel",
+    "name": "Majirel - Fundamental Hair Color",
+    "subtitle": "7 Salon Shades · Permanent Professional Formula",
+    "price": 453,
+    "mrp": 485,
+    "tag": "Salon Pro",
+    "rating": 4.7,
+    "reviewCount": 42,
+    "inStock": true,
+    "visualForm": "shampoo",
+    "surfaceTone": "#F5F2EE",
+    "accentTone": "#7C4D3A",
+    "imageUrl": "https://media.beautiful.in/media/catalog/product/cache/7c9a3bac3226bb16a4e00479967ed6c2/p/r/productimage-loreal-pro-majirel-fundamental.jpg",
+    "description": "Please be advised that product packaging is subject to updates without prior notice. For precise details, kindly refer to the final packaging or feel free to reach out to our support team for further information.",
+    "keyIngredients": [
+      "Ionène G Polymer",
+      "Incell Lipid Complex",
+      "Micro-Cationic Pigments"
+    ],
+    "howToUse": "Mix the colour tube 1:1 or 1:1.5 with the compatible L’Oréal Professionnel developer, apply from roots to lengths, process for 20–35 minutes, and rinse thoroughly.",
+    "variants": [
+      {
+        "label": "3 Dark Brown",
+        "price": 453,
+        "mrp": 485,
+        "swatchHex": "#382920"
+      },
+      {
+        "label": "4 Brown",
+        "price": 453,
+        "mrp": 485,
+        "swatchHex": "#4E3829"
+      },
+      {
+        "label": "5 Light Brown",
+        "price": 457,
+        "mrp": 485,
+        "swatchHex": "#674B36"
+      },
+      {
+        "label": "6 Dark Blonde",
+        "price": 457,
+        "mrp": 485,
+        "swatchHex": "#7E6143"
+      },
+      {
+        "label": "7 Blonde",
+        "price": 448,
+        "mrp": 485,
+        "swatchHex": "#9E7F56"
+      },
+      {
+        "label": "8 Light Blonde",
+        "price": 399,
+        "mrp": 420,
+        "swatchHex": "#BA9B6E"
+      },
+      {
+        "label": "1 Black",
+        "price": 453,
+        "mrp": 485,
+        "swatchHex": "#181615"
+      }
+    ]
+  },
+  {
+    "id": "bf-1389",
+    "slug": "loreal-professionnel-tecni-art-siren-waves-force-1-150ml",
+    "category": "hair",
+    "subCategory": "Styling",
+    "brand": "L'Oréal Professionnel",
+    "name": "Tecni.Art Siren Waves Force 1 (150 ml)",
+    "subtitle": "150 ml · L’Oréal Professionnel Care",
+    "price": 810,
+    "mrp": 900,
+    "tag": "Salon Pro",
+    "rating": 4.7,
+    "reviewCount": 42,
+    "inStock": true,
+    "visualForm": "shampoo",
+    "surfaceTone": "#F4F5F7",
+    "accentTone": "#2C3E50",
+    "imageUrl": "https://media.beautiful.in/media/catalog/product/cache/7c9a3bac3226bb16a4e00479967ed6c2/3/0/30160163-1.png",
+    "description": "Loreal Professionnel Tecni Art Siren Waves 150ml Loreal Professionnel Tecni Art Siren Waves A curl reviving cream. Elasto-cream that creates defined, soft, and shiny waves and curls. its unique texture creates ultra-defined curls and enhances the hair's natural shine for salon-style results.",
+    "keyIngredients": [
+      "Flexible Styling Polymers",
+      "Humidity-Control Shield",
+      "Thermo-Protective Conditioning"
+    ],
+    "howToUse": "Work a small amount between palms and distribute evenly through damp or dry hair to shape, smooth, and lock your finished style.",
+    "variants": [
+      {
+        "label": "150 ml",
+        "price": 810,
+        "mrp": 900
+      }
+    ]
+  },
+  {
+    "id": "bf-1390",
+    "slug": "loreal-professionnel-tecni-art-savage-panache-texturizing-powder-spray-250ml",
+    "category": "hair",
+    "subCategory": "Styling",
+    "brand": "L'Oréal Professionnel",
+    "name": "Tecni.Art Savage Panache Texturizing Powder Spray (250 ml)",
+    "subtitle": "250 ml · L’Oréal Professionnel Care",
+    "price": 1125,
+    "mrp": 1250,
+    "tag": "Salon Pro",
+    "rating": 4.7,
+    "reviewCount": 42,
+    "inStock": true,
+    "visualForm": "mist",
+    "surfaceTone": "#F4F5F7",
+    "accentTone": "#2C3E50",
+    "imageUrl": "https://media.beautiful.in/media/catalog/product/cache/7c9a3bac3226bb16a4e00479967ed6c2/6/1/61ygdstbenl.jpg",
+    "galleryImages": [
+      "https://media.beautiful.in/media/catalog/product/cache/7c9a3bac3226bb16a4e00479967ed6c2/6/1/61ygdstbenl.jpg",
+      "https://media.beautiful.in/media/catalog/product/cache/7c9a3bac3226bb16a4e00479967ed6c2/7/1/71hd1dxgpql.jpg",
+      "https://media.beautiful.in/media/catalog/product/cache/7c9a3bac3226bb16a4e00479967ed6c2/7/1/71hd1dxgpql_1_.jpg",
+      "https://media.beautiful.in/media/catalog/product/cache/7c9a3bac3226bb16a4e00479967ed6c2/6/1/61cfp_z6all.jpg"
+    ],
+    "description": "Dry touch powder hair spray for added volume and a dishevelled effect Micro-propelled powders combine to give your hair a matte finish Features a triple diffuser for smooth and textured hair in just one spray Doesn't leave behind any powdery deposits This product is suitable for all hair types Safe to use.",
+    "keyIngredients": [
+      "Flexible Styling Polymers",
+      "Humidity-Control Shield",
+      "Thermo-Protective Conditioning"
+    ],
+    "howToUse": "Mist evenly from 25–30 cm onto damp hair before heat styling or over finished dry looks to lock hold and shine.",
+    "variants": [
+      {
+        "label": "250 ml",
+        "price": 1125,
+        "mrp": 1250
+      }
+    ]
+  },
+  {
+    "id": "bf-1391",
+    "slug": "loreal-professionnel-tecni-art-beach-waves-texturizing-salt-spray-150ml",
+    "category": "hair",
+    "subCategory": "Styling",
+    "brand": "L'Oréal Professionnel",
+    "name": "Tecni.Art Beach Waves Texturizing Salt Spray (150 ml)",
+    "subtitle": "150 ml · L’Oréal Professionnel Care",
+    "price": 810,
+    "mrp": 900,
+    "tag": "Salon Pro",
+    "rating": 4.7,
+    "reviewCount": 42,
+    "inStock": true,
+    "visualForm": "mist",
+    "surfaceTone": "#F4F5F7",
+    "accentTone": "#2C3E50",
+    "imageUrl": "https://media.beautiful.in/media/catalog/product/cache/7c9a3bac3226bb16a4e00479967ed6c2/3/0/30160293-1.jpg",
+    "description": "L'OréalProfessionnel Tecni.ART Beach Waves texturizing salt spray gives you that on-trend beachy hair effect, without the rough touch. The styling essential for a matte texturized look.",
+    "keyIngredients": [
+      "Flexible Styling Polymers",
+      "Humidity-Control Shield",
+      "Thermo-Protective Conditioning"
+    ],
+    "howToUse": "Mist evenly from 25–30 cm onto damp hair before heat styling or over finished dry looks to lock hold and shine.",
+    "variants": [
+      {
+        "label": "150 ml",
+        "price": 810,
+        "mrp": 900
+      }
+    ]
+  },
+  {
+    "id": "bf-1392",
+    "slug": "loreal-professionnel-tecni-art-density-material-force-4-100ml",
+    "category": "hair",
+    "subCategory": "Styling",
+    "brand": "L'Oréal Professionnel",
+    "name": "Tecni.Art Density Material Force 4 (100 ml)",
+    "subtitle": "100 ml · L’Oréal Professionnel Care",
+    "price": 729,
+    "mrp": 810,
+    "tag": "Salon Pro",
+    "rating": 4.7,
+    "reviewCount": 42,
+    "inStock": true,
+    "visualForm": "shampoo",
+    "surfaceTone": "#F4F5F7",
+    "accentTone": "#2C3E50",
+    "imageUrl": "https://media.beautiful.in/media/catalog/product/cache/7c9a3bac3226bb16a4e00479967ed6c2/3/0/30164932-1.jpg",
+    "description": "A volumizing styling paste Provides a powerful hold, volumized effect & dramatic looking definition Adds body to create a defined look Gives a matte, natural looking finish Perfect for all hair types, best on short hair.",
+    "keyIngredients": [
+      "Flexible Styling Polymers",
+      "Humidity-Control Shield",
+      "Thermo-Protective Conditioning"
+    ],
+    "howToUse": "Work a small amount between palms and distribute evenly through damp or dry hair to shape, smooth, and lock your finished style.",
+    "variants": [
+      {
+        "label": "100 ml",
+        "price": 729,
+        "mrp": 810
+      }
+    ]
+  },
+  {
+    "id": "bf-1393",
+    "slug": "loreal-professionnel-tecni-art-new-depolish-100-ml",
+    "category": "hair",
+    "subCategory": "Styling",
+    "brand": "L'Oréal Professionnel",
+    "name": "Tecni.Art Depolish Force 4 (100 ml)",
+    "subtitle": "100 ml · L’Oréal Professionnel Care",
+    "price": 850,
+    "mrp": 1000,
+    "tag": "Salon Pro",
+    "rating": 4.7,
+    "reviewCount": 42,
+    "inStock": true,
+    "visualForm": "shampoo",
+    "surfaceTone": "#F4F5F7",
+    "accentTone": "#2C3E50",
+    "imageUrl": "https://media.beautiful.in/media/catalog/product/cache/7c9a3bac3226bb16a4e00479967ed6c2/i/m/images_1_2.jpg",
+    "galleryImages": [
+      "https://media.beautiful.in/media/catalog/product/cache/7c9a3bac3226bb16a4e00479967ed6c2/i/m/images_1_2.jpg",
+      "https://media.beautiful.in/media/catalog/product/cache/7c9a3bac3226bb16a4e00479967ed6c2/i/m/images_1__2_1.jpg"
+    ],
+    "description": "L'OréalProfessionnel Depolish is a supple shaping paste for a deconstructed, hard and sloppy look. A TECNI.ART must-have that shapes and mattifies the hair, for a \"hard\" result with unlimited changes in the look.",
+    "keyIngredients": [
+      "Flexible Styling Polymers",
+      "Humidity-Control Shield",
+      "Thermo-Protective Conditioning"
+    ],
+    "howToUse": "Work a small amount between palms and distribute evenly through damp or dry hair to shape, smooth, and lock your finished style.",
+    "variants": [
+      {
+        "label": "100 ml",
+        "price": 850,
+        "mrp": 1000
+      }
+    ]
+  },
+  {
+    "id": "bf-1394",
+    "slug": "loreal-professionnel-tecni-art-liss-control-serum-50-ml",
+    "category": "hair",
+    "subCategory": "Styling",
+    "brand": "L'Oréal Professionnel",
+    "name": "Tecni.Art Liss Control + Intense Control Smoothing Serum (50 ml)",
+    "subtitle": "50 ml · L’Oréal Professionnel Care",
+    "price": 585,
+    "mrp": 650,
+    "tag": "Salon Pro",
+    "rating": 4.7,
+    "reviewCount": 42,
+    "inStock": true,
+    "visualForm": "serum",
+    "surfaceTone": "#F4F5F7",
+    "accentTone": "#2C3E50",
+    "imageUrl": "https://media.beautiful.in/media/catalog/product/cache/7c9a3bac3226bb16a4e00479967ed6c2/8/9/8901526401390-1.jpeg",
+    "description": "Often seen as a stylist favorite, Liss Control is a smooth control gel-cream. Ideal for managing the look of unruly, frizzy or rebellious hair. If you have curly hair use the product and let your hair dry naturally, this will help define your curls, smoothing out the look.",
+    "keyIngredients": [
+      "Flexible Styling Polymers",
+      "Humidity-Control Shield",
+      "Thermo-Protective Conditioning"
+    ],
+    "howToUse": "Warm 1–2 pumps between palms and smooth evenly through damp or dry mid-lengths and ends to boost shine and tame frizz.",
+    "variants": [
+      {
+        "label": "50 ml",
+        "price": 585,
+        "mrp": 650
+      }
+    ]
+  },
+  {
+    "id": "bf-1395",
+    "slug": "loreal-professionnel-tecni-art-extreme-splash-styling-gel-150-ml",
+    "category": "hair",
+    "subCategory": "Styling",
+    "brand": "L'Oréal Professionnel",
+    "name": "Tecni.Art Extreme Splash Styling Gel (150 ml)",
+    "subtitle": "150 ml · L’Oréal Professionnel Care",
+    "price": 893,
+    "mrp": 1000,
+    "tag": "Salon Pro",
+    "rating": 4.7,
+    "reviewCount": 42,
+    "inStock": true,
+    "visualForm": "shampoo",
+    "surfaceTone": "#F4F5F7",
+    "accentTone": "#2C3E50",
+    "imageUrl": "https://media.beautiful.in/media/catalog/product/cache/7c9a3bac3226bb16a4e00479967ed6c2/3/0/30165403-1.jpg",
+    "description": "L'Oréal Tecni.Art gel perfect for refreshing all hair types. Gives a wet look effect, making it perfect for casual short styles or smooth hairstyles for special occasions. Provides resistance to external factors such as heat or humidity in the air.",
+    "keyIngredients": [
+      "Flexible Styling Polymers",
+      "Humidity-Control Shield",
+      "Thermo-Protective Conditioning"
+    ],
+    "howToUse": "Work a small amount between palms and distribute evenly through damp or dry hair to shape, smooth, and lock your finished style.",
+    "variants": [
+      {
+        "label": "150 ml",
+        "price": 893,
+        "mrp": 1000
+      }
+    ]
+  },
+  {
+    "id": "bf-1396",
+    "slug": "loreal-professionnel-tecni-art-air-fix-hair-spray-250-ml",
+    "category": "hair",
+    "subCategory": "Styling",
+    "brand": "L'Oréal Professionnel",
+    "name": "Tecni.Art Pure Air Fix Force 6 Hair Spray (250 ml)",
+    "subtitle": "250 ml · L’Oréal Professionnel Care",
+    "price": 1080,
+    "mrp": 1200,
+    "tag": "Salon Pro",
+    "rating": 4.7,
+    "reviewCount": 42,
+    "inStock": true,
+    "visualForm": "mist",
+    "surfaceTone": "#F4F5F7",
+    "accentTone": "#2C3E50",
+    "imageUrl": "https://media.beautiful.in/media/catalog/product/cache/7c9a3bac3226bb16a4e00479967ed6c2/3/0/30162839-1.jpg",
+    "galleryImages": [
+      "https://media.beautiful.in/media/catalog/product/cache/7c9a3bac3226bb16a4e00479967ed6c2/3/0/30162839-1.jpg",
+      "https://media.beautiful.in/media/catalog/product/cache/7c9a3bac3226bb16a4e00479967ed6c2/3/0/30162839-2.jpg",
+      "https://media.beautiful.in/media/catalog/product/cache/7c9a3bac3226bb16a4e00479967ed6c2/3/0/30162839-3.jpg",
+      "https://media.beautiful.in/media/catalog/product/cache/7c9a3bac3226bb16a4e00479967ed6c2/3/0/30162839-4.jpg"
+    ],
+    "description": "The L'Oréal Tecni.Art Air Fix spray is perfect for styling all hair types. It is recommended for finishing your hairstyle, especially if you have unruly and frizzy hair. Provides very strong hold Protects against frizz for up to 24 hours.",
+    "keyIngredients": [
+      "Flexible Styling Polymers",
+      "Humidity-Control Shield",
+      "Thermo-Protective Conditioning"
+    ],
+    "howToUse": "Mist evenly from 25–30 cm onto damp hair before heat styling or over finished dry looks to lock hold and shine.",
+    "variants": [
+      {
+        "label": "250 ml",
+        "price": 1080,
+        "mrp": 1200
+      }
+    ]
+  },
+  {
+    "id": "bf-1397",
+    "slug": "l-oreal-professionnel-serie-expert-pro-longer-masque-250-ml",
+    "category": "hair",
+    "subCategory": "Masks & Treatments",
+    "brand": "L'Oréal Professionnel",
+    "name": "Serie Expert Pro Longer Masque (250 ml)",
+    "subtitle": "250 ml · L’Oréal Professionnel Care",
+    "price": 878,
+    "mrp": 975,
+    "tag": "Salon Pro",
+    "rating": 4.7,
+    "reviewCount": 42,
+    "inStock": true,
+    "visualForm": "jar",
+    "surfaceTone": "#F4F5F7",
+    "accentTone": "#2C3E50",
+    "imageUrl": "https://media.beautiful.in/media/catalog/product/cache/7c9a3bac3226bb16a4e00479967ed6c2/8/9/8901526594177-1.jpg",
+    "galleryImages": [
+      "https://media.beautiful.in/media/catalog/product/cache/7c9a3bac3226bb16a4e00479967ed6c2/8/9/8901526594177-1.jpg",
+      "https://media.beautiful.in/media/catalog/product/cache/7c9a3bac3226bb16a4e00479967ed6c2/8/9/8901526594177-2.jpg",
+      "https://media.beautiful.in/media/catalog/product/cache/7c9a3bac3226bb16a4e00479967ed6c2/8/9/8901526594177-3.jpg",
+      "https://media.beautiful.in/media/catalog/product/cache/7c9a3bac3226bb16a4e00479967ed6c2/8/9/8901526594177-4.jpg",
+      "https://media.beautiful.in/media/catalog/product/cache/7c9a3bac3226bb16a4e00479967ed6c2/8/9/8901526594177-5.jpg",
+      "https://media.beautiful.in/media/catalog/product/cache/7c9a3bac3226bb16a4e00479967ed6c2/8/9/8901526594177-6.jpg",
+      "https://media.beautiful.in/media/catalog/product/cache/7c9a3bac3226bb16a4e00479967ed6c2/8/9/8901526594177-7.jpg",
+      "https://media.beautiful.in/media/catalog/product/cache/7c9a3bac3226bb16a4e00479967ed6c2/8/9/8901526594177-8.jpg"
+    ],
+    "description": "L'Oréal Professionnel Série Expert Pro Longer Mask was specially developed to care for long hair with thinning ends. The professional formula will not only make the hair thicker and stronger but also help to visibly reduce split ends.",
+    "keyIngredients": [
+      "Filler-A100 Complex",
+      "Amino Acids",
+      "Cuticle-Sealing Polymers"
+    ],
+    "howToUse": "Work through shampooed, towel-dried lengths and ends, leave on for 3–5 minutes (or 10–15 minutes with steam for creambaths), and rinse thoroughly.",
+    "variants": [
+      {
+        "label": "250 ml",
+        "price": 878,
+        "mrp": 975
+      }
+    ]
+  },
+  {
+    "id": "bf-1398",
+    "slug": "l-oreal-professionnel-serie-expert-pro-longer-shampoo-300-ml",
+    "category": "hair",
+    "subCategory": "Shampoo & Bond Care",
+    "brand": "L'Oréal Professionnel",
+    "name": "Serie Expert Pro Longer Shampoo (300 ml)",
+    "subtitle": "300 ml · L’Oréal Professionnel Care",
+    "price": 711,
+    "mrp": 790,
+    "tag": "Salon Pro",
+    "rating": 4.7,
+    "reviewCount": 42,
+    "inStock": true,
+    "visualForm": "shampoo",
+    "surfaceTone": "#F4F5F7",
+    "accentTone": "#2C3E50",
+    "imageUrl": "https://media.beautiful.in/media/catalog/product/cache/7c9a3bac3226bb16a4e00479967ed6c2/8/9/8901526594207-1.jpg",
+    "galleryImages": [
+      "https://media.beautiful.in/media/catalog/product/cache/7c9a3bac3226bb16a4e00479967ed6c2/8/9/8901526594207-1.jpg",
+      "https://media.beautiful.in/media/catalog/product/cache/7c9a3bac3226bb16a4e00479967ed6c2/8/9/8901526594207-2.jpg",
+      "https://media.beautiful.in/media/catalog/product/cache/7c9a3bac3226bb16a4e00479967ed6c2/8/9/8901526594207-3.jpg",
+      "https://media.beautiful.in/media/catalog/product/cache/7c9a3bac3226bb16a4e00479967ed6c2/8/9/8901526594207-4.jpg",
+      "https://media.beautiful.in/media/catalog/product/cache/7c9a3bac3226bb16a4e00479967ed6c2/8/9/8901526594207-5.jpg",
+      "https://media.beautiful.in/media/catalog/product/cache/7c9a3bac3226bb16a4e00479967ed6c2/8/9/8901526594207-6.jpg"
+    ],
+    "description": "L'Oréal Professionnel Serie Expert Pro Longer Shampoo is designed for those with long hair and thin ends. It is enriched by patented by L'Oréal technology FILLER A-100 and Amino Acid that works to thicken the hair and strengthen each hair fiber.",
+    "keyIngredients": [
+      "Filler-A100 Complex",
+      "Amino Acids",
+      "Cuticle-Sealing Polymers"
+    ],
+    "howToUse": "Emulsify through wet scalp and hair, massage into a rich lather for 1 minute, and rinse cleanly with lukewarm water.",
+    "variants": [
+      {
+        "label": "300 ml",
+        "price": 711,
+        "mrp": 790
+      }
+    ]
+  },
+  {
+    "id": "bf-1399",
+    "slug": "l-oreal-professionnel-serie-expert-absolut-repair-wheat-germ-oil-10-in-1-serum-90-ml",
+    "category": "hair",
+    "subCategory": "Styling",
+    "brand": "L'Oréal Professionnel",
+    "name": "Serie Expert Absolut Repair Wheat Germ Oil 10-In-1 Serum (90 ml)",
+    "subtitle": "90 ml · L’Oréal Professionnel Care",
+    "price": 1251,
+    "mrp": 1390,
+    "tag": "Salon Pro",
+    "rating": 4.7,
+    "reviewCount": 42,
+    "inStock": true,
+    "visualForm": "serum",
+    "surfaceTone": "#F4F5F7",
+    "accentTone": "#2C3E50",
+    "imageUrl": "https://media.beautiful.in/media/catalog/product/cache/7c9a3bac3226bb16a4e00479967ed6c2/3/4/3474636977369-1.jpg",
+    "galleryImages": [
+      "https://media.beautiful.in/media/catalog/product/cache/7c9a3bac3226bb16a4e00479967ed6c2/3/4/3474636977369-1.jpg",
+      "https://media.beautiful.in/media/catalog/product/cache/7c9a3bac3226bb16a4e00479967ed6c2/3/4/3474636977369-2.jpg"
+    ],
+    "description": "Drench your hair in moisture with the L'Oréal Professionnel Serie Expert Absolut Repair 10 in 1 Leave in Oil. Crafted for people with dry, damaged hair, the fast-absorbing oil utilises wheat germ to deeply-hydrate.",
+    "keyIngredients": [
+      "Gold Quinoa Extract",
+      "Wheat Germ Protein",
+      "Resurfacing Lipids"
+    ],
+    "howToUse": "Warm 1–2 pumps between palms and smooth evenly through damp or dry mid-lengths and ends to boost shine and tame frizz.",
+    "variants": [
+      {
+        "label": "90 ml",
+        "price": 1251,
+        "mrp": 1390
+      }
+    ]
+  },
+  {
+    "id": "bf-1400",
+    "slug": "l-oreal-professionnel-serie-expert-volumetry-shampoo-300-ml",
+    "category": "hair",
+    "subCategory": "Shampoo & Bond Care",
+    "brand": "L'Oréal Professionnel",
+    "name": "Serie Expert Volumetry Shampoo (300 ml)",
+    "subtitle": "300 ml · L’Oréal Professionnel Care",
+    "price": 670,
+    "mrp": 745,
+    "tag": "Salon Pro",
+    "rating": 4.7,
+    "reviewCount": 42,
+    "inStock": true,
+    "visualForm": "shampoo",
+    "surfaceTone": "#F4F5F7",
+    "accentTone": "#2C3E50",
+    "imageUrl": "https://media.beautiful.in/media/catalog/product/cache/7c9a3bac3226bb16a4e00479967ed6c2/3/4/3474636974177-1.jpg",
+    "description": "L'Oréal Professionnel Serie Expert Volumetry Anti Gravity Effect Volume Shampoo Get gorgeous, flowing, and enchanting hair full of volume and shine! Use the L'Oréal Professionnel Volumetry Shampoo for volume addition to fine, thin and dull hair.",
+    "keyIngredients": [
+      "Pro-Keratin Amino Complex",
+      "Salon Conditioning Lipids",
+      "Gentle Cleansing Base"
+    ],
+    "howToUse": "Emulsify through wet scalp and hair, massage into a rich lather for 1 minute, and rinse cleanly with lukewarm water.",
+    "variants": [
+      {
+        "label": "300 ml",
+        "price": 670,
+        "mrp": 745
+      }
+    ]
+  },
+  {
+    "id": "bf-1401",
+    "slug": "l-oreal-professionnel-serie-expert-sensi-balance-shampoo-300-ml",
+    "category": "hair",
+    "subCategory": "Shampoo & Bond Care",
+    "brand": "L'Oréal Professionnel",
+    "name": "Serie Expert Sensi Balance Shampoo (300 ml)",
+    "subtitle": "300 ml · L’Oréal Professionnel Care",
+    "price": 707,
+    "mrp": 745,
+    "tag": "Salon Pro",
+    "rating": 4.7,
+    "reviewCount": 42,
+    "inStock": true,
+    "visualForm": "shampoo",
+    "surfaceTone": "#F4F5F7",
+    "accentTone": "#2C3E50",
+    "imageUrl": "https://media.beautiful.in/media/catalog/product/cache/7c9a3bac3226bb16a4e00479967ed6c2/3/4/3474636974085-1.jpg",
+    "description": "L'Oréal Professionnel Serie Expert Sensi Balance Soothing Dermo Protector Shampoo For extremely softer and smoother hair, L'Oréal has developed L'Oréal Professionnel Expert Sense Balance Shampoo for daily use. The Sorbitwin Formula mildly cleanses and refreshes hair and scalp.",
+    "keyIngredients": [
+      "Pro-Keratin Amino Complex",
+      "Salon Conditioning Lipids",
+      "Gentle Cleansing Base"
+    ],
+    "howToUse": "Emulsify through wet scalp and hair, massage into a rich lather for 1 minute, and rinse cleanly with lukewarm water.",
+    "variants": [
+      {
+        "label": "300 ml",
+        "price": 707,
+        "mrp": 745
+      }
+    ]
+  },
+  {
+    "id": "bf-1402",
+    "slug": "l-oreal-professionnel-serie-expert-pure-resource-shampoo-300-ml",
+    "category": "hair",
+    "subCategory": "Shampoo & Bond Care",
+    "brand": "L'Oréal Professionnel",
+    "name": "Serie Expert Pure Resource Shampoo (300 ml)",
+    "subtitle": "300 ml · L’Oréal Professionnel Care",
+    "price": 707,
+    "mrp": 745,
+    "tag": "Salon Pro",
+    "rating": 4.7,
+    "reviewCount": 42,
+    "inStock": true,
+    "visualForm": "shampoo",
+    "surfaceTone": "#F4F5F7",
+    "accentTone": "#2C3E50",
+    "imageUrl": "https://media.beautiful.in/media/catalog/product/cache/7c9a3bac3226bb16a4e00479967ed6c2/3/4/3474636974245-1.jpg",
+    "description": "L'Oréal Professionnel Serie Expert Pure Resource Oil Controlling Purifying Shampoo Enjoy a clean sweep for oily or dirty hair and scalp, with L'Oréal Professionnel Pure Resource Shampoo.",
+    "keyIngredients": [
+      "Pro-Keratin Amino Complex",
+      "Salon Conditioning Lipids",
+      "Gentle Cleansing Base"
+    ],
+    "howToUse": "Emulsify through wet scalp and hair, massage into a rich lather for 1 minute, and rinse cleanly with lukewarm water.",
+    "variants": [
+      {
+        "label": "300 ml",
+        "price": 707,
+        "mrp": 745
+      }
+    ]
+  },
+  {
+    "id": "bf-1403",
+    "slug": "l-oreal-professionnel-serie-expert-metal-dx-oil-50-ml",
+    "category": "hair",
+    "subCategory": "Styling",
+    "brand": "L'Oréal Professionnel",
+    "name": "Serie Expert Metal DX Oil (50 ml)",
+    "subtitle": "50 ml · L’Oréal Professionnel Care",
+    "price": 1440,
+    "mrp": 1600,
+    "tag": "Salon Pro",
+    "rating": 4.7,
+    "reviewCount": 42,
+    "inStock": true,
+    "visualForm": "serum",
+    "surfaceTone": "#F4F5F7",
+    "accentTone": "#2C3E50",
+    "imageUrl": "https://media.beautiful.in/media/catalog/product/cache/7c9a3bac3226bb16a4e00479967ed6c2/3/4/3474637090616-1.jpg",
+    "galleryImages": [
+      "https://media.beautiful.in/media/catalog/product/cache/7c9a3bac3226bb16a4e00479967ed6c2/3/4/3474637090616-1.jpg",
+      "https://media.beautiful.in/media/catalog/product/cache/7c9a3bac3226bb16a4e00479967ed6c2/3/4/3474637090616-2.jpg",
+      "https://media.beautiful.in/media/catalog/product/cache/7c9a3bac3226bb16a4e00479967ed6c2/3/4/3474637090616-3.jpg",
+      "https://media.beautiful.in/media/catalog/product/cache/7c9a3bac3226bb16a4e00479967ed6c2/3/4/3474637090616-4.jpg"
+    ],
+    "description": "Serie Expert Metal DX Oil by L'Oréal Professionnel Paris aé rounds off your Metal DX routine perfectly. The rich texture nourishes and strengthens your hair for a smooth and glossy finish. The concentrated active ingredients are instantly absorbed by the hair shaft.",
+    "keyIngredients": [
+      "Glicoamine Neutralizer",
+      "Ionène Conditioning Care",
+      "Anti-Deposit Shield"
+    ],
+    "howToUse": "Warm 1–2 pumps between palms and smooth evenly through damp or dry mid-lengths and ends to boost shine and tame frizz.",
+    "variants": [
+      {
+        "label": "50 ml",
+        "price": 1440,
+        "mrp": 1600
+      }
+    ]
+  }
+];
+
+const WELLA_PRO_PRODUCTS: Product[] = [
+  {
+    "id": "bf-1404",
+    "slug": "wella-professionals-ultimate-smooth-shampoo-for-unisex-1000ml",
+    "category": "hair",
+    "subCategory": "Shampoo & Bond Care",
+    "brand": "Wella Professionals",
+    "name": "Ultimate Smooth Shampoo (1000 ml)",
+    "subtitle": "1000 ml · Squalane & Omega-9 Fatty Acids",
+    "price": 2781,
+    "mrp": 3000,
+    "tag": "Salon Pro",
+    "rating": 4.5,
+    "reviewCount": 38,
+    "inStock": true,
+    "visualForm": "shampoo",
+    "surfaceTone": "#FAF4EC",
+    "accentTone": "#8A6338",
+    "imageUrl": "https://media.beautiful.in/media/catalog/product/cache/7c9a3bac3226bb16a4e00479967ed6c2/0/0/001963369-1_optimised.jpg",
+    "galleryImages": [
+      "https://media.beautiful.in/media/catalog/product/cache/7c9a3bac3226bb16a4e00479967ed6c2/0/0/001963369-1_optimised.jpg",
+      "https://media.beautiful.in/media/catalog/product/cache/7c9a3bac3226bb16a4e00479967ed6c2/0/0/001963369-2_optimised.jpg",
+      "https://media.beautiful.in/media/catalog/product/cache/7c9a3bac3226bb16a4e00479967ed6c2/0/0/001963369-3_optimised.jpg",
+      "https://media.beautiful.in/media/catalog/product/cache/7c9a3bac3226bb16a4e00479967ed6c2/0/0/001963369-4_optimised.jpg",
+      "https://media.beautiful.in/media/catalog/product/cache/7c9a3bac3226bb16a4e00479967ed6c2/0/0/001963369-5_optimised.jpg",
+      "https://media.beautiful.in/media/catalog/product/cache/7c9a3bac3226bb16a4e00479967ed6c2/0/0/001963369-6_optimised.jpg",
+      "https://media.beautiful.in/media/catalog/product/cache/7c9a3bac3226bb16a4e00479967ed6c2/0/0/001963369-7_optimised.jpg",
+      "https://media.beautiful.in/media/catalog/product/cache/7c9a3bac3226bb16a4e00479967ed6c2/0/0/001963369-8_optimised.jpg",
+      "https://media.beautiful.in/media/catalog/product/cache/7c9a3bac3226bb16a4e00479967ed6c2/0/0/001963369-9_optimised.jpg"
+    ],
+    "description": "Wella Professionals ULTIMATE SMOOTH is a professional hair care regimen designed for smooth, nourished results on dry, dull and frizzy hair. This detox shampoo is formulated with Metal Purifier technology to detox your hair from metals and contains Squalane and Omega 9 to deeply nourish hair inside and replenish hair outside.",
+    "keyIngredients": [
+      "Squalane",
+      "Omega-9 Fatty Acids",
+      "Frizz-Lock Shield"
+    ],
+    "howToUse": "Apply onto wet scalp and hair, massage gently into a rich lather, then rinse thoroughly with lukewarm water.",
+    "variants": [
+      {
+        "label": "1000 ml",
+        "price": 2781,
+        "mrp": 3000
+      }
+    ]
+  },
+  {
+    "id": "bf-1405",
+    "slug": "wella-professionals-ultimate-smooth-with-squalane-omega-9-step-1-shampoo-250-ml",
+    "category": "hair",
+    "subCategory": "Shampoo & Bond Care",
+    "brand": "Wella Professionals",
+    "name": "Ultimate Smooth With Squalane & Omega-9 Step 1 Shampoo (250 ml)",
+    "subtitle": "250 ml · Squalane & Omega-9 Fatty Acids",
+    "price": 1576,
+    "mrp": 1800,
+    "tag": "Salon Pro",
+    "rating": 4.6,
+    "reviewCount": 55,
+    "inStock": true,
+    "visualForm": "shampoo",
+    "surfaceTone": "#FAF4EC",
+    "accentTone": "#8A6338",
+    "imageUrl": "https://media.beautiful.in/media/catalog/product/cache/7c9a3bac3226bb16a4e00479967ed6c2/w/e/wella-professionals-ultimate-smooth-shampoo-250ml-8-1733227016.jpg",
+    "galleryImages": [
+      "https://media.beautiful.in/media/catalog/product/cache/7c9a3bac3226bb16a4e00479967ed6c2/w/e/wella-professionals-ultimate-smooth-shampoo-250ml-8-1733227016.jpg",
+      "https://media.beautiful.in/media/catalog/product/cache/7c9a3bac3226bb16a4e00479967ed6c2/5/5/55312.jpg",
+      "https://media.beautiful.in/media/catalog/product/cache/7c9a3bac3226bb16a4e00479967ed6c2/5/5/55359.jpg",
+      "https://media.beautiful.in/media/catalog/product/cache/7c9a3bac3226bb16a4e00479967ed6c2/5/5/55364.jpg",
+      "https://media.beautiful.in/media/catalog/product/cache/7c9a3bac3226bb16a4e00479967ed6c2/5/5/55360.jpg",
+      "https://media.beautiful.in/media/catalog/product/cache/7c9a3bac3226bb16a4e00479967ed6c2/5/5/55361.jpg"
+    ],
+    "description": "Transform your frizzy and dry hair with the Wella Professionals Ultimate Smooth Shampoo 250ml. This luxurious shampoo is enriched with Metal Purifier technology to remove harmful metals, while Squalane and Omega-9 deeply nourish and repair hair. Enjoy the luscious lather that gently and effectively cleanses hair, as well as smoothing and preparing it for deep nourishment.",
+    "keyIngredients": [
+      "Squalane",
+      "Omega-9 Fatty Acids",
+      "Frizz-Lock Shield"
+    ],
+    "howToUse": "Apply onto wet scalp and hair, massage gently into a rich lather, then rinse thoroughly with lukewarm water.",
+    "variants": [
+      {
+        "label": "250 ml",
+        "price": 1576,
+        "mrp": 1800
+      }
+    ]
+  },
+  {
+    "id": "bf-1406",
+    "slug": "wella-professionals-untime-repair-miracle-hair-oil-95ml",
+    "category": "hair",
+    "subCategory": "Masks & Treatments",
+    "brand": "Wella Professionals",
+    "name": "Ultimate Repair Miracle Hair Rescue (95 ml)",
+    "subtitle": "95 ml · Alpha Hydroxy Acid (AHA) & Omega-9",
+    "price": 2625,
+    "mrp": 3000,
+    "tag": "Salon Pro",
+    "rating": 4.7,
+    "reviewCount": 72,
+    "inStock": true,
+    "visualForm": "shampoo",
+    "surfaceTone": "#FAF1F2",
+    "accentTone": "#9F2B47",
+    "imageUrl": "https://media.beautiful.in/media/catalog/product/cache/7c9a3bac3226bb16a4e00479967ed6c2/c/o/cospaplus_4-wl-4064666803371_i_20250526143709.jpg",
+    "description": "Leave-on miracle hair treatment formulated with Alpha Hydroxy Acid (AHA) and Omega-9 to rebuild bonds inside the hair shaft and replenish the protective outer barrier in 90 seconds—leaving heat-styled or chemically treated hair dramatically smoother, stronger, and visibly shinier.",
+    "keyIngredients": [
+      "Alpha Hydroxy Acid (AHA)",
+      "Omega-9",
+      "Metal Purifier"
+    ],
+    "howToUse": "Mist evenly across clean, towel-dried lengths, allow 90 seconds to absorb, and style as desired without rinsing.",
+    "variants": [
+      {
+        "label": "95 ml",
+        "price": 2625,
+        "mrp": 3000
+      }
+    ]
+  },
+  {
+    "id": "bf-1407",
+    "slug": "wella-professional-ultimate-smooth-miracle-oil-hair-serum-100-ml",
+    "category": "hair",
+    "subCategory": "Styling",
+    "brand": "Wella Professionals",
+    "name": "Ultimate Smooth Miracle Oil Hair Serum (100 ml)",
+    "subtitle": "100 ml · Squalane & Omega-9 Fatty Acids",
+    "price": 2700,
+    "mrp": 3000,
+    "tag": "Salon Pro",
+    "rating": 4.8,
+    "reviewCount": 89,
+    "inStock": true,
+    "visualForm": "serum",
+    "surfaceTone": "#FAF4EC",
+    "accentTone": "#8A6338",
+    "imageUrl": "https://media.beautiful.in/media/catalog/product/cache/7c9a3bac3226bb16a4e00479967ed6c2/7/1/71e1nkzcqwl._sl1000_.jpg",
+    "galleryImages": [
+      "https://media.beautiful.in/media/catalog/product/cache/7c9a3bac3226bb16a4e00479967ed6c2/7/1/71e1nkzcqwl._sl1000_.jpg",
+      "https://media.beautiful.in/media/catalog/product/cache/7c9a3bac3226bb16a4e00479967ed6c2/6/1/61pcv0th9kl._sl1000_.jpg",
+      "https://media.beautiful.in/media/catalog/product/cache/7c9a3bac3226bb16a4e00479967ed6c2/6/1/61boqu_g1ml._sl1000_.jpg",
+      "https://media.beautiful.in/media/catalog/product/cache/7c9a3bac3226bb16a4e00479967ed6c2/6/1/614fnojhhsl._sl1000_.jpg",
+      "https://media.beautiful.in/media/catalog/product/cache/7c9a3bac3226bb16a4e00479967ed6c2/5/1/51o369nfw9l._sl1000_.jpg",
+      "https://media.beautiful.in/media/catalog/product/cache/7c9a3bac3226bb16a4e00479967ed6c2/5/1/51k646gbxpl._sl1000_.jpg",
+      "https://media.beautiful.in/media/catalog/product/cache/7c9a3bac3226bb16a4e00479967ed6c2/5/1/51b6ifqpdkl._sl1000_.jpg"
+    ],
+    "description": "Wella Professionals ULTIMATE SMOOTH is the professional hair care regimen designed for smooth, nourished results on dry, dull and frizzy hair. ULTIMATE SMOOTH Miracle Oil Serum is a delicate hair oil (with serum texture) which deeply nourishes hair inside and out leaving it visibly smoother and shinier - nourishing your hair in 30 secs, with smoothness that lasts up to 3 days.",
+    "keyIngredients": [
+      "Squalane",
+      "Omega-9 Fatty Acids",
+      "Frizz-Lock Shield"
+    ],
+    "howToUse": "Dispense or mist lightly through damp or dry hair prior to blow-drying or styling to control frizz, lock hold, and boost glossy shine.",
+    "variants": [
+      {
+        "label": "100 ml",
+        "price": 2700,
+        "mrp": 3000
+      }
+    ]
+  },
+  {
+    "id": "bf-1408",
+    "slug": "wella-professionals-ultimate-smooth-with-squalane-omega-9-mask-200-ml",
+    "category": "hair",
+    "subCategory": "Masks & Treatments",
+    "brand": "Wella Professionals",
+    "name": "Ultimate Smooth With Squalane & Omega-9 Mask (200 ml)",
+    "subtitle": "200 ml · Squalane & Omega-9 Fatty Acids",
+    "price": 2250,
+    "mrp": 2500,
+    "tag": "Salon Pro",
+    "rating": 4.5,
+    "reviewCount": 106,
+    "inStock": true,
+    "visualForm": "jar",
+    "surfaceTone": "#FAF4EC",
+    "accentTone": "#8A6338",
+    "imageUrl": "https://media.beautiful.in/media/catalog/product/cache/7c9a3bac3226bb16a4e00479967ed6c2/n/j/njylsujnzu-1181749_1.jpg",
+    "galleryImages": [
+      "https://media.beautiful.in/media/catalog/product/cache/7c9a3bac3226bb16a4e00479967ed6c2/n/j/njylsujnzu-1181749_1.jpg",
+      "https://media.beautiful.in/media/catalog/product/cache/7c9a3bac3226bb16a4e00479967ed6c2/u/2/u219bhyf0-1181749_2.jpg",
+      "https://media.beautiful.in/media/catalog/product/cache/7c9a3bac3226bb16a4e00479967ed6c2/l/q/lqlprxbkp_-1181749_5.jpg",
+      "https://media.beautiful.in/media/catalog/product/cache/7c9a3bac3226bb16a4e00479967ed6c2/z/7/z7x1mumvmj-1181749_4.jpg",
+      "https://media.beautiful.in/media/catalog/product/cache/7c9a3bac3226bb16a4e00479967ed6c2/j/l/jl8gcx-9pq-1181749_3.jpg",
+      "https://media.beautiful.in/media/catalog/product/cache/7c9a3bac3226bb16a4e00479967ed6c2/h/k/hk5xuqkc7k-1181749_6.jpg"
+    ],
+    "description": "Transform dull, lifeless hair with the Wella Professionals Ultimate Smooth Mask (150 ml). Enriched with squalane and omega-9, this intensive hair treatment nourishes dry, unruly hair from within and replenishes the outer layer for smoothness and shine.",
+    "keyIngredients": [
+      "Squalane",
+      "Omega-9 Fatty Acids",
+      "Frizz-Lock Shield"
+    ],
+    "howToUse": "Smooth onto clean, towel-dried hair from mid-lengths to ends, leave on for 5 minutes to deeply condition, then rinse thoroughly.",
+    "variants": [
+      {
+        "label": "200 ml",
+        "price": 2250,
+        "mrp": 2500
+      }
+    ]
+  },
+  {
+    "id": "bf-1409",
+    "slug": "wella-professionals-ultimate-smooth-with-squalane-omega-9-conditioner-200-ml",
+    "category": "hair",
+    "subCategory": "Shampoo & Bond Care",
+    "brand": "Wella Professionals",
+    "name": "Ultimate Smooth With Squalane & Omega-9 Conditioner (200 ml)",
+    "subtitle": "200 ml · Squalane & Omega-9 Fatty Acids",
+    "price": 1620,
+    "mrp": 1800,
+    "tag": "Salon Pro",
+    "rating": 4.6,
+    "reviewCount": 123,
+    "inStock": true,
+    "visualForm": "shampoo",
+    "surfaceTone": "#FAF4EC",
+    "accentTone": "#8A6338",
+    "imageUrl": "https://media.beautiful.in/media/catalog/product/cache/7c9a3bac3226bb16a4e00479967ed6c2/u/l/ultimate-smooth-conditioner-slider-image-1_d.jpg",
+    "galleryImages": [
+      "https://media.beautiful.in/media/catalog/product/cache/7c9a3bac3226bb16a4e00479967ed6c2/u/l/ultimate-smooth-conditioner-slider-image-1_d.jpg",
+      "https://media.beautiful.in/media/catalog/product/cache/7c9a3bac3226bb16a4e00479967ed6c2/k/s/ksqly59gsh-1181748_92.jpg",
+      "https://media.beautiful.in/media/catalog/product/cache/7c9a3bac3226bb16a4e00479967ed6c2/v/b/vbwn8csqvt-1181748_8.jpg",
+      "https://media.beautiful.in/media/catalog/product/cache/7c9a3bac3226bb16a4e00479967ed6c2/7/w/7w7rw8cieh-1181748_7.jpg",
+      "https://media.beautiful.in/media/catalog/product/cache/7c9a3bac3226bb16a4e00479967ed6c2/n/1/n1zkugkbmd-1181748_6.jpg",
+      "https://media.beautiful.in/media/catalog/product/cache/7c9a3bac3226bb16a4e00479967ed6c2/l/h/lh5t66rqse-1181748_5.jpg",
+      "https://media.beautiful.in/media/catalog/product/cache/7c9a3bac3226bb16a4e00479967ed6c2/g/q/gq5anl8iub-1181748_4.jpg",
+      "https://media.beautiful.in/media/catalog/product/cache/7c9a3bac3226bb16a4e00479967ed6c2/u/u/uuvp7ssahv-1181748_3.jpg"
+    ],
+    "description": "Discover sleek, frizz-free hair with the Wella Professionals Ultimate Smooth Conditioner (200 ml). Enriched with squalane and omega-9, this nourishing conditioner smooths rough cuticles and hydrates dry, dull hair. The Wella Professionals conditioner delivers instant softness and shine, reducing frizz and detangling effortlessly for up to 3 days.",
+    "keyIngredients": [
+      "Squalane",
+      "Omega-9 Fatty Acids",
+      "Frizz-Lock Shield"
+    ],
+    "howToUse": "Work evenly through damp, freshly cleansed mid-lengths and ends, leave for 30 seconds to 2 minutes, and rinse clean.",
+    "variants": [
+      {
+        "label": "200 ml",
+        "price": 1620,
+        "mrp": 1800
+      }
+    ]
+  },
+  {
+    "id": "bf-1410",
+    "slug": "wella-professionals-elements-renewing-shampoo-250-ml",
+    "category": "hair",
+    "subCategory": "Shampoo & Bond Care",
+    "brand": "Wella Professionals",
+    "name": "Elements Renewing Shampoo (250 ml)",
+    "subtitle": "250 ml · Aloe Vera & Olive Essence",
+    "price": 1185,
+    "mrp": 1250,
+    "tag": "Salon Pro",
+    "rating": 4.7,
+    "reviewCount": 140,
+    "inStock": true,
+    "visualForm": "shampoo",
+    "surfaceTone": "#EFF6F0",
+    "accentTone": "#2E6E49",
+    "imageUrl": "https://media.beautiful.in/media/catalog/product/cache/7c9a3bac3226bb16a4e00479967ed6c2/4/1/41dbog_j75l.jpg",
+    "galleryImages": [
+      "https://media.beautiful.in/media/catalog/product/cache/7c9a3bac3226bb16a4e00479967ed6c2/4/1/41dbog_j75l.jpg",
+      "https://media.beautiful.in/media/catalog/product/cache/7c9a3bac3226bb16a4e00479967ed6c2/5/1/512c-2ed3ll.jpg",
+      "https://media.beautiful.in/media/catalog/product/cache/7c9a3bac3226bb16a4e00479967ed6c2/5/1/51wkjw3-vbl.jpg",
+      "https://media.beautiful.in/media/catalog/product/cache/7c9a3bac3226bb16a4e00479967ed6c2/5/1/51goiqy15ml.jpg",
+      "https://media.beautiful.in/media/catalog/product/cache/7c9a3bac3226bb16a4e00479967ed6c2/5/1/51kilbybu_l.jpg",
+      "https://media.beautiful.in/media/catalog/product/cache/7c9a3bac3226bb16a4e00479967ed6c2/5/1/51hjhvhuvdl.jpg",
+      "https://media.beautiful.in/media/catalog/product/cache/7c9a3bac3226bb16a4e00479967ed6c2/6/1/61gahrkr17l.jpg",
+      "https://media.beautiful.in/media/catalog/product/cache/7c9a3bac3226bb16a4e00479967ed6c2/5/1/51v9mvzsr0l.jpg",
+      "https://media.beautiful.in/media/catalog/product/cache/7c9a3bac3226bb16a4e00479967ed6c2/6/1/61_2vjjoshl.jpg",
+      "https://media.beautiful.in/media/catalog/product/cache/7c9a3bac3226bb16a4e00479967ed6c2/2/1/21g9m6bx_xl.jpg",
+      "https://media.beautiful.in/media/catalog/product/cache/7c9a3bac3226bb16a4e00479967ed6c2/5/1/51ipboky6pl.jpg"
+    ],
+    "description": "Moisturising, sulfate free shampoo. With NuTREE complex to protect hair against keratin degeneration. Free of parabens, sulfates and artificial colorants; Luxurious foaming experience. Captivating fragrance inspired by the green woods of the Amazon. Target Gender: Female.",
+    "keyIngredients": [
+      "Aloe Vera",
+      "Olive Essence",
+      "Pro-Vitamin B5 (Sulfate-Free)"
+    ],
+    "howToUse": "Apply onto wet scalp and hair, massage gently into a rich lather, then rinse thoroughly with lukewarm water.",
+    "variants": [
+      {
+        "label": "250 ml",
+        "price": 1185,
+        "mrp": 1250
+      }
+    ]
+  },
+  {
+    "id": "bf-1411",
+    "slug": "wella-professionals-ultime-repair-with-aha-omega-shampoo-1000-ml",
+    "category": "hair",
+    "subCategory": "Shampoo & Bond Care",
+    "brand": "Wella Professionals",
+    "name": "Ultimate Repair With AHA & Omega-9 Shampoo (1000 ml)",
+    "subtitle": "1000 ml · Alpha Hydroxy Acid (AHA) & Omega-9",
+    "price": 2900,
+    "mrp": 3000,
+    "tag": "Salon Pro",
+    "rating": 4.8,
+    "reviewCount": 157,
+    "inStock": true,
+    "visualForm": "shampoo",
+    "surfaceTone": "#FAF1F2",
+    "accentTone": "#9F2B47",
+    "imageUrl": "https://media.beautiful.in/media/catalog/product/cache/7c9a3bac3226bb16a4e00479967ed6c2/6/1/61dwgb5kztl.jpg",
+    "galleryImages": [
+      "https://media.beautiful.in/media/catalog/product/cache/7c9a3bac3226bb16a4e00479967ed6c2/6/1/61dwgb5kztl.jpg",
+      "https://media.beautiful.in/media/catalog/product/cache/7c9a3bac3226bb16a4e00479967ed6c2/7/1/719quf4wg5l.jpg",
+      "https://media.beautiful.in/media/catalog/product/cache/7c9a3bac3226bb16a4e00479967ed6c2/9/1/91bzikrxaml.jpg",
+      "https://media.beautiful.in/media/catalog/product/cache/7c9a3bac3226bb16a4e00479967ed6c2/7/1/71iblkgieil.jpg",
+      "https://media.beautiful.in/media/catalog/product/cache/7c9a3bac3226bb16a4e00479967ed6c2/7/1/71l-feiqeml.jpg",
+      "https://media.beautiful.in/media/catalog/product/cache/7c9a3bac3226bb16a4e00479967ed6c2/8/1/81mmscabrgl.jpg",
+      "https://media.beautiful.in/media/catalog/product/cache/7c9a3bac3226bb16a4e00479967ed6c2/8/1/81fph-jt3kl.jpg"
+    ],
+    "description": "SHAMPOO: This lightweight, creamy shampoo is formulated with AHA & Omega-9 is designed to strengthen & rebuild hair inside & out. DETOX SHAMPOO: Formulated with Metal Purifier technology to purify & detox hair from metals. ALL HAIR TYPES: Designed for luxurious foaming with a lavish texture & subtle scent - suitable for straight to curly hair.",
+    "keyIngredients": [
+      "Alpha Hydroxy Acid (AHA)",
+      "Omega-9",
+      "Metal Purifier"
+    ],
+    "howToUse": "Apply onto wet scalp and hair, massage gently into a rich lather, then rinse thoroughly with lukewarm water.",
+    "variants": [
+      {
+        "label": "1000 ml",
+        "price": 2900,
+        "mrp": 3000
+      }
+    ]
+  },
+  {
+    "id": "bf-1412",
+    "slug": "wella-professionals-elements-renewing-mask-150-ml",
+    "category": "hair",
+    "subCategory": "Masks & Treatments",
+    "brand": "Wella Professionals",
+    "name": "Elements Renewing Mask (150 ml)",
+    "subtitle": "150 ml · Aloe Vera & Olive Essence",
+    "price": 1195,
+    "mrp": 1400,
+    "tag": "Salon Pro",
+    "rating": 4.5,
+    "reviewCount": 174,
+    "inStock": true,
+    "visualForm": "jar",
+    "surfaceTone": "#EFF6F0",
+    "accentTone": "#2E6E49",
+    "imageUrl": "https://media.beautiful.in/media/catalog/product/cache/7c9a3bac3226bb16a4e00479967ed6c2/4/0/4064666040813-1.jpg",
+    "galleryImages": [
+      "https://media.beautiful.in/media/catalog/product/cache/7c9a3bac3226bb16a4e00479967ed6c2/4/0/4064666040813-1.jpg",
+      "https://media.beautiful.in/media/catalog/product/cache/7c9a3bac3226bb16a4e00479967ed6c2/4/0/4064666040813-2.jpg",
+      "https://media.beautiful.in/media/catalog/product/cache/7c9a3bac3226bb16a4e00479967ed6c2/4/0/4064666040813-3.jpg"
+    ],
+    "description": "Wella Professionals introduces their \"free of\" care system hair care range that instantly repairs and prevents against keratin degeneration and damaged hair. Thanks to NuTREE complex, enriched by natural tree extract, Wella hair mask instantly repairs and prevents against keratin degeneration.",
+    "keyIngredients": [
+      "Aloe Vera",
+      "Olive Essence",
+      "Pro-Vitamin B5 (Sulfate-Free)"
+    ],
+    "howToUse": "Smooth onto clean, towel-dried hair from mid-lengths to ends, leave on for 5 minutes to deeply condition, then rinse thoroughly.",
+    "variants": [
+      {
+        "label": "150 ml",
+        "price": 1195,
+        "mrp": 1400
+      }
+    ]
+  },
+  {
+    "id": "bf-1413",
+    "slug": "wella-professionals-fusion-intense-repair-conditioner-200-ml",
+    "category": "hair",
+    "subCategory": "Shampoo & Bond Care",
+    "brand": "Wella Professionals",
+    "name": "Fusion Intense Repair Conditioner (200 ml)",
+    "subtitle": "200 ml · Silk Amino Acids & Micronized Lipids",
+    "price": 1144,
+    "mrp": 1300,
+    "tag": "Salon Pro",
+    "rating": 4.6,
+    "reviewCount": 51,
+    "inStock": true,
+    "visualForm": "shampoo",
+    "surfaceTone": "#F5F3F1",
+    "accentTone": "#6E5A4F",
+    "imageUrl": "https://media.beautiful.in/media/catalog/product/cache/7c9a3bac3226bb16a4e00479967ed6c2/4/0/4064666315713-1.jpg",
+    "galleryImages": [
+      "https://media.beautiful.in/media/catalog/product/cache/7c9a3bac3226bb16a4e00479967ed6c2/4/0/4064666315713-1.jpg",
+      "https://media.beautiful.in/media/catalog/product/cache/7c9a3bac3226bb16a4e00479967ed6c2/4/0/4064666315713-2.jpg",
+      "https://media.beautiful.in/media/catalog/product/cache/7c9a3bac3226bb16a4e00479967ed6c2/4/0/4064666315713-3.jpg",
+      "https://media.beautiful.in/media/catalog/product/cache/7c9a3bac3226bb16a4e00479967ed6c2/4/0/4064666315713-4.jpg",
+      "https://media.beautiful.in/media/catalog/product/cache/7c9a3bac3226bb16a4e00479967ed6c2/4/0/4064666315713-5.jpg",
+      "https://media.beautiful.in/media/catalog/product/cache/7c9a3bac3226bb16a4e00479967ed6c2/4/1/41-6hbowmwl._sl1100_.jpg"
+    ],
+    "description": "Achieve smoother, resilient looking hair using the new Wella Professionals Fusion Intense Repair Conditioner.This gentle hair conditioner is designed to repair and protect the hair against breakage and damages.",
+    "keyIngredients": [
+      "Silk Amino Acids",
+      "Micronized Lipids",
+      "EDDS Metal Purifier"
+    ],
+    "howToUse": "Work evenly through damp, freshly cleansed mid-lengths and ends, leave for 30 seconds to 2 minutes, and rinse clean.",
+    "variants": [
+      {
+        "label": "200 ml",
+        "price": 1144,
+        "mrp": 1300
+      }
+    ]
+  },
+  {
+    "id": "bf-1414",
+    "slug": "wella-professionals-fusion-intense-repair-mask-150-ml",
+    "category": "hair",
+    "subCategory": "Masks & Treatments",
+    "brand": "Wella Professionals",
+    "name": "Fusion Intense Repair Mask (150 ml)",
+    "subtitle": "150 ml · Silk Amino Acids & Micronized Lipids",
+    "price": 1188,
+    "mrp": 1350,
+    "tag": "Salon Pro",
+    "rating": 4.7,
+    "reviewCount": 68,
+    "inStock": true,
+    "visualForm": "jar",
+    "surfaceTone": "#F5F3F1",
+    "accentTone": "#6E5A4F",
+    "imageUrl": "https://media.beautiful.in/media/catalog/product/cache/7c9a3bac3226bb16a4e00479967ed6c2/4/0/4064666316208-1.jpg",
+    "galleryImages": [
+      "https://media.beautiful.in/media/catalog/product/cache/7c9a3bac3226bb16a4e00479967ed6c2/4/0/4064666316208-1.jpg",
+      "https://media.beautiful.in/media/catalog/product/cache/7c9a3bac3226bb16a4e00479967ed6c2/4/0/4064666316208-2.jpg",
+      "https://media.beautiful.in/media/catalog/product/cache/7c9a3bac3226bb16a4e00479967ed6c2/4/0/4064666316208-3.jpg",
+      "https://media.beautiful.in/media/catalog/product/cache/7c9a3bac3226bb16a4e00479967ed6c2/4/0/4064666316208-4.jpg",
+      "https://media.beautiful.in/media/catalog/product/cache/7c9a3bac3226bb16a4e00479967ed6c2/4/0/4064666316208-5.jpg",
+      "https://media.beautiful.in/media/catalog/product/cache/7c9a3bac3226bb16a4e00479967ed6c2/6/1/614ur5uznnl._sl1500_.jpg"
+    ],
+    "description": "A luxurious creamy hair mask that helps to repair and protect against breakage.With intense conditioning ingredients and amino acids, the Wella Professionals Fusion Intense Repair Mask helps to protect hair against future mechanical damage and breakage that may occur during combing.",
+    "keyIngredients": [
+      "Silk Amino Acids",
+      "Micronized Lipids",
+      "EDDS Metal Purifier"
+    ],
+    "howToUse": "Smooth onto clean, towel-dried hair from mid-lengths to ends, leave on for 5 minutes to deeply condition, then rinse thoroughly.",
+    "variants": [
+      {
+        "label": "150 ml",
+        "price": 1188,
+        "mrp": 1350
+      }
+    ]
+  },
+  {
+    "id": "bf-1415",
+    "slug": "wella-professionals-fusion-intense-repair-shampoo-250-ml",
+    "category": "hair",
+    "subCategory": "Shampoo & Bond Care",
+    "brand": "Wella Professionals",
+    "name": "Fusion Intense Repair Shampoo (250 ml)",
+    "subtitle": "250 ml · Silk Amino Acids & Micronized Lipids",
+    "price": 1071,
+    "mrp": 1200,
+    "tag": "Salon Pro",
+    "rating": 4.8,
+    "reviewCount": 85,
+    "inStock": true,
+    "visualForm": "shampoo",
+    "surfaceTone": "#F5F3F1",
+    "accentTone": "#6E5A4F",
+    "imageUrl": "https://media.beautiful.in/media/catalog/product/cache/7c9a3bac3226bb16a4e00479967ed6c2/4/0/4064666316161-1.jpg",
+    "galleryImages": [
+      "https://media.beautiful.in/media/catalog/product/cache/7c9a3bac3226bb16a4e00479967ed6c2/4/0/4064666316161-1.jpg",
+      "https://media.beautiful.in/media/catalog/product/cache/7c9a3bac3226bb16a4e00479967ed6c2/4/0/4064666316161-2.jpg",
+      "https://media.beautiful.in/media/catalog/product/cache/7c9a3bac3226bb16a4e00479967ed6c2/4/0/4064666316161-3.jpg",
+      "https://media.beautiful.in/media/catalog/product/cache/7c9a3bac3226bb16a4e00479967ed6c2/4/0/4064666316161-4.jpg",
+      "https://media.beautiful.in/media/catalog/product/cache/7c9a3bac3226bb16a4e00479967ed6c2/4/0/4064666316161-5.jpg"
+    ],
+    "description": "Fusion Intense Repair Shampoo gently cleanses hair and increases hair resilience against breakage. Formulated with silk amino acids, this professional shampoo for damaged hair helps to repair hair and leaves it clean and cared at the same time. Wella Fusion Shampoo instantly helps to protect hair against breakage caused by combing and mechanical damage.",
+    "keyIngredients": [
+      "Silk Amino Acids",
+      "Micronized Lipids",
+      "EDDS Metal Purifier"
+    ],
+    "howToUse": "Apply onto wet scalp and hair, massage gently into a rich lather, then rinse thoroughly with lukewarm water.",
+    "variants": [
+      {
+        "label": "250 ml",
+        "price": 1071,
+        "mrp": 1200
+      }
+    ]
+  },
+  {
+    "id": "bf-1416",
+    "slug": "wella-professionals-invigo-color-brilliance-vibrant-color-conditioner-200-ml",
+    "category": "hair",
+    "subCategory": "Shampoo & Bond Care",
+    "brand": "Wella Professionals",
+    "name": "Invigo Color Brilliance Vibrant Color Conditioner (200 ml)",
+    "subtitle": "200 ml · Lime Caviar & Copper Encapsulating Molecules",
+    "price": 748,
+    "mrp": 850,
+    "tag": "Salon Pro",
+    "rating": 4.5,
+    "reviewCount": 102,
+    "inStock": true,
+    "visualForm": "shampoo",
+    "surfaceTone": "#FAF0F4",
+    "accentTone": "#9D294D",
+    "imageUrl": "https://media.beautiful.in/media/catalog/product/cache/7c9a3bac3226bb16a4e00479967ed6c2/4/0/4064666315805-1.png",
+    "galleryImages": [
+      "https://media.beautiful.in/media/catalog/product/cache/7c9a3bac3226bb16a4e00479967ed6c2/4/0/4064666315805-1.png",
+      "https://media.beautiful.in/media/catalog/product/cache/7c9a3bac3226bb16a4e00479967ed6c2/4/0/4064666315805-2.png"
+    ],
+    "description": "Wella Color Brilliance Vibrant Color Conditioner, with Color Brilliance-Blend and lime caviar, is an intense treatment for improved hair surface and enhanced colour vibrancy. This treatment conditioner is designed for fine to normal damaged hair that lacks luster and for adding a touch of vibrant luster to the hair.",
+    "keyIngredients": [
+      "Lime Caviar",
+      "Copper Encapsulating Molecules",
+      "Vitamin E & Histidine"
+    ],
+    "howToUse": "Work evenly through damp, freshly cleansed mid-lengths and ends, leave for 30 seconds to 2 minutes, and rinse clean.",
+    "variants": [
+      {
+        "label": "200 ml",
+        "price": 748,
+        "mrp": 850
+      }
+    ]
+  },
+  {
+    "id": "bf-1417",
+    "slug": "wella-professionals-invigo-color-brilliance-mask-150-ml",
+    "category": "hair",
+    "subCategory": "Masks & Treatments",
+    "brand": "Wella Professionals",
+    "name": "Invigo Color Brilliance Mask (150 ml)",
+    "subtitle": "150 ml · Lime Caviar & Copper Encapsulating Molecules",
+    "price": 765,
+    "mrp": 900,
+    "tag": "Salon Pro",
+    "rating": 4.6,
+    "reviewCount": 119,
+    "inStock": true,
+    "visualForm": "jar",
+    "surfaceTone": "#FAF0F4",
+    "accentTone": "#9D294D",
+    "imageUrl": "https://media.beautiful.in/media/catalog/product/cache/7c9a3bac3226bb16a4e00479967ed6c2/4/0/4064666316314-1.png",
+    "galleryImages": [
+      "https://media.beautiful.in/media/catalog/product/cache/7c9a3bac3226bb16a4e00479967ed6c2/4/0/4064666316314-1.png",
+      "https://media.beautiful.in/media/catalog/product/cache/7c9a3bac3226bb16a4e00479967ed6c2/4/0/4064666316314-2.png"
+    ],
+    "description": "Wella Professionals Invigo Color Brilliance Mask for fine to normal, colored hair is a light hair treatment with lime caviar and diamond dust, which leaves the hair in brilliant shine and intense luminosity. In addition, the hair color is protected from fading. The optimized low pH formula helps to close the cuticle after coloration, to enable a better colour retention.",
+    "keyIngredients": [
+      "Lime Caviar",
+      "Copper Encapsulating Molecules",
+      "Vitamin E & Histidine"
+    ],
+    "howToUse": "Smooth onto clean, towel-dried hair from mid-lengths to ends, leave on for 5 minutes to deeply condition, then rinse thoroughly.",
+    "variants": [
+      {
+        "label": "150 ml",
+        "price": 765,
+        "mrp": 900
+      }
+    ]
+  },
+  {
+    "id": "bf-1418",
+    "slug": "wella-professionals-invigo-color-brilliance-vibrant-color-shampoo-250-ml",
+    "category": "hair",
+    "subCategory": "Shampoo & Bond Care",
+    "brand": "Wella Professionals",
+    "name": "Invigo Color Brilliance Vibrant Color Shampoo (250 ml)",
+    "subtitle": "250 ml · Lime Caviar & Copper Encapsulating Molecules",
+    "price": 675,
+    "mrp": 750,
+    "tag": "Salon Pro",
+    "rating": 4.7,
+    "reviewCount": 136,
+    "inStock": true,
+    "visualForm": "shampoo",
+    "surfaceTone": "#FAF0F4",
+    "accentTone": "#9D294D",
+    "imageUrl": "https://media.beautiful.in/media/catalog/product/cache/7c9a3bac3226bb16a4e00479967ed6c2/4/0/4064666322124-1.png",
+    "galleryImages": [
+      "https://media.beautiful.in/media/catalog/product/cache/7c9a3bac3226bb16a4e00479967ed6c2/4/0/4064666322124-1.png",
+      "https://media.beautiful.in/media/catalog/product/cache/7c9a3bac3226bb16a4e00479967ed6c2/4/0/4064666322124-2.png"
+    ],
+    "description": "Wella Color Brilliance Vibrant Color Shampoo, with Color Brilliance-Blend and lime caviar, is an intense treatment for improved hair surface and enhanced colour vibrancy. This treatment shampoo is designed for fine to normal damaged hair that lacks luster and for adding a touch of vibrant luster to the hair.",
+    "keyIngredients": [
+      "Lime Caviar",
+      "Copper Encapsulating Molecules",
+      "Vitamin E & Histidine"
+    ],
+    "howToUse": "Apply onto wet scalp and hair, massage gently into a rich lather, then rinse thoroughly with lukewarm water.",
+    "variants": [
+      {
+        "label": "250 ml",
+        "price": 675,
+        "mrp": 750
+      }
+    ]
+  },
+  {
+    "id": "bf-1419",
+    "slug": "wella-professionals-invigo-nutri-enrich-deep-nourishing-conditioner-200-ml",
+    "category": "hair",
+    "subCategory": "Shampoo & Bond Care",
+    "brand": "Wella Professionals",
+    "name": "Invigo Nutri Enrich Deep Nourishing Conditioner (200 ml)",
+    "subtitle": "200 ml · Salon Lipid Complex & Panthenol",
+    "price": 748,
+    "mrp": 850,
+    "tag": "Salon Pro",
+    "rating": 4.8,
+    "reviewCount": 153,
+    "inStock": true,
+    "visualForm": "shampoo",
+    "surfaceTone": "#F5F2F0",
+    "accentTone": "#7B2D3E",
+    "imageUrl": "https://media.beautiful.in/media/catalog/product/cache/7c9a3bac3226bb16a4e00479967ed6c2/4/0/4064666315850-1.png",
+    "galleryImages": [
+      "https://media.beautiful.in/media/catalog/product/cache/7c9a3bac3226bb16a4e00479967ed6c2/4/0/4064666315850-1.png",
+      "https://media.beautiful.in/media/catalog/product/cache/7c9a3bac3226bb16a4e00479967ed6c2/4/0/4064666315850-2.png"
+    ],
+    "description": "Wella Professionals Invigo Nutri-Enrich Deep Nourishing Conditioner, is a moisturising hair conditioner. Enriched with goji berry known to be extremely rich in vitamins, minerals and peptides, it deeply replenishes and moisturises dry and stressed hair.",
+    "keyIngredients": [
+      "Salon Lipid Complex",
+      "Panthenol",
+      "Cuticle Smoothing Shield"
+    ],
+    "howToUse": "Work evenly through damp, freshly cleansed mid-lengths and ends, leave for 30 seconds to 2 minutes, and rinse clean.",
+    "variants": [
+      {
+        "label": "200 ml",
+        "price": 748,
+        "mrp": 850
+      }
+    ]
+  },
+  {
+    "id": "bf-1420",
+    "slug": "wella-professionals-invigo-nutri-enrich-deep-nourishing-mask-150-ml",
+    "category": "hair",
+    "subCategory": "Masks & Treatments",
+    "brand": "Wella Professionals",
+    "name": "Invigo Nutri Enrich Deep Nourishing Mask (150 ml)",
+    "subtitle": "150 ml · Salon Lipid Complex & Panthenol",
+    "price": 765,
+    "mrp": 900,
+    "tag": "Salon Pro",
+    "rating": 4.5,
+    "reviewCount": 170,
+    "inStock": true,
+    "visualForm": "jar",
+    "surfaceTone": "#F5F2F0",
+    "accentTone": "#7B2D3E",
+    "imageUrl": "https://media.beautiful.in/media/catalog/product/cache/7c9a3bac3226bb16a4e00479967ed6c2/4/0/4064666316468-1.png",
+    "galleryImages": [
+      "https://media.beautiful.in/media/catalog/product/cache/7c9a3bac3226bb16a4e00479967ed6c2/4/0/4064666316468-1.png",
+      "https://media.beautiful.in/media/catalog/product/cache/7c9a3bac3226bb16a4e00479967ed6c2/4/0/4064666316468-2.png",
+      "https://media.beautiful.in/media/catalog/product/cache/7c9a3bac3226bb16a4e00479967ed6c2/4/0/4064666316468-3.jpg"
+    ],
+    "description": "Wella Professionals Invigo Nutri-Enrich Deep Nourishing Mask, is a moisturising hair mask with Nutri-Enrich-Blend. Enriched with goji berry known to be extremely rich in vitamins, minerals and peptides, it deeply replenishes and moisturises dry and stressed hair.",
+    "keyIngredients": [
+      "Salon Lipid Complex",
+      "Panthenol",
+      "Cuticle Smoothing Shield"
+    ],
+    "howToUse": "Smooth onto clean, towel-dried hair from mid-lengths to ends, leave on for 5 minutes to deeply condition, then rinse thoroughly.",
+    "variants": [
+      {
+        "label": "150 ml",
+        "price": 765,
+        "mrp": 900
+      }
+    ]
+  },
+  {
+    "id": "bf-1421",
+    "slug": "wella-professionals-oil-reflections-luminous-reveal-shampoo-250-ml",
+    "category": "hair",
+    "subCategory": "Shampoo & Bond Care",
+    "brand": "Wella Professionals",
+    "name": "Oil Reflections Luminous Reveal Shampoo (250 ml)",
+    "subtitle": "250 ml · Camellia Seed Oil & White Tea Extract",
+    "price": 1125,
+    "mrp": 1250,
+    "tag": "Salon Pro",
+    "rating": 4.6,
+    "reviewCount": 47,
+    "inStock": true,
+    "visualForm": "shampoo",
+    "surfaceTone": "#FBF6EC",
+    "accentTone": "#B07D2B",
+    "imageUrl": "https://media.beautiful.in/media/catalog/product/cache/7c9a3bac3226bb16a4e00479967ed6c2/8/0/8005610531663-1.jpg",
+    "galleryImages": [
+      "https://media.beautiful.in/media/catalog/product/cache/7c9a3bac3226bb16a4e00479967ed6c2/8/0/8005610531663-1.jpg",
+      "https://media.beautiful.in/media/catalog/product/cache/7c9a3bac3226bb16a4e00479967ed6c2/8/0/8005610531663-7.jpg",
+      "https://media.beautiful.in/media/catalog/product/cache/7c9a3bac3226bb16a4e00479967ed6c2/8/0/8005610531663-6.jpg",
+      "https://media.beautiful.in/media/catalog/product/cache/7c9a3bac3226bb16a4e00479967ed6c2/8/0/8005610531663-5.jpg",
+      "https://media.beautiful.in/media/catalog/product/cache/7c9a3bac3226bb16a4e00479967ed6c2/8/0/8005610531663-4.jpg",
+      "https://media.beautiful.in/media/catalog/product/cache/7c9a3bac3226bb16a4e00479967ed6c2/8/0/8005610531663-3.jpg",
+      "https://media.beautiful.in/media/catalog/product/cache/7c9a3bac3226bb16a4e00479967ed6c2/8/0/8005610531663-2.jpg"
+    ],
+    "description": "This light Moisturising shampoo leaves the hair deeply cleansed and luminous. It's suitable for all hair types. Luminous Reveal Shampoo is part of Wella's first precious oil collection, containing camellia oil and white tea extract. For All Hair Types. Ingredient: White Tea Extract.",
+    "keyIngredients": [
+      "Camellia Seed Oil",
+      "White Tea Extract",
+      "Macadamia & Avocado Oil"
+    ],
+    "howToUse": "Apply onto wet scalp and hair, massage gently into a rich lather, then rinse thoroughly with lukewarm water.",
+    "variants": [
+      {
+        "label": "250 ml",
+        "price": 1125,
+        "mrp": 1250
+      }
+    ]
+  },
+  {
+    "id": "bf-1422",
+    "slug": "wella-professionals-oil-reflections-luminous-reboost-mask-150-ml",
+    "category": "hair",
+    "subCategory": "Masks & Treatments",
+    "brand": "Wella Professionals",
+    "name": "Oil Reflections Luminous Reboost Mask (150 ml)",
+    "subtitle": "150 ml · Camellia Seed Oil & White Tea Extract",
+    "price": 1190,
+    "mrp": 1400,
+    "tag": "Salon Pro",
+    "rating": 4.7,
+    "reviewCount": 64,
+    "inStock": true,
+    "visualForm": "jar",
+    "surfaceTone": "#FBF6EC",
+    "accentTone": "#B07D2B",
+    "imageUrl": "https://media.beautiful.in/media/catalog/product/cache/7c9a3bac3226bb16a4e00479967ed6c2/4/0/4064666102740-1.jpg",
+    "galleryImages": [
+      "https://media.beautiful.in/media/catalog/product/cache/7c9a3bac3226bb16a4e00479967ed6c2/4/0/4064666102740-1.jpg",
+      "https://media.beautiful.in/media/catalog/product/cache/7c9a3bac3226bb16a4e00479967ed6c2/4/0/4064666102740-2.png"
+    ],
+    "description": "Created for all hair types, the Luminous Reboost Mask is a moisturizing mask that nourishes and replenishes the hair structure. Formulated with essential conditioning elements like white tea extract. For All Hair Types. Ingredient: White Tea Extract.",
+    "keyIngredients": [
+      "Camellia Seed Oil",
+      "White Tea Extract",
+      "Macadamia & Avocado Oil"
+    ],
+    "howToUse": "Smooth onto clean, towel-dried hair from mid-lengths to ends, leave on for 5 minutes to deeply condition, then rinse thoroughly.",
+    "variants": [
+      {
+        "label": "150 ml",
+        "price": 1190,
+        "mrp": 1400
+      }
+    ]
+  },
+  {
+    "id": "bf-1423",
+    "slug": "wella-professionals-oil-reflections-luminous-smoothening-oil-30-ml",
+    "category": "hair",
+    "subCategory": "Styling",
+    "brand": "Wella Professionals",
+    "name": "Oil Reflections Luminous Smoothening Oil (30 ml)",
+    "subtitle": "30 ml · Camellia Seed Oil & White Tea Extract",
+    "price": 660,
+    "mrp": 750,
+    "tag": "Salon Pro",
+    "rating": 4.8,
+    "reviewCount": 81,
+    "inStock": true,
+    "visualForm": "serum",
+    "surfaceTone": "#FBF6EC",
+    "accentTone": "#B07D2B",
+    "imageUrl": "https://media.beautiful.in/media/catalog/product/cache/7c9a3bac3226bb16a4e00479967ed6c2/8/0/8005610265766-1.png",
+    "galleryImages": [
+      "https://media.beautiful.in/media/catalog/product/cache/7c9a3bac3226bb16a4e00479967ed6c2/8/0/8005610265766-1.png",
+      "https://media.beautiful.in/media/catalog/product/cache/7c9a3bac3226bb16a4e00479967ed6c2/8/0/8005610265766-2.png",
+      "https://media.beautiful.in/media/catalog/product/cache/7c9a3bac3226bb16a4e00479967ed6c2/8/0/8005610265766-3.png"
+    ],
+    "description": "The Luminous Smoothing Oil Is A Versatile Finishing Oil That Helps Style The Hair Effortlessly. Enriched With Macadamia Seed And Avocado Oils, The Lightweight Texture Of This Oil Will Create A Glossy Effect. For All Hair Types. Ingredient: White Tea Extract.",
+    "keyIngredients": [
+      "Camellia Seed Oil",
+      "White Tea Extract",
+      "Macadamia & Avocado Oil"
+    ],
+    "howToUse": "Dispense or mist lightly through damp or dry hair prior to blow-drying or styling to control frizz, lock hold, and boost glossy shine.",
+    "variants": [
+      {
+        "label": "30 ml",
+        "price": 660,
+        "mrp": 750
+      }
+    ]
+  },
+  {
+    "id": "bf-1424",
+    "slug": "wella-professionals-nutricurls-shampoo-for-waves-no-sulphate-added-150-ml",
+    "category": "hair",
+    "subCategory": "Shampoo & Bond Care",
+    "brand": "Wella Professionals",
+    "name": "NutriCurls Shampoo for Waves (No Sulphate Added) (150 ml)",
+    "subtitle": "150 ml · Nourish-In Complex & Jojoba Oil",
+    "price": 1070,
+    "mrp": 1250,
+    "tag": "Salon Pro",
+    "rating": 4.5,
+    "reviewCount": 98,
+    "inStock": true,
+    "visualForm": "shampoo",
+    "surfaceTone": "#FDF4EC",
+    "accentTone": "#C2592B",
+    "imageUrl": "https://media.beautiful.in/media/catalog/product/cache/7c9a3bac3226bb16a4e00479967ed6c2/4/0/4064666041643-1.jpg",
+    "galleryImages": [
+      "https://media.beautiful.in/media/catalog/product/cache/7c9a3bac3226bb16a4e00479967ed6c2/4/0/4064666041643-1.jpg",
+      "https://media.beautiful.in/media/catalog/product/cache/7c9a3bac3226bb16a4e00479967ed6c2/4/0/4064666041643-2.jpg",
+      "https://media.beautiful.in/media/catalog/product/cache/7c9a3bac3226bb16a4e00479967ed6c2/4/0/4064666041643-3.jpg",
+      "https://media.beautiful.in/media/catalog/product/cache/7c9a3bac3226bb16a4e00479967ed6c2/4/0/4064666041643-4.jpg",
+      "https://media.beautiful.in/media/catalog/product/cache/7c9a3bac3226bb16a4e00479967ed6c2/4/0/4064666041643-5.jpg",
+      "https://media.beautiful.in/media/catalog/product/cache/7c9a3bac3226bb16a4e00479967ed6c2/4/0/4064666041643-6.jpg",
+      "https://media.beautiful.in/media/catalog/product/cache/7c9a3bac3226bb16a4e00479967ed6c2/3/1/31udvw22bol._sl1000_.jpg"
+    ],
+    "description": "NutriCurls collection provides your waves and curls with the right level of nourishment for beautiful bouncy locks. The NOURISH-IN Complex with wheat bran extract and jojoba oil helps to make the curls defined, soft and manageable, while reducing frizz.",
+    "keyIngredients": [
+      "Nourish-In Complex",
+      "Jojoba Oil",
+      "Wheat Bran Extract"
+    ],
+    "howToUse": "Apply onto wet scalp and hair, massage gently into a rich lather, then rinse thoroughly with lukewarm water.",
+    "variants": [
+      {
+        "label": "150 ml",
+        "price": 1070,
+        "mrp": 1250
+      }
+    ]
+  },
+  {
+    "id": "bf-1425",
+    "slug": "wella-professionals-eimi-extra-volume-strong-hold-volumizing-mousse-300-ml",
+    "category": "hair",
+    "subCategory": "Styling",
+    "brand": "Wella Professionals",
+    "name": "EIMI Extra Volume Strong Hold Volumizing Mousse (300 ml)",
+    "subtitle": "300 ml · Flexible Styling Polymers & Panthenol Conditioning Mist",
+    "price": 760,
+    "mrp": 800,
+    "tag": "Salon Pro",
+    "rating": 4.6,
+    "reviewCount": 115,
+    "inStock": true,
+    "visualForm": "shampoo",
+    "surfaceTone": "#F4F4F6",
+    "accentTone": "#3B3F4A",
+    "imageUrl": "https://media.beautiful.in/media/catalog/product/cache/7c9a3bac3226bb16a4e00479967ed6c2/8/0/8005610636108-main.avif",
+    "galleryImages": [
+      "https://media.beautiful.in/media/catalog/product/cache/7c9a3bac3226bb16a4e00479967ed6c2/8/0/8005610636108-main.avif",
+      "https://media.beautiful.in/media/catalog/product/cache/7c9a3bac3226bb16a4e00479967ed6c2/8/0/8005610636108-2.avif",
+      "https://media.beautiful.in/media/catalog/product/cache/7c9a3bac3226bb16a4e00479967ed6c2/8/0/8005610636108-3.jpg",
+      "https://media.beautiful.in/media/catalog/product/cache/7c9a3bac3226bb16a4e00479967ed6c2/8/0/8005610636108-4.jpg",
+      "https://media.beautiful.in/media/catalog/product/cache/7c9a3bac3226bb16a4e00479967ed6c2/8/0/8005610636108-5.jpg",
+      "https://media.beautiful.in/media/catalog/product/cache/7c9a3bac3226bb16a4e00479967ed6c2/8/0/8005610636108-6.jpg",
+      "https://media.beautiful.in/media/catalog/product/cache/7c9a3bac3226bb16a4e00479967ed6c2/8/0/8005610636108-7.jpg",
+      "https://media.beautiful.in/media/catalog/product/cache/7c9a3bac3226bb16a4e00479967ed6c2/8/0/8005610636108-8.jpg"
+    ],
+    "description": "Style & protect your hair with EIMI Extra-Volume Hair Mousse, which not only helps protect hair against dehydration and heat during blow drying but also provides extra volume. This mousse helps to achieve voluminous hair structure and makes styling your hair hassle-free.",
+    "keyIngredients": [
+      "Flexible Styling Polymers",
+      "Panthenol Conditioning Mist",
+      "Thermal & Humidity Shield"
+    ],
+    "howToUse": "Dispense or mist lightly through damp or dry hair prior to blow-drying or styling to control frizz, lock hold, and boost glossy shine.",
+    "variants": [
+      {
+        "label": "300 ml",
+        "price": 760,
+        "mrp": 800
+      }
+    ]
+  },
+  {
+    "id": "bf-1426",
+    "slug": "wella-professionals-invigo-nutrienrich-conditioner-1000-ml",
+    "category": "hair",
+    "subCategory": "Shampoo & Bond Care",
+    "brand": "Wella Professionals",
+    "name": "Invigo Nutri-Enrich Conditioner (1000 ml)",
+    "subtitle": "1000 ml · Goji Berry Extract & Oleic Acid & Panthenol",
+    "price": 2000,
+    "mrp": null,
+    "tag": "Salon Pro",
+    "rating": 4.7,
+    "reviewCount": 132,
+    "inStock": true,
+    "visualForm": "shampoo",
+    "surfaceTone": "#FDF2ED",
+    "accentTone": "#C85328",
+    "imageUrl": "https://media.beautiful.in/media/catalog/product/cache/7c9a3bac3226bb16a4e00479967ed6c2/4/0/4064666318509-main.webp",
+    "description": "Wella Professionals Invigo Nutri-Enrich Deep Nourishing Conditioner, is a moisturising hair conditioner. Enriched with goji berry known to be extremely rich in vitamins, minerals and peptides, it deeply replenishes and moisturises dry and stressed hair.",
+    "keyIngredients": [
+      "Goji Berry Extract",
+      "Oleic Acid & Panthenol",
+      "Vitamin E"
+    ],
+    "howToUse": "Work evenly through damp, freshly cleansed mid-lengths and ends, leave for 30 seconds to 2 minutes, and rinse clean.",
+    "variants": [
+      {
+        "label": "1000 ml",
+        "price": 2000,
+        "mrp": null
+      }
+    ]
+  },
+  {
+    "id": "bf-1427",
+    "slug": "wella-professionals-invigo-nutrienrich-shampoo-1000-ml",
+    "category": "hair",
+    "subCategory": "Shampoo & Bond Care",
+    "brand": "Wella Professionals",
+    "name": "Invigo Nutri-Enrich Shampoo (1000 ml)",
+    "subtitle": "1000 ml · Goji Berry Extract & Oleic Acid & Panthenol",
+    "price": 1650,
+    "mrp": 1700,
+    "tag": "Salon Pro",
+    "rating": 4.8,
+    "reviewCount": 149,
+    "inStock": true,
+    "visualForm": "shampoo",
+    "surfaceTone": "#FDF2ED",
+    "accentTone": "#C85328",
+    "imageUrl": "https://media.beautiful.in/media/catalog/product/cache/7c9a3bac3226bb16a4e00479967ed6c2/4/0/4064666322025-main.avif",
+    "galleryImages": [
+      "https://media.beautiful.in/media/catalog/product/cache/7c9a3bac3226bb16a4e00479967ed6c2/4/0/4064666322025-main.avif",
+      "https://media.beautiful.in/media/catalog/product/cache/7c9a3bac3226bb16a4e00479967ed6c2/4/0/4064666322025-2.avif",
+      "https://media.beautiful.in/media/catalog/product/cache/7c9a3bac3226bb16a4e00479967ed6c2/4/0/4064666322025-3.avif",
+      "https://media.beautiful.in/media/catalog/product/cache/7c9a3bac3226bb16a4e00479967ed6c2/4/0/4064666322025-4.avif"
+    ],
+    "description": "Breathe life into dry, damaged locks with the Wella Professionals INVIGO Nutri-Enrich Shampoo; an ultra-nourishing formula that effectively cleanses and instantly moisturises stressed hair for improved health and vitality.",
+    "keyIngredients": [
+      "Goji Berry Extract",
+      "Oleic Acid & Panthenol",
+      "Vitamin E"
+    ],
+    "howToUse": "Apply onto wet scalp and hair, massage gently into a rich lather, then rinse thoroughly with lukewarm water.",
+    "variants": [
+      {
+        "label": "1000 ml",
+        "price": 1650,
+        "mrp": 1700
+      }
+    ]
+  },
+  {
+    "id": "bf-1428",
+    "slug": "wella-professionals-incigo-color-brillance-500ml-with-lime-caviar-vibrant-color-masl",
+    "category": "hair",
+    "subCategory": "Masks & Treatments",
+    "brand": "Wella Professionals",
+    "name": "Invigo Color Brilliance Vibrant Color Mask (500 ml)",
+    "subtitle": "500 ml · Lime Caviar & Copper Encapsulating Molecules",
+    "price": 1470,
+    "mrp": 1550,
+    "tag": "Salon Pro",
+    "rating": 4.5,
+    "reviewCount": 166,
+    "inStock": true,
+    "visualForm": "jar",
+    "surfaceTone": "#FAF0F4",
+    "accentTone": "#9D294D",
+    "imageUrl": "https://media.beautiful.in/media/catalog/product/cache/7c9a3bac3226bb16a4e00479967ed6c2/4/0/4064666321899-1.jpg",
+    "description": "Invigo Intense treatment for improved hair surface and enhanced color vibrancy. For fine to normal colored hair. With Brilliance-Blend: Copper encapsulating molecules maintain vibrancy. Histidine and Vitamin E help to control the oxidation process after coloration and to protect color. With Lime Caviar which is known to contain various anti-oxidants and vitamins. Tips:.",
+    "keyIngredients": [
+      "Lime Caviar",
+      "Copper Encapsulating Molecules",
+      "Vitamin E & Histidine"
+    ],
+    "howToUse": "Smooth onto clean, towel-dried hair from mid-lengths to ends, leave on for 5 minutes to deeply condition, then rinse thoroughly.",
+    "variants": [
+      {
+        "label": "500 ml",
+        "price": 1470,
+        "mrp": 1550
+      }
+    ]
+  },
+  {
+    "id": "bf-1429",
+    "slug": "wella-invigo-nutri-enrich-deep-nourishing-hair-mask-500gm",
+    "category": "hair",
+    "subCategory": "Masks & Treatments",
+    "brand": "Wella Professionals",
+    "name": "Invigo Nutri-Enrich Deep Nourishing Hair Mask (500 g)",
+    "subtitle": "500 g · Goji Berry Extract & Oleic Acid & Panthenol",
+    "price": 1523,
+    "mrp": 1550,
+    "tag": "Salon Pro",
+    "rating": 4.6,
+    "reviewCount": 43,
+    "inStock": true,
+    "visualForm": "jar",
+    "surfaceTone": "#FDF2ED",
+    "accentTone": "#C85328",
+    "imageUrl": "https://media.beautiful.in/media/catalog/product/cache/7c9a3bac3226bb16a4e00479967ed6c2/4/0/4064666321967-1.jpg",
+    "description": "Nutri-enrich deep nourishing mask with goji berry. Deeply replenishes and moisturises dry and stressed hair. Formulated with Vitamin E to protect the hair from further damage.",
+    "keyIngredients": [
+      "Goji Berry Extract",
+      "Oleic Acid & Panthenol",
+      "Vitamin E"
+    ],
+    "howToUse": "Smooth onto clean, towel-dried hair from mid-lengths to ends, leave on for 5 minutes to deeply condition, then rinse thoroughly.",
+    "variants": [
+      {
+        "label": "500 g",
+        "price": 1523,
+        "mrp": 1550
+      }
+    ]
+  },
+  {
+    "id": "bf-1430",
+    "slug": "wella-sp-luxeoil-reconstructive-elixir-for-keratin-protection-100ml",
+    "category": "hair",
+    "subCategory": "Styling",
+    "brand": "Wella Professionals",
+    "name": "SP Luxe Oil Reconstructive Elixir For Keratin Protection (100 ml)",
+    "subtitle": "100 ml · Argan Oil & Jojoba & Almond Oil",
+    "price": 2970,
+    "mrp": 3300,
+    "tag": "Salon Pro",
+    "rating": 4.7,
+    "reviewCount": 60,
+    "inStock": true,
+    "visualForm": "serum",
+    "surfaceTone": "#FBF6EC",
+    "accentTone": "#B07D2B",
+    "imageUrl": "https://media.beautiful.in/media/catalog/product/cache/7c9a3bac3226bb16a4e00479967ed6c2/4/0/4064666041445-1.jpg",
+    "galleryImages": [
+      "https://media.beautiful.in/media/catalog/product/cache/7c9a3bac3226bb16a4e00479967ed6c2/4/0/4064666041445-1.jpg",
+      "https://media.beautiful.in/media/catalog/product/cache/7c9a3bac3226bb16a4e00479967ed6c2/4/0/4064666041445-2.jpg",
+      "https://media.beautiful.in/media/catalog/product/cache/7c9a3bac3226bb16a4e00479967ed6c2/4/0/4064666041445-3.jpg",
+      "https://media.beautiful.in/media/catalog/product/cache/7c9a3bac3226bb16a4e00479967ed6c2/4/0/4064666041445-4.jpg"
+    ],
+    "description": "SP Luxe Oil, with nurturing and enriching oils from around the world, creates liquid luxury for your hair giving you all dazzling shine and glossy finish.",
+    "keyIngredients": [
+      "Argan Oil",
+      "Jojoba & Almond Oil",
+      "Liquid Keratin Complex"
+    ],
+    "howToUse": "Dispense or mist lightly through damp or dry hair prior to blow-drying or styling to control frizz, lock hold, and boost glossy shine.",
+    "variants": [
+      {
+        "label": "100 ml",
+        "price": 2970,
+        "mrp": 3300
+      }
+    ]
+  },
+  {
+    "id": "bf-1431",
+    "slug": "wella-professional-elements-renewing-shampoo-1000-ml",
+    "category": "hair",
+    "subCategory": "Shampoo & Bond Care",
+    "brand": "Wella Professionals",
+    "name": "Elements Renewing Shampoo (1000 ml)",
+    "subtitle": "1000 ml · Aloe Vera & Olive Essence",
+    "price": 2310,
+    "mrp": null,
+    "tag": "Salon Pro",
+    "rating": 4.8,
+    "reviewCount": 77,
+    "inStock": true,
+    "visualForm": "shampoo",
+    "surfaceTone": "#EFF6F0",
+    "accentTone": "#2E6E49",
+    "imageUrl": "https://media.beautiful.in/media/catalog/product/cache/7c9a3bac3226bb16a4e00479967ed6c2/4/0/4064666040783-main.webp",
+    "galleryImages": [
+      "https://media.beautiful.in/media/catalog/product/cache/7c9a3bac3226bb16a4e00479967ed6c2/4/0/4064666040783-main.webp",
+      "https://media.beautiful.in/media/catalog/product/cache/7c9a3bac3226bb16a4e00479967ed6c2/w/e/wella-professionals-renewing-shampoo-1000-ml-1330-601-1000_1.jpg"
+    ],
+    "description": "Wella AG is a major German hair care company headquartered in Darmstadt, Germany. Founded in 1880 by Franz Ströher, it specializes in hair care, styling, and colorants sold to individuals as well as hairdressers. Nourish, repair, and protect hair with Wella Professionals Elements Renewing Shampoo.",
+    "keyIngredients": [
+      "Aloe Vera",
+      "Olive Essence",
+      "Pro-Vitamin B5 (Sulfate-Free)"
+    ],
+    "howToUse": "Apply onto wet scalp and hair, massage gently into a rich lather, then rinse thoroughly with lukewarm water.",
+    "variants": [
+      {
+        "label": "1000 ml",
+        "price": 2310,
+        "mrp": null
+      }
+    ]
+  },
+  {
+    "id": "bf-1432",
+    "slug": "wella-professionals-elements-renewing-mask-500ml",
+    "category": "hair",
+    "subCategory": "Masks & Treatments",
+    "brand": "Wella Professionals",
+    "name": "Elements Renewing Mask (500 ml)",
+    "subtitle": "500 ml · Aloe Vera & Olive Essence",
+    "price": 2600,
+    "mrp": null,
+    "tag": "Salon Pro",
+    "rating": 4.5,
+    "reviewCount": 94,
+    "inStock": true,
+    "visualForm": "jar",
+    "surfaceTone": "#EFF6F0",
+    "accentTone": "#2E6E49",
+    "imageUrl": "https://media.beautiful.in/media/catalog/product/cache/7c9a3bac3226bb16a4e00479967ed6c2/4/0/4064666040820-1.jpg",
+    "galleryImages": [
+      "https://media.beautiful.in/media/catalog/product/cache/7c9a3bac3226bb16a4e00479967ed6c2/4/0/4064666040820-1.jpg",
+      "https://media.beautiful.in/media/catalog/product/cache/7c9a3bac3226bb16a4e00479967ed6c2/4/0/4064666040820-2.png",
+      "https://media.beautiful.in/media/catalog/product/cache/7c9a3bac3226bb16a4e00479967ed6c2/4/0/4064666040820-3.jpg"
+    ],
+    "description": "Elements Renewing Repairing Mask. Amazon Wood Scent. With Nu-tree complex to protect hair against keratin degeneration. Paraben-Free Sulfates Free Formula. Suitable for Damaged Hair.",
+    "keyIngredients": [
+      "Aloe Vera",
+      "Olive Essence",
+      "Pro-Vitamin B5 (Sulfate-Free)"
+    ],
+    "howToUse": "Smooth onto clean, towel-dried hair from mid-lengths to ends, leave on for 5 minutes to deeply condition, then rinse thoroughly.",
+    "variants": [
+      {
+        "label": "500 ml",
+        "price": 2600,
+        "mrp": null
+      }
+    ]
+  },
+  {
+    "id": "bf-1433",
+    "slug": "wella-professionals-elements-renewing-conditioner-1000-ml",
+    "category": "hair",
+    "subCategory": "Shampoo & Bond Care",
+    "brand": "Wella Professionals",
+    "name": "Elements Renewing Conditioner (1000 ml)",
+    "subtitle": "1000 ml · Aloe Vera & Olive Essence",
+    "price": 2646,
+    "mrp": 2850,
+    "tag": "Salon Pro",
+    "rating": 4.6,
+    "reviewCount": 111,
+    "inStock": true,
+    "visualForm": "shampoo",
+    "surfaceTone": "#EFF6F0",
+    "accentTone": "#2E6E49",
+    "imageUrl": "https://media.beautiful.in/media/catalog/product/cache/7c9a3bac3226bb16a4e00479967ed6c2/4/0/4064666040806-main.jpg",
+    "description": "Replenish the look of damaged hair, with the Wella Professionals Elements Renewing Conditioner. The sumptuous conditioner absorbs fast, avoiding the risk of any heavy, sticky build-up being left behind. Crafted with 91-99% of its ingredients from natural origin, the formula helps to lessen the appearance of split ends and knots, encouraging a glossier, sleeker illusion.",
+    "keyIngredients": [
+      "Aloe Vera",
+      "Olive Essence",
+      "Pro-Vitamin B5 (Sulfate-Free)"
+    ],
+    "howToUse": "Work evenly through damp, freshly cleansed mid-lengths and ends, leave for 30 seconds to 2 minutes, and rinse clean.",
+    "variants": [
+      {
+        "label": "1000 ml",
+        "price": 2646,
+        "mrp": 2850
+      }
+    ]
+  },
+  {
+    "id": "bf-1434",
+    "slug": "wella-professionals-oil-reflections-luminous-reboost-mask-500ml",
+    "category": "hair",
+    "subCategory": "Masks & Treatments",
+    "brand": "Wella Professionals",
+    "name": "Oil Reflections Luminous Reboost Mask (500 ml)",
+    "subtitle": "500 ml · Camellia Seed Oil & White Tea Extract",
+    "price": 2355,
+    "mrp": 2450,
+    "tag": "Salon Pro",
+    "rating": 4.7,
+    "reviewCount": 128,
+    "inStock": true,
+    "visualForm": "jar",
+    "surfaceTone": "#FBF6EC",
+    "accentTone": "#B07D2B",
+    "imageUrl": "https://media.beautiful.in/media/catalog/product/cache/7c9a3bac3226bb16a4e00479967ed6c2/8/0/8005610531571-1.jpg",
+    "description": "Wella Oil Reflections Luminous Reboost Mask - 50 0 ml. Do not let dry and frizzy hair dull your shining personality! We advise using the Oil Reflections product range by Wella Professionals that offers unique treatment for dull and dry hair.",
+    "keyIngredients": [
+      "Camellia Seed Oil",
+      "White Tea Extract",
+      "Macadamia & Avocado Oil"
+    ],
+    "howToUse": "Smooth onto clean, towel-dried hair from mid-lengths to ends, leave on for 5 minutes to deeply condition, then rinse thoroughly.",
+    "variants": [
+      {
+        "label": "500 ml",
+        "price": 2355,
+        "mrp": 2450
+      }
+    ]
+  },
+  {
+    "id": "bf-1435",
+    "slug": "wella-professionals-oil-reflections-luminous-reveal-shampoo-1000-ml",
+    "category": "hair",
+    "subCategory": "Shampoo & Bond Care",
+    "brand": "Wella Professionals",
+    "name": "Oil Reflections Luminous Reveal Shampoo (1000 ml)",
+    "subtitle": "1000 ml · Camellia Seed Oil & White Tea Extract",
+    "price": 2185,
+    "mrp": 2300,
+    "tag": "Salon Pro",
+    "rating": 4.8,
+    "reviewCount": 145,
+    "inStock": true,
+    "visualForm": "shampoo",
+    "surfaceTone": "#FBF6EC",
+    "accentTone": "#B07D2B",
+    "imageUrl": "https://media.beautiful.in/media/catalog/product/cache/7c9a3bac3226bb16a4e00479967ed6c2/8/0/8005610531632-main.jpg",
+    "galleryImages": [
+      "https://media.beautiful.in/media/catalog/product/cache/7c9a3bac3226bb16a4e00479967ed6c2/8/0/8005610531632-main.jpg",
+      "https://media.beautiful.in/media/catalog/product/cache/7c9a3bac3226bb16a4e00479967ed6c2/8/0/8005610531632-2.jpg",
+      "https://media.beautiful.in/media/catalog/product/cache/7c9a3bac3226bb16a4e00479967ed6c2/8/0/8005610531632-3.jpg",
+      "https://media.beautiful.in/media/catalog/product/cache/7c9a3bac3226bb16a4e00479967ed6c2/8/0/8005610531632-4.jpg",
+      "https://media.beautiful.in/media/catalog/product/cache/7c9a3bac3226bb16a4e00479967ed6c2/8/0/8005610531632-5.jpg",
+      "https://media.beautiful.in/media/catalog/product/cache/7c9a3bac3226bb16a4e00479967ed6c2/8/0/8005610531632-6.jpg",
+      "https://media.beautiful.in/media/catalog/product/cache/7c9a3bac3226bb16a4e00479967ed6c2/8/0/8005610531632-7.jpg",
+      "https://media.beautiful.in/media/catalog/product/cache/7c9a3bac3226bb16a4e00479967ed6c2/8/0/8005610531632-8.jpg",
+      "https://media.beautiful.in/media/catalog/product/cache/7c9a3bac3226bb16a4e00479967ed6c2/8/0/8005610531632-9.jpg"
+    ],
+    "description": "Enriched with natural-origin botanicals, the Wella Professionals Care Oil Reflections Luminous Reveal Shampoo delivers a silky-soft texture with a high-shine finish.The sumptuous formula stars camelia oil, panthenol and white tea extract to lend long-lasting hydration, while protecting the lipid barrier as it cleanses for a stronger, more moisturised appearance.",
+    "keyIngredients": [
+      "Camellia Seed Oil",
+      "White Tea Extract",
+      "Macadamia & Avocado Oil"
+    ],
+    "howToUse": "Apply onto wet scalp and hair, massage gently into a rich lather, then rinse thoroughly with lukewarm water.",
+    "variants": [
+      {
+        "label": "1000 ml",
+        "price": 2185,
+        "mrp": 2300
+      }
+    ]
+  },
+  {
+    "id": "bf-1436",
+    "slug": "wella-professionals-care-fusion-intense-repair-shampoo-1000-ml",
+    "category": "hair",
+    "subCategory": "Shampoo & Bond Care",
+    "brand": "Wella Professionals",
+    "name": "Fusion Intense Repair Shampoo (1000 ml)",
+    "subtitle": "1000 ml · Silk Amino Acids & Micronized Lipids",
+    "price": 2184,
+    "mrp": 2450,
+    "tag": "Salon Pro",
+    "rating": 4.5,
+    "reviewCount": 162,
+    "inStock": true,
+    "visualForm": "shampoo",
+    "surfaceTone": "#F5F3F1",
+    "accentTone": "#6E5A4F",
+    "imageUrl": "https://media.beautiful.in/media/catalog/product/cache/7c9a3bac3226bb16a4e00479967ed6c2/4/0/4064666318233-main.avif",
+    "galleryImages": [
+      "https://media.beautiful.in/media/catalog/product/cache/7c9a3bac3226bb16a4e00479967ed6c2/4/0/4064666318233-main.avif",
+      "https://media.beautiful.in/media/catalog/product/cache/7c9a3bac3226bb16a4e00479967ed6c2/4/0/4064666318233-2.avif",
+      "https://media.beautiful.in/media/catalog/product/cache/7c9a3bac3226bb16a4e00479967ed6c2/4/0/4064666318233-3.avif",
+      "https://media.beautiful.in/media/catalog/product/cache/7c9a3bac3226bb16a4e00479967ed6c2/4/0/4064666318233-4.avif"
+    ],
+    "description": "Refresh and nourish your hair with Wella Professionals Fusion Intense Repair Shampoo, a potent formula crafted to untangle and shield dry, damaged hair. Enhanced with the brand's revolutionary Silk Steel Fusion Technology, the shampoo nourishes the strands on both macro and micro levels to help minimise the appearance of damage.",
+    "keyIngredients": [
+      "Silk Amino Acids",
+      "Micronized Lipids",
+      "EDDS Metal Purifier"
+    ],
+    "howToUse": "Apply onto wet scalp and hair, massage gently into a rich lather, then rinse thoroughly with lukewarm water.",
+    "variants": [
+      {
+        "label": "1000 ml",
+        "price": 2184,
+        "mrp": 2450
+      }
+    ]
+  },
+  {
+    "id": "bf-1437",
+    "slug": "wella-professionals-fusion-mask-500ml",
+    "category": "hair",
+    "subCategory": "Masks & Treatments",
+    "brand": "Wella Professionals",
+    "name": "Fusion Mask (500 ml)",
+    "subtitle": "500 ml · Silk Amino Acids & Micronized Lipids",
+    "price": 2355,
+    "mrp": 2450,
+    "tag": "Salon Pro",
+    "rating": 4.6,
+    "reviewCount": 39,
+    "inStock": true,
+    "visualForm": "jar",
+    "surfaceTone": "#F5F3F1",
+    "accentTone": "#6E5A4F",
+    "imageUrl": "https://media.beautiful.in/media/catalog/product/cache/7c9a3bac3226bb16a4e00479967ed6c2/4/0/4064666322582-1.jpg",
+    "description": "Wella Professionals Fusion Intense Repair Mask 500ml. Fusion Intense Repair Shampoo gently cleanses hair and increases hair resilience against breakage. Formulated with silk amino acids, this professional shampoo for damaged hair helps to repair hair and leaves it clean and cared at the same time.",
+    "keyIngredients": [
+      "Silk Amino Acids",
+      "Micronized Lipids",
+      "EDDS Metal Purifier"
+    ],
+    "howToUse": "Smooth onto clean, towel-dried hair from mid-lengths to ends, leave on for 5 minutes to deeply condition, then rinse thoroughly.",
+    "variants": [
+      {
+        "label": "500 ml",
+        "price": 2355,
+        "mrp": 2450
+      }
+    ]
+  },
+  {
+    "id": "bf-1438",
+    "slug": "wella-professionals-invigo-color-brilliance-shampoo-1000-ml",
+    "category": "hair",
+    "subCategory": "Shampoo & Bond Care",
+    "brand": "Wella Professionals",
+    "name": "Invigo Color Brilliance Shampoo (1000 ml)",
+    "subtitle": "1000 ml · Lime Caviar & Copper Encapsulating Molecules",
+    "price": 1600,
+    "mrp": 1700,
+    "tag": "Salon Pro",
+    "rating": 4.7,
+    "reviewCount": 56,
+    "inStock": true,
+    "visualForm": "shampoo",
+    "surfaceTone": "#FAF0F4",
+    "accentTone": "#9D294D",
+    "imageUrl": "https://media.beautiful.in/media/catalog/product/cache/7c9a3bac3226bb16a4e00479967ed6c2/4/0/4064666322193-main.webp",
+    "description": "Wella Color Brilliance Vibrant Color Shampoo, with Color Brilliance-Blend and lime caviar, is an intense treatment for improved hair surface and enhanced colour vibrancy. This treatment shampoo is designed for fine to normal damaged hair that lacks luster and for adding a touch of vibrant luster to the hair.",
+    "keyIngredients": [
+      "Lime Caviar",
+      "Copper Encapsulating Molecules",
+      "Vitamin E & Histidine"
+    ],
+    "howToUse": "Apply onto wet scalp and hair, massage gently into a rich lather, then rinse thoroughly with lukewarm water.",
+    "variants": [
+      {
+        "label": "1000 ml",
+        "price": 1600,
+        "mrp": 1700
+      }
+    ]
+  },
+  {
+    "id": "bf-1439",
+    "slug": "wella-professional-ultimate-smooth-miracle-oil-hair-serum-30-ml",
+    "category": "hair",
+    "subCategory": "Styling",
+    "brand": "Wella Professionals",
+    "name": "Ultimate Smooth Miracle Oil Hair Serum (30 ml)",
+    "subtitle": "30 ml · Squalane & Omega-9 Fatty Acids",
+    "price": 945,
+    "mrp": 1050,
+    "tag": "Salon Pro",
+    "rating": 4.8,
+    "reviewCount": 73,
+    "inStock": true,
+    "visualForm": "serum",
+    "surfaceTone": "#FAF4EC",
+    "accentTone": "#8A6338",
+    "imageUrl": "https://media.beautiful.in/media/catalog/product/cache/7c9a3bac3226bb16a4e00479967ed6c2/e/9/e93be0b4064666906096_10.avif",
+    "galleryImages": [
+      "https://media.beautiful.in/media/catalog/product/cache/7c9a3bac3226bb16a4e00479967ed6c2/e/9/e93be0b4064666906096_10.avif",
+      "https://media.beautiful.in/media/catalog/product/cache/7c9a3bac3226bb16a4e00479967ed6c2/e/9/e93be0b4064666906096_11.avif",
+      "https://media.beautiful.in/media/catalog/product/cache/7c9a3bac3226bb16a4e00479967ed6c2/e/9/e93be0b4064666906096_9.avif",
+      "https://media.beautiful.in/media/catalog/product/cache/7c9a3bac3226bb16a4e00479967ed6c2/e/9/e93be0b4064666906096_8.avif",
+      "https://media.beautiful.in/media/catalog/product/cache/7c9a3bac3226bb16a4e00479967ed6c2/e/9/e93be0b4064666906096_7.avif",
+      "https://media.beautiful.in/media/catalog/product/cache/7c9a3bac3226bb16a4e00479967ed6c2/e/9/e93be0b4064666906096_6.avif",
+      "https://media.beautiful.in/media/catalog/product/cache/7c9a3bac3226bb16a4e00479967ed6c2/e/9/e93be0b4064666906096_5.avif",
+      "https://media.beautiful.in/media/catalog/product/cache/7c9a3bac3226bb16a4e00479967ed6c2/e/9/e93be0b4064666906096_4.avif",
+      "https://media.beautiful.in/media/catalog/product/cache/7c9a3bac3226bb16a4e00479967ed6c2/e/9/e93be0b4064666906096_3.avif",
+      "https://media.beautiful.in/media/catalog/product/cache/7c9a3bac3226bb16a4e00479967ed6c2/e/9/e93be0b4064666906096_2.avif",
+      "https://media.beautiful.in/media/catalog/product/cache/7c9a3bac3226bb16a4e00479967ed6c2/w/e/wellaprofessionalsultimatesmoothmiracleoilserum30ml_1__66658.jpg"
+    ],
+    "description": "The Wella Professionals Ultimate Smooth Miracle Oil Serum 30ml is a luxurious hair serum designed to transform your hair into silky smooth perfection. This premium oil serum from Wella Professionals is formulated to provide intense nourishment and smoothness to your hair, leaving it soft, shiny, and manageable.",
+    "keyIngredients": [
+      "Squalane",
+      "Omega-9 Fatty Acids",
+      "Frizz-Lock Shield"
+    ],
+    "howToUse": "Dispense or mist lightly through damp or dry hair prior to blow-drying or styling to control frizz, lock hold, and boost glossy shine.",
+    "variants": [
+      {
+        "label": "30 ml",
+        "price": 945,
+        "mrp": 1050
+      }
+    ]
+  },
+  {
+    "id": "bf-1440",
+    "slug": "wella-creatine-straight-hair-kit-for-coloured-and-sensitized-hair-200-ml",
+    "category": "hair",
+    "subCategory": "Colour & Beard",
+    "brand": "Wella Professionals",
+    "name": "Creatine+ Straight Hair Kit for Coloured and Sensitized Hair (200 ml)",
+    "subtitle": "200 ml · Creatine+ Bond Complex & Hydrolyzed Keratin",
+    "price": 617,
+    "mrp": 650,
+    "tag": "Salon Pro",
+    "rating": 4.5,
+    "reviewCount": 90,
+    "inStock": true,
+    "visualForm": "lotion",
+    "surfaceTone": "#F5F2F0",
+    "accentTone": "#7B2D3E",
+    "imageUrl": "https://media.beautiful.in/media/catalog/product/cache/7c9a3bac3226bb16a4e00479967ed6c2/g/t/gt-2023-01-14t185254.675.png",
+    "galleryImages": [
+      "https://media.beautiful.in/media/catalog/product/cache/7c9a3bac3226bb16a4e00479967ed6c2/g/t/gt-2023-01-14t185254.675.png",
+      "https://media.beautiful.in/media/catalog/product/cache/7c9a3bac3226bb16a4e00479967ed6c2/g/t/gt-2023-01-14t185222.032.png"
+    ],
+    "description": "Our new combination of high-conditioning ingredients. Shinier hair with more bounce for perm services*. Smoother, shinier hair with less frizz for straightening services*. Designed to work hand in hand with WELLAPLEX for superior hair quality.",
+    "keyIngredients": [
+      "Creatine+ Bond Complex",
+      "Hydrolyzed Keratin",
+      "Protective Conditioning Polymers"
+    ],
+    "howToUse": "Follow the professional 2-step Creatine+ Straight application and neutralization guide on cleansed, towel-dried hair.",
+    "variants": [
+      {
+        "label": "200 ml",
+        "price": 617,
+        "mrp": 650
+      }
+    ]
+  },
+  {
+    "id": "bf-1441",
+    "slug": "wella-professionals-invigo-color-brilliance-conditioner-1000-ml",
+    "category": "hair",
+    "subCategory": "Shampoo & Bond Care",
+    "brand": "Wella Professionals",
+    "name": "Invigo Color Brilliance Conditioner (1000 ml)",
+    "subtitle": "1000 ml · Lime Caviar & Copper Encapsulating Molecules",
+    "price": 2000,
+    "mrp": null,
+    "tag": "Salon Pro",
+    "rating": 4.6,
+    "reviewCount": 107,
+    "inStock": true,
+    "visualForm": "shampoo",
+    "surfaceTone": "#FAF0F4",
+    "accentTone": "#9D294D",
+    "imageUrl": "https://media.beautiful.in/media/catalog/product/cache/7c9a3bac3226bb16a4e00479967ed6c2/8/0/8005610639116-main.png",
+    "galleryImages": [
+      "https://media.beautiful.in/media/catalog/product/cache/7c9a3bac3226bb16a4e00479967ed6c2/8/0/8005610639116-main.png",
+      "https://media.beautiful.in/media/catalog/product/cache/7c9a3bac3226bb16a4e00479967ed6c2/8/0/8005610639116-2.png",
+      "https://media.beautiful.in/media/catalog/product/cache/7c9a3bac3226bb16a4e00479967ed6c2/8/0/8005610639116-3.png",
+      "https://media.beautiful.in/media/catalog/product/cache/7c9a3bac3226bb16a4e00479967ed6c2/8/0/8005610639116-4.png"
+    ],
+    "description": "Wella Professionals Invigo Colour Brilliance Vibrant Colour Conditioner Fine/Normal (1000ml) improves the hair surface and enhances colour vibrancy in fine to normal, coloured hair. With its Antioxidant Shield Technology, it provides instant shine and long-lasting colour protection whilst key ingredient, Lime Caviar, adds a potent mixture of antioxidants and vitamins.",
+    "keyIngredients": [
+      "Lime Caviar",
+      "Copper Encapsulating Molecules",
+      "Vitamin E & Histidine"
+    ],
+    "howToUse": "Work evenly through damp, freshly cleansed mid-lengths and ends, leave for 30 seconds to 2 minutes, and rinse clean.",
+    "variants": [
+      {
+        "label": "1000 ml",
+        "price": 2000,
+        "mrp": null
+      }
+    ]
+  },
+  {
+    "id": "bf-1442",
+    "slug": "wella-professionals-elements-lightweight-renewing-conditioner-200-ml",
+    "category": "hair",
+    "subCategory": "Shampoo & Bond Care",
+    "brand": "Wella Professionals",
+    "name": "Elements Lightweight Renewing Conditioner (200 ml)",
+    "subtitle": "200 ml · Aloe Vera & Olive Essence",
+    "price": 1188,
+    "mrp": 1350,
+    "tag": "Salon Pro",
+    "rating": 4.7,
+    "reviewCount": 124,
+    "inStock": true,
+    "visualForm": "shampoo",
+    "surfaceTone": "#EFF6F0",
+    "accentTone": "#2E6E49",
+    "imageUrl": "https://media.beautiful.in/media/catalog/product/cache/7c9a3bac3226bb16a4e00479967ed6c2/4/0/4064666040790-1.jpg",
+    "galleryImages": [
+      "https://media.beautiful.in/media/catalog/product/cache/7c9a3bac3226bb16a4e00479967ed6c2/4/0/4064666040790-1.jpg",
+      "https://media.beautiful.in/media/catalog/product/cache/7c9a3bac3226bb16a4e00479967ed6c2/4/0/4064666040790-2.jpg",
+      "https://media.beautiful.in/media/catalog/product/cache/7c9a3bac3226bb16a4e00479967ed6c2/4/0/4064666040790-3.jpg",
+      "https://media.beautiful.in/media/catalog/product/cache/7c9a3bac3226bb16a4e00479967ed6c2/4/0/4064666040790-4.jpg",
+      "https://media.beautiful.in/media/catalog/product/cache/7c9a3bac3226bb16a4e00479967ed6c2/4/0/4064666040790-5.jpg",
+      "https://media.beautiful.in/media/catalog/product/cache/7c9a3bac3226bb16a4e00479967ed6c2/4/0/4064666040790-6.jpg"
+    ],
+    "description": "Wella Professionals introduces their \"free of\" care system that instantly repairs damaged hair to give smooth, nourished and moisturized hair. The Wella Professionals Elements Light Renewing Conditioner strengthens the hair from within and makes it shiny and strong.",
+    "keyIngredients": [
+      "Aloe Vera",
+      "Olive Essence",
+      "Pro-Vitamin B5 (Sulfate-Free)"
+    ],
+    "howToUse": "Work evenly through damp, freshly cleansed mid-lengths and ends, leave for 30 seconds to 2 minutes, and rinse clean.",
+    "variants": [
+      {
+        "label": "200 ml",
+        "price": 1188,
+        "mrp": 1350
+      }
+    ]
+  },
+  {
+    "id": "bf-1443",
+    "slug": "wella-professionals-invigo-nutri-enrich-deep-nourishing-shampoo-250-ml",
+    "category": "hair",
+    "subCategory": "Shampoo & Bond Care",
+    "brand": "Wella Professionals",
+    "name": "Invigo Nutri Enrich Deep Nourishing Shampoo (250 ml)",
+    "subtitle": "250 ml · Salon Lipid Complex & Panthenol",
+    "price": 675,
+    "mrp": 750,
+    "tag": "Salon Pro",
+    "rating": 4.8,
+    "reviewCount": 141,
+    "inStock": true,
+    "visualForm": "shampoo",
+    "surfaceTone": "#F5F2F0",
+    "accentTone": "#7B2D3E",
+    "imageUrl": "https://media.beautiful.in/media/catalog/product/cache/7c9a3bac3226bb16a4e00479967ed6c2/4/0/4064666322018-1.jpg",
+    "galleryImages": [
+      "https://media.beautiful.in/media/catalog/product/cache/7c9a3bac3226bb16a4e00479967ed6c2/4/0/4064666322018-1.jpg",
+      "https://media.beautiful.in/media/catalog/product/cache/7c9a3bac3226bb16a4e00479967ed6c2/4/0/4064666322018-2.png",
+      "https://media.beautiful.in/media/catalog/product/cache/7c9a3bac3226bb16a4e00479967ed6c2/4/0/4064666322018-3.png"
+    ],
+    "description": "Wella Professionals Invigo Nutri-Enrich Deep Nourishing Shampoo, is a moisturising hair shampoo with NUTRI-ENRICH-Blend. Enriched with goji berry known to be extremely rich in vitamins, minerals and peptides, it deeply replenishes and moisturises dry and stressed hair.",
+    "keyIngredients": [
+      "Salon Lipid Complex",
+      "Panthenol",
+      "Cuticle Smoothing Shield"
+    ],
+    "howToUse": "Apply onto wet scalp and hair, massage gently into a rich lather, then rinse thoroughly with lukewarm water.",
+    "variants": [
+      {
+        "label": "250 ml",
+        "price": 675,
+        "mrp": 750
+      }
+    ]
+  },
+  {
+    "id": "bf-1444",
+    "slug": "wella-professionals-invigo-refresh-wash-revitalizing-shampoo-250-ml",
+    "category": "hair",
+    "subCategory": "Shampoo & Bond Care",
+    "brand": "Wella Professionals",
+    "name": "Invigo Refresh Wash Revitalizing Shampoo (250 ml)",
+    "subtitle": "250 ml · Invigo Balance Blend & Lotus & Allantoin",
+    "price": 598,
+    "mrp": 680,
+    "tag": "Salon Pro",
+    "rating": 4.5,
+    "reviewCount": 158,
+    "inStock": true,
+    "visualForm": "shampoo",
+    "surfaceTone": "#F5F2F0",
+    "accentTone": "#7B2D3E",
+    "imageUrl": "https://media.beautiful.in/media/catalog/product/cache/7c9a3bac3226bb16a4e00479967ed6c2/8/0/8005610639512-1.png",
+    "galleryImages": [
+      "https://media.beautiful.in/media/catalog/product/cache/7c9a3bac3226bb16a4e00479967ed6c2/8/0/8005610639512-1.png",
+      "https://media.beautiful.in/media/catalog/product/cache/7c9a3bac3226bb16a4e00479967ed6c2/8/0/8005610639512-2.png"
+    ],
+    "description": "Wella Invigo Balance Refresh Wash Revitalizing Shampoo with menthol is an invigorating cleanser for tired and dull hair that cools and stimulates the scalp. Packed with carefully chosen ingredients such as caffeine, bamboo, champagne extract and menthol offers effective, soothing and revitalising formulas resulting in fresh, clean and healthy-looking hair.",
+    "keyIngredients": [
+      "Invigo Balance Blend",
+      "Lotus & Allantoin",
+      "Soothing Botanicals"
+    ],
+    "howToUse": "Apply onto wet scalp and hair, massage gently into a rich lather, then rinse thoroughly with lukewarm water.",
+    "variants": [
+      {
+        "label": "250 ml",
+        "price": 598,
+        "mrp": 680
+      }
+    ]
+  },
+  {
+    "id": "bf-1445",
+    "slug": "wella-professionals-invigo-senso-calm-sensitive-mask-150-ml",
+    "category": "hair",
+    "subCategory": "Masks & Treatments",
+    "brand": "Wella Professionals",
+    "name": "Invigo Senso Calm Sensitive Mask (150 ml)",
+    "subtitle": "150 ml · Invigo Balance Blend & Lotus & Allantoin",
+    "price": 803,
+    "mrp": 900,
+    "tag": "Salon Pro",
+    "rating": 4.6,
+    "reviewCount": 175,
+    "inStock": true,
+    "visualForm": "jar",
+    "surfaceTone": "#F5F2F0",
+    "accentTone": "#7B2D3E",
+    "imageUrl": "https://media.beautiful.in/media/catalog/product/cache/7c9a3bac3226bb16a4e00479967ed6c2/8/0/8005610633008-1.png",
+    "description": "Invigo Balance Blend: Takes care of your individual scalp and hair needs, infused with caring and refreshing ingredients. Wella Professionals Invigo Balance Senso Calm Sensitive Mask is a soothing, rich, fragrance-free treatment for sensitive and irritated scalp that relieves annoying itching. For a relaxed scalp feel and healthy hair. Features:.",
+    "keyIngredients": [
+      "Invigo Balance Blend",
+      "Lotus & Allantoin",
+      "Soothing Botanicals"
+    ],
+    "howToUse": "Smooth onto clean, towel-dried hair from mid-lengths to ends, leave on for 5 minutes to deeply condition, then rinse thoroughly.",
+    "variants": [
+      {
+        "label": "150 ml",
+        "price": 803,
+        "mrp": 900
+      }
+    ]
+  },
+  {
+    "id": "bf-1446",
+    "slug": "wella-professionals-invigo-senso-calm-sensitive-shampoo-250-ml",
+    "category": "hair",
+    "subCategory": "Shampoo & Bond Care",
+    "brand": "Wella Professionals",
+    "name": "Invigo Senso Calm Sensitive Shampoo (250 ml)",
+    "subtitle": "250 ml · Invigo Balance Blend & Lotus & Allantoin",
+    "price": 675,
+    "mrp": 750,
+    "tag": "Salon Pro",
+    "rating": 4.7,
+    "reviewCount": 52,
+    "inStock": true,
+    "visualForm": "shampoo",
+    "surfaceTone": "#F5F2F0",
+    "accentTone": "#7B2D3E",
+    "imageUrl": "https://media.beautiful.in/media/catalog/product/cache/7c9a3bac3226bb16a4e00479967ed6c2/4/0/4064666322032-1.png",
+    "galleryImages": [
+      "https://media.beautiful.in/media/catalog/product/cache/7c9a3bac3226bb16a4e00479967ed6c2/4/0/4064666322032-1.png",
+      "https://media.beautiful.in/media/catalog/product/cache/7c9a3bac3226bb16a4e00479967ed6c2/4/0/4064666322032-2.png"
+    ],
+    "description": "Wella Professionals Invigo Balance Senso Calm Sensitive Shampoo, with allantoin, is a fragrance-free shampoo that soothes and calms sensitive scalps. This shampoo soothes and stimulates sensitive scalp while alleviating itchiness, leaving it calmed and relaxed.",
+    "keyIngredients": [
+      "Invigo Balance Blend",
+      "Lotus & Allantoin",
+      "Soothing Botanicals"
+    ],
+    "howToUse": "Apply onto wet scalp and hair, massage gently into a rich lather, then rinse thoroughly with lukewarm water.",
+    "variants": [
+      {
+        "label": "250 ml",
+        "price": 675,
+        "mrp": 750
+      }
+    ]
+  },
+  {
+    "id": "bf-1447",
+    "slug": "wella-professionals-invigo-aqua-pure-purifying-shampoo-250-ml",
+    "category": "hair",
+    "subCategory": "Shampoo & Bond Care",
+    "brand": "Wella Professionals",
+    "name": "Invigo Aqua Pure Purifying Shampoo (250 ml)",
+    "subtitle": "250 ml · Invigo Balance Blend & Lotus & Allantoin",
+    "price": 593,
+    "mrp": 750,
+    "tag": "Salon Pro",
+    "rating": 4.8,
+    "reviewCount": 69,
+    "inStock": true,
+    "visualForm": "shampoo",
+    "surfaceTone": "#F5F2F0",
+    "accentTone": "#7B2D3E",
+    "imageUrl": "https://media.beautiful.in/media/catalog/product/cache/7c9a3bac3226bb16a4e00479967ed6c2/4/0/4064666522760-1.png",
+    "galleryImages": [
+      "https://media.beautiful.in/media/catalog/product/cache/7c9a3bac3226bb16a4e00479967ed6c2/4/0/4064666522760-1.png",
+      "https://media.beautiful.in/media/catalog/product/cache/7c9a3bac3226bb16a4e00479967ed6c2/4/0/4064666522760-2.png"
+    ],
+    "description": "Wella Professionals Invigo Balance Aqua Pure Purifying Shampoo enriched with lotus extracts is a high impacting shampoo formulated to purify hair and re-hydrated hair without causing any damage. It is a deep-cleansing shampoo that removes product build-up, residual impurities and pollutants.",
+    "keyIngredients": [
+      "Invigo Balance Blend",
+      "Lotus & Allantoin",
+      "Soothing Botanicals"
+    ],
+    "howToUse": "Apply onto wet scalp and hair, massage gently into a rich lather, then rinse thoroughly with lukewarm water.",
+    "variants": [
+      {
+        "label": "250 ml",
+        "price": 593,
+        "mrp": 750
+      }
+    ]
+  },
+  {
+    "id": "bf-1448",
+    "slug": "wella-professionals-invigo-clean-scalp-anti-dandruff-shampoo-250-ml",
+    "category": "hair",
+    "subCategory": "Shampoo & Bond Care",
+    "brand": "Wella Professionals",
+    "name": "Invigo Clean Scalp Anti Dandruff Shampoo (250 ml)",
+    "subtitle": "250 ml · Invigo Balance Blend & Lotus & Allantoin",
+    "price": 675,
+    "mrp": 750,
+    "tag": "Salon Pro",
+    "rating": 4.5,
+    "reviewCount": 86,
+    "inStock": true,
+    "visualForm": "shampoo",
+    "surfaceTone": "#F5F2F0",
+    "accentTone": "#7B2D3E",
+    "imageUrl": "https://media.beautiful.in/media/catalog/product/cache/7c9a3bac3226bb16a4e00479967ed6c2/4/0/4064666044088-1.png",
+    "galleryImages": [
+      "https://media.beautiful.in/media/catalog/product/cache/7c9a3bac3226bb16a4e00479967ed6c2/4/0/4064666044088-1.png",
+      "https://media.beautiful.in/media/catalog/product/cache/7c9a3bac3226bb16a4e00479967ed6c2/4/0/4064666044088-2.png"
+    ],
+    "description": "Wella Professionals Invigo Balance Clean Scalp Anti-Dandruff Shampoo, with zinc pyrithione is a soothing shampoo that combats dandruff and removes visible flakes from the scalp, leaving hair feeling clean. A soothing solution for sufferers of dandruff and irritated scalps, or both.",
+    "keyIngredients": [
+      "Invigo Balance Blend",
+      "Lotus & Allantoin",
+      "Soothing Botanicals"
+    ],
+    "howToUse": "Apply onto wet scalp and hair, massage gently into a rich lather, then rinse thoroughly with lukewarm water.",
+    "variants": [
+      {
+        "label": "250 ml",
+        "price": 675,
+        "mrp": 750
+      }
+    ]
+  },
+  {
+    "id": "bf-1449",
+    "slug": "wella-professionals-invigo-volume-boost-crystal-mask-145-ml",
+    "category": "hair",
+    "subCategory": "Masks & Treatments",
+    "brand": "Wella Professionals",
+    "name": "Invigo Volume Boost Crystal Mask (145 ml)",
+    "subtitle": "145 ml · Volume Boost Blend & Cotton Extract",
+    "price": 748,
+    "mrp": 850,
+    "tag": "Salon Pro",
+    "rating": 4.6,
+    "reviewCount": 103,
+    "inStock": true,
+    "visualForm": "jar",
+    "surfaceTone": "#F5F2F0",
+    "accentTone": "#7B2D3E",
+    "imageUrl": "https://media.beautiful.in/media/catalog/product/cache/7c9a3bac3226bb16a4e00479967ed6c2/8/0/8005610645711-1.png",
+    "galleryImages": [
+      "https://media.beautiful.in/media/catalog/product/cache/7c9a3bac3226bb16a4e00479967ed6c2/8/0/8005610645711-1.png",
+      "https://media.beautiful.in/media/catalog/product/cache/7c9a3bac3226bb16a4e00479967ed6c2/8/0/8005610645711-2.png"
+    ],
+    "description": "Wella Professionals Invigo Volume Boost Crystal Mask, with Volume Boost-Blend cares for hair with lightweight formula. The first ever one of its kind translucent rinse-out treatment with Spring Force Blend: bodyfying polymers and lightweight conditioning ingredients to provide fullness, leaving the hair soft to the touch without weighing it down.",
+    "keyIngredients": [
+      "Volume Boost Blend",
+      "Cotton Extract",
+      "Spring Force Polymers"
+    ],
+    "howToUse": "Smooth onto clean, towel-dried hair from mid-lengths to ends, leave on for 5 minutes to deeply condition, then rinse thoroughly.",
+    "variants": [
+      {
+        "label": "145 ml",
+        "price": 748,
+        "mrp": 850
+      }
+    ]
+  },
+  {
+    "id": "bf-1450",
+    "slug": "wella-professionals-invigo-volume-boost-bodifying-shampoo-250-ml",
+    "category": "hair",
+    "subCategory": "Shampoo & Bond Care",
+    "brand": "Wella Professionals",
+    "name": "Invigo Volume Boost Bodifying Shampoo (250 ml)",
+    "subtitle": "250 ml · Volume Boost Blend & Cotton Extract",
+    "price": 642,
+    "mrp": 730,
+    "tag": "Salon Pro",
+    "rating": 4.7,
+    "reviewCount": 120,
+    "inStock": true,
+    "visualForm": "shampoo",
+    "surfaceTone": "#F5F2F0",
+    "accentTone": "#7B2D3E",
+    "imageUrl": "https://media.beautiful.in/media/catalog/product/cache/7c9a3bac3226bb16a4e00479967ed6c2/8/0/8005610634586-1.png",
+    "galleryImages": [
+      "https://media.beautiful.in/media/catalog/product/cache/7c9a3bac3226bb16a4e00479967ed6c2/8/0/8005610634586-1.png",
+      "https://media.beautiful.in/media/catalog/product/cache/7c9a3bac3226bb16a4e00479967ed6c2/8/0/8005610634586-2.png"
+    ],
+    "description": "Wella Professionals Invigo Volume Boost Bodifying Shampoo with Volume Boost-Blend is a lightweight formula that gives manageability and shine without weighing down even fine hair. It effectively removes styling product residue from the hair and giving a fresh and clean feel to the scalp and hair.",
+    "keyIngredients": [
+      "Volume Boost Blend",
+      "Cotton Extract",
+      "Spring Force Polymers"
+    ],
+    "howToUse": "Apply onto wet scalp and hair, massage gently into a rich lather, then rinse thoroughly with lukewarm water.",
+    "variants": [
+      {
+        "label": "250 ml",
+        "price": 642,
+        "mrp": 730
+      }
+    ]
+  },
+  {
+    "id": "bf-1451",
+    "slug": "wella-professionals-oil-reflections-luminous-instant-conditioner-200-ml",
+    "category": "hair",
+    "subCategory": "Shampoo & Bond Care",
+    "brand": "Wella Professionals",
+    "name": "Oil Reflections Luminous Instant Conditioner (200 ml)",
+    "subtitle": "200 ml · Camellia Seed Oil & White Tea Extract",
+    "price": 1188,
+    "mrp": 1350,
+    "tag": "Salon Pro",
+    "rating": 4.8,
+    "reviewCount": 137,
+    "inStock": true,
+    "visualForm": "shampoo",
+    "surfaceTone": "#FBF6EC",
+    "accentTone": "#B07D2B",
+    "imageUrl": "https://media.beautiful.in/media/catalog/product/cache/7c9a3bac3226bb16a4e00479967ed6c2/4/0/4064666043722-1.png",
+    "galleryImages": [
+      "https://media.beautiful.in/media/catalog/product/cache/7c9a3bac3226bb16a4e00479967ed6c2/4/0/4064666043722-1.png",
+      "https://media.beautiful.in/media/catalog/product/cache/7c9a3bac3226bb16a4e00479967ed6c2/4/0/4064666043722-2.png",
+      "https://media.beautiful.in/media/catalog/product/cache/7c9a3bac3226bb16a4e00479967ed6c2/4/0/4064666043722-3.png",
+      "https://media.beautiful.in/media/catalog/product/cache/7c9a3bac3226bb16a4e00479967ed6c2/4/0/4064666043722-4.png"
+    ],
+    "description": "The Luminous Instant Conditioner is a 30-second smoothening conditioner created for all hair types to lock moisture in and leave the hair luminous and smooth. Made with white tea extract for luscious hair. Hydrate and tame your hair in an instant with this nourishing conditioner. For All Hair Types. Ingredient: White Tea Extract.",
+    "keyIngredients": [
+      "Camellia Seed Oil",
+      "White Tea Extract",
+      "Macadamia & Avocado Oil"
+    ],
+    "howToUse": "Work evenly through damp, freshly cleansed mid-lengths and ends, leave for 30 seconds to 2 minutes, and rinse clean.",
+    "variants": [
+      {
+        "label": "200 ml",
+        "price": 1188,
+        "mrp": 1350
+      }
+    ]
+  },
+  {
+    "id": "bf-1452",
+    "slug": "wella-professionals-oil-reflections-luminous-smoothening-oil-100-ml",
+    "category": "hair",
+    "subCategory": "Styling",
+    "brand": "Wella Professionals",
+    "name": "Oil Reflections Luminous Smoothening Oil (100 ml)",
+    "subtitle": "100 ml · Camellia Seed Oil & White Tea Extract",
+    "price": 1275,
+    "mrp": 1500,
+    "tag": "Salon Pro",
+    "rating": 4.5,
+    "reviewCount": 154,
+    "inStock": true,
+    "visualForm": "serum",
+    "surfaceTone": "#FBF6EC",
+    "accentTone": "#B07D2B",
+    "imageUrl": "https://media.beautiful.in/media/catalog/product/cache/7c9a3bac3226bb16a4e00479967ed6c2/8/0/8005610265735-1.png",
+    "galleryImages": [
+      "https://media.beautiful.in/media/catalog/product/cache/7c9a3bac3226bb16a4e00479967ed6c2/8/0/8005610265735-1.png",
+      "https://media.beautiful.in/media/catalog/product/cache/7c9a3bac3226bb16a4e00479967ed6c2/8/0/8005610265735-2.png",
+      "https://media.beautiful.in/media/catalog/product/cache/7c9a3bac3226bb16a4e00479967ed6c2/8/0/8005610265735-3.png"
+    ],
+    "description": "The Luminous Smoothing Oil Is A Versatile Finishing Oil That Helps Style The Hair Effortlessly. Enriched With Macadamia Seed And Avocado Oils, The Lightweight Texture Of This Oil Will Create A Glossy Effect. For All Hair Types. Ingredient: White Tea Extract.",
+    "keyIngredients": [
+      "Camellia Seed Oil",
+      "White Tea Extract",
+      "Macadamia & Avocado Oil"
+    ],
+    "howToUse": "Dispense or mist lightly through damp or dry hair prior to blow-drying or styling to control frizz, lock hold, and boost glossy shine.",
+    "variants": [
+      {
+        "label": "100 ml",
+        "price": 1275,
+        "mrp": 1500
+      }
+    ]
+  },
+  {
+    "id": "bf-1453",
+    "slug": "wella-professionals-colormotion-moisturizing-color-reflection-conditioner-200-ml",
+    "category": "hair",
+    "subCategory": "Shampoo & Bond Care",
+    "brand": "Wella Professionals",
+    "name": "ColorMotion+ Moisturizing Color Reflection Conditioner (200 ml)",
+    "subtitle": "200 ml · Wellaplex Bonding Agent & Antioxidant Shield",
+    "price": 1155,
+    "mrp": 1300,
+    "tag": "Salon Pro",
+    "rating": 4.6,
+    "reviewCount": 171,
+    "inStock": true,
+    "visualForm": "shampoo",
+    "surfaceTone": "#FAF0F4",
+    "accentTone": "#9D294D",
+    "imageUrl": "https://media.beautiful.in/media/catalog/product/cache/7c9a3bac3226bb16a4e00479967ed6c2/4/0/4064666315676-1.jpg",
+    "galleryImages": [
+      "https://media.beautiful.in/media/catalog/product/cache/7c9a3bac3226bb16a4e00479967ed6c2/4/0/4064666315676-1.jpg",
+      "https://media.beautiful.in/media/catalog/product/cache/7c9a3bac3226bb16a4e00479967ed6c2/4/0/4064666315676-2.jpg",
+      "https://media.beautiful.in/media/catalog/product/cache/7c9a3bac3226bb16a4e00479967ed6c2/4/0/4064666315676-3.jpg",
+      "https://media.beautiful.in/media/catalog/product/cache/7c9a3bac3226bb16a4e00479967ed6c2/4/0/4064666315676-4.jpg",
+      "https://media.beautiful.in/media/catalog/product/cache/7c9a3bac3226bb16a4e00479967ed6c2/4/0/4064666315676-5.jpg",
+      "https://media.beautiful.in/media/catalog/product/cache/7c9a3bac3226bb16a4e00479967ed6c2/4/0/4064666315676-6.jpg"
+    ],
+    "description": "ColorMotion+ Conditioner is a moisturizing color reflection conditioner that helps restore hair surface quality for radiant light reflection. This conditioner not only smoothes your hair and protects color, it also leaves behind a soft floral fragrance.",
+    "keyIngredients": [
+      "Wellaplex Bonding Agent",
+      "Antioxidant Shield",
+      "Histidine"
+    ],
+    "howToUse": "Work evenly through damp, freshly cleansed mid-lengths and ends, leave for 30 seconds to 2 minutes, and rinse clean.",
+    "variants": [
+      {
+        "label": "200 ml",
+        "price": 1155,
+        "mrp": 1300
+      }
+    ]
+  },
+  {
+    "id": "bf-1454",
+    "slug": "wella-professionals-colormotion-structure-mask-150-ml",
+    "category": "hair",
+    "subCategory": "Masks & Treatments",
+    "brand": "Wella Professionals",
+    "name": "ColorMotion+ Structure+ Mask (150 ml)",
+    "subtitle": "150 ml · Wellaplex Bonding Agent & Antioxidant Shield",
+    "price": 1188,
+    "mrp": 1350,
+    "tag": "Salon Pro",
+    "rating": 4.7,
+    "reviewCount": 48,
+    "inStock": true,
+    "visualForm": "jar",
+    "surfaceTone": "#FAF0F4",
+    "accentTone": "#9D294D",
+    "imageUrl": "https://media.beautiful.in/media/catalog/product/cache/7c9a3bac3226bb16a4e00479967ed6c2/4/0/4064666040936-1.jpg",
+    "galleryImages": [
+      "https://media.beautiful.in/media/catalog/product/cache/7c9a3bac3226bb16a4e00479967ed6c2/4/0/4064666040936-1.jpg",
+      "https://media.beautiful.in/media/catalog/product/cache/7c9a3bac3226bb16a4e00479967ed6c2/4/0/4064666040936-2.jpg",
+      "https://media.beautiful.in/media/catalog/product/cache/7c9a3bac3226bb16a4e00479967ed6c2/4/0/4064666040936-3.jpg",
+      "https://media.beautiful.in/media/catalog/product/cache/7c9a3bac3226bb16a4e00479967ed6c2/4/0/4064666040936-4.jpg",
+      "https://media.beautiful.in/media/catalog/product/cache/7c9a3bac3226bb16a4e00479967ed6c2/4/0/4064666040936-5.jpg",
+      "https://media.beautiful.in/media/catalog/product/cache/7c9a3bac3226bb16a4e00479967ed6c2/4/0/4064666040936-6.jpg",
+      "https://media.beautiful.in/media/catalog/product/cache/7c9a3bac3226bb16a4e00479967ed6c2/4/1/41esipoiskl._sl1000_.jpg"
+    ],
+    "description": "ColorMotion+ Structure+ Mask is an intensive restructuring mask for colored hair that provides strengthened hair structure, shine and lasting manageability. This mask is made with bond structuring agent from WellaPlex. It helps to reconstruct inner hair bonds and makes the hair stronger.",
+    "keyIngredients": [
+      "Wellaplex Bonding Agent",
+      "Antioxidant Shield",
+      "Histidine"
+    ],
+    "howToUse": "Smooth onto clean, towel-dried hair from mid-lengths to ends, leave on for 5 minutes to deeply condition, then rinse thoroughly.",
+    "variants": [
+      {
+        "label": "150 ml",
+        "price": 1188,
+        "mrp": 1350
+      }
+    ]
+  },
+  {
+    "id": "bf-1455",
+    "slug": "wella-professionals-colormotion-color-protection-shampoo-250-ml",
+    "category": "hair",
+    "subCategory": "Shampoo & Bond Care",
+    "brand": "Wella Professionals",
+    "name": "ColorMotion+ Color Protection Shampoo (250 ml)",
+    "subtitle": "250 ml · Wellaplex Bonding Agent & Antioxidant Shield",
+    "price": 1025,
+    "mrp": 1200,
+    "tag": "Salon Pro",
+    "rating": 4.8,
+    "reviewCount": 65,
+    "inStock": true,
+    "visualForm": "shampoo",
+    "surfaceTone": "#FAF0F4",
+    "accentTone": "#9D294D",
+    "imageUrl": "https://media.beautiful.in/media/catalog/product/cache/7c9a3bac3226bb16a4e00479967ed6c2/6/1/61gnsmhffbl._sl1500_.jpg",
+    "galleryImages": [
+      "https://media.beautiful.in/media/catalog/product/cache/7c9a3bac3226bb16a4e00479967ed6c2/6/1/61gnsmhffbl._sl1500_.jpg",
+      "https://media.beautiful.in/media/catalog/product/cache/7c9a3bac3226bb16a4e00479967ed6c2/6/1/618x7ncq18l._sl1500_.jpg",
+      "https://media.beautiful.in/media/catalog/product/cache/7c9a3bac3226bb16a4e00479967ed6c2/7/1/71q-q6xhnwl._sl1500_.jpg",
+      "https://media.beautiful.in/media/catalog/product/cache/7c9a3bac3226bb16a4e00479967ed6c2/8/1/81t1t7r4tdl._sl1500_.jpg",
+      "https://media.beautiful.in/media/catalog/product/cache/7c9a3bac3226bb16a4e00479967ed6c2/8/1/81bkwjiym8l._sl1500_.jpg"
+    ],
+    "description": "ColorMotion+ Color Protection Shampoo helps lock in color while preserving hair's smoothness and shine. This shampoo offers additional antioxidant benefits to improve protection against free radicals. It has a clear consistency with luxurious foam that leaves hair smooth.",
+    "keyIngredients": [
+      "Wellaplex Bonding Agent",
+      "Antioxidant Shield",
+      "Histidine"
+    ],
+    "howToUse": "Apply onto wet scalp and hair, massage gently into a rich lather, then rinse thoroughly with lukewarm water.",
+    "variants": [
+      {
+        "label": "250 ml",
+        "price": 1025,
+        "mrp": 1200
+      }
+    ]
+  },
+  {
+    "id": "bf-1456",
+    "slug": "welloxon-perfect-6-20-volume-developer-wella-professionals-1000-ml",
+    "category": "hair",
+    "subCategory": "Colour & Beard",
+    "brand": "Wella Professionals",
+    "name": "Welloxon Perfect 6% 20 Volume Developer (1000 ml)",
+    "subtitle": "1000 ml · Stabilized Hydrogen Peroxide & Creamy Emulsion Base",
+    "price": 750,
+    "mrp": null,
+    "tag": "Salon Pro",
+    "rating": 4.5,
+    "reviewCount": 82,
+    "inStock": true,
+    "visualForm": "lotion",
+    "surfaceTone": "#F5F2F0",
+    "accentTone": "#7B2D3E",
+    "imageUrl": "https://media.beautiful.in/media/catalog/product/cache/7c9a3bac3226bb16a4e00479967ed6c2/4/0/4064666102757-1.jpg",
+    "description": "The 6% Welloxon Perfect 20 volume hair developer is created to achieve the best color results. It lifts the hair by one or two levels. • Optimal consistency with new Koleston Perfect. • Easier and faster mixing. • Precise application. • Great foil adhesion. • Easy rinsing. • A comfortable experience.",
+    "keyIngredients": [
+      "Stabilized Hydrogen Peroxide",
+      "Creamy Emulsion Base",
+      "Precision Viscosity Agents"
+    ],
+    "howToUse": "Combine in the recommended salon ratio with Koleston Perfect or Blondor lighteners in a non-metallic bowl until creamy and uniform.",
+    "variants": [
+      {
+        "label": "1000 ml",
+        "price": 750,
+        "mrp": null
+      }
+    ]
+  },
+  {
+    "id": "bf-1457",
+    "slug": "welloxon-perfect-9-30-volume-developer-wella-professionals-1000-ml",
+    "category": "hair",
+    "subCategory": "Colour & Beard",
+    "brand": "Wella Professionals",
+    "name": "Welloxon Perfect 9% 30 Volume Developer (1000 ml)",
+    "subtitle": "1000 ml · Stabilized Hydrogen Peroxide & Creamy Emulsion Base",
+    "price": 750,
+    "mrp": null,
+    "tag": "Salon Pro",
+    "rating": 4.6,
+    "reviewCount": 99,
+    "inStock": true,
+    "visualForm": "lotion",
+    "surfaceTone": "#F5F2F0",
+    "accentTone": "#7B2D3E",
+    "imageUrl": "https://media.beautiful.in/media/catalog/product/cache/7c9a3bac3226bb16a4e00479967ed6c2/4/0/4064666102771-1.jpg",
+    "galleryImages": [
+      "https://media.beautiful.in/media/catalog/product/cache/7c9a3bac3226bb16a4e00479967ed6c2/4/0/4064666102771-1.jpg",
+      "https://media.beautiful.in/media/catalog/product/cache/7c9a3bac3226bb16a4e00479967ed6c2/4/0/4064666102771-2.jpg",
+      "https://media.beautiful.in/media/catalog/product/cache/7c9a3bac3226bb16a4e00479967ed6c2/4/0/4064666102771-3.jpg",
+      "https://media.beautiful.in/media/catalog/product/cache/7c9a3bac3226bb16a4e00479967ed6c2/5/1/51x4gcmonel._ac_sl1000_.jpg"
+    ],
+    "description": "The 9% Welloxon Perfect 30 volume hair developer is created to achieve the best color results. It lifts the hair by two or three levels. • Optimal consistency with new Koleston Perfect. • Easier and faster mixing. • Precise application. • Great foil adhesion. • Easy rinsing. • A comfortable experience.",
+    "keyIngredients": [
+      "Stabilized Hydrogen Peroxide",
+      "Creamy Emulsion Base",
+      "Precision Viscosity Agents"
+    ],
+    "howToUse": "Combine in the recommended salon ratio with Koleston Perfect or Blondor lighteners in a non-metallic bowl until creamy and uniform.",
+    "variants": [
+      {
+        "label": "1000 ml",
+        "price": 750,
+        "mrp": null
+      }
+    ]
+  },
+  {
+    "id": "bf-1458",
+    "slug": "welloxon-perfect-12-40-volume-developer-wella-professionals-1000-ml",
+    "category": "hair",
+    "subCategory": "Colour & Beard",
+    "brand": "Wella Professionals",
+    "name": "Welloxon Perfect 12% 40 Volume Developer (1000 ml)",
+    "subtitle": "1000 ml · Stabilized Hydrogen Peroxide & Creamy Emulsion Base",
+    "price": 750,
+    "mrp": null,
+    "tag": "Salon Pro",
+    "rating": 4.7,
+    "reviewCount": 116,
+    "inStock": true,
+    "visualForm": "lotion",
+    "surfaceTone": "#F5F2F0",
+    "accentTone": "#7B2D3E",
+    "imageUrl": "https://media.beautiful.in/media/catalog/product/cache/7c9a3bac3226bb16a4e00479967ed6c2/4/0/4064666102672-1.jpg",
+    "galleryImages": [
+      "https://media.beautiful.in/media/catalog/product/cache/7c9a3bac3226bb16a4e00479967ed6c2/4/0/4064666102672-1.jpg",
+      "https://media.beautiful.in/media/catalog/product/cache/7c9a3bac3226bb16a4e00479967ed6c2/4/0/4064666102672-2.jpg"
+    ],
+    "description": "The 12% Welloxon Perfect 40 volume hair developer is created to achieve the best color results. It lifts the hair by four levels. • Optimal consistency with new Koleston Perfect. • Easier and faster mixing. • Precise application. • Great foil adhesion. • Easy rinsing. • A comfortable experience.",
+    "keyIngredients": [
+      "Stabilized Hydrogen Peroxide",
+      "Creamy Emulsion Base",
+      "Precision Viscosity Agents"
+    ],
+    "howToUse": "Combine in the recommended salon ratio with Koleston Perfect or Blondor lighteners in a non-metallic bowl until creamy and uniform.",
+    "variants": [
+      {
+        "label": "1000 ml",
+        "price": 750,
+        "mrp": null
+      }
+    ]
+  },
+  {
+    "id": "bf-1459",
+    "slug": "wella-professionals-nutricurls-mask-for-waves-curls-150-ml",
+    "category": "hair",
+    "subCategory": "Masks & Treatments",
+    "brand": "Wella Professionals",
+    "name": "NutriCurls Mask for Waves & Curls (150 ml)",
+    "subtitle": "150 ml · Nourish-In Complex & Jojoba Oil",
+    "price": 1125,
+    "mrp": 1250,
+    "tag": "Salon Pro",
+    "rating": 4.8,
+    "reviewCount": 133,
+    "inStock": true,
+    "visualForm": "jar",
+    "surfaceTone": "#FDF4EC",
+    "accentTone": "#C2592B",
+    "imageUrl": "https://media.beautiful.in/media/catalog/product/cache/7c9a3bac3226bb16a4e00479967ed6c2/3/6/3614227348943-1.jpg",
+    "galleryImages": [
+      "https://media.beautiful.in/media/catalog/product/cache/7c9a3bac3226bb16a4e00479967ed6c2/3/6/3614227348943-1.jpg",
+      "https://media.beautiful.in/media/catalog/product/cache/7c9a3bac3226bb16a4e00479967ed6c2/3/6/3614227348943-2.jpg",
+      "https://media.beautiful.in/media/catalog/product/cache/7c9a3bac3226bb16a4e00479967ed6c2/3/6/3614227348943-3.jpg",
+      "https://media.beautiful.in/media/catalog/product/cache/7c9a3bac3226bb16a4e00479967ed6c2/3/6/3614227348943-4.jpg",
+      "https://media.beautiful.in/media/catalog/product/cache/7c9a3bac3226bb16a4e00479967ed6c2/3/6/3614227348943-5.jpg",
+      "https://media.beautiful.in/media/catalog/product/cache/7c9a3bac3226bb16a4e00479967ed6c2/3/6/3614227348943-6.jpg",
+      "https://media.beautiful.in/media/catalog/product/cache/7c9a3bac3226bb16a4e00479967ed6c2/6/1/611a8mv45yl.jpg"
+    ],
+    "description": "NutriCurls collection provides your waves and curls with the right level of nourishment for beautiful bouncy locks. The NOURISH-IN Complex with wheat bran extract and jojoba oil helps to make the curls defined, soft and manageable, while reducing frizz.",
+    "keyIngredients": [
+      "Nourish-In Complex",
+      "Jojoba Oil",
+      "Wheat Bran Extract"
+    ],
+    "howToUse": "Smooth onto clean, towel-dried hair from mid-lengths to ends, leave on for 5 minutes to deeply condition, then rinse thoroughly.",
+    "variants": [
+      {
+        "label": "150 ml",
+        "price": 1125,
+        "mrp": 1250
+      }
+    ]
+  },
+  {
+    "id": "bf-1460",
+    "slug": "wella-professionals-eimi-dry-me-dry-shampoo-180-ml",
+    "category": "hair",
+    "subCategory": "Styling",
+    "brand": "Wella Professionals",
+    "name": "EIMI Dry Me Dry Shampoo (180 ml)",
+    "subtitle": "180 ml · Flexible Styling Polymers & Panthenol Conditioning Mist",
+    "price": 945,
+    "mrp": 1050,
+    "tag": "Salon Pro",
+    "rating": 4.5,
+    "reviewCount": 150,
+    "inStock": true,
+    "visualForm": "shampoo",
+    "surfaceTone": "#F4F4F6",
+    "accentTone": "#3B3F4A",
+    "imageUrl": "https://media.beautiful.in/media/catalog/product/cache/7c9a3bac3226bb16a4e00479967ed6c2/8/0/8005610532592-1.jpg",
+    "galleryImages": [
+      "https://media.beautiful.in/media/catalog/product/cache/7c9a3bac3226bb16a4e00479967ed6c2/8/0/8005610532592-1.jpg",
+      "https://media.beautiful.in/media/catalog/product/cache/7c9a3bac3226bb16a4e00479967ed6c2/8/0/8005610532592-2.jpg",
+      "https://media.beautiful.in/media/catalog/product/cache/7c9a3bac3226bb16a4e00479967ed6c2/8/0/8005610532592-3.jpg",
+      "https://media.beautiful.in/media/catalog/product/cache/7c9a3bac3226bb16a4e00479967ed6c2/8/0/8005610532592-4.jpg"
+    ],
+    "description": "New EIMI by Wella Professionals gives you a voice with which you can express your hair styling skills as well as each client's individuality. With EIMI you can say what you want to say: interpret the latest global trends and achieve new accents of style and originality.",
+    "keyIngredients": [
+      "Flexible Styling Polymers",
+      "Panthenol Conditioning Mist",
+      "Thermal & Humidity Shield"
+    ],
+    "howToUse": "Shake canister well, spray evenly onto dry roots from 20 cm away, allow to absorb excess oil, then massage and brush through.",
+    "variants": [
+      {
+        "label": "180 ml",
+        "price": 945,
+        "mrp": 1050
+      }
+    ]
+  },
+  {
+    "id": "bf-1461",
+    "slug": "wella-professionals-sp-luxe-oil-keratin-restore-mask-150ml",
+    "category": "hair",
+    "subCategory": "Masks & Treatments",
+    "brand": "Wella Professionals",
+    "name": "SP Luxe Oil Keratin Restore Mask (150 ml)",
+    "subtitle": "150 ml · Argan Oil & Jojoba & Almond Oil",
+    "price": 1800,
+    "mrp": 2000,
+    "tag": "Salon Pro",
+    "rating": 4.6,
+    "reviewCount": 167,
+    "inStock": true,
+    "visualForm": "jar",
+    "surfaceTone": "#FBF6EC",
+    "accentTone": "#B07D2B",
+    "imageUrl": "https://media.beautiful.in/media/catalog/product/cache/7c9a3bac3226bb16a4e00479967ed6c2/4/0/4064666102627-1.jpg",
+    "galleryImages": [
+      "https://media.beautiful.in/media/catalog/product/cache/7c9a3bac3226bb16a4e00479967ed6c2/4/0/4064666102627-1.jpg",
+      "https://media.beautiful.in/media/catalog/product/cache/7c9a3bac3226bb16a4e00479967ed6c2/4/0/4064666102627-2.jpg",
+      "https://media.beautiful.in/media/catalog/product/cache/7c9a3bac3226bb16a4e00479967ed6c2/4/0/4064666102627-3.jpg"
+    ],
+    "description": "SP Luxe Oil Keratin Restore Mask is a nourishing hair mask which is suitable for all hair types. Perfect for damaged and lackluster hair, Wella SP Luxe Oil Keratin Restore Mask combines Jojoba and Almond Oils with iconic Argan Oil to provide the hair with essential antioxidant protection and nourishment through high contents of Fatty Acids and Omegas.",
+    "keyIngredients": [
+      "Argan Oil",
+      "Jojoba & Almond Oil",
+      "Liquid Keratin Complex"
+    ],
+    "howToUse": "Smooth onto clean, towel-dried hair from mid-lengths to ends, leave on for 5 minutes to deeply condition, then rinse thoroughly.",
+    "variants": [
+      {
+        "label": "150 ml",
+        "price": 1800,
+        "mrp": 2000
+      }
+    ]
+  },
+  {
+    "id": "bf-1462",
+    "slug": "wella-professionals-sp-luxe-oil-keratin-protect-shampoo-200ml",
+    "category": "hair",
+    "subCategory": "Shampoo & Bond Care",
+    "brand": "Wella Professionals",
+    "name": "SP Luxe Oil Keratin Protect Shampoo (200 ml)",
+    "subtitle": "200 ml · Argan Oil & Jojoba & Almond Oil",
+    "price": 1620,
+    "mrp": 1800,
+    "tag": "Salon Pro",
+    "rating": 4.7,
+    "reviewCount": 44,
+    "inStock": true,
+    "visualForm": "shampoo",
+    "surfaceTone": "#FBF6EC",
+    "accentTone": "#B07D2B",
+    "imageUrl": "https://media.beautiful.in/media/catalog/product/cache/7c9a3bac3226bb16a4e00479967ed6c2/3/6/3614226768537-1.jpg",
+    "description": "Provide absolute care to your tresses with SP LuxeOil Keratin Protect Shampoo.This professional shampoo gently cleanses impurities while keratin and panthenol penetrate the hair to anchor water molecules with hair proteins for strength and hair reconstruction.The lightweight formula acts as a foundation for a transforming care treatment and even works on finer hair types.The Lu.",
+    "keyIngredients": [
+      "Argan Oil",
+      "Jojoba & Almond Oil",
+      "Liquid Keratin Complex"
+    ],
+    "howToUse": "Apply onto wet scalp and hair, massage gently into a rich lather, then rinse thoroughly with lukewarm water.",
+    "variants": [
+      {
+        "label": "200 ml",
+        "price": 1620,
+        "mrp": 1800
+      }
+    ]
+  },
+  {
+    "id": "bf-1463",
+    "slug": "wella-professionals-nutri-curls-waves-curls-mask-500ml",
+    "category": "hair",
+    "subCategory": "Masks & Treatments",
+    "brand": "Wella Professionals",
+    "name": "NutriCurls Waves & Curls Mask (500 ml)",
+    "subtitle": "500 ml · Nourish-In Complex & Jojoba Oil",
+    "price": 1850,
+    "mrp": null,
+    "tag": "Salon Pro",
+    "rating": 4.8,
+    "reviewCount": 61,
+    "inStock": true,
+    "visualForm": "jar",
+    "surfaceTone": "#FDF4EC",
+    "accentTone": "#C2592B",
+    "imageUrl": "https://media.beautiful.in/media/catalog/product/cache/7c9a3bac3226bb16a4e00479967ed6c2/3/6/3614227348936-1.jpg",
+    "description": "Discover more Wella Professionals Nutricurls Treatment mask for wavy or curly hair. Wella Professionals Nutricurls Mask intensely nourishes, reduces frizz and brings softness to curls. Perfect for having longer strands.",
+    "keyIngredients": [
+      "Nourish-In Complex",
+      "Jojoba Oil",
+      "Wheat Bran Extract"
+    ],
+    "howToUse": "Smooth onto clean, towel-dried hair from mid-lengths to ends, leave on for 5 minutes to deeply condition, then rinse thoroughly.",
+    "variants": [
+      {
+        "label": "500 ml",
+        "price": 1850,
+        "mrp": null
+      }
+    ]
+  },
+  {
+    "id": "bf-1464",
+    "slug": "wella-professionals-eimi-boost-bounce-curl-enhancing-mousse-300ml",
+    "category": "hair",
+    "subCategory": "Styling",
+    "brand": "Wella Professionals",
+    "name": "EIMI Boost Bounce Curl Enhancing Mousse (300 ml)",
+    "subtitle": "300 ml · Flexible Styling Polymers & Panthenol Conditioning Mist",
+    "price": 720,
+    "mrp": 800,
+    "tag": "Salon Pro",
+    "rating": 4.5,
+    "reviewCount": 78,
+    "inStock": true,
+    "visualForm": "shampoo",
+    "surfaceTone": "#F4F4F6",
+    "accentTone": "#3B3F4A",
+    "imageUrl": "https://media.beautiful.in/media/catalog/product/cache/7c9a3bac3226bb16a4e00479967ed6c2/4/0/4064666044026-1.jpg",
+    "galleryImages": [
+      "https://media.beautiful.in/media/catalog/product/cache/7c9a3bac3226bb16a4e00479967ed6c2/4/0/4064666044026-1.jpg",
+      "https://media.beautiful.in/media/catalog/product/cache/7c9a3bac3226bb16a4e00479967ed6c2/4/0/4064666044026-2.jpg"
+    ],
+    "description": "Add definition to curly hair with Wella Professionals EIMI Boost Bounce Curl Enhancing Mousse. This professional hair mousse boosts curls, while reducing frizz and adding shine to the hair. EIMI Boost Bounce helps protect hair against heat and dehydration during blow drying. Wella curl enhancing mousse provides volume and light hold to achieve creative curly hairstyles.",
+    "keyIngredients": [
+      "Flexible Styling Polymers",
+      "Panthenol Conditioning Mist",
+      "Thermal & Humidity Shield"
+    ],
+    "howToUse": "Dispense or mist lightly through damp or dry hair prior to blow-drying or styling to control frizz, lock hold, and boost glossy shine.",
+    "variants": [
+      {
+        "label": "300 ml",
+        "price": 720,
+        "mrp": 800
+      }
+    ]
+  },
+  {
+    "id": "bf-1465",
+    "slug": "wella-professionals-eimi-thermal-image-heat-protection-spray-150ml",
+    "category": "hair",
+    "subCategory": "Styling",
+    "brand": "Wella Professionals",
+    "name": "EIMI Thermal Image Heat Protection Spray (150 ml)",
+    "subtitle": "150 ml · Flexible Styling Polymers & Panthenol Conditioning Mist",
+    "price": 630,
+    "mrp": 700,
+    "tag": "Salon Pro",
+    "rating": 4.6,
+    "reviewCount": 95,
+    "inStock": true,
+    "visualForm": "serum",
+    "surfaceTone": "#F4F4F6",
+    "accentTone": "#3B3F4A",
+    "imageUrl": "https://media.beautiful.in/media/catalog/product/cache/7c9a3bac3226bb16a4e00479967ed6c2/8/0/8005610587530-1.jpg",
+    "galleryImages": [
+      "https://media.beautiful.in/media/catalog/product/cache/7c9a3bac3226bb16a4e00479967ed6c2/8/0/8005610587530-1.jpg",
+      "https://media.beautiful.in/media/catalog/product/cache/7c9a3bac3226bb16a4e00479967ed6c2/8/0/8005610587530-2.jpg",
+      "https://media.beautiful.in/media/catalog/product/cache/7c9a3bac3226bb16a4e00479967ed6c2/8/0/8005610587530-3.jpg",
+      "https://media.beautiful.in/media/catalog/product/cache/7c9a3bac3226bb16a4e00479967ed6c2/8/0/8005610587530-4.jpg"
+    ],
+    "description": "Shield the hair during heat styling with Wella Professionals EIMI Thermal Image Heat Protection Spray. This professional hair spray with its two-phase formula is designed to protect the hair, while adding smoothness and natural hold.",
+    "keyIngredients": [
+      "Flexible Styling Polymers",
+      "Panthenol Conditioning Mist",
+      "Thermal & Humidity Shield"
+    ],
+    "howToUse": "Dispense or mist lightly through damp or dry hair prior to blow-drying or styling to control frizz, lock hold, and boost glossy shine.",
+    "variants": [
+      {
+        "label": "150 ml",
+        "price": 630,
+        "mrp": 700
+      }
+    ]
+  },
+  {
+    "id": "bf-1466",
+    "slug": "wella-professionals-sp-balance-scalp-energy-serum-100ml",
+    "category": "hair",
+    "subCategory": "Masks & Treatments",
+    "brand": "Wella Professionals",
+    "name": "SP Balance Scalp Energy Serum (100 ml)",
+    "subtitle": "100 ml · Caffeine & Biotin & Menthol",
+    "price": 5175,
+    "mrp": 5750,
+    "tag": "Salon Pro",
+    "rating": 4.7,
+    "reviewCount": 112,
+    "inStock": true,
+    "visualForm": "serum",
+    "surfaceTone": "#F5F2F0",
+    "accentTone": "#7B2D3E",
+    "imageUrl": "https://media.beautiful.in/media/catalog/product/cache/7c9a3bac3226bb16a4e00479967ed6c2/8/0/8005610359687-1.jpg",
+    "description": "SP Intensive Strengthening Serum reduces hair loss while improving hair anchorage and essential daily nutrients. Its energising complex makes thin hair stronger. It is the perfect choice for healthy maintenance of hair growth. Features:. Strengthening serum that combats hairball. Improves hair anchorage from root to tip. Makes hair stronger. Formulated to reduce hair loss.",
+    "keyIngredients": [
+      "Caffeine",
+      "Biotin & Menthol",
+      "Zinc Pyrithione Complex"
+    ],
+    "howToUse": "Part damp or dry hair into sections, apply directly along the scalp, and massage gently with fingertips without rinsing.",
+    "variants": [
+      {
+        "label": "100 ml",
+        "price": 5175,
+        "mrp": 5750
+      }
+    ]
+  },
+  {
+    "id": "bf-1467",
+    "slug": "wella-sp-luxe-oil-keratin-restore-mask-400ml",
+    "category": "hair",
+    "subCategory": "Masks & Treatments",
+    "brand": "Wella Professionals",
+    "name": "SP Luxe Oil Keratin Restore Mask (400 ml)",
+    "subtitle": "400 ml · Argan Oil & Jojoba & Almond Oil",
+    "price": 2470,
+    "mrp": 2600,
+    "tag": "Salon Pro",
+    "rating": 4.8,
+    "reviewCount": 129,
+    "inStock": true,
+    "visualForm": "jar",
+    "surfaceTone": "#FBF6EC",
+    "accentTone": "#B07D2B",
+    "imageUrl": "https://media.beautiful.in/media/catalog/product/cache/7c9a3bac3226bb16a4e00479967ed6c2/4/0/4064666102610-1.png",
+    "galleryImages": [
+      "https://media.beautiful.in/media/catalog/product/cache/7c9a3bac3226bb16a4e00479967ed6c2/4/0/4064666102610-1.png",
+      "https://media.beautiful.in/media/catalog/product/cache/7c9a3bac3226bb16a4e00479967ed6c2/4/0/4064666102610-2.png"
+    ],
+    "description": "It reconstructs the capillary fiber. It reconstructs the capillary fiber, improves texture and leaves your hair soft to the touch. Enriched with luxurious oils. It does not weigh your hair down. A special combination of polymers.",
+    "keyIngredients": [
+      "Argan Oil",
+      "Jojoba & Almond Oil",
+      "Liquid Keratin Complex"
+    ],
+    "howToUse": "Smooth onto clean, towel-dried hair from mid-lengths to ends, leave on for 5 minutes to deeply condition, then rinse thoroughly.",
+    "variants": [
+      {
+        "label": "400 ml",
+        "price": 2470,
+        "mrp": 2600
+      }
+    ]
+  },
+  {
+    "id": "bf-1468",
+    "slug": "wella-creatine-straight-hair-kit-for-normal-to-resistant-hair-200ml",
+    "category": "hair",
+    "subCategory": "Colour & Beard",
+    "brand": "Wella Professionals",
+    "name": "Creatine+ Straight Hair Kit for Normal To Resistant Hair (200 ml)",
+    "subtitle": "200 ml · Creatine+ Bond Complex & Hydrolyzed Keratin",
+    "price": 620,
+    "mrp": 650,
+    "tag": "Salon Pro",
+    "rating": 4.5,
+    "reviewCount": 146,
+    "inStock": true,
+    "visualForm": "lotion",
+    "surfaceTone": "#F5F2F0",
+    "accentTone": "#7B2D3E",
+    "imageUrl": "https://media.beautiful.in/media/catalog/product/cache/7c9a3bac3226bb16a4e00479967ed6c2/4/0/4064666044514-1.png",
+    "description": "WELLA straight (N) : Formula N for Normal to Resistant Hair, large, difficult hair Helps lock the hair to be straight for a long time and also helps to take care of the hair condition, making the hair straight, easy to style. Flexi Protect Technology. For long-lasting straightening effect. Caring formula. Make hair more manageable for effortless styling every day.",
+    "keyIngredients": [
+      "Creatine+ Bond Complex",
+      "Hydrolyzed Keratin",
+      "Protective Conditioning Polymers"
+    ],
+    "howToUse": "Follow the professional 2-step Creatine+ Straight application and neutralization guide on cleansed, towel-dried hair.",
+    "variants": [
+      {
+        "label": "200 ml",
+        "price": 620,
+        "mrp": 650
+      }
+    ]
+  },
+  {
+    "id": "bf-1469",
+    "slug": "wella-professionals-koleston-special-blonde-12-22-special-blonde-matte-intensive-hair-color-60g",
+    "category": "hair",
+    "subCategory": "Colour & Beard",
+    "brand": "Wella Professionals",
+    "name": "Koleston Special Blonde — 12/22 Special Blonde Matte Intensive Hair Color (60 g)",
+    "subtitle": "60 g · ME+ Colour Molecule & Lipid Care Complex (25%)",
+    "price": 380,
+    "mrp": 400,
+    "tag": "Salon Pro",
+    "rating": 4.6,
+    "reviewCount": 163,
+    "inStock": true,
+    "visualForm": "lotion",
+    "surfaceTone": "#F5F2F0",
+    "accentTone": "#7B2D3E",
+    "imageUrl": "https://media.beautiful.in/media/catalog/product/cache/7c9a3bac3226bb16a4e00479967ed6c2/8/0/8005610323398-1.png",
+    "description": "Our Purest Colour Ever With ME+ Technology. ME+ Is The Superior Colour Technology Of The Future. It Is The Only Oxidative Permanent Hair Dye Molecule To Replace PTD And PPD That Reduces The Risk Of Developing A New Allergy To Hair Colour While Delivering Uncompromised Colour Performance. Pure, Balanced Colour Results With Natural Depth And Shine.",
+    "keyIngredients": [
+      "ME+ Colour Molecule",
+      "Lipid Care Complex (25%)",
+      "Vibrant Micro-Pigments"
+    ],
+    "howToUse": "Mix 1:1 with recommended Welloxon Perfect developer in a non-metallic bowl; apply evenly from roots to ends, process 30–40 minutes, then rinse thoroughly.",
+    "variants": [
+      {
+        "label": "60 g",
+        "price": 380,
+        "mrp": 400,
+        "swatchHex": "#D7CFA8"
+      }
+    ]
+  },
+  {
+    "id": "bf-1470",
+    "slug": "wella-professionals-koleston-perfect-12-81-special-blonde-pearl-ash-hair-color-60g",
+    "category": "hair",
+    "subCategory": "Colour & Beard",
+    "brand": "Wella Professionals",
+    "name": "Koleston Perfect — 12/81 Special Blonde Pearl Ash Hair Color (60 g)",
+    "subtitle": "60 g · ME+ Colour Molecule & Lipid Care Complex (25%)",
+    "price": 420,
+    "mrp": null,
+    "tag": "Salon Pro",
+    "rating": 4.7,
+    "reviewCount": 40,
+    "inStock": true,
+    "visualForm": "lotion",
+    "surfaceTone": "#F5F2F0",
+    "accentTone": "#7B2D3E",
+    "imageUrl": "https://media.beautiful.in/media/catalog/product/cache/7c9a3bac3226bb16a4e00479967ed6c2/8/0/8005610323459-1.png",
+    "galleryImages": [
+      "https://media.beautiful.in/media/catalog/product/cache/7c9a3bac3226bb16a4e00479967ed6c2/8/0/8005610323459-1.png",
+      "https://media.beautiful.in/media/catalog/product/cache/7c9a3bac3226bb16a4e00479967ed6c2/8/0/8005610323459-2.jpg"
+    ],
+    "description": "Koleston Perfect — 12/81 Special Blonde Pearl Ash Hair Color (60 g) features Wella Professionals ME+ permanent crème colour technology to deliver pure, balanced depth and luminosity with up to 100% grey coverage and reduced risk of developing new colour allergy.",
+    "keyIngredients": [
+      "ME+ Colour Molecule",
+      "Lipid Care Complex (25%)",
+      "Vibrant Micro-Pigments"
+    ],
+    "howToUse": "Mix 1:1 with recommended Welloxon Perfect developer in a non-metallic bowl; apply evenly from roots to ends, process 30–40 minutes, then rinse thoroughly.",
+    "variants": [
+      {
+        "label": "60 g",
+        "price": 420,
+        "mrp": null,
+        "swatchHex": "#D8D3C8"
+      }
+    ]
+  },
+  {
+    "id": "bf-1471",
+    "slug": "wella-professionals-koleston-perfect-12-17-special-blonde-ash-brown-hair-color-60g",
+    "category": "hair",
+    "subCategory": "Colour & Beard",
+    "brand": "Wella Professionals",
+    "name": "Koleston Perfect — 12/17 Special Blonde Ash Brown Hair Color (60 g)",
+    "subtitle": "60 g · ME+ Colour Molecule & Lipid Care Complex (25%)",
+    "price": 400,
+    "mrp": null,
+    "tag": "Salon Pro",
+    "rating": 4.8,
+    "reviewCount": 57,
+    "inStock": true,
+    "visualForm": "lotion",
+    "surfaceTone": "#F5F2F0",
+    "accentTone": "#7B2D3E",
+    "imageUrl": "https://media.beautiful.in/media/catalog/product/cache/7c9a3bac3226bb16a4e00479967ed6c2/4/0/4064666042169-1.png",
+    "galleryImages": [
+      "https://media.beautiful.in/media/catalog/product/cache/7c9a3bac3226bb16a4e00479967ed6c2/4/0/4064666042169-1.png",
+      "https://media.beautiful.in/media/catalog/product/cache/7c9a3bac3226bb16a4e00479967ed6c2/4/0/4064666042169-2.png"
+    ],
+    "description": "Perfect Permanent Creme Hair Color gives your clients the truly perfect, most intense and most vibrant color results created from the highest quality ingredients. A unique palette of rich blonde, natural brown, red, and special mix shades give up to 100% gray coverage with root to tip evenness. Contains 25% conditioning agents and lipids for care and gentle-on-hair results.",
+    "keyIngredients": [
+      "ME+ Colour Molecule",
+      "Lipid Care Complex (25%)",
+      "Vibrant Micro-Pigments"
+    ],
+    "howToUse": "Mix 1:1 with recommended Welloxon Perfect developer in a non-metallic bowl; apply evenly from roots to ends, process 30–40 minutes, then rinse thoroughly.",
+    "variants": [
+      {
+        "label": "60 g",
+        "price": 400,
+        "mrp": null,
+        "swatchHex": "#CBBBA6"
+      }
+    ]
+  },
+  {
+    "id": "bf-1472",
+    "slug": "wella-professionals-koleston-perfect-deep-browns-6-74-dark-blonde-brown-red-hair-color-60g",
+    "category": "hair",
+    "subCategory": "Colour & Beard",
+    "brand": "Wella Professionals",
+    "name": "Koleston Perfect Deep Browns — 6/74 Dark Blonde Brown Red Hair Color (60 g)",
+    "subtitle": "60 g · ME+ Colour Molecule & Lipid Care Complex (25%)",
+    "price": 412,
+    "mrp": 450,
+    "tag": "Salon Pro",
+    "rating": 4.5,
+    "reviewCount": 74,
+    "inStock": true,
+    "visualForm": "lotion",
+    "surfaceTone": "#F5F2F0",
+    "accentTone": "#7B2D3E",
+    "imageUrl": "https://media.beautiful.in/media/catalog/product/cache/7c9a3bac3226bb16a4e00479967ed6c2/8/0/8005610321738-1.png",
+    "galleryImages": [
+      "https://media.beautiful.in/media/catalog/product/cache/7c9a3bac3226bb16a4e00479967ed6c2/8/0/8005610321738-1.png",
+      "https://media.beautiful.in/media/catalog/product/cache/7c9a3bac3226bb16a4e00479967ed6c2/8/0/8005610321738-2.jpg"
+    ],
+    "description": "Koleston Perfect Deep Browns — 6/74 Dark Blonde Brown Red Hair Color (60 g) features Wella Professionals ME+ permanent crème colour technology to deliver pure, balanced depth and luminosity with up to 100% grey coverage and reduced risk of developing new colour allergy.",
+    "keyIngredients": [
+      "ME+ Colour Molecule",
+      "Lipid Care Complex (25%)",
+      "Vibrant Micro-Pigments"
+    ],
+    "howToUse": "Mix 1:1 with recommended Welloxon Perfect developer in a non-metallic bowl; apply evenly from roots to ends, process 30–40 minutes, then rinse thoroughly.",
+    "variants": [
+      {
+        "label": "60 g",
+        "price": 412,
+        "mrp": 450,
+        "swatchHex": "#6E4538"
+      }
+    ]
+  },
+  {
+    "id": "bf-1473",
+    "slug": "wella-professionals-koleston-perfect-deep-browns-5-73-light-brown-brown-gold-hair-color-60g",
+    "category": "hair",
+    "subCategory": "Colour & Beard",
+    "brand": "Wella Professionals",
+    "name": "Koleston Perfect Deep Browns — 5/73 Light Brown Brown Gold Hair Color (60 g)",
+    "subtitle": "60 g · ME+ Colour Molecule & Lipid Care Complex (25%)",
+    "price": 400,
+    "mrp": null,
+    "tag": "Salon Pro",
+    "rating": 4.6,
+    "reviewCount": 91,
+    "inStock": true,
+    "visualForm": "lotion",
+    "surfaceTone": "#F5F2F0",
+    "accentTone": "#7B2D3E",
+    "imageUrl": "https://media.beautiful.in/media/catalog/product/cache/7c9a3bac3226bb16a4e00479967ed6c2/8/0/8005610311548-1.png",
+    "galleryImages": [
+      "https://media.beautiful.in/media/catalog/product/cache/7c9a3bac3226bb16a4e00479967ed6c2/8/0/8005610311548-1.png",
+      "https://media.beautiful.in/media/catalog/product/cache/7c9a3bac3226bb16a4e00479967ed6c2/8/0/8005610311548-2.jpg"
+    ],
+    "description": "Colour's world is fascinating and exciting and every day there is something new to discover. Koleston Perfect allows individual and always different color solutions. Multiple shades with a possibility of unlimited use from the creative point of view. Koleston Perfect convinces with a unique tonal spectrum and ensures a bright and brilliant colour for longer.",
+    "keyIngredients": [
+      "ME+ Colour Molecule",
+      "Lipid Care Complex (25%)",
+      "Vibrant Micro-Pigments"
+    ],
+    "howToUse": "Mix 1:1 with recommended Welloxon Perfect developer in a non-metallic bowl; apply evenly from roots to ends, process 30–40 minutes, then rinse thoroughly.",
+    "variants": [
+      {
+        "label": "60 g",
+        "price": 400,
+        "mrp": null,
+        "swatchHex": "#5B4332"
+      }
+    ]
+  },
+  {
+    "id": "bf-1474",
+    "slug": "wella-professionals-koleston-perfect-deep-browns-5-77-light-brown-brown-intensive-hair-color-60g",
+    "category": "hair",
+    "subCategory": "Colour & Beard",
+    "brand": "Wella Professionals",
+    "name": "Koleston Perfect Deep Browns — 5/77 Light Brown Brown Intensive Hair Color (60 g)",
+    "subtitle": "60 g · ME+ Colour Molecule & Lipid Care Complex (25%)",
+    "price": 420,
+    "mrp": null,
+    "tag": "Salon Pro",
+    "rating": 4.7,
+    "reviewCount": 108,
+    "inStock": true,
+    "visualForm": "lotion",
+    "surfaceTone": "#F5F2F0",
+    "accentTone": "#7B2D3E",
+    "imageUrl": "https://media.beautiful.in/media/catalog/product/cache/7c9a3bac3226bb16a4e00479967ed6c2/8/0/8005610311586-1.png",
+    "galleryImages": [
+      "https://media.beautiful.in/media/catalog/product/cache/7c9a3bac3226bb16a4e00479967ed6c2/8/0/8005610311586-1.png",
+      "https://media.beautiful.in/media/catalog/product/cache/7c9a3bac3226bb16a4e00479967ed6c2/8/0/8005610311586-2.png"
+    ],
+    "description": "Wella Professionals Koleston Perfect Permanent Creme Hair Color gives your clients the truly perfect, most intense and most vibrant color results created from the highest quality ingredients. A unique palette of rich blonde, natural brown, red, and special mix shades give up to 100% gray coverage with root to tip evenness.",
+    "keyIngredients": [
+      "ME+ Colour Molecule",
+      "Lipid Care Complex (25%)",
+      "Vibrant Micro-Pigments"
+    ],
+    "howToUse": "Mix 1:1 with recommended Welloxon Perfect developer in a non-metallic bowl; apply evenly from roots to ends, process 30–40 minutes, then rinse thoroughly.",
+    "variants": [
+      {
+        "label": "60 g",
+        "price": 420,
+        "mrp": null,
+        "swatchHex": "#4E372A"
+      }
+    ]
+  },
+  {
+    "id": "bf-1475",
+    "slug": "wella-professionals-koleston-perfect-deep-browns-9-73-very-light-blonde-brown-gold-hair-color-60g",
+    "category": "hair",
+    "subCategory": "Colour & Beard",
+    "brand": "Wella Professionals",
+    "name": "Koleston Perfect Deep Browns — 9/73 Very Light Blonde Brown Gold Hair Color (60 g)",
+    "subtitle": "60 g · ME+ Colour Molecule & Lipid Care Complex (25%)",
+    "price": 380,
+    "mrp": 400,
+    "tag": "Salon Pro",
+    "rating": 4.8,
+    "reviewCount": 125,
+    "inStock": true,
+    "visualForm": "lotion",
+    "surfaceTone": "#F5F2F0",
+    "accentTone": "#7B2D3E",
+    "imageUrl": "https://media.beautiful.in/media/catalog/product/cache/7c9a3bac3226bb16a4e00479967ed6c2/8/0/8005610312101-1.png",
+    "description": "Koleston Perfect allows individual and always different color solutions. Multiple shades with a possibility of unlimited use from the creative point of view. Koleston Perfect convinces with a unique tonal spectrum and ensures a bright and brilliant colour for longer. Its shades are able to satisfy the most different colour requests.",
+    "keyIngredients": [
+      "ME+ Colour Molecule",
+      "Lipid Care Complex (25%)",
+      "Vibrant Micro-Pigments"
+    ],
+    "howToUse": "Mix 1:1 with recommended Welloxon Perfect developer in a non-metallic bowl; apply evenly from roots to ends, process 30–40 minutes, then rinse thoroughly.",
+    "variants": [
+      {
+        "label": "60 g",
+        "price": 380,
+        "mrp": 400,
+        "swatchHex": "#9E8568"
+      }
+    ]
+  },
+  {
+    "id": "bf-1476",
+    "slug": "wella-professionals-eimi-mistify-me-strong-hair-spray-300-ml",
+    "category": "hair",
+    "subCategory": "Styling",
+    "brand": "Wella Professionals",
+    "name": "EIMI Mistify Me Strong Hair Spray (300 ml)",
+    "subtitle": "300 ml · Flexible Styling Polymers & Panthenol Conditioning Mist",
+    "price": 665,
+    "mrp": 700,
+    "tag": "Salon Pro",
+    "rating": 4.5,
+    "reviewCount": 142,
+    "inStock": true,
+    "visualForm": "serum",
+    "surfaceTone": "#F4F4F6",
+    "accentTone": "#3B3F4A",
+    "imageUrl": "https://media.beautiful.in/media/catalog/product/cache/7c9a3bac3226bb16a4e00479967ed6c2/8/0/8005610640112-main.jpg",
+    "galleryImages": [
+      "https://media.beautiful.in/media/catalog/product/cache/7c9a3bac3226bb16a4e00479967ed6c2/8/0/8005610640112-main.jpg",
+      "https://media.beautiful.in/media/catalog/product/cache/7c9a3bac3226bb16a4e00479967ed6c2/8/0/8005610640112-2.jpg",
+      "https://media.beautiful.in/media/catalog/product/cache/7c9a3bac3226bb16a4e00479967ed6c2/8/0/8005610640112-3.jpg",
+      "https://media.beautiful.in/media/catalog/product/cache/7c9a3bac3226bb16a4e00479967ed6c2/8/0/8005610640112-4.jpg",
+      "https://media.beautiful.in/media/catalog/product/cache/7c9a3bac3226bb16a4e00479967ed6c2/8/0/8005610640112-5.jpg",
+      "https://media.beautiful.in/media/catalog/product/cache/7c9a3bac3226bb16a4e00479967ed6c2/8/0/8005610640112-6.jpg"
+    ],
+    "description": "Say goodbye to dull, unruly, and unmanageable hair with the Wella Professionals Eimi Mistify Me Strong Hair Spray (300ml). With its extra-fine diffusion, this lightweight hair spray offers even application without leaving any residue build-up behind. Also, the Wella Professional hair spray provides a firm hold to the hair and lasts up to 24 hours. Key Features & Benefits:.",
+    "keyIngredients": [
+      "Flexible Styling Polymers",
+      "Panthenol Conditioning Mist",
+      "Thermal & Humidity Shield"
+    ],
+    "howToUse": "Dispense or mist lightly through damp or dry hair prior to blow-drying or styling to control frizz, lock hold, and boost glossy shine.",
+    "variants": [
+      {
+        "label": "300 ml",
+        "price": 665,
+        "mrp": 700
+      }
+    ]
+  },
+  {
+    "id": "bf-1477",
+    "slug": "wella-professionals-elements-calming-shampoo-1000-ml",
+    "category": "hair",
+    "subCategory": "Shampoo & Bond Care",
+    "brand": "Wella Professionals",
+    "name": "Elements Calming Shampoo (1000 ml)",
+    "subtitle": "1000 ml · Aloe Vera & Olive Essence",
+    "price": 2174,
+    "mrp": 2300,
+    "tag": "Salon Pro",
+    "rating": 4.6,
+    "reviewCount": 159,
+    "inStock": true,
+    "visualForm": "shampoo",
+    "surfaceTone": "#EFF6F0",
+    "accentTone": "#2E6E49",
+    "imageUrl": "https://media.beautiful.in/media/catalog/product/cache/7c9a3bac3226bb16a4e00479967ed6c2/4/0/4064666036144-1.jpg",
+    "galleryImages": [
+      "https://media.beautiful.in/media/catalog/product/cache/7c9a3bac3226bb16a4e00479967ed6c2/4/0/4064666036144-1.jpg",
+      "https://media.beautiful.in/media/catalog/product/cache/7c9a3bac3226bb16a4e00479967ed6c2/4/0/4064666036144-2.jpg",
+      "https://media.beautiful.in/media/catalog/product/cache/7c9a3bac3226bb16a4e00479967ed6c2/4/0/4064666036144-3.jpg",
+      "https://media.beautiful.in/media/catalog/product/cache/7c9a3bac3226bb16a4e00479967ed6c2/4/0/4064666036144-4.jpg"
+    ],
+    "description": "Gently cleanses hair and scalp. Thanks to carefully selected ingredients such as vegetable glycerin and natural surfactants, the shampoo restores balance to an irritated scalp. In addition, the shampoo moisturises hair without weighing it down. Gentle cleansing. Restores balance. Moisturises. Does not weigh hair down. Recommended for daily use.",
+    "keyIngredients": [
+      "Aloe Vera",
+      "Olive Essence",
+      "Pro-Vitamin B5 (Sulfate-Free)"
+    ],
+    "howToUse": "Apply onto wet scalp and hair, massage gently into a rich lather, then rinse thoroughly with lukewarm water.",
+    "variants": [
+      {
+        "label": "1000 ml",
+        "price": 2174,
+        "mrp": 2300
+      }
+    ]
+  },
+  {
+    "id": "bf-1478",
+    "slug": "wella-professionals-sp-luxe-oil-30ml",
+    "category": "hair",
+    "subCategory": "Styling",
+    "brand": "Wella Professionals",
+    "name": "SP Luxe Oil (30 ml)",
+    "subtitle": "30 ml · Argan Oil & Jojoba & Almond Oil",
+    "price": 1155,
+    "mrp": 1300,
+    "tag": "Salon Pro",
+    "rating": 4.7,
+    "reviewCount": 176,
+    "inStock": true,
+    "visualForm": "serum",
+    "surfaceTone": "#FBF6EC",
+    "accentTone": "#B07D2B",
+    "imageUrl": "https://media.beautiful.in/media/catalog/product/cache/7c9a3bac3226bb16a4e00479967ed6c2/w/e/wella-sp-luxeoil-30ml-1330-479-0030_1.jpg",
+    "description": "Wella SP LUXE OIL RECONSTRUCTIVE ELIXIR FOR KERATIN PROTECTION (30ML) Enhance the beauty of your mane with the new SP Luxe Oil Reconstructive Elixir,. that is formulated using the latest technology with a unique blend of oils of Almond, Argan and Jojoba that nourishes and smoothens your hair.",
+    "keyIngredients": [
+      "Argan Oil",
+      "Jojoba & Almond Oil",
+      "Liquid Keratin Complex"
+    ],
+    "howToUse": "Dispense or mist lightly through damp or dry hair prior to blow-drying or styling to control frizz, lock hold, and boost glossy shine.",
+    "variants": [
+      {
+        "label": "30 ml",
+        "price": 1155,
+        "mrp": 1300
+      }
+    ]
+  },
+  {
+    "id": "bf-1479",
+    "slug": "wella-professionals-color-motion-color-protection-shampoo-1000-ml",
+    "category": "hair",
+    "subCategory": "Shampoo & Bond Care",
+    "brand": "Wella Professionals",
+    "name": "ColorMotion+ Color Protection Shampoo (1000 ml)",
+    "subtitle": "1000 ml · Wellaplex Bonding Agent & Antioxidant Shield",
+    "price": 2174,
+    "mrp": 2300,
+    "tag": "Salon Pro",
+    "rating": 4.8,
+    "reviewCount": 53,
+    "inStock": true,
+    "visualForm": "shampoo",
+    "surfaceTone": "#FAF0F4",
+    "accentTone": "#9D294D",
+    "imageUrl": "https://media.beautiful.in/media/catalog/product/cache/7c9a3bac3226bb16a4e00479967ed6c2/4/0/4064666318165-main.jpg",
+    "description": "Unlock the key to vibrant hair with Wella Professionals Color Motion Color Protection Shampoo. The effective hair treatment offers up to 8 weeks of colour protection, improving the quality of dyed hair in 3 different areas: preserving colour, promoting shine and strengthening strands.",
+    "keyIngredients": [
+      "Wellaplex Bonding Agent",
+      "Antioxidant Shield",
+      "Histidine"
+    ],
+    "howToUse": "Apply onto wet scalp and hair, massage gently into a rich lather, then rinse thoroughly with lukewarm water.",
+    "variants": [
+      {
+        "label": "1000 ml",
+        "price": 2174,
+        "mrp": 2300
+      }
+    ]
+  },
+  {
+    "id": "bf-1480",
+    "slug": "wella-professionals-colormotion-structure-mask-500ml",
+    "category": "hair",
+    "subCategory": "Masks & Treatments",
+    "brand": "Wella Professionals",
+    "name": "ColorMotion+ Structure+ Mask (500 ml)",
+    "subtitle": "500 ml · Wellaplex Bonding Agent & Antioxidant Shield",
+    "price": 1800,
+    "mrp": null,
+    "tag": "Salon Pro",
+    "rating": 4.5,
+    "reviewCount": 70,
+    "inStock": true,
+    "visualForm": "jar",
+    "surfaceTone": "#FAF0F4",
+    "accentTone": "#9D294D",
+    "imageUrl": "https://media.beautiful.in/media/catalog/product/cache/7c9a3bac3226bb16a4e00479967ed6c2/4/0/4064666040912-1.png",
+    "galleryImages": [
+      "https://media.beautiful.in/media/catalog/product/cache/7c9a3bac3226bb16a4e00479967ed6c2/4/0/4064666040912-1.png",
+      "https://media.beautiful.in/media/catalog/product/cache/7c9a3bac3226bb16a4e00479967ed6c2/4/0/4064666040912-2.png",
+      "https://media.beautiful.in/media/catalog/product/cache/7c9a3bac3226bb16a4e00479967ed6c2/4/0/4064666040912-3.png",
+      "https://media.beautiful.in/media/catalog/product/cache/7c9a3bac3226bb16a4e00479967ed6c2/4/0/4064666040912-4.png",
+      "https://media.beautiful.in/media/catalog/product/cache/7c9a3bac3226bb16a4e00479967ed6c2/4/0/4064666040912-5.png"
+    ],
+    "description": "Wella Professionals ColorMotion+ Structure+ Mask is an intensive restructuring mask for colored hair that provides strengthened hair structure, shine and lasting manageability. This mask is made with bond structuring agent from WellaPlex. It helps to reconstruct inner hair bonds and makes the hair stronger.",
+    "keyIngredients": [
+      "Wellaplex Bonding Agent",
+      "Antioxidant Shield",
+      "Histidine"
+    ],
+    "howToUse": "Smooth onto clean, towel-dried hair from mid-lengths to ends, leave on for 5 minutes to deeply condition, then rinse thoroughly.",
+    "variants": [
+      {
+        "label": "500 ml",
+        "price": 1800,
+        "mrp": null
+      }
+    ]
+  },
+  {
+    "id": "bf-1481",
+    "slug": "wella-professionals-eimi-sugar-lift-spray-for-voluminous-texture-150ml",
+    "category": "hair",
+    "subCategory": "Styling",
+    "brand": "Wella Professionals",
+    "name": "EIMI Sugar Lift Spray For Voluminous Texture (150 ml)",
+    "subtitle": "150 ml · Flexible Styling Polymers & Panthenol Conditioning Mist",
+    "price": 630,
+    "mrp": 700,
+    "tag": "Salon Pro",
+    "rating": 4.6,
+    "reviewCount": 87,
+    "inStock": true,
+    "visualForm": "serum",
+    "surfaceTone": "#F4F4F6",
+    "accentTone": "#3B3F4A",
+    "imageUrl": "https://media.beautiful.in/media/catalog/product/cache/7c9a3bac3226bb16a4e00479967ed6c2/8/0/8005610587776-1.jpg",
+    "galleryImages": [
+      "https://media.beautiful.in/media/catalog/product/cache/7c9a3bac3226bb16a4e00479967ed6c2/8/0/8005610587776-1.jpg",
+      "https://media.beautiful.in/media/catalog/product/cache/7c9a3bac3226bb16a4e00479967ed6c2/8/0/8005610587776-2.jpg",
+      "https://media.beautiful.in/media/catalog/product/cache/7c9a3bac3226bb16a4e00479967ed6c2/8/0/8005610587776-3.jpg",
+      "https://media.beautiful.in/media/catalog/product/cache/7c9a3bac3226bb16a4e00479967ed6c2/8/0/8005610587776-4.jpg"
+    ],
+    "description": "Create voluminous hair texture with Wella Professionals EIMI Sugar Spray For Voluminous Texture. Formulated with natural sugar combined with styling polymers, this professional flexible hair spray provides lift and a touchable, grippy feeling to the hair. Wella rich hair spray enhances curls, leaving hair with a beautiful shine.",
+    "keyIngredients": [
+      "Flexible Styling Polymers",
+      "Panthenol Conditioning Mist",
+      "Thermal & Humidity Shield"
+    ],
+    "howToUse": "Dispense or mist lightly through damp or dry hair prior to blow-drying or styling to control frizz, lock hold, and boost glossy shine.",
+    "variants": [
+      {
+        "label": "150 ml",
+        "price": 630,
+        "mrp": 700
+      }
+    ]
+  },
+  {
+    "id": "bf-1482",
+    "slug": "wella-blondorplex-powder-lightener-9-400g",
+    "category": "hair",
+    "subCategory": "Colour & Beard",
+    "brand": "Wella Professionals",
+    "name": "BlondorPlex Powder Lightener 9 (400 g)",
+    "subtitle": "400 g · Tri-Lightening Complex & Anti-Yellow Molecules",
+    "price": 1607,
+    "mrp": 1700,
+    "tag": "Salon Pro",
+    "rating": 4.7,
+    "reviewCount": 104,
+    "inStock": true,
+    "visualForm": "jar",
+    "surfaceTone": "#FBF6EC",
+    "accentTone": "#B07D2B",
+    "imageUrl": "https://media.beautiful.in/media/catalog/product/cache/7c9a3bac3226bb16a4e00479967ed6c2/4/0/4064666578873-1.png",
+    "description": "Wella introduces their first lightening powder with Bond Builder Technology. New revolutionary BlondorPlex, with easy preparation and up to 97% less breakage* with the same lifting performance. Up to 9 levels of lift & suitable for all lightening techniques. It provides you with superior lightening performance without sacrificing hair health and integrity.",
+    "keyIngredients": [
+      "Tri-Lightening Complex",
+      "Anti-Yellow Molecules",
+      "Bond Builder Technology"
+    ],
+    "howToUse": "Mix in a non-metallic bowl with Welloxon Perfect developer per salon lift instructions, apply evenly, monitor processing, and rinse thoroughly.",
+    "variants": [
+      {
+        "label": "400 g",
+        "price": 1607,
+        "mrp": 1700
+      }
+    ]
+  }
+];
+
+export const PRODUCTS: Product[] = [...CORE_PRODUCTS, ...ALAN_TRUMAN_PRODUCTS, ...LOREAL_PRO_PRODUCTS, ...WELLA_PRO_PRODUCTS];
 
 export const STORES: StoreLocation[] = [
   {

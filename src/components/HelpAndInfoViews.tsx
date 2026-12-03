@@ -7,6 +7,7 @@ import {
   ChevronDown,
   Clock,
   FileDown,
+  Lock,
   Mail,
   MapPin,
   PackageSearch,
@@ -91,6 +92,10 @@ export const WishlistView: React.FC<WishlistViewProps> = ({
 
 interface TrackOrderViewProps {
   orders: OrderRecord[];
+  authReady?: boolean;
+  isAuthenticated?: boolean;
+  authUserUid?: string | null;
+  onRequireLogin?: () => void;
   initialOrderNumber?: string;
   onAdvanceOrderStatus?: (
     order: OrderRecord,
@@ -102,6 +107,10 @@ interface TrackOrderViewProps {
 
 export const TrackOrderView: React.FC<TrackOrderViewProps> = ({
   orders,
+  authReady = true,
+  isAuthenticated = true,
+  authUserUid = null,
+  onRequireLogin,
   initialOrderNumber = '',
   onAdvanceOrderStatus,
   onTriggerStatusEmail,
@@ -113,14 +122,50 @@ export const TrackOrderView: React.FC<TrackOrderViewProps> = ({
   const [emailBanner, setEmailBanner] = useState<string | null>(null);
 
   useEffect(() => {
-    if (initialOrderNumber) {
-      setQuery(initialOrderNumber);
-      setSearched(initialOrderNumber);
-      setEmailBanner(null);
-    }
-  }, [initialOrderNumber]);
+    setQuery(initialOrderNumber);
+    setSearched(initialOrderNumber);
+    setEmailBanner(null);
+  }, [initialOrderNumber, authUserUid, isAuthenticated]);
 
-  const found = searched ? lookupOrder(orders, searched) : null;
+  if (!authReady) {
+    return (
+      <section className="py-10 space-y-6 max-w-4xl">
+        <div className="rounded-2xl border border-[#EFE3E3] bg-white p-8 text-center text-sm text-[#755A60]">
+          Checking your customer session...
+        </div>
+      </section>
+    );
+  }
+
+  if (!isAuthenticated) {
+    return (
+      <section className="py-10 space-y-6 max-w-xl mx-auto">
+        <div className="rounded-2xl border border-[#EFE3E3] bg-white p-8 text-center space-y-4">
+          <Lock className="h-8 w-8 text-[#B91C1C] mx-auto" aria-hidden="true" />
+          <p className="text-xs font-semibold uppercase tracking-wider text-[#B91C1C]">
+            Private Order Tracking
+          </p>
+          <h1 className="font-display text-2xl sm:text-3xl font-medium text-[#241115]">
+            Sign in to view your orders
+          </h1>
+          <p className="text-sm text-[#755A60]">
+            For customer privacy, order details and delivery tracking are shown only for your own signed-in account.
+          </p>
+          {onRequireLogin && (
+            <button
+              type="button"
+              onClick={onRequireLogin}
+              className="rounded-lg bg-[#B91C1C] px-6 py-3 text-sm font-semibold text-white hover:bg-[#991B1B]"
+            >
+              Sign In to View My Orders
+            </button>
+          )}
+        </div>
+      </section>
+    );
+  }
+
+  const found = searched ? lookupOrder(orders, searched, authUserUid ?? undefined) : null;
   const recentOrders = orders.slice(0, 4);
 
   const handleSubmit = (e: React.FormEvent) => {
@@ -236,8 +281,7 @@ export const TrackOrderView: React.FC<TrackOrderViewProps> = ({
 
       {searched && !found && (
         <div className="rounded-xl border border-[#F5C2C7] bg-[#FDF2F2] p-4 text-sm text-[#842029]">
-          No order found for <strong className="font-mono-num">{searched}</strong>. Double-check
-          the code or try <strong className="font-mono-num">LK-204518</strong>.
+          No order found in your account for <strong className="font-mono-num">{searched}</strong>. Only orders placed under your signed-in account appear here.
         </div>
       )}
 

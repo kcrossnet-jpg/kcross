@@ -139,7 +139,8 @@ service cloud.firestore {
     }
 
     match /users/{userId} {
-      allow get: if isValidId(userId) && isOwner(userId);
+      allow get: if isValidId(userId) && isOwner(userId) &&
+        (resource == null || existing().uid == request.auth.uid);
       allow list: if false;
       allow create: if isValidId(userId) && isOwner(userId) &&
         isValidCustomerAccount(incoming(), userId) &&
@@ -154,7 +155,8 @@ service cloud.firestore {
       allow delete: if false;
 
       match /private/{docId} {
-        allow get: if isValidId(userId) && isValidId(docId) && docId == 'profile' && isOwner(userId);
+        allow get: if isValidId(userId) && isValidId(docId) && docId == 'profile' &&
+          isOwner(userId) && (resource == null || existing().uid == request.auth.uid);
         allow list: if false;
         allow create: if isValidId(userId) && isValidId(docId) && docId == 'profile' &&
           isOwner(userId) &&
@@ -172,7 +174,8 @@ service cloud.firestore {
       }
 
       match /orders/{orderId} {
-        allow get: if isValidId(userId) && isValidId(orderId) && isOwner(userId);
+        allow get: if isValidId(userId) && isValidId(orderId) && isOwner(userId) &&
+          (resource == null || existing().uid == request.auth.uid);
         allow list: if isOwner(userId) && resource.data.uid == request.auth.uid;
         allow create: if isValidId(userId) && isValidId(orderId) &&
           isOwner(userId) &&
@@ -185,7 +188,8 @@ service cloud.firestore {
       }
 
       match /bookings/{bookingId} {
-        allow get: if isValidId(userId) && isValidId(bookingId) && isOwner(userId);
+        allow get: if isValidId(userId) && isValidId(bookingId) && isOwner(userId) &&
+          (resource == null || existing().uid == request.auth.uid);
         allow list: if isOwner(userId) && resource.data.uid == request.auth.uid;
         allow create: if isValidId(userId) && isValidId(bookingId) &&
           isOwner(userId) &&

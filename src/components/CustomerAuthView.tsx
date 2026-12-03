@@ -152,6 +152,11 @@ export const CustomerAuthView: React.FC<CustomerAuthViewProps> = ({
   }, [resendCooldown]);
 
   useEffect(() => {
+    setFormErrors({});
+    setSaveMessage(null);
+  }, [authUser?.uid]);
+
+  useEffect(() => {
     if (profile) {
       setDisplayName(profile.displayName || authUser?.displayName || '');
       setProfileEmail(profile.email || authUser?.email || '');
@@ -165,6 +170,16 @@ export const CustomerAuthView: React.FC<CustomerAuthViewProps> = ({
       );
       setProfileEmail(authUser.email || '');
       setProfilePhone(authUser.phoneNumber || '');
+      setDefaultAddress('');
+      setDefaultCity('');
+      setDefaultPinCode('');
+    } else {
+      setDisplayName('');
+      setProfileEmail('');
+      setProfilePhone('');
+      setDefaultAddress('');
+      setDefaultCity('');
+      setDefaultPinCode('');
     }
   }, [profile, authUser]);
 

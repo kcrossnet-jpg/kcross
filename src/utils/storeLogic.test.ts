@@ -398,7 +398,7 @@ test('every brand on Brands page and every product brand has a registered logo s
   const { BRANDS, PRODUCTS } = await import('../data/catalog');
   const { BRAND_LOGO_REGISTRY, getBrandLogoMeta } = await import('./brandLogos');
 
-  assert.equal(BRANDS.length, 92);
+  assert.equal(BRANDS.length, 93);
   for (const brand of BRANDS) {
     assert.ok(
       BRAND_LOGO_REGISTRY[brand.id],
@@ -438,7 +438,6 @@ test('all 15 + 50 imported fragrance products from CSV exist in Fragrance depart
   ];
 
   const batch2Handles = [
-    'paco-rabanne-ultraviolet-man-edt-100ml',
     'paco-rabanne-invictus-aqua-edt-for-men-100ml',
     'xs-pour-homme-edt',
     'burberry-for-men-eau-de-toilette-100ml',
@@ -467,26 +466,17 @@ test('all 15 + 50 imported fragrance products from CSV exist in Fragrance depart
     'bvlgari-blv-pour-homme-edt-for-men-100ml',
     'bvlgari-aqva-pour-homme-atlantiqve-edt-for-men-100ml',
     'armaf-club-de-nuit-milestone-eau-de-parfum-for-women-105ml',
-    'armaf-legasi-eau-de-parfum-for-women-100ml',
-    'armaf-legasi-eau-de-parfum-for-men-100ml',
-    'armaf-the-warrior-eau-de-toilette-for-men-100ml',
-    'armaf-tag-him-pour-homme-eau-de-toilette-for-men-100ml',
     'the-pride-of-armaf-pour-homme-edp-for-men-100ml',
     'the-pride-of-armaf-pour-femme-edp-for-women-100ml',
     'armaf-shades-blue-eau-de-toilette-100ml',
     'armaf-voyage-eau-de-parfum-for-men-100ml',
     'armaf-voyage-bleu-eau-de-parfum-for-men-100ml',
-    'armaf-radical-eau-de-parfum-for-women-100ml',
-    'armaf-odyssey-homme-black-eau-de-parfum-for-men-100ml',
     'armaf-hunter-eau-de-parfum-for-men-100ml',
-    'armaf-high-street-eau-de-parfum-for-women-100ml',
     'armaf-vanity-femme-essence-eau-de-parfum-for-women-100ml',
-    'armaf-derby-club-house-blue-eau-de-toilette-100ml',
     'armaf-club-de-nuit-intense-eau-de-toilette-for-men-105ml',
     'armaf-club-de-nuit-intense-eau-de-parfum-for-women-105ml',
     'armaf-niche-bucephalus-x-eau-de-parfum-for-men-100ml',
     'armaf-niche-bucephalus-ix-eau-de-parfum-for-men-100ml',
-    'armaf-niche-bucephalus-xi-eau-de-parfum-for-men-100ml',
   ];
 
   const allowedSubCategories = new Set([
@@ -497,8 +487,8 @@ test('all 15 + 50 imported fragrance products from CSV exist in Fragrance depart
     'Gift Sets',
   ]);
   const fragranceProducts = filterProducts(PRODUCTS, { category: 'fragrance' });
-  assert.equal(PRODUCTS.length, 1141);
-  assert.equal(fragranceProducts.length, 697);
+  assert.equal(PRODUCTS.length, 1433);
+  assert.equal(fragranceProducts.length, 684);
 
   for (const handle of [...batch1Handles, ...batch2Handles]) {
     const product = PRODUCTS.find((p) => p.slug === handle);
@@ -1481,10 +1471,10 @@ test('all 98 luxury fragrance & home scent products from Diptyque CSV import cle
     Amouage: 21,
     Aramis: 6,
     Casamorati: 2,
-    Creed: 4, // 1 existing Aventus + 3 CSV products
+    Creed: 3, // 3 CSV products (Aventus Millésime removed)
     Dior: 10,
     Diptyque: 25,
-    'Estee Lauder': 11,
+    'Estee Lauder': 10,
     'Mont Blanc': 19, // 2 Diptyque CSV + 17 retained Issey Miyake CSV
     'Serge Lutens': 6,
   };
@@ -1527,7 +1517,7 @@ test('all 98 luxury fragrance & home scent products from Diptyque CSV import cle
     combinedTotal += matches.length;
   }
 
-  assert.equal(combinedTotal, 116); // 98 Diptyque CSV + 1 Creed Aventus + 17 retained Mont Blanc CSV
+  assert.equal(combinedTotal, 114); // 97 retained Diptyque CSV (bf-724 removed) + 17 retained Mont Blanc CSV
 
   const homeFragranceItems = filterProducts(PRODUCTS, {
     category: 'fragrance',
@@ -1576,7 +1566,7 @@ test('all 103 retained fragrance products from Issey Miyake CSV import cleanly i
     'Issey Miyake': 38,
     'Mont Blanc': 19, // 2 existing + 17 retained CSV
     Moschino: 5,
-    'Paco Rabanne': 27, // 2 existing + 25 retained CSV (bf-43 imageless duplicate removed)
+    'Paco Rabanne': 26, // 1 existing + 25 retained CSV (bf-41 removed, bf-43 imageless duplicate removed)
     Prada: 9, // 2 existing + 7 CSV
     Valentino: 8,
     'Viktor & Rolf': 2,
@@ -1623,7 +1613,7 @@ test('all 103 retained fragrance products from Issey Miyake CSV import cleanly i
     combinedTotal += matches.length;
   }
 
-  assert.equal(combinedTotal, 109); // 103 retained CSV items + 6 pre-existing (2 Prada, 2 Mont Blanc, 2 Paco Rabanne)
+  assert.equal(combinedTotal, 108); // 103 retained CSV items + 5 pre-existing (2 Prada, 2 Mont Blanc, 1 Paco Rabanne)
 
   for (const removedSlug of [
     'cheap-chic-light-clouds-1-5ml-vial',
@@ -1677,7 +1667,7 @@ test('all 81 luxury fragrance products from Giorgio Armani CSV import cleanly in
     const numId = Number(p.id.replace('bf-', ''));
     return numId >= 891 && numId <= 971;
   });
-  assert.equal(csvImported.length, 81);
+  assert.equal(csvImported.length, 80); // bf-965 Polo Red Rush Vial removed
   assert.ok(csvImported.every((p) => p.category === 'fragrance'));
 
   const expectedBrandTotals: Record<string, number> = {
@@ -1685,7 +1675,7 @@ test('all 81 luxury fragrance products from Giorgio Armani CSV import cleanly in
     Iceberg: 1,
     'John Varvatos': 8, // 3 pre-existing + 5 CSV (duplicate bf-30 removed)
     'Kenneth Cole': 5,
-    'Ralph Lauren': 27,
+    'Ralph Lauren': 26,
   };
 
   let combinedTotal = 0;
@@ -1733,7 +1723,7 @@ test('all 81 luxury fragrance products from Giorgio Armani CSV import cleanly in
     combinedTotal += matches.length;
   }
 
-  assert.equal(combinedTotal, 84); // 81 CSV items + 3 pre-existing John Varvatos (bf-15 & bf-30 deduplicated)
+  assert.equal(combinedTotal, 83); // 80 retained CSV items + 3 pre-existing John Varvatos (bf-15 & bf-30 deduplicated)
 
   // Unique slugs and IDs across the entire catalog
   const slugSet = new Set(PRODUCTS.map((p) => p.slug));
@@ -2037,7 +2027,7 @@ test('Ikonic Me Ultralight 2000 Hair Dryer imports cleanly into Appliances and a
   );
 
   const appliancesProducts = filterProducts(PRODUCTS, { category: 'appliances' });
-  assert.equal(appliancesProducts.length, 3);
+  assert.equal(appliancesProducts.length, 83);
 
   const dryer = PRODUCTS.find(
     (p) => p.slug === 'ikonic-me-ultralight-2000-hair-dryer-orange'
@@ -2051,3 +2041,407 @@ test('Ikonic Me Ultralight 2000 Hair Dryer imports cleanly into Appliances and a
   assert.ok(dryer.imageUrl?.startsWith('https://media.beautiful.in/'));
   assert.ok((dryer.galleryImages?.length ?? 0) >= 5);
 });
+
+test('all 45 Ikonic Professional appliances import cleanly into Appliances and auto-select Appliances department', async () => {
+  const { BRANDS } = await import('../data/catalog');
+  const { BRAND_LOGO_REGISTRY } = await import('./brandLogos');
+  const { resolveBrandAutoDepartment } = await import('./storeLogic');
+
+  const brandRecord = BRANDS.find((b) => b.name === 'Ikonic Professional');
+  assert.ok(brandRecord, 'Missing BRANDS record for Ikonic Professional');
+  assert.ok(BRAND_LOGO_REGISTRY[brandRecord.id], 'Missing logo registry entry for ikonic-professional');
+  assert.equal(
+    resolveBrandAutoDepartment(PRODUCTS, 'Ikonic Professional'),
+    'appliances',
+    'Ikonic Professional must auto-select Appliances department'
+  );
+
+  const matches = filterProducts(PRODUCTS, { category: 'all', brand: 'Ikonic Professional' });
+  assert.equal(matches.length, 45);
+  assert.ok(matches.every((p) => p.category === 'appliances'), 'All Ikonic Professional products must belong to Appliances');
+  assert.ok(matches.every((p) => Boolean(p.imageUrl?.startsWith('https://media.beautiful.in/'))));
+  assert.ok(
+    matches.every(
+      (p) => !/View\s+All\s+Ikonic|products\s+at\s+Beautiful|\[Warranty|<[^>]+>|&amp;/i.test(p.description)
+    ),
+    'Ikonic Professional descriptions must be clean and free of storefront boilerplate'
+  );
+  assert.ok(matches.every((p) => p.mrp === null || p.mrp >= p.price), 'MRP must not be below price');
+  assert.ok(matches.every((p) => p.keyIngredients.length >= 3), 'Every appliance must list key specs');
+
+  const sampleChecks: Array<[string, string]> = [
+    ['ikonic-professional-hair-straightener-glam-black', 'Hair Styling Tools'],
+    ['ikonic-professional-hair-dryer-blaze-black', 'Hair Styling Tools'],
+    ['ikonic-professional-crimper-s9-hair-styler-black-crew', 'Hair Styling Tools'],
+    ['ikonic-professional-curling-tong-ct-19-black', 'Hair Styling Tools'],
+    ['ikonic-pro-2800-hair-dryer-black', 'Hair Styling Tools'],
+    ['ikonic-pro-cut-hair-clipper-black-silver', 'Grooming & Trimmers'],
+    ['ikonic-professional-beard-and-body-trimmer-grey-black', 'Grooming & Trimmers'],
+  ];
+
+  for (const [slug, expectedSubCategory] of sampleChecks) {
+    const product = PRODUCTS.find((p) => p.slug === slug && p.category === 'appliances');
+    assert.ok(product, `Missing Ikonic Professional product: ${slug}`);
+    assert.equal(product.subCategory, expectedSubCategory, `Unexpected subCategory on ${slug}`);
+  }
+});
+
+test('all 13 explicitly requested fragrance products are removed while remaining brand items stay intact', async () => {
+  const { BRANDS } = await import('../data/catalog');
+
+  const removedNames = [
+    'Aventus Millésime Eau de Parfum',
+    'Paco Rabanne Ultraviolet Man EDT',
+    'Armaf Legasi Eau De Parfum For Women',
+    'Armaf Legasi Eau De Parfum For Men',
+    'Armaf The Warrior Eau De Toilette For Men',
+    'Armaf Tag Him Pour Homme EDT for Men',
+    'Armaf Radical Eau De Parfum For Women',
+    'Armaf Odyssey Homme Black EDP For Men',
+    'Armaf High Street Eau De Parfum for Women',
+    'Armaf Derby Club House Blue Eau De Toilette',
+    'Armaf Niche Bucephalus-XI EDP for Men',
+    'Pleasures Summer Bouquet EDP (Vintage) (100 ml)',
+    'Polo Red Rush EDT Vial 1.2 ml',
+  ];
+
+  const removedSlugs = [
+    'creed-aventus-millesime-edp',
+    'paco-rabanne-ultraviolet-man-edt-100ml',
+    'armaf-legasi-eau-de-parfum-for-women-100ml',
+    'armaf-legasi-eau-de-parfum-for-men-100ml',
+    'armaf-the-warrior-eau-de-toilette-for-men-100ml',
+    'armaf-tag-him-pour-homme-eau-de-toilette-for-men-100ml',
+    'armaf-radical-eau-de-parfum-for-women-100ml',
+    'armaf-odyssey-homme-black-eau-de-parfum-for-men-100ml',
+    'armaf-high-street-eau-de-parfum-for-women-100ml',
+    'armaf-derby-club-house-blue-eau-de-toilette-100ml',
+    'armaf-niche-bucephalus-xi-eau-de-parfum-for-men-100ml',
+    'pleasures-summer-bouquet-edp-vintage',
+    'polo-red-rush-1-2ml-vial',
+  ];
+
+  for (const name of removedNames) {
+    assert.equal(
+      PRODUCTS.some((p) => p.name.toLowerCase() === name.toLowerCase()),
+      false,
+      `Removed product name still present: ${name}`
+    );
+  }
+
+  for (const slug of removedSlugs) {
+    assert.equal(
+      PRODUCTS.some((p) => p.slug === slug),
+      false,
+      `Removed product slug still present: ${slug}`
+    );
+  }
+
+  // Full-size Polo Red Rush EDT (75 ml) must stay in the catalog
+  const fullSizePoloRedRush = PRODUCTS.find((p) => p.slug === 'polo-red-rush-edt');
+  assert.ok(fullSizePoloRedRush, 'Full-size Polo Red Rush EDT (75 ml) must remain intact');
+
+  // Remaining brand counts and registered brand entries stay accurate
+  assert.equal(filterProducts(PRODUCTS, { category: 'all', brand: 'Creed' }).length, 3);
+  assert.equal(filterProducts(PRODUCTS, { category: 'all', brand: 'Paco Rabanne' }).length, 26);
+  assert.equal(filterProducts(PRODUCTS, { category: 'all', brand: 'Armaf' }).length, 12);
+  assert.equal(filterProducts(PRODUCTS, { category: 'all', brand: 'Estee Lauder' }).length, 10);
+  assert.equal(filterProducts(PRODUCTS, { category: 'all', brand: 'Ralph Lauren' }).length, 26);
+  for (const brandName of ['Creed', 'Paco Rabanne', 'Armaf', 'Estee Lauder', 'Ralph Lauren']) {
+    assert.ok(BRANDS.some((b) => b.name === brandName), `Missing BRANDS entry for ${brandName}`);
+  }
+});
+
+test('per-user order and booking isolation prevents cross-account and logged-out data leaks', async () => {
+  const {
+    getUserScopedStorageKey,
+    LEGACY_SHARED_USER_STORAGE_KEYS,
+    selectUserOnlyBookings,
+    selectUserOnlyOrders,
+  } = await import('./storeLogic');
+
+  assert.deepEqual(LEGACY_SHARED_USER_STORAGE_KEYS, ['bf_orders', 'bf_order_meta', 'bf_bookings']);
+  assert.equal(getUserScopedStorageKey('bf_orders', null), null);
+  assert.equal(getUserScopedStorageKey('bf_orders', '   '), null);
+  assert.equal(getUserScopedStorageKey('bf_orders', 'uid-alpha'), 'bf_orders::uid-alpha');
+
+  const baseOrder = SEEDED_ORDERS[0];
+  const orderUserA = {
+    ...baseOrder,
+    uid: 'user-a',
+    orderNumber: 'BF-100001',
+    placedAt: '2026-12-01T10:00:00Z',
+    customerName: 'User Alpha',
+    email: 'alpha@example.in',
+  };
+  const orderUserALocalNewer = {
+    ...baseOrder,
+    uid: 'user-a',
+    orderNumber: 'BF-100003',
+    placedAt: '2026-12-02T11:00:00Z',
+    customerName: 'User Alpha',
+    email: 'alpha@example.in',
+  };
+  const orderUserB = {
+    ...baseOrder,
+    uid: 'user-b',
+    orderNumber: 'BF-100002',
+    placedAt: '2026-12-03T12:00:00Z',
+    customerName: 'User Beta',
+    email: 'beta@example.in',
+  };
+  const legacyOrderWithoutUid = {
+    ...baseOrder,
+    uid: undefined,
+    orderNumber: 'LK-204518',
+  };
+
+  // Logged-out or unresolved auth state must never surface any orders
+  assert.deepEqual(
+    selectUserOnlyOrders({
+      authReady: false,
+      authUserUid: 'user-a',
+      cloudOrders: [orderUserA],
+      localOrders: [orderUserALocalNewer],
+    }),
+    []
+  );
+  assert.deepEqual(
+    selectUserOnlyOrders({
+      authReady: true,
+      authUserUid: null,
+      cloudOrders: [orderUserA],
+      localOrders: [orderUserB, legacyOrderWithoutUid],
+    }),
+    []
+  );
+
+  // User A sees strictly User A orders (excluding User B and legacy UID-less seeded orders), sorted newest first with overrides applied
+  const userAVisible = selectUserOnlyOrders({
+    authReady: true,
+    authUserUid: 'user-a',
+    cloudOrders: [orderUserA, orderUserB],
+    localOrders: [orderUserALocalNewer, orderUserB, legacyOrderWithoutUid],
+    orderOverrides: {
+      'BF-100001': { status: 'Delivered' },
+      'BF-100002': { status: 'Delivered' },
+    },
+  });
+  assert.equal(userAVisible.length, 2);
+  assert.deepEqual(
+    userAVisible.map((o) => o.orderNumber),
+    ['BF-100003', 'BF-100001']
+  );
+  assert.equal(userAVisible[1].status, 'Delivered');
+
+  // User B sees strictly User B orders and never User A orders
+  const userBVisible = selectUserOnlyOrders({
+    authReady: true,
+    authUserUid: 'user-b',
+    cloudOrders: [orderUserA, orderUserB],
+    localOrders: [orderUserALocalNewer, legacyOrderWithoutUid],
+  });
+  assert.equal(userBVisible.length, 1);
+  assert.equal(userBVisible[0].orderNumber, 'BF-100002');
+
+  // lookupOrder with authUserUid rejects logged-out queries, UID mismatches, and UID-less records
+  const mixedPool = [orderUserA, orderUserB, legacyOrderWithoutUid];
+  assert.equal(lookupOrder(mixedPool, 'BF-100001', null), null);
+  assert.equal(lookupOrder(mixedPool, 'BF-100001', 'user-b'), null);
+  assert.equal(lookupOrder(mixedPool, 'LK-204518', 'user-a'), null);
+  assert.equal(lookupOrder(mixedPool, 'bf-100001', 'user-a')?.customerName, 'User Alpha');
+
+  // Bookings isolation follows the same strict uid rule
+  const bookingA = {
+    id: 'APT-10001',
+    uid: 'user-a',
+    serviceId: 'srv-1',
+    serviceName: 'Skin Diagnostics',
+    storeId: 'store-bom',
+    storeName: 'Bandra Flagship',
+    date: '2026-12-10',
+    timeSlot: '11:00 AM',
+    customerName: 'User Alpha',
+    email: 'alpha@example.in',
+    phoneNumber: '+919876543210',
+    notes: '',
+    status: 'Confirmed' as const,
+    createdAt: '2026-12-01T10:00:00Z',
+  };
+  const bookingB = { ...bookingA, id: 'APT-10002', uid: 'user-b', customerName: 'User Beta' };
+  const bookingNoUid = { ...bookingA, id: 'APT-10003', uid: undefined };
+
+  assert.deepEqual(
+    selectUserOnlyBookings({
+      authReady: true,
+      authUserUid: null,
+      cloudBookings: [bookingA],
+      localBookings: [bookingB],
+    }),
+    []
+  );
+  const bookingsForB = selectUserOnlyBookings({
+    authReady: true,
+    authUserUid: 'user-b',
+    cloudBookings: [bookingA, bookingB],
+    localBookings: [bookingNoUid],
+  });
+  assert.equal(bookingsForB.length, 1);
+  assert.equal(bookingsForB[0].id, 'APT-10002');
+});
+
+test('all 37 Alan Truman appliances import cleanly into Appliances and auto-select Appliances department', async () => {
+  const { BRANDS } = await import('../data/catalog');
+  const { BRAND_LOGO_REGISTRY } = await import('./brandLogos');
+  const { resolveBrandAutoDepartment } = await import('./storeLogic');
+
+  const brandRecord = BRANDS.find((b) => b.name === 'Alan Truman');
+  assert.ok(brandRecord, 'Missing BRANDS record for Alan Truman');
+  assert.ok(BRAND_LOGO_REGISTRY[brandRecord.id], 'Missing logo registry entry for alan-truman');
+  assert.equal(
+    resolveBrandAutoDepartment(PRODUCTS, 'Alan Truman'),
+    'appliances',
+    'Alan Truman must auto-select Appliances department'
+  );
+
+  const matches = filterProducts(PRODUCTS, { category: 'all', brand: 'Alan Truman' });
+  assert.equal(matches.length, 37);
+  assert.ok(matches.every((p) => p.category === 'appliances'), 'All Alan Truman products must belong to Appliances');
+  assert.ok(matches.every((p) => Boolean(p.imageUrl?.startsWith('https://media.beautiful.in/'))));
+  assert.ok(
+    matches.every(
+      (p) => !/#html-body|<style|<[^>]+>|&lt;|View\s+All\s+Alan|Beautiful/i.test(p.description)
+    ),
+    'Alan Truman descriptions must be clean and free of HTML/CSS/boilerplate'
+  );
+  assert.ok(matches.every((p) => p.mrp === null || p.mrp > p.price), 'MRP must exceed price');
+  assert.ok(matches.every((p) => p.keyIngredients.length >= 3), 'Every appliance must list key specs');
+
+  const sampleChecks: Array<[string, string]> = [
+    ['alan-truman-volumo-hair-styler-45-mm', 'Hair Styling Tools'],
+    ['alan-truman-the-blow-brush-oh-so-gold', 'Hair Styling Tools'],
+    ['alan-truman-force-7799-1800w-super-powerful-ac-motor-hair-dryer-with-large-diffuser-jade-green', 'Hair Styling Tools'],
+    ['alan-truman-airflow-curl-n-straight', 'Hair Styling Tools'],
+    ['alan-truman-the-waver-all-gold', 'Hair Styling Tools'],
+    ['alan-truman-no-more-split-ends-automatic-split-end-trimmer', 'Grooming & Trimmers'],
+    ['alan-truman-nt-100-nose-trimmer', 'Grooming & Trimmers'],
+  ];
+
+  for (const [slug, expectedSubCategory] of sampleChecks) {
+    const product = PRODUCTS.find((p) => p.slug === slug && p.category === 'appliances');
+    assert.ok(product, `Missing Alan Truman product: ${slug}`);
+    assert.equal(product.subCategory, expectedSubCategory, `Unexpected subCategory on ${slug}`);
+  }
+});
+
+test("all 149 L'Oréal Professionnel Hair products import cleanly without HTML boilerplate or duplicates", async () => {
+  const { BRANDS, CATEGORIES } = await import('../data/catalog');
+  const { BRAND_LOGO_REGISTRY } = await import('./brandLogos');
+  const { resolveBrandAutoDepartment } = await import('./storeLogic');
+
+  const brandRecord = BRANDS.find((b) => b.name === "L'Oréal Professionnel");
+  assert.ok(brandRecord, "Missing BRANDS record for L'Oréal Professionnel");
+  assert.ok(BRAND_LOGO_REGISTRY[brandRecord.id], 'Missing logo registry entry for loreal-professionnel');
+  assert.equal(
+    resolveBrandAutoDepartment(PRODUCTS, "L'Oréal Professionnel"),
+    'hair',
+    "L'Oréal Professionnel must auto-select Hair department"
+  );
+
+  const hairCategory = CATEGORIES.find((c) => c.id === 'hair');
+  assert.ok(hairCategory);
+  const allowedSubs = new Set(hairCategory.subCategories);
+
+  const matches = filterProducts(PRODUCTS, { category: 'all', brand: "L'Oréal Professionnel" });
+  assert.equal(matches.length, 149);
+  assert.ok(matches.every((p) => p.category === 'hair'), "All L'Oréal Professionnel products must belong to Hair");
+  assert.ok(matches.every((p) => allowedSubs.has(p.subCategory)), "Unexpected Hair subCategory on L'Oréal Professionnel");
+  assert.ok(
+    matches.every(
+      (p) => !/#html-body|<style|<[^>]+>|&lt;|Beautiful\.in|Country of Manufacturer|View All/i.test(p.description)
+    ),
+    "L'Oréal Professionnel descriptions must be clean and free of HTML/CSS/boilerplate"
+  );
+  assert.ok(matches.every((p) => p.price > 0 && (p.mrp === null || p.mrp > p.price)), 'MRP must exceed price when set');
+  assert.ok(matches.every((p) => !p.imageUrl || p.imageUrl.startsWith('https://media.beautiful.in/')));
+
+  const sampleChecks: Array<[string, string, number?]> = [
+    ['loreal-professionnel-vitamino-color-duo', 'Shampoo & Bond Care'],
+    ['l-oreal-professionnel-tecni-art-flex-blowdry-150ml', 'Styling'],
+    ['l-oreal-professionnel-absolut-repair-molecular-shampoo-300-ml', 'Shampoo & Bond Care'],
+    ['l-oreal-professionnel-curl-expression-intense-moisturizing-and-hydrating-mask-250ml', 'Masks & Treatments'],
+    ['l-oreal-professionnel-scalp-advanced-anti-gras-oiliness-2-in-1-clay-250-ml', 'Masks & Treatments'],
+    ['loreal-professionnel-inoa-natural-basic-hair-color', 'Colour & Beard', 10],
+    ['loreal-professionnel-majirel-cool-cover-ash-hair-color', 'Colour & Beard', 7],
+    ['lor_pro-inoa-dev-20vol-1000ml', 'Colour & Beard'],
+  ];
+
+  for (const [slug, expectedSub, minVariants] of sampleChecks) {
+    const product = PRODUCTS.find((p) => p.slug === slug && p.category === 'hair');
+    assert.ok(product, `Missing L'Oréal Professionnel product: ${slug}`);
+    assert.equal(product.subCategory, expectedSub, `Unexpected subCategory on ${slug}`);
+    if (minVariants) {
+      assert.ok(product.variants.length >= minVariants, `Expected ${minVariants}+ shades on ${slug}`);
+    }
+  }
+});
+
+test('all 83 Wella Professionals Hair products import cleanly without HTML boilerplate or duplicates', async () => {
+  const { BRANDS, CATEGORIES } = await import('../data/catalog');
+  const { BRAND_LOGO_REGISTRY } = await import('./brandLogos');
+  const { resolveBrandAutoDepartment } = await import('./storeLogic');
+
+  const brandRecord = BRANDS.find((b) => b.name === 'Wella Professionals');
+  assert.ok(brandRecord, 'Missing BRANDS record for Wella Professionals');
+  assert.ok(BRAND_LOGO_REGISTRY[brandRecord.id], 'Missing logo registry entry for wella-professionals');
+  assert.equal(
+    resolveBrandAutoDepartment(PRODUCTS, 'Wella Professionals'),
+    'hair',
+    'Wella Professionals must auto-select Hair department'
+  );
+
+  const hairCategory = CATEGORIES.find((c) => c.id === 'hair');
+  assert.ok(hairCategory);
+  const allowedSubs = new Set(hairCategory.subCategories);
+
+  const matches = filterProducts(PRODUCTS, { category: 'all', brand: 'Wella Professionals' });
+  assert.equal(matches.length, 83);
+  assert.ok(matches.every((p) => p.category === 'hair'), 'All Wella Professionals products must belong to Hair');
+  assert.ok(matches.every((p) => allowedSubs.has(p.subCategory)), 'Unexpected Hair subCategory on Wella Professionals');
+  assert.ok(
+    matches.every(
+      (p) =>
+        !/^[\s.•:\-–]/.test(p.description) &&
+        !/#html-body|<style|<[^>]+>|&lt;|Beautiful\.in|COVID|WELEDA|Allergy Alert/i.test(p.description)
+    ),
+    'Wella Professionals descriptions must be clean and free of HTML/CSS/boilerplate'
+  );
+  assert.ok(matches.every((p) => p.price > 0 && (p.mrp === null || p.mrp > p.price)), 'MRP must exceed price when set');
+  assert.ok(
+    matches.every(
+      (p) => Boolean(p.imageUrl?.startsWith('https://media.beautiful.in/') || p.imageUrl?.startsWith('https://cdn.shopify.com/'))
+    )
+  );
+
+  const sampleChecks: Array<[string, string]> = [
+    ['wella-professionals-ultimate-smooth-shampoo-for-unisex-1000ml', 'Shampoo & Bond Care'],
+    ['wella-professionals-untime-repair-miracle-hair-oil-95ml', 'Masks & Treatments'],
+    ['wella-professional-ultimate-smooth-miracle-oil-hair-serum-100-ml', 'Styling'],
+    ['wella-professionals-invigo-nutri-enrich-deep-nourishing-mask-150-ml', 'Masks & Treatments'],
+    ['wella-professionals-elements-renewing-shampoo-250-ml', 'Shampoo & Bond Care'],
+    ['wella-professionals-colormotion-structure-mask-150-ml', 'Masks & Treatments'],
+    ['wella-professionals-eimi-dry-me-dry-shampoo-180-ml', 'Styling'],
+    ['welloxon-perfect-6-20-volume-developer-wella-professionals-1000-ml', 'Colour & Beard'],
+    ['wella-professionals-koleston-special-blonde-12-22-special-blonde-matte-intensive-hair-color-60g', 'Colour & Beard'],
+    ['wella-blondorplex-powder-lightener-9-400g', 'Colour & Beard'],
+    ['wella_pro-multi_blonde', 'Colour & Beard'],
+  ];
+
+  for (const [slug, expectedSub] of sampleChecks) {
+    const product = PRODUCTS.find((p) => p.slug === slug && p.category === 'hair');
+    assert.ok(product, `Missing Wella Professionals product: ${slug}`);
+    assert.equal(product.subCategory, expectedSub, `Unexpected subCategory on ${slug}`);
+  }
+});
+
+

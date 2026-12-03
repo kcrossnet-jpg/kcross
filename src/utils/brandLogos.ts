@@ -651,6 +651,13 @@ export const BRAND_LOGO_REGISTRY: Record<string, BrandLogoMeta> = {
     surfaceColor: '#FFF6F0',
     monogram: 'IM',
   },
+  'ikonic-professional': {
+    id: 'ikonic-professional',
+    primaryColor: '#111111',
+    accentColor: '#B45309',
+    surfaceColor: '#F7F5F2',
+    monogram: 'IP',
+  },
 };
 
 export function getBrandLogoMeta(brandId: string): BrandLogoMeta {

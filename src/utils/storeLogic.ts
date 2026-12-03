@@ -13,6 +13,7 @@ import {
   PaymentVerificationInput,
   Product,
   RazorpayOrderPayload,
+  ServiceBooking,
 } from '../types/store';
 
 export interface ProductFilterOptions {
@@ -493,11 +494,110 @@ export function validateContactForm(
 
 export function lookupOrder(
   orders: OrderRecord[],
-  orderNumber: string
+  orderNumber: string,
+  authUserUid?: string | null
 ): OrderRecord | null {
   const normalized = orderNumber.trim().toUpperCase();
   if (!normalized) return null;
+  if (authUserUid !== undefined) {
+    const cleanUid = (authUserUid ?? '').trim();
+    if (!cleanUid) return null;
+    return (
+      orders.find(
+        (o) => o.uid === cleanUid && o.orderNumber.toUpperCase() === normalized
+      ) ?? null
+    );
+  }
   return orders.find((o) => o.orderNumber.toUpperCase() === normalized) ?? null;
+}
+
+export const LEGACY_SHARED_USER_STORAGE_KEYS = [
+  'bf_orders',
+  'bf_order_meta',
+  'bf_bookings',
+] as const;
+
+export function getUserScopedStorageKey(baseKey: string, uid?: string | null): string | null {
+  const cleanKey = baseKey.trim();
+  const cleanUid = (uid ?? '').trim();
+  if (!cleanKey || !cleanUid) return null;
+  return `${cleanKey}::${cleanUid}`;
+}
+
+export type OrderMetadataOverride = Partial<
+  Pick<
+    OrderRecord,
+    | 'status'
+    | 'paymentRef'
+    | 'paymentLabel'
+    | 'razorpayOrderId'
+    | 'razorpayPaymentId'
+    | 'statusHistory'
+    | 'emailNotifications'
+  >
+>;
+
+export function selectUserOnlyOrders(input: {
+  authReady: boolean;
+  authUserUid?: string | null;
+  cloudOrders: OrderRecord[];
+  localOrders: OrderRecord[];
+  orderOverrides?: Record<string, OrderMetadataOverride>;
+}): OrderRecord[] {
+  const cleanUid = (input.authUserUid ?? '').trim();
+  if (!input.authReady || !cleanUid) {
+    return [];
+  }
+
+  const map = new Map<string, OrderRecord>();
+  for (const ord of input.cloudOrders) {
+    if (ord.uid === cleanUid) {
+      map.set(ord.orderNumber, ord);
+    }
+  }
+  for (const ord of input.localOrders) {
+    if (ord.uid === cleanUid && !map.has(ord.orderNumber)) {
+      map.set(ord.orderNumber, ord);
+    }
+  }
+
+  const overrides = input.orderOverrides ?? {};
+  return Array.from(map.values())
+    .map((ord) => {
+      const override = overrides[ord.orderNumber];
+      if (!override) return ord;
+      return {
+        ...ord,
+        ...(override.status ? { status: override.status } : {}),
+        ...(override.paymentRef ? { paymentRef: override.paymentRef } : {}),
+        ...(override.paymentLabel ? { paymentLabel: override.paymentLabel } : {}),
+        ...(override.razorpayOrderId ? { razorpayOrderId: override.razorpayOrderId } : {}),
+        ...(override.razorpayPaymentId ? { razorpayPaymentId: override.razorpayPaymentId } : {}),
+        ...(override.statusHistory ? { statusHistory: override.statusHistory } : {}),
+        ...(override.emailNotifications ? { emailNotifications: override.emailNotifications } : {}),
+      };
+    })
+    .sort((a, b) => b.placedAt.localeCompare(a.placedAt));
+}
+
+export function selectUserOnlyBookings(input: {
+  authReady: boolean;
+  authUserUid?: string | null;
+  cloudBookings: ServiceBooking[];
+  localBookings: ServiceBooking[];
+}): ServiceBooking[] {
+  const cleanUid = (input.authUserUid ?? '').trim();
+  if (!input.authReady || !cleanUid) {
+    return [];
+  }
+  const map = new Map<string, ServiceBooking>();
+  for (const b of input.cloudBookings) {
+    if (b.uid === cleanUid) map.set(b.id, b);
+  }
+  for (const b of input.localBookings) {
+    if (b.uid === cleanUid && !map.has(b.id)) map.set(b.id, b);
+  }
+  return Array.from(map.values()).sort((a, b) => b.createdAt.localeCompare(a.createdAt));
 }
 
 export function generateOrderNumber(): string {

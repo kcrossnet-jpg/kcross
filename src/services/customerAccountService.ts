@@ -229,7 +229,7 @@ export async function saveOrderToCloud(
   uid: string,
   order: OrderRecord
 ): Promise<void> {
-  if (!db) return;
+  if (!db || !uid.trim()) return;
   const orderId = order.orderNumber.toUpperCase().replace(/[^A-Z0-9-]/g, '').slice(0, 32);
   const orderPath = `users/${uid}/orders/${orderId}`;
   const { itemsSummary, itemCount } = formatOrderItemsSummary(order.items);
@@ -474,6 +474,7 @@ export function subscribeCustomerData(
           );
 
           return {
+            uid: String(d.uid || uid),
             orderNumber: String(d.orderNumber || docSnap.id),
             placedAt: String(d.placedAt || new Date().toISOString()),
             status: (d.status as OrderRecord['status']) || 'Confirmed',
@@ -503,6 +504,7 @@ export function subscribeCustomerData(
             source: 'cloud',
           };
         })
+        .filter((o) => o.uid === uid)
         .sort((a, b) => b.placedAt.localeCompare(a.placedAt));
       callbacks.onOrders(list);
     },
@@ -526,6 +528,7 @@ export function subscribeCustomerData(
               : '';
           return {
             id: String(d.bookingCode || docSnap.id),
+            uid: String(d.uid || uid),
             serviceId: String(d.serviceId || ''),
             serviceName: String(d.serviceName || ''),
             storeId: String(d.storeId || ''),
@@ -540,6 +543,7 @@ export function subscribeCustomerData(
             createdAt: ts,
           };
         })
+        .filter((b) => b.uid === uid)
         .sort((a, b) => b.createdAt.localeCompare(a.createdAt));
       callbacks.onBookings(list);
     },

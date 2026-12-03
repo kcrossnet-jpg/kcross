@@ -2017,6 +2017,20 @@ export const BrandLogo: React.FC<BrandLogoProps> = ({ brandId, brandName }) => {
           </svg>
         );
 
+      case 'ikonic-professional':
+        return (
+          <svg viewBox="0 0 260 72" className="h-14 w-full max-w-[230px]" role="img" aria-label={`${brandName} logo`}>
+            <rect x="22" y="14" width="216" height="44" rx="4" fill="#111111" />
+            <rect x="25" y="17" width="210" height="38" rx="3" fill="none" stroke="#C89B54" strokeWidth="1" />
+            <text x="130" y="36" textAnchor="middle" fill="#FFFFFF" fontFamily={SANS} fontSize="20" fontWeight="800" letterSpacing="5.5">
+              IKONIC
+            </text>
+            <text x="130" y="49" textAnchor="middle" fill="#E2B974" fontFamily={SANS} fontSize="7.4" fontWeight="700" letterSpacing="4.6">
+              PROFESSIONAL
+            </text>
+          </svg>
+        );
+
       default:
         return (
           <svg

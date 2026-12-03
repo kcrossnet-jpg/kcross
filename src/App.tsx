@@ -16,7 +16,7 @@ import {
   User,
 } from 'firebase/auth';
 import { Heart, Menu, Search, ShoppingBag, User as UserIcon, X } from 'lucide-react';
-import { CATEGORIES, PRODUCTS, SEEDED_ORDERS } from './data/catalog';
+import { CATEGORIES, PRODUCTS } from './data/catalog';
 import {
   auth,
   googleProvider,
@@ -38,10 +38,15 @@ import {
   calculateCartTotals,
   canPlaceOrder,
   getOrderStageLabel,
+  getUserScopedStorageKey,
+  LEGACY_SHARED_USER_STORAGE_KEYS,
   mapFirebaseAuthError,
   normalizePhoneNumberWithCountry,
   ORDER_TIMELINE_STEPS,
+  OrderMetadataOverride,
   resolveBrandAutoDepartment,
+  selectUserOnlyBookings,
+  selectUserOnlyOrders,
   validateOtpCodeInput,
 } from './utils/storeLogic';
 import {
@@ -107,12 +112,8 @@ export default function App() {
 
   const [cart, setCart] = useState<CartItem[]>(() => loadStored('bf_cart', []));
   const [wishlistIds, setWishlistIds] = useState<string[]>(() => loadStored('bf_wishlist', []));
-  const [orders, setOrders] = useState<OrderRecord[]>(() =>
-    loadStored('bf_orders', SEEDED_ORDERS)
-  );
-  const [bookings, setBookings] = useState<ServiceBooking[]>(() =>
-    loadStored('bf_bookings', [])
-  );
+  const [orders, setOrders] = useState<OrderRecord[]>([]);
+  const [bookings, setBookings] = useState<ServiceBooking[]>([]);
   const [appliedCoupon, setAppliedCoupon] = useState<string | null>(() =>
     loadStored('bf_coupon', null)
   );
@@ -122,23 +123,7 @@ export default function App() {
   const [pendingCheckoutDraft, setPendingCheckoutDraft] = useState<PendingCheckoutDraft | null>(
     null
   );
-  const [orderOverrides, setOrderOverrides] = useState<
-    Record<
-      string,
-      Partial<
-        Pick<
-          OrderRecord,
-          | 'status'
-          | 'paymentRef'
-          | 'paymentLabel'
-          | 'razorpayOrderId'
-          | 'razorpayPaymentId'
-          | 'statusHistory'
-          | 'emailNotifications'
-        >
-      >
-    >
-  >(() => loadStored('bf_order_meta', {}));
+  const [orderOverrides, setOrderOverrides] = useState<Record<string, OrderMetadataOverride>>({});
   const [latestPaymentNotification, setLatestPaymentNotification] =
     useState<OrderEmailNotification | null>(null);
   const [pendingOrderLogin, setPendingOrderLogin] = useState(false);
@@ -163,6 +148,9 @@ export default function App() {
   const [pendingPhoneLabel, setPendingPhoneLabel] = useState<string | null>(null);
   const recaptchaVerifierRef = useRef<RecaptchaVerifier | null>(null);
   const recaptchaContainerElRef = useRef<HTMLElement | null>(null);
+  const hydratedUidRef = useRef<string | null>(null);
+  const prevUidRef = useRef<string | null>(null);
+  const activeUid = authUser?.uid ?? null;
 
   const clearRecaptcha = (containerEl?: HTMLElement | null) => {
     const targetEl = containerEl ?? recaptchaContainerElRef.current;
@@ -181,6 +169,16 @@ export default function App() {
       targetEl.replaceChildren();
     }
   };
+
+  useEffect(() => {
+    try {
+      for (const legacyKey of LEGACY_SHARED_USER_STORAGE_KEYS) {
+        localStorage.removeItem(legacyKey);
+      }
+    } catch {
+      // Ignore storage access errors
+    }
+  }, []);
 
   useEffect(() => {
     if (!auth) {
@@ -204,33 +202,121 @@ export default function App() {
   }, []);
 
   useEffect(() => {
+    if (!authReady) return;
+    const prevUid = prevUidRef.current;
+
+    if (prevUid !== activeUid) {
+      clearGmailSession();
+      setCloudOrders([]);
+      setCloudBookings([]);
+      setCustomerProfile(null);
+      setPendingCheckoutDraft(null);
+      setTrackOrderSeed('');
+      setGmailComposerOrder(null);
+      setLatestPaymentNotification(null);
+      setAuthError(null);
+    }
+
+    if (activeUid) {
+      const ordersKey = getUserScopedStorageKey('bf_orders', activeUid);
+      const overridesKey = getUserScopedStorageKey('bf_order_meta', activeUid);
+      const bookingsKey = getUserScopedStorageKey('bf_bookings', activeUid);
+      const wishlistKey = getUserScopedStorageKey('bf_wishlist', activeUid);
+
+      const scopedOrders = ordersKey
+        ? loadStored<OrderRecord[]>(ordersKey, []).filter((o) => Boolean(o) && o.uid === activeUid)
+        : [];
+      const scopedOverrides = overridesKey
+        ? loadStored<Record<string, OrderMetadataOverride>>(overridesKey, {})
+        : {};
+      const scopedBookings = bookingsKey
+        ? loadStored<ServiceBooking[]>(bookingsKey, []).filter(
+            (b) => Boolean(b) && b.uid === activeUid
+          )
+        : [];
+
+      const storedScopedWishlist = wishlistKey ? loadStored<string[]>(wishlistKey, []) : [];
+      const guestWishlist = prevUid === null ? loadStored<string[]>('bf_wishlist', []) : [];
+      const mergedWishlist = Array.from(
+        new Set([...storedScopedWishlist, ...guestWishlist])
+      ).slice(0, 50);
+
+      try {
+        localStorage.removeItem('bf_wishlist');
+      } catch {
+        // Ignore storage errors
+      }
+
+      setOrders(scopedOrders);
+      setOrderOverrides(scopedOverrides);
+      setBookings(scopedBookings);
+      setWishlistIds(mergedWishlist);
+      hydratedUidRef.current = activeUid;
+    } else {
+      hydratedUidRef.current = null;
+      setOrders([]);
+      setOrderOverrides({});
+      setBookings([]);
+      if (prevUid !== null) {
+        setWishlistIds([]);
+        try {
+          localStorage.removeItem('bf_wishlist');
+        } catch {
+          // Ignore storage errors
+        }
+      }
+    }
+
+    prevUidRef.current = activeUid;
+  }, [authReady, activeUid]);
+
+  useEffect(() => {
     if (!authReady || !authUser) return;
     let active = true;
     let unsubData: (() => void) | null = null;
+    const subscribedUid = authUser.uid;
+    const wishlistKey = getUserScopedStorageKey('bf_wishlist', subscribedUid);
+    const initialWishlist = wishlistKey
+      ? loadStored<string[]>(wishlistKey, [])
+      : [];
 
-    ensureCustomerDocs(authUser, wishlistIds)
+    ensureCustomerDocs(authUser, initialWishlist)
       .then(() => {
         if (!active) return;
         unsubData = subscribeCustomerData(authUser, {
           onProfile: (prof) => {
+            if (!active || prof.uid !== subscribedUid) return;
             setCustomerProfile(prof);
             if (prof.wishlistIds.length > 0) {
-              setWishlistIds((prev) => Array.from(new Set([...prev, ...prof.wishlistIds])).slice(0, 50));
+              setWishlistIds((prev) =>
+                Array.from(new Set([...prev, ...prof.wishlistIds])).slice(0, 50)
+              );
             }
           },
-          onOrders: (ordList) => setCloudOrders(ordList),
-          onBookings: (bkList) => setCloudBookings(bkList),
+          onOrders: (ordList) => {
+            if (!active) return;
+            setCloudOrders(ordList.filter((o) => o.uid === subscribedUid));
+          },
+          onBookings: (bkList) => {
+            if (!active) return;
+            setCloudBookings(bkList.filter((b) => b.uid === subscribedUid));
+          },
           onError: (err) => {
+            if (!active) return;
             const msg = err instanceof Error ? err.message : String(err);
             if (msg.includes('Quota exceeded') || msg.includes('resource-exhausted')) {
               setAuthError('Firestore daily quota reached. Your local session continues to work.');
-            } else if (msg.includes('Missing or insufficient permissions') || msg.includes('permission-denied')) {
+            } else if (
+              msg.includes('Missing or insufficient permissions') ||
+              msg.includes('permission-denied')
+            ) {
               setAuthError('Cloud sync unavailable right now. Please sign out and sign in again.');
             }
           },
         });
       })
       .catch((err) => {
+        if (!active) return;
         const msg = err instanceof Error ? err.message : String(err);
         if (msg.includes('Quota exceeded')) {
           setAuthError('Firestore daily quota reached. Your local session continues to work.');
@@ -257,15 +343,46 @@ export default function App() {
   useEffect(() => {
     try {
       localStorage.setItem('bf_cart', JSON.stringify(cart));
-      localStorage.setItem('bf_wishlist', JSON.stringify(wishlistIds));
-      localStorage.setItem('bf_orders', JSON.stringify(orders));
-      localStorage.setItem('bf_order_meta', JSON.stringify(orderOverrides));
-      localStorage.setItem('bf_bookings', JSON.stringify(bookings));
       localStorage.setItem('bf_coupon', JSON.stringify(appliedCoupon));
+
+      if (!authReady) return;
+
+      if (!activeUid) {
+        if (hydratedUidRef.current === null && prevUidRef.current === null) {
+          localStorage.setItem('bf_wishlist', JSON.stringify(wishlistIds));
+        }
+        return;
+      }
+
+      if (hydratedUidRef.current !== activeUid) return;
+
+      const ordersKey = getUserScopedStorageKey('bf_orders', activeUid);
+      const overridesKey = getUserScopedStorageKey('bf_order_meta', activeUid);
+      const bookingsKey = getUserScopedStorageKey('bf_bookings', activeUid);
+      const wishlistKey = getUserScopedStorageKey('bf_wishlist', activeUid);
+
+      if (ordersKey) {
+        localStorage.setItem(
+          ordersKey,
+          JSON.stringify(orders.filter((o) => o.uid === activeUid))
+        );
+      }
+      if (overridesKey) {
+        localStorage.setItem(overridesKey, JSON.stringify(orderOverrides));
+      }
+      if (bookingsKey) {
+        localStorage.setItem(
+          bookingsKey,
+          JSON.stringify(bookings.filter((b) => b.uid === activeUid))
+        );
+      }
+      if (wishlistKey) {
+        localStorage.setItem(wishlistKey, JSON.stringify(wishlistIds));
+      }
     } catch {
       // Ignore storage quota issues
     }
-  }, [cart, wishlistIds, orders, orderOverrides, bookings, appliedCoupon]);
+  }, [cart, wishlistIds, orders, orderOverrides, bookings, appliedCoupon, authReady, activeUid]);
 
   const notify = (msg: string) => {
     setToast(msg);
@@ -480,33 +597,35 @@ export default function App() {
       return false;
     }
 
-    setOrders((prev) => [order, ...prev]);
+    const ownedOrder: OrderRecord = { ...order, uid: authUser.uid };
+
+    setOrders((prev) => [ownedOrder, ...prev]);
     setOrderOverrides((prev) => ({
       ...prev,
-      [order.orderNumber]: {
-        status: order.status,
-        paymentRef: order.paymentRef,
-        paymentLabel: order.paymentLabel,
-        razorpayOrderId: order.razorpayOrderId,
-        razorpayPaymentId: order.razorpayPaymentId,
-        statusHistory: order.statusHistory,
-        emailNotifications: order.emailNotifications,
+      [ownedOrder.orderNumber]: {
+        status: ownedOrder.status,
+        paymentRef: ownedOrder.paymentRef,
+        paymentLabel: ownedOrder.paymentLabel,
+        razorpayOrderId: ownedOrder.razorpayOrderId,
+        razorpayPaymentId: ownedOrder.razorpayPaymentId,
+        statusHistory: ownedOrder.statusHistory,
+        emailNotifications: ownedOrder.emailNotifications,
       },
     }));
     setCart([]);
     setAppliedCoupon(null);
     setPendingOrderLogin(false);
-    notify(`Order ${order.orderNumber} placed`);
+    notify(`Order ${ownedOrder.orderNumber} placed`);
 
-    void saveOrderToCloud(authUser.uid, order).catch((err) => {
+    void saveOrderToCloud(authUser.uid, ownedOrder).catch((err) => {
       if (err instanceof Error && err.message.includes('Quota exceeded')) {
         notify('Saved locally. Daily cloud database quota reached.');
       }
     });
 
-    void dispatchOrderStatusEmail(order, order.status).then((notif) => {
+    void dispatchOrderStatusEmail(ownedOrder, ownedOrder.status).then((notif) => {
       setLatestPaymentNotification(notif);
-      appendOrderNotificationMeta(order.orderNumber, notif);
+      appendOrderNotificationMeta(ownedOrder.orderNumber, notif);
     });
     return true;
   };
@@ -515,6 +634,9 @@ export default function App() {
     order: OrderRecord,
     nextStatus: OrderRecord['status']
   ): Promise<OrderEmailNotification | null> => {
+    if (!authUser || (order.uid && order.uid !== authUser.uid)) {
+      return null;
+    }
     const stepMeta = ORDER_TIMELINE_STEPS.find((s) => s.status === nextStatus);
     const nowIso = new Date().toISOString();
     const newEvent: OrderStatusEvent | undefined = stepMeta
@@ -529,6 +651,7 @@ export default function App() {
 
     const updatedOrder: OrderRecord = {
       ...order,
+      uid: authUser.uid,
       status: nextStatus,
       statusHistory: newEvent
         ? [...(order.statusHistory || []).filter((ev) => ev.status !== nextStatus), newEvent]
@@ -544,35 +667,42 @@ export default function App() {
   const handleTriggerStatusEmail = async (
     order: OrderRecord
   ): Promise<OrderEmailNotification | null> => {
-    const notif = await dispatchOrderStatusEmail(order, order.status);
-    appendOrderNotificationMeta(order.orderNumber, notif);
+    if (!authUser || (order.uid && order.uid !== authUser.uid)) {
+      return null;
+    }
+    const ownedOrder: OrderRecord = { ...order, uid: authUser.uid };
+    const notif = await dispatchOrderStatusEmail(ownedOrder, ownedOrder.status);
+    appendOrderNotificationMeta(ownedOrder.orderNumber, notif);
     notify(`Status email sent to ${notif.recipientEmail}`);
     return notif;
   };
 
   const handleCreateBooking = (booking: ServiceBooking) => {
-    setBookings((prev) => [booking, ...prev]);
-    notify(`Appointment ${booking.id} confirmed`);
-    if (authReady && authUser) {
-      void saveBookingToCloud(authUser.uid, booking).catch((err) => {
-        if (err instanceof Error && err.message.includes('Quota exceeded')) {
-          notify('Saved locally. Daily cloud database quota reached.');
-        }
-      });
+    if (!authReady || !authUser) {
+      notify('Please sign in to confirm your studio appointment');
+      navigate('login');
+      return;
     }
+    const ownedBooking: ServiceBooking = { ...booking, uid: authUser.uid };
+    setBookings((prev) => [ownedBooking, ...prev]);
+    notify(`Appointment ${ownedBooking.id} confirmed`);
+    void saveBookingToCloud(authUser.uid, ownedBooking).catch((err) => {
+      if (err instanceof Error && err.message.includes('Quota exceeded')) {
+        notify('Saved locally. Daily cloud database quota reached.');
+      }
+    });
   };
 
   const handleDeleteBooking = (bookingId: string) => {
+    if (!authUser) return;
     setBookings((prev) => prev.filter((b) => b.id !== bookingId));
     setCloudBookings((prev) => prev.filter((b) => b.id !== bookingId));
     notify(`Appointment ${bookingId} deleted`);
-    if (authReady && authUser) {
-      void deleteBookingFromCloud(authUser.uid, bookingId).catch((err) => {
-        if (err instanceof Error && err.message.includes('Quota exceeded')) {
-          notify('Removed locally. Daily cloud database quota reached.');
-        }
-      });
-    }
+    void deleteBookingFromCloud(authUser.uid, bookingId).catch((err) => {
+      if (err instanceof Error && err.message.includes('Quota exceeded')) {
+        notify('Removed locally. Daily cloud database quota reached.');
+      }
+    });
   };
 
   const showFirebaseEnvError = () => {
@@ -788,10 +918,27 @@ export default function App() {
     try {
       await signOut(auth);
       clearGmailSession();
+      hydratedUidRef.current = null;
       window.confirmationResult = undefined;
       setPendingOtpConfirmation(null);
       setPendingPhoneLabel(null);
       clearRecaptcha();
+      setCloudOrders([]);
+      setCloudBookings([]);
+      setOrders([]);
+      setOrderOverrides({});
+      setBookings([]);
+      setWishlistIds([]);
+      setCustomerProfile(null);
+      setPendingCheckoutDraft(null);
+      setTrackOrderSeed('');
+      setGmailComposerOrder(null);
+      setLatestPaymentNotification(null);
+      try {
+        localStorage.removeItem('bf_wishlist');
+      } catch {
+        // Ignore storage errors
+      }
       setAuthError(null);
       notify('Signed out of your customer account');
     } catch {
@@ -820,40 +967,28 @@ export default function App() {
     notify('Saved delivery profile');
   };
 
-  const mergedOrders = useMemo(() => {
-    const map = new Map<string, OrderRecord>();
-    for (const o of cloudOrders) map.set(o.orderNumber, o);
-    for (const o of orders) {
-      if (!map.has(o.orderNumber)) map.set(o.orderNumber, o);
-    }
-    return Array.from(map.values())
-      .map((o) => {
-        const override = orderOverrides[o.orderNumber];
-        if (!override) return o;
-        return {
-          ...o,
-          ...(override.status ? { status: override.status } : {}),
-          ...(override.paymentRef ? { paymentRef: override.paymentRef } : {}),
-          ...(override.paymentLabel ? { paymentLabel: override.paymentLabel } : {}),
-          ...(override.razorpayOrderId ? { razorpayOrderId: override.razorpayOrderId } : {}),
-          ...(override.razorpayPaymentId ? { razorpayPaymentId: override.razorpayPaymentId } : {}),
-          ...(override.statusHistory ? { statusHistory: override.statusHistory } : {}),
-          ...(override.emailNotifications
-            ? { emailNotifications: override.emailNotifications }
-            : {}),
-        };
-      })
-      .sort((a, b) => b.placedAt.localeCompare(a.placedAt));
-  }, [cloudOrders, orders, orderOverrides]);
+  const mergedOrders = useMemo(
+    () =>
+      selectUserOnlyOrders({
+        authReady,
+        authUserUid: activeUid,
+        cloudOrders,
+        localOrders: orders,
+        orderOverrides,
+      }),
+    [authReady, activeUid, cloudOrders, orders, orderOverrides]
+  );
 
-  const mergedBookings = useMemo(() => {
-    const map = new Map<string, ServiceBooking>();
-    for (const b of cloudBookings) map.set(b.id, b);
-    for (const b of bookings) {
-      if (!map.has(b.id)) map.set(b.id, b);
-    }
-    return Array.from(map.values());
-  }, [cloudBookings, bookings]);
+  const mergedBookings = useMemo(
+    () =>
+      selectUserOnlyBookings({
+        authReady,
+        authUserUid: activeUid,
+        cloudBookings,
+        localBookings: bookings,
+      }),
+    [authReady, activeUid, cloudBookings, bookings]
+  );
 
   const customerPrefill = useMemo(() => {
     if (!authUser) return undefined;
@@ -1172,10 +1307,12 @@ export default function App() {
 
         {view === 'payment' && (
           <PaymentGatewayView
+            key={activeUid ?? 'guest'}
             items={cart}
             appliedCoupon={appliedCoupon}
             authReady={authReady}
             isAuthenticated={Boolean(authUser)}
+            authUserUid={activeUid}
             draft={pendingCheckoutDraft}
             latestNotification={latestPaymentNotification}
             onEditDelivery={() => {
@@ -1196,6 +1333,10 @@ export default function App() {
         {view === 'track-order' && (
           <TrackOrderView
             orders={mergedOrders}
+            authReady={authReady}
+            isAuthenticated={Boolean(authUser)}
+            authUserUid={activeUid}
+            onRequireLogin={() => navigate('login')}
             initialOrderNumber={trackOrderSeed}
             onAdvanceOrderStatus={handleAdvanceOrderStatus}
             onTriggerStatusEmail={handleTriggerStatusEmail}
@@ -1382,6 +1523,7 @@ export default function App() {
       />
 
       <BagDrawer
+        key={activeUid ?? 'guest'}
         isOpen={isBagOpen}
         initialStep={bagInitialStep}
         items={cart}
