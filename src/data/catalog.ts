@@ -805,6 +805,126 @@ export const BRANDS: BrandInfo[] = [
     specialty: 'Salon-grade nano-titanium straighteners, BLDC & high-wattage dryers, curling tongs & clippers',
     highlight: 'Pro Titanium Shine, Blaze 2000W & Pro 2800+ Dryer',
   },
+  {
+    id: 'sebamed-baby',
+    name: 'SebaMed Baby',
+    origin: 'Germany',
+    tier: 'Derm Skincare',
+    specialty: 'Soap-free pH 5.5 pediatric cleansers, barrier creams, rash care & baby sun protection',
+    highlight: 'Baby Cleansing Bar, Extra Soft Wash & Rash Cream',
+  },
+  {
+    id: 'suave-kids',
+    name: 'Suave Kids',
+    origin: 'Chicago, USA',
+    tier: 'Everyday Beauty',
+    specialty: 'Tear-free 3-in-1 bath washes, curl-care shampoos & knot-taming detangler sprays for kids',
+    highlight: 'Silly Apple 3-in-1 Wash & Disney Encanto Berry Wash',
+  },
+  {
+    id: 'johnsons-baby',
+    name: "Johnson's Baby",
+    origin: 'New Jersey, USA',
+    tier: 'Everyday Beauty',
+    specialty: 'Clinically mild No More Tears baby baths, milk & rice creams, and protective jellies',
+    highlight: 'Milk + Rice Baby Bath, Baby Jelly & Milk + Oats Bath',
+  },
+  {
+    id: 'mamaearth',
+    name: 'Mamaearth',
+    origin: 'Gurugram, India',
+    tier: 'Everyday Beauty',
+    specialty: 'MadeSafe-certified toxin-free baby shampoos, oat washes, dusting powders & massage oils',
+    highlight: 'Gentle Cleansing Baby Shampoo & Milky Soft Face Cream',
+  },
+  {
+    id: 'mustela',
+    name: 'Mustela',
+    origin: 'Paris, France',
+    tier: 'Derm Skincare',
+    specialty: 'Plant-based French dermatological baby skincare powered by patented Organic Avocado Perseose',
+    highlight: 'Hydra Baby Facial Cream, Massage Oil & SPF 50+ Lotion',
+  },
+  {
+    id: 'sudocrem',
+    name: 'Sudocrem',
+    origin: 'Dublin, Ireland',
+    tier: 'Derm Skincare',
+    specialty: 'Trusted antiseptic healing barrier cream soothing nappy rash, chafed skin & minor irritations',
+    highlight: 'Antiseptic Healing Cream (60 g, 125 g & 250 g)',
+  },
+  {
+    id: 'pigeon',
+    name: 'Pigeon',
+    origin: 'Tokyo, Japan',
+    tier: 'Everyday Beauty',
+    specialty: 'Fluoride-free, food-grade xylitol baby & toddler oral care toothpastes in gentle fruit flavours',
+    highlight: 'Children Toothpaste Strawberry, Orange & Green Apple',
+  },
+  {
+    id: 'banana-boat',
+    name: 'Banana Boat',
+    origin: 'USA',
+    tier: 'Everyday Beauty',
+    specialty: 'Pediatrician-tested, tear-free SPF 50+ & SPF 60 kids sun lotions and easy spray protection',
+    highlight: 'Kids Sunscreen Lotion SPF 60 & Spray SPF 50+',
+  },
+  {
+    id: 'palmers',
+    name: "Palmer's",
+    origin: 'New Jersey, USA',
+    tier: 'Everyday Beauty',
+    specialty: 'Maternity cocoa butter, vitamin E & collagen formulas supporting stretching pregnancy skin',
+    highlight: 'Stretch Marks Massage Cream & Tummy Butter',
+  },
+  {
+    id: 'desitin',
+    name: 'Desitin',
+    origin: 'USA',
+    tier: 'Derm Skincare',
+    specialty: 'Pediatrician-recommended 13% zinc oxide daily defense barrier care against diaper rash',
+    highlight: 'Daily Defense Diaper Rash Cream (113 g)',
+  },
+  {
+    id: 'la-roche-posay',
+    name: 'La Roche-Posay',
+    origin: 'France',
+    tier: 'Derm Skincare',
+    specialty: 'Dermatological thermal-spring photoprotection crafted for reactive, atopic-prone baby skin',
+    highlight: 'Anthelios Dermo-Pediatrics Baby SPF 50+ Lotion',
+  },
+  {
+    id: 'cantu',
+    name: 'Cantu',
+    origin: 'USA',
+    tier: 'Everyday Beauty',
+    specialty: 'Pure shea butter, coconut oil & honey formulas nourishing kids’ curls, coils and waves',
+    highlight: 'Kids Leave-In Conditioner (283 g)',
+  },
+  {
+    id: 'nivea',
+    name: 'Nivea',
+    origin: 'Hamburg, Germany',
+    tier: 'Everyday Beauty',
+    specialty: 'Water-resistant kids SPF 50+ moisturising sun care supporting delicate children’s skin barriers',
+    highlight: 'SUN Kids Protect & Care Lotion SPF 50+',
+  },
+  {
+    id: 'vaseline',
+    name: 'Vaseline',
+    origin: 'London & New York',
+    tier: 'Everyday Beauty',
+    specialty: 'Triple-purified gentle protective baby jelly locking in moisture for dry and diaper-area skin',
+    highlight: 'Blueseal Baby Jelly (100 ml)',
+  },
+  {
+    id: 'tigi-bed-head',
+    name: 'Tigi Bed Head',
+    origin: 'London & Dallas',
+    tier: 'Salon Pro',
+    specialty: 'Bold salon-created damage repair, texturising cleansers, and high-hold styling sprays',
+    highlight: 'Resurrection Repair Shampoo, Gimme Grip & Hard Head Spray',
+  },
 ];
 
 const CORE_PRODUCTS: Product[] = [
@@ -39286,7 +39406,4444 @@ const WELLA_PRO_PRODUCTS: Product[] = [
   }
 ];
 
-export const PRODUCTS: Product[] = [...CORE_PRODUCTS, ...ALAN_TRUMAN_PRODUCTS, ...LOREAL_PRO_PRODUCTS, ...WELLA_PRO_PRODUCTS];
+const MOM_BABY_IMPORT_PRODUCTS: Product[] = [
+  {
+    "id": "bf-1483",
+    "slug": "aveeno-baby-calming-comfort-baby-body-wash-250ml",
+    "category": "mom-baby",
+    "subCategory": "Baby Wash",
+    "brand": "Aveeno Baby",
+    "name": "Calming Comfort Baby Body Wash (250 ml)",
+    "subtitle": "250 ml · Colloidal Oatmeal & Lavender Extract",
+    "price": 1095,
+    "mrp": null,
+    "tag": "New",
+    "rating": 4.7,
+    "reviewCount": 69,
+    "inStock": true,
+    "visualForm": "baby",
+    "surfaceTone": "#F4F1EA",
+    "accentTone": "#4D7C5D",
+    "imageUrl": "https://media.beautiful.in/media/catalog/product/cache/7c9a3bac3226bb16a4e00479967ed6c2/0/0/001965642-1_optimised.jpg",
+    "galleryImages": [
+      "https://media.beautiful.in/media/catalog/product/cache/7c9a3bac3226bb16a4e00479967ed6c2/0/0/001965642-1_optimised.jpg"
+    ],
+    "description": "Aveeno Baby Calming Comfort Bedtime Bath and Wash is a specially formulated, tear-free and soap-free baby wash, designed to gently cleanse your baby's delicate skin before bedtime. It is blended with soothing oat and calming lavender scent, which helps to create a relaxing atmosphere for your baby.",
+    "keyIngredients": [
+      "Colloidal Oatmeal",
+      "Lavender Extract",
+      "Dermatologist Tested"
+    ],
+    "howToUse": "Pour a small amount into warm bathwater or onto wet skin and hair, lather gently, and rinse clean with lukewarm water.",
+    "variants": [
+      {
+        "label": "250 ml",
+        "price": 1095,
+        "mrp": null
+      }
+    ]
+  },
+  {
+    "id": "bf-1484",
+    "slug": "aveeno-baby-calming-comfort-bath-236-ml",
+    "category": "mom-baby",
+    "subCategory": "Gentle Care",
+    "brand": "Aveeno Baby",
+    "name": "Calming Comfort Bath (236 ml)",
+    "subtitle": "236 ml · Lavender Extract & Vanilla Extract",
+    "price": 897,
+    "mrp": null,
+    "tag": "New",
+    "rating": 4.9,
+    "reviewCount": 59,
+    "inStock": true,
+    "visualForm": "baby",
+    "surfaceTone": "#F4F1EA",
+    "accentTone": "#4D7C5D",
+    "imageUrl": "https://media.beautiful.in/media/catalog/product/cache/7c9a3bac3226bb16a4e00479967ed6c2/g/t/gt_39.png",
+    "galleryImages": [
+      "https://media.beautiful.in/media/catalog/product/cache/7c9a3bac3226bb16a4e00479967ed6c2/g/t/gt_39.png"
+    ],
+    "description": "This calming baby bath & wash is shown to calm & comfort your baby when combined with a warm bath. Includes scents of lavender and vanilla and is hypoallergenic to comfort your baby's sensitive skin. Calming comfort baby bath & wash. With soothing natural oat, lavender & vanilla. Gentle hypoallergenic, tear-free formula.",
+    "keyIngredients": [
+      "Lavender Extract",
+      "Vanilla Extract",
+      "Dermatologist Tested"
+    ],
+    "howToUse": "Apply gently to clean, dry skin or hair as part of your daily care routine.",
+    "variants": [
+      {
+        "label": "236 ml",
+        "price": 897,
+        "mrp": null
+      }
+    ]
+  },
+  {
+    "id": "bf-1485",
+    "slug": "aveeno-baby-daily-care-2-in-1-shampoo-and-conditioner-250ml",
+    "category": "mom-baby",
+    "subCategory": "Baby Wash",
+    "brand": "Aveeno Baby",
+    "name": "Daily Care 2-in-1 Shampoo & Conditioner (250 ml)",
+    "subtitle": "250 ml · Colloidal Oatmeal & Dermatologist Tested",
+    "price": 1260,
+    "mrp": null,
+    "tag": "New",
+    "rating": 4.7,
+    "reviewCount": 65,
+    "inStock": true,
+    "visualForm": "shampoo",
+    "surfaceTone": "#F4F1EA",
+    "accentTone": "#4D7C5D",
+    "imageUrl": "https://media.beautiful.in/media/catalog/product/cache/7c9a3bac3226bb16a4e00479967ed6c2/g/t/gt_29_77613c19-7a87-4eb6-b44b-2015070db85a.png",
+    "galleryImages": [
+      "https://media.beautiful.in/media/catalog/product/cache/7c9a3bac3226bb16a4e00479967ed6c2/g/t/gt_29_77613c19-7a87-4eb6-b44b-2015070db85a.png"
+    ],
+    "description": "Formulated with Natural Oat Extract, AVEENO Baby Daily Care 2-in-1 Shampoo & Conditioner is designed for baby’s delicate hair. This 2-in-1 formula leaves hair soft, smooth and easy to manage, without drying. Its mild formulation can be used daily.",
+    "keyIngredients": [
+      "Colloidal Oatmeal",
+      "Dermatologist Tested",
+      "Gentle Emollients"
+    ],
+    "howToUse": "Pour a small amount into warm bathwater or onto wet skin and hair, lather gently, and rinse clean with lukewarm water.",
+    "variants": [
+      {
+        "label": "250 ml",
+        "price": 1260,
+        "mrp": null
+      }
+    ]
+  },
+  {
+    "id": "bf-1486",
+    "slug": "aveeno-baby-daily-care-2-in-1-shampoo-and-conditioner-300ml",
+    "category": "mom-baby",
+    "subCategory": "Baby Wash",
+    "brand": "Aveeno Baby",
+    "name": "Daily Care 2-In-1 Shampoo & Conditioner (300 ml)",
+    "subtitle": "300 ml · Colloidal Oatmeal & Vitamin E",
+    "price": 1087,
+    "mrp": null,
+    "tag": "New",
+    "rating": 4.7,
+    "reviewCount": 65,
+    "inStock": true,
+    "visualForm": "shampoo",
+    "surfaceTone": "#F4F1EA",
+    "accentTone": "#4D7C5D",
+    "imageUrl": "https://media.beautiful.in/media/catalog/product/cache/7c9a3bac3226bb16a4e00479967ed6c2/g/t/gt_7_d5d4ab4a-cd14-4dcc-ab7e-fff93fafc6c3.png",
+    "galleryImages": [
+      "https://media.beautiful.in/media/catalog/product/cache/7c9a3bac3226bb16a4e00479967ed6c2/g/t/gt_7_d5d4ab4a-cd14-4dcc-ab7e-fff93fafc6c3.png"
+    ],
+    "description": "Ideal baby shampoo and conditioner with natural oat extract and vitamin E. Gently cleanse, nourishes, softens and conditions your baby’s hair and scalp. Hypoallergenic tear free shampoo and conditioner is pH balanced and free from sulfates, parabens, soap, phthalates and phenoxyethanol.",
+    "keyIngredients": [
+      "Colloidal Oatmeal",
+      "Vitamin E",
+      "Dermatologist Tested"
+    ],
+    "howToUse": "Pour a small amount into warm bathwater or onto wet skin and hair, lather gently, and rinse clean with lukewarm water.",
+    "variants": [
+      {
+        "label": "300 ml",
+        "price": 1087,
+        "mrp": null
+      }
+    ]
+  },
+  {
+    "id": "bf-1487",
+    "slug": "aveeno-baby-daily-care-prebiotic-oatmeal-aloe-chamomile-gentle-bath-wash-400-ml",
+    "category": "mom-baby",
+    "subCategory": "Baby Wash",
+    "brand": "Aveeno Baby",
+    "name": "Daily Care Prebiotic Oatmeal Aloe & Chamomile Gentle Bath & Wash (400 ml)",
+    "subtitle": "400 ml · Colloidal Oatmeal & Natural Chamomile",
+    "price": 1325,
+    "mrp": null,
+    "tag": "New",
+    "rating": 4.7,
+    "reviewCount": 69,
+    "inStock": true,
+    "visualForm": "baby",
+    "surfaceTone": "#F4F1EA",
+    "accentTone": "#4D7C5D",
+    "imageUrl": "https://media.beautiful.in/media/catalog/product/cache/7c9a3bac3226bb16a4e00479967ed6c2/6/1/61a4kteqfbl._sl1500_.jpg",
+    "galleryImages": [
+      "https://media.beautiful.in/media/catalog/product/cache/7c9a3bac3226bb16a4e00479967ed6c2/6/1/61a4kteqfbl._sl1500_.jpg"
+    ],
+    "description": "Formulated with Colloidal Oatmeal, AVEENO ® Baby Daily Care Gentle Bath & Wash gently cleanses and leaves your baby's skin feeling moisturised. It also contains aloe and chamomile, and is suitable from the first few weeks of a baby's life.",
+    "keyIngredients": [
+      "Colloidal Oatmeal",
+      "Natural Chamomile",
+      "Aloe Vera"
+    ],
+    "howToUse": "Pour a small amount into warm bathwater or onto wet skin and hair, lather gently, and rinse clean with lukewarm water.",
+    "variants": [
+      {
+        "label": "400 ml",
+        "price": 1325,
+        "mrp": null
+      }
+    ]
+  },
+  {
+    "id": "bf-1488",
+    "slug": "aveeno-baby-daily-moisture-body-lotion-for-unisex-100g",
+    "category": "mom-baby",
+    "subCategory": "Baby Lotions",
+    "brand": "Aveeno Baby",
+    "name": "Daily Moisture Baby Body Lotion (100 g)",
+    "subtitle": "100 g · Colloidal Oatmeal & Dermatologist Tested",
+    "price": 495,
+    "mrp": 550,
+    "tag": "Weekly Deal",
+    "rating": 4.8,
+    "reviewCount": 58,
+    "inStock": true,
+    "visualForm": "lotion",
+    "surfaceTone": "#F4F1EA",
+    "accentTone": "#4D7C5D",
+    "imageUrl": "https://media.beautiful.in/media/catalog/product/cache/7c9a3bac3226bb16a4e00479967ed6c2/0/0/001012846-1_optimised.jpg",
+    "galleryImages": [
+      "https://media.beautiful.in/media/catalog/product/cache/7c9a3bac3226bb16a4e00479967ed6c2/0/0/001012846-1_optimised.jpg"
+    ],
+    "description": "Aveeno Baby Daily Moisture Lotion is specially designed to nourish, soothe, and protect your baby's sensitive skin. This lotion is formulated with active natural oats, glycerin, and dimethicone, which provide long-lasting moisture and protection for up to 24 hours.",
+    "keyIngredients": [
+      "Colloidal Oatmeal",
+      "Dermatologist Tested",
+      "Gentle Emollients"
+    ],
+    "howToUse": "Smooth generously over clean face and body after bathing or whenever skin feels dry, massaging gently until absorbed.",
+    "variants": [
+      {
+        "label": "100 g",
+        "price": 495,
+        "mrp": 550
+      }
+    ]
+  },
+  {
+    "id": "bf-1489",
+    "slug": "aveeno-baby-daily-moisture-lotion-227g",
+    "category": "mom-baby",
+    "subCategory": "Baby Lotions",
+    "brand": "Aveeno Baby",
+    "name": "Daily Moisture Lotion (227 g)",
+    "subtitle": "227 g · Colloidal Oatmeal & Dermatologist Tested",
+    "price": 1076,
+    "mrp": null,
+    "tag": "New",
+    "rating": 4.9,
+    "reviewCount": 59,
+    "inStock": true,
+    "visualForm": "lotion",
+    "surfaceTone": "#F4F1EA",
+    "accentTone": "#4D7C5D",
+    "imageUrl": "https://media.beautiful.in/media/catalog/product/cache/7c9a3bac3226bb16a4e00479967ed6c2/1/5/1560634a.webp",
+    "galleryImages": [
+      "https://media.beautiful.in/media/catalog/product/cache/7c9a3bac3226bb16a4e00479967ed6c2/1/5/1560634a.webp"
+    ],
+    "description": "Aveeno Baby Daily Moisture Lotion's Active Naturals Oats formula contains 5 vital elements also found naturally in healthy skin. These elements soothe and help protect your baby's skin.",
+    "keyIngredients": [
+      "Colloidal Oatmeal",
+      "Dermatologist Tested",
+      "Gentle Emollients"
+    ],
+    "howToUse": "Smooth generously over clean face and body after bathing or whenever skin feels dry, massaging gently until absorbed.",
+    "variants": [
+      {
+        "label": "227 g",
+        "price": 1076,
+        "mrp": null
+      }
+    ]
+  },
+  {
+    "id": "bf-1490",
+    "slug": "aveeno-baby-daily-moisture-wash-shampoo-with-shea-butter-354-ml",
+    "category": "mom-baby",
+    "subCategory": "Baby Wash",
+    "brand": "Aveeno Baby",
+    "name": "Daily Moisture Wash & Shampoo with Shea Butter (354 ml)",
+    "subtitle": "354 ml · Colloidal Oatmeal & Shea Butter",
+    "price": 1395,
+    "mrp": null,
+    "tag": "New",
+    "rating": 4.8,
+    "reviewCount": 70,
+    "inStock": true,
+    "visualForm": "shampoo",
+    "surfaceTone": "#F4F1EA",
+    "accentTone": "#4D7C5D",
+    "imageUrl": "https://media.beautiful.in/media/catalog/product/cache/7c9a3bac3226bb16a4e00479967ed6c2/0/0/001956553-1_optimised.jpg",
+    "galleryImages": [
+      "https://media.beautiful.in/media/catalog/product/cache/7c9a3bac3226bb16a4e00479967ed6c2/0/0/001956553-1_optimised.jpg"
+    ],
+    "description": "Gently cleanse baby's sensitive skin & scalp. This creamy, 2-in-1 moisturizing baby body wash & shampoo is formulated with oat extract & shea butter with a gentle, naturally derived coconut scent*. 2-in-1 body wash & shampoo to gently cleanse. Moisturizes baby's sensitive skin & scalp. Gentle, naturally derived coconut scent.",
+    "keyIngredients": [
+      "Colloidal Oatmeal",
+      "Shea Butter",
+      "Coconut Oil"
+    ],
+    "howToUse": "Pour a small amount into warm bathwater or onto wet skin and hair, lather gently, and rinse clean with lukewarm water.",
+    "variants": [
+      {
+        "label": "354 ml",
+        "price": 1395,
+        "mrp": null
+      }
+    ]
+  },
+  {
+    "id": "bf-1491",
+    "slug": "aveeno-baby-daily-moisturizing-cream-baby-moisturizer-12-fl-oz",
+    "category": "mom-baby",
+    "subCategory": "Baby Lotions",
+    "brand": "Aveeno Baby",
+    "name": "Daily Moisturizing Cream Baby Moisturizer (354 ml)",
+    "subtitle": "354 ml · Colloidal Oatmeal & Shea Butter",
+    "price": 1695,
+    "mrp": null,
+    "tag": "New",
+    "rating": 4.6,
+    "reviewCount": 68,
+    "inStock": true,
+    "visualForm": "jar",
+    "surfaceTone": "#F4F1EA",
+    "accentTone": "#4D7C5D",
+    "imageUrl": "https://media.beautiful.in/media/catalog/product/cache/7c9a3bac3226bb16a4e00479967ed6c2/0/0/001974272-1_optimised.jpg",
+    "galleryImages": [
+      "https://media.beautiful.in/media/catalog/product/cache/7c9a3bac3226bb16a4e00479967ed6c2/0/0/001974272-1_optimised.jpg"
+    ],
+    "description": "Aveeno Baby Daily Moisturizing Cream with Prebiotic Oat is a gentle baby body cream that deeply moisturises baby's delicate and sensitive skin for a full 24 hours. This daily cream is formulated with coconut oil and shea butter, and features a gentle, naturally derived coconut scent.",
+    "keyIngredients": [
+      "Colloidal Oatmeal",
+      "Shea Butter",
+      "Coconut Oil"
+    ],
+    "howToUse": "Smooth generously over clean face and body after bathing or whenever skin feels dry, massaging gently until absorbed.",
+    "variants": [
+      {
+        "label": "354 ml",
+        "price": 1695,
+        "mrp": null
+      }
+    ]
+  },
+  {
+    "id": "bf-1492",
+    "slug": "aveeno-baby-dermexa-moisturising-cream-206g",
+    "category": "mom-baby",
+    "subCategory": "Baby Lotions",
+    "brand": "Aveeno Baby",
+    "name": "Dermexa Moisturising Cream (206 g)",
+    "subtitle": "206 g · Colloidal Oatmeal & Dermatologist Tested",
+    "price": 1485,
+    "mrp": 1650,
+    "tag": "Weekly Deal",
+    "rating": 4.8,
+    "reviewCount": 66,
+    "inStock": true,
+    "visualForm": "jar",
+    "surfaceTone": "#F4F1EA",
+    "accentTone": "#4D7C5D",
+    "imageUrl": "https://media.beautiful.in/media/catalog/product/cache/7c9a3bac3226bb16a4e00479967ed6c2/0/0/001963038-1_optimised.jpg",
+    "galleryImages": [
+      "https://media.beautiful.in/media/catalog/product/cache/7c9a3bac3226bb16a4e00479967ed6c2/0/0/001963038-1_optimised.jpg"
+    ],
+    "description": "Rich barrier-repair baby cream powered by triple oat complex and ceramides to soothe extra-dry, itchy skin and lock in lasting moisture without steroids or fragrances.",
+    "keyIngredients": [
+      "Colloidal Oatmeal",
+      "Dermatologist Tested",
+      "Gentle Emollients"
+    ],
+    "howToUse": "Smooth generously over clean face and body after bathing or whenever skin feels dry, massaging gently until absorbed.",
+    "variants": [
+      {
+        "label": "206 g",
+        "price": 1485,
+        "mrp": 1650
+      }
+    ]
+  },
+  {
+    "id": "bf-1493",
+    "slug": "aveeno-kids-bubble-bath-and-wash-250ml",
+    "category": "mom-baby",
+    "subCategory": "Baby Wash",
+    "brand": "Aveeno Baby",
+    "name": "Kids Bubble Bath & Body Wash (250 ml)",
+    "subtitle": "250 ml · Colloidal Oatmeal & Dermatologist Tested",
+    "price": 1095,
+    "mrp": null,
+    "tag": "New",
+    "rating": 4.7,
+    "reviewCount": 61,
+    "inStock": true,
+    "visualForm": "baby",
+    "surfaceTone": "#F4F1EA",
+    "accentTone": "#4D7C5D",
+    "imageUrl": "https://media.beautiful.in/media/catalog/product/cache/7c9a3bac3226bb16a4e00479967ed6c2/0/0/001126816-1_optimised.jpg",
+    "galleryImages": [
+      "https://media.beautiful.in/media/catalog/product/cache/7c9a3bac3226bb16a4e00479967ed6c2/0/0/001126816-1_optimised.jpg"
+    ],
+    "description": "AVEENO Baby KIDS Bubble Bath & Wash is a gentle and nourishing foam body wash, developed specifically for children's sensitive skin. It is enriched with soothing oat extract, making it perfect for your little one's bath time.",
+    "keyIngredients": [
+      "Colloidal Oatmeal",
+      "Dermatologist Tested",
+      "Gentle Emollients"
+    ],
+    "howToUse": "Pour a small amount into warm bathwater or onto wet skin and hair, lather gently, and rinse clean with lukewarm water.",
+    "variants": [
+      {
+        "label": "250 ml",
+        "price": 1095,
+        "mrp": null
+      }
+    ]
+  },
+  {
+    "id": "bf-1494",
+    "slug": "aveeno-baby-sensitive-skin-bubble-bath-568-ml",
+    "category": "mom-baby",
+    "subCategory": "Baby Wash",
+    "brand": "Aveeno Baby",
+    "name": "Sensitive Skin Bubble Bath (568 ml)",
+    "subtitle": "568 ml · Colloidal Oatmeal & Dermatologist Tested",
+    "price": 1785,
+    "mrp": null,
+    "tag": "New",
+    "rating": 4.7,
+    "reviewCount": 65,
+    "inStock": true,
+    "visualForm": "baby",
+    "surfaceTone": "#F4F1EA",
+    "accentTone": "#4D7C5D",
+    "imageUrl": "https://media.beautiful.in/media/catalog/product/cache/7c9a3bac3226bb16a4e00479967ed6c2/a/v/avvenobabybb.jpg",
+    "galleryImages": [
+      "https://media.beautiful.in/media/catalog/product/cache/7c9a3bac3226bb16a4e00479967ed6c2/a/v/avvenobabybb.jpg"
+    ],
+    "description": "Aveeno Baby Sensitive Skin Oat Extract Bubble Bath is a gentle, soothing formula designed to create a fun and relaxing bath time experience while caring for your baby’s sensitive skin. Enriched with natural oat extract, it helps to maintain the skin’s natural moisture barrier and soothe dryness or irritation.",
+    "keyIngredients": [
+      "Colloidal Oatmeal",
+      "Dermatologist Tested",
+      "Gentle Emollients"
+    ],
+    "howToUse": "Pour a small amount into warm bathwater or onto wet skin and hair, lather gently, and rinse clean with lukewarm water.",
+    "variants": [
+      {
+        "label": "568 ml",
+        "price": 1785,
+        "mrp": null
+      }
+    ]
+  },
+  {
+    "id": "bf-1495",
+    "slug": "aveeno-kids-shampoo-sensitive-skin-and-scalp-250ml",
+    "category": "mom-baby",
+    "subCategory": "Baby Wash",
+    "brand": "Aveeno Baby",
+    "name": "Shampoo for Kids (250 ml)",
+    "subtitle": "250 ml · Shea Butter & Dermatologist Tested",
+    "price": 1095,
+    "mrp": null,
+    "tag": "New",
+    "rating": 4.9,
+    "reviewCount": 59,
+    "inStock": true,
+    "visualForm": "shampoo",
+    "surfaceTone": "#F4F1EA",
+    "accentTone": "#4D7C5D",
+    "imageUrl": "https://media.beautiful.in/media/catalog/product/cache/7c9a3bac3226bb16a4e00479967ed6c2/0/0/001126814-1_optimised_1.jpg",
+    "galleryImages": [
+      "https://media.beautiful.in/media/catalog/product/cache/7c9a3bac3226bb16a4e00479967ed6c2/0/0/001126814-1_optimised_1.jpg"
+    ],
+    "description": "Aveeno Baby Kids Shampoo is specially designed for your little superhero, developed to gently cleanse and care for their delicate hair and scalp. Enriched with soothing oat and shea butter, this shampoo is perfect for children's sensitive skin and scalp. Key benefits. Gently cleanses leaving different hair types easy to manage.",
+    "keyIngredients": [
+      "Shea Butter",
+      "Dermatologist Tested",
+      "Gentle Emollients"
+    ],
+    "howToUse": "Pour a small amount into warm bathwater or onto wet skin and hair, lather gently, and rinse clean with lukewarm water.",
+    "variants": [
+      {
+        "label": "250 ml",
+        "price": 1095,
+        "mrp": null
+      }
+    ]
+  },
+  {
+    "id": "bf-1496",
+    "slug": "aveeno-baby-soothing-relief-baby-body-wash-250ml",
+    "category": "mom-baby",
+    "subCategory": "Baby Wash",
+    "brand": "Aveeno Baby",
+    "name": "Soothing Relief Baby Body Wash (250 ml)",
+    "subtitle": "250 ml · Dermatologist Tested & Gentle Emollients",
+    "price": 1140,
+    "mrp": null,
+    "tag": "New",
+    "rating": 4.7,
+    "reviewCount": 61,
+    "inStock": true,
+    "visualForm": "baby",
+    "surfaceTone": "#F4F1EA",
+    "accentTone": "#4D7C5D",
+    "imageUrl": "https://media.beautiful.in/media/catalog/product/cache/7c9a3bac3226bb16a4e00479967ed6c2/0/0/001005487-1_optimised.jpg",
+    "galleryImages": [
+      "https://media.beautiful.in/media/catalog/product/cache/7c9a3bac3226bb16a4e00479967ed6c2/0/0/001005487-1_optimised.jpg"
+    ],
+    "description": "Tear-free soothing baby body wash formulated with natural colloidal oatmeal to gently cleanse and comfort dry, sensitive skin without stripping its moisture barrier.",
+    "keyIngredients": [
+      "Dermatologist Tested",
+      "Gentle Emollients",
+      "Hypoallergenic Base"
+    ],
+    "howToUse": "Pour a small amount into warm bathwater or onto wet skin and hair, lather gently, and rinse clean with lukewarm water.",
+    "variants": [
+      {
+        "label": "250 ml",
+        "price": 1140,
+        "mrp": null
+      }
+    ]
+  },
+  {
+    "id": "bf-1497",
+    "slug": "aveeno-baby-soothing-relief-moisture-cream-227g",
+    "category": "mom-baby",
+    "subCategory": "Baby Lotions",
+    "brand": "Aveeno Baby",
+    "name": "Soothing Relief Moisture Cream (227 g)",
+    "subtitle": "227 g · Vitamin E & Dermatologist Tested",
+    "price": 1229,
+    "mrp": 1300,
+    "tag": "New",
+    "rating": 4.7,
+    "reviewCount": 53,
+    "inStock": true,
+    "visualForm": "jar",
+    "surfaceTone": "#F4F1EA",
+    "accentTone": "#4D7C5D",
+    "imageUrl": "https://media.beautiful.in/media/catalog/product/cache/7c9a3bac3226bb16a4e00479967ed6c2/1/5/1560637a.webp",
+    "galleryImages": [
+      "https://media.beautiful.in/media/catalog/product/cache/7c9a3bac3226bb16a4e00479967ed6c2/1/5/1560637a.webp"
+    ],
+    "description": "Fragrance-free soothing relief moisture cream formulated with natural colloidal oatmeal and rich emollients to calm, nourish, and protect dry, sensitive baby skin for 24 hours.",
+    "keyIngredients": [
+      "Vitamin E",
+      "Dermatologist Tested",
+      "Gentle Emollients"
+    ],
+    "howToUse": "Smooth generously over clean face and body after bathing or whenever skin feels dry, massaging gently until absorbed.",
+    "variants": [
+      {
+        "label": "227 g",
+        "price": 1229,
+        "mrp": 1300
+      }
+    ]
+  },
+  {
+    "id": "bf-1498",
+    "slug": "aveeno-dermexa-baby-cream-100g",
+    "category": "mom-baby",
+    "subCategory": "Baby Lotions",
+    "brand": "Aveeno Baby",
+    "name": "Dermexa Moisturising Baby Cream (100 g)",
+    "subtitle": "100 g · Colloidal Oatmeal & Ceramides",
+    "price": 720,
+    "mrp": 800,
+    "tag": "Weekly Deal",
+    "rating": 4.9,
+    "reviewCount": 55,
+    "inStock": true,
+    "visualForm": "jar",
+    "surfaceTone": "#F4F1EA",
+    "accentTone": "#4D7C5D",
+    "imageUrl": "https://media.beautiful.in/media/catalog/product/cache/7c9a3bac3226bb16a4e00479967ed6c2/0/0/001012843-1_optimised.jpg",
+    "galleryImages": [
+      "https://media.beautiful.in/media/catalog/product/cache/7c9a3bac3226bb16a4e00479967ed6c2/0/0/001012843-1_optimised.jpg"
+    ],
+    "description": "Aveeno Baby Dermexa Moisturising Cream is a specially designed cream for dry, itchy, and sensitive skin. It contains a patented triple oat formula and ceramides that work together to soothe and relieve dryness and itchiness.",
+    "keyIngredients": [
+      "Colloidal Oatmeal",
+      "Ceramides",
+      "Hypoallergenic Lanolin"
+    ],
+    "howToUse": "Smooth generously over clean face and body after bathing or whenever skin feels dry, massaging gently until absorbed.",
+    "variants": [
+      {
+        "label": "100 g",
+        "price": 720,
+        "mrp": 800
+      }
+    ]
+  },
+  {
+    "id": "bf-1499",
+    "slug": "aveeno-shampoo-hydrating-products-extract",
+    "category": "mom-baby",
+    "subCategory": "Baby Wash",
+    "brand": "Aveeno Baby",
+    "name": "Kids Curly & Coily Hair Shampoo (354 ml)",
+    "subtitle": "354 ml · Colloidal Oatmeal & Shea Butter",
+    "price": 1915,
+    "mrp": null,
+    "tag": "New",
+    "rating": 4.7,
+    "reviewCount": 65,
+    "inStock": true,
+    "visualForm": "shampoo",
+    "surfaceTone": "#F4F1EA",
+    "accentTone": "#4D7C5D",
+    "imageUrl": "https://media.beautiful.in/media/catalog/product/cache/7c9a3bac3226bb16a4e00479967ed6c2/0/0/001943426-1_optimised_1.jpg",
+    "galleryImages": [
+      "https://media.beautiful.in/media/catalog/product/cache/7c9a3bac3226bb16a4e00479967ed6c2/0/0/001943426-1_optimised_1.jpg"
+    ],
+    "description": "Aveeno curly & coily hair shampoo for kids is infused with oat extract & shea butter to gently cleanse hair without stripping of its natural oils. Infused with a light scent, the toddler shampoo is specially made for children's hair.",
+    "keyIngredients": [
+      "Colloidal Oatmeal",
+      "Shea Butter",
+      "Dermatologist Tested"
+    ],
+    "howToUse": "Pour a small amount into warm bathwater or onto wet skin and hair, lather gently, and rinse clean with lukewarm water.",
+    "variants": [
+      {
+        "label": "354 ml",
+        "price": 1915,
+        "mrp": null
+      }
+    ]
+  },
+  {
+    "id": "bf-1500",
+    "slug": "aveeno-sensitive-tear-free-suitable-hypoallergenic",
+    "category": "mom-baby",
+    "subCategory": "Baby Wash",
+    "brand": "Aveeno Baby",
+    "name": "Kids Sensitive Skin Face & Body Wash with Oat Extract (532 ml)",
+    "subtitle": "532 ml · Colloidal Oatmeal & Dermatologist Tested",
+    "price": 2235,
+    "mrp": null,
+    "tag": "New",
+    "rating": 4.6,
+    "reviewCount": 64,
+    "inStock": true,
+    "visualForm": "baby",
+    "surfaceTone": "#F4F1EA",
+    "accentTone": "#4D7C5D",
+    "imageUrl": "https://media.beautiful.in/media/catalog/product/cache/7c9a3bac3226bb16a4e00479967ed6c2/0/0/001943425-1_optimised_1.jpg",
+    "galleryImages": [
+      "https://media.beautiful.in/media/catalog/product/cache/7c9a3bac3226bb16a4e00479967ed6c2/0/0/001943425-1_optimised_1.jpg"
+    ],
+    "description": "Gentle 2-in-1 Kids Face & Body wash: Enriched with oat extract and a light, kid-friendly scent to wash away dirt and germs without drying; convenient pump bottle dispenser is perfect for little hands; 18 fl oz.",
+    "keyIngredients": [
+      "Colloidal Oatmeal",
+      "Dermatologist Tested",
+      "Gentle Emollients"
+    ],
+    "howToUse": "Pour a small amount into warm bathwater or onto wet skin and hair, lather gently, and rinse clean with lukewarm water.",
+    "variants": [
+      {
+        "label": "532 ml",
+        "price": 2235,
+        "mrp": null
+      }
+    ]
+  },
+  {
+    "id": "bf-1501",
+    "slug": "banana-boat-kids-sunscreen-lotion-spf-60-240-ml",
+    "category": "mom-baby",
+    "subCategory": "Baby Lotions",
+    "brand": "Banana Boat",
+    "name": "Kids Sunscreen Lotion SPF 60 (240 ml)",
+    "subtitle": "240 ml · Broad-Spectrum UV Filters & Dermatologist Tested",
+    "price": 1375,
+    "mrp": null,
+    "tag": "New",
+    "rating": 4.8,
+    "reviewCount": 74,
+    "inStock": true,
+    "visualForm": "lotion",
+    "surfaceTone": "#FFF8EB",
+    "accentTone": "#EA580C",
+    "imageUrl": "https://media.beautiful.in/media/catalog/product/cache/7c9a3bac3226bb16a4e00479967ed6c2/7/1/71bx0rmdzql._ac_sl1500_.jpg",
+    "galleryImages": [
+      "https://media.beautiful.in/media/catalog/product/cache/7c9a3bac3226bb16a4e00479967ed6c2/7/1/71bx0rmdzql._ac_sl1500_.jpg"
+    ],
+    "description": "Banana Boat Kids sunscreen is a pediatrician tested, tear-free formula that's ultra gentle on skin with no added oils or fragrance. For moms searching for that perfect sunscreen that’s gentle on skin and provides broad spectrum UVA/UVB protection, Banana Boat has the solution.",
+    "keyIngredients": [
+      "Broad-Spectrum UV Filters",
+      "Dermatologist Tested",
+      "Gentle Emollients"
+    ],
+    "howToUse": "Apply generously onto exposed skin 15 minutes before sun exposure and reapply every 2 hours or after swimming and towel drying.",
+    "variants": [
+      {
+        "label": "240 ml",
+        "price": 1375,
+        "mrp": null
+      }
+    ]
+  },
+  {
+    "id": "bf-1502",
+    "slug": "banana-boat-kids-sunscreen-spray-spf-50-226-g",
+    "category": "mom-baby",
+    "subCategory": "Baby Lotions",
+    "brand": "Banana Boat",
+    "name": "Kids Sunscreen Spray SPF 50+ (226 g)",
+    "subtitle": "226 g · Broad-Spectrum UV Filters & Dermatologist Tested",
+    "price": 1535,
+    "mrp": 1919,
+    "tag": "Weekly Deal",
+    "rating": 4.7,
+    "reviewCount": 69,
+    "inStock": true,
+    "visualForm": "mist",
+    "surfaceTone": "#FFF8EB",
+    "accentTone": "#EA580C",
+    "imageUrl": "https://media.beautiful.in/media/catalog/product/cache/7c9a3bac3226bb16a4e00479967ed6c2/7/1/71kxuq0b9el._ac_sl1500_.jpg",
+    "galleryImages": [
+      "https://media.beautiful.in/media/catalog/product/cache/7c9a3bac3226bb16a4e00479967ed6c2/7/1/71kxuq0b9el._ac_sl1500_.jpg"
+    ],
+    "description": "Banana Boat Kids sunscreen is a pediatrician tested, tear-free formula that's ultra gentle on skin with no added oils or fragrance. For moms searching for that perfect sunscreen that’s gentle on skin and provides broad spectrum UVA/UVB protection, Banana Boat has the solution.",
+    "keyIngredients": [
+      "Broad-Spectrum UV Filters",
+      "Dermatologist Tested",
+      "Gentle Emollients"
+    ],
+    "howToUse": "Apply generously onto exposed skin 15 minutes before sun exposure and reapply every 2 hours or after swimming and towel drying.",
+    "variants": [
+      {
+        "label": "226 g",
+        "price": 1535,
+        "mrp": 1919
+      }
+    ]
+  },
+  {
+    "id": "bf-1503",
+    "slug": "cantu-for-kids-leave-in-conditioner-283-g",
+    "category": "mom-baby",
+    "subCategory": "Gentle Care",
+    "brand": "Cantu",
+    "name": "Kids Leave-In-Conditioner (283 g)",
+    "subtitle": "283 g · Shea Butter & Coconut Oil",
+    "price": 954,
+    "mrp": 955,
+    "tag": "New",
+    "rating": 4.7,
+    "reviewCount": 73,
+    "inStock": true,
+    "visualForm": "shampoo",
+    "surfaceTone": "#FFF5EB",
+    "accentTone": "#C2410C",
+    "imageUrl": "https://media.beautiful.in/media/catalog/product/cache/7c9a3bac3226bb16a4e00479967ed6c2/7/3/7393f810-3bb5-4233-980e-2bc8edd10e59-1000x1000-zsgvbp4akyvzxcc9t5it1vplrjjf0yzhefyomvlo.jpg",
+    "galleryImages": [
+      "https://media.beautiful.in/media/catalog/product/cache/7c9a3bac3226bb16a4e00479967ed6c2/7/3/7393f810-3bb5-4233-980e-2bc8edd10e59-1000x1000-zsgvbp4akyvzxcc9t5it1vplrjjf0yzhefyomvlo.jpg"
+    ],
+    "description": "With Shea Butter, Coconut Oil & Honey. Condition. No Drying Alcohol, Silicones. No Mineral Oil, Sulfates, Parabens, Phthalates, Paraffin or Propylene Glycol. Cruelty Free. Good For :. Type 2 Waves. Type 3 Curls. Type 4 Coils. Cantu Leave-In Conditioning Cream. Intense moisture to help protect against damage. Why It Works:.",
+    "keyIngredients": [
+      "Shea Butter",
+      "Coconut Oil",
+      "Dermatologist Tested"
+    ],
+    "howToUse": "Smooth a small amount through damp hair section by section from mid-lengths to ends and style gently as desired.",
+    "variants": [
+      {
+        "label": "283 g",
+        "price": 954,
+        "mrp": 955
+      }
+    ]
+  },
+  {
+    "id": "bf-1504",
+    "slug": "cerave-baby-healing-ointment-85-g",
+    "category": "mom-baby",
+    "subCategory": "Gentle Care",
+    "brand": "CeraVe",
+    "name": "Baby Healing Ointment (85 g)",
+    "subtitle": "85 g · Ceramides & Hypoallergenic Lanolin",
+    "price": 1771,
+    "mrp": null,
+    "tag": "Bestseller",
+    "rating": 4.8,
+    "reviewCount": 74,
+    "inStock": true,
+    "visualForm": "jar",
+    "surfaceTone": "#EDF5FA",
+    "accentTone": "#0369A1",
+    "imageUrl": "https://media.beautiful.in/media/catalog/product/cache/7c9a3bac3226bb16a4e00479967ed6c2/5/1/51foti-x8ks._sl1000.jpg",
+    "galleryImages": [
+      "https://media.beautiful.in/media/catalog/product/cache/7c9a3bac3226bb16a4e00479967ed6c2/5/1/51foti-x8ks._sl1000.jpg"
+    ],
+    "description": "Dermatologist-developed baby healing ointment with three essential ceramides, petrolatum, and hyaluronic acid to help treat diaper rash and protect chafed skin.",
+    "keyIngredients": [
+      "Ceramides",
+      "Hypoallergenic Lanolin",
+      "Triple-Purified Petrolatum"
+    ],
+    "howToUse": "Clean and gently pat the skin dry, then smooth a thin protective layer over delicate or irritated areas with each diaper change or as needed.",
+    "variants": [
+      {
+        "label": "85 g",
+        "price": 1771,
+        "mrp": null
+      }
+    ]
+  },
+  {
+    "id": "bf-1505",
+    "slug": "cetaphil-baby-diaper-cream-with-natural-chamomile-70-g",
+    "category": "mom-baby",
+    "subCategory": "Gentle Care",
+    "brand": "Cetaphil Baby",
+    "name": "Diaper Cream With Natural Chamomile (70 g)",
+    "subtitle": "70 g · Organic Calendula & Natural Chamomile",
+    "price": 405,
+    "mrp": 449,
+    "tag": "Weekly Deal",
+    "rating": 4.6,
+    "reviewCount": 60,
+    "inStock": true,
+    "visualForm": "jar",
+    "surfaceTone": "#ECF5F8",
+    "accentTone": "#1D7496",
+    "imageUrl": "https://media.beautiful.in/media/catalog/product/cache/7c9a3bac3226bb16a4e00479967ed6c2/7/6/7613036454308-1.jpg",
+    "galleryImages": [
+      "https://media.beautiful.in/media/catalog/product/cache/7c9a3bac3226bb16a4e00479967ed6c2/7/6/7613036454308-1.jpg"
+    ],
+    "description": "Created with your little one's delicate skin in mind. Cetaphil Baby Diaper Cream with chamomile natural extract, is a gentle everyday soothing formula which protects babies from chafed skin, leaving it soft and smooth.",
+    "keyIngredients": [
+      "Organic Calendula",
+      "Natural Chamomile",
+      "Shea Butter",
+      "Vitamin E"
+    ],
+    "howToUse": "Clean and gently pat the skin dry, then smooth a thin protective layer over delicate or irritated areas with each diaper change or as needed.",
+    "variants": [
+      {
+        "label": "70 g",
+        "price": 405,
+        "mrp": 449
+      }
+    ]
+  },
+  {
+    "id": "bf-1506",
+    "slug": "cetaphil-baby-moisturising-bath-wash-230-ml",
+    "category": "mom-baby",
+    "subCategory": "Baby Wash",
+    "brand": "Cetaphil Baby",
+    "name": "Moisturising Bath & Wash (230 ml)",
+    "subtitle": "230 ml · Dermatologist Tested & Gentle Emollients",
+    "price": 851,
+    "mrp": 897,
+    "tag": "New",
+    "rating": 4.8,
+    "reviewCount": 62,
+    "inStock": true,
+    "visualForm": "baby",
+    "surfaceTone": "#ECF5F8",
+    "accentTone": "#1D7496",
+    "imageUrl": "https://media.beautiful.in/media/catalog/product/cache/7c9a3bac3226bb16a4e00479967ed6c2/9/3/9318637043309-1.jpg",
+    "galleryImages": [
+      "https://media.beautiful.in/media/catalog/product/cache/7c9a3bac3226bb16a4e00479967ed6c2/9/3/9318637043309-1.jpg"
+    ],
+    "description": "Cetaphil Baby Moisturizing Bath & Wash is designed to pour directly into running water and creates a rich lathering wash that gently cleanses skin. Its caring formula helps nourish babies' delicate skin, to support its healthy development.",
+    "keyIngredients": [
+      "Dermatologist Tested",
+      "Gentle Emollients",
+      "Hypoallergenic Base"
+    ],
+    "howToUse": "Pour a small amount into warm bathwater or onto wet skin and hair, lather gently, and rinse clean with lukewarm water.",
+    "variants": [
+      {
+        "label": "230 ml",
+        "price": 851,
+        "mrp": 897
+      }
+    ]
+  },
+  {
+    "id": "bf-1507",
+    "slug": "cetaphil-baby-moisturizing-cream-for-face-body-with-organic-calendula-85-g",
+    "category": "mom-baby",
+    "subCategory": "Baby Lotions",
+    "brand": "Cetaphil Baby",
+    "name": "Moisturizing Cream for Face & Body with Organic Calendula (85 g)",
+    "subtitle": "85 g · Organic Calendula & Panthenol (Vitamin B5)",
+    "price": 712,
+    "mrp": 749,
+    "tag": "Bestseller",
+    "rating": 4.7,
+    "reviewCount": 69,
+    "inStock": true,
+    "visualForm": "jar",
+    "surfaceTone": "#ECF5F8",
+    "accentTone": "#1D7496",
+    "imageUrl": "https://media.beautiful.in/media/catalog/product/cache/7c9a3bac3226bb16a4e00479967ed6c2/5/1/51ky1da1kwl._sl1080_.jpg",
+    "galleryImages": [
+      "https://media.beautiful.in/media/catalog/product/cache/7c9a3bac3226bb16a4e00479967ed6c2/5/1/51ky1da1kwl._sl1080_.jpg"
+    ],
+    "description": "Rich face and body moisturizing cream formulated with organic calendula extract, sweet almond oil, and sunflower seed oil to nourish and soothe baby skin.",
+    "keyIngredients": [
+      "Organic Calendula",
+      "Panthenol (Vitamin B5)",
+      "Vitamin E",
+      "Allantoin"
+    ],
+    "howToUse": "Smooth generously over clean face and body after bathing or whenever skin feels dry, massaging gently until absorbed.",
+    "variants": [
+      {
+        "label": "85 g",
+        "price": 712,
+        "mrp": 749
+      }
+    ]
+  },
+  {
+    "id": "bf-1508",
+    "slug": "cetaphil-baby-soothing-moisturising-cream-100-g",
+    "category": "mom-baby",
+    "subCategory": "Baby Lotions",
+    "brand": "Cetaphil Baby",
+    "name": "Soothing Moisturising Cream (100 g)",
+    "subtitle": "100 g · Dermatologist Tested & Gentle Emollients",
+    "price": 474,
+    "mrp": 499,
+    "tag": "New",
+    "rating": 4.8,
+    "reviewCount": 70,
+    "inStock": true,
+    "visualForm": "jar",
+    "surfaceTone": "#ECF5F8",
+    "accentTone": "#1D7496",
+    "imageUrl": "https://media.beautiful.in/media/catalog/product/cache/7c9a3bac3226bb16a4e00479967ed6c2/6/1/61wfdhzprxl._sl1500_.jpg",
+    "galleryImages": [
+      "https://media.beautiful.in/media/catalog/product/cache/7c9a3bac3226bb16a4e00479967ed6c2/6/1/61wfdhzprxl._sl1500_.jpg"
+    ],
+    "description": "Gentle, dermatologist-recommended baby soothing moisturising cream formulated with organic calendula and nourishing emollients to calm and hydrate delicate skin.",
+    "keyIngredients": [
+      "Dermatologist Tested",
+      "Gentle Emollients",
+      "Hypoallergenic Base"
+    ],
+    "howToUse": "Smooth generously over clean face and body after bathing or whenever skin feels dry, massaging gently until absorbed.",
+    "variants": [
+      {
+        "label": "100 g",
+        "price": 474,
+        "mrp": 499
+      }
+    ]
+  },
+  {
+    "id": "bf-1509",
+    "slug": "cetaphil-baby-with-organic-calendula-gentle-wash-230-ml",
+    "category": "mom-baby",
+    "subCategory": "Baby Wash",
+    "brand": "Cetaphil Baby",
+    "name": "With Organic Calendula Gentle Wash (230 ml)",
+    "subtitle": "230 ml · Organic Calendula & Dermatologist Tested",
+    "price": 765,
+    "mrp": 849,
+    "tag": "Weekly Deal",
+    "rating": 4.7,
+    "reviewCount": 61,
+    "inStock": true,
+    "visualForm": "baby",
+    "surfaceTone": "#ECF5F8",
+    "accentTone": "#1D7496",
+    "imageUrl": "https://media.beautiful.in/media/catalog/product/cache/7c9a3bac3226bb16a4e00479967ed6c2/5/1/51tdtq2ulrl._sl1080_.jpg",
+    "galleryImages": [
+      "https://media.beautiful.in/media/catalog/product/cache/7c9a3bac3226bb16a4e00479967ed6c2/5/1/51tdtq2ulrl._sl1080_.jpg"
+    ],
+    "description": "Cetaphil Baby Gentle Wash with organic calendula has a rich lathering formula that gently cleanses skin. Its caring formula helps nourish babies' delicate skin, to support healthy development of the skin.",
+    "keyIngredients": [
+      "Organic Calendula",
+      "Dermatologist Tested",
+      "Gentle Emollients"
+    ],
+    "howToUse": "Pour a small amount into warm bathwater or onto wet skin and hair, lather gently, and rinse clean with lukewarm water.",
+    "variants": [
+      {
+        "label": "230 ml",
+        "price": 765,
+        "mrp": 849
+      }
+    ]
+  },
+  {
+    "id": "bf-1510",
+    "slug": "chicco-baby-moments-diaper-rash-cream-100ml",
+    "category": "mom-baby",
+    "subCategory": "Gentle Care",
+    "brand": "Chicco",
+    "name": "Baby Moments Diaper Rash Cream (100 ml)",
+    "subtitle": "100 ml · Panthenol (Vitamin B5) & Zinc Oxide",
+    "price": 320,
+    "mrp": 349,
+    "tag": "New",
+    "rating": 4.8,
+    "reviewCount": 74,
+    "inStock": true,
+    "visualForm": "jar",
+    "surfaceTone": "#EFF5FB",
+    "accentTone": "#0369A1",
+    "imageUrl": "https://media.beautiful.in/media/catalog/product/cache/7c9a3bac3226bb16a4e00479967ed6c2/8/0/8058664152476-1.png",
+    "galleryImages": [
+      "https://media.beautiful.in/media/catalog/product/cache/7c9a3bac3226bb16a4e00479967ed6c2/8/0/8058664152476-1.png"
+    ],
+    "description": "To protect and preserve the natural softness and delicacy of a baby's skin amidst constant nappy change and cleansing can be really difficult for any parent. The New Baby Moments Diaper Rash Cream has an Advanced formula that does not contain Phenoxyethanol & Parabens.",
+    "keyIngredients": [
+      "Panthenol (Vitamin B5)",
+      "Zinc Oxide",
+      "Dermatologist Tested"
+    ],
+    "howToUse": "Clean and gently pat the skin dry, then smooth a thin protective layer over delicate or irritated areas with each diaper change or as needed.",
+    "variants": [
+      {
+        "label": "100 ml",
+        "price": 320,
+        "mrp": 349
+      }
+    ]
+  },
+  {
+    "id": "bf-1511",
+    "slug": "chicco-bubble-gum-kids-toothpaste-50-g",
+    "category": "mom-baby",
+    "subCategory": "Gentle Care",
+    "brand": "Chicco",
+    "name": "Bubble Gum Kids Toothpaste (50 g)",
+    "subtitle": "50 g · Xylitol & Oral Care Complex & Dermatologist Tested",
+    "price": 170,
+    "mrp": 179,
+    "tag": "New",
+    "rating": 4.8,
+    "reviewCount": 66,
+    "inStock": true,
+    "visualForm": "baby",
+    "surfaceTone": "#EFF5FB",
+    "accentTone": "#0369A1",
+    "imageUrl": "https://media.beautiful.in/media/catalog/product/cache/7c9a3bac3226bb16a4e00479967ed6c2/b/u/bubble_gum.jpg",
+    "galleryImages": [
+      "https://media.beautiful.in/media/catalog/product/cache/7c9a3bac3226bb16a4e00479967ed6c2/b/u/bubble_gum.jpg"
+    ],
+    "description": "Age Group : 12 Months - 6 Years. It is a no fluoride formula. Fluoride is required only after a certain age and in right amount. Since babies are not yet trained to spit out excess fluoride intake may lead to Fluorosis. It has Xylitol that helps in preventing dental cavities.",
+    "keyIngredients": [
+      "Xylitol & Oral Care Complex",
+      "Dermatologist Tested",
+      "Gentle Emollients"
+    ],
+    "howToUse": "Apply a pea-sized amount onto a soft children’s toothbrush, brush gently for two minutes under adult supervision, and rinse thoroughly.",
+    "variants": [
+      {
+        "label": "50 g",
+        "price": 170,
+        "mrp": 179
+      }
+    ]
+  },
+  {
+    "id": "bf-1512",
+    "slug": "chicco-mild-mint-dentifricio-toothpaste-70g",
+    "category": "mom-baby",
+    "subCategory": "Gentle Care",
+    "brand": "Chicco",
+    "name": "Mild Mint Dentifricio Toothpaste (70 g)",
+    "subtitle": "70 g · Xylitol & Oral Care Complex & Dermatologist Tested",
+    "price": 152,
+    "mrp": 179,
+    "tag": "Weekly Deal",
+    "rating": 4.8,
+    "reviewCount": 66,
+    "inStock": true,
+    "visualForm": "baby",
+    "surfaceTone": "#EFF5FB",
+    "accentTone": "#0369A1",
+    "imageUrl": "https://media.beautiful.in/media/catalog/product/cache/7c9a3bac3226bb16a4e00479967ed6c2/8/0/8058664132546-1.jpg",
+    "galleryImages": [
+      "https://media.beautiful.in/media/catalog/product/cache/7c9a3bac3226bb16a4e00479967ed6c2/8/0/8058664132546-1.jpg"
+    ],
+    "description": "With Fluoride Formula Kids of age 6+ years has permanent teeth hence, right amount of fluoride is needed in their toothpaste to protects the permanent teethe against the tooth decay by strengthening the enamel. Chicco Mild Mint Toothpaste has the age appropriate fluoride for mild mint Flavour.",
+    "keyIngredients": [
+      "Xylitol & Oral Care Complex",
+      "Dermatologist Tested",
+      "Gentle Emollients"
+    ],
+    "howToUse": "Apply a pea-sized amount onto a soft children’s toothbrush, brush gently for two minutes under adult supervision, and rinse thoroughly.",
+    "variants": [
+      {
+        "label": "70 g",
+        "price": 152,
+        "mrp": 179
+      }
+    ]
+  },
+  {
+    "id": "bf-1513",
+    "slug": "chicco-mix-fruit-dentifricio-toothpaste-50g",
+    "category": "mom-baby",
+    "subCategory": "Gentle Care",
+    "brand": "Chicco",
+    "name": "Mix Fruit Dentifricio Toothpaste (50 g)",
+    "subtitle": "50 g · Xylitol & Oral Care Complex & Dermatologist Tested",
+    "price": 165,
+    "mrp": 179,
+    "tag": "New",
+    "rating": 4.6,
+    "reviewCount": 64,
+    "inStock": true,
+    "visualForm": "baby",
+    "surfaceTone": "#EFF5FB",
+    "accentTone": "#0369A1",
+    "imageUrl": "https://media.beautiful.in/media/catalog/product/cache/7c9a3bac3226bb16a4e00479967ed6c2/8/0/8058664132522-1.jpg",
+    "galleryImages": [
+      "https://media.beautiful.in/media/catalog/product/cache/7c9a3bac3226bb16a4e00479967ed6c2/8/0/8058664132522-1.jpg"
+    ],
+    "description": "Chicco Toothpaste Mix Fruit flavour has Xylitol that helps prevent cavity. Xylitol is unfermentable which prevents the cavity-causing bacteria to feed on the enamel, there by restricting bacterial growth. Abrasivity in toothpaste is measured in terms of RDA-Relative Dentin Abrasion.",
+    "keyIngredients": [
+      "Xylitol & Oral Care Complex",
+      "Dermatologist Tested",
+      "Gentle Emollients"
+    ],
+    "howToUse": "Apply a pea-sized amount onto a soft children’s toothbrush, brush gently for two minutes under adult supervision, and rinse thoroughly.",
+    "variants": [
+      {
+        "label": "50 g",
+        "price": 165,
+        "mrp": 179
+      }
+    ]
+  },
+  {
+    "id": "bf-1514",
+    "slug": "desitin-diaper-rash-cream,-daily-defense-113gm",
+    "category": "mom-baby",
+    "subCategory": "Gentle Care",
+    "brand": "Desitin",
+    "name": "Daily Defense Diaper Rash Cream (113 g)",
+    "subtitle": "113 g · Zinc Oxide & Dermatologist Tested",
+    "price": 1225,
+    "mrp": null,
+    "tag": "New",
+    "rating": 4.9,
+    "reviewCount": 51,
+    "inStock": true,
+    "visualForm": "jar",
+    "surfaceTone": "#EFF6FF",
+    "accentTone": "#1D4ED8",
+    "imageUrl": "https://media.beautiful.in/media/catalog/product/cache/7c9a3bac3226bb16a4e00479967ed6c2/2/0/20_7234d282-a35b-40d9-88d3-56e5871cca3c.jpg",
+    "galleryImages": [
+      "https://media.beautiful.in/media/catalog/product/cache/7c9a3bac3226bb16a4e00479967ed6c2/2/0/20_7234d282-a35b-40d9-88d3-56e5871cca3c.jpg"
+    ],
+    "description": "Hypoallergenic, dermatologist-tested daily defense cream with 13% zinc oxide that seals out wetness and rapidly calms diaper rash discomfort.",
+    "keyIngredients": [
+      "Zinc Oxide",
+      "Dermatologist Tested",
+      "Gentle Emollients"
+    ],
+    "howToUse": "Clean and gently pat the skin dry, then smooth a thin protective layer over delicate or irritated areas with each diaper change or as needed.",
+    "variants": [
+      {
+        "label": "113 g",
+        "price": 1225,
+        "mrp": null
+      }
+    ]
+  },
+  {
+    "id": "bf-1515",
+    "slug": "baby-dove-derma-protect-moisturising-wash-400ml",
+    "category": "mom-baby",
+    "subCategory": "Baby Wash",
+    "brand": "Dove Baby",
+    "name": "Derma Protect Moisturising Wash (400 ml)",
+    "subtitle": "400 ml · Colloidal Oatmeal & Dermatologist Tested",
+    "price": 475,
+    "mrp": null,
+    "tag": "New",
+    "rating": 4.7,
+    "reviewCount": 53,
+    "inStock": true,
+    "visualForm": "baby",
+    "surfaceTone": "#F3F6FB",
+    "accentTone": "#4A759E",
+    "imageUrl": "https://media.beautiful.in/media/catalog/product/cache/7c9a3bac3226bb16a4e00479967ed6c2/8/9/8901030880896-1.jpg",
+    "galleryImages": [
+      "https://media.beautiful.in/media/catalog/product/cache/7c9a3bac3226bb16a4e00479967ed6c2/8/9/8901030880896-1.jpg"
+    ],
+    "description": "When your little one suffers from extremely dry, itchy & eczema-prone skin, finding a baby wash to suit their sensitive skin can feel overwhelming and involves multiple trials and errors. Introducing the Baby Dove Derma Protect Moisturising Wash: a baby washes for babies with extremely dry, sensitive & eczema-prone skin.",
+    "keyIngredients": [
+      "Colloidal Oatmeal",
+      "Dermatologist Tested",
+      "Gentle Emollients"
+    ],
+    "howToUse": "Pour a small amount into warm bathwater or onto wet skin and hair, lather gently, and rinse clean with lukewarm water.",
+    "variants": [
+      {
+        "label": "400 ml",
+        "price": 475,
+        "mrp": null
+      }
+    ]
+  },
+  {
+    "id": "bf-1516",
+    "slug": "johnson-s-baby-bath-1000-ml",
+    "category": "mom-baby",
+    "subCategory": "Baby Wash",
+    "brand": "Johnson's Baby",
+    "name": "Classic Baby Bath (1000 ml)",
+    "subtitle": "1000 ml · Dermatologist Tested & Gentle Emollients",
+    "price": 1080,
+    "mrp": null,
+    "tag": "New",
+    "rating": 4.7,
+    "reviewCount": 57,
+    "inStock": true,
+    "visualForm": "baby",
+    "surfaceTone": "#FDF5F7",
+    "accentTone": "#DB2777",
+    "imageUrl": "https://media.beautiful.in/media/catalog/product/cache/7c9a3bac3226bb16a4e00479967ed6c2/7/1/71jtjonsebl.jpg",
+    "galleryImages": [
+      "https://media.beautiful.in/media/catalog/product/cache/7c9a3bac3226bb16a4e00479967ed6c2/7/1/71jtjonsebl.jpg"
+    ],
+    "description": "Johnson's Baby bath with a soap-free formula that gently cleanses baby’s delicate skin. pH Balanced, Hypoallergenic and soap free Gently cleanses skin without drying Tested with pediatricians.",
+    "keyIngredients": [
+      "Dermatologist Tested",
+      "Gentle Emollients",
+      "Hypoallergenic Base"
+    ],
+    "howToUse": "Pour a small amount into warm bathwater or onto wet skin and hair, lather gently, and rinse clean with lukewarm water.",
+    "variants": [
+      {
+        "label": "1000 ml",
+        "price": 1080,
+        "mrp": null
+      }
+    ]
+  },
+  {
+    "id": "bf-1517",
+    "slug": "johnsons-fragrance-free-baby-jelly-250ml",
+    "category": "mom-baby",
+    "subCategory": "Gentle Care",
+    "brand": "Johnson's Baby",
+    "name": "Fragrance Free Baby Jelly (250 ml)",
+    "subtitle": "250 ml · Dermatologist Tested & Gentle Emollients",
+    "price": 360,
+    "mrp": null,
+    "tag": "New",
+    "rating": 4.7,
+    "reviewCount": 57,
+    "inStock": true,
+    "visualForm": "jar",
+    "surfaceTone": "#FDF5F7",
+    "accentTone": "#DB2777",
+    "imageUrl": "https://media.beautiful.in/media/catalog/product/cache/7c9a3bac3226bb16a4e00479967ed6c2/g/t/gt-2023-01-21t124242.600.png",
+    "galleryImages": [
+      "https://media.beautiful.in/media/catalog/product/cache/7c9a3bac3226bb16a4e00479967ed6c2/g/t/gt-2023-01-21t124242.600.png"
+    ],
+    "description": "It has a soft texture that spreads easily and is enriched with nourishing oils to help smooth and soften the skin. It provides moisture protection and is also ideal for mom to use on dry skin on her heels, elbows and lips. Fragrance-free. Soft and spreads easily. Suitable as skin barrier protection or as a moisturiser.",
+    "keyIngredients": [
+      "Dermatologist Tested",
+      "Gentle Emollients",
+      "Hypoallergenic Base"
+    ],
+    "howToUse": "Clean and gently pat the skin dry, then smooth a thin protective layer over delicate or irritated areas with each diaper change or as needed.",
+    "variants": [
+      {
+        "label": "250 ml",
+        "price": 360,
+        "mrp": null
+      }
+    ]
+  },
+  {
+    "id": "bf-1518",
+    "slug": "johnson-s-milk-oats-baby-bath-1000-ml",
+    "category": "mom-baby",
+    "subCategory": "Baby Wash",
+    "brand": "Johnson's Baby",
+    "name": "Milk + Oats Baby Bath (1000 ml)",
+    "subtitle": "1000 ml · Milk Protein & Dermatologist Tested",
+    "price": 1095,
+    "mrp": null,
+    "tag": "New",
+    "rating": 4.7,
+    "reviewCount": 53,
+    "inStock": true,
+    "visualForm": "baby",
+    "surfaceTone": "#FDF5F7",
+    "accentTone": "#DB2777",
+    "imageUrl": "https://media.beautiful.in/media/catalog/product/cache/7c9a3bac3226bb16a4e00479967ed6c2/6/1/61vashgbqwl._sl1500_.jpg",
+    "galleryImages": [
+      "https://media.beautiful.in/media/catalog/product/cache/7c9a3bac3226bb16a4e00479967ed6c2/6/1/61vashgbqwl._sl1500_.jpg"
+    ],
+    "description": "Johnson's Baby is a globally renowned brand belonging to the Johnson & Johnson corporation (USA). With a history spanning over a century, Johnson's Baby specializes in producing skin and hair care products for children, trusted in many countries.",
+    "keyIngredients": [
+      "Milk Protein",
+      "Dermatologist Tested",
+      "Gentle Emollients"
+    ],
+    "howToUse": "Pour a small amount into warm bathwater or onto wet skin and hair, lather gently, and rinse clean with lukewarm water.",
+    "variants": [
+      {
+        "label": "1000 ml",
+        "price": 1095,
+        "mrp": null
+      }
+    ]
+  },
+  {
+    "id": "bf-1519",
+    "slug": "johnsons-milk+rice-baby-cream-50g",
+    "category": "mom-baby",
+    "subCategory": "Baby Lotions",
+    "brand": "Johnson's Baby",
+    "name": "Milk + Rice Baby Cream (50 g)",
+    "subtitle": "50 g · Milk Protein & Rice Extract",
+    "price": 299,
+    "mrp": null,
+    "tag": "New",
+    "rating": 4.8,
+    "reviewCount": 62,
+    "inStock": true,
+    "visualForm": "jar",
+    "surfaceTone": "#FDF5F7",
+    "accentTone": "#DB2777",
+    "imageUrl": "https://media.beautiful.in/media/catalog/product/cache/7c9a3bac3226bb16a4e00479967ed6c2/g/t/gt-2023-01-21t122923.611.png",
+    "galleryImages": [
+      "https://media.beautiful.in/media/catalog/product/cache/7c9a3bac3226bb16a4e00479967ed6c2/g/t/gt-2023-01-21t122923.611.png"
+    ],
+    "description": "Clinically mild daily baby cream enriched with milk proteins and rice extracts to lock in 24-hour moisture and keep delicate baby skin soft and protected.",
+    "keyIngredients": [
+      "Milk Protein",
+      "Rice Extract",
+      "Dermatologist Tested"
+    ],
+    "howToUse": "Smooth generously over clean face and body after bathing or whenever skin feels dry, massaging gently until absorbed.",
+    "variants": [
+      {
+        "label": "50 g",
+        "price": 299,
+        "mrp": null
+      }
+    ]
+  },
+  {
+    "id": "bf-1520",
+    "slug": "johnson-s-peach-baby-bath-1000-ml",
+    "category": "mom-baby",
+    "subCategory": "Baby Wash",
+    "brand": "Johnson's Baby",
+    "name": "Peach Baby Bath (1000 ml)",
+    "subtitle": "1000 ml · Dermatologist Tested & Gentle Emollients",
+    "price": 1095,
+    "mrp": null,
+    "tag": "New",
+    "rating": 4.9,
+    "reviewCount": 55,
+    "inStock": true,
+    "visualForm": "baby",
+    "surfaceTone": "#FDF5F7",
+    "accentTone": "#DB2777",
+    "imageUrl": "https://media.beautiful.in/media/catalog/product/cache/7c9a3bac3226bb16a4e00479967ed6c2/s/h/shopping_12.jpg",
+    "galleryImages": [
+      "https://media.beautiful.in/media/catalog/product/cache/7c9a3bac3226bb16a4e00479967ed6c2/s/h/shopping_12.jpg"
+    ],
+    "description": "Make bath time a joy for your little one with Johnson’s – Peach Bath. Infused with the goodness of Peach Fruit Extract, this bath is specially formulated to provide extra nourishment to your baby’s delicate skin.",
+    "keyIngredients": [
+      "Dermatologist Tested",
+      "Gentle Emollients",
+      "Hypoallergenic Base"
+    ],
+    "howToUse": "Pour a small amount into warm bathwater or onto wet skin and hair, lather gently, and rinse clean with lukewarm water.",
+    "variants": [
+      {
+        "label": "1000 ml",
+        "price": 1095,
+        "mrp": null
+      }
+    ]
+  },
+  {
+    "id": "bf-1521",
+    "slug": "johnsons-baby-jelly-lightly-fragranced-250ml",
+    "category": "mom-baby",
+    "subCategory": "Gentle Care",
+    "brand": "Johnson's Baby",
+    "name": "Baby Jelly Lightly Fragranced (250 ml)",
+    "subtitle": "250 ml · Dermatologist Tested & Gentle Emollients",
+    "price": 341,
+    "mrp": 426,
+    "tag": "Weekly Deal",
+    "rating": 4.8,
+    "reviewCount": 50,
+    "inStock": true,
+    "visualForm": "jar",
+    "surfaceTone": "#FDF5F7",
+    "accentTone": "#DB2777",
+    "imageUrl": "https://media.beautiful.in/media/catalog/product/cache/7c9a3bac3226bb16a4e00479967ed6c2/g/t/gt-2023-01-21t130957.645.png",
+    "galleryImages": [
+      "https://media.beautiful.in/media/catalog/product/cache/7c9a3bac3226bb16a4e00479967ed6c2/g/t/gt-2023-01-21t130957.645.png"
+    ],
+    "description": "Hypoallergenic*. Pediatrician and dermatologist-tested. Free from dyes. Our Clinically Proven Mildness formula is specially designed for baby’s delicate skin. Enriched with nourishing oil. Lightly fragranced. Helps prevent against the causes of nappy rash by creating a barrier against wetness. 24 hour moisture care to keep baby skin soft.",
+    "keyIngredients": [
+      "Dermatologist Tested",
+      "Gentle Emollients",
+      "Hypoallergenic Base"
+    ],
+    "howToUse": "Clean and gently pat the skin dry, then smooth a thin protective layer over delicate or irritated areas with each diaper change or as needed.",
+    "variants": [
+      {
+        "label": "250 ml",
+        "price": 341,
+        "mrp": 426
+      }
+    ]
+  },
+  {
+    "id": "bf-1522",
+    "slug": "johnsons-milk-rice-baby-bath-1l",
+    "category": "mom-baby",
+    "subCategory": "Baby Wash",
+    "brand": "Johnson's Baby",
+    "name": "Milk + Rice Baby Bath (1 L)",
+    "subtitle": "1 L · Milk Protein & Rice Extract",
+    "price": 1050,
+    "mrp": null,
+    "tag": "New",
+    "rating": 4.6,
+    "reviewCount": 52,
+    "inStock": true,
+    "visualForm": "baby",
+    "surfaceTone": "#FDF5F7",
+    "accentTone": "#DB2777",
+    "imageUrl": "https://media.beautiful.in/media/catalog/product/cache/7c9a3bac3226bb16a4e00479967ed6c2/_/9/_9556006060025-main.jpg",
+    "galleryImages": [
+      "https://media.beautiful.in/media/catalog/product/cache/7c9a3bac3226bb16a4e00479967ed6c2/_/9/_9556006060025-main.jpg"
+    ],
+    "description": "Johnson & Johnson Baby Milk and Rice Bath in a 1000ml bottle offers a gentle and nourishing bathing experience for your little one. Specially formulated with the combination of milk and rice extracts, this bath solution is designed to care for your baby's delicate skin.",
+    "keyIngredients": [
+      "Milk Protein",
+      "Rice Extract",
+      "Dermatologist Tested"
+    ],
+    "howToUse": "Pour a small amount into warm bathwater or onto wet skin and hair, lather gently, and rinse clean with lukewarm water.",
+    "variants": [
+      {
+        "label": "1 L",
+        "price": 1050,
+        "mrp": null
+      }
+    ]
+  },
+  {
+    "id": "bf-1523",
+    "slug": "la-roche-posay-anthelios-dermo-pediatrics-baby-50-face-and-body-50ml",
+    "category": "mom-baby",
+    "subCategory": "Baby Lotions",
+    "brand": "La Roche-Posay",
+    "name": "Anthelios Dermo-Pediatrics Baby SPF 50+ Face & Body Lotion (50 ml)",
+    "subtitle": "50 ml · Shea Butter & Broad-Spectrum UV Filters",
+    "price": 2195,
+    "mrp": null,
+    "tag": "New",
+    "rating": 4.7,
+    "reviewCount": 69,
+    "inStock": true,
+    "visualForm": "lotion",
+    "surfaceTone": "#EDF7FC",
+    "accentTone": "#0284C7",
+    "imageUrl": "https://media.beautiful.in/media/catalog/product/cache/7c9a3bac3226bb16a4e00479967ed6c2/u/n/untitled_design_29__1.png",
+    "galleryImages": [
+      "https://media.beautiful.in/media/catalog/product/cache/7c9a3bac3226bb16a4e00479967ed6c2/u/n/untitled_design_29__1.png"
+    ],
+    "description": "Pediatrician-tested ultra-gentle SPF 50+ face and body sunscreen formulated for sensitive, atopic-prone baby skin with high UVA/UVB protection.",
+    "keyIngredients": [
+      "Shea Butter",
+      "Broad-Spectrum UV Filters",
+      "Dermatologist Tested"
+    ],
+    "howToUse": "Apply generously onto exposed skin 15 minutes before sun exposure and reapply every 2 hours or after swimming and towel drying.",
+    "variants": [
+      {
+        "label": "50 ml",
+        "price": 2195,
+        "mrp": null
+      }
+    ]
+  },
+  {
+    "id": "bf-1524",
+    "slug": "mamaearth-baby-deeply-nourishing-body-wash-for-babies-200-ml",
+    "category": "mom-baby",
+    "subCategory": "Baby Wash",
+    "brand": "Mamaearth",
+    "name": "Deeply Nourishing Baby Body Wash (200 ml)",
+    "subtitle": "200 ml · Dermatologist Tested & Gentle Emollients",
+    "price": 221,
+    "mrp": 249,
+    "tag": "Weekly Deal",
+    "rating": 4.9,
+    "reviewCount": 63,
+    "inStock": true,
+    "visualForm": "baby",
+    "surfaceTone": "#EFF8F3",
+    "accentTone": "#16A34A",
+    "imageUrl": "https://media.beautiful.in/media/catalog/product/cache/7c9a3bac3226bb16a4e00479967ed6c2/8/9/8906087770046-1.jpg",
+    "galleryImages": [
+      "https://media.beautiful.in/media/catalog/product/cache/7c9a3bac3226bb16a4e00479967ed6c2/8/9/8906087770046-1.jpg"
+    ],
+    "description": "Tear-free, MadeSafe-certified baby body wash enriched with coconut-based cleansers, orange essential oil, and calendula extract for gentle head-to-toe bath care.",
+    "keyIngredients": [
+      "Dermatologist Tested",
+      "Gentle Emollients",
+      "Hypoallergenic Base"
+    ],
+    "howToUse": "Pour a small amount into warm bathwater or onto wet skin and hair, lather gently, and rinse clean with lukewarm water.",
+    "variants": [
+      {
+        "label": "200 ml",
+        "price": 221,
+        "mrp": 249
+      }
+    ]
+  },
+  {
+    "id": "bf-1525",
+    "slug": "mamaearth-baby-dusting-powder-for-babies-150-g",
+    "category": "mom-baby",
+    "subCategory": "Gentle Care",
+    "brand": "Mamaearth",
+    "name": "Dusting Powder for Babies (150 g)",
+    "subtitle": "150 g · Colloidal Oatmeal & Dermatologist Tested",
+    "price": 179,
+    "mrp": 199,
+    "tag": "Weekly Deal",
+    "rating": 4.8,
+    "reviewCount": 58,
+    "inStock": true,
+    "visualForm": "baby",
+    "surfaceTone": "#EFF8F3",
+    "accentTone": "#16A34A",
+    "imageUrl": "https://media.beautiful.in/media/catalog/product/cache/7c9a3bac3226bb16a4e00479967ed6c2/8/9/8906087770558-1.jpg",
+    "galleryImages": [
+      "https://media.beautiful.in/media/catalog/product/cache/7c9a3bac3226bb16a4e00479967ed6c2/8/9/8906087770558-1.jpg"
+    ],
+    "description": "Talc-free, dermatologist-tested dusting powder made with organic arrowroot, oatmeal, and lavender to absorb excess moisture and keep baby skin cool and dry.",
+    "keyIngredients": [
+      "Colloidal Oatmeal",
+      "Dermatologist Tested",
+      "Gentle Emollients"
+    ],
+    "howToUse": "Sprinkle a small amount onto clean palms away from the baby’s face and smooth lightly onto dry skin folds.",
+    "variants": [
+      {
+        "label": "150 g",
+        "price": 179,
+        "mrp": 199
+      }
+    ]
+  },
+  {
+    "id": "bf-1526",
+    "slug": "mamaearth-baby-gentle-cleansing-shampoo-200-ml",
+    "category": "mom-baby",
+    "subCategory": "Baby Wash",
+    "brand": "Mamaearth",
+    "name": "Gentle Cleansing Baby Shampoo (200 ml)",
+    "subtitle": "200 ml · Dermatologist Tested & Gentle Emollients",
+    "price": 221,
+    "mrp": 249,
+    "tag": "Weekly Deal",
+    "rating": 4.8,
+    "reviewCount": 62,
+    "inStock": true,
+    "visualForm": "shampoo",
+    "surfaceTone": "#EFF8F3",
+    "accentTone": "#16A34A",
+    "imageUrl": "https://media.beautiful.in/media/catalog/product/cache/7c9a3bac3226bb16a4e00479967ed6c2/8/9/8906087770022-1.jpg",
+    "galleryImages": [
+      "https://media.beautiful.in/media/catalog/product/cache/7c9a3bac3226bb16a4e00479967ed6c2/8/9/8906087770022-1.jpg"
+    ],
+    "description": "Gentle, tear-free baby shampoo powered by coconut cleansers, jojoba oil, and aloe vera to softly cleanse delicate newborn scalps without dryness.",
+    "keyIngredients": [
+      "Dermatologist Tested",
+      "Gentle Emollients",
+      "Hypoallergenic Base"
+    ],
+    "howToUse": "Pour a small amount into warm bathwater or onto wet skin and hair, lather gently, and rinse clean with lukewarm water.",
+    "variants": [
+      {
+        "label": "200 ml",
+        "price": 221,
+        "mrp": 249
+      }
+    ]
+  },
+  {
+    "id": "bf-1527",
+    "slug": "mamaearth-baby-gentle-cleansing-shampoo-400-ml",
+    "category": "mom-baby",
+    "subCategory": "Baby Wash",
+    "brand": "Mamaearth",
+    "name": "Gentle Cleansing Baby Shampoo (400 ml)",
+    "subtitle": "400 ml · Dermatologist Tested & Gentle Emollients",
+    "price": 405,
+    "mrp": 499,
+    "tag": "Weekly Deal",
+    "rating": 4.6,
+    "reviewCount": 64,
+    "inStock": true,
+    "visualForm": "shampoo",
+    "surfaceTone": "#EFF8F3",
+    "accentTone": "#16A34A",
+    "imageUrl": "https://media.beautiful.in/media/catalog/product/cache/7c9a3bac3226bb16a4e00479967ed6c2/8/9/8906087770442-1.jpg",
+    "galleryImages": [
+      "https://media.beautiful.in/media/catalog/product/cache/7c9a3bac3226bb16a4e00479967ed6c2/8/9/8906087770442-1.jpg"
+    ],
+    "description": "Family-size tear-free baby shampoo formulated with coconut cleansers, jojoba oil, and aloe vera to keep baby’s scalp clean, soft, and comfortable.",
+    "keyIngredients": [
+      "Dermatologist Tested",
+      "Gentle Emollients",
+      "Hypoallergenic Base"
+    ],
+    "howToUse": "Pour a small amount into warm bathwater or onto wet skin and hair, lather gently, and rinse clean with lukewarm water.",
+    "variants": [
+      {
+        "label": "400 ml",
+        "price": 405,
+        "mrp": 499
+      }
+    ]
+  },
+  {
+    "id": "bf-1528",
+    "slug": "mamaearth-baby-milky-soft-face-cream-for-babies-60-g",
+    "category": "mom-baby",
+    "subCategory": "Baby Lotions",
+    "brand": "Mamaearth",
+    "name": "Milky Soft Baby Face Cream (60 g)",
+    "subtitle": "60 g · Cocoa Butter & Sweet Almond Oil",
+    "price": 169,
+    "mrp": 199,
+    "tag": "Weekly Deal",
+    "rating": 4.7,
+    "reviewCount": 65,
+    "inStock": true,
+    "visualForm": "jar",
+    "surfaceTone": "#EFF8F3",
+    "accentTone": "#16A34A",
+    "imageUrl": "https://media.beautiful.in/media/catalog/product/cache/7c9a3bac3226bb16a4e00479967ed6c2/8/9/8906087770534-1.jpg",
+    "galleryImages": [
+      "https://media.beautiful.in/media/catalog/product/cache/7c9a3bac3226bb16a4e00479967ed6c2/8/9/8906087770534-1.jpg"
+    ],
+    "description": "Mild daily baby face cream with milk protein, murumuru butter, and sweet almond oil to protect delicate cheeks against dryness and chapping.",
+    "keyIngredients": [
+      "Cocoa Butter",
+      "Sweet Almond Oil",
+      "Murumuru Butter",
+      "Milk Protein"
+    ],
+    "howToUse": "Smooth generously over clean face and body after bathing or whenever skin feels dry, massaging gently until absorbed.",
+    "variants": [
+      {
+        "label": "60 g",
+        "price": 169,
+        "mrp": 199
+      }
+    ]
+  },
+  {
+    "id": "bf-1529",
+    "slug": "mamaearth-baby-nourishing-hair-oil-for-babies-100-ml",
+    "category": "mom-baby",
+    "subCategory": "Gentle Care",
+    "brand": "Mamaearth",
+    "name": "Nourishing Baby Hair Oil (100 ml)",
+    "subtitle": "100 ml · Lavender Extract & Coconut Oil",
+    "price": 254,
+    "mrp": 299,
+    "tag": "Weekly Deal",
+    "rating": 4.9,
+    "reviewCount": 63,
+    "inStock": true,
+    "visualForm": "baby",
+    "surfaceTone": "#EFF8F3",
+    "accentTone": "#16A34A",
+    "imageUrl": "https://media.beautiful.in/media/catalog/product/cache/7c9a3bac3226bb16a4e00479967ed6c2/8/9/8906087770510-1.jpg",
+    "galleryImages": [
+      "https://media.beautiful.in/media/catalog/product/cache/7c9a3bac3226bb16a4e00479967ed6c2/8/9/8906087770510-1.jpg"
+    ],
+    "description": "Non-sticky, mineral-oil-free baby hair oil enriched with organic almond, avocado, and jojoba oils to deeply nourish the scalp and soften fine baby hair.",
+    "keyIngredients": [
+      "Lavender Extract",
+      "Coconut Oil",
+      "Organic Avocado Perseose",
+      "Jojoba Oil"
+    ],
+    "howToUse": "Warm a few drops between your palms and massage gently onto baby’s skin or scalp with calm, soothing strokes.",
+    "variants": [
+      {
+        "label": "100 ml",
+        "price": 254,
+        "mrp": 299
+      }
+    ]
+  },
+  {
+    "id": "bf-1530",
+    "slug": "mamaearth-baby-soothing-massage-oil-100-ml",
+    "category": "mom-baby",
+    "subCategory": "Gentle Care",
+    "brand": "Mamaearth",
+    "name": "Soothing Baby Massage Oil (100 ml)",
+    "subtitle": "100 ml · Sweet Almond Oil & Sesame Oil",
+    "price": 254,
+    "mrp": 299,
+    "tag": "Weekly Deal",
+    "rating": 4.7,
+    "reviewCount": 65,
+    "inStock": true,
+    "visualForm": "baby",
+    "surfaceTone": "#EFF8F3",
+    "accentTone": "#16A34A",
+    "imageUrl": "https://media.beautiful.in/media/catalog/product/cache/7c9a3bac3226bb16a4e00479967ed6c2/8/9/8906087770084-1.jpg",
+    "galleryImages": [
+      "https://media.beautiful.in/media/catalog/product/cache/7c9a3bac3226bb16a4e00479967ed6c2/8/9/8906087770084-1.jpg"
+    ],
+    "description": "Light, soothing baby massage oil crafted with sesame, sweet almond, and jojoba oils to comfort delicate skin and support healthy daily massage rituals.",
+    "keyIngredients": [
+      "Sweet Almond Oil",
+      "Sesame Oil",
+      "Jojoba Oil"
+    ],
+    "howToUse": "Warm a few drops between your palms and massage gently onto baby’s skin or scalp with calm, soothing strokes.",
+    "variants": [
+      {
+        "label": "100 ml",
+        "price": 254,
+        "mrp": 299
+      }
+    ]
+  },
+  {
+    "id": "bf-1531",
+    "slug": "mothercare-all-we-know-baby-hair-oil-300-ml",
+    "category": "mom-baby",
+    "subCategory": "Gentle Care",
+    "brand": "Mothercare",
+    "name": "All We Know Baby Hair Oil (300 ml)",
+    "subtitle": "300 ml · Natural Chamomile & Dermatologist Tested",
+    "price": 350,
+    "mrp": 379,
+    "tag": "New",
+    "rating": 4.8,
+    "reviewCount": 66,
+    "inStock": true,
+    "visualForm": "baby",
+    "surfaceTone": "#F3F6FA",
+    "accentTone": "#3B6E8C",
+    "imageUrl": "https://media.beautiful.in/media/catalog/product/cache/7c9a3bac3226bb16a4e00479967ed6c2/8/9/8904301752069-1.jpg",
+    "galleryImages": [
+      "https://media.beautiful.in/media/catalog/product/cache/7c9a3bac3226bb16a4e00479967ed6c2/8/9/8904301752069-1.jpg"
+    ],
+    "description": "Mild, fast-absorbing baby hair oil blended with olive oil and chamomile extract to nourish delicate scalps and leave baby hair naturally soft.",
+    "keyIngredients": [
+      "Natural Chamomile",
+      "Dermatologist Tested",
+      "Gentle Emollients"
+    ],
+    "howToUse": "Warm a few drops between your palms and massage gently onto baby’s skin or scalp with calm, soothing strokes.",
+    "variants": [
+      {
+        "label": "300 ml",
+        "price": 350,
+        "mrp": 379
+      }
+    ]
+  },
+  {
+    "id": "bf-1532",
+    "slug": "mothercare-all-we-know-baby-top-to-toe-wash-300ml",
+    "category": "mom-baby",
+    "subCategory": "Baby Wash",
+    "brand": "Mothercare",
+    "name": "All We Know Baby Top To Toe Wash (300 ml)",
+    "subtitle": "300 ml · Natural Chamomile & Lavender Extract",
+    "price": 350,
+    "mrp": 379,
+    "tag": "New",
+    "rating": 4.7,
+    "reviewCount": 69,
+    "inStock": true,
+    "visualForm": "baby",
+    "surfaceTone": "#F3F6FA",
+    "accentTone": "#3B6E8C",
+    "imageUrl": "https://media.beautiful.in/media/catalog/product/cache/7c9a3bac3226bb16a4e00479967ed6c2/8/9/8904301752410-1.png",
+    "galleryImages": [
+      "https://media.beautiful.in/media/catalog/product/cache/7c9a3bac3226bb16a4e00479967ed6c2/8/9/8904301752410-1.png"
+    ],
+    "description": "Mild, pH-balanced top-to-toe baby wash enriched with natural chamomile and soothing olive oil extracts for gentle head-to-toe cleansing from newborn baths onward.",
+    "keyIngredients": [
+      "Natural Chamomile",
+      "Lavender Extract",
+      "Olive Oil"
+    ],
+    "howToUse": "Pour a small amount into warm bathwater or onto wet skin and hair, lather gently, and rinse clean with lukewarm water.",
+    "variants": [
+      {
+        "label": "300 ml",
+        "price": 350,
+        "mrp": 379
+      }
+    ]
+  },
+  {
+    "id": "bf-1533",
+    "slug": "mustela-baby-massage-oil-100ml",
+    "category": "mom-baby",
+    "subCategory": "Gentle Care",
+    "brand": "Mustela",
+    "name": "Baby Massage Oil (100 ml)",
+    "subtitle": "100 ml · Organic Avocado Perseose & Dermatologist Tested",
+    "price": 1087,
+    "mrp": 1150,
+    "tag": "New",
+    "rating": 4.6,
+    "reviewCount": 76,
+    "inStock": true,
+    "visualForm": "baby",
+    "surfaceTone": "#EFF6FB",
+    "accentTone": "#0EA5E9",
+    "imageUrl": "https://media.beautiful.in/media/catalog/product/cache/7c9a3bac3226bb16a4e00479967ed6c2/8/3/833a5273504105035860-1.jpg",
+    "galleryImages": [
+      "https://media.beautiful.in/media/catalog/product/cache/7c9a3bac3226bb16a4e00479967ed6c2/8/3/833a5273504105035860-1.jpg"
+    ],
+    "description": "99% natural-origin baby massage oil blending organic avocado oil, pomegranate seed oil, and sunflower oil to nourish delicate skin and lock in moisture.",
+    "keyIngredients": [
+      "Organic Avocado Perseose",
+      "Dermatologist Tested",
+      "Gentle Emollients"
+    ],
+    "howToUse": "Warm a few drops between your palms and massage gently onto baby’s skin or scalp with calm, soothing strokes.",
+    "variants": [
+      {
+        "label": "100 ml",
+        "price": 1087,
+        "mrp": 1150
+      }
+    ]
+  },
+  {
+    "id": "bf-1534",
+    "slug": "mustela-hydra-baby-facial-cream-40ml",
+    "category": "mom-baby",
+    "subCategory": "Baby Lotions",
+    "brand": "Mustela",
+    "name": "Hydra Baby Facial Cream (40 ml)",
+    "subtitle": "40 ml · Shea Butter & Vitamin E",
+    "price": 545,
+    "mrp": 600,
+    "tag": "New",
+    "rating": 4.6,
+    "reviewCount": 68,
+    "inStock": true,
+    "visualForm": "jar",
+    "surfaceTone": "#EFF6FB",
+    "accentTone": "#0EA5E9",
+    "imageUrl": "https://media.beautiful.in/media/catalog/product/cache/7c9a3bac3226bb16a4e00479967ed6c2/g/t/gt_13_f2f16e47-0b5c-420d-a4ea-e007a2efd263.png",
+    "galleryImages": [
+      "https://media.beautiful.in/media/catalog/product/cache/7c9a3bac3226bb16a4e00479967ed6c2/g/t/gt_13_f2f16e47-0b5c-420d-a4ea-e007a2efd263.png"
+    ],
+    "description": "Avocado perseose is a patented, biomimetic natural active ingredient that hydrates and helps the development of the baby’s fragile and immature skin barrier;. Plant-based glycerin, known for its moisturizing properties, limits water loss from the skin;. Jojoba oil moisturizes the skin;.",
+    "keyIngredients": [
+      "Shea Butter",
+      "Vitamin E",
+      "Organic Avocado Perseose",
+      "Jojoba Oil"
+    ],
+    "howToUse": "Smooth generously over clean face and body after bathing or whenever skin feels dry, massaging gently until absorbed.",
+    "variants": [
+      {
+        "label": "40 ml",
+        "price": 545,
+        "mrp": 600
+      }
+    ]
+  },
+  {
+    "id": "bf-1535",
+    "slug": "mustela-spf-50-uvb-very-high-protection-lotion-40-ml",
+    "category": "mom-baby",
+    "subCategory": "Baby Lotions",
+    "brand": "Mustela",
+    "name": "SPF 50+ UVB Very High Protection Lotion (40 ml)",
+    "subtitle": "40 ml · Organic Avocado Perseose & Broad-Spectrum UV Filters",
+    "price": 1491,
+    "mrp": 1670,
+    "tag": "Weekly Deal",
+    "rating": 4.9,
+    "reviewCount": 67,
+    "inStock": true,
+    "visualForm": "lotion",
+    "surfaceTone": "#EFF6FB",
+    "accentTone": "#0EA5E9",
+    "imageUrl": "https://media.beautiful.in/media/catalog/product/cache/7c9a3bac3226bb16a4e00479967ed6c2/3/5/3504105036768-1_1.jpg",
+    "galleryImages": [
+      "https://media.beautiful.in/media/catalog/product/cache/7c9a3bac3226bb16a4e00479967ed6c2/3/5/3504105036768-1_1.jpg"
+    ],
+    "description": "Very high protection sun lotion SPF50+ with organic avocado protects skin against UVA and UVB rays for the entire family from birth on including atopic-prone skin and pregnant women. Easy to apply, it is a very water and sand-resistant formula. Newborns out of NICU, in case of unavoidable sun exposure.",
+    "keyIngredients": [
+      "Organic Avocado Perseose",
+      "Broad-Spectrum UV Filters",
+      "Dermatologist Tested"
+    ],
+    "howToUse": "Apply generously onto exposed skin 15 minutes before sun exposure and reapply every 2 hours or after swimming and towel drying.",
+    "variants": [
+      {
+        "label": "40 ml",
+        "price": 1491,
+        "mrp": 1670
+      }
+    ]
+  },
+  {
+    "id": "bf-1536",
+    "slug": "nivea-sun-kids-protect-care-50-200-ml",
+    "category": "mom-baby",
+    "subCategory": "Baby Lotions",
+    "brand": "Nivea",
+    "name": "SUN Kids Protect & Care Lotion SPF 50+ (200 ml)",
+    "subtitle": "200 ml · Broad-Spectrum UV Filters & Dermatologist Tested",
+    "price": 740,
+    "mrp": null,
+    "tag": "New",
+    "rating": 4.6,
+    "reviewCount": 68,
+    "inStock": true,
+    "visualForm": "lotion",
+    "surfaceTone": "#EFF4FA",
+    "accentTone": "#1E3A8A",
+    "imageUrl": "https://media.beautiful.in/media/catalog/product/cache/7c9a3bac3226bb16a4e00479967ed6c2/4/0/4005808439836-1.png",
+    "galleryImages": [
+      "https://media.beautiful.in/media/catalog/product/cache/7c9a3bac3226bb16a4e00479967ed6c2/4/0/4005808439836-1.png"
+    ],
+    "description": "Water-resistant kids SPF 50+ moisturizing sun lotion delivering immediate broad-spectrum UVA/UVB protection formulated for children’s sensitive skin.",
+    "keyIngredients": [
+      "Broad-Spectrum UV Filters",
+      "Dermatologist Tested",
+      "Gentle Emollients"
+    ],
+    "howToUse": "Apply generously onto exposed skin 15 minutes before sun exposure and reapply every 2 hours or after swimming and towel drying.",
+    "variants": [
+      {
+        "label": "200 ml",
+        "price": 740,
+        "mrp": null
+      }
+    ]
+  },
+  {
+    "id": "bf-1537",
+    "slug": "palmer-s-cocoa-butter-formula-massage-cream-for-stretch-marks-125-g",
+    "category": "mom-baby",
+    "subCategory": "Baby Lotions",
+    "brand": "Palmer's",
+    "name": "Cocoa Butter Formula Massage Cream For Stretch Marks (125 g)",
+    "subtitle": "125 g · Shea Butter & Cocoa Butter",
+    "price": 593,
+    "mrp": 625,
+    "tag": "New",
+    "rating": 4.8,
+    "reviewCount": 58,
+    "inStock": true,
+    "visualForm": "jar",
+    "surfaceTone": "#FAF5EC",
+    "accentTone": "#92400E",
+    "imageUrl": "https://media.beautiful.in/media/catalog/product/cache/7c9a3bac3226bb16a4e00479967ed6c2/0/1/010181040351-1.jpg",
+    "galleryImages": [
+      "https://media.beautiful.in/media/catalog/product/cache/7c9a3bac3226bb16a4e00479967ed6c2/0/1/010181040351-1.jpg"
+    ],
+    "description": "Palmer's Cocoa Butter Massage Cream for Stretch Marks. Helps visibly improve skin elasticity and reduce the appearance of stretch marks. Pure Cocoa and Shea Butter, Natural Oils, Collagen, Elastin & Lutein keep skin moisturized and supple for 48 hours allowing the it to stretch more easily.",
+    "keyIngredients": [
+      "Shea Butter",
+      "Cocoa Butter",
+      "Dermatologist Tested"
+    ],
+    "howToUse": "Massage gently in circular motions onto tummy, hips, thighs, and bust twice daily to support skin suppleness and hydration.",
+    "variants": [
+      {
+        "label": "125 g",
+        "price": 593,
+        "mrp": 625
+      }
+    ]
+  },
+  {
+    "id": "bf-1538",
+    "slug": "palmer-s-cocoa-butter-formula-with-vitamin-e-tummy-butter-for-stretch-marks-125g",
+    "category": "mom-baby",
+    "subCategory": "Baby Lotions",
+    "brand": "Palmer's",
+    "name": "Cocoa Butter Formula with Vitamin E Tummy Butter for Stretch Marks (125 g)",
+    "subtitle": "125 g · Shea Butter & Cocoa Butter",
+    "price": 680,
+    "mrp": 750,
+    "tag": "New",
+    "rating": 4.7,
+    "reviewCount": 57,
+    "inStock": true,
+    "visualForm": "jar",
+    "surfaceTone": "#FAF5EC",
+    "accentTone": "#92400E",
+    "imageUrl": "https://media.beautiful.in/media/catalog/product/cache/7c9a3bac3226bb16a4e00479967ed6c2/0/1/010181040764-1.png",
+    "galleryImages": [
+      "https://media.beautiful.in/media/catalog/product/cache/7c9a3bac3226bb16a4e00479967ed6c2/0/1/010181040764-1.png"
+    ],
+    "description": "Rich concentrated tummy butter blending pure cocoa butter, vitamin E, collagen, and elastin to deeply hydrate stretching pregnancy skin overnight.",
+    "keyIngredients": [
+      "Shea Butter",
+      "Cocoa Butter",
+      "Vitamin E"
+    ],
+    "howToUse": "Massage gently in circular motions onto tummy, hips, thighs, and bust twice daily to support skin suppleness and hydration.",
+    "variants": [
+      {
+        "label": "125 g",
+        "price": 680,
+        "mrp": 750
+      }
+    ]
+  },
+  {
+    "id": "bf-1539",
+    "slug": "pigeon-children-orange-flavor-toothpaste-45g",
+    "category": "mom-baby",
+    "subCategory": "Gentle Care",
+    "brand": "Pigeon",
+    "name": "Children Orange Flavor Toothpaste (45 g)",
+    "subtitle": "45 g · Dermatologist Tested & Gentle Emollients",
+    "price": 165,
+    "mrp": 175,
+    "tag": "New",
+    "rating": 4.8,
+    "reviewCount": 62,
+    "inStock": true,
+    "visualForm": "baby",
+    "surfaceTone": "#FEF2F4",
+    "accentTone": "#E11D48",
+    "imageUrl": "https://media.beautiful.in/media/catalog/product/cache/7c9a3bac3226bb16a4e00479967ed6c2/4/9/4902508264518-1.jpg",
+    "galleryImages": [
+      "https://media.beautiful.in/media/catalog/product/cache/7c9a3bac3226bb16a4e00479967ed6c2/4/9/4902508264518-1.jpg"
+    ],
+    "description": "Safe for babies and children. Helps prevent tooth decay and promotes healthy gums. Fluoride free, SLS free. Color free. Flavor is harmless even if swallowed.",
+    "keyIngredients": [
+      "Dermatologist Tested",
+      "Gentle Emollients",
+      "Hypoallergenic Base"
+    ],
+    "howToUse": "Apply a pea-sized amount onto a soft children’s toothbrush, brush gently for two minutes under adult supervision, and rinse thoroughly.",
+    "variants": [
+      {
+        "label": "45 g",
+        "price": 165,
+        "mrp": 175
+      }
+    ]
+  },
+  {
+    "id": "bf-1540",
+    "slug": "pigeon-children-toothpaste-strawberry-45g",
+    "category": "mom-baby",
+    "subCategory": "Gentle Care",
+    "brand": "Pigeon",
+    "name": "Children Toothpaste Strawberry (45 g)",
+    "subtitle": "45 g · Dermatologist Tested & Gentle Emollients",
+    "price": 165,
+    "mrp": 175,
+    "tag": "New",
+    "rating": 4.9,
+    "reviewCount": 63,
+    "inStock": true,
+    "visualForm": "baby",
+    "surfaceTone": "#FEF2F4",
+    "accentTone": "#E11D48",
+    "imageUrl": "https://media.beautiful.in/media/catalog/product/cache/7c9a3bac3226bb16a4e00479967ed6c2/4/9/4902508264501-1.jpg",
+    "galleryImages": [
+      "https://media.beautiful.in/media/catalog/product/cache/7c9a3bac3226bb16a4e00479967ed6c2/4/9/4902508264501-1.jpg"
+    ],
+    "description": "Safe for babies and children. Helps prevent tooth decay and promotes healthy gums. Fluoride free, SLS free. Color free. Flavor is harmless even if swallowed.",
+    "keyIngredients": [
+      "Dermatologist Tested",
+      "Gentle Emollients",
+      "Hypoallergenic Base"
+    ],
+    "howToUse": "Apply a pea-sized amount onto a soft children’s toothbrush, brush gently for two minutes under adult supervision, and rinse thoroughly.",
+    "variants": [
+      {
+        "label": "45 g",
+        "price": 165,
+        "mrp": 175
+      }
+    ]
+  },
+  {
+    "id": "bf-1541",
+    "slug": "pigeon-green-apple-flavoured-toothpaste-45g",
+    "category": "mom-baby",
+    "subCategory": "Gentle Care",
+    "brand": "Pigeon",
+    "name": "Green Apple Flavoured Toothpaste (45 g)",
+    "subtitle": "45 g · Xylitol & Oral Care Complex & Dermatologist Tested",
+    "price": 165,
+    "mrp": 175,
+    "tag": "New",
+    "rating": 4.7,
+    "reviewCount": 73,
+    "inStock": true,
+    "visualForm": "baby",
+    "surfaceTone": "#FEF2F4",
+    "accentTone": "#E11D48",
+    "imageUrl": "https://media.beautiful.in/media/catalog/product/cache/7c9a3bac3226bb16a4e00479967ed6c2/4/9/4902508781992-1.jpg",
+    "galleryImages": [
+      "https://media.beautiful.in/media/catalog/product/cache/7c9a3bac3226bb16a4e00479967ed6c2/4/9/4902508781992-1.jpg"
+    ],
+    "description": "Specially Formulated for babies & children. Fluoride free & SLS Free. Colour Free. This toothpaste is an excellent cleaning paste for children's teeth. It helps prevent tooth decay and promotes healthy gum. Helps clean teeth effectively. Flavor is harmless even if swallowed.",
+    "keyIngredients": [
+      "Xylitol & Oral Care Complex",
+      "Dermatologist Tested",
+      "Gentle Emollients"
+    ],
+    "howToUse": "Apply a pea-sized amount onto a soft children’s toothbrush, brush gently for two minutes under adult supervision, and rinse thoroughly.",
+    "variants": [
+      {
+        "label": "45 g",
+        "price": 165,
+        "mrp": 175
+      }
+    ]
+  },
+  {
+    "id": "bf-1542",
+    "slug": "sebamed-baby-body-milk-100-ml",
+    "category": "mom-baby",
+    "subCategory": "Baby Lotions",
+    "brand": "SebaMed Baby",
+    "name": "Body Milk (100 ml)",
+    "subtitle": "100 ml · Shea Butter & Sweet Almond Oil",
+    "price": 600,
+    "mrp": 630,
+    "tag": "New",
+    "rating": 4.7,
+    "reviewCount": 61,
+    "inStock": true,
+    "visualForm": "lotion",
+    "surfaceTone": "#EEF6FA",
+    "accentTone": "#0284C7",
+    "imageUrl": "https://media.beautiful.in/media/catalog/product/cache/7c9a3bac3226bb16a4e00479967ed6c2/4/1/4103040019578-1.jpg",
+    "galleryImages": [
+      "https://media.beautiful.in/media/catalog/product/cache/7c9a3bac3226bb16a4e00479967ed6c2/4/1/4103040019578-1.jpg"
+    ],
+    "description": "For babies and small children skin lotion is not a luxury! Babies and young children do not have a fully developed barrier function to protect against harmful environmental factors. The sebum production is lower than in adults.",
+    "keyIngredients": [
+      "Shea Butter",
+      "Sweet Almond Oil",
+      "Plant Squalane",
+      "Allantoin"
+    ],
+    "howToUse": "Smooth generously over clean face and body after bathing or whenever skin feels dry, massaging gently until absorbed.",
+    "variants": [
+      {
+        "label": "100 ml",
+        "price": 600,
+        "mrp": 630
+      }
+    ]
+  },
+  {
+    "id": "bf-1543",
+    "slug": "sebamed-baby-body-milk-400-ml",
+    "category": "mom-baby",
+    "subCategory": "Baby Lotions",
+    "brand": "SebaMed Baby",
+    "name": "Body Milk (400 ml)",
+    "subtitle": "400 ml · Shea Butter & Sweet Almond Oil",
+    "price": 1510,
+    "mrp": 1670,
+    "tag": "Weekly Deal",
+    "rating": 4.9,
+    "reviewCount": 63,
+    "inStock": true,
+    "visualForm": "lotion",
+    "surfaceTone": "#EEF6FA",
+    "accentTone": "#0284C7",
+    "imageUrl": "https://media.beautiful.in/media/catalog/product/cache/7c9a3bac3226bb16a4e00479967ed6c2/4/1/4103040019936-1.jpg",
+    "galleryImages": [
+      "https://media.beautiful.in/media/catalog/product/cache/7c9a3bac3226bb16a4e00479967ed6c2/4/1/4103040019936-1.jpg"
+    ],
+    "description": "For babies and small children skin lotion is not a luxury! Babies and young children do not have a fully developed barrier function to protect against harmful environmental factors. The sebum production is lower than in adults.",
+    "keyIngredients": [
+      "Shea Butter",
+      "Sweet Almond Oil",
+      "Plant Squalane",
+      "Allantoin"
+    ],
+    "howToUse": "Smooth generously over clean face and body after bathing or whenever skin feels dry, massaging gently until absorbed.",
+    "variants": [
+      {
+        "label": "400 ml",
+        "price": 1510,
+        "mrp": 1670
+      }
+    ]
+  },
+  {
+    "id": "bf-1544",
+    "slug": "sebamed-baby-bubble-bath-200-ml",
+    "category": "mom-baby",
+    "subCategory": "Baby Wash",
+    "brand": "SebaMed Baby",
+    "name": "Bubble Bath (200 ml)",
+    "subtitle": "200 ml · Natural Chamomile & Allantoin",
+    "price": 455,
+    "mrp": 500,
+    "tag": "New",
+    "rating": 4.8,
+    "reviewCount": 66,
+    "inStock": true,
+    "visualForm": "baby",
+    "surfaceTone": "#EEF6FA",
+    "accentTone": "#0284C7",
+    "imageUrl": "https://media.beautiful.in/media/catalog/product/cache/7c9a3bac3226bb16a4e00479967ed6c2/4/1/4103040019530-1.jpg",
+    "galleryImages": [
+      "https://media.beautiful.in/media/catalog/product/cache/7c9a3bac3226bb16a4e00479967ed6c2/4/1/4103040019530-1.jpg"
+    ],
+    "description": "Sebamed baby bubble bath has pH of 5.5 and has extra mild sugar based cleanser. Baby Bubble Bath is an extremely mild foaming bath additive with good cleansing properties. It strengthens the resistance of baby skin with the physiological pH of 5.5. At pH 5.5 alone the skin barrier remains intact.",
+    "keyIngredients": [
+      "Natural Chamomile",
+      "Allantoin",
+      "pH 5.5 Skin Barrier Complex"
+    ],
+    "howToUse": "Pour a small amount into warm bathwater or onto wet skin and hair, lather gently, and rinse clean with lukewarm water.",
+    "variants": [
+      {
+        "label": "200 ml",
+        "price": 455,
+        "mrp": 500
+      }
+    ]
+  },
+  {
+    "id": "bf-1545",
+    "slug": "sebamed-baby-cleansing-bar-100-g",
+    "category": "mom-baby",
+    "subCategory": "Baby Wash",
+    "brand": "SebaMed Baby",
+    "name": "Cleansing Bar (100 g)",
+    "subtitle": "100 g · pH 5.5 Skin Barrier Complex & Dermatologist Tested",
+    "price": 332,
+    "mrp": 350,
+    "tag": "New",
+    "rating": 4.6,
+    "reviewCount": 52,
+    "inStock": true,
+    "visualForm": "baby",
+    "surfaceTone": "#EEF6FA",
+    "accentTone": "#0284C7",
+    "imageUrl": "https://media.beautiful.in/media/catalog/product/cache/7c9a3bac3226bb16a4e00479967ed6c2/4/1/4103040895578-1.jpg",
+    "galleryImages": [
+      "https://media.beautiful.in/media/catalog/product/cache/7c9a3bac3226bb16a4e00479967ed6c2/4/1/4103040895578-1.jpg"
+    ],
+    "description": "The Sebamed Cleansing Bar is a body cleanser that is free of soap to both cleanse and moisturize your skin without causing damage. When it comes to skin, beauty and health are one and the same. Soap-free Sebamed Cleansing Bar, the first Sebamed product ever created, helps your skin to heal itself.",
+    "keyIngredients": [
+      "pH 5.5 Skin Barrier Complex",
+      "Dermatologist Tested",
+      "Gentle Emollients"
+    ],
+    "howToUse": "Apply gently to clean, dry skin or hair as part of your daily care routine.",
+    "variants": [
+      {
+        "label": "100 g",
+        "price": 332,
+        "mrp": 350
+      }
+    ]
+  },
+  {
+    "id": "bf-1546",
+    "slug": "sebamed-baby-cleansing-bar-150-g",
+    "category": "mom-baby",
+    "subCategory": "Baby Wash",
+    "brand": "SebaMed Baby",
+    "name": "Cleansing Bar (150 g)",
+    "subtitle": "150 g · pH 5.5 Skin Barrier Complex & Dermatologist Tested",
+    "price": 475,
+    "mrp": 500,
+    "tag": "New",
+    "rating": 4.7,
+    "reviewCount": 77,
+    "inStock": true,
+    "visualForm": "baby",
+    "surfaceTone": "#EEF6FA",
+    "accentTone": "#0284C7",
+    "imageUrl": "https://media.beautiful.in/media/catalog/product/cache/7c9a3bac3226bb16a4e00479967ed6c2/4/1/4103040016546-1.jpg",
+    "galleryImages": [
+      "https://media.beautiful.in/media/catalog/product/cache/7c9a3bac3226bb16a4e00479967ed6c2/4/1/4103040016546-1.jpg"
+    ],
+    "description": "The Sebamed Cleansing Bar is a body cleanser that is free of soap to both cleanse and moisturize your skin without causing damage. When it comes to skin, beauty and health are one and the same. Soap-free Sebamed Cleansing Bar, the first Sebamed product ever created, helps your skin to heal itself.",
+    "keyIngredients": [
+      "pH 5.5 Skin Barrier Complex",
+      "Dermatologist Tested",
+      "Gentle Emollients"
+    ],
+    "howToUse": "Apply gently to clean, dry skin or hair as part of your daily care routine.",
+    "variants": [
+      {
+        "label": "150 g",
+        "price": 475,
+        "mrp": 500
+      }
+    ]
+  },
+  {
+    "id": "bf-1547",
+    "slug": "sebamed-baby-cream-extra-soft-200-ml",
+    "category": "mom-baby",
+    "subCategory": "Baby Lotions",
+    "brand": "SebaMed Baby",
+    "name": "Cream Extra Soft (200 ml)",
+    "subtitle": "200 ml · Natural Chamomile & Panthenol (Vitamin B5)",
+    "price": 785,
+    "mrp": 830,
+    "tag": "New",
+    "rating": 4.8,
+    "reviewCount": 50,
+    "inStock": true,
+    "visualForm": "jar",
+    "surfaceTone": "#EEF6FA",
+    "accentTone": "#0284C7",
+    "imageUrl": "https://media.beautiful.in/media/catalog/product/cache/7c9a3bac3226bb16a4e00479967ed6c2/4/1/4103040895639-1.jpg",
+    "galleryImages": [
+      "https://media.beautiful.in/media/catalog/product/cache/7c9a3bac3226bb16a4e00479967ed6c2/4/1/4103040895639-1.jpg"
+    ],
+    "description": "pH 5.5 + 42% natural lipids maintain and repair protective skin barrier. Conventional creams have pH > 7 which can further damage the skin barrier leading to more dryness. Sebamed baby cream is clinically proven to be effective in atopic babies and soothes baby's sensitive skin. Made in Germany.",
+    "keyIngredients": [
+      "Natural Chamomile",
+      "Panthenol (Vitamin B5)",
+      "Allantoin",
+      "pH 5.5 Skin Barrier Complex"
+    ],
+    "howToUse": "Smooth generously over clean face and body after bathing or whenever skin feels dry, massaging gently until absorbed.",
+    "variants": [
+      {
+        "label": "200 ml",
+        "price": 785,
+        "mrp": 830
+      }
+    ]
+  },
+  {
+    "id": "bf-1548",
+    "slug": "sebamed-baby-cream-extra-soft-50-ml",
+    "category": "mom-baby",
+    "subCategory": "Baby Lotions",
+    "brand": "SebaMed Baby",
+    "name": "Cream Extra Soft (50 ml)",
+    "subtitle": "50 ml · Natural Chamomile & Panthenol (Vitamin B5)",
+    "price": 255,
+    "mrp": 270,
+    "tag": "New",
+    "rating": 4.9,
+    "reviewCount": 55,
+    "inStock": true,
+    "visualForm": "jar",
+    "surfaceTone": "#EEF6FA",
+    "accentTone": "#0284C7",
+    "imageUrl": "https://media.beautiful.in/media/catalog/product/cache/7c9a3bac3226bb16a4e00479967ed6c2/4/1/4103040019912-1.jpg",
+    "galleryImages": [
+      "https://media.beautiful.in/media/catalog/product/cache/7c9a3bac3226bb16a4e00479967ed6c2/4/1/4103040019912-1.jpg"
+    ],
+    "description": "pH 5.5 + 42% natural lipids maintain and repair protective skin barrier. Conventional creams have pH > 7 which can further damage the skin barrier leading to more dryness. Sebamed baby cream is clinically proven to be effective in atopic babies and soothes baby's sensitive skin. Made in Germany.",
+    "keyIngredients": [
+      "Natural Chamomile",
+      "Panthenol (Vitamin B5)",
+      "Allantoin",
+      "pH 5.5 Skin Barrier Complex"
+    ],
+    "howToUse": "Smooth generously over clean face and body after bathing or whenever skin feels dry, massaging gently until absorbed.",
+    "variants": [
+      {
+        "label": "50 ml",
+        "price": 255,
+        "mrp": 270
+      }
+    ]
+  },
+  {
+    "id": "bf-1549",
+    "slug": "sebamed-baby-eau-de-cologne-250-ml",
+    "category": "mom-baby",
+    "subCategory": "Gentle Care",
+    "brand": "SebaMed Baby",
+    "name": "Eau de Cologne (250 ml)",
+    "subtitle": "250 ml · pH 5.5 Skin Barrier Complex & Dermatologist Tested",
+    "price": 900,
+    "mrp": 1000,
+    "tag": "Weekly Deal",
+    "rating": 4.7,
+    "reviewCount": 49,
+    "inStock": true,
+    "visualForm": "mist",
+    "surfaceTone": "#EEF6FA",
+    "accentTone": "#0284C7",
+    "imageUrl": "https://media.beautiful.in/media/catalog/product/cache/7c9a3bac3226bb16a4e00479967ed6c2/4/1/4103040028914-1.jpg",
+    "galleryImages": [
+      "https://media.beautiful.in/media/catalog/product/cache/7c9a3bac3226bb16a4e00479967ed6c2/4/1/4103040028914-1.jpg"
+    ],
+    "description": "Moisturizing complex with sodium lactate and hydrolyzed silk help maintain the baby skin moisture balance. Extra mild and natural.",
+    "keyIngredients": [
+      "pH 5.5 Skin Barrier Complex",
+      "Dermatologist Tested",
+      "Gentle Emollients"
+    ],
+    "howToUse": "Mist lightly onto baby’s clothing or pat onto skin with palms, avoiding direct contact with eyes and face.",
+    "variants": [
+      {
+        "label": "250 ml",
+        "price": 900,
+        "mrp": 1000
+      }
+    ]
+  },
+  {
+    "id": "bf-1550",
+    "slug": "sebamed-baby-face-body-wash-foam-400-ml",
+    "category": "mom-baby",
+    "subCategory": "Baby Wash",
+    "brand": "SebaMed Baby",
+    "name": "Face & Body Wash Foam (400 ml)",
+    "subtitle": "400 ml · Allantoin & pH 5.5 Skin Barrier Complex",
+    "price": 980,
+    "mrp": 1090,
+    "tag": "Weekly Deal",
+    "rating": 4.8,
+    "reviewCount": 42,
+    "inStock": true,
+    "visualForm": "baby",
+    "surfaceTone": "#EEF6FA",
+    "accentTone": "#0284C7",
+    "imageUrl": "https://media.beautiful.in/media/catalog/product/cache/7c9a3bac3226bb16a4e00479967ed6c2/4/1/4103040028938-1.jpg",
+    "galleryImages": [
+      "https://media.beautiful.in/media/catalog/product/cache/7c9a3bac3226bb16a4e00479967ed6c2/4/1/4103040028938-1.jpg"
+    ],
+    "description": "Sebamed Face & Body wash foam is a mild cleaning foam for sensitive baby skin, unlike soap which can cause dryness and irritation. This face and body wash foam provides an extra gentle wash for your baby's delicate skin that protects baby's skin from dryness.",
+    "keyIngredients": [
+      "Allantoin",
+      "pH 5.5 Skin Barrier Complex",
+      "Dermatologist Tested"
+    ],
+    "howToUse": "Pour a small amount into warm bathwater or onto wet skin and hair, lather gently, and rinse clean with lukewarm water.",
+    "variants": [
+      {
+        "label": "400 ml",
+        "price": 980,
+        "mrp": 1090
+      }
+    ]
+  },
+  {
+    "id": "bf-1551",
+    "slug": "sebamed-baby-gentle-wash-400-ml",
+    "category": "mom-baby",
+    "subCategory": "Baby Wash",
+    "brand": "SebaMed Baby",
+    "name": "Gentle Wash (400 ml)",
+    "subtitle": "400 ml · Dermatologist Tested & Gentle Emollients",
+    "price": 990,
+    "mrp": 1040,
+    "tag": "Bestseller",
+    "rating": 4.9,
+    "reviewCount": 71,
+    "inStock": true,
+    "visualForm": "baby",
+    "surfaceTone": "#EEF6FA",
+    "accentTone": "#0284C7",
+    "imageUrl": "https://media.beautiful.in/media/catalog/product/cache/7c9a3bac3226bb16a4e00479967ed6c2/4/1/4103040012357-1.png",
+    "galleryImages": [
+      "https://media.beautiful.in/media/catalog/product/cache/7c9a3bac3226bb16a4e00479967ed6c2/4/1/4103040012357-1.png"
+    ],
+    "description": "100% soap and alkali free for gentle and effective daily cleansing. Vital protection against irritation. Tear free formula. Protects skin from dryness and supplements it with moisture.",
+    "keyIngredients": [
+      "Dermatologist Tested",
+      "Gentle Emollients",
+      "Hypoallergenic Base"
+    ],
+    "howToUse": "Pour a small amount into warm bathwater or onto wet skin and hair, lather gently, and rinse clean with lukewarm water.",
+    "variants": [
+      {
+        "label": "400 ml",
+        "price": 990,
+        "mrp": 1040
+      }
+    ]
+  },
+  {
+    "id": "bf-1552",
+    "slug": "sebamed-baby-lip-balm-4-8-g",
+    "category": "mom-baby",
+    "subCategory": "Gentle Care",
+    "brand": "SebaMed Baby",
+    "name": "Lip Balm (4.8 g)",
+    "subtitle": "4.8 g · Shea Butter & Vitamin E",
+    "price": 494,
+    "mrp": 520,
+    "tag": "New",
+    "rating": 4.7,
+    "reviewCount": 65,
+    "inStock": true,
+    "visualForm": "baby",
+    "surfaceTone": "#EEF6FA",
+    "accentTone": "#0284C7",
+    "imageUrl": "https://media.beautiful.in/media/catalog/product/cache/7c9a3bac3226bb16a4e00479967ed6c2/4/1/4103040016522-1.png",
+    "galleryImages": [
+      "https://media.beautiful.in/media/catalog/product/cache/7c9a3bac3226bb16a4e00479967ed6c2/4/1/4103040016522-1.png"
+    ],
+    "description": "Sebamed baby lip balm protects and soothes baby's delicate lips. It consolidates the resistance of babies delicate lips and the rich plant lipids keep the lips of the baby soft and healthy, safeguarding them from becoming dry and chapped. Key Features:. Gentle, natural based lipid complex provides daily protection.",
+    "keyIngredients": [
+      "Shea Butter",
+      "Vitamin E",
+      "Jojoba Oil"
+    ],
+    "howToUse": "Glide gently onto dry baby lips throughout the day, especially before outdoor outings in cool or windy weather.",
+    "variants": [
+      {
+        "label": "4.8 g",
+        "price": 494,
+        "mrp": 520
+      }
+    ]
+  },
+  {
+    "id": "bf-1553",
+    "slug": "sebamed-baby-lotion-100-ml",
+    "category": "mom-baby",
+    "subCategory": "Baby Lotions",
+    "brand": "SebaMed Baby",
+    "name": "Lotion (100 ml)",
+    "subtitle": "100 ml · Natural Chamomile & Allantoin",
+    "price": 560,
+    "mrp": 590,
+    "tag": "New",
+    "rating": 4.6,
+    "reviewCount": 56,
+    "inStock": true,
+    "visualForm": "lotion",
+    "surfaceTone": "#EEF6FA",
+    "accentTone": "#0284C7",
+    "imageUrl": "https://media.beautiful.in/media/catalog/product/cache/7c9a3bac3226bb16a4e00479967ed6c2/4/1/4103040908148-1.jpg",
+    "galleryImages": [
+      "https://media.beautiful.in/media/catalog/product/cache/7c9a3bac3226bb16a4e00479967ed6c2/4/1/4103040908148-1.jpg"
+    ],
+    "description": "SebaMed baby lotion has a pH of 5.5 and contain natural lipids. Conventional baby lotions have pH>7 and contains parabens & propylene glycol which can cause burning sensation and skin irritation. SebaMed baby lotion contains 7% natural lipids + lecithin + sorbital ensures long lasting hydration.",
+    "keyIngredients": [
+      "Natural Chamomile",
+      "Allantoin",
+      "Dermatologist Tested"
+    ],
+    "howToUse": "Smooth generously over clean face and body after bathing or whenever skin feels dry, massaging gently until absorbed.",
+    "variants": [
+      {
+        "label": "100 ml",
+        "price": 560,
+        "mrp": 590
+      }
+    ]
+  },
+  {
+    "id": "bf-1554",
+    "slug": "sebamed-baby-lotion-400-ml",
+    "category": "mom-baby",
+    "subCategory": "Baby Lotions",
+    "brand": "SebaMed Baby",
+    "name": "Lotion (400 ml)",
+    "subtitle": "400 ml · Natural Chamomile & Allantoin",
+    "price": 1540,
+    "mrp": 1620,
+    "tag": "New",
+    "rating": 4.7,
+    "reviewCount": 69,
+    "inStock": true,
+    "visualForm": "lotion",
+    "surfaceTone": "#EEF6FA",
+    "accentTone": "#0284C7",
+    "imageUrl": "https://media.beautiful.in/media/catalog/product/cache/7c9a3bac3226bb16a4e00479967ed6c2/4/1/4103040012371-1.jpg",
+    "galleryImages": [
+      "https://media.beautiful.in/media/catalog/product/cache/7c9a3bac3226bb16a4e00479967ed6c2/4/1/4103040012371-1.jpg"
+    ],
+    "description": "SebaMed baby lotion has a pH of 5.5 and contain natural lipids. Conventional baby lotions have pH>7 and contains parabens & propylene glycol which can cause burning sensation and skin irritation. SebaMed baby lotion contains 7% natural lipids + lecithin + sorbital ensures long lasting hydration.",
+    "keyIngredients": [
+      "Natural Chamomile",
+      "Allantoin",
+      "Dermatologist Tested"
+    ],
+    "howToUse": "Smooth generously over clean face and body after bathing or whenever skin feels dry, massaging gently until absorbed.",
+    "variants": [
+      {
+        "label": "400 ml",
+        "price": 1540,
+        "mrp": 1620
+      }
+    ]
+  },
+  {
+    "id": "bf-1555",
+    "slug": "sebamed-baby-powder-200-g",
+    "category": "mom-baby",
+    "subCategory": "Gentle Care",
+    "brand": "SebaMed Baby",
+    "name": "Powder (200 g)",
+    "subtitle": "200 g · Olive Oil & Allantoin",
+    "price": 750,
+    "mrp": 790,
+    "tag": "New",
+    "rating": 4.6,
+    "reviewCount": 68,
+    "inStock": true,
+    "visualForm": "baby",
+    "surfaceTone": "#EEF6FA",
+    "accentTone": "#0284C7",
+    "imageUrl": "https://media.beautiful.in/media/catalog/product/cache/7c9a3bac3226bb16a4e00479967ed6c2/4/1/4103040012395-1.jpg",
+    "galleryImages": [
+      "https://media.beautiful.in/media/catalog/product/cache/7c9a3bac3226bb16a4e00479967ed6c2/4/1/4103040012395-1.jpg"
+    ],
+    "description": "Micronized form of TiO2 reduces the effect of rubbing & chafing. Absorbs extra moisture from baby's skin to help skin feel comfortable. Extra soft formula with Allentown helps in protecting baby's delicate skin against irritation. Olive oil present in SebaMed baby powder soothes and protects baby's skin from dryness.",
+    "keyIngredients": [
+      "Olive Oil",
+      "Allantoin",
+      "Dermatologist Tested"
+    ],
+    "howToUse": "Sprinkle a small amount onto clean palms away from the baby’s face and smooth lightly onto dry skin folds.",
+    "variants": [
+      {
+        "label": "200 g",
+        "price": 750,
+        "mrp": 790
+      }
+    ]
+  },
+  {
+    "id": "bf-1556",
+    "slug": "sebamed-baby-powder-400-g",
+    "category": "mom-baby",
+    "subCategory": "Gentle Care",
+    "brand": "SebaMed Baby",
+    "name": "Powder (400 g)",
+    "subtitle": "400 g · Olive Oil & Allantoin",
+    "price": 1295,
+    "mrp": 1360,
+    "tag": "New",
+    "rating": 4.7,
+    "reviewCount": 61,
+    "inStock": true,
+    "visualForm": "baby",
+    "surfaceTone": "#EEF6FA",
+    "accentTone": "#0284C7",
+    "imageUrl": "https://media.beautiful.in/media/catalog/product/cache/7c9a3bac3226bb16a4e00479967ed6c2/4/1/4103040016560-1.jpg",
+    "galleryImages": [
+      "https://media.beautiful.in/media/catalog/product/cache/7c9a3bac3226bb16a4e00479967ed6c2/4/1/4103040016560-1.jpg"
+    ],
+    "description": "Micronized form of TiO2 reduces the effect of rubbing & chafing. Absorbs extra moisture from baby's skin to help skin feel comfortable. Extra soft formula with Allentown helps in protecting baby's delicate skin against irritation. Olive oil present in SebaMed baby powder soothes and protects baby's skin from dryness.",
+    "keyIngredients": [
+      "Olive Oil",
+      "Allantoin",
+      "Dermatologist Tested"
+    ],
+    "howToUse": "Sprinkle a small amount onto clean palms away from the baby’s face and smooth lightly onto dry skin folds.",
+    "variants": [
+      {
+        "label": "400 g",
+        "price": 1295,
+        "mrp": 1360
+      }
+    ]
+  },
+  {
+    "id": "bf-1557",
+    "slug": "sebamed-baby-powder-with-honeysuckle-200-g",
+    "category": "mom-baby",
+    "subCategory": "Gentle Care",
+    "brand": "SebaMed Baby",
+    "name": "Powder with Honeysuckle (200 g)",
+    "subtitle": "200 g · Honeysuckle Extract & Dermatologist Tested",
+    "price": 695,
+    "mrp": 730,
+    "tag": "New",
+    "rating": 4.9,
+    "reviewCount": 55,
+    "inStock": true,
+    "visualForm": "baby",
+    "surfaceTone": "#EEF6FA",
+    "accentTone": "#0284C7",
+    "imageUrl": "https://media.beautiful.in/media/catalog/product/cache/7c9a3bac3226bb16a4e00479967ed6c2/4/1/4103040028952-1.jpg",
+    "galleryImages": [
+      "https://media.beautiful.in/media/catalog/product/cache/7c9a3bac3226bb16a4e00479967ed6c2/4/1/4103040028952-1.jpg"
+    ],
+    "description": "Extra soft formula with Honeysuckle. Helps prevent heat rashes. All Sebamed products are only made in Germany to ensure the same superior quality across the world. Browse other products by SebaMed Baby.",
+    "keyIngredients": [
+      "Honeysuckle Extract",
+      "Dermatologist Tested",
+      "Gentle Emollients"
+    ],
+    "howToUse": "Sprinkle a small amount onto clean palms away from the baby’s face and smooth lightly onto dry skin folds.",
+    "variants": [
+      {
+        "label": "200 g",
+        "price": 695,
+        "mrp": 730
+      }
+    ]
+  },
+  {
+    "id": "bf-1558",
+    "slug": "sebamed-baby-protective-facial-cream-100-ml",
+    "category": "mom-baby",
+    "subCategory": "Baby Lotions",
+    "brand": "SebaMed Baby",
+    "name": "Protective Facial Cream (100 ml)",
+    "subtitle": "100 ml · Panthenol (Vitamin B5) & Vitamin E",
+    "price": 1587,
+    "mrp": 1670,
+    "tag": "New",
+    "rating": 4.7,
+    "reviewCount": 49,
+    "inStock": true,
+    "visualForm": "jar",
+    "surfaceTone": "#EEF6FA",
+    "accentTone": "#0284C7",
+    "imageUrl": "https://media.beautiful.in/media/catalog/product/cache/7c9a3bac3226bb16a4e00479967ed6c2/4/1/4103040028877-1.jpg",
+    "galleryImages": [
+      "https://media.beautiful.in/media/catalog/product/cache/7c9a3bac3226bb16a4e00479967ed6c2/4/1/4103040028877-1.jpg"
+    ],
+    "description": "The moisturizing complex of hyaluronic acid and squalane prevents dryness and enhances the protective acid mantle of the baby's very delicate facial skin. Panthenol, Vitamin E and lipid compounds protect against irritation caused due to salivary rash. Light textured cream which does not leave any greasy residue.",
+    "keyIngredients": [
+      "Panthenol (Vitamin B5)",
+      "Vitamin E",
+      "Plant Squalane"
+    ],
+    "howToUse": "Smooth generously over clean face and body after bathing or whenever skin feels dry, massaging gently until absorbed.",
+    "variants": [
+      {
+        "label": "100 ml",
+        "price": 1587,
+        "mrp": 1670
+      }
+    ]
+  },
+  {
+    "id": "bf-1559",
+    "slug": "sebamed-baby-protective-facial-cream-50-ml",
+    "category": "mom-baby",
+    "subCategory": "Baby Lotions",
+    "brand": "SebaMed Baby",
+    "name": "Protective Facial Cream (50 ml)",
+    "subtitle": "50 ml · Panthenol (Vitamin B5) & Vitamin E",
+    "price": 980,
+    "mrp": 1030,
+    "tag": "New",
+    "rating": 4.9,
+    "reviewCount": 67,
+    "inStock": true,
+    "visualForm": "jar",
+    "surfaceTone": "#EEF6FA",
+    "accentTone": "#0284C7",
+    "imageUrl": "https://media.beautiful.in/media/catalog/product/cache/7c9a3bac3226bb16a4e00479967ed6c2/4/1/4103040014870-1.jpg",
+    "galleryImages": [
+      "https://media.beautiful.in/media/catalog/product/cache/7c9a3bac3226bb16a4e00479967ed6c2/4/1/4103040014870-1.jpg"
+    ],
+    "description": "The moisturizing complex of hyaluronic acid and squalane prevents dryness and enhances the protective acid mantle of the baby's very delicate facial skin. Panthenol, Vitamin E and lipid compounds protect against irritation caused due to salivary rash. Light textured cream which does not leave any greasy residue.",
+    "keyIngredients": [
+      "Panthenol (Vitamin B5)",
+      "Vitamin E",
+      "Plant Squalane"
+    ],
+    "howToUse": "Smooth generously over clean face and body after bathing or whenever skin feels dry, massaging gently until absorbed.",
+    "variants": [
+      {
+        "label": "50 ml",
+        "price": 980,
+        "mrp": 1030
+      }
+    ]
+  },
+  {
+    "id": "bf-1560",
+    "slug": "sebamed-baby-rash-cream-100-ml",
+    "category": "mom-baby",
+    "subCategory": "Gentle Care",
+    "brand": "SebaMed Baby",
+    "name": "Rash Cream (100 ml)",
+    "subtitle": "100 ml · Natural Chamomile & Panthenol (Vitamin B5)",
+    "price": 600,
+    "mrp": 630,
+    "tag": "New",
+    "rating": 4.7,
+    "reviewCount": 57,
+    "inStock": true,
+    "visualForm": "jar",
+    "surfaceTone": "#EEF6FA",
+    "accentTone": "#0284C7",
+    "imageUrl": "https://media.beautiful.in/media/catalog/product/cache/7c9a3bac3226bb16a4e00479967ed6c2/4/1/4103040019738-1.jpg",
+    "galleryImages": [
+      "https://media.beautiful.in/media/catalog/product/cache/7c9a3bac3226bb16a4e00479967ed6c2/4/1/4103040019738-1.jpg"
+    ],
+    "description": "Sebamed diaper rash cream contains micronized form of Titanium dioxide which forms physical barrier over skin. pH 5.5 + micronized form of Titanium dioxide ensures faster recovery as compared to conventional rash creams which contain zinc oxide and pH 7.",
+    "keyIngredients": [
+      "Natural Chamomile",
+      "Panthenol (Vitamin B5)",
+      "Zinc Oxide",
+      "Plant Squalane"
+    ],
+    "howToUse": "Clean and gently pat the skin dry, then smooth a thin protective layer over delicate or irritated areas with each diaper change or as needed.",
+    "variants": [
+      {
+        "label": "100 ml",
+        "price": 600,
+        "mrp": 630
+      }
+    ]
+  },
+  {
+    "id": "bf-1561",
+    "slug": "sebamed-baby-sun-lotion-spf50-200-ml",
+    "category": "mom-baby",
+    "subCategory": "Baby Lotions",
+    "brand": "SebaMed Baby",
+    "name": "Sun lotion SPF50+ (200 ml)",
+    "subtitle": "200 ml · Panthenol (Vitamin B5) & Vitamin E",
+    "price": 1590,
+    "mrp": 1670,
+    "tag": "New",
+    "rating": 4.7,
+    "reviewCount": 69,
+    "inStock": true,
+    "visualForm": "lotion",
+    "surfaceTone": "#EEF6FA",
+    "accentTone": "#0284C7",
+    "imageUrl": "https://media.beautiful.in/media/catalog/product/cache/7c9a3bac3226bb16a4e00479967ed6c2/4/1/4103040018229-1.jpg",
+    "galleryImages": [
+      "https://media.beautiful.in/media/catalog/product/cache/7c9a3bac3226bb16a4e00479967ed6c2/4/1/4103040018229-1.jpg"
+    ],
+    "description": "Baby & children skin should not be exposed to direct sunlight, especially under the age of 3. In today's environmental conditions it is extremely important to make sure a child wears a hat and the predominant part of the body is convered with a swimming suit, T-shirt and shorts, when playing at the beach or outdoors.",
+    "keyIngredients": [
+      "Panthenol (Vitamin B5)",
+      "Vitamin E",
+      "pH 5.5 Skin Barrier Complex",
+      "Broad-Spectrum UV Filters"
+    ],
+    "howToUse": "Apply generously onto exposed skin 15 minutes before sun exposure and reapply every 2 hours or after swimming and towel drying.",
+    "variants": [
+      {
+        "label": "200 ml",
+        "price": 1590,
+        "mrp": 1670
+      }
+    ]
+  },
+  {
+    "id": "bf-1562",
+    "slug": "sebamed-baby-wash-extra-soft-200-ml",
+    "category": "mom-baby",
+    "subCategory": "Baby Wash",
+    "brand": "SebaMed Baby",
+    "name": "Wash Extra Soft (200 ml)",
+    "subtitle": "200 ml · Plant Squalane & Allantoin",
+    "price": 560,
+    "mrp": 590,
+    "tag": "New",
+    "rating": 4.9,
+    "reviewCount": 51,
+    "inStock": true,
+    "visualForm": "baby",
+    "surfaceTone": "#EEF6FA",
+    "accentTone": "#0284C7",
+    "imageUrl": "https://media.beautiful.in/media/catalog/product/cache/7c9a3bac3226bb16a4e00479967ed6c2/4/1/4103040895394-1.jpg",
+    "galleryImages": [
+      "https://media.beautiful.in/media/catalog/product/cache/7c9a3bac3226bb16a4e00479967ed6c2/4/1/4103040895394-1.jpg"
+    ],
+    "description": "Sebamed baby wash extra soft has pH of 5.5 and has sugar based mild cleanser. Other cleansers for baby have pH>7 which leads to barrier damage. When baby is born, skin pH is 7. The acid mantle which protects the baby's delicate skin takes a few weeks to 3 months to develop, the pH of skin then becomes 5.5.",
+    "keyIngredients": [
+      "Plant Squalane",
+      "Allantoin",
+      "pH 5.5 Skin Barrier Complex"
+    ],
+    "howToUse": "Pour a small amount into warm bathwater or onto wet skin and hair, lather gently, and rinse clean with lukewarm water.",
+    "variants": [
+      {
+        "label": "200 ml",
+        "price": 560,
+        "mrp": 590
+      }
+    ]
+  },
+  {
+    "id": "bf-1563",
+    "slug": "sebamed-baby-wash-extra-soft-50-ml",
+    "category": "mom-baby",
+    "subCategory": "Baby Wash",
+    "brand": "SebaMed Baby",
+    "name": "Wash Extra Soft (50 ml)",
+    "subtitle": "50 ml · Plant Squalane & Allantoin",
+    "price": 160,
+    "mrp": 170,
+    "tag": "New",
+    "rating": 4.7,
+    "reviewCount": 61,
+    "inStock": true,
+    "visualForm": "baby",
+    "surfaceTone": "#EEF6FA",
+    "accentTone": "#0284C7",
+    "imageUrl": "https://media.beautiful.in/media/catalog/product/cache/7c9a3bac3226bb16a4e00479967ed6c2/4/1/4103040019493-1.jpg",
+    "galleryImages": [
+      "https://media.beautiful.in/media/catalog/product/cache/7c9a3bac3226bb16a4e00479967ed6c2/4/1/4103040019493-1.jpg"
+    ],
+    "description": "Sebamed baby wash extra soft has pH of 5.5 and has sugar based mild cleanser. Other cleansers for baby have pH>7 which leads to barrier damage. When baby is born, skin pH is 7. The acid mantle which protects the baby's delicate skin takes a few weeks to 3 months to develop, the pH of skin then becomes 5.5.",
+    "keyIngredients": [
+      "Plant Squalane",
+      "Allantoin",
+      "pH 5.5 Skin Barrier Complex"
+    ],
+    "howToUse": "Pour a small amount into warm bathwater or onto wet skin and hair, lather gently, and rinse clean with lukewarm water.",
+    "variants": [
+      {
+        "label": "50 ml",
+        "price": 160,
+        "mrp": 170
+      }
+    ]
+  },
+  {
+    "id": "bf-1564",
+    "slug": "sebamed-children-s-shampoo-150-ml",
+    "category": "mom-baby",
+    "subCategory": "Baby Wash",
+    "brand": "SebaMed Baby",
+    "name": "Children's Shampoo (150 ml)",
+    "subtitle": "150 ml · Natural Chamomile & pH 5.5 Skin Barrier Complex",
+    "price": 505,
+    "mrp": 530,
+    "tag": "New",
+    "rating": 4.8,
+    "reviewCount": 58,
+    "inStock": true,
+    "visualForm": "shampoo",
+    "surfaceTone": "#EEF6FA",
+    "accentTone": "#0284C7",
+    "imageUrl": "https://media.beautiful.in/media/catalog/product/cache/7c9a3bac3226bb16a4e00479967ed6c2/4/1/4103040895615-1.jpg",
+    "galleryImages": [
+      "https://media.beautiful.in/media/catalog/product/cache/7c9a3bac3226bb16a4e00479967ed6c2/4/1/4103040895615-1.jpg"
+    ],
+    "description": "). Sebamed children's shampoo has pH of 5.5 and has sugar based mild cleanser. Other children shampoos have pH>7 and chemicals like formaldehyde, phthalates, SLS which leads to allergic reactions. At pH 5.5 alone the scalp barrier remains intact.",
+    "keyIngredients": [
+      "Natural Chamomile",
+      "pH 5.5 Skin Barrier Complex",
+      "Dermatologist Tested"
+    ],
+    "howToUse": "Pour a small amount into warm bathwater or onto wet skin and hair, lather gently, and rinse clean with lukewarm water.",
+    "variants": [
+      {
+        "label": "150 ml",
+        "price": 505,
+        "mrp": 530
+      }
+    ]
+  },
+  {
+    "id": "bf-1565",
+    "slug": "sebamed-children-s-shampoo-50-ml",
+    "category": "mom-baby",
+    "subCategory": "Baby Wash",
+    "brand": "SebaMed Baby",
+    "name": "Children's Shampoo (50 ml)",
+    "subtitle": "50 ml · Natural Chamomile & pH 5.5 Skin Barrier Complex",
+    "price": 180,
+    "mrp": 192,
+    "tag": "New",
+    "rating": 4.9,
+    "reviewCount": 67,
+    "inStock": true,
+    "visualForm": "shampoo",
+    "surfaceTone": "#EEF6FA",
+    "accentTone": "#0284C7",
+    "imageUrl": "https://media.beautiful.in/media/catalog/product/cache/7c9a3bac3226bb16a4e00479967ed6c2/4/1/4103040019479-1.jpg",
+    "galleryImages": [
+      "https://media.beautiful.in/media/catalog/product/cache/7c9a3bac3226bb16a4e00479967ed6c2/4/1/4103040019479-1.jpg"
+    ],
+    "description": "). Sebamed children's shampoo has pH of 5.5 and has sugar based mild cleanser. Other children shampoos have pH>7 and chemicals like formaldehyde, phthalates, SLS which leads to allergic reactions. At pH 5.5 alone the scalp barrier remains intact.",
+    "keyIngredients": [
+      "Natural Chamomile",
+      "pH 5.5 Skin Barrier Complex",
+      "Dermatologist Tested"
+    ],
+    "howToUse": "Pour a small amount into warm bathwater or onto wet skin and hair, lather gently, and rinse clean with lukewarm water.",
+    "variants": [
+      {
+        "label": "50 ml",
+        "price": 180,
+        "mrp": 192
+      }
+    ]
+  },
+  {
+    "id": "bf-1566",
+    "slug": "sebamed-children-s-shampoo-500-ml",
+    "category": "mom-baby",
+    "subCategory": "Baby Wash",
+    "brand": "SebaMed Baby",
+    "name": "Children's Shampoo (500 ml)",
+    "subtitle": "500 ml · Natural Chamomile & pH 5.5 Skin Barrier Complex",
+    "price": 1187,
+    "mrp": 1250,
+    "tag": "New",
+    "rating": 4.6,
+    "reviewCount": 68,
+    "inStock": true,
+    "visualForm": "shampoo",
+    "surfaceTone": "#EEF6FA",
+    "accentTone": "#0284C7",
+    "imageUrl": "https://media.beautiful.in/media/catalog/product/cache/7c9a3bac3226bb16a4e00479967ed6c2/4/1/4103040012333-1.jpg",
+    "galleryImages": [
+      "https://media.beautiful.in/media/catalog/product/cache/7c9a3bac3226bb16a4e00479967ed6c2/4/1/4103040012333-1.jpg"
+    ],
+    "description": "). Sebamed children's shampoo has pH of 5.5 and has sugar based mild cleanser. Other children shampoos have pH>7 and chemicals like formaldehyde, phthalates, SLS which leads to allergic reactions. At pH 5.5 alone the scalp barrier remains intact.",
+    "keyIngredients": [
+      "Natural Chamomile",
+      "pH 5.5 Skin Barrier Complex",
+      "Dermatologist Tested"
+    ],
+    "howToUse": "Pour a small amount into warm bathwater or onto wet skin and hair, lather gently, and rinse clean with lukewarm water.",
+    "variants": [
+      {
+        "label": "500 ml",
+        "price": 1187,
+        "mrp": 1250
+      }
+    ]
+  },
+  {
+    "id": "bf-1567",
+    "slug": "suave-kids-3-in-1-shampoo-conditioner-body-wash-marvel-spiderman-828-ml",
+    "category": "mom-baby",
+    "subCategory": "Baby Wash",
+    "brand": "Suave Kids",
+    "name": "3-in-1 Shampoo Conditioner & Body Wash Marvel Spiderman (828 ml)",
+    "subtitle": "828 ml · Dermatologist Tested & Gentle Emollients",
+    "price": 2015,
+    "mrp": 2240,
+    "tag": "Weekly Deal",
+    "rating": 4.9,
+    "reviewCount": 51,
+    "inStock": true,
+    "visualForm": "shampoo",
+    "surfaceTone": "#EFF6FF",
+    "accentTone": "#2563EB",
+    "imageUrl": "https://media.beautiful.in/media/catalog/product/cache/7c9a3bac3226bb16a4e00479967ed6c2/0/b/0b85d56c-c484-49b6-a8c1-0a78b7ca180c.9c82897742350969b9a079001f4b3c94.jpg",
+    "galleryImages": [
+      "https://media.beautiful.in/media/catalog/product/cache/7c9a3bac3226bb16a4e00479967ed6c2/0/b/0b85d56c-c484-49b6-a8c1-0a78b7ca180c.9c82897742350969b9a079001f4b3c94.jpg"
+    ],
+    "description": "Suave Kids makes bath time a crime-fighting adventure with Marvel Spider-Man! Now your kids are fresh and ready to take on the day with Spider-Man. Suave Kids Spider-Man Fresh Spider-Sense 3 in 1 Shampoo Conditioner Body Wash is the best shampoo 3 in 1 for kids looking for some fun!",
+    "keyIngredients": [
+      "Dermatologist Tested",
+      "Gentle Emollients",
+      "Hypoallergenic Base"
+    ],
+    "howToUse": "Pour a small amount into warm bathwater or onto wet skin and hair, lather gently, and rinse clean with lukewarm water.",
+    "variants": [
+      {
+        "label": "828 ml",
+        "price": 2015,
+        "mrp": 2240
+      }
+    ]
+  },
+  {
+    "id": "bf-1568",
+    "slug": "suave-kids-paw-patrol-3in1-adventure-bay-breeze-828-ml",
+    "category": "mom-baby",
+    "subCategory": "Baby Wash",
+    "brand": "Suave Kids",
+    "name": "3-in-1 Shampoo Conditioner & Body Wash Paw Patrol Adventure (828 ml)",
+    "subtitle": "828 ml · Dermatologist Tested & Gentle Emollients",
+    "price": 1950,
+    "mrp": null,
+    "tag": "New",
+    "rating": 4.9,
+    "reviewCount": 71,
+    "inStock": true,
+    "visualForm": "shampoo",
+    "surfaceTone": "#EFF6FF",
+    "accentTone": "#2563EB",
+    "imageUrl": "https://media.beautiful.in/media/catalog/product/cache/7c9a3bac3226bb16a4e00479967ed6c2/3/b/3b3c95e9-46a0-490a-9c4c-9085228ade8b.47539eddc33e7064ba20f276e8b4a5af.jpg",
+    "galleryImages": [
+      "https://media.beautiful.in/media/catalog/product/cache/7c9a3bac3226bb16a4e00479967ed6c2/3/b/3b3c95e9-46a0-490a-9c4c-9085228ade8b.47539eddc33e7064ba20f276e8b4a5af.jpg"
+    ],
+    "description": "Turn bath time into an adventure with a new 3-in-1 shampoo, conditioner and body wash for kids that features their favorite Paw Patrol characters. The dermatologist tested, tear-free formula is made with 0% parabens and features a fresh, clean scent.",
+    "keyIngredients": [
+      "Dermatologist Tested",
+      "Gentle Emollients",
+      "Hypoallergenic Base"
+    ],
+    "howToUse": "Pour a small amount into warm bathwater or onto wet skin and hair, lather gently, and rinse clean with lukewarm water.",
+    "variants": [
+      {
+        "label": "828 ml",
+        "price": 1950,
+        "mrp": null
+      }
+    ]
+  },
+  {
+    "id": "bf-1569",
+    "slug": "suave-kids-3-in-1-shampoo-conditioner-body-wash-silly-apple-532-ml",
+    "category": "mom-baby",
+    "subCategory": "Baby Wash",
+    "brand": "Suave Kids",
+    "name": "3-in-1 Shampoo Conditioner & Body Wash Silly Apple (532 ml)",
+    "subtitle": "532 ml · Dermatologist Tested & Gentle Emollients",
+    "price": 825,
+    "mrp": null,
+    "tag": "New",
+    "rating": 4.6,
+    "reviewCount": 68,
+    "inStock": true,
+    "visualForm": "shampoo",
+    "surfaceTone": "#EFF6FF",
+    "accentTone": "#2563EB",
+    "imageUrl": "https://media.beautiful.in/media/catalog/product/cache/7c9a3bac3226bb16a4e00479967ed6c2/9/4/94889660-88628953-silly-apple-3-in-1-shampoo--conditioner--body-.png.rendition.767.767.jpg",
+    "galleryImages": [
+      "https://media.beautiful.in/media/catalog/product/cache/7c9a3bac3226bb16a4e00479967ed6c2/9/4/94889660-88628953-silly-apple-3-in-1-shampoo--conditioner--body-.png.rendition.767.767.jpg"
+    ],
+    "description": "This apple-scented kids 3-in-1 shampoo, conditioner, and body wash is perfect for kids who can’t sit still! The one-and-done cleanser refreshes hair without leaving residue after washing. Plus, the apple fragrance leaves a subtle scent, making your kid’s hair smell sweet and clean between washes.",
+    "keyIngredients": [
+      "Dermatologist Tested",
+      "Gentle Emollients",
+      "Hypoallergenic Base"
+    ],
+    "howToUse": "Pour a small amount into warm bathwater or onto wet skin and hair, lather gently, and rinse clean with lukewarm water.",
+    "variants": [
+      {
+        "label": "532 ml",
+        "price": 825,
+        "mrp": null
+      }
+    ]
+  },
+  {
+    "id": "bf-1570",
+    "slug": "suave-kids-3-in-1-shampoo-conditioner-body-wash-spongebob-squarepants-828-ml",
+    "category": "mom-baby",
+    "subCategory": "Baby Wash",
+    "brand": "Suave Kids",
+    "name": "3-in-1 Shampoo Conditioner & Body Wash Spongebob Squarepants (828 ml)",
+    "subtitle": "828 ml · Dermatologist Tested & Gentle Emollients",
+    "price": 2015,
+    "mrp": 2240,
+    "tag": "Weekly Deal",
+    "rating": 4.8,
+    "reviewCount": 58,
+    "inStock": true,
+    "visualForm": "shampoo",
+    "surfaceTone": "#EFF6FF",
+    "accentTone": "#2563EB",
+    "imageUrl": "https://media.beautiful.in/media/catalog/product/cache/7c9a3bac3226bb16a4e00479967ed6c2/8/2/82252036-079400459473-01a.png.rendition.767.767.jpg",
+    "galleryImages": [
+      "https://media.beautiful.in/media/catalog/product/cache/7c9a3bac3226bb16a4e00479967ed6c2/8/2/82252036-079400459473-01a.png.rendition.767.767.jpg"
+    ],
+    "description": "Kids will love bath time fun with SpongeBob! This 3-in-1 kids shampoo and body wash formula gets kiddos clean in no time and leaves skin and hair with a peachy clean scent. Cleans hair and leaves skin soft and smooth. Leaves hair and skin with a peachy fresh, clean scent.",
+    "keyIngredients": [
+      "Dermatologist Tested",
+      "Gentle Emollients",
+      "Hypoallergenic Base"
+    ],
+    "howToUse": "Pour a small amount into warm bathwater or onto wet skin and hair, lather gently, and rinse clean with lukewarm water.",
+    "variants": [
+      {
+        "label": "828 ml",
+        "price": 2015,
+        "mrp": 2240
+      }
+    ]
+  },
+  {
+    "id": "bf-1571",
+    "slug": "suave-kids-berry-awesome-detangler-spray-295-ml",
+    "category": "mom-baby",
+    "subCategory": "Gentle Care",
+    "brand": "Suave Kids",
+    "name": "Berry Awesome Detangler Spray (295 ml)",
+    "subtitle": "295 ml · Dermatologist Tested & Gentle Emollients",
+    "price": 1150,
+    "mrp": 1350,
+    "tag": "Weekly Deal",
+    "rating": 4.8,
+    "reviewCount": 70,
+    "inStock": true,
+    "visualForm": "mist",
+    "surfaceTone": "#EFF6FF",
+    "accentTone": "#2563EB",
+    "imageUrl": "https://media.beautiful.in/media/catalog/product/cache/7c9a3bac3226bb16a4e00479967ed6c2/0/7/079400522351-1.jpg",
+    "galleryImages": [
+      "https://media.beautiful.in/media/catalog/product/cache/7c9a3bac3226bb16a4e00479967ed6c2/0/7/079400522351-1.jpg"
+    ],
+    "description": "DETANGLER SPRAY FOR KIDS: Suave Berry Awesome Kids Detangler Spray tames the toughest knots, flyaways and tangles for more manageable hair. TEAR FREE HAIR CARE: This kids detangling spray is tear-free and ophthalmologist-tested for a worry-free styling experience that's easy on the eyes.",
+    "keyIngredients": [
+      "Dermatologist Tested",
+      "Gentle Emollients",
+      "Hypoallergenic Base"
+    ],
+    "howToUse": "Mist lightly onto damp or dry hair strands and comb through gently from ends toward the scalp without rinsing.",
+    "variants": [
+      {
+        "label": "295 ml",
+        "price": 1150,
+        "mrp": 1350
+      }
+    ]
+  },
+  {
+    "id": "bf-1572",
+    "slug": "suave-kids-curls-detangling-conditioner-488-ml",
+    "category": "mom-baby",
+    "subCategory": "Gentle Care",
+    "brand": "Suave Kids",
+    "name": "Curls Detangling Conditioner (488 ml)",
+    "subtitle": "488 ml · Sweet Almond Oil & Dermatologist Tested",
+    "price": 1300,
+    "mrp": 1500,
+    "tag": "Weekly Deal",
+    "rating": 4.6,
+    "reviewCount": 68,
+    "inStock": true,
+    "visualForm": "shampoo",
+    "surfaceTone": "#EFF6FF",
+    "accentTone": "#2563EB",
+    "imageUrl": "https://media.beautiful.in/media/catalog/product/cache/7c9a3bac3226bb16a4e00479967ed6c2/0/7/079400498281-9.jpg",
+    "galleryImages": [
+      "https://media.beautiful.in/media/catalog/product/cache/7c9a3bac3226bb16a4e00479967ed6c2/0/7/079400498281-9.jpg"
+    ],
+    "description": "Turn bath time into a breeze for your little ones. Introducing the Suave Kids Natural For Curls Range! Inspired by the wonders of nature, this detangling curl conditioner for curls is enriched with 100% sweet almond and honey for a creamy scent and this conditioner for curly hair will help minimize breakage by making detangling.",
+    "keyIngredients": [
+      "Sweet Almond Oil",
+      "Dermatologist Tested",
+      "Gentle Emollients"
+    ],
+    "howToUse": "Apply gently to clean, dry skin or hair as part of your daily care routine.",
+    "variants": [
+      {
+        "label": "488 ml",
+        "price": 1300,
+        "mrp": 1500
+      }
+    ]
+  },
+  {
+    "id": "bf-1573",
+    "slug": "suave-kids-curls-moisturizing-shampoo-488-ml",
+    "category": "mom-baby",
+    "subCategory": "Baby Wash",
+    "brand": "Suave Kids",
+    "name": "Curls Moisturizing Shampoo (488 ml)",
+    "subtitle": "488 ml · Sweet Almond Oil & Dermatologist Tested",
+    "price": 1299,
+    "mrp": null,
+    "tag": "New",
+    "rating": 4.7,
+    "reviewCount": 69,
+    "inStock": true,
+    "visualForm": "shampoo",
+    "surfaceTone": "#EFF6FF",
+    "accentTone": "#2563EB",
+    "imageUrl": "https://media.beautiful.in/media/catalog/product/cache/7c9a3bac3226bb16a4e00479967ed6c2/0/7/079400498250-1.jpg",
+    "galleryImages": [
+      "https://media.beautiful.in/media/catalog/product/cache/7c9a3bac3226bb16a4e00479967ed6c2/0/7/079400498250-1.jpg"
+    ],
+    "description": "Tear-free moisturizing shampoo crafted with shea butter for kids’ curls and coils, gently cleansing the scalp while keeping textured hair soft and hydrated.",
+    "keyIngredients": [
+      "Sweet Almond Oil",
+      "Dermatologist Tested",
+      "Gentle Emollients"
+    ],
+    "howToUse": "Pour a small amount into warm bathwater or onto wet skin and hair, lather gently, and rinse clean with lukewarm water.",
+    "variants": [
+      {
+        "label": "488 ml",
+        "price": 1299,
+        "mrp": null
+      }
+    ]
+  },
+  {
+    "id": "bf-1574",
+    "slug": "suave-kids-disnep-encanto-3in1-magical-berry-828-ml",
+    "category": "mom-baby",
+    "subCategory": "Baby Wash",
+    "brand": "Suave Kids",
+    "name": "Disney Encanto 3-in-1 Magical Berry Wash & Shampoo (828 ml)",
+    "subtitle": "828 ml · Dermatologist Tested & Gentle Emollients",
+    "price": 1950,
+    "mrp": null,
+    "tag": "New",
+    "rating": 4.8,
+    "reviewCount": 74,
+    "inStock": true,
+    "visualForm": "shampoo",
+    "surfaceTone": "#EFF6FF",
+    "accentTone": "#2563EB",
+    "imageUrl": "https://media.beautiful.in/media/catalog/product/cache/7c9a3bac3226bb16a4e00479967ed6c2/1/b/1bf2301e-ee38-4b0e-b9ea-73a4b3b26a81.d17bedf380c820392228e128349dc284.jpg",
+    "galleryImages": [
+      "https://media.beautiful.in/media/catalog/product/cache/7c9a3bac3226bb16a4e00479967ed6c2/1/b/1bf2301e-ee38-4b0e-b9ea-73a4b3b26a81.d17bedf380c820392228e128349dc284.jpg"
+    ],
+    "description": "Disney Encanto-inspired 3-in-1 shampoo, conditioner, and body wash with a cheerful Magical Berry scent and tear-free cleansing formula gentle enough for daily bath time.",
+    "keyIngredients": [
+      "Dermatologist Tested",
+      "Gentle Emollients",
+      "Hypoallergenic Base"
+    ],
+    "howToUse": "Pour a small amount into warm bathwater or onto wet skin and hair, lather gently, and rinse clean with lukewarm water.",
+    "variants": [
+      {
+        "label": "828 ml",
+        "price": 1950,
+        "mrp": null
+      }
+    ]
+  },
+  {
+    "id": "bf-1575",
+    "slug": "suave-kids-lavender-3-in-1-shampoo-conditioner-body-wash-488-ml",
+    "category": "mom-baby",
+    "subCategory": "Baby Wash",
+    "brand": "Suave Kids",
+    "name": "Lavender 3 In 1 Shampoo + Conditioner + Body Wash (488 ml)",
+    "subtitle": "488 ml · Lavender Extract & Dermatologist Tested",
+    "price": 1299,
+    "mrp": null,
+    "tag": "New",
+    "rating": 4.9,
+    "reviewCount": 75,
+    "inStock": true,
+    "visualForm": "shampoo",
+    "surfaceTone": "#EFF6FF",
+    "accentTone": "#2563EB",
+    "imageUrl": "https://media.beautiful.in/media/catalog/product/cache/7c9a3bac3226bb16a4e00479967ed6c2/0/7/079400498298-1.jpg",
+    "galleryImages": [
+      "https://media.beautiful.in/media/catalog/product/cache/7c9a3bac3226bb16a4e00479967ed6c2/0/7/079400498298-1.jpg"
+    ],
+    "description": "Make bath time the best time with this 3in1 lavender shampoo for kids. This gentle formula, enriched with 100% natural lavender, nourishes and cleanses kids’ hair and skin for a fun and tear-free bath experience. Cleanses and softens hair and skin. Formulated without sulfates, parabens, silicones or dyes.",
+    "keyIngredients": [
+      "Lavender Extract",
+      "Dermatologist Tested",
+      "Gentle Emollients"
+    ],
+    "howToUse": "Pour a small amount into warm bathwater or onto wet skin and hair, lather gently, and rinse clean with lukewarm water.",
+    "variants": [
+      {
+        "label": "488 ml",
+        "price": 1299,
+        "mrp": null
+      }
+    ]
+  },
+  {
+    "id": "bf-1576",
+    "slug": "suave-kids-princess-slaya-detangler-spray-295-ml",
+    "category": "mom-baby",
+    "subCategory": "Gentle Care",
+    "brand": "Suave Kids",
+    "name": "Princess Detangler Spray (295 ml)",
+    "subtitle": "295 ml · Dermatologist Tested & Gentle Emollients",
+    "price": 1175,
+    "mrp": null,
+    "tag": "New",
+    "rating": 4.9,
+    "reviewCount": 71,
+    "inStock": true,
+    "visualForm": "mist",
+    "surfaceTone": "#EFF6FF",
+    "accentTone": "#2563EB",
+    "imageUrl": "https://media.beautiful.in/media/catalog/product/cache/7c9a3bac3226bb16a4e00479967ed6c2/0/7/079400499578-1.jpg",
+    "galleryImages": [
+      "https://media.beautiful.in/media/catalog/product/cache/7c9a3bac3226bb16a4e00479967ed6c2/0/7/079400499578-1.jpg"
+    ],
+    "description": "Tear-free, dermatologist-tested detangling mist for kids that softens knots, tames flyaways, and leaves wet or dry hair smooth and easy to comb.",
+    "keyIngredients": [
+      "Dermatologist Tested",
+      "Gentle Emollients",
+      "Hypoallergenic Base"
+    ],
+    "howToUse": "Mist lightly onto damp or dry hair strands and comb through gently from ends toward the scalp without rinsing.",
+    "variants": [
+      {
+        "label": "295 ml",
+        "price": 1175,
+        "mrp": null
+      }
+    ]
+  },
+  {
+    "id": "bf-1577",
+    "slug": "suave-kids-shea-butter-3-in-1-shampoo-conditioner-body-wash-488-ml",
+    "category": "mom-baby",
+    "subCategory": "Baby Wash",
+    "brand": "Suave Kids",
+    "name": "Shea Butter 3 In 1 Shampoo + Conditioner + Body Wash (488 ml)",
+    "subtitle": "488 ml · Shea Butter & Dermatologist Tested",
+    "price": 1300,
+    "mrp": 1500,
+    "tag": "Weekly Deal",
+    "rating": 4.8,
+    "reviewCount": 70,
+    "inStock": true,
+    "visualForm": "shampoo",
+    "surfaceTone": "#EFF6FF",
+    "accentTone": "#2563EB",
+    "imageUrl": "https://media.beautiful.in/media/catalog/product/cache/7c9a3bac3226bb16a4e00479967ed6c2/0/7/079400498274-1.jpg",
+    "galleryImages": [
+      "https://media.beautiful.in/media/catalog/product/cache/7c9a3bac3226bb16a4e00479967ed6c2/0/7/079400498274-1.jpg"
+    ],
+    "description": "Suave Kids 3-in-1 Shampoo, Conditioner and Body Wash is sure to be a bath-time favorite for your little ones! Infused with 100% natural shea butter, this formula works to gently cleanse hair and skin.",
+    "keyIngredients": [
+      "Shea Butter",
+      "Dermatologist Tested",
+      "Gentle Emollients"
+    ],
+    "howToUse": "Pour a small amount into warm bathwater or onto wet skin and hair, lather gently, and rinse clean with lukewarm water.",
+    "variants": [
+      {
+        "label": "488 ml",
+        "price": 1300,
+        "mrp": 1500
+      }
+    ]
+  },
+  {
+    "id": "bf-1578",
+    "slug": "suave-kids-silly-apple-detangler-spray-295-ml",
+    "category": "mom-baby",
+    "subCategory": "Gentle Care",
+    "brand": "Suave Kids",
+    "name": "Silly Apple Detangler Spray (295 ml)",
+    "subtitle": "295 ml · Dermatologist Tested & Gentle Emollients",
+    "price": 1175,
+    "mrp": null,
+    "tag": "New",
+    "rating": 4.8,
+    "reviewCount": 78,
+    "inStock": true,
+    "visualForm": "mist",
+    "surfaceTone": "#EFF6FF",
+    "accentTone": "#2563EB",
+    "imageUrl": "https://media.beautiful.in/media/catalog/product/cache/7c9a3bac3226bb16a4e00479967ed6c2/0/7/079400522344-1.jpg",
+    "galleryImages": [
+      "https://media.beautiful.in/media/catalog/product/cache/7c9a3bac3226bb16a4e00479967ed6c2/0/7/079400522344-1.jpg"
+    ],
+    "description": "Here’s a cure for the tangled up blues! Smooth over flyaways and tame knots and tangles and with this fresh apple scented kids detangling spray. No tangles, no problems with Dash the Cheetah and the entire Sunshine Bay Crew. Alcohol-free. Tear-free formula. Leaves hair feeling extra soft. Can be used on wet or dry hair.",
+    "keyIngredients": [
+      "Dermatologist Tested",
+      "Gentle Emollients",
+      "Hypoallergenic Base"
+    ],
+    "howToUse": "Mist lightly onto damp or dry hair strands and comb through gently from ends toward the scalp without rinsing.",
+    "variants": [
+      {
+        "label": "295 ml",
+        "price": 1175,
+        "mrp": null
+      }
+    ]
+  },
+  {
+    "id": "bf-1579",
+    "slug": "sudocrem-antiseptic-healing-cream-125-g",
+    "category": "mom-baby",
+    "subCategory": "Gentle Care",
+    "brand": "Sudocrem",
+    "name": "Antiseptic Healing Cream (125 g)",
+    "subtitle": "125 g · Zinc Oxide & Hypoallergenic Lanolin",
+    "price": 550,
+    "mrp": null,
+    "tag": "Bestseller",
+    "rating": 4.8,
+    "reviewCount": 62,
+    "inStock": true,
+    "visualForm": "jar",
+    "surfaceTone": "#FDF2F2",
+    "accentTone": "#B91C1C",
+    "imageUrl": "https://media.beautiful.in/media/catalog/product/cache/7c9a3bac3226bb16a4e00479967ed6c2/5/1/51bgptkjy-l._ac_sl1200_us1200_aa1200.jpg",
+    "galleryImages": [
+      "https://media.beautiful.in/media/catalog/product/cache/7c9a3bac3226bb16a4e00479967ed6c2/5/1/51bgptkjy-l._ac_sl1200_us1200_aa1200.jpg"
+    ],
+    "description": "Sudocrem Antiseptic Healing Cream has been mom’s simple, effective ally for 90 years and is great for soothing and treating nappy rash symptoms. Suitable for: Nappy Rash, Acne, Eczema, Cuts and Grazes, Sunburn, Minor Burns and Chilblains. Soothes sore skin and protects against irritants.",
+    "keyIngredients": [
+      "Zinc Oxide",
+      "Hypoallergenic Lanolin",
+      "Dermatologist Tested"
+    ],
+    "howToUse": "Apply gently to clean, dry skin or hair as part of your daily care routine.",
+    "variants": [
+      {
+        "label": "125 g",
+        "price": 550,
+        "mrp": null
+      }
+    ]
+  },
+  {
+    "id": "bf-1580",
+    "slug": "sudocrem-antiseptic-healing-cream-250-g",
+    "category": "mom-baby",
+    "subCategory": "Gentle Care",
+    "brand": "Sudocrem",
+    "name": "Antiseptic Healing Cream (250 g)",
+    "subtitle": "250 g · Zinc Oxide & Hypoallergenic Lanolin",
+    "price": 870,
+    "mrp": null,
+    "tag": "Bestseller",
+    "rating": 4.6,
+    "reviewCount": 48,
+    "inStock": true,
+    "visualForm": "jar",
+    "surfaceTone": "#FDF2F2",
+    "accentTone": "#B91C1C",
+    "imageUrl": "https://media.beautiful.in/media/catalog/product/cache/7c9a3bac3226bb16a4e00479967ed6c2/5/1/516qoln_2bftl._ac_sl1200_us1200_aa1200.jpg",
+    "galleryImages": [
+      "https://media.beautiful.in/media/catalog/product/cache/7c9a3bac3226bb16a4e00479967ed6c2/5/1/516qoln_2bftl._ac_sl1200_us1200_aa1200.jpg"
+    ],
+    "description": "Sudocrem Antiseptic Healing Cream has been mom’s simple, effective ally for 90 years and is great for soothing and treating nappy rash symptoms. Suitable for: Nappy Rash, Acne, Eczema, Cuts and Grazes, Sunburn, Minor Burns and Chilblains. Soothes sore skin and protects against irritants.",
+    "keyIngredients": [
+      "Zinc Oxide",
+      "Hypoallergenic Lanolin",
+      "Dermatologist Tested"
+    ],
+    "howToUse": "Apply gently to clean, dry skin or hair as part of your daily care routine.",
+    "variants": [
+      {
+        "label": "250 g",
+        "price": 870,
+        "mrp": null
+      }
+    ]
+  },
+  {
+    "id": "bf-1581",
+    "slug": "sudocrem-antiseptic-healing-cream-60-g",
+    "category": "mom-baby",
+    "subCategory": "Gentle Care",
+    "brand": "Sudocrem",
+    "name": "Antiseptic Healing Cream (60 g)",
+    "subtitle": "60 g · Zinc Oxide & Hypoallergenic Lanolin",
+    "price": 395,
+    "mrp": null,
+    "tag": "Bestseller",
+    "rating": 4.7,
+    "reviewCount": 49,
+    "inStock": true,
+    "visualForm": "jar",
+    "surfaceTone": "#FDF2F2",
+    "accentTone": "#B91C1C",
+    "imageUrl": "https://media.beautiful.in/media/catalog/product/cache/7c9a3bac3226bb16a4e00479967ed6c2/6/1/617dg5hcmhl._ac_sl1200_us1200_aa1200.jpg",
+    "galleryImages": [
+      "https://media.beautiful.in/media/catalog/product/cache/7c9a3bac3226bb16a4e00479967ed6c2/6/1/617dg5hcmhl._ac_sl1200_us1200_aa1200.jpg"
+    ],
+    "description": "Sudocrem Antiseptic Healing Cream has been mom’s simple, effective ally for 90 years and is great for soothing and treating nappy rash symptoms. Suitable for: Nappy Rash, Acne, Eczema, Cuts and Grazes, Sunburn, Minor Burns and Chilblains. Soothes sore skin and protects against irritants.",
+    "keyIngredients": [
+      "Zinc Oxide",
+      "Hypoallergenic Lanolin",
+      "Dermatologist Tested"
+    ],
+    "howToUse": "Apply gently to clean, dry skin or hair as part of your daily care routine.",
+    "variants": [
+      {
+        "label": "60 g",
+        "price": 395,
+        "mrp": null
+      }
+    ]
+  },
+  {
+    "id": "bf-1582",
+    "slug": "vaseline-blueseal-baby-jelly-100-ml",
+    "category": "mom-baby",
+    "subCategory": "Gentle Care",
+    "brand": "Vaseline",
+    "name": "Blueseal Baby Jelly (100 ml)",
+    "subtitle": "100 ml · Triple-Purified Petrolatum & Dermatologist Tested",
+    "price": 200,
+    "mrp": 220,
+    "tag": "New",
+    "rating": 4.7,
+    "reviewCount": 49,
+    "inStock": true,
+    "visualForm": "jar",
+    "surfaceTone": "#EFF5FA",
+    "accentTone": "#1E40AF",
+    "imageUrl": "https://media.beautiful.in/media/catalog/product/cache/7c9a3bac3226bb16a4e00479967ed6c2/a/l/aloe_2_1a442ad4-ad1e-4147-8609-95672c184cdf.webp",
+    "galleryImages": [
+      "https://media.beautiful.in/media/catalog/product/cache/7c9a3bac3226bb16a4e00479967ed6c2/a/l/aloe_2_1a442ad4-ad1e-4147-8609-95672c184cdf.webp"
+    ],
+    "description": "Triple-purified protective baby jelly formulated to lock in moisture, shield delicate diaper-area skin from chafing, and prevent dryness.",
+    "keyIngredients": [
+      "Triple-Purified Petrolatum",
+      "Dermatologist Tested",
+      "Gentle Emollients"
+    ],
+    "howToUse": "Clean and gently pat the skin dry, then smooth a thin protective layer over delicate or irritated areas with each diaper change or as needed.",
+    "variants": [
+      {
+        "label": "100 ml",
+        "price": 200,
+        "mrp": 220
+      }
+    ]
+  }
+];
+
+const TIGI_BED_HEAD_PRODUCTS: Product[] = [
+  {
+    "id": "bf-1583",
+    "slug": "tigi-bed-head-hard-head-spray",
+    "category": "hair",
+    "subCategory": "Styling",
+    "brand": "Tigi Bed Head",
+    "name": "Hard Head Hard Hold Hairspray (385 ml)",
+    "subtitle": "385 ml · Relentless Strong-Hold Styling Spray",
+    "price": 1947,
+    "mrp": 2225,
+    "tag": "Salon Pro",
+    "rating": 4.4,
+    "reviewCount": 24,
+    "inStock": true,
+    "visualForm": "mist",
+    "surfaceTone": "#F8F4F7",
+    "accentTone": "#8C3B58",
+    "imageUrl": "https://media.beautiful.in/media/catalog/product/cache/7c9a3bac3226bb16a4e00479967ed6c2/3/1/31ajyxp6sjl.jpg",
+    "galleryImages": [
+      "https://media.beautiful.in/media/catalog/product/cache/7c9a3bac3226bb16a4e00479967ed6c2/3/1/31ajyxp6sjl.jpg",
+      "https://media.beautiful.in/media/catalog/product/cache/7c9a3bac3226bb16a4e00479967ed6c2/3/1/31b6wsmtell.jpg",
+      "https://media.beautiful.in/media/catalog/product/cache/7c9a3bac3226bb16a4e00479967ed6c2/3/1/31zdcxfqkll.jpg",
+      "https://media.beautiful.in/media/catalog/product/cache/7c9a3bac3226bb16a4e00479967ed6c2/3/1/317cgdbsajl.jpg"
+    ],
+    "description": "Extra-strong hold hairspray engineered for relentless control and instant dry-down—locks styles firmly in place while building hold with every spray.",
+    "keyIngredients": [
+      "Fast-Dry Fixative Resins",
+      "Anti-Frizz Shield",
+      "Pro-Vitamin B5"
+    ],
+    "howToUse": "Hold can 25–30 cm away and spray evenly across dry styled hair; layer lightly for firmer hold.",
+    "variants": [
+      {
+        "label": "385 ml",
+        "price": 1947,
+        "mrp": 2225
+      }
+    ]
+  },
+  {
+    "id": "bf-1584",
+    "slug": "tigi-bed-head-manipulator-matte-hair-wax-paste-with-strong-hold-for-men-57-g",
+    "category": "hair",
+    "subCategory": "Styling",
+    "brand": "Tigi Bed Head",
+    "name": "Manipulator Matte Hair Wax Paste (57 g)",
+    "subtitle": "57 g · Beeswax & Styling Polymers · Matte Hold",
+    "price": 1300,
+    "mrp": 1525,
+    "tag": "Bestseller",
+    "rating": 4.7,
+    "reviewCount": 41,
+    "inStock": true,
+    "visualForm": "jar",
+    "surfaceTone": "#F6F5F3",
+    "accentTone": "#2E2A27",
+    "imageUrl": "https://media.beautiful.in/media/catalog/product/cache/7c9a3bac3226bb16a4e00479967ed6c2/6/1/615908431599-main.avif",
+    "galleryImages": [
+      "https://media.beautiful.in/media/catalog/product/cache/7c9a3bac3226bb16a4e00479967ed6c2/6/1/615908431599-main.avif",
+      "https://media.beautiful.in/media/catalog/product/cache/7c9a3bac3226bb16a4e00479967ed6c2/6/1/615908431599-2.avif",
+      "https://media.beautiful.in/media/catalog/product/cache/7c9a3bac3226bb16a4e00479967ed6c2/6/1/615908431599-3.avif",
+      "https://media.beautiful.in/media/catalog/product/cache/7c9a3bac3226bb16a4e00479967ed6c2/6/1/615908431599-4.avif",
+      "https://media.beautiful.in/media/catalog/product/cache/7c9a3bac3226bb16a4e00479967ed6c2/6/1/615908431599-5.avif",
+      "https://media.beautiful.in/media/catalog/product/cache/7c9a3bac3226bb16a4e00479967ed6c2/6/1/615908431599-6.avif",
+      "https://media.beautiful.in/media/catalog/product/cache/7c9a3bac3226bb16a4e00479967ed6c2/6/1/615908431599-7.avif",
+      "https://media.beautiful.in/media/catalog/product/cache/7c9a3bac3226bb16a4e00479967ed6c2/6/1/615908431599-8.avif",
+      "https://media.beautiful.in/media/catalog/product/cache/7c9a3bac3226bb16a4e00479967ed6c2/6/1/615908431599-9.avif"
+    ],
+    "description": "Designed by salon professionals, used by them a galore, with Manipulator Matte Wax Paste your salon style hairdo is locked. Walk out all smart and classy, oozing out tropical fruit fragrance as just a small dab of this Hair Wax is enough to form a grip and give a fruity punch that stays all day long. So, men, what are you waiting for? Get this Hair Shaping Wax for men and turn on that salon style look anywhere, be it your office, a bash, or a day out with friends and family! Manipulator Matte Hair Wax Paste is made with Beeswax and contains Styling Polymer, elements primarily committed towards holding the hairdo as it is throughout the day along with giving them massive texture and definition. What more? Deep conditioning, lightweight, and soft hair! Isn’t it everything you expect a Hair Styling Wax to deliver? If yes, then Manipulator Matte Wax Paste is your thing.",
+    "keyIngredients": [
+      "Beeswax",
+      "Styling Polymers",
+      "Conditioning Emollients"
+    ],
+    "howToUse": "Emulsify a small amount between palms and work through damp or dry hair to shape, twist, or spike.",
+    "variants": [
+      {
+        "label": "57 g",
+        "price": 1300,
+        "mrp": 1525
+      }
+    ]
+  },
+  {
+    "id": "bf-1585",
+    "slug": "tigi-bed-head-bigger-the-better-lightweight-volume-conditioner-300-ml",
+    "category": "hair",
+    "subCategory": "Shampoo & Bond Care",
+    "brand": "Tigi Bed Head",
+    "name": "Bigger The Better Lightweight Volume Conditioner (300 ml)",
+    "subtitle": "300 ml · Keratin & Coconut Oil · Weightless Volume",
+    "price": 935,
+    "mrp": 1100,
+    "tag": "Salon Pro",
+    "rating": 4.5,
+    "reviewCount": 58,
+    "inStock": true,
+    "visualForm": "shampoo",
+    "surfaceTone": "#FAF8EE",
+    "accentTone": "#B45309",
+    "imageUrl": "https://media.beautiful.in/media/catalog/product/cache/7c9a3bac3226bb16a4e00479967ed6c2/6/1/615908432756-main.avif",
+    "galleryImages": [
+      "https://media.beautiful.in/media/catalog/product/cache/7c9a3bac3226bb16a4e00479967ed6c2/6/1/615908432756-main.avif",
+      "https://media.beautiful.in/media/catalog/product/cache/7c9a3bac3226bb16a4e00479967ed6c2/6/1/615908432756-2.avif",
+      "https://media.beautiful.in/media/catalog/product/cache/7c9a3bac3226bb16a4e00479967ed6c2/6/1/615908432756-3.avif",
+      "https://media.beautiful.in/media/catalog/product/cache/7c9a3bac3226bb16a4e00479967ed6c2/6/1/615908432756-4.jpg",
+      "https://media.beautiful.in/media/catalog/product/cache/7c9a3bac3226bb16a4e00479967ed6c2/6/1/615908432756-5.jpg",
+      "https://media.beautiful.in/media/catalog/product/cache/7c9a3bac3226bb16a4e00479967ed6c2/6/1/615908432756-6.jpg",
+      "https://media.beautiful.in/media/catalog/product/cache/7c9a3bac3226bb16a4e00479967ed6c2/6/1/615908432756-7.jpg",
+      "https://media.beautiful.in/media/catalog/product/cache/7c9a3bac3226bb16a4e00479967ed6c2/6/1/615908432756-8.jpg"
+    ],
+    "description": "Are you struggling with flat, thin, or lifeless hair? If volume boost is what you are after, amp up your thin tresses with Bed Head’s Bigger The Better Lightweight Volume Conditioner. Formulated with a lightweight and creamy texture, it takes your hair volume to the next level, meanwhile delivering salon-like results at home. Pampering your hair is a great way to keep it frizz-free, glossy, and shiny. If you are constantly struggling with flyaway, frizzy hair, or split ends, look no further! This nourishing hair conditioner is designed to tame frizz and helps to control unruly hair. It works wonders in puffing up your hair and makes it look super bouncy and manageable without weighing them down. The delightful fragrance of Coconut refreshes fine hair while creating volume where needed. Infused with the power of Keratin, this conditioner strengthens hair follicles, which allows your hair to have more natural fullness. The best part? It boosts the moisture level of your hair. Formulated with a conditioning complex, it is a true win-win hair conditioner that leaves your hair soft and moisturised without leaving hair flat and heavy. Give a try to this professional hair conditioner and pump up your tresses to make each strand look thicker and stronger.",
+    "keyIngredients": [
+      "Hydrolyzed Keratin",
+      "Coconut Fragrance",
+      "Conditioning Complex"
+    ],
+    "howToUse": "Work through wet mid-lengths and ends after volumizing shampoo, wait 3 minutes, and rinse completely.",
+    "variants": [
+      {
+        "label": "300 ml",
+        "price": 935,
+        "mrp": 1100
+      }
+    ]
+  },
+  {
+    "id": "bf-1586",
+    "slug": "tigi-bed-head-salty-not-sorry-epic-texturizing-salt-spray-100-ml",
+    "category": "hair",
+    "subCategory": "Styling",
+    "brand": "Tigi Bed Head",
+    "name": "Salty Not Sorry Texturizing Salt Spray (100 ml)",
+    "subtitle": "100 ml · Dead Sea Salt & Styling Polymers",
+    "price": 1360,
+    "mrp": 1600,
+    "tag": "Salon Pro",
+    "rating": 4.8,
+    "reviewCount": 75,
+    "inStock": true,
+    "visualForm": "mist",
+    "surfaceTone": "#F8F4F7",
+    "accentTone": "#8C3B58",
+    "imageUrl": "https://media.beautiful.in/media/catalog/product/cache/7c9a3bac3226bb16a4e00479967ed6c2/6/1/615908431629-main.avif",
+    "galleryImages": [
+      "https://media.beautiful.in/media/catalog/product/cache/7c9a3bac3226bb16a4e00479967ed6c2/6/1/615908431629-main.avif",
+      "https://media.beautiful.in/media/catalog/product/cache/7c9a3bac3226bb16a4e00479967ed6c2/6/1/615908431629-2.avif",
+      "https://media.beautiful.in/media/catalog/product/cache/7c9a3bac3226bb16a4e00479967ed6c2/6/1/615908431629-3.avif",
+      "https://media.beautiful.in/media/catalog/product/cache/7c9a3bac3226bb16a4e00479967ed6c2/6/1/615908431629-4.avif",
+      "https://media.beautiful.in/media/catalog/product/cache/7c9a3bac3226bb16a4e00479967ed6c2/6/1/615908431629-5.avif",
+      "https://media.beautiful.in/media/catalog/product/cache/7c9a3bac3226bb16a4e00479967ed6c2/6/1/615908431629-6.avif",
+      "https://media.beautiful.in/media/catalog/product/cache/7c9a3bac3226bb16a4e00479967ed6c2/6/1/615908431629-7.avif",
+      "https://media.beautiful.in/media/catalog/product/cache/7c9a3bac3226bb16a4e00479967ed6c2/6/1/615908431629-8.avif",
+      "https://media.beautiful.in/media/catalog/product/cache/7c9a3bac3226bb16a4e00479967ed6c2/6/1/615908431629-9.jpg",
+      "https://media.beautiful.in/media/catalog/product/cache/7c9a3bac3226bb16a4e00479967ed6c2/6/1/615908431629-10.jpg",
+      "https://media.beautiful.in/media/catalog/product/cache/7c9a3bac3226bb16a4e00479967ed6c2/6/1/615908431629-11.jpg",
+      "https://media.beautiful.in/media/catalog/product/cache/7c9a3bac3226bb16a4e00479967ed6c2/6/1/615908431629-12.jpg"
+    ],
+    "description": "Introducing Bed Head's latest must-have for your hair styling routine; the Salty Not Sorry Texturizing Hair Spray with Sea Salt. Achieve natural-looking beachy waves with ease, thanks to its sea-spun finish that adds a touch of magic to your hair. Get that signature Bed Head look with the Salty Not Sorry Sea Salt Spray, perfect for creating undone, lived-in texture and insane grip that'll give your hair volume, texture and so much drama. The Sea Salt Hair Spray comes with an epic formulation that adds volume all the while protecting your hair against humidity and frizz. Bed Head Hair Styling Spray's unique formula includes Dead Sea Salt for grip and texture, Styling Polymer for flexible hold and control, and Glycerin for hair fiber nourishment. Not to mention, it also boasts an opulent floral fragrance that smells heavenly. This professional hair setting spray is designed and used by salon professionals, so you can be assured that it delivers a salon-like finish every time. Get ready to create natural, beautiful hairstyles from the comfort of your own home with the Bed Head Salty Not Sorry Texturizing Sea Salt Hair Spray.",
+    "keyIngredients": [
+      "Dead Sea Salt",
+      "Styling Polymers",
+      "Glycerin"
+    ],
+    "howToUse": "Mist generously onto damp or dry hair from root to tip, then scrunch gently for tousled beachy waves.",
+    "variants": [
+      {
+        "label": "100 ml",
+        "price": 1360,
+        "mrp": 1600
+      }
+    ]
+  },
+  {
+    "id": "bf-1587",
+    "slug": "tigi-bed-head-queen-for-a-day-thickening-hair-spray-311-ml",
+    "category": "hair",
+    "subCategory": "Styling",
+    "brand": "Tigi Bed Head",
+    "name": "Queen For A Day Thickening Hair Spray (311 ml)",
+    "subtitle": "311 ml · Palm Kernel Glycerides & Film-Forming Polymers",
+    "price": 1695,
+    "mrp": 1990,
+    "tag": "Salon Pro",
+    "rating": 4.6,
+    "reviewCount": 24,
+    "inStock": true,
+    "visualForm": "mist",
+    "surfaceTone": "#F8F4F7",
+    "accentTone": "#8C3B58",
+    "imageUrl": "https://media.beautiful.in/media/catalog/product/cache/7c9a3bac3226bb16a4e00479967ed6c2/6/1/615908431209-main.jpg",
+    "galleryImages": [
+      "https://media.beautiful.in/media/catalog/product/cache/7c9a3bac3226bb16a4e00479967ed6c2/6/1/615908431209-main.jpg",
+      "https://media.beautiful.in/media/catalog/product/cache/7c9a3bac3226bb16a4e00479967ed6c2/6/1/615908431209-2.jpg",
+      "https://media.beautiful.in/media/catalog/product/cache/7c9a3bac3226bb16a4e00479967ed6c2/6/1/615908431209-3.jpg",
+      "https://media.beautiful.in/media/catalog/product/cache/7c9a3bac3226bb16a4e00479967ed6c2/6/1/615908431209-4.jpg"
+    ],
+    "description": "Bed Head’s Queen For A Day Thickening Spray: A powerful volumising formulation, not only designed with, but used by salon professionals. Delivering salon results and salon experience at home. Get long-lasting volume and thickness with Bed Head Queen For A Day Thickening Spray! This hair thickening and texturising spray provides hair with added texture, a light hold and incredible body and lift. The hair styling spray leaves hair smooth, soft and voluminous. For thicker-looking hair! Formulated with Palm Kernel Glycerides to create volume and texture, leaving hair feeling thicker, fuller and voluminous, Triglycerides that condition, smooth and soften hair, and Film Forming Polymers that provide long lasting hold so hairstyles and volume don’t drop. Fresh berry fragrance.",
+    "keyIngredients": [
+      "Palm Kernel Glycerides",
+      "Triglycerides",
+      "Film-Forming Polymers"
+    ],
+    "howToUse": "Spritz evenly through towel-dried hair from roots to ends, then blow-dry for lifted, fuller-looking body.",
+    "variants": [
+      {
+        "label": "311 ml",
+        "price": 1695,
+        "mrp": 1990
+      }
+    ]
+  },
+  {
+    "id": "bf-1588",
+    "slug": "tigi-bed-head-master-piece-extra-strong-hold-hair-spray-340-ml",
+    "category": "hair",
+    "subCategory": "Styling",
+    "brand": "Tigi Bed Head",
+    "name": "Masterpiece Extra Strong Hold Hair Spray (340 ml)",
+    "subtitle": "340 ml · Pro-Vitamin B5 & Shine-Lock Hold",
+    "price": 2375,
+    "mrp": 2790,
+    "tag": "Salon Pro",
+    "rating": 4.4,
+    "reviewCount": 41,
+    "inStock": true,
+    "visualForm": "mist",
+    "surfaceTone": "#F8F4F7",
+    "accentTone": "#8C3B58",
+    "imageUrl": "https://media.beautiful.in/media/catalog/product/cache/7c9a3bac3226bb16a4e00479967ed6c2/6/1/615908431766-main.avif",
+    "galleryImages": [
+      "https://media.beautiful.in/media/catalog/product/cache/7c9a3bac3226bb16a4e00479967ed6c2/6/1/615908431766-main.avif",
+      "https://media.beautiful.in/media/catalog/product/cache/7c9a3bac3226bb16a4e00479967ed6c2/6/1/615908431766-2.avif",
+      "https://media.beautiful.in/media/catalog/product/cache/7c9a3bac3226bb16a4e00479967ed6c2/6/1/615908431766-3.avif",
+      "https://media.beautiful.in/media/catalog/product/cache/7c9a3bac3226bb16a4e00479967ed6c2/6/1/615908431766-4.jpg",
+      "https://media.beautiful.in/media/catalog/product/cache/7c9a3bac3226bb16a4e00479967ed6c2/6/1/615908431766-5.jpg",
+      "https://media.beautiful.in/media/catalog/product/cache/7c9a3bac3226bb16a4e00479967ed6c2/6/1/615908431766-6.jpg",
+      "https://media.beautiful.in/media/catalog/product/cache/7c9a3bac3226bb16a4e00479967ed6c2/6/1/615908431766-7.jpg",
+      "https://media.beautiful.in/media/catalog/product/cache/7c9a3bac3226bb16a4e00479967ed6c2/6/1/615908431766-8.jpg"
+    ],
+    "description": "Transform your hair into a work of art with the Tigi Bed Head Masterpiece Hair Spray With Extra Strong Hold (340ml). This pro-vitamin B5 hair spray holds your hair in place and adds volume. It is an anti-frizz spray that tames frizzy, flyaways, and unmanageable hair. The Tigi hair styling spray is also a long-lasting spray that keeps your hair set for long hours.",
+    "keyIngredients": [
+      "Pro-Vitamin B5",
+      "Flexible Fixative Polymers",
+      "Humidity Shield"
+    ],
+    "howToUse": "Hold can 25–30 cm away and mist evenly over finished hairstyles for extra-strong hold and natural gloss.",
+    "variants": [
+      {
+        "label": "340 ml",
+        "price": 2375,
+        "mrp": 2790
+      }
+    ]
+  },
+  {
+    "id": "bf-1589",
+    "slug": "tigi-bed-head-colour-goddess-oil-infused-shampoo-400-ml",
+    "category": "hair",
+    "subCategory": "Shampoo & Bond Care",
+    "brand": "Tigi Bed Head",
+    "name": "Colour Goddess Oil Infused Shampoo (400 ml)",
+    "subtitle": "400 ml · Coconut Oil & Shea Butter · Colour Care",
+    "price": 1275,
+    "mrp": 1500,
+    "tag": "Salon Pro",
+    "rating": 4.7,
+    "reviewCount": 58,
+    "inStock": true,
+    "visualForm": "shampoo",
+    "surfaceTone": "#FAF3EF",
+    "accentTone": "#9E472A",
+    "imageUrl": "https://media.beautiful.in/media/catalog/product/cache/7c9a3bac3226bb16a4e00479967ed6c2/6/1/615908432398-main.avif",
+    "galleryImages": [
+      "https://media.beautiful.in/media/catalog/product/cache/7c9a3bac3226bb16a4e00479967ed6c2/6/1/615908432398-main.avif",
+      "https://media.beautiful.in/media/catalog/product/cache/7c9a3bac3226bb16a4e00479967ed6c2/6/1/615908432398-2.avif",
+      "https://media.beautiful.in/media/catalog/product/cache/7c9a3bac3226bb16a4e00479967ed6c2/6/1/615908432398-3.avif",
+      "https://media.beautiful.in/media/catalog/product/cache/7c9a3bac3226bb16a4e00479967ed6c2/6/1/615908432398-4.jpg",
+      "https://media.beautiful.in/media/catalog/product/cache/7c9a3bac3226bb16a4e00479967ed6c2/6/1/615908432398-5.jpg",
+      "https://media.beautiful.in/media/catalog/product/cache/7c9a3bac3226bb16a4e00479967ed6c2/6/1/615908432398-6.jpg",
+      "https://media.beautiful.in/media/catalog/product/cache/7c9a3bac3226bb16a4e00479967ed6c2/6/1/615908432398-7.jpg",
+      "https://media.beautiful.in/media/catalog/product/cache/7c9a3bac3226bb16a4e00479967ed6c2/6/1/615908432398-8.jpg"
+    ],
+    "description": "Break up with bad hair days with the Tigi Bed Head Color Goddess Oil Infused Shampoo For Colored Hair (400ml). This coconut oil shampoo locks moisture in the hair and provides hydration. It is a hair-color-protecting shampoo that protects colored hair. The Tigi shampoo is also an anti-frizz hair cleanser that controls flyaways and frizziness.",
+    "keyIngredients": [
+      "Coconut Oil",
+      "Shea Butter",
+      "Sweet Almond Oil"
+    ],
+    "howToUse": "Massage into wet hair to lather, rinse thoroughly, and follow with Colour Goddess Conditioner.",
+    "variants": [
+      {
+        "label": "400 ml",
+        "price": 1275,
+        "mrp": 1500
+      }
+    ]
+  },
+  {
+    "id": "bf-1590",
+    "slug": "tigi-bed-head-gimme-grip-texturizing-shampoo-400-ml",
+    "category": "hair",
+    "subCategory": "Shampoo & Bond Care",
+    "brand": "Tigi Bed Head",
+    "name": "Gimme Grip Texturizing Shampoo (400 ml)",
+    "subtitle": "400 ml · Uploader Technology & Pomegranate Extract",
+    "price": 1425,
+    "mrp": 1675,
+    "tag": "Salon Pro",
+    "rating": 4.5,
+    "reviewCount": 75,
+    "inStock": true,
+    "visualForm": "shampoo",
+    "surfaceTone": "#F7F3FA",
+    "accentTone": "#6D28D9",
+    "imageUrl": "https://media.beautiful.in/media/catalog/product/cache/7c9a3bac3226bb16a4e00479967ed6c2/6/1/615908431520-main.jpg",
+    "galleryImages": [
+      "https://media.beautiful.in/media/catalog/product/cache/7c9a3bac3226bb16a4e00479967ed6c2/6/1/615908431520-main.jpg",
+      "https://media.beautiful.in/media/catalog/product/cache/7c9a3bac3226bb16a4e00479967ed6c2/6/1/615908431520-2.jpg",
+      "https://media.beautiful.in/media/catalog/product/cache/7c9a3bac3226bb16a4e00479967ed6c2/6/1/615908431520-3.jpg",
+      "https://media.beautiful.in/media/catalog/product/cache/7c9a3bac3226bb16a4e00479967ed6c2/6/1/615908431520-4.jpg",
+      "https://media.beautiful.in/media/catalog/product/cache/7c9a3bac3226bb16a4e00479967ed6c2/6/1/615908431520-5.jpg",
+      "https://media.beautiful.in/media/catalog/product/cache/7c9a3bac3226bb16a4e00479967ed6c2/6/1/615908431520-6.jpg",
+      "https://media.beautiful.in/media/catalog/product/cache/7c9a3bac3226bb16a4e00479967ed6c2/6/1/615908431520-7.jpg",
+      "https://media.beautiful.in/media/catalog/product/cache/7c9a3bac3226bb16a4e00479967ed6c2/6/1/615908431520-8.jpg",
+      "https://media.beautiful.in/media/catalog/product/cache/7c9a3bac3226bb16a4e00479967ed6c2/6/1/615908431520-9.jpg"
+    ],
+    "description": "Bed Head’s new Gimme Grip Shampoo. An epic texturising formulation, not only designed with, but used by salon professionals. Delivering salon results and salon experience at home. If you loved Bed Head Fully Loaded Shampoo, you will love Gimme Grip! Create the Bed Head look – get undone, lived-in texture and incredible grip for easy hair styling with the Gimme Grip texturising Shampoo. This texture shampoo helps give the feeling of second day hair by adding volume, body and texture. The shampoo deeply cleanses hair of buildup that weighs it down and provides volume memory so hair is left refreshed and ready for volume styling. Formulated with Uploader Technology that gives limp and flat hair volume memory so volumised hairstyles don’t drop out, Foaming cleansing System that cleanses hair of dirt, grime and buildup, Pomegranate Extract, known for its powerful antioxidant abilities, and Guarana Extract, a strong stimulant known for its therapeutic properties. Sparkling Red Fruit fragrance.",
+    "keyIngredients": [
+      "Uploader Technology",
+      "Pomegranate Extract",
+      "Guarana Extract"
+    ],
+    "howToUse": "Massage into wet hair until it builds a dense lather, rinse thoroughly, and follow with Gimme Grip Conditioning Jelly.",
+    "variants": [
+      {
+        "label": "400 ml",
+        "price": 1425,
+        "mrp": 1675
+      }
+    ]
+  },
+  {
+    "id": "bf-1591",
+    "slug": "tigi-bed-head-resur-rection-super-repair-shampoo-400-ml",
+    "category": "hair",
+    "subCategory": "Shampoo & Bond Care",
+    "brand": "Tigi Bed Head",
+    "name": "Resurrection Super Repair Shampoo (400 ml)",
+    "subtitle": "400 ml · Amodimethicone & Resurrection Plant Extract",
+    "price": 1190,
+    "mrp": 1400,
+    "tag": "Salon Pro",
+    "rating": 4.8,
+    "reviewCount": 24,
+    "inStock": true,
+    "visualForm": "shampoo",
+    "surfaceTone": "#FAF1F3",
+    "accentTone": "#A61C3C",
+    "imageUrl": "https://media.beautiful.in/media/catalog/product/cache/7c9a3bac3226bb16a4e00479967ed6c2/6/1/615908432022-main.avif",
+    "galleryImages": [
+      "https://media.beautiful.in/media/catalog/product/cache/7c9a3bac3226bb16a4e00479967ed6c2/6/1/615908432022-main.avif",
+      "https://media.beautiful.in/media/catalog/product/cache/7c9a3bac3226bb16a4e00479967ed6c2/6/1/615908432022-2.avif",
+      "https://media.beautiful.in/media/catalog/product/cache/7c9a3bac3226bb16a4e00479967ed6c2/6/1/615908432022-3.avif",
+      "https://media.beautiful.in/media/catalog/product/cache/7c9a3bac3226bb16a4e00479967ed6c2/6/1/615908432022-4.jpg",
+      "https://media.beautiful.in/media/catalog/product/cache/7c9a3bac3226bb16a4e00479967ed6c2/6/1/615908432022-5.jpg",
+      "https://media.beautiful.in/media/catalog/product/cache/7c9a3bac3226bb16a4e00479967ed6c2/6/1/615908432022-6.jpg",
+      "https://media.beautiful.in/media/catalog/product/cache/7c9a3bac3226bb16a4e00479967ed6c2/6/1/615908432022-7.jpg",
+      "https://media.beautiful.in/media/catalog/product/cache/7c9a3bac3226bb16a4e00479967ed6c2/6/1/615908432022-8.avif"
+    ],
+    "description": "Step into the spotlight with stunning hair using the Tigi Bed Head Resurrection Super Repair Shampoo For Weak And Brittle Hair (400ml). This glycerin shampoo removes dirt buildup and pollution from the scalp and hair. It is a hair-repairing shampoo that heals damaged and distressed hair. The Tigi shampoo is also a hair-strengthening cleanser that provides strong hair cuticles.",
+    "keyIngredients": [
+      "Amodimethicone",
+      "Behentrimonium Chloride",
+      "Selaginella Lepidophylla Extract"
+    ],
+    "howToUse": "Work through wet hair and scalp into a rich lather, rinse thoroughly, and pair with Resurrection Conditioner.",
+    "variants": [
+      {
+        "label": "400 ml",
+        "price": 1190,
+        "mrp": 1400
+      }
+    ]
+  },
+  {
+    "id": "bf-1592",
+    "slug": "tigi-bed-head-resur-rection-super-repair-conditioner-400-ml",
+    "category": "hair",
+    "subCategory": "Shampoo & Bond Care",
+    "brand": "Tigi Bed Head",
+    "name": "Resurrection Super Repair Conditioner (400 ml)",
+    "subtitle": "400 ml · Amodimethicone & Lactic Acid · Damage Repair",
+    "price": 1190,
+    "mrp": 1400,
+    "tag": "Salon Pro",
+    "rating": 4.6,
+    "reviewCount": 41,
+    "inStock": true,
+    "visualForm": "shampoo",
+    "surfaceTone": "#FAF1F3",
+    "accentTone": "#A61C3C",
+    "imageUrl": "https://media.beautiful.in/media/catalog/product/cache/7c9a3bac3226bb16a4e00479967ed6c2/6/1/615908432077-main.avif",
+    "galleryImages": [
+      "https://media.beautiful.in/media/catalog/product/cache/7c9a3bac3226bb16a4e00479967ed6c2/6/1/615908432077-main.avif",
+      "https://media.beautiful.in/media/catalog/product/cache/7c9a3bac3226bb16a4e00479967ed6c2/6/1/615908432077-2.avif",
+      "https://media.beautiful.in/media/catalog/product/cache/7c9a3bac3226bb16a4e00479967ed6c2/6/1/615908432077-3.avif",
+      "https://media.beautiful.in/media/catalog/product/cache/7c9a3bac3226bb16a4e00479967ed6c2/6/1/615908432077-4.jpg",
+      "https://media.beautiful.in/media/catalog/product/cache/7c9a3bac3226bb16a4e00479967ed6c2/6/1/615908432077-5.jpg",
+      "https://media.beautiful.in/media/catalog/product/cache/7c9a3bac3226bb16a4e00479967ed6c2/6/1/615908432077-6.jpg",
+      "https://media.beautiful.in/media/catalog/product/cache/7c9a3bac3226bb16a4e00479967ed6c2/6/1/615908432077-7.jpg",
+      "https://media.beautiful.in/media/catalog/product/cache/7c9a3bac3226bb16a4e00479967ed6c2/6/1/615908432077-8.avif"
+    ],
+    "description": "Bring life back to dull, damaged hair with the Tigi Bed Head Resurrection Super Repair Hair Conditioner For Damaged Hair (400ml). This nourishing conditioner is formulated with amodimethicone to repair damaged hair and make it smoother and healthier, while the behentrimonium chloride conditions dry, damaged hair. Also, this Tigi hair conditioner has a conditioning complex to moisturize the hair deeply. Plus, it has selaginella lepidophylla extract to help retain moisture in the hair.",
+    "keyIngredients": [
+      "Amodimethicone",
+      "Behentrimonium Chloride",
+      "Selaginella Lepidophylla Extract"
+    ],
+    "howToUse": "Apply to mid-lengths and ends of damp hair after shampooing, leave for 3–5 minutes, and rinse well.",
+    "variants": [
+      {
+        "label": "400 ml",
+        "price": 1190,
+        "mrp": 1400
+      }
+    ]
+  },
+  {
+    "id": "bf-1593",
+    "slug": "tigi-bed-head-re-covery-moisture-rush-conditioner-400-ml",
+    "category": "hair",
+    "subCategory": "Shampoo & Bond Care",
+    "brand": "Tigi Bed Head",
+    "name": "Recovery Moisture Rush Conditioner (400 ml)",
+    "subtitle": "400 ml · Dipropylene Glycol & Prickly Pear Cactus",
+    "price": 1190,
+    "mrp": 1400,
+    "tag": "Salon Pro",
+    "rating": 4.4,
+    "reviewCount": 58,
+    "inStock": true,
+    "visualForm": "shampoo",
+    "surfaceTone": "#F0F7FB",
+    "accentTone": "#0284C7",
+    "imageUrl": "https://media.beautiful.in/media/catalog/product/cache/7c9a3bac3226bb16a4e00479967ed6c2/6/1/615908432053-main.avif",
+    "galleryImages": [
+      "https://media.beautiful.in/media/catalog/product/cache/7c9a3bac3226bb16a4e00479967ed6c2/6/1/615908432053-main.avif",
+      "https://media.beautiful.in/media/catalog/product/cache/7c9a3bac3226bb16a4e00479967ed6c2/6/1/615908432053-2.avif",
+      "https://media.beautiful.in/media/catalog/product/cache/7c9a3bac3226bb16a4e00479967ed6c2/6/1/615908432053-3.avif",
+      "https://media.beautiful.in/media/catalog/product/cache/7c9a3bac3226bb16a4e00479967ed6c2/6/1/615908432053-4.avif",
+      "https://media.beautiful.in/media/catalog/product/cache/7c9a3bac3226bb16a4e00479967ed6c2/6/1/615908432053-5.avif",
+      "https://media.beautiful.in/media/catalog/product/cache/7c9a3bac3226bb16a4e00479967ed6c2/6/1/615908432053-6.avif",
+      "https://media.beautiful.in/media/catalog/product/cache/7c9a3bac3226bb16a4e00479967ed6c2/6/1/615908432053-7.avif",
+      "https://media.beautiful.in/media/catalog/product/cache/7c9a3bac3226bb16a4e00479967ed6c2/6/1/615908432053-8.avif",
+      "https://media.beautiful.in/media/catalog/product/cache/7c9a3bac3226bb16a4e00479967ed6c2/6/1/615908432053-9.avif"
+    ],
+    "description": "Are you struggling with frizz, dullness, or brittle strands? If you are wondering how to relieve dryness and get nourished hair all at once, you are at the right place. Give your hair the intense nourishment it deserves with Bed Head's Recovery Moisture Rush Hair Conditioner. Formulated with a rich moisturizing formula and Dipropylene Glycol, this moisture-rich conditioner helps provide an extra boost of moisture to your lifeless hair. This ultimate salon-approved professional conditioner delivers salon-like soft and sleek finish to your hair at home. With the goodness of Silicones and Amodimethicone, this Nourishing Conditioner is a true win-win that smoothens your hair and recovers to looking healthy & beautiful. This Conditioner for dry hair fights flyaway and that tough-to-tame frizz. The best part? This professional conditioner is perfectly suitable for coloured hair and helps prevent colour fading. The Prickly Pear Cactus Extract, well known for its healing properties, nourishes brittle, dull strands without weighing them down. On the other hand, the zesty and energizing fragrance of this fragrance Conditioner lets you feel refreshed and rejuvenated ensuring a salon-like finish.",
+    "keyIngredients": [
+      "Dipropylene Glycol",
+      "Amodimethicone",
+      "Prickly Pear Cactus Extract"
+    ],
+    "howToUse": "Smooth evenly through mid-lengths and ends on towel-dried hair after cleansing, leave for 3–5 minutes, and rinse.",
+    "variants": [
+      {
+        "label": "400 ml",
+        "price": 1190,
+        "mrp": 1400
+      }
+    ]
+  },
+  {
+    "id": "bf-1594",
+    "slug": "tigi-bed-head-re-covery-moisture-rush-shampoo-400-ml",
+    "category": "hair",
+    "subCategory": "Shampoo & Bond Care",
+    "brand": "Tigi Bed Head",
+    "name": "Recovery Moisture Rush Shampoo (400 ml)",
+    "subtitle": "400 ml · Glycerin & Prickly Pear Extract · Moisture Rush",
+    "price": 1190,
+    "mrp": 1400,
+    "tag": "Bestseller",
+    "rating": 4.7,
+    "reviewCount": 75,
+    "inStock": true,
+    "visualForm": "shampoo",
+    "surfaceTone": "#F0F7FB",
+    "accentTone": "#0284C7",
+    "imageUrl": "https://media.beautiful.in/media/catalog/product/cache/7c9a3bac3226bb16a4e00479967ed6c2/6/1/615908432008-main.avif",
+    "galleryImages": [
+      "https://media.beautiful.in/media/catalog/product/cache/7c9a3bac3226bb16a4e00479967ed6c2/6/1/615908432008-main.avif",
+      "https://media.beautiful.in/media/catalog/product/cache/7c9a3bac3226bb16a4e00479967ed6c2/6/1/615908432008-2.avif",
+      "https://media.beautiful.in/media/catalog/product/cache/7c9a3bac3226bb16a4e00479967ed6c2/6/1/615908432008-3.avif",
+      "https://media.beautiful.in/media/catalog/product/cache/7c9a3bac3226bb16a4e00479967ed6c2/6/1/615908432008-4.avif",
+      "https://media.beautiful.in/media/catalog/product/cache/7c9a3bac3226bb16a4e00479967ed6c2/6/1/615908432008-5.avif",
+      "https://media.beautiful.in/media/catalog/product/cache/7c9a3bac3226bb16a4e00479967ed6c2/6/1/615908432008-6.avif",
+      "https://media.beautiful.in/media/catalog/product/cache/7c9a3bac3226bb16a4e00479967ed6c2/6/1/615908432008-7.avif",
+      "https://media.beautiful.in/media/catalog/product/cache/7c9a3bac3226bb16a4e00479967ed6c2/6/1/615908432008-8.avif",
+      "https://media.beautiful.in/media/catalog/product/cache/7c9a3bac3226bb16a4e00479967ed6c2/6/1/615908432008-9.avif"
+    ],
+    "description": "Looking for a way to help revive dryness and get nourished hair all at once? Your search ends here! Bed Head Recovery Moisture Rush Shampoo with rich moisturising formula \"Glycerin\" gives moisture-deprived, dry hair a rush of hydration. The Nourishing Shampoo is used by professionals to attain desired looks. Not only that! It is a must-have product if you wish to achieve salon-like shiny finish hair at home. With its rich formula, this Shampoo deeply cleanses the hair by removing dirt, impurities & product buildup, giving hair ultimate bounce. Filled with \"Dimethiconol\" it optimally repairs fragile, weak hair and prevents it from future damage. This shampoo for dry hair is a true game-changing product that works perfectly for coloured hair too! Do you know the best part? The zesty and energizing fragrance leaves hair feeling fresh all day. It truly lingers on your tresses and lets you feel super refreshed. Give your hair a boost of moisture and step into the world of shiny, smooth, and healthy-looking hair.",
+    "keyIngredients": [
+      "Glycerin",
+      "Dimethiconol",
+      "Prickly Pear Extract"
+    ],
+    "howToUse": "Lather onto wet hair and massage gently through the scalp, then rinse well and follow with Recovery Conditioner.",
+    "variants": [
+      {
+        "label": "400 ml",
+        "price": 1190,
+        "mrp": 1400
+      }
+    ]
+  },
+  {
+    "id": "bf-1595",
+    "slug": "tigi-bed-head-gimme-grip-texturizing-shampoo-600-ml",
+    "category": "hair",
+    "subCategory": "Shampoo & Bond Care",
+    "brand": "Tigi Bed Head",
+    "name": "Gimme Grip Texturizing Shampoo (600 ml)",
+    "subtitle": "600 ml · Uploader Technology & Pomegranate Extract",
+    "price": 1745,
+    "mrp": 2050,
+    "tag": "Salon Pro",
+    "rating": 4.5,
+    "reviewCount": 24,
+    "inStock": true,
+    "visualForm": "shampoo",
+    "surfaceTone": "#F7F3FA",
+    "accentTone": "#6D28D9",
+    "imageUrl": "https://media.beautiful.in/media/catalog/product/cache/7c9a3bac3226bb16a4e00479967ed6c2/6/1/615908431537-main.jpg",
+    "galleryImages": [
+      "https://media.beautiful.in/media/catalog/product/cache/7c9a3bac3226bb16a4e00479967ed6c2/6/1/615908431537-main.jpg",
+      "https://media.beautiful.in/media/catalog/product/cache/7c9a3bac3226bb16a4e00479967ed6c2/6/1/615908431537-2.jpg",
+      "https://media.beautiful.in/media/catalog/product/cache/7c9a3bac3226bb16a4e00479967ed6c2/6/1/615908431537-3.jpg",
+      "https://media.beautiful.in/media/catalog/product/cache/7c9a3bac3226bb16a4e00479967ed6c2/6/1/615908431537-4.jpg",
+      "https://media.beautiful.in/media/catalog/product/cache/7c9a3bac3226bb16a4e00479967ed6c2/6/1/615908431537-5.jpg",
+      "https://media.beautiful.in/media/catalog/product/cache/7c9a3bac3226bb16a4e00479967ed6c2/6/1/615908431537-6.jpg",
+      "https://media.beautiful.in/media/catalog/product/cache/7c9a3bac3226bb16a4e00479967ed6c2/6/1/615908431537-7.jpg",
+      "https://media.beautiful.in/media/catalog/product/cache/7c9a3bac3226bb16a4e00479967ed6c2/6/1/615908431537-8.jpg",
+      "https://media.beautiful.in/media/catalog/product/cache/7c9a3bac3226bb16a4e00479967ed6c2/6/1/615908431537-9.jpg"
+    ],
+    "description": "Bed Head Gimme Grip Shampoo is the ideal choice for those seeking a salon-quality texturizing experience at home. Developed with and trusted by salon professionals, the Gimme Grip formula is designed to add volume, body, and texture to your hair while effectively cleansing away any buildup that may weigh it down. With Uploader Technology, this volume boost shampoo imparts volume memory, ensuring your volumized hairstyles stay in place all day long. This Hair Volume Shampoo contains a foaming cleansing system that removes dirt, grime, and buildup, keeping hair refreshed deeply cleansed. The antioxidant properties of Pomegranate extract and the therapeutic benefits of Guarana extract make this hair cleansing shampoo a must-have. The sparkling red fruit fragrance of Gimme Grip Shampoo adds a refreshing touch, enhancing the overall sensory experience. Give your hair the vitality and health it deserves with Bed Head's Gimme Grip Hair Shampoo, the ultimate solution for voluminous, textured hair at home.",
+    "keyIngredients": [
+      "Uploader Technology",
+      "Pomegranate Extract",
+      "Guarana Extract"
+    ],
+    "howToUse": "Massage into wet hair until it builds a dense lather, rinse thoroughly, and follow with Gimme Grip Conditioning Jelly.",
+    "variants": [
+      {
+        "label": "600 ml",
+        "price": 1745,
+        "mrp": 2050
+      }
+    ]
+  },
+  {
+    "id": "bf-1596",
+    "slug": "tigi-bed-head-gimme-grip-texturizing-conditioning-jelly-600-ml",
+    "category": "hair",
+    "subCategory": "Shampoo & Bond Care",
+    "brand": "Tigi Bed Head",
+    "name": "Gimme Grip Texturizing Conditioning Jelly (600 ml)",
+    "subtitle": "600 ml · Fibre Thickening Tech & Guarana Extract",
+    "price": 1750,
+    "mrp": 2050,
+    "tag": "Salon Pro",
+    "rating": 4.8,
+    "reviewCount": 41,
+    "inStock": true,
+    "visualForm": "shampoo",
+    "surfaceTone": "#F7F3FA",
+    "accentTone": "#6D28D9",
+    "imageUrl": "https://media.beautiful.in/media/catalog/product/cache/7c9a3bac3226bb16a4e00479967ed6c2/6/1/615908431568-main.jpg",
+    "galleryImages": [
+      "https://media.beautiful.in/media/catalog/product/cache/7c9a3bac3226bb16a4e00479967ed6c2/6/1/615908431568-main.jpg",
+      "https://media.beautiful.in/media/catalog/product/cache/7c9a3bac3226bb16a4e00479967ed6c2/6/1/615908431568-2.jpg",
+      "https://media.beautiful.in/media/catalog/product/cache/7c9a3bac3226bb16a4e00479967ed6c2/6/1/615908431568-3.jpg",
+      "https://media.beautiful.in/media/catalog/product/cache/7c9a3bac3226bb16a4e00479967ed6c2/6/1/615908431568-4.jpg",
+      "https://media.beautiful.in/media/catalog/product/cache/7c9a3bac3226bb16a4e00479967ed6c2/6/1/615908431568-5.jpg",
+      "https://media.beautiful.in/media/catalog/product/cache/7c9a3bac3226bb16a4e00479967ed6c2/6/1/615908431568-6.jpg",
+      "https://media.beautiful.in/media/catalog/product/cache/7c9a3bac3226bb16a4e00479967ed6c2/6/1/615908431568-7.jpg",
+      "https://media.beautiful.in/media/catalog/product/cache/7c9a3bac3226bb16a4e00479967ed6c2/6/1/615908431568-8.jpg",
+      "https://media.beautiful.in/media/catalog/product/cache/7c9a3bac3226bb16a4e00479967ed6c2/6/1/615908431568-9.jpg",
+      "https://media.beautiful.in/media/catalog/product/cache/7c9a3bac3226bb16a4e00479967ed6c2/6/1/615908431568-10.jpg"
+    ],
+    "description": "Bed Head’s new Gimme Grip Conditioner. An epic texturising formulation, not only designed with, but used by salon professionals. Delivering salon results and salon experience at home. If you loved Bed Head Fully Loaded Conditioner, you will love Gimme Grip! Create the Bed Head look – get lived-in texture, volume, and grip for easy hair styling with the Gimme Grip Texturising Conditioner. This texture conditioner contains an extra boost of moisturising goodness (through Glycerin) to enhance the undone look. The conditioner helps give the feeling of second day hair, by instantly adding body and grip to hair. It also plumps up individual hair fibres, leaving hair looking thicker – it does this at the same time as moisturising and conditioning hair. Formulated with Fibre Thickening Technology that moisturises, conditions and thickens hair fibres for thicker-looking hair, Conditioning Agents that helps align hair fibres so hair is evened out and ready for styling, Pomegranate Extract, known for its powerful antioxidant abilities, and Guarana Extract, a strong stimulant known for its therapeutic properties. Sparkling Red Fruit fragrance.",
+    "keyIngredients": [
+      "Glycerin",
+      "Pomegranate Extract",
+      "Guarana Extract"
+    ],
+    "howToUse": "Apply to mid-lengths and ends of wet, shampooed hair, leave for 2–3 minutes for added body, then rinse well.",
+    "variants": [
+      {
+        "label": "600 ml",
+        "price": 1750,
+        "mrp": 2050
+      }
+    ]
+  },
+  {
+    "id": "bf-1597",
+    "slug": "tigi-bed-head-resur-rection-super-repair-conditioner-600-ml",
+    "category": "hair",
+    "subCategory": "Shampoo & Bond Care",
+    "brand": "Tigi Bed Head",
+    "name": "Resurrection Super Repair Conditioner (600 ml)",
+    "subtitle": "600 ml · Amodimethicone & Lactic Acid · Damage Repair",
+    "price": 1575,
+    "mrp": 1850,
+    "tag": "Salon Pro",
+    "rating": 4.6,
+    "reviewCount": 58,
+    "inStock": true,
+    "visualForm": "shampoo",
+    "surfaceTone": "#FAF1F3",
+    "accentTone": "#A61C3C",
+    "imageUrl": "https://media.beautiful.in/media/catalog/product/cache/7c9a3bac3226bb16a4e00479967ed6c2/6/1/615908432084-main.avif",
+    "galleryImages": [
+      "https://media.beautiful.in/media/catalog/product/cache/7c9a3bac3226bb16a4e00479967ed6c2/6/1/615908432084-main.avif",
+      "https://media.beautiful.in/media/catalog/product/cache/7c9a3bac3226bb16a4e00479967ed6c2/6/1/615908432084-2.avif",
+      "https://media.beautiful.in/media/catalog/product/cache/7c9a3bac3226bb16a4e00479967ed6c2/6/1/615908432084-3.avif",
+      "https://media.beautiful.in/media/catalog/product/cache/7c9a3bac3226bb16a4e00479967ed6c2/6/1/615908432084-4.jpg",
+      "https://media.beautiful.in/media/catalog/product/cache/7c9a3bac3226bb16a4e00479967ed6c2/6/1/615908432084-5.jpg",
+      "https://media.beautiful.in/media/catalog/product/cache/7c9a3bac3226bb16a4e00479967ed6c2/6/1/615908432084-6.jpg",
+      "https://media.beautiful.in/media/catalog/product/cache/7c9a3bac3226bb16a4e00479967ed6c2/6/1/615908432084-7.jpg",
+      "https://media.beautiful.in/media/catalog/product/cache/7c9a3bac3226bb16a4e00479967ed6c2/6/1/615908432084-8.jpg"
+    ],
+    "description": "Experience the ultimate hair transformation with the Tigi Bed Head Resurrection Super Repair Hair Conditioner For Damaged Hair (600ml). This nourishing conditioner is formulated with amodimethicone to repair damaged hair and make it smoother and healthier, while the behentrimonium chloride conditions dry, damaged hair. Also, this Tigi hair conditioner has a conditioning complex to moisturize the hair deeply. Plus, it has selaginella lepidophylla extract to help retain moisture in the hair.",
+    "keyIngredients": [
+      "Amodimethicone",
+      "Behentrimonium Chloride",
+      "Selaginella Lepidophylla Extract"
+    ],
+    "howToUse": "Apply to mid-lengths and ends of damp hair after shampooing, leave for 3–5 minutes, and rinse well.",
+    "variants": [
+      {
+        "label": "600 ml",
+        "price": 1575,
+        "mrp": 1850
+      }
+    ]
+  },
+  {
+    "id": "bf-1598",
+    "slug": "tigi-bed-head-resur-rection-super-repair-shampoo-600-ml",
+    "category": "hair",
+    "subCategory": "Shampoo & Bond Care",
+    "brand": "Tigi Bed Head",
+    "name": "Resurrection Super Repair Shampoo (600 ml)",
+    "subtitle": "600 ml · Amodimethicone & Resurrection Plant Extract",
+    "price": 1575,
+    "mrp": 1850,
+    "tag": "Salon Pro",
+    "rating": 4.4,
+    "reviewCount": 75,
+    "inStock": true,
+    "visualForm": "shampoo",
+    "surfaceTone": "#FAF1F3",
+    "accentTone": "#A61C3C",
+    "imageUrl": "https://media.beautiful.in/media/catalog/product/cache/7c9a3bac3226bb16a4e00479967ed6c2/6/1/615908432039-main.jpg",
+    "galleryImages": [
+      "https://media.beautiful.in/media/catalog/product/cache/7c9a3bac3226bb16a4e00479967ed6c2/6/1/615908432039-main.jpg",
+      "https://media.beautiful.in/media/catalog/product/cache/7c9a3bac3226bb16a4e00479967ed6c2/6/1/615908432039-2.jpg",
+      "https://media.beautiful.in/media/catalog/product/cache/7c9a3bac3226bb16a4e00479967ed6c2/6/1/615908432039-3.jpg",
+      "https://media.beautiful.in/media/catalog/product/cache/7c9a3bac3226bb16a4e00479967ed6c2/6/1/615908432039-4.jpg",
+      "https://media.beautiful.in/media/catalog/product/cache/7c9a3bac3226bb16a4e00479967ed6c2/6/1/615908432039-5.jpg",
+      "https://media.beautiful.in/media/catalog/product/cache/7c9a3bac3226bb16a4e00479967ed6c2/6/1/615908432039-6.jpg",
+      "https://media.beautiful.in/media/catalog/product/cache/7c9a3bac3226bb16a4e00479967ed6c2/6/1/615908432039-7.jpg"
+    ],
+    "description": "Bed Head's new Resurrection Shampoo; new on the outside and just as epic on the inside. A powerful repairing formulation, not only designed with, but used by salon professionals. Delivering salon results and salon experience at home. The Bed Head repair range has been crafted with professionals to leave damaged hair more resilient, smooth and healthy looking. This damage-repair shampoo has patented technology, which helps a unique combination of hair care ingredients stay on the hair all day long. The shampoo helps repair dry damaged hair, and it nourishes, moisturises and conditions hair. Great for weak, damaged and brittle hair! Safe to use on coloured hair. Formulated with Amodimethicone to help repair external damage and smooth the hair cuticle so hair looks healthier and feels smooth, Behentrimonium Chloride for moisture, conditioning and nourishment and selaginella lepidophylla extract, also known as 'the Resurrection plant' with moisture-retention properties. Features a juicy fruity fragrance.",
+    "keyIngredients": [
+      "Amodimethicone",
+      "Behentrimonium Chloride",
+      "Selaginella Lepidophylla Extract"
+    ],
+    "howToUse": "Work through wet hair and scalp into a rich lather, rinse thoroughly, and pair with Resurrection Conditioner.",
+    "variants": [
+      {
+        "label": "600 ml",
+        "price": 1575,
+        "mrp": 1850
+      }
+    ]
+  },
+  {
+    "id": "bf-1599",
+    "slug": "tigi-bed-head-colour-goddess-oil-infused-shampoo-600-ml",
+    "category": "hair",
+    "subCategory": "Shampoo & Bond Care",
+    "brand": "Tigi Bed Head",
+    "name": "Colour Goddess Oil Infused Shampoo (600 ml)",
+    "subtitle": "600 ml · Coconut Oil & Shea Butter · Colour Care",
+    "price": 1610,
+    "mrp": 1890,
+    "tag": "Salon Pro",
+    "rating": 4.7,
+    "reviewCount": 24,
+    "inStock": true,
+    "visualForm": "shampoo",
+    "surfaceTone": "#FAF3EF",
+    "accentTone": "#9E472A",
+    "imageUrl": "https://media.beautiful.in/media/catalog/product/cache/7c9a3bac3226bb16a4e00479967ed6c2/6/1/615908432404-main.avif",
+    "galleryImages": [
+      "https://media.beautiful.in/media/catalog/product/cache/7c9a3bac3226bb16a4e00479967ed6c2/6/1/615908432404-main.avif",
+      "https://media.beautiful.in/media/catalog/product/cache/7c9a3bac3226bb16a4e00479967ed6c2/6/1/615908432404-2.avif",
+      "https://media.beautiful.in/media/catalog/product/cache/7c9a3bac3226bb16a4e00479967ed6c2/6/1/615908432404-3.avif",
+      "https://media.beautiful.in/media/catalog/product/cache/7c9a3bac3226bb16a4e00479967ed6c2/6/1/615908432404-4.jpg",
+      "https://media.beautiful.in/media/catalog/product/cache/7c9a3bac3226bb16a4e00479967ed6c2/6/1/615908432404-5.jpg",
+      "https://media.beautiful.in/media/catalog/product/cache/7c9a3bac3226bb16a4e00479967ed6c2/6/1/615908432404-6.jpg",
+      "https://media.beautiful.in/media/catalog/product/cache/7c9a3bac3226bb16a4e00479967ed6c2/6/1/615908432404-7.jpg",
+      "https://media.beautiful.in/media/catalog/product/cache/7c9a3bac3226bb16a4e00479967ed6c2/6/1/615908432404-8.jpg"
+    ],
+    "description": "Rise and shine with beautiful hair by using the Tigi Bed Head Color Goddess Oil Infused Shampoo For Colored Hair (600ml). This coconut oil shampoo locks moisture in the hair and provides hydration. It is a hair-color-protecting shampoo that protects colored hair. The Tigi shampoo is also an anti-frizz hair cleanser that controls flyaways and frizziness.",
+    "keyIngredients": [
+      "Coconut Oil",
+      "Shea Butter",
+      "Sweet Almond Oil"
+    ],
+    "howToUse": "Massage into wet hair to lather, rinse thoroughly, and follow with Colour Goddess Conditioner.",
+    "variants": [
+      {
+        "label": "600 ml",
+        "price": 1610,
+        "mrp": 1890
+      }
+    ]
+  },
+  {
+    "id": "bf-1600",
+    "slug": "tigi-bed-head-down-n-dirty-lightweight-conditioner-600-ml",
+    "category": "hair",
+    "subCategory": "Shampoo & Bond Care",
+    "brand": "Tigi Bed Head",
+    "name": "Down N' Dirty Lightweight Conditioner (600 ml)",
+    "subtitle": "600 ml · Surface Repair & Detangle Complex",
+    "price": 1515,
+    "mrp": 1780,
+    "tag": "Salon Pro",
+    "rating": 4.5,
+    "reviewCount": 41,
+    "inStock": true,
+    "visualForm": "shampoo",
+    "surfaceTone": "#F2F9F6",
+    "accentTone": "#15803D",
+    "imageUrl": "https://media.beautiful.in/media/catalog/product/cache/7c9a3bac3226bb16a4e00479967ed6c2/6/1/615908432626-main.avif",
+    "galleryImages": [
+      "https://media.beautiful.in/media/catalog/product/cache/7c9a3bac3226bb16a4e00479967ed6c2/6/1/615908432626-main.avif",
+      "https://media.beautiful.in/media/catalog/product/cache/7c9a3bac3226bb16a4e00479967ed6c2/6/1/615908432626-2.avif",
+      "https://media.beautiful.in/media/catalog/product/cache/7c9a3bac3226bb16a4e00479967ed6c2/6/1/615908432626-3.jpg",
+      "https://media.beautiful.in/media/catalog/product/cache/7c9a3bac3226bb16a4e00479967ed6c2/6/1/615908432626-4.jpg",
+      "https://media.beautiful.in/media/catalog/product/cache/7c9a3bac3226bb16a4e00479967ed6c2/6/1/615908432626-5.jpg",
+      "https://media.beautiful.in/media/catalog/product/cache/7c9a3bac3226bb16a4e00479967ed6c2/6/1/615908432626-6.jpg",
+      "https://media.beautiful.in/media/catalog/product/cache/7c9a3bac3226bb16a4e00479967ed6c2/6/1/615908432626-7.jpg",
+      "https://media.beautiful.in/media/catalog/product/cache/7c9a3bac3226bb16a4e00479967ed6c2/6/1/615908432626-8.jpg"
+    ],
+    "description": "Elevate your hair care routine with the Tigi Bed Head Down N’ Dirty Lightweight Hair Conditioner For Detox & Repair (600ml). This nourishing conditioner has a cleansing and clarifying formula that detoxifies the hair. Also, this Tigi lightweight hair conditioner has a conditioning complex to moisturize and deeply condition the hair and leave it smooth, detangled, and visibly repaired. Plus, the detangle and protect complex in this conditioner increases the hair's resistance to future damage while the surface repair technology with micro conditioning particles restores the hair surface.",
+    "keyIngredients": [
+      "Detangle & Protect Complex",
+      "Surface Repair Micro-Particles",
+      "Conditioning Complex"
+    ],
+    "howToUse": "Distribute through mid-lengths and ends after detox shampooing, comb through gently, and rinse thoroughly.",
+    "variants": [
+      {
+        "label": "600 ml",
+        "price": 1515,
+        "mrp": 1780
+      }
+    ]
+  },
+  {
+    "id": "bf-1601",
+    "slug": "tigi-bed-head-down-n-dirty-clarifying-detox-shampoo-600-ml",
+    "category": "hair",
+    "subCategory": "Shampoo & Bond Care",
+    "brand": "Tigi Bed Head",
+    "name": "Down N' Dirty Clarifying Detox Shampoo (600 ml)",
+    "subtitle": "600 ml · Beach Rescue System & Lotus Flower Extract",
+    "price": 1750,
+    "mrp": 2050,
+    "tag": "Salon Pro",
+    "rating": 4.8,
+    "reviewCount": 58,
+    "inStock": true,
+    "visualForm": "shampoo",
+    "surfaceTone": "#F2F9F6",
+    "accentTone": "#15803D",
+    "imageUrl": "https://media.beautiful.in/media/catalog/product/cache/7c9a3bac3226bb16a4e00479967ed6c2/6/1/615908432589-main.avif",
+    "galleryImages": [
+      "https://media.beautiful.in/media/catalog/product/cache/7c9a3bac3226bb16a4e00479967ed6c2/6/1/615908432589-main.avif",
+      "https://media.beautiful.in/media/catalog/product/cache/7c9a3bac3226bb16a4e00479967ed6c2/6/1/615908432589-2.avif",
+      "https://media.beautiful.in/media/catalog/product/cache/7c9a3bac3226bb16a4e00479967ed6c2/6/1/615908432589-3.avif",
+      "https://media.beautiful.in/media/catalog/product/cache/7c9a3bac3226bb16a4e00479967ed6c2/6/1/615908432589-4.avif",
+      "https://media.beautiful.in/media/catalog/product/cache/7c9a3bac3226bb16a4e00479967ed6c2/6/1/615908432589-5.avif",
+      "https://media.beautiful.in/media/catalog/product/cache/7c9a3bac3226bb16a4e00479967ed6c2/6/1/615908432589-6.avif",
+      "https://media.beautiful.in/media/catalog/product/cache/7c9a3bac3226bb16a4e00479967ed6c2/6/1/615908432589-7.avif",
+      "https://media.beautiful.in/media/catalog/product/cache/7c9a3bac3226bb16a4e00479967ed6c2/6/1/615908432589-8.avif",
+      "https://media.beautiful.in/media/catalog/product/cache/7c9a3bac3226bb16a4e00479967ed6c2/6/1/615908432589-9.avif"
+    ],
+    "description": "Your regular hair care routine that involves oiling, conditioning, washing, hair spa, and hair masks supports hair health, but only up to some extent. This doesn’t mean that you need to go the extra mile to have those shiny, bouncy, and lustrous hair. Just a small addition to your hair care routine can work wonders and that addition is Bed Head TIGI Down N’ Dirty Clarifying Detox Shampoo. A product created by salon professionals is highly recommended for city-stressed hair, which tend to lose shine due to constant exposure to dirt, grime, and pollution, as it intensely detoxifies your hair. This Clarifying Shampoo is formulated with Beach Rescue System that pulls out the build-up from the hair and scalp replenishing the essential nourishment that keeps them healthy. The best part is that its deep cleansing action works without stripping the hair. Down N’ Dirty Shampoo comprises of Glycerin and Lotus flower extract to leave your hair feeling moisturised and soft. Think of Down N’ Dirty as your home hair detox therapy as it clears dirt, keeps hair and scalp healthy, and provides much-needed moisturisation.",
+    "keyIngredients": [
+      "Beach Rescue System",
+      "Glycerin",
+      "Lotus Flower Extract"
+    ],
+    "howToUse": "Massage gently into wet hair and scalp to lift pollution and buildup, then rinse clean.",
+    "variants": [
+      {
+        "label": "600 ml",
+        "price": 1750,
+        "mrp": 2050
+      }
+    ]
+  }
+];
+
+export const PRODUCTS: Product[] = [...CORE_PRODUCTS, ...ALAN_TRUMAN_PRODUCTS, ...LOREAL_PRO_PRODUCTS, ...WELLA_PRO_PRODUCTS, ...MOM_BABY_IMPORT_PRODUCTS, ...TIGI_BED_HEAD_PRODUCTS];
 
 export const STORES: StoreLocation[] = [
   {

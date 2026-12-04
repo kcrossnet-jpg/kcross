@@ -398,7 +398,7 @@ test('every brand on Brands page and every product brand has a registered logo s
   const { BRANDS, PRODUCTS } = await import('../data/catalog');
   const { BRAND_LOGO_REGISTRY, getBrandLogoMeta } = await import('./brandLogos');
 
-  assert.equal(BRANDS.length, 93);
+  assert.equal(BRANDS.length, 108);
   for (const brand of BRANDS) {
     assert.ok(
       BRAND_LOGO_REGISTRY[brand.id],
@@ -487,7 +487,7 @@ test('all 15 + 50 imported fragrance products from CSV exist in Fragrance depart
     'Gift Sets',
   ]);
   const fragranceProducts = filterProducts(PRODUCTS, { category: 'fragrance' });
-  assert.equal(PRODUCTS.length, 1433);
+  assert.equal(PRODUCTS.length, 1552);
   assert.equal(fragranceProducts.length, 684);
 
   for (const handle of [...batch1Handles, ...batch2Handles]) {
@@ -850,7 +850,7 @@ test('all 65 new products + Aveeno enrichments across OGX, Aveeno, 4711, Revlon,
   );
 
   const mcItems = filterProducts(PRODUCTS, { category: 'mom-baby', brand: 'Mothercare' });
-  assert.equal(mcItems.length, 7);
+  assert.equal(mcItems.length, 9);
   assert.ok(!mcItems.some((p) => p.imageUrl?.includes('netmeds.com')));
 });
 
@@ -2443,5 +2443,162 @@ test('all 83 Wella Professionals Hair products import cleanly without HTML boile
     assert.equal(product.subCategory, expectedSub, `Unexpected subCategory on ${slug}`);
   }
 });
+
+test('all 100 net-new Mom & Baby products import cleanly without HTML boilerplate, duplicates, or adult noise and auto-select Mom & Baby', async () => {
+  const { BRANDS, CATEGORIES } = await import('../data/catalog');
+  const { BRAND_LOGO_REGISTRY } = await import('./brandLogos');
+  const { resolveBrandAutoDepartment } = await import('./storeLogic');
+
+  const momBabyCat = CATEGORIES.find((c) => c.id === 'mom-baby');
+  assert.ok(momBabyCat);
+  const allowedSubs = new Set(momBabyCat.subCategories);
+
+  const importedItems = PRODUCTS.filter((p) => {
+    const numId = Number(p.id.replace('bf-', ''));
+    return numId >= 1483 && numId <= 1582;
+  });
+  assert.equal(importedItems.length, 100);
+  assert.ok(importedItems.every((p) => p.category === 'mom-baby'));
+  assert.ok(importedItems.every((p) => allowedSubs.has(p.subCategory)));
+  assert.ok(
+    importedItems.every((p) => Boolean(p.imageUrl?.startsWith('https://media.beautiful.in/')))
+  );
+  assert.ok(
+    importedItems.every((p) => p.price > 0 && (p.mrp === null || p.mrp > p.price)),
+    'Every imported Mom & Baby product must have positive price and valid MRP'
+  );
+  assert.ok(
+    importedItems.every(
+      (p) =>
+        !/#html-body|<style|<[^>]+>|&lt;|&amp;|Beautiful\.in|About this|Highlights\.|Disnep|Shimmer and Shine|Seamed|Flouride|hydrolized|\uFFFD|Õ/i.test(
+          `${p.name} ${p.description}`
+        )
+    ),
+    'Mom & Baby titles and descriptions must be clean and free of HTML/boilerplate/typos'
+  );
+
+  const autoDeptBrands: Record<string, number> = {
+    'SebaMed Baby': 25,
+    'Suave Kids': 12,
+    "Johnson's Baby": 7,
+    Mamaearth: 7,
+    Mustela: 3,
+    Sudocrem: 3,
+    Pigeon: 3,
+    'Banana Boat': 2,
+    "Palmer's": 2,
+    Desitin: 1,
+    'La Roche-Posay': 1,
+    Cantu: 1,
+    Nivea: 1,
+    Vaseline: 1,
+    'Aveeno Baby': 29,
+    'Cetaphil Baby': 12,
+    Chicco: 28,
+    'Dove Baby': 9,
+    Mothercare: 9,
+  };
+
+  for (const [brandName, expectedCount] of Object.entries(autoDeptBrands)) {
+    const matches = filterProducts(PRODUCTS, { category: 'all', brand: brandName });
+    assert.equal(matches.length, expectedCount, `Unexpected catalog count for ${brandName}`);
+    assert.ok(matches.every((p) => p.category === 'mom-baby'));
+    assert.equal(
+      resolveBrandAutoDepartment(PRODUCTS, brandName),
+      'mom-baby',
+      `${brandName} must auto-select mom-baby department`
+    );
+    const brandRecord = BRANDS.find((b) => b.name === brandName);
+    assert.ok(brandRecord, `Missing BRANDS record for ${brandName}`);
+    assert.ok(
+      BRAND_LOGO_REGISTRY[brandRecord.id],
+      `Missing BRAND_LOGO_REGISTRY entry for ${brandName}`
+    );
+  }
+
+  // Unique slugs and IDs across the entire catalog
+  assert.equal(new Set(PRODUCTS.map((p) => p.slug)).size, PRODUCTS.length);
+  assert.equal(new Set(PRODUCTS.map((p) => p.id)).size, PRODUCTS.length);
+
+  // Spot check key items across subcategories
+  const sampleChecks: Array<[string, string]> = [
+    ['sebamed-baby-wash-extra-soft-200-ml', 'Baby Wash'],
+    ['sebamed-baby-lotion-400-ml', 'Baby Lotions'],
+    ['sebamed-baby-rash-cream-100-ml', 'Gentle Care'],
+    ['suave-kids-disnep-encanto-3in1-magical-berry-828-ml', 'Baby Wash'],
+    ['suave-kids-berry-awesome-detangler-spray-295-ml', 'Gentle Care'],
+    ['sudocrem-antiseptic-healing-cream-125-g', 'Gentle Care'],
+    ['mustela-hydra-baby-facial-cream-40ml', 'Baby Lotions'],
+    ['palmer-s-cocoa-butter-formula-with-vitamin-e-tummy-butter-for-stretch-marks-125g', 'Baby Lotions'],
+    ['cerave-baby-healing-ointment-85-g', 'Gentle Care'],
+    ['mothercare-all-we-know-baby-top-to-toe-wash-300ml', 'Baby Wash'],
+  ];
+  for (const [slug, expectedSub] of sampleChecks) {
+    const item = PRODUCTS.find((p) => p.slug === slug && p.category === 'mom-baby');
+    assert.ok(item, `Missing Mom & Baby item ${slug}`);
+    assert.equal(item.subCategory, expectedSub, `Unexpected subCategory on ${slug}`);
+  }
+});
+
+test('all 19 Tigi Bed Head Hair products exist with clean metadata and auto-select Hair department', async () => {
+  const { BRANDS, CATEGORIES, PRODUCTS } = await import('../data/catalog');
+  const { BRAND_LOGO_REGISTRY } = await import('./brandLogos');
+  const { filterProducts, resolveBrandAutoDepartment } = await import('./storeLogic');
+
+  const hairCat = CATEGORIES.find((c) => c.id === 'hair');
+  assert.ok(hairCat);
+  const allowedSubs = new Set(hairCat.subCategories);
+
+  const tigiItems = PRODUCTS.filter((p) => p.brand === 'Tigi Bed Head');
+  assert.equal(tigiItems.length, 19);
+  assert.ok(tigiItems.every((p) => p.category === 'hair'));
+  assert.ok(tigiItems.every((p) => allowedSubs.has(p.subCategory)));
+  assert.ok(
+    tigiItems.every((p) => Boolean(p.imageUrl?.startsWith('https://media.beautiful.in/')))
+  );
+  assert.ok(
+    tigiItems.every((p) => p.price > 0 && (p.mrp === null || p.mrp > p.price)),
+    'Every Tigi Bed Head product must have positive price and valid MRP'
+  );
+  assert.ok(
+    tigiItems.every((p) => p.variants.length > 0 && p.variants.every((v) => 'mrp' in v))
+  );
+  assert.ok(
+    tigiItems.every(
+      (p) =>
+        !/#html-body|<style|<[^>]+>|&rsquo;|&ldquo;|&rdquo;|&amp;|&trade;|Resur Rection|Re Covery|Master piece|Pomegrante Extrate|mini Shampoo is 600 ml|Palm Kernal|volumious|Seal Salt/i.test(
+          `${p.name} ${p.description}`
+        )
+    ),
+    'Tigi Bed Head names and descriptions must be clean and free of HTML or source typos'
+  );
+
+  assert.equal(resolveBrandAutoDepartment(PRODUCTS, 'Tigi Bed Head'), 'hair');
+  const brandFiltered = filterProducts(PRODUCTS, { category: 'hair', brand: 'Tigi Bed Head' });
+  assert.equal(brandFiltered.length, 19);
+
+  const brandRecord = BRANDS.find((b) => b.name === 'Tigi Bed Head');
+  assert.ok(brandRecord, 'Missing BRANDS record for Tigi Bed Head');
+  assert.ok(BRAND_LOGO_REGISTRY[brandRecord.id], 'Missing BRAND_LOGO_REGISTRY entry for tigi-bed-head');
+
+  const sampleChecks: Array<[string, string]> = [
+    ['tigi-bed-head-hard-head-spray', 'Styling'],
+    ['tigi-bed-head-manipulator-matte-hair-wax-paste-with-strong-hold-for-men-57-g', 'Styling'],
+    ['tigi-bed-head-salty-not-sorry-epic-texturizing-salt-spray-100-ml', 'Styling'],
+    ['tigi-bed-head-queen-for-a-day-thickening-hair-spray-311-ml', 'Styling'],
+    ['tigi-bed-head-master-piece-extra-strong-hold-hair-spray-340-ml', 'Styling'],
+    ['tigi-bed-head-colour-goddess-oil-infused-shampoo-400-ml', 'Shampoo & Bond Care'],
+    ['tigi-bed-head-gimme-grip-texturizing-conditioning-jelly-600-ml', 'Shampoo & Bond Care'],
+    ['tigi-bed-head-resur-rection-super-repair-shampoo-600-ml', 'Shampoo & Bond Care'],
+    ['tigi-bed-head-down-n-dirty-clarifying-detox-shampoo-600-ml', 'Shampoo & Bond Care'],
+  ];
+  for (const [slug, expectedSub] of sampleChecks) {
+    const item = PRODUCTS.find((p) => p.slug === slug && p.category === 'hair');
+    assert.ok(item, `Missing Tigi Bed Head item ${slug}`);
+    assert.equal(item.subCategory, expectedSub);
+  }
+});
+
+
 
 

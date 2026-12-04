@@ -2031,6 +2031,206 @@ export const BrandLogo: React.FC<BrandLogoProps> = ({ brandId, brandName }) => {
           </svg>
         );
 
+      case 'sebamed-baby':
+        return (
+          <svg viewBox="0 0 260 72" className="h-14 w-full max-w-[230px]" role="img" aria-label={`${brandName} logo`}>
+            <circle cx="48" cy="36" r="14" fill="#0284C7" />
+            <text x="48" y="40" textAnchor="middle" fill="#FFFFFF" fontFamily={SANS} fontSize="9.5" fontWeight="800">
+              pH5.5
+            </text>
+            <text x="152" y="37" textAnchor="middle" fill="#0369A1" fontFamily={SANS} fontSize="21" fontWeight="800" letterSpacing="-0.3">
+              sebamed
+            </text>
+            <text x="152" y="51" textAnchor="middle" fill="#0284C7" fontFamily={SANS} fontSize="8" fontWeight="700" letterSpacing="4">
+              BABY CARE
+            </text>
+          </svg>
+        );
+
+      case 'suave-kids':
+        return (
+          <svg viewBox="0 0 260 72" className="h-14 w-full max-w-[230px]" role="img" aria-label={`${brandName} logo`}>
+            <rect x="30" y="16" width="200" height="40" rx="14" fill="#2563EB" />
+            <text x="108" y="42" textAnchor="middle" fill="#FFFFFF" fontFamily={SERIF} fontStyle="italic" fontSize="23" fontWeight="700">
+              Suave
+            </text>
+            <rect x="156" y="23" width="58" height="26" rx="8" fill="#F59E0B" />
+            <text x="185" y="41" textAnchor="middle" fill="#FFFFFF" fontFamily={SANS} fontSize="13" fontWeight="800" letterSpacing="1">
+              KIDS
+            </text>
+          </svg>
+        );
+
+      case 'johnsons-baby':
+        return (
+          <svg viewBox="0 0 260 72" className="h-14 w-full max-w-[230px]" role="img" aria-label={`${brandName} logo`}>
+            <text x="130" y="38" textAnchor="middle" fill="#DB2777" fontFamily={SERIF} fontStyle="italic" fontSize="23" fontWeight="700">
+              Johnson&apos;s
+            </text>
+            <line x1="64" y1="45" x2="196" y2="45" stroke="#38BDF8" strokeWidth="1.5" />
+            <text x="130" y="57" textAnchor="middle" fill="#0284C7" fontFamily={SANS} fontSize="8.2" fontWeight="700" letterSpacing="4.5">
+              BABY
+            </text>
+          </svg>
+        );
+
+      case 'mamaearth':
+        return (
+          <svg viewBox="0 0 260 72" className="h-14 w-full max-w-[230px]" role="img" aria-label={`${brandName} logo`}>
+            <circle cx="48" cy="36" r="10" fill="#65A30D" />
+            <path d="M44 36 C48 28, 55 32, 48 41 Z" fill="#FFFFFF" />
+            <text x="148" y="42" textAnchor="middle" fill="#15803D" fontFamily={SANS} fontSize="20" fontWeight="700" letterSpacing="-0.4">
+              mamaearth
+            </text>
+            <text x="148" y="55" textAnchor="middle" fill="#65A30D" fontFamily={SANS} fontSize="7" fontWeight="700" letterSpacing="2.8">
+              GOODNESS INSIDE
+            </text>
+          </svg>
+        );
+
+      case 'mustela':
+        return (
+          <svg viewBox="0 0 260 72" className="h-14 w-full max-w-[230px]" role="img" aria-label={`${brandName} logo`}>
+            <text x="130" y="40" textAnchor="middle" fill="#0369A1" fontFamily={SANS} fontSize="25" fontWeight="700" letterSpacing="1.6">
+              Mustela
+            </text>
+            <circle cx="194" cy="24" r="3.5" fill="#38BDF8" />
+            <text x="130" y="55" textAnchor="middle" fill="#0284C7" fontFamily={SANS} fontSize="6.8" fontWeight="700" letterSpacing="3.4">
+              EXPANSCIENCE · PARIS
+            </text>
+          </svg>
+        );
+
+      case 'sudocrem':
+        return (
+          <svg viewBox="0 0 260 72" className="h-14 w-full max-w-[230px]" role="img" aria-label={`${brandName} logo`}>
+            <rect x="28" y="16" width="204" height="40" rx="6" fill="#FFFFFF" stroke="#B91C1C" strokeWidth="1.6" />
+            <text x="130" y="42" textAnchor="middle" fill="#B91C1C" fontFamily={SERIF} fontSize="22" fontWeight="700" letterSpacing="0.8">
+              Sudocrem
+            </text>
+            <text x="130" y="65" textAnchor="middle" fill="#475569" fontFamily={SANS} fontSize="6.6" fontWeight="700" letterSpacing="2.6">
+              SOOTHING PROTECTIVE CARE
+            </text>
+          </svg>
+        );
+
+      case 'pigeon':
+        return (
+          <svg viewBox="0 0 260 72" className="h-14 w-full max-w-[230px]" role="img" aria-label={`${brandName} logo`}>
+            <circle cx="58" cy="36" r="11" fill="#E11D48" />
+            <circle cx="62" cy="33" r="4" fill="#FFFFFF" />
+            <text x="148" y="43" textAnchor="middle" fill="#E11D48" fontFamily={SANS} fontSize="23" fontWeight="700" letterSpacing="0.8">
+              pigeon
+            </text>
+            <text x="148" y="56" textAnchor="middle" fill="#9F1239" fontFamily={SANS} fontSize="6.5" fontWeight="700" letterSpacing="3">
+              TOKYO · BABY CARE
+            </text>
+          </svg>
+        );
+
+      case 'banana-boat':
+        return (
+          <svg viewBox="0 0 260 72" className="h-14 w-full max-w-[230px]" role="img" aria-label={`${brandName} logo`}>
+            <rect x="24" y="16" width="212" height="40" rx="8" fill="#EA580C" />
+            <text x="130" y="38" textAnchor="middle" fill="#FFFFFF" fontFamily={SANS} fontSize="16" fontWeight="800" letterSpacing="2">
+              BANANA BOAT
+            </text>
+            <text x="130" y="50" textAnchor="middle" fill="#FEF08A" fontFamily={SANS} fontSize="7" fontWeight="700" letterSpacing="3">
+              SUN PROTECTION
+            </text>
+          </svg>
+        );
+
+      case 'palmers':
+        return (
+          <svg viewBox="0 0 260 72" className="h-14 w-full max-w-[230px]" role="img" aria-label={`${brandName} logo`}>
+            <line x1="40" y1="15" x2="220" y2="15" stroke="#D97706" strokeWidth="1.2" />
+            <text x="130" y="41" textAnchor="middle" fill="#78350F" fontFamily={SERIF} fontSize="22" fontWeight="700" letterSpacing="2.4">
+              PALMER&apos;S
+            </text>
+            <text x="130" y="56" textAnchor="middle" fill="#B45309" fontFamily={SANS} fontSize="6.8" fontWeight="700" letterSpacing="2.8">
+              COCOA BUTTER FORMULA
+            </text>
+          </svg>
+        );
+
+      case 'desitin':
+        return (
+          <svg viewBox="0 0 260 72" className="h-14 w-full max-w-[230px]" role="img" aria-label={`${brandName} logo`}>
+            <rect x="34" y="17" width="192" height="38" rx="6" fill="#1D4ED8" />
+            <text x="130" y="42" textAnchor="middle" fill="#FFFFFF" fontFamily={SANS} fontSize="21" fontWeight="800" letterSpacing="3">
+              DESITIN
+            </text>
+            <text x="130" y="65" textAnchor="middle" fill="#1D4ED8" fontFamily={SANS} fontSize="6.8" fontWeight="700" letterSpacing="2.6">
+              PEDIATRIC RASH RELIEF
+            </text>
+          </svg>
+        );
+
+      case 'la-roche-posay':
+        return (
+          <svg viewBox="0 0 260 72" className="h-14 w-full max-w-[230px]" role="img" aria-label={`${brandName} logo`}>
+            <rect x="26" y="16" width="14" height="40" rx="2" fill="#0284C7" />
+            <text x="142" y="34" textAnchor="middle" fill="#0F172A" fontFamily={SANS} fontSize="14.5" fontWeight="800" letterSpacing="2">
+              LA ROCHE-POSAY
+            </text>
+            <text x="142" y="49" textAnchor="middle" fill="#0284C7" fontFamily={SANS} fontSize="7" fontWeight="700" letterSpacing="2.2">
+              LABORATOIRE DERMATOLOGIQUE
+            </text>
+          </svg>
+        );
+
+      case 'cantu':
+        return (
+          <svg viewBox="0 0 260 72" className="h-14 w-full max-w-[230px]" role="img" aria-label={`${brandName} logo`}>
+            <circle cx="130" cy="36" r="24" fill="#EA580C" opacity="0.14" />
+            <text x="130" y="42" textAnchor="middle" fill="#C2410C" fontFamily={SANS} fontSize="25" fontWeight="800" letterSpacing="-0.5">
+              cantu
+            </text>
+            <text x="130" y="56" textAnchor="middle" fill="#7C2D12" fontFamily={SANS} fontSize="7" fontWeight="700" letterSpacing="3">
+              KIDS CARE
+            </text>
+          </svg>
+        );
+
+      case 'nivea':
+        return (
+          <svg viewBox="0 0 260 72" className="h-14 w-full max-w-[230px]" role="img" aria-label={`${brandName} logo`}>
+            <circle cx="130" cy="36" r="27" fill="#1E3A8A" />
+            <text x="130" y="41" textAnchor="middle" fill="#FFFFFF" fontFamily={SANS} fontSize="13.5" fontWeight="800" letterSpacing="2.2">
+              NIVEA
+            </text>
+          </svg>
+        );
+
+      case 'vaseline':
+        return (
+          <svg viewBox="0 0 260 72" className="h-14 w-full max-w-[230px]" role="img" aria-label={`${brandName} logo`}>
+            <rect x="34" y="15" width="192" height="42" rx="10" fill="#1E40AF" />
+            <rect x="38" y="19" width="184" height="34" rx="8" fill="none" stroke="#FBBF24" strokeWidth="1.2" />
+            <text x="130" y="42" textAnchor="middle" fill="#FFFFFF" fontFamily={SERIF} fontSize="21" fontWeight="700" letterSpacing="0.8">
+              Vaseline
+            </text>
+          </svg>
+        );
+
+      case 'tigi-bed-head':
+        return (
+          <svg viewBox="0 0 260 72" className="h-14 w-full max-w-[230px]" role="img" aria-label={`${brandName} logo`}>
+            <rect x="24" y="14" width="212" height="44" rx="8" fill="#18181B" />
+            <rect x="28" y="18" width="52" height="36" rx="5" fill="#DB2777" />
+            <text x="54" y="42" textAnchor="middle" fill="#FFFFFF" fontFamily={SANS} fontSize="15" fontWeight="800" letterSpacing="1.6">
+              TIGI
+            </text>
+            <text x="158" y="38" textAnchor="middle" fill="#FFFFFF" fontFamily={SANS} fontSize="17" fontWeight="800" letterSpacing="2">
+              BED HEAD
+            </text>
+            <text x="158" y="50" textAnchor="middle" fill="#F472B6" fontFamily={SANS} fontSize="6.5" fontWeight="700" letterSpacing="2.4">
+              SALON STYLING &amp; REPAIR
+            </text>
+          </svg>
+        );
+
       default:
         return (
           <svg
