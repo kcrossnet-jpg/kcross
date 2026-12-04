@@ -101,7 +101,7 @@ export const ProductArt: React.FC<ProductArtProps> = ({
         >
           <div className="h-8 w-8 sm:h-9 sm:w-9 rounded-md bg-white p-0.5 shadow-sm border border-[#EFE3E3]/80 flex items-center justify-center shrink-0">
             <img
-              src="/assets/aistudio/imgi_5_images_e8c25121.jpg"
+              src="/assets/aistudio/Kcross_India_Maroon_Stamp_Logo_3f400be3.png"
               alt="Kcross india"
               className="h-full w-full object-contain"
             />

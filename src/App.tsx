@@ -1059,7 +1059,7 @@ export default function App() {
             className="inline-flex items-center gap-1.5 sm:gap-2.5 font-display text-[15px] sm:text-lg lg:text-xl font-bold tracking-tight text-[#241115] whitespace-nowrap shrink-0"
           >
             <img
-              src="/assets/aistudio/imgi_5_images_e8c25121.jpg"
+              src="/assets/aistudio/Kcross_India_Maroon_Stamp_Logo_3f400be3.png"
               alt="Kcross india"
               width={32}
               height={32}
@@ -1390,7 +1390,7 @@ export default function App() {
           <div className="sm:col-span-3 lg:col-span-1 space-y-2.5">
             <div className="inline-flex items-center gap-2.5">
               <img
-                src="/assets/aistudio/imgi_5_images_e8c25121.jpg"
+                src="/assets/aistudio/Kcross_India_Maroon_Stamp_Logo_3f400be3.png"
                 alt="Kcross india"
                 width={40}
                 height={40}

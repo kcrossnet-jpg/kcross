@@ -272,7 +272,7 @@ export const GiftCardsView: React.FC<GiftCardsViewProps> = ({ onAddGiftCardToBag
 
         <div className="flex items-center gap-2.5 rounded-xl border border-[#EFE3E3] bg-white px-3.5 py-2">
           <img
-            src="/assets/aistudio/imgi_5_images_e8c25121.jpg"
+            src="/assets/aistudio/Kcross_India_Maroon_Stamp_Logo_3f400be3.png"
             alt="Kcross india official seal"
             width={36}
             height={36}
@@ -305,7 +305,7 @@ export const GiftCardsView: React.FC<GiftCardsViewProps> = ({ onAddGiftCardToBag
                 <div className="flex items-center gap-3 min-w-0">
                   <div className="h-11 w-11 sm:h-12 sm:w-12 rounded-xl bg-white p-1 shadow-sm border border-[#EFE3E3] shrink-0 flex items-center justify-center">
                     <img
-                      src="/assets/aistudio/imgi_5_images_e8c25121.jpg"
+                      src="/assets/aistudio/Kcross_India_Maroon_Stamp_Logo_3f400be3.png"
                       alt="Kcross india logo"
                       className="h-full w-full object-contain"
                     />

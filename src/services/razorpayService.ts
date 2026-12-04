@@ -168,7 +168,7 @@ export async function openLiveRazorpayCheckout(params: {
 
   const logoUrl =
     typeof window !== 'undefined'
-      ? `${window.location.origin}/assets/aistudio/imgi_5_images_e8c25121.jpg`
+      ? `${window.location.origin}/assets/aistudio/Kcross_India_Maroon_Stamp_Logo_3f400be3.png`
       : undefined;
 
   return new Promise((resolve, reject) => {
