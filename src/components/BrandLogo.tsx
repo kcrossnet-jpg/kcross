@@ -1,16 +1,26 @@
-import React from 'react';
+import React, { useEffect, useState } from 'react';
 import { getBrandLogoMeta } from '../utils/brandLogos';
 
 interface BrandLogoProps {
   brandId: string;
   brandName: string;
+  variant?: 'card' | 'flush';
 }
 
 const SERIF = '"Cormorant Garamond", Georgia, serif';
 const SANS = '"Montserrat", system-ui, sans-serif';
 
-export const BrandLogo: React.FC<BrandLogoProps> = ({ brandId, brandName }) => {
+export const BrandLogo: React.FC<BrandLogoProps> = ({
+  brandId,
+  brandName,
+  variant = 'card',
+}) => {
   const meta = getBrandLogoMeta(brandId);
+  const [imgFailed, setImgFailed] = useState(false);
+
+  useEffect(() => {
+    setImgFailed(false);
+  }, [brandId, meta.logoUrl]);
 
   const renderSvg = () => {
     switch (brandId) {
@@ -2266,13 +2276,36 @@ export const BrandLogo: React.FC<BrandLogoProps> = ({ brandId, brandName }) => {
     }
   };
 
+  const showImage = Boolean(meta.logoUrl) && !imgFailed;
+  const surfaceColor = showImage
+    ? meta.logoOnDark
+      ? '#181414'
+      : '#FFFFFF'
+    : meta.surfaceColor;
+
+  const containerClass =
+    variant === 'flush'
+      ? 'flex h-20 w-full items-center justify-center border-b border-[#F5ECEC] px-5 py-3'
+      : 'flex h-24 w-full items-center justify-center rounded-xl border border-[#EFE3E3] px-4 py-2';
+
   return (
     <div
       data-testid={`brand-logo-${brandId}`}
-      style={{ backgroundColor: meta.surfaceColor }}
-      className="flex h-24 w-full items-center justify-center rounded-xl border border-[#EFE3E3] px-4 py-2"
+      style={{ backgroundColor: surfaceColor }}
+      className={containerClass}
     >
-      {renderSvg()}
+      {showImage ? (
+        <img
+          src={meta.logoUrl}
+          alt={`${brandName} official logo`}
+          referrerPolicy="no-referrer"
+          decoding="async"
+          onError={() => setImgFailed(true)}
+          className="h-12 w-full max-w-[190px] object-contain select-none"
+        />
+      ) : (
+        renderSvg()
+      )}
     </div>
   );
 };

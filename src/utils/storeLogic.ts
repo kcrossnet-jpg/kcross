@@ -4,6 +4,7 @@ import {
   STANDARD_SHIPPING_FEE,
 } from '../data/catalog';
 import {
+  BrandInfo,
   CartItem,
   CategoryId,
   OrderEmailNotification,
@@ -1175,3 +1176,115 @@ export function resolveBrandAutoDepartment(
   return 'all';
 }
 
+export const BRAND_INDEX_KEYS = [
+  '#',
+  'A',
+  'B',
+  'C',
+  'D',
+  'E',
+  'F',
+  'G',
+  'H',
+  'I',
+  'J',
+  'K',
+  'L',
+  'M',
+  'N',
+  'O',
+  'P',
+  'Q',
+  'R',
+  'S',
+  'T',
+  'U',
+  'V',
+  'W',
+  'X',
+  'Y',
+  'Z',
+] as const;
+
+export function getBrandIndexKey(brandName: string): string {
+  const trimmed = (brandName || '').trim();
+  if (!trimmed) return '#';
+  const normalized = trimmed.normalize('NFD').replace(/[\u0300-\u036f]/g, '');
+  const first = normalized.charAt(0).toUpperCase();
+  if (first >= 'A' && first <= 'Z') {
+    return first;
+  }
+  if (first >= '0' && first <= '9') {
+    return '#';
+  }
+  return first || '#';
+}
+
+export interface AlphabeticalBrandGroup {
+  key: string;
+  brands: BrandInfo[];
+}
+
+export function groupBrandsAlphabetically(brands: BrandInfo[]): AlphabeticalBrandGroup[] {
+  const sorted = [...brands].sort((a, b) =>
+    a.name.localeCompare(b.name, 'en', { sensitivity: 'base', numeric: true })
+  );
+  const buckets = new Map<string, BrandInfo[]>();
+  for (const brand of sorted) {
+    const key = getBrandIndexKey(brand.name);
+    const list = buckets.get(key);
+    if (list) {
+      list.push(brand);
+    } else {
+      buckets.set(key, [brand]);
+    }
+  }
+
+  const orderedKeys: string[] = [];
+  for (const k of Array.from(buckets.keys())) {
+    if (k !== '#' && !(k >= 'A' && k <= 'Z')) {
+      orderedKeys.push(k);
+    }
+  }
+  orderedKeys.sort((a, b) => a.localeCompare(b, 'en'));
+  if (buckets.has('#')) orderedKeys.push('#');
+  for (const key of BRAND_INDEX_KEYS) {
+    if (key !== '#' && buckets.has(key)) {
+      orderedKeys.push(key);
+    }
+  }
+
+  return orderedKeys.map((key) => ({
+    key,
+    brands: buckets.get(key) ?? [],
+  }));
+}
+
+export function filterDirectoryBrands(
+  brands: BrandInfo[],
+  products: Product[],
+  options: {
+    department?: CategoryId;
+    tier?: 'All' | BrandInfo['tier'];
+    query?: string;
+  }
+): BrandInfo[] {
+  const dept = options.department ?? 'all';
+  const tier = options.tier ?? 'All';
+  const q = (options.query ?? '').trim().toLowerCase();
+
+  return brands.filter((b) => {
+    if (tier !== 'All' && b.tier !== tier) return false;
+    if (dept !== 'all') {
+      const hasDeptProduct = products.some(
+        (p) => p.category === dept && p.brand.toLowerCase() === b.name.toLowerCase()
+      );
+      if (!hasDeptProduct) return false;
+    }
+    if (q) {
+      const hay = `${b.name} ${b.specialty} ${b.highlight}`.toLowerCase();
+      if (!hay.includes(q)) return false;
+    }
+    return true;
+  });
+}

@@ -115,7 +115,7 @@ export const BRANDS: BrandInfo[] = [
     origin: 'Developed with Dermatologists',
     tier: 'Derm Skincare',
     specialty: 'Three essential ceramides with MVE sustained hydration technology',
-    highlight: 'Moisturising Cream for Dry Skin',
+    highlight: 'Moisturising Cream, SA Smoothing & Mineral SPF',
   },
   {
     id: 'cosrx',
@@ -924,6 +924,14 @@ export const BRANDS: BrandInfo[] = [
     tier: 'Salon Pro',
     specialty: 'Bold salon-created damage repair, texturising cleansers, and high-hold styling sprays',
     highlight: 'Resurrection Repair Shampoo, Gimme Grip & Hard Head Spray',
+  },
+  {
+    id: 'sally-hansen',
+    name: 'Sally Hansen',
+    origin: 'New York, USA',
+    tier: 'Everyday Beauty',
+    specialty: 'Transfer-resistant Airbrush Legs body makeup infused with firming Palmaria extract',
+    highlight: 'Airbrush Legs Leg Makeup (Medium Glow & Tan Glow)',
   },
 ];
 
@@ -3358,6 +3366,8 @@ const CORE_PRODUCTS: Product[] = [
     visualForm: "cleanser",
     surfaceTone: "#EDF3F7",
     accentTone: "#1F5C8B",
+    imageUrl: "https://media.beautiful.in/media/catalog/product/cache/7c9a3bac3226bb16a4e00479967ed6c2/_/3/_3337875597333-main.jpg",
+    galleryImages: ["https://media.beautiful.in/media/catalog/product/cache/7c9a3bac3226bb16a4e00479967ed6c2/_/3/_3337875597333-main.jpg","https://media.beautiful.in/media/catalog/product/cache/7c9a3bac3226bb16a4e00479967ed6c2/_/3/_3337875597333-11.jpg","https://media.beautiful.in/media/catalog/product/cache/7c9a3bac3226bb16a4e00479967ed6c2/_/3/_3337875597333-6.jpg","https://media.beautiful.in/media/catalog/product/cache/7c9a3bac3226bb16a4e00479967ed6c2/_/3/_3337875597333-8.jpg","https://media.beautiful.in/media/catalog/product/cache/7c9a3bac3226bb16a4e00479967ed6c2/_/3/_3337875597333-5.jpg","https://media.beautiful.in/media/catalog/product/cache/7c9a3bac3226bb16a4e00479967ed6c2/_/3/_3337875597333-4.jpg","https://media.beautiful.in/media/catalog/product/cache/7c9a3bac3226bb16a4e00479967ed6c2/_/3/_3337875597333-10_1.jpg","https://media.beautiful.in/media/catalog/product/cache/7c9a3bac3226bb16a4e00479967ed6c2/_/3/_3337875597333-9.jpg","https://media.beautiful.in/media/catalog/product/cache/7c9a3bac3226bb16a4e00479967ed6c2/_/3/_3337875597333-7.jpg","https://media.beautiful.in/media/catalog/product/cache/7c9a3bac3226bb16a4e00479967ed6c2/_/3/_3337875597333-3.jpg","https://media.beautiful.in/media/catalog/product/cache/7c9a3bac3226bb16a4e00479967ed6c2/_/3/_3337875597333-2.jpg"],
     description: "FOR NORMAL TO DRY SKIN Hydrating cleanser for normal-to-dry skin A cleanser can remove dirt, makeup and other debris, but a hydrating cleanser, like CeraVe Hydrating Facial Cleanser, can do all that without disrupting the skin’s natural protective barrier or stripping the skin of its natural moisture.",
     keyIngredients: ["Ceramides NP, AP & EOP","Hyaluronic Acid","MVE Sustained Release"],
     howToUse: "Massage gently onto damp skin in circular motions and rinse clean with lukewarm water.",
@@ -43843,7 +43853,2705 @@ const TIGI_BED_HEAD_PRODUCTS: Product[] = [
   }
 ];
 
-export const PRODUCTS: Product[] = [...CORE_PRODUCTS, ...ALAN_TRUMAN_PRODUCTS, ...LOREAL_PRO_PRODUCTS, ...WELLA_PRO_PRODUCTS, ...MOM_BABY_IMPORT_PRODUCTS, ...TIGI_BED_HEAD_PRODUCTS];
+export const CERAVE_IMPORT_PRODUCTS: Product[] = [
+  {
+    "id": "bf-1602",
+    "slug": "cerave-invisible-protection-technology-dermatologist",
+    "category": "skin",
+    "subCategory": "Sun Care",
+    "brand": "CeraVe",
+    "name": "Invisible Hydrating Fluid Sunscreen SPF 50, Normal to Dry Skin, 50 ml",
+    "subtitle": "50 ml · Three Essential Ceramides & MVE Sustained Release",
+    "price": 2125,
+    "mrp": null,
+    "tag": "Bestseller",
+    "rating": 4.8,
+    "reviewCount": 63,
+    "inStock": true,
+    "visualForm": "lotion",
+    "surfaceTone": "#FBF7EA",
+    "accentTone": "#9A6B16",
+    "imageUrl": "https://media.beautiful.in/media/catalog/product/cache/7c9a3bac3226bb16a4e00479967ed6c2/0/0/001981844-1_optimised.jpg",
+    "galleryImages": [
+      "https://media.beautiful.in/media/catalog/product/cache/7c9a3bac3226bb16a4e00479967ed6c2/0/0/001981844-1_optimised.jpg",
+      "https://media.beautiful.in/media/catalog/product/cache/7c9a3bac3226bb16a4e00479967ed6c2/0/0/001981844-2_optimised.jpg",
+      "https://media.beautiful.in/media/catalog/product/cache/7c9a3bac3226bb16a4e00479967ed6c2/0/0/001981844-3_optimised.jpg",
+      "https://media.beautiful.in/media/catalog/product/cache/7c9a3bac3226bb16a4e00479967ed6c2/0/0/001981844-4_optimised.jpg",
+      "https://media.beautiful.in/media/catalog/product/cache/7c9a3bac3226bb16a4e00479967ed6c2/0/0/001981844-5_optimised.jpg",
+      "https://media.beautiful.in/media/catalog/product/cache/7c9a3bac3226bb16a4e00479967ed6c2/0/0/001981844-6_optimised.jpg"
+    ],
+    "description": "BROAD SPECTRUM PROTECTION: SPF 50 face sunscreen delivers high level UVB and UVA defence with dermatologist-developed formula for daily use. CERAMIDE COMPLEX: Contains three essential ceramides to support the natural skin barrier alongside MVE Technology for continuous hydration. INVISIBLE FINISH: Lightweight fluid absorbs quickly leaving no white cast or residue making it perfect for wearing under makeup application.",
+    "keyIngredients": [
+      "Three Essential Ceramides",
+      "MVE Sustained Release"
+    ],
+    "howToUse": "Apply liberally 15 minutes before sun exposure and reapply every 2 hours or after swimming or sweating.",
+    "variants": [
+      {
+        "label": "50 ml",
+        "price": 2125,
+        "mrp": null
+      }
+    ]
+  },
+  {
+    "id": "bf-1603",
+    "slug": "cerave-sa-cream-for-rough-bumpy-skin-moisturizing-cream-453-g",
+    "category": "bath-body",
+    "subCategory": "Body Lotions",
+    "brand": "CeraVe",
+    "name": "SA Cream for Rough & Bumpy Skin Moisturizing Cream (453 g)",
+    "subtitle": "453 g · Three Essential Ceramides & Salicylic Acid",
+    "price": 3995,
+    "mrp": null,
+    "tag": "Bestseller",
+    "rating": 4.8,
+    "reviewCount": 70,
+    "inStock": true,
+    "visualForm": "lotion",
+    "surfaceTone": "#EDF4F8",
+    "accentTone": "#1F5C8B",
+    "imageUrl": "https://media.beautiful.in/media/catalog/product/cache/7c9a3bac3226bb16a4e00479967ed6c2/2/7/27725_16-oz_na.jpg",
+    "description": "A salicylic acid cream can exfoliate, soften, and smooth rough and bumpy skin, such as scaly skin on your upper arms and thighs (and all the chicken skin in between). CeraVe SA Cream for Rough and Bumpy skin is designed to improve skin texture and soften very dry, rough skin.",
+    "keyIngredients": [
+      "Three Essential Ceramides",
+      "Salicylic Acid",
+      "MVE Sustained Release"
+    ],
+    "howToUse": "Apply liberally to dry, rough, or hands and body skin as needed for lasting barrier comfort.",
+    "variants": [
+      {
+        "label": "453 g",
+        "price": 3995,
+        "mrp": null
+      }
+    ]
+  },
+  {
+    "id": "bf-1604",
+    "slug": "cerave-hydrating-mineral-body-sunscreen-spf-30-150-ml",
+    "category": "skin",
+    "subCategory": "Sun Care",
+    "brand": "CeraVe",
+    "name": "Hydrating Mineral Body Sunscreen SPF 30 (150 ml)",
+    "subtitle": "150 ml · Three Essential Ceramides & Zinc Oxide & Titanium Dioxide",
+    "price": 2325,
+    "mrp": null,
+    "tag": "Bestseller",
+    "rating": 4.8,
+    "reviewCount": 77,
+    "inStock": true,
+    "visualForm": "lotion",
+    "surfaceTone": "#FBF7EA",
+    "accentTone": "#9A6B16",
+    "imageUrl": "https://media.beautiful.in/media/catalog/product/cache/7c9a3bac3226bb16a4e00479967ed6c2/5/1/51lzqltpanl._sl1000_.jpg",
+    "galleryImages": [
+      "https://media.beautiful.in/media/catalog/product/cache/7c9a3bac3226bb16a4e00479967ed6c2/5/1/51lzqltpanl._sl1000_.jpg",
+      "https://media.beautiful.in/media/catalog/product/cache/7c9a3bac3226bb16a4e00479967ed6c2/7/1/71aq2kyb4rl._sl1500_.jpg",
+      "https://media.beautiful.in/media/catalog/product/cache/7c9a3bac3226bb16a4e00479967ed6c2/7/1/71fqu_jha8l._sl1500_.jpg",
+      "https://media.beautiful.in/media/catalog/product/cache/7c9a3bac3226bb16a4e00479967ed6c2/8/1/81qaeiagc3l._sl1500_.jpg",
+      "https://media.beautiful.in/media/catalog/product/cache/7c9a3bac3226bb16a4e00479967ed6c2/7/1/71m8ki7btgl._sl1000_.jpg",
+      "https://media.beautiful.in/media/catalog/product/cache/7c9a3bac3226bb16a4e00479967ed6c2/7/1/71mblznx2sl._sl1500_.jpg",
+      "https://media.beautiful.in/media/catalog/product/cache/7c9a3bac3226bb16a4e00479967ed6c2/7/1/71bwuumoxml._sl1500_.jpg",
+      "https://media.beautiful.in/media/catalog/product/cache/7c9a3bac3226bb16a4e00479967ed6c2/6/1/61oexll3qel._sl1000_.jpg"
+    ],
+    "description": "Ideal for protecting your skin from the sun, CeraVe Hydrating Mineral Sunscreen Body Lotion with Broad Spectrum SPF 30 is an oil-free, 100% mineral sunscreen formulated with titanium dioxide and zinc oxide that forms a barrier on your skin to help reflect the sun’s UVA and UVB rays. Useable for both men and women. Made For: All Skin Types; Including Sensitive Skin. Helps With: Sun Protection; Hydrating.",
+    "keyIngredients": [
+      "Three Essential Ceramides",
+      "Zinc Oxide & Titanium Dioxide",
+      "MVE Sustained Release"
+    ],
+    "howToUse": "Apply liberally 15 minutes before sun exposure and reapply every 2 hours or after swimming or sweating.",
+    "variants": [
+      {
+        "label": "150 ml",
+        "price": 2325,
+        "mrp": null
+      }
+    ]
+  },
+  {
+    "id": "bf-1605",
+    "slug": "cerave-sa-smoothing-cleanser-473ml",
+    "category": "skin",
+    "subCategory": "Cleansers",
+    "brand": "CeraVe",
+    "name": "SA Smoothing Cleanser (473 ml)",
+    "subtitle": "473 ml · Three Essential Ceramides & Hyaluronic Acid",
+    "price": 1485,
+    "mrp": 1650,
+    "tag": "Weekly Deal",
+    "rating": 4.8,
+    "reviewCount": 84,
+    "inStock": false,
+    "visualForm": "cleanser",
+    "surfaceTone": "#EDF3F7",
+    "accentTone": "#1F5C8B",
+    "imageUrl": "https://media.beautiful.in/media/catalog/product/cache/7c9a3bac3226bb16a4e00479967ed6c2/m/g/mg_5927.jpg",
+    "galleryImages": [
+      "https://media.beautiful.in/media/catalog/product/cache/7c9a3bac3226bb16a4e00479967ed6c2/m/g/mg_5927.jpg",
+      "https://media.beautiful.in/media/catalog/product/cache/7c9a3bac3226bb16a4e00479967ed6c2/c/e/ceravesasmoothingcleanser04.jpg"
+    ],
+    "description": "CeraVe SA Smoothing Cleanser is a gentle exfoliating cleanser designed to improve the appearance of dry, rough, and bumpy skin. Formulated with salicylic acid, it helps to gently exfoliate and smooth the skin's surface, reducing the appearance of bumps and texture. Enriched with essential ceramides and hyaluronic acid, it also helps restore the skin's natural barrier and retain moisture, leaving your skin feeling soft, smooth, and refreshed.",
+    "keyIngredients": [
+      "Three Essential Ceramides",
+      "Hyaluronic Acid",
+      "Salicylic Acid"
+    ],
+    "howToUse": "Massage gently onto wet skin in circular motions, avoiding direct eye contact, and rinse clean with lukewarm water.",
+    "variants": [
+      {
+        "label": "473 ml",
+        "price": 1485,
+        "mrp": 1650
+      }
+    ]
+  },
+  {
+    "id": "bf-1606",
+    "slug": "resurfacing-retinol-serum-with-ceramides-niacinamide-30ml",
+    "category": "skin",
+    "subCategory": "Serums & Essence",
+    "brand": "CeraVe",
+    "name": "Resurfacing Retinol Serum with Ceramides & Niacinamide (30 ml)",
+    "subtitle": "30 ml · Three Essential Ceramides & Niacinamide",
+    "price": 1350,
+    "mrp": 1500,
+    "tag": "Weekly Deal",
+    "rating": 4.8,
+    "reviewCount": 91,
+    "inStock": true,
+    "visualForm": "serum",
+    "surfaceTone": "#EFEFF8",
+    "accentTone": "#4338CA",
+    "imageUrl": "https://media.beautiful.in/media/catalog/product/cache/7c9a3bac3226bb16a4e00479967ed6c2/u/n/untitled_design_6_.jpg",
+    "galleryImages": [
+      "https://media.beautiful.in/media/catalog/product/cache/7c9a3bac3226bb16a4e00479967ed6c2/u/n/untitled_design_6_.jpg",
+      "https://media.beautiful.in/media/catalog/product/cache/7c9a3bac3226bb16a4e00479967ed6c2/u/n/untitled_design_7_.jpg",
+      "https://media.beautiful.in/media/catalog/product/cache/7c9a3bac3226bb16a4e00479967ed6c2/u/n/untitled_design_8_.jpg",
+      "https://media.beautiful.in/media/catalog/product/cache/7c9a3bac3226bb16a4e00479967ed6c2/u/n/untitled_design_9_.jpg"
+    ],
+    "description": "Serum for reducing the appearance of post-acne marks. CeraVe’s Resurfacing Retinol Serum is designed to reduce the appearance of post-acne marks by exfoliating & brightening the skin, while protecting the skin’s natural barrier. Suitable skincare for blemish-prone, sensitive and younger skin. Benefits. Reduces the appearance of discolouration and post-acne marks, while protecting the skin barrier. Formula helps improve the appearance of hyperpigmentation and evens skin tone. Lightweight, fast-absorbing texture.",
+    "keyIngredients": [
+      "Three Essential Ceramides",
+      "Niacinamide",
+      "Encapsulated Retinol"
+    ],
+    "howToUse": "Apply evenly to cleansed face and neck daily before moisturizer; use SPF during the day with retinol or vitamin C.",
+    "variants": [
+      {
+        "label": "30 ml",
+        "price": 1350,
+        "mrp": 1500
+      }
+    ]
+  },
+  {
+    "id": "bf-1607",
+    "slug": "cerave-sa-rough-bumpy-skin-cleanser-bar-128-g",
+    "category": "bath-body",
+    "subCategory": "Body Wash",
+    "brand": "CeraVe",
+    "name": "SA Rough & Bumpy Skin Cleanser Bar (128 g)",
+    "subtitle": "128 g · Three Essential Ceramides & Salicylic Acid",
+    "price": 900,
+    "mrp": null,
+    "tag": "Bestseller",
+    "rating": 4.8,
+    "reviewCount": 98,
+    "inStock": false,
+    "visualForm": "cleanser",
+    "surfaceTone": "#EDF4F8",
+    "accentTone": "#1F5C8B",
+    "imageUrl": "https://media.beautiful.in/media/catalog/product/cache/7c9a3bac3226bb16a4e00479967ed6c2/s/a/sa_cleanser_bar_front_1.jpg",
+    "galleryImages": [
+      "https://media.beautiful.in/media/catalog/product/cache/7c9a3bac3226bb16a4e00479967ed6c2/s/a/sa_cleanser_bar_front_1.jpg",
+      "https://media.beautiful.in/media/catalog/product/cache/7c9a3bac3226bb16a4e00479967ed6c2/s/h/shot-05_sacleansingbar-soap_main_002_700x875.jpg",
+      "https://media.beautiful.in/media/catalog/product/cache/7c9a3bac3226bb16a4e00479967ed6c2/s/h/shot_03_sa_bar_texture_010_700x875.jpg"
+    ],
+    "description": "This gentle, soap-free bar provides dual-action exfoliation; chemical exfoliation with salicylic acid and physical exfoliation with spherical jojoba beads to gently sweep away dead skin cells and improve the look and feel of rough, bumpy skin. Made For: Rough & Bumpy Skin. Helps With: Cleansing; Resurfacing.",
+    "keyIngredients": [
+      "Three Essential Ceramides",
+      "Salicylic Acid",
+      "Squalane & Replenishing Lipids"
+    ],
+    "howToUse": "Lather gently over damp skin in the shower and rinse clean without stripping moisture.",
+    "variants": [
+      {
+        "label": "128 g",
+        "price": 900,
+        "mrp": null
+      }
+    ]
+  },
+  {
+    "id": "bf-1608",
+    "slug": "cerave-facial-moisturizing-lotion-ultra-lightweight-oil-free-60ml",
+    "category": "skin",
+    "subCategory": "Moisturizers",
+    "brand": "CeraVe",
+    "name": "Facial Moisturizing Lotion Ultra Lightweight Oil Free (60 ml)",
+    "subtitle": "60 ml · Three Essential Ceramides & MVE Sustained Release",
+    "price": 1895,
+    "mrp": null,
+    "tag": "Bestseller",
+    "rating": 4.8,
+    "reviewCount": 105,
+    "inStock": false,
+    "visualForm": "lotion",
+    "surfaceTone": "#EEF4FA",
+    "accentTone": "#1F5C8B",
+    "imageUrl": "https://media.beautiful.in/media/catalog/product/cache/7c9a3bac3226bb16a4e00479967ed6c2/c/e/ceravefacialmoisturizinglotionultralightweightoilfree_60ml.jpg",
+    "galleryImages": [
+      "https://media.beautiful.in/media/catalog/product/cache/7c9a3bac3226bb16a4e00479967ed6c2/c/e/ceravefacialmoisturizinglotionultralightweightoilfree_60ml.jpg",
+      "https://media.beautiful.in/media/catalog/product/cache/7c9a3bac3226bb16a4e00479967ed6c2/c/e/ceravefacialmoisturizinglotionultralightweightoilfree_60ml_-4.jpg",
+      "https://media.beautiful.in/media/catalog/product/cache/7c9a3bac3226bb16a4e00479967ed6c2/c/e/ceravefacialmoisturizinglotionultralightweightoilfree_60ml_-1.jpg",
+      "https://media.beautiful.in/media/catalog/product/cache/7c9a3bac3226bb16a4e00479967ed6c2/c/e/ceravefacialmoisturizinglotionultralightweightoilfree_60ml_-3.jpg"
+    ],
+    "description": "For normal to dry skin . Provides patented controlled release of ingredients to help repair & restore your skin's natural protective barrier .",
+    "keyIngredients": [
+      "Three Essential Ceramides",
+      "MVE Sustained Release"
+    ],
+    "howToUse": "Apply liberally to face and neck (or affected areas) as often as needed to lock in barrier hydration.",
+    "variants": [
+      {
+        "label": "60 ml",
+        "price": 1895,
+        "mrp": null
+      }
+    ]
+  },
+  {
+    "id": "bf-1609",
+    "slug": "cerave-facial-moisturising-lotion-for-normal-to-dry-skin-pm-52-ml",
+    "category": "skin",
+    "subCategory": "Moisturizers",
+    "brand": "CeraVe",
+    "name": "Facial Moisturising Lotion for Normal to Dry Skin PM (52 ml)",
+    "subtitle": "52 ml · Three Essential Ceramides & MVE Sustained Release",
+    "price": 1170,
+    "mrp": 1300,
+    "tag": "Weekly Deal",
+    "rating": 4.8,
+    "reviewCount": 112,
+    "inStock": true,
+    "visualForm": "lotion",
+    "surfaceTone": "#EEF4FA",
+    "accentTone": "#1F5C8B",
+    "imageUrl": "https://media.beautiful.in/media/catalog/product/cache/7c9a3bac3226bb16a4e00479967ed6c2/c/e/ceravefacialmoisturisinglotionfornormaltodryskin_52ml.webp",
+    "galleryImages": [
+      "https://media.beautiful.in/media/catalog/product/cache/7c9a3bac3226bb16a4e00479967ed6c2/c/e/ceravefacialmoisturisinglotionfornormaltodryskin_52ml.webp",
+      "https://media.beautiful.in/media/catalog/product/cache/7c9a3bac3226bb16a4e00479967ed6c2/i/m/images_5ecc71c5-36e6-4e81-a3e3-c15f59da041e.jpg"
+    ],
+    "description": ". Skin type: normal to dry skin, including sensitive; . Main benefits: nourishes the skin, lightweight, non-comedogenic; .",
+    "keyIngredients": [
+      "Three Essential Ceramides",
+      "MVE Sustained Release"
+    ],
+    "howToUse": "Apply liberally to face and neck (or affected areas) as often as needed to lock in barrier hydration.",
+    "variants": [
+      {
+        "label": "52 ml",
+        "price": 1170,
+        "mrp": 1300
+      }
+    ]
+  },
+  {
+    "id": "bf-1610",
+    "slug": "cerave-facial-moisturising-lotion-for-normal-to-dry-skin-spf-25-am-52-ml",
+    "category": "skin",
+    "subCategory": "Sun Care",
+    "brand": "CeraVe",
+    "name": "Facial Moisturising Lotion for Normal to Dry Skin SPF 25 AM (52 ml)",
+    "subtitle": "52 ml · Three Essential Ceramides & MVE Sustained Release",
+    "price": 1369,
+    "mrp": null,
+    "tag": "Bestseller",
+    "rating": 4.8,
+    "reviewCount": 119,
+    "inStock": false,
+    "visualForm": "lotion",
+    "surfaceTone": "#FBF7EA",
+    "accentTone": "#9A6B16",
+    "imageUrl": "https://media.beautiful.in/media/catalog/product/cache/7c9a3bac3226bb16a4e00479967ed6c2/4/1/41ranbto4il.jpg",
+    "description": "CeraVe Facial Moisturising Lotion SPF25 is a nourishing moisturizer with sun protection for normal to dry skin that replenishes the skin barrier and soothes the skin. Skin type: normal to dry skin, including sensitive; . Main benefits: nourishes the skin, lightweight, non-comedogenic; .",
+    "keyIngredients": [
+      "Three Essential Ceramides",
+      "MVE Sustained Release"
+    ],
+    "howToUse": "Apply liberally 15 minutes before sun exposure and reapply every 2 hours or after swimming or sweating.",
+    "variants": [
+      {
+        "label": "52 ml",
+        "price": 1369,
+        "mrp": null
+      }
+    ]
+  },
+  {
+    "id": "bf-1611",
+    "slug": "cerave-sunscreen-broad-spectrum-spf-50-stick-invisible-zinc-13-32gm",
+    "category": "skin",
+    "subCategory": "Sun Care",
+    "brand": "CeraVe",
+    "name": "Sunscreen Broad Spectrum SPF 50 Stick Invisible Zinc (13.32 g)",
+    "subtitle": "13.32 g · Three Essential Ceramides & Zinc Oxide & Titanium Dioxide",
+    "price": 1553,
+    "mrp": null,
+    "tag": "Bestseller",
+    "rating": 4.8,
+    "reviewCount": 126,
+    "inStock": false,
+    "visualForm": "lotion",
+    "surfaceTone": "#FBF7EA",
+    "accentTone": "#9A6B16",
+    "imageUrl": "https://media.beautiful.in/media/catalog/product/cache/7c9a3bac3226bb16a4e00479967ed6c2/c/e/ceravesunscreenbroadspectrumspf50stickinvisiblezinc_13.32gm.png",
+    "galleryImages": [
+      "https://media.beautiful.in/media/catalog/product/cache/7c9a3bac3226bb16a4e00479967ed6c2/c/e/ceravesunscreenbroadspectrumspf50stickinvisiblezinc_13.32gm.png",
+      "https://media.beautiful.in/media/catalog/product/cache/7c9a3bac3226bb16a4e00479967ed6c2/c/e/ceravesunscreenbroadspectrumspf50stickinvisiblezinc_13.32gm_1.png"
+    ],
+    "description": "CeraVe Sunscreen Stick with Broad Spectrum SPF 50 contains Zinc Oxide and Titanium Dioxide UVA and UVB filters in a convenient, fragrance-free, oil-free sun care formula. It can be used anywhere, anytime and is suitable for all skin types, including sensitive skin. Infused with three essential ceramides to help restore the skin's natural barrier, the SPF 50 Sunscreen Stick is water-resistant for up to 40 minutes with a clear finish.",
+    "keyIngredients": [
+      "Three Essential Ceramides",
+      "Zinc Oxide & Titanium Dioxide",
+      "MVE Sustained Release"
+    ],
+    "howToUse": "Apply liberally 15 minutes before sun exposure and reapply every 2 hours or after swimming or sweating.",
+    "variants": [
+      {
+        "label": "13.32 g",
+        "price": 1553,
+        "mrp": null
+      }
+    ]
+  },
+  {
+    "id": "bf-1612",
+    "slug": "cerave-micellar-cleansing-water-fragrancee-free-295ml",
+    "category": "skin",
+    "subCategory": "Cleansers",
+    "brand": "CeraVe",
+    "name": "Micellar Cleansing Water Fragrance-Free (295 ml)",
+    "subtitle": "295 ml · Three Essential Ceramides & Niacinamide",
+    "price": 1750,
+    "mrp": null,
+    "tag": "Bestseller",
+    "rating": 4.8,
+    "reviewCount": 133,
+    "inStock": true,
+    "visualForm": "cleanser",
+    "surfaceTone": "#EDF3F7",
+    "accentTone": "#1F5C8B",
+    "imageUrl": "https://media.beautiful.in/media/catalog/product/cache/7c9a3bac3226bb16a4e00479967ed6c2/5/1/51zxpb8noyl._sl1000.jpg",
+    "galleryImages": [
+      "https://media.beautiful.in/media/catalog/product/cache/7c9a3bac3226bb16a4e00479967ed6c2/5/1/51zxpb8noyl._sl1000.jpg",
+      "https://media.beautiful.in/media/catalog/product/cache/7c9a3bac3226bb16a4e00479967ed6c2/6/1/61qww4ju7_l._sl1000.jpg",
+      "https://media.beautiful.in/media/catalog/product/cache/7c9a3bac3226bb16a4e00479967ed6c2/6/1/61oznnls3zl._sl1000.jpg"
+    ],
+    "description": "Niacinamide : Helps calm skin . Non-Comedogenic : Won't clog pores . Removes dirt, oil & Makeup . Fragrance Free: To avoid fragrance irritation .",
+    "keyIngredients": [
+      "Three Essential Ceramides",
+      "Niacinamide",
+      "MVE Sustained Release"
+    ],
+    "howToUse": "Massage gently onto wet skin in circular motions, avoiding direct eye contact, and rinse clean with lukewarm water.",
+    "variants": [
+      {
+        "label": "295 ml",
+        "price": 1750,
+        "mrp": null
+      }
+    ]
+  },
+  {
+    "id": "bf-1613",
+    "slug": "cerave-acne-control-cleanser-237ml",
+    "category": "skin",
+    "subCategory": "Cleansers",
+    "brand": "CeraVe",
+    "name": "Acne Control Cleanser (237 ml)",
+    "subtitle": "237 ml · Three Essential Ceramides & Salicylic Acid",
+    "price": 2208,
+    "mrp": null,
+    "tag": "Bestseller",
+    "rating": 4.8,
+    "reviewCount": 140,
+    "inStock": false,
+    "visualForm": "cleanser",
+    "surfaceTone": "#EDF3F7",
+    "accentTone": "#1F5C8B",
+    "imageUrl": "https://media.beautiful.in/media/catalog/product/cache/7c9a3bac3226bb16a4e00479967ed6c2/g/t/gt-2022-12-31t203552.765.png",
+    "description": "About this item . [BHA EXFOLIATNG FACE WASH] Salicylic acid (SA) is a beta hydroxy acid (BHA) that helps remove dead skin cells, reduce blackheads & the appearance of pores, and treats & prevents acne. Chemical exfoliants feel less harsh than physical ones like face scrubs . [SALICYLIC ACID ACNE TREATMENT] After cleansing with CeraVe Acne Treatment Face Wash, apply CeraVe Acne Control Gel to the entire face in a thin layer.",
+    "keyIngredients": [
+      "Three Essential Ceramides",
+      "Salicylic Acid",
+      "MVE Sustained Release"
+    ],
+    "howToUse": "Massage gently onto wet skin in circular motions, avoiding direct eye contact, and rinse clean with lukewarm water.",
+    "variants": [
+      {
+        "label": "237 ml",
+        "price": 2208,
+        "mrp": null
+      }
+    ]
+  },
+  {
+    "id": "bf-1614",
+    "slug": "cerave-renewing-sa-cleanser-for-normal-skin-237ml",
+    "category": "skin",
+    "subCategory": "Cleansers",
+    "brand": "CeraVe",
+    "name": "Renewing SA Cleanser for Normal Skin (237 ml)",
+    "subtitle": "237 ml · Three Essential Ceramides & Salicylic Acid",
+    "price": 1898,
+    "mrp": null,
+    "tag": "Bestseller",
+    "rating": 4.8,
+    "reviewCount": 147,
+    "inStock": false,
+    "visualForm": "cleanser",
+    "surfaceTone": "#EDF3F7",
+    "accentTone": "#1F5C8B",
+    "imageUrl": "https://media.beautiful.in/media/catalog/product/cache/7c9a3bac3226bb16a4e00479967ed6c2/g/t/gt-2022-12-31t204614.112.png",
+    "description": "Developed with dermatologists, CeraVe Renewing SA Cleanser exfoliates and detoxifies to remove dirt & oil while softening and smoothing skin without feeling dry. Unlike some exfoliating cleansers, CeraVe Renewing SA Cleanser contains no harsh beads, grains, or microbeads and is gentle on skin. This salicylic acid foaming gel cleanser is suitable for use on face and body as well as acne-prone skin. •Non-comedogenic •Fragrance-free •Gentle, non-irritating formula.",
+    "keyIngredients": [
+      "Three Essential Ceramides",
+      "Salicylic Acid",
+      "MVE Sustained Release"
+    ],
+    "howToUse": "Massage gently onto wet skin in circular motions, avoiding direct eye contact, and rinse clean with lukewarm water.",
+    "variants": [
+      {
+        "label": "237 ml",
+        "price": 1898,
+        "mrp": null
+      }
+    ]
+  },
+  {
+    "id": "bf-1615",
+    "slug": "cerave-sa-lotion-for-rough-and-bumpy-skin-237ml",
+    "category": "bath-body",
+    "subCategory": "Body Lotions",
+    "brand": "CeraVe",
+    "name": "SA Lotion for Rough & Bumpy Skin (237 ml)",
+    "subtitle": "237 ml · Three Essential Ceramides & Hyaluronic Acid",
+    "price": 2310,
+    "mrp": 2888,
+    "tag": "Weekly Deal",
+    "rating": 4.8,
+    "reviewCount": 154,
+    "inStock": false,
+    "visualForm": "lotion",
+    "surfaceTone": "#EDF4F8",
+    "accentTone": "#1F5C8B",
+    "imageUrl": "https://media.beautiful.in/media/catalog/product/cache/7c9a3bac3226bb16a4e00479967ed6c2/g/t/gt-2023-01-19t114628.703.png",
+    "galleryImages": [
+      "https://media.beautiful.in/media/catalog/product/cache/7c9a3bac3226bb16a4e00479967ed6c2/g/t/gt-2023-01-19t114628.703.png",
+      "https://media.beautiful.in/media/catalog/product/cache/7c9a3bac3226bb16a4e00479967ed6c2/g/t/gt-2023-01-19t114658.731.png",
+      "https://media.beautiful.in/media/catalog/product/cache/7c9a3bac3226bb16a4e00479967ed6c2/g/t/gt-2023-01-19t114754.667.png",
+      "https://media.beautiful.in/media/catalog/product/cache/7c9a3bac3226bb16a4e00479967ed6c2/g/t/gt-2023-01-19t114728.070.png"
+    ],
+    "description": "[ CERAVE MOISTURIZING LOTION WITH SALICYLIC ACID ] Body moisturizer that gently exfoliates dry, scaly, or rough and bumpy skin on legs and upper arms. Lightweight, non-greasy feel that leaves skin feeling soft and smooth. [ EXFOLIATE & MOISTURIZE ] Salicylic Acid & Lactic Acid to help exfoliate, Hyaluronic Acid to help retain skin's moisture, and Niacinamide to help calm skin. SA is a Beta Hydroxy Acid (BHA), an exfoliator that removes dead skin cells and smooths skin. [ GENTLE ON SKIN ] Suitable for body.",
+    "keyIngredients": [
+      "Three Essential Ceramides",
+      "Hyaluronic Acid",
+      "Niacinamide",
+      "Salicylic Acid"
+    ],
+    "howToUse": "Apply liberally to dry, rough, or hands and body skin as needed for lasting barrier comfort.",
+    "variants": [
+      {
+        "label": "237 ml",
+        "price": 2310,
+        "mrp": 2888
+      }
+    ]
+  },
+  {
+    "id": "bf-1616",
+    "slug": "cerave-eye-repair-cream-14-2g",
+    "category": "skin",
+    "subCategory": "Serums & Essence",
+    "brand": "CeraVe",
+    "name": "Eye Repair Cream (14.2 g)",
+    "subtitle": "14.2 g · Three Essential Ceramides & Hyaluronic Acid",
+    "price": 2095,
+    "mrp": null,
+    "tag": "Bestseller",
+    "rating": 4.8,
+    "reviewCount": 161,
+    "inStock": false,
+    "visualForm": "jar",
+    "surfaceTone": "#EFEFF8",
+    "accentTone": "#4338CA",
+    "imageUrl": "https://media.beautiful.in/media/catalog/product/cache/7c9a3bac3226bb16a4e00479967ed6c2/7/1/71saao1qqjl._sl1500.jpg",
+    "galleryImages": [
+      "https://media.beautiful.in/media/catalog/product/cache/7c9a3bac3226bb16a4e00479967ed6c2/7/1/71saao1qqjl._sl1500.jpg",
+      "https://media.beautiful.in/media/catalog/product/cache/7c9a3bac3226bb16a4e00479967ed6c2/8/1/81xa97ufb0l._sl1500.jpg",
+      "https://media.beautiful.in/media/catalog/product/cache/7c9a3bac3226bb16a4e00479967ed6c2/9/1/91gz2tph8ml._sl1500.jpg",
+      "https://media.beautiful.in/media/catalog/product/cache/7c9a3bac3226bb16a4e00479967ed6c2/5/1/5153u6jm5il._sl1500.jpg",
+      "https://media.beautiful.in/media/catalog/product/cache/7c9a3bac3226bb16a4e00479967ed6c2/5/1/51li6dqpkxl._sl1000.jpg",
+      "https://media.beautiful.in/media/catalog/product/cache/7c9a3bac3226bb16a4e00479967ed6c2/4/1/41hhyjvk3il._sl1000.jpg",
+      "https://media.beautiful.in/media/catalog/product/cache/7c9a3bac3226bb16a4e00479967ed6c2/5/1/51oqev6bx6l._sl1000.jpg"
+    ],
+    "description": "CeraVe Eye Repair Cream Eye Cream for Dark Circles & Puffiness Fragrance Free . MVE Delivery Technology . Hyaluronic Acid . Marine & Botanical Complex . Count : 14. 2 Gram .",
+    "keyIngredients": [
+      "Three Essential Ceramides",
+      "Hyaluronic Acid",
+      "MVE Sustained Release"
+    ],
+    "howToUse": "Dot gently around the eye orbital area and pat softly until absorbed morning and night.",
+    "variants": [
+      {
+        "label": "14.2 g",
+        "price": 2095,
+        "mrp": null
+      }
+    ]
+  },
+  {
+    "id": "bf-1617",
+    "slug": "cerave-sa-smoothing-cream-for-rough-and-bumpy-skin-340g",
+    "category": "skin",
+    "subCategory": "Moisturizers",
+    "brand": "CeraVe",
+    "name": "SA Smoothing Cream for Rough & Bumpy Skin (340 g)",
+    "subtitle": "340 g · Three Essential Ceramides & Salicylic Acid",
+    "price": 3588,
+    "mrp": null,
+    "tag": "Bestseller",
+    "rating": 4.8,
+    "reviewCount": 168,
+    "inStock": true,
+    "visualForm": "jar",
+    "surfaceTone": "#EEF4FA",
+    "accentTone": "#1F5C8B",
+    "imageUrl": "https://media.beautiful.in/media/catalog/product/cache/7c9a3bac3226bb16a4e00479967ed6c2/u/n/untitleddesign_42.png",
+    "galleryImages": [
+      "https://media.beautiful.in/media/catalog/product/cache/7c9a3bac3226bb16a4e00479967ed6c2/u/n/untitleddesign_42.png",
+      "https://media.beautiful.in/media/catalog/product/cache/7c9a3bac3226bb16a4e00479967ed6c2/u/n/untitleddesign_41.png",
+      "https://media.beautiful.in/media/catalog/product/cache/7c9a3bac3226bb16a4e00479967ed6c2/u/n/untitleddesign_43.png"
+    ],
+    "description": "Developed with dermatologists, CeraVe Renewing SA Body Cream for Rough and Bumpy Skin, has a unique formula that exfoliates and moisturizes while helping to restore the protective skin barrier. Salicylic acid exfoliates and softens to smooth rough skin, lactic acid exfoliates to renew skin's surface and three essential ceramides (1, 3, 6-II) help to restore the protective skin barrier.",
+    "keyIngredients": [
+      "Three Essential Ceramides",
+      "Salicylic Acid",
+      "AHA (Glycolic & Lactic Acid)"
+    ],
+    "howToUse": "Apply liberally to face and neck (or affected areas) as often as needed to lock in barrier hydration.",
+    "variants": [
+      {
+        "label": "340 g",
+        "price": 3588,
+        "mrp": null
+      }
+    ]
+  },
+  {
+    "id": "bf-1618",
+    "slug": "cerave-therapeutic-hand-cream-85g",
+    "category": "bath-body",
+    "subCategory": "Body Lotions",
+    "brand": "CeraVe",
+    "name": "Therapeutic Hand Cream (85 g)",
+    "subtitle": "85 g · Three Essential Ceramides & Hyaluronic Acid",
+    "price": 1898,
+    "mrp": null,
+    "tag": "Bestseller",
+    "rating": 4.8,
+    "reviewCount": 175,
+    "inStock": false,
+    "visualForm": "lotion",
+    "surfaceTone": "#EDF4F8",
+    "accentTone": "#1F5C8B",
+    "imageUrl": "https://media.beautiful.in/media/catalog/product/cache/7c9a3bac3226bb16a4e00479967ed6c2/6/3/6350bb253d56557ebc4db6ad-cerave-3-oz-therapeutic-hand-cream.jpg",
+    "galleryImages": [
+      "https://media.beautiful.in/media/catalog/product/cache/7c9a3bac3226bb16a4e00479967ed6c2/6/3/6350bb253d56557ebc4db6ad-cerave-3-oz-therapeutic-hand-cream.jpg",
+      "https://media.beautiful.in/media/catalog/product/cache/7c9a3bac3226bb16a4e00479967ed6c2/6/3/634892e7b399d04639498695-cerave-3-oz-therapeutic-hand-cream.jpg",
+      "https://media.beautiful.in/media/catalog/product/cache/7c9a3bac3226bb16a4e00479967ed6c2/6/3/6350bb253d56557ebc4db6a3-cerave-3-oz-therapeutic-hand-cream.jpg",
+      "https://media.beautiful.in/media/catalog/product/cache/7c9a3bac3226bb16a4e00479967ed6c2/6/3/6350bb253d56557ebc4db6a5-cerave-3-oz-therapeutic-hand-cream.jpg",
+      "https://media.beautiful.in/media/catalog/product/cache/7c9a3bac3226bb16a4e00479967ed6c2/6/3/6350bb253d56557ebc4db6ab-cerave-3-oz-therapeutic-hand-cream.jpg"
+    ],
+    "description": "CeraVe Therapeutic Hand Cream for normal to dry skin helps repair, restore, and protect skin from harmful irritants. May reduce skin redness. With ceramides, niacinamide, and hyaluronic acid. Ceramides help replace lipid levels in damaged skin to repair, restore, and maintain the skin's natural barrier. Niacinamide helps the skin produce more natural ceramides and fatty acids essential for repairing and restoring the skin barrier. Hyaluronic acid attracts water to the skin and ensure that the skin remains hydrated.",
+    "keyIngredients": [
+      "Three Essential Ceramides",
+      "Hyaluronic Acid",
+      "Niacinamide"
+    ],
+    "howToUse": "Apply liberally to dry, rough, or hands and body skin as needed for lasting barrier comfort.",
+    "variants": [
+      {
+        "label": "85 g",
+        "price": 1898,
+        "mrp": null
+      }
+    ]
+  },
+  {
+    "id": "bf-1619",
+    "slug": "cerave-hydrating-facial-toner-200ml",
+    "category": "skin",
+    "subCategory": "Toners",
+    "brand": "CeraVe",
+    "name": "Hydrating Facial Toner (200 ml)",
+    "subtitle": "200 ml · Three Essential Ceramides & Hyaluronic Acid",
+    "price": 1695,
+    "mrp": null,
+    "tag": "Bestseller",
+    "rating": 4.8,
+    "reviewCount": 42,
+    "inStock": true,
+    "visualForm": "serum",
+    "surfaceTone": "#EDF5F7",
+    "accentTone": "#216782",
+    "imageUrl": "https://media.beautiful.in/media/catalog/product/cache/7c9a3bac3226bb16a4e00479967ed6c2/6/1/61huqia1zml._sl1500.jpg",
+    "galleryImages": [
+      "https://media.beautiful.in/media/catalog/product/cache/7c9a3bac3226bb16a4e00479967ed6c2/6/1/61huqia1zml._sl1500.jpg",
+      "https://media.beautiful.in/media/catalog/product/cache/7c9a3bac3226bb16a4e00479967ed6c2/7/1/71hgryzfyal._sl1500.jpg",
+      "https://media.beautiful.in/media/catalog/product/cache/7c9a3bac3226bb16a4e00479967ed6c2/6/1/61rfbxzduvl._sl1500.jpg",
+      "https://media.beautiful.in/media/catalog/product/cache/7c9a3bac3226bb16a4e00479967ed6c2/7/1/71gp8apnrql._sl1500.jpg",
+      "https://media.beautiful.in/media/catalog/product/cache/7c9a3bac3226bb16a4e00479967ed6c2/6/1/618ye6h7b_l._sl1500.jpg"
+    ],
+    "description": "Developed with dermatologists, CeraVe Hydrating Facial Toner hydrates and smooths the skin while removing any remaining makeup and leftover residue. The pH balanced, lightweight face toner is also alcohol-free, fragrance-free, oil-free, and non-comedogenic so it will not clog your pores. The non-astringent and non-drying formula contains hyaluronic acid, niacinamide, and three essential ceramides (1, 3, 6-II) . This unique formula leaves skin feeling balanced, soothed, soft, and clean.",
+    "keyIngredients": [
+      "Three Essential Ceramides",
+      "Hyaluronic Acid",
+      "Niacinamide"
+    ],
+    "howToUse": "Saturate a cotton pad or press gently onto cleansed facial skin morning and evening without rinsing.",
+    "variants": [
+      {
+        "label": "200 ml",
+        "price": 1695,
+        "mrp": null
+      }
+    ]
+  },
+  {
+    "id": "bf-1620",
+    "slug": "cerave-hydrating-mineral-sunscreen-spf-50-150ml",
+    "category": "skin",
+    "subCategory": "Sun Care",
+    "brand": "CeraVe",
+    "name": "Hydrating Mineral Sunscreen SPF 50 (150 ml)",
+    "subtitle": "150 ml · Three Essential Ceramides & MVE Sustained Release",
+    "price": 2691,
+    "mrp": null,
+    "tag": "Bestseller",
+    "rating": 4.8,
+    "reviewCount": 49,
+    "inStock": true,
+    "visualForm": "lotion",
+    "surfaceTone": "#FBF7EA",
+    "accentTone": "#9A6B16",
+    "imageUrl": "https://media.beautiful.in/media/catalog/product/cache/7c9a3bac3226bb16a4e00479967ed6c2/5/1/516c4v8krml._sl1000.jpg",
+    "galleryImages": [
+      "https://media.beautiful.in/media/catalog/product/cache/7c9a3bac3226bb16a4e00479967ed6c2/5/1/516c4v8krml._sl1000.jpg",
+      "https://media.beautiful.in/media/catalog/product/cache/7c9a3bac3226bb16a4e00479967ed6c2/7/1/71bwuumoxml._sl1500.jpg",
+      "https://media.beautiful.in/media/catalog/product/cache/7c9a3bac3226bb16a4e00479967ed6c2/8/1/81dty0vadnl._sl1500.jpg",
+      "https://media.beautiful.in/media/catalog/product/cache/7c9a3bac3226bb16a4e00479967ed6c2/7/1/71aq2kyb4rl._sl1500.jpg",
+      "https://media.beautiful.in/media/catalog/product/cache/7c9a3bac3226bb16a4e00479967ed6c2/8/1/81ehq0jukbl._sl1500.jpg"
+    ],
+    "description": "CeraVe Hydrating Sunscreen Body Lotion provides broad-spectrum protection with 100% mineral sunscreen that reflect the sun's damaging UVA/UVB rays. This lightweight formula provides all day hydration with three essential ceramides that help restore the skin's natural barrier and lock in moisture long after.",
+    "keyIngredients": [
+      "Three Essential Ceramides",
+      "MVE Sustained Release"
+    ],
+    "howToUse": "Apply liberally 15 minutes before sun exposure and reapply every 2 hours or after swimming or sweating.",
+    "variants": [
+      {
+        "label": "150 ml",
+        "price": 2691,
+        "mrp": null
+      }
+    ]
+  },
+  {
+    "id": "bf-1621",
+    "slug": "cerave-hydrating-body-wash-296ml",
+    "category": "bath-body",
+    "subCategory": "Body Wash",
+    "brand": "CeraVe",
+    "name": "Hydrating Body Wash (296 ml)",
+    "subtitle": "296 ml · Three Essential Ceramides & Hyaluronic Acid",
+    "price": 2195,
+    "mrp": 2440,
+    "tag": "Weekly Deal",
+    "rating": 4.8,
+    "reviewCount": 56,
+    "inStock": true,
+    "visualForm": "cleanser",
+    "surfaceTone": "#EDF4F8",
+    "accentTone": "#1F5C8B",
+    "imageUrl": "https://media.beautiful.in/media/catalog/product/cache/7c9a3bac3226bb16a4e00479967ed6c2/c/e/cerave_hydrating_body_wash_10oz_front-700x875-v2.jpg",
+    "galleryImages": [
+      "https://media.beautiful.in/media/catalog/product/cache/7c9a3bac3226bb16a4e00479967ed6c2/c/e/cerave_hydrating_body_wash_10oz_front-700x875-v2.jpg",
+      "https://media.beautiful.in/media/catalog/product/cache/7c9a3bac3226bb16a4e00479967ed6c2/h/y/hydratingbodywash700x875_1.jpg",
+      "https://media.beautiful.in/media/catalog/product/cache/7c9a3bac3226bb16a4e00479967ed6c2/h/y/hydratingbodywash700x875_2.jpg",
+      "https://media.beautiful.in/media/catalog/product/cache/7c9a3bac3226bb16a4e00479967ed6c2/h/y/hydratingbodywash700x875_3.jpg"
+    ],
+    "description": "Developed with dermatologists, CeraVe Hydrating Body Wash contains a gentle, foaming formula that cleanses and moisturizes the skin. This foaming body wash for normal to dry skin cleanse and refresh the skin while restoring the skin's natural barrier. The formula contains hyaluronic acid to attract needed moisture to skin's surface and 3 essential ceramides (1,3 and 6-II) to help repair the skin's protective barrier. Also includes emollients to moisturize and soften the skin all day.",
+    "keyIngredients": [
+      "Three Essential Ceramides",
+      "Hyaluronic Acid",
+      "MVE Sustained Release"
+    ],
+    "howToUse": "Lather gently over damp skin in the shower and rinse clean without stripping moisture.",
+    "variants": [
+      {
+        "label": "296 ml",
+        "price": 2195,
+        "mrp": 2440
+      }
+    ]
+  },
+  {
+    "id": "bf-1622",
+    "slug": "cerave-hydrating-oil-cleanser-473",
+    "category": "skin",
+    "subCategory": "Cleansers",
+    "brand": "CeraVe",
+    "name": "Hydrating Foaming Oil Cleanser 473 ml",
+    "subtitle": "473 ml · Three Essential Ceramides & Squalane & Replenishing Lipids",
+    "price": 2490,
+    "mrp": null,
+    "tag": "Bestseller",
+    "rating": 4.8,
+    "reviewCount": 63,
+    "inStock": true,
+    "visualForm": "cleanser",
+    "surfaceTone": "#EDF3F7",
+    "accentTone": "#1F5C8B",
+    "imageUrl": "https://media.beautiful.in/media/catalog/product/cache/7c9a3bac3226bb16a4e00479967ed6c2/0/0/001934587-1_optimised.jpg",
+    "galleryImages": [
+      "https://media.beautiful.in/media/catalog/product/cache/7c9a3bac3226bb16a4e00479967ed6c2/0/0/001934587-1_optimised.jpg",
+      "https://media.beautiful.in/media/catalog/product/cache/7c9a3bac3226bb16a4e00479967ed6c2/0/0/001934587-2_optimised.jpg",
+      "https://media.beautiful.in/media/catalog/product/cache/7c9a3bac3226bb16a4e00479967ed6c2/0/0/001934587-3_optimised.jpg",
+      "https://media.beautiful.in/media/catalog/product/cache/7c9a3bac3226bb16a4e00479967ed6c2/0/0/001934587-4_optimised.jpg",
+      "https://media.beautiful.in/media/catalog/product/cache/7c9a3bac3226bb16a4e00479967ed6c2/0/0/001934587-5_optimised.jpg",
+      "https://media.beautiful.in/media/catalog/product/cache/7c9a3bac3226bb16a4e00479967ed6c2/0/0/001934587-6_optimised.jpg"
+    ],
+    "description": "Developed with Dermatologists. Contains 3 Essential Ceramides to respect the skin's natural barrier. Transforms from an oil into a soft lathering foam to cleanse, hydrate, and comforte the skin without leaving a tight, dry skin feeling. About this item. 1. Scent: Unparfümiert.",
+    "keyIngredients": [
+      "Three Essential Ceramides",
+      "Squalane & Replenishing Lipids",
+      "MVE Sustained Release"
+    ],
+    "howToUse": "Massage gently onto wet skin in circular motions, avoiding direct eye contact, and rinse clean with lukewarm water.",
+    "variants": [
+      {
+        "label": "473 ml",
+        "price": 2490,
+        "mrp": null
+      }
+    ]
+  },
+  {
+    "id": "bf-1623",
+    "slug": "cerave-foaming-facial-cleanser-normal-to-oily-skin-16-fl-oz-473ml",
+    "category": "skin",
+    "subCategory": "Cleansers",
+    "brand": "CeraVe",
+    "name": "Foaming Facial Cleanser Normal to Oily Skin 16 FL OZ (473 ml)",
+    "subtitle": "473 ml · Three Essential Ceramides & Hyaluronic Acid",
+    "price": 2737,
+    "mrp": null,
+    "tag": "Bestseller",
+    "rating": 4.8,
+    "reviewCount": 70,
+    "inStock": false,
+    "visualForm": "cleanser",
+    "surfaceTone": "#EDF3F7",
+    "accentTone": "#1F5C8B",
+    "imageUrl": "https://media.beautiful.in/media/catalog/product/cache/7c9a3bac3226bb16a4e00479967ed6c2/6/1/61pybsq-whl._sl1500.jpg",
+    "galleryImages": [
+      "https://media.beautiful.in/media/catalog/product/cache/7c9a3bac3226bb16a4e00479967ed6c2/6/1/61pybsq-whl._sl1500.jpg",
+      "https://media.beautiful.in/media/catalog/product/cache/7c9a3bac3226bb16a4e00479967ed6c2/6/1/613qsvsm38l._sl1000_4ee3dad6-d350-4a4a-8a30-9fb75d0e51ac.jpg",
+      "https://media.beautiful.in/media/catalog/product/cache/7c9a3bac3226bb16a4e00479967ed6c2/7/1/715fivnrgel._sl1500.jpg",
+      "https://media.beautiful.in/media/catalog/product/cache/7c9a3bac3226bb16a4e00479967ed6c2/f/o/foamingfacialcleanser700x875_1.jpg",
+      "https://media.beautiful.in/media/catalog/product/cache/7c9a3bac3226bb16a4e00479967ed6c2/f/o/foamingfacialcleanser700x875_2.jpg"
+    ],
+    "description": "CeraVe Foaming Cleanser for Normal & Oily Skin features ceramides, hyaluronic acid, and niacinamide, and is formulated to help maintain your skin’s protective barrier, lock in moisture, and calm your skin. Developed with dermatologists, this non-drying face wash for normal to oily skin deeply cleanses, removes excess oil, and refreshes your skin without disrupting the skin barrier. This gel-based facial cleanser is an effective, yet gentle way to cleanse and care for your normal to oily skin.",
+    "keyIngredients": [
+      "Three Essential Ceramides",
+      "Hyaluronic Acid",
+      "Niacinamide"
+    ],
+    "howToUse": "Massage gently onto wet skin in circular motions, avoiding direct eye contact, and rinse clean with lukewarm water.",
+    "variants": [
+      {
+        "label": "473 ml",
+        "price": 2737,
+        "mrp": null
+      }
+    ]
+  },
+  {
+    "id": "bf-1624",
+    "slug": "cerave-moisturizing-cream-for-normal-to-dry-skin-236ml",
+    "category": "skin",
+    "subCategory": "Moisturizers",
+    "brand": "CeraVe",
+    "name": "Moisturizing Cream for Normal to Dry Skin (236 ml)",
+    "subtitle": "236 ml · Three Essential Ceramides & Hyaluronic Acid",
+    "price": 2174,
+    "mrp": null,
+    "tag": "Bestseller",
+    "rating": 4.8,
+    "reviewCount": 77,
+    "inStock": false,
+    "visualForm": "jar",
+    "surfaceTone": "#EEF4FA",
+    "accentTone": "#1F5C8B",
+    "imageUrl": "https://media.beautiful.in/media/catalog/product/cache/7c9a3bac3226bb16a4e00479967ed6c2/c/e/cerave-moisturizing-cream-236ml.png",
+    "galleryImages": [
+      "https://media.beautiful.in/media/catalog/product/cache/7c9a3bac3226bb16a4e00479967ed6c2/c/e/cerave-moisturizing-cream-236ml.png",
+      "https://media.beautiful.in/media/catalog/product/cache/7c9a3bac3226bb16a4e00479967ed6c2/g/t/gt_10_905a04f1-24f4-4842-b539-09fbfdf91a91.png"
+    ],
+    "description": "While a compromised skin barrier can lead to dryness and itching, a moisturizing cream with hyaluronic acid and ceramides can help. By hydrating the skin and restoring its natural barrier, a cream with these ingredients can help those with even dry to very dry skin improve the look and feel of their skin.",
+    "keyIngredients": [
+      "Three Essential Ceramides",
+      "Hyaluronic Acid",
+      "MVE Sustained Release"
+    ],
+    "howToUse": "Apply liberally to face and neck (or affected areas) as often as needed to lock in barrier hydration.",
+    "variants": [
+      {
+        "label": "236 ml",
+        "price": 2174,
+        "mrp": null
+      }
+    ]
+  },
+  {
+    "id": "bf-1625",
+    "slug": "cerave-skin-renewing-vitamin-c-serum-30-ml",
+    "category": "skin",
+    "subCategory": "Serums & Essence",
+    "brand": "CeraVe",
+    "name": "Skin Renewing Vitamin C Serum (30 ml)",
+    "subtitle": "30 ml · Three Essential Ceramides & Hyaluronic Acid",
+    "price": 2495,
+    "mrp": null,
+    "tag": "Bestseller",
+    "rating": 4.8,
+    "reviewCount": 84,
+    "inStock": true,
+    "visualForm": "serum",
+    "surfaceTone": "#EFEFF8",
+    "accentTone": "#4338CA",
+    "imageUrl": "https://media.beautiful.in/media/catalog/product/cache/7c9a3bac3226bb16a4e00479967ed6c2/u/n/untitleddesign-2023-04-26t130440.326.png",
+    "description": "[ ANTIOXIDANT BENEFITS ] Formulated with 10 percent l-ascorbic acid, the purest form of vitamin C, to help brighten the complexion and promote more even skin tone. Protective packaging helps prevent oxidation and maintain product performance. [ HYDRATING SERUM ] Formulated with Hyaluronic Acid to help improve skin tone, texture, and hydration for a healthy looking, radiant complexion. [ LIGHTWEIGHT TEXTURE ] This serum for face has a gel texture with a non-greasy feel.",
+    "keyIngredients": [
+      "Three Essential Ceramides",
+      "Hyaluronic Acid",
+      "10% Pure Vitamin C"
+    ],
+    "howToUse": "Apply evenly to cleansed face and neck daily before moisturizer; use SPF during the day with retinol or vitamin C.",
+    "variants": [
+      {
+        "label": "30 ml",
+        "price": 2495,
+        "mrp": null
+      }
+    ]
+  },
+  {
+    "id": "bf-1626",
+    "slug": "cerave-skin-renewing-day-cream-with-sunscreen-broad-spectrum-spf-30-50-g",
+    "category": "skin",
+    "subCategory": "Sun Care",
+    "brand": "CeraVe",
+    "name": "Skin Renewing Day Cream with Sunscreen Broad Spectrum SPF 30 (50 g)",
+    "subtitle": "50 g · Three Essential Ceramides & Encapsulated Retinol",
+    "price": 3105,
+    "mrp": null,
+    "tag": "Bestseller",
+    "rating": 4.8,
+    "reviewCount": 91,
+    "inStock": false,
+    "visualForm": "lotion",
+    "surfaceTone": "#FBF7EA",
+    "accentTone": "#9A6B16",
+    "imageUrl": "https://media.beautiful.in/media/catalog/product/cache/7c9a3bac3226bb16a4e00479967ed6c2/u/n/untitleddesign-2023-04-26t131001.672.png",
+    "description": "Developed with dermatologists, CeraVe Skin Renewing Day Cream with Broad Spectrum SPF 30 Sunscreen 1. 7oz is designed to smooth fine lines and texture. It is formulated with encapsulated retinol and is clinically shown not to irritate the skin. Encapsulated retinol stabilizes and s retinol gradually. CeraVe Skin Renewing Day Cream also contains 3 essential ceramides (1, 3, 6-II) to help restore the protective skin barrier and provides broad spectrum coverage protection against UVA and UVB rays.",
+    "keyIngredients": [
+      "Three Essential Ceramides",
+      "Encapsulated Retinol",
+      "MVE Sustained Release"
+    ],
+    "howToUse": "Apply liberally 15 minutes before sun exposure and reapply every 2 hours or after swimming or sweating.",
+    "variants": [
+      {
+        "label": "50 g",
+        "price": 3105,
+        "mrp": null
+      }
+    ]
+  },
+  {
+    "id": "bf-1627",
+    "slug": "cerave-hydrating-cream-to-foam-cleanser-normal-to-dry-skin-12-fl-oz-355ml",
+    "category": "makeup",
+    "subCategory": "Face",
+    "brand": "CeraVe",
+    "name": "Hydrating Cream-to-Foam Cleanser Normal to Dry Skin 12 FL OZ (355 ml)",
+    "subtitle": "355 ml · Three Essential Ceramides & MVE Sustained Release",
+    "price": 2065,
+    "mrp": null,
+    "tag": "Bestseller",
+    "rating": 4.8,
+    "reviewCount": 98,
+    "inStock": false,
+    "visualForm": "cleanser",
+    "surfaceTone": "#F4F8FB",
+    "accentTone": "#1F5C8B",
+    "imageUrl": "https://media.beautiful.in/media/catalog/product/cache/7c9a3bac3226bb16a4e00479967ed6c2/u/n/untitleddesign_80.png",
+    "description": "CeraVe Hydrating Cream-to-Foam Face Cleanser is a one-step face wash for daily facial cleansing, face and eye makeup removal, and long-lasting hydration. Gently removes dirt, excess oil, and even long-wear foundation and daily SPF sunscreen residue. Cleanser for face dispenses as a rich cream and transforms into a foam as you lather into skin. Non-drying formula thoroughly cleanses without stripping skin of moisture or leaving a tight, dry feeling. Suitable for normal to dry skin.",
+    "keyIngredients": [
+      "Three Essential Ceramides",
+      "MVE Sustained Release"
+    ],
+    "howToUse": "Massage onto wet skin to lift away long-wear makeup, SPF, and daily impurities, then rinse thoroughly.",
+    "variants": [
+      {
+        "label": "355 ml",
+        "price": 2065,
+        "mrp": null
+      }
+    ]
+  },
+  {
+    "id": "bf-1628",
+    "slug": "cerave-salicylic-acid-acne-control-gel-40-ml",
+    "category": "skin",
+    "subCategory": "Serums & Essence",
+    "brand": "CeraVe",
+    "name": "Salicylic Acid Acne Control Gel (40 ml)",
+    "subtitle": "40 ml · Three Essential Ceramides & Niacinamide",
+    "price": 2525,
+    "mrp": null,
+    "tag": "Bestseller",
+    "rating": 4.8,
+    "reviewCount": 105,
+    "inStock": false,
+    "visualForm": "serum",
+    "surfaceTone": "#EEF6F8",
+    "accentTone": "#0F6280",
+    "imageUrl": "https://media.beautiful.in/media/catalog/product/cache/7c9a3bac3226bb16a4e00479967ed6c2/a/1/a1ca1187ef4fc86d159895b6ec70f0c5.jpg",
+    "description": "Developed with Dermatologists, CeraVe Salicylic Acid Acne Control Gel is an acne treatment for your face that provides a lightweight, hydrating treatment to clear acne and help prevent new acne breakouts. It also offers gentle exfoliation with AHA and BHA to help improve the appearance of pores and smooth skin texture, along with calming niacinamide and 3 essential ceramides to help restore skin's natural barrier. MVE technology provides a steady release of all day hydration.",
+    "keyIngredients": [
+      "Three Essential Ceramides",
+      "Niacinamide",
+      "Salicylic Acid",
+      "AHA (Glycolic & Lactic Acid)"
+    ],
+    "howToUse": "Apply a thin layer to cleansed skin in the evening to target blemishes and refine pores.",
+    "variants": [
+      {
+        "label": "40 ml",
+        "price": 2525,
+        "mrp": null
+      }
+    ]
+  },
+  {
+    "id": "bf-1629",
+    "slug": "cerave-baby-moisturizing-cream-226g",
+    "category": "mom-baby",
+    "subCategory": "Baby Lotions",
+    "brand": "CeraVe",
+    "name": "Baby Moisturizing Cream (226 g)",
+    "subtitle": "226 g · Three Essential Ceramides & MVE Sustained Release",
+    "price": 1840,
+    "mrp": null,
+    "tag": "Bestseller",
+    "rating": 4.8,
+    "reviewCount": 112,
+    "inStock": false,
+    "visualForm": "lotion",
+    "surfaceTone": "#EEF6F9",
+    "accentTone": "#2E6A85",
+    "imageUrl": "https://media.beautiful.in/media/catalog/product/cache/7c9a3bac3226bb16a4e00479967ed6c2/4/e/4e409b5673132bd03cf04ca2dd377ea2.jpg",
+    "galleryImages": [
+      "https://media.beautiful.in/media/catalog/product/cache/7c9a3bac3226bb16a4e00479967ed6c2/4/e/4e409b5673132bd03cf04ca2dd377ea2.jpg",
+      "https://media.beautiful.in/media/catalog/product/cache/7c9a3bac3226bb16a4e00479967ed6c2/6/1/61o2aomldvl._ac_sl1500.jpg",
+      "https://media.beautiful.in/media/catalog/product/cache/7c9a3bac3226bb16a4e00479967ed6c2/7/1/713rlmh-djl._ac_sl1500.jpg"
+    ],
+    "description": "Developed with pediatric dermatologists, CeraVe Baby Moisturizing Cream is a rich and non-greasy cream that moisturizes, helps protect, and maintains baby's delicate skin with 3 essential ceramides (1,3 and 6-II) and ingredients like fatty acids & cholesterol pediatric dermatologists recommend. This gentle hydrating moisturizing cream is designed to deliver up to 24 hours of moisture. This baby cream is suitable for baby's developing skin.",
+    "keyIngredients": [
+      "Three Essential Ceramides",
+      "MVE Sustained Release"
+    ],
+    "howToUse": "Smooth onto baby face and body skin after bath or whenever delicate skin needs extra hydration.",
+    "variants": [
+      {
+        "label": "226 g",
+        "price": 1840,
+        "mrp": null
+      }
+    ]
+  },
+  {
+    "id": "bf-1630",
+    "slug": "cerave-creme-hydratante-visage-52-ml",
+    "category": "skin",
+    "subCategory": "Moisturizers",
+    "brand": "CeraVe",
+    "name": "Crème Hydratante Visage Moisturizing Cream (52 ml)",
+    "subtitle": "52 ml · Three Essential Ceramides & Niacinamide",
+    "price": 1391,
+    "mrp": 1500,
+    "tag": "Weekly Deal",
+    "rating": 4.8,
+    "reviewCount": 119,
+    "inStock": true,
+    "visualForm": "jar",
+    "surfaceTone": "#EEF4FA",
+    "accentTone": "#1F5C8B",
+    "imageUrl": "https://media.beautiful.in/media/catalog/product/cache/7c9a3bac3226bb16a4e00479967ed6c2/7/1/71desx8jall._ac_ss1500.jpg",
+    "galleryImages": [
+      "https://media.beautiful.in/media/catalog/product/cache/7c9a3bac3226bb16a4e00479967ed6c2/7/1/71desx8jall._ac_ss1500.jpg",
+      "https://media.beautiful.in/media/catalog/product/cache/7c9a3bac3226bb16a4e00479967ed6c2/7/1/71cq3grgf-l._ac_sl1500.jpg",
+      "https://media.beautiful.in/media/catalog/product/cache/7c9a3bac3226bb16a4e00479967ed6c2/7/1/71mwqykd8wl._ac_sl1500.jpg",
+      "https://media.beautiful.in/media/catalog/product/cache/7c9a3bac3226bb16a4e00479967ed6c2/7/1/71kzymwppxl._ac_sl1500.jpg"
+    ],
+    "description": ". Developed with and recommended by dermatologists (74% of 90 dermatologists surveyed, May 2022) . “I recommend wearing factor 50 every day and a minimum of factor 30” (Dr Ifeoma Ejikeme, Skin Consultant) . Clinically proven hydration & daily UV protection, in a single step. (Instrumental test, 25 subjects) . Non-greasy formula enriched with Vitamin E, Niacinamide and 3 Essential Ceramides to help protect the skin's natural barrier .",
+    "keyIngredients": [
+      "Three Essential Ceramides",
+      "Niacinamide",
+      "MVE Sustained Release"
+    ],
+    "howToUse": "Apply liberally to face and neck (or affected areas) as often as needed to lock in barrier hydration.",
+    "variants": [
+      {
+        "label": "52 ml",
+        "price": 1391,
+        "mrp": 1500
+      }
+    ]
+  },
+  {
+    "id": "bf-1631",
+    "slug": "cerave-healing-ointment-85-g",
+    "category": "mom-baby",
+    "subCategory": "Gentle Care",
+    "brand": "CeraVe",
+    "name": "Healing Ointment (85 g)",
+    "subtitle": "85 g · Three Essential Ceramides & MVE Sustained Release",
+    "price": 1438,
+    "mrp": null,
+    "tag": "Bestseller",
+    "rating": 4.8,
+    "reviewCount": 126,
+    "inStock": false,
+    "visualForm": "jar",
+    "surfaceTone": "#EEF6F9",
+    "accentTone": "#2E6A85",
+    "imageUrl": "https://media.beautiful.in/media/catalog/product/cache/7c9a3bac3226bb16a4e00479967ed6c2/5/1/51zxfnqtg3l._ss1000.jpg",
+    "galleryImages": [
+      "https://media.beautiful.in/media/catalog/product/cache/7c9a3bac3226bb16a4e00479967ed6c2/5/1/51zxfnqtg3l._ss1000.jpg",
+      "https://media.beautiful.in/media/catalog/product/cache/7c9a3bac3226bb16a4e00479967ed6c2/9/1/91_epg2bdol._ss1500.jpg",
+      "https://media.beautiful.in/media/catalog/product/cache/7c9a3bac3226bb16a4e00479967ed6c2/8/1/81by-f3b1sl._sl1500.jpg"
+    ],
+    "description": "Product Developed with dermatologists, CeraVe Healing Ointment provides intense, long-lasting moisturization and helps protect, soothe, and relieve extremely dry chapped and chafed skin. CeraVe Healing Ointment combines a non-greasy feel with skin essential ceramides. Use this balm to help relieve extremely dry or cracked skin, including cuticles, knuckles, elbows, heels, and even lips.",
+    "keyIngredients": [
+      "Three Essential Ceramides",
+      "MVE Sustained Release"
+    ],
+    "howToUse": "Apply generously to dry, chafed, or delicate skin as needed to soothe and seal in moisture.",
+    "variants": [
+      {
+        "label": "85 g",
+        "price": 1438,
+        "mrp": null
+      }
+    ]
+  },
+  {
+    "id": "bf-1632",
+    "slug": "cerave-baby-moisturizing-cream-142-g",
+    "category": "mom-baby",
+    "subCategory": "Baby Lotions",
+    "brand": "CeraVe",
+    "name": "Baby Moisturizing Cream (142 g)",
+    "subtitle": "142 g · Three Essential Ceramides & MVE Sustained Release",
+    "price": 1639,
+    "mrp": null,
+    "tag": "Bestseller",
+    "rating": 4.8,
+    "reviewCount": 133,
+    "inStock": false,
+    "visualForm": "lotion",
+    "surfaceTone": "#EEF6F9",
+    "accentTone": "#2E6A85",
+    "imageUrl": "https://media.beautiful.in/media/catalog/product/cache/7c9a3bac3226bb16a4e00479967ed6c2/5/1/51zvd3zr5cl._sl1000.jpg",
+    "galleryImages": [
+      "https://media.beautiful.in/media/catalog/product/cache/7c9a3bac3226bb16a4e00479967ed6c2/5/1/51zvd3zr5cl._sl1000.jpg",
+      "https://media.beautiful.in/media/catalog/product/cache/7c9a3bac3226bb16a4e00479967ed6c2/6/1/61ytpi8sudl._sl1500.jpg",
+      "https://media.beautiful.in/media/catalog/product/cache/7c9a3bac3226bb16a4e00479967ed6c2/5/1/51jtueqwsyl._sl1500.jpg"
+    ],
+    "description": "Fragrance-free, paraben-free baby cream According to pediatric dermatologists, thin, delicate baby skin 1 should be moisturized with a baby cream that is free of ingredients that may disrupt baby’s skin barrier. Equally as important is that moisturizing baby creams also contain ingredients like ceramides that help maintain your baby’s skin barrier.",
+    "keyIngredients": [
+      "Three Essential Ceramides",
+      "MVE Sustained Release"
+    ],
+    "howToUse": "Smooth onto baby face and body skin after bath or whenever delicate skin needs extra hydration.",
+    "variants": [
+      {
+        "label": "142 g",
+        "price": 1639,
+        "mrp": null
+      }
+    ]
+  },
+  {
+    "id": "bf-1633",
+    "slug": "cerave-eye-cream-for-wrinkles-14-2-g",
+    "category": "skin",
+    "subCategory": "Serums & Essence",
+    "brand": "CeraVe",
+    "name": "Eye Cream for Wrinkles (14.2 g)",
+    "subtitle": "14.2 g · Three Essential Ceramides & Niacinamide",
+    "price": 2065,
+    "mrp": null,
+    "tag": "Bestseller",
+    "rating": 4.8,
+    "reviewCount": 140,
+    "inStock": false,
+    "visualForm": "jar",
+    "surfaceTone": "#EFEFF8",
+    "accentTone": "#4338CA",
+    "imageUrl": "https://media.beautiful.in/media/catalog/product/cache/7c9a3bac3226bb16a4e00479967ed6c2/8/1/81tnefiogyl._sl1500.jpg",
+    "galleryImages": [
+      "https://media.beautiful.in/media/catalog/product/cache/7c9a3bac3226bb16a4e00479967ed6c2/8/1/81tnefiogyl._sl1500.jpg",
+      "https://media.beautiful.in/media/catalog/product/cache/7c9a3bac3226bb16a4e00479967ed6c2/9/1/913f5dascyl._sl1500.jpg",
+      "https://media.beautiful.in/media/catalog/product/cache/7c9a3bac3226bb16a4e00479967ed6c2/8/1/81js_hehoal._sl1500.jpg",
+      "https://media.beautiful.in/media/catalog/product/cache/7c9a3bac3226bb16a4e00479967ed6c2/8/1/81i7gjybb-l._sl1500.jpg"
+    ],
+    "description": "[ EYE CREAM ANTI AGING ] CeraVe Skin Renewing Eye cream deeply hydrates, visibly smooths, firms, and brightens delicate skin around eyes while helping restore the protective skin barrier. [ CAFFEINE EYE CREAM FOR DARK CIRCLES & PUFFINESS ] Formulated with caffeine to help visibly reduce puffiness, peptides to help reduce the appearance of fine lines & crow's feet wrinkles, and niacinamide to help visibly smooth fine lines & brighten skin.",
+    "keyIngredients": [
+      "Three Essential Ceramides",
+      "Niacinamide",
+      "MVE Sustained Release"
+    ],
+    "howToUse": "Dot gently around the eye orbital area and pat softly until absorbed morning and night.",
+    "variants": [
+      {
+        "label": "14.2 g",
+        "price": 2065,
+        "mrp": null
+      }
+    ]
+  },
+  {
+    "id": "bf-1634",
+    "slug": "cerave-acne-foaming-cream-wash-face-and-body-acne-wash-with-benzoyl-peroxide-10-maximum-strength-150ml",
+    "category": "skin",
+    "subCategory": "Cleansers",
+    "brand": "CeraVe",
+    "name": "Acne Foaming Cream Wash Face and Body Acne Wash with Benzoyl Peroxide 10% Maximum Strength (150 ml)",
+    "subtitle": "150 ml · Three Essential Ceramides & Benzoyl Peroxide",
+    "price": 2525,
+    "mrp": null,
+    "tag": "Bestseller",
+    "rating": 4.8,
+    "reviewCount": 147,
+    "inStock": false,
+    "visualForm": "cleanser",
+    "surfaceTone": "#EDF3F7",
+    "accentTone": "#1F5C8B",
+    "imageUrl": "https://media.beautiful.in/media/catalog/product/cache/7c9a3bac3226bb16a4e00479967ed6c2/a/c/acne-foaming-wash-pdp-700x785-v1.jpg",
+    "galleryImages": [
+      "https://media.beautiful.in/media/catalog/product/cache/7c9a3bac3226bb16a4e00479967ed6c2/a/c/acne-foaming-wash-pdp-700x785-v1.jpg",
+      "https://media.beautiful.in/media/catalog/product/cache/7c9a3bac3226bb16a4e00479967ed6c2/c/e/ceraveusacnefoamingcreamwash10ucdesktop700x875v1.jpg",
+      "https://media.beautiful.in/media/catalog/product/cache/7c9a3bac3226bb16a4e00479967ed6c2/8/1/81jlzzyzosl._sl1500.jpg",
+      "https://media.beautiful.in/media/catalog/product/cache/7c9a3bac3226bb16a4e00479967ed6c2/3/6/3606000512238-swatch-desktop-700x875-v1.jpg",
+      "https://media.beautiful.in/media/catalog/product/cache/7c9a3bac3226bb16a4e00479967ed6c2/1/2/12_bpo_10_texture_close_up_sarai_0982_client_select-desktop-700x875-v1.jpg",
+      "https://media.beautiful.in/media/catalog/product/cache/7c9a3bac3226bb16a4e00479967ed6c2/8/1/81iwfetbxul._sl1500.jpg",
+      "https://media.beautiful.in/media/catalog/product/cache/7c9a3bac3226bb16a4e00479967ed6c2/8/1/81pztaup-tl._sl1500.jpg",
+      "https://media.beautiful.in/media/catalog/product/cache/7c9a3bac3226bb16a4e00479967ed6c2/8/1/81ri2sj0pil._sl1500.jpg"
+    ],
+    "description": "10% Benzoyl peroxide acne wash for face and body. A gentle yet effective acne wash is the first step in caring for acne-prone skin. And when choosing an acne cleanser, it’s essential to look for acne-fighting ingredients recommended by dermatologists, such as benzoyl peroxide. A benzoyl peroxide cleanser can be effective for the treatment and management of acne because of this ingredient’s ability to help clear acne pimples, whiteheads, and blackheads from the skin’s surface.",
+    "keyIngredients": [
+      "Three Essential Ceramides",
+      "Benzoyl Peroxide",
+      "MVE Sustained Release"
+    ],
+    "howToUse": "Massage gently onto wet skin in circular motions, avoiding direct eye contact, and rinse clean with lukewarm water.",
+    "variants": [
+      {
+        "label": "150 ml",
+        "price": 2525,
+        "mrp": null
+      }
+    ]
+  },
+  {
+    "id": "bf-1635",
+    "slug": "cerave-hydrating-cream-to-foam-cleanser-removes-makeup-87ml",
+    "category": "makeup",
+    "subCategory": "Face",
+    "brand": "CeraVe",
+    "name": "Hydrating Cream to Foam Cleanser Removes Makeup (87 ml)",
+    "subtitle": "87 ml · Three Essential Ceramides & Hyaluronic Acid",
+    "price": 685,
+    "mrp": null,
+    "tag": "Bestseller",
+    "rating": 4.8,
+    "reviewCount": 154,
+    "inStock": false,
+    "visualForm": "cleanser",
+    "surfaceTone": "#F4F8FB",
+    "accentTone": "#1F5C8B",
+    "imageUrl": "https://media.beautiful.in/media/catalog/product/cache/7c9a3bac3226bb16a4e00479967ed6c2/8/-/8-46_73_74732704-3ce2-4e67-90f6-e7e722dafe07.png",
+    "description": "CeraVe Hydrating Cream-to-Foam Cleanser begins as a cream before transforming to a soft foam when you begin to lather it on the skin with water, and effectively removes dirt and makeup without stripping the skin’s natural moisture or leaving it feeling tight and dry. This gentle, fragrance-free formula features three essential ceramides, amino acids and hyaluronic acid, which work together to help maintain the skin barrier and lock in moisture.",
+    "keyIngredients": [
+      "Three Essential Ceramides",
+      "Hyaluronic Acid",
+      "MVE Sustained Release"
+    ],
+    "howToUse": "Massage onto wet skin to lift away long-wear makeup, SPF, and daily impurities, then rinse thoroughly.",
+    "variants": [
+      {
+        "label": "87 ml",
+        "price": 685,
+        "mrp": null
+      }
+    ]
+  },
+  {
+    "id": "bf-1636",
+    "slug": "cerave-acne-control-face-cleanser-473ml",
+    "category": "skin",
+    "subCategory": "Cleansers",
+    "brand": "CeraVe",
+    "name": "Acne Control Face Cleanser (473 ml)",
+    "subtitle": "473 ml · Three Essential Ceramides & Salicylic Acid",
+    "price": 3019,
+    "mrp": null,
+    "tag": "Bestseller",
+    "rating": 4.8,
+    "reviewCount": 161,
+    "inStock": false,
+    "visualForm": "cleanser",
+    "surfaceTone": "#EDF3F7",
+    "accentTone": "#1F5C8B",
+    "imageUrl": "https://media.beautiful.in/media/catalog/product/cache/7c9a3bac3226bb16a4e00479967ed6c2/u/n/unnamed_ab833ca9-974c-430c-95cb-8d71a5cb94f7.jpg",
+    "galleryImages": [
+      "https://media.beautiful.in/media/catalog/product/cache/7c9a3bac3226bb16a4e00479967ed6c2/u/n/unnamed_ab833ca9-974c-430c-95cb-8d71a5cb94f7.jpg",
+      "https://media.beautiful.in/media/catalog/product/cache/7c9a3bac3226bb16a4e00479967ed6c2/g/u/guest_25fcd724-bf73-4d07-b5de-0426f8a522dd.webp"
+    ],
+    "description": "[ EXFOLIATING FACE WASH ] Salicylic acid (SA) is a beta hydroxy acid (BHA) that helps remove dead skin cells, reduce blackheads & the appearance of pores, and treats & prevents acne. Chemical exfoliants feel less harsh than physical ones like face scrubs . [ EVERYDAY ACNE TREATMENT ] Cleanse skin morning and night, then apply CeraVe Acne Control Gel all over the face for targeted acne treatment. As product can increase skin’s sun sensitivity, we recommend using CeraVe Face Moisturizer with Sunscreen SPF 30 .",
+    "keyIngredients": [
+      "Three Essential Ceramides",
+      "Salicylic Acid",
+      "MVE Sustained Release"
+    ],
+    "howToUse": "Massage gently onto wet skin in circular motions, avoiding direct eye contact, and rinse clean with lukewarm water.",
+    "variants": [
+      {
+        "label": "473 ml",
+        "price": 3019,
+        "mrp": null
+      }
+    ]
+  },
+  {
+    "id": "bf-1637",
+    "slug": "cerave-hydrating-cream-to-foam-cleanser-for-normal-to-dry-skin-562ml",
+    "category": "skin",
+    "subCategory": "Cleansers",
+    "brand": "CeraVe",
+    "name": "Hydrating Cream-to-Foam Cleanser for Normal to Dry Skin (562 ml)",
+    "subtitle": "562 ml · Three Essential Ceramides & MVE Sustained Release",
+    "price": 3100,
+    "mrp": null,
+    "tag": "Bestseller",
+    "rating": 4.8,
+    "reviewCount": 168,
+    "inStock": false,
+    "visualForm": "cleanser",
+    "surfaceTone": "#EDF3F7",
+    "accentTone": "#1F5C8B",
+    "imageUrl": "https://media.beautiful.in/media/catalog/product/cache/7c9a3bac3226bb16a4e00479967ed6c2/6/3/633d337d25a236573a0fe1b4-cerave-hydrating-cream-to-foam-cleanser.jpg",
+    "galleryImages": [
+      "https://media.beautiful.in/media/catalog/product/cache/7c9a3bac3226bb16a4e00479967ed6c2/6/3/633d337d25a236573a0fe1b4-cerave-hydrating-cream-to-foam-cleanser.jpg",
+      "https://media.beautiful.in/media/catalog/product/cache/7c9a3bac3226bb16a4e00479967ed6c2/6/4/649c25a40e88d309c47c37b6-cerave-hydrating-cream-to-foam-cleanser.jpg",
+      "https://media.beautiful.in/media/catalog/product/cache/7c9a3bac3226bb16a4e00479967ed6c2/6/3/635fe119171aa47ad2237986-cerave-hydrating-cream-to-foam-cleanser.jpg"
+    ],
+    "description": "Experience a gentle yet effective cleansing ritual with CeraVe's Cream-to-Foam Makeup Remover and Face Wash. This innovative 2-in-1 formula, available in a generous 562ml size, caters to both makeup removal and daily facial cleansing in a single step. Designed with dermatologists, the Cream-to-Foam formula begins as a rich cream, effortlessly dissolving even stubborn makeup, dirt, and impurities, leaving your skin refreshed and makeup-free.",
+    "keyIngredients": [
+      "Three Essential Ceramides",
+      "MVE Sustained Release"
+    ],
+    "howToUse": "Massage gently onto wet skin in circular motions, avoiding direct eye contact, and rinse clean with lukewarm water.",
+    "variants": [
+      {
+        "label": "562 ml",
+        "price": 3100,
+        "mrp": null
+      }
+    ]
+  },
+  {
+    "id": "bf-1638",
+    "slug": "cerave-acne-control-face-cleanser-355-ml",
+    "category": "skin",
+    "subCategory": "Cleansers",
+    "brand": "CeraVe",
+    "name": "Acne Control Face Cleanser (355 ml)",
+    "subtitle": "355 ml · Three Essential Ceramides & Salicylic Acid",
+    "price": 2703,
+    "mrp": null,
+    "tag": "Bestseller",
+    "rating": 4.8,
+    "reviewCount": 175,
+    "inStock": false,
+    "visualForm": "cleanser",
+    "surfaceTone": "#EDF3F7",
+    "accentTone": "#1F5C8B",
+    "imageUrl": "https://media.beautiful.in/media/catalog/product/cache/7c9a3bac3226bb16a4e00479967ed6c2/i/m/img_1987.jpg",
+    "description": "EXFOLIATING FACE WASH ] Salicylic acid (SA) is a beta hydroxy acid (BHA) that helps remove dead skin cells, reduce blackheads & the appearance of pores, and treats & prevents acne. Chemical exfoliants feel less harsh than physical ones like face scrubs . [ EVERYDAY ACNE TREATMENT ] Cleanse skin morning and night, then apply CeraVe Acne Control Gel all over the face for targeted acne treatment. As product can increase skin’s sun sensitivity, we recommend using CeraVe Face Moisturizer with Sunscreen SPF 30 .",
+    "keyIngredients": [
+      "Three Essential Ceramides",
+      "Salicylic Acid",
+      "MVE Sustained Release"
+    ],
+    "howToUse": "Massage gently onto wet skin in circular motions, avoiding direct eye contact, and rinse clean with lukewarm water.",
+    "variants": [
+      {
+        "label": "355 ml",
+        "price": 2703,
+        "mrp": null
+      }
+    ]
+  },
+  {
+    "id": "bf-1639",
+    "slug": "cerave-moisturizing-lotion-for-dry-to-very-dry-skin-88ml",
+    "category": "skin",
+    "subCategory": "Moisturizers",
+    "brand": "CeraVe",
+    "name": "Moisturizing Lotion for Dry to Very Dry Skin (88 ml)",
+    "subtitle": "88 ml · Three Essential Ceramides & Hyaluronic Acid",
+    "price": 536,
+    "mrp": 579,
+    "tag": "Weekly Deal",
+    "rating": 4.8,
+    "reviewCount": 42,
+    "inStock": true,
+    "visualForm": "lotion",
+    "surfaceTone": "#EEF4FA",
+    "accentTone": "#1F5C8B",
+    "imageUrl": "https://media.beautiful.in/media/catalog/product/cache/7c9a3bac3226bb16a4e00479967ed6c2/c/e/cer0555_1-sep2023_1.jpg",
+    "galleryImages": [
+      "https://media.beautiful.in/media/catalog/product/cache/7c9a3bac3226bb16a4e00479967ed6c2/c/e/cer0555_1-sep2023_1.jpg",
+      "https://media.beautiful.in/media/catalog/product/cache/7c9a3bac3226bb16a4e00479967ed6c2/c/e/cer0555_1-sep2023_5.jpg",
+      "https://media.beautiful.in/media/catalog/product/cache/7c9a3bac3226bb16a4e00479967ed6c2/c/e/cer0555_1-sep2023_6.jpg",
+      "https://media.beautiful.in/media/catalog/product/cache/7c9a3bac3226bb16a4e00479967ed6c2/c/e/cer0555_1-sep2023_7.jpg",
+      "https://media.beautiful.in/media/catalog/product/cache/7c9a3bac3226bb16a4e00479967ed6c2/c/e/cer0555_1-sep2023_3.jpg",
+      "https://media.beautiful.in/media/catalog/product/cache/7c9a3bac3226bb16a4e00479967ed6c2/c/e/cer0555_1-sep2023_4.jpg"
+    ],
+    "description": "Developed with dermatologists, CeraVe Daily Moisturizing Lotion has a unique, lightweight and non-greasy formula and provides 24-hour hydration. It helps restore the protective skin barrier with three essential ceramides. It contains hyaluronic acid that helps retain the skin's natural moisture. This oil-free moisturizer leaves the skin feeling comfortable and is gentle on the skin.",
+    "keyIngredients": [
+      "Three Essential Ceramides",
+      "Hyaluronic Acid",
+      "MVE Sustained Release"
+    ],
+    "howToUse": "Apply liberally to face and neck (or affected areas) as often as needed to lock in barrier hydration.",
+    "variants": [
+      {
+        "label": "88 ml",
+        "price": 536,
+        "mrp": 579
+      }
+    ]
+  },
+  {
+    "id": "bf-1640",
+    "slug": "cerave-hydrating-cleanser-for-normal-to-dry-skin-88ml",
+    "category": "skin",
+    "subCategory": "Cleansers",
+    "brand": "CeraVe",
+    "name": "Hydrating Cleanser for Normal to Dry Skin (88 ml)",
+    "subtitle": "88 ml · Three Essential Ceramides & Hyaluronic Acid",
+    "price": 300,
+    "mrp": 330,
+    "tag": "Weekly Deal",
+    "rating": 4.8,
+    "reviewCount": 49,
+    "inStock": true,
+    "visualForm": "cleanser",
+    "surfaceTone": "#EDF3F7",
+    "accentTone": "#1F5C8B",
+    "imageUrl": "https://media.beautiful.in/media/catalog/product/cache/7c9a3bac3226bb16a4e00479967ed6c2/c/e/cer0554_1-sep2023_1.jpg",
+    "galleryImages": [
+      "https://media.beautiful.in/media/catalog/product/cache/7c9a3bac3226bb16a4e00479967ed6c2/c/e/cer0554_1-sep2023_1.jpg",
+      "https://media.beautiful.in/media/catalog/product/cache/7c9a3bac3226bb16a4e00479967ed6c2/c/e/cer0554_1-sep2023_3.jpg",
+      "https://media.beautiful.in/media/catalog/product/cache/7c9a3bac3226bb16a4e00479967ed6c2/c/e/cer0554_1-sep2023_4.jpg",
+      "https://media.beautiful.in/media/catalog/product/cache/7c9a3bac3226bb16a4e00479967ed6c2/c/e/cer0554_1-sep2023_5.jpg",
+      "https://media.beautiful.in/media/catalog/product/cache/7c9a3bac3226bb16a4e00479967ed6c2/c/e/cer0554_1-sep2023_6.jpg"
+    ],
+    "description": "CeraVe Hydrating Cleanser cleanses, hydrates and helps restore the protective skin barrier with three essential ceramides. It is also formulated with hyaluronic acid to help retain the skin’s natural moisture. This hydrating cleanser cleanses and refreshes the skin without over-stripping it or leaving it feeling tight and dry. The MVE Delivery Technology of the cleanser encapsulates ceramides to ensure delivery within the skin’s barrier and slow release of the moisturizing ingredients over time.",
+    "keyIngredients": [
+      "Three Essential Ceramides",
+      "Hyaluronic Acid",
+      "MVE Sustained Release"
+    ],
+    "howToUse": "Massage gently onto wet skin in circular motions, avoiding direct eye contact, and rinse clean with lukewarm water.",
+    "variants": [
+      {
+        "label": "88 ml",
+        "price": 300,
+        "mrp": 330
+      }
+    ]
+  },
+  {
+    "id": "bf-1641",
+    "slug": "cerave-foaming-daily-gel-cleanser-for-normal-to-oily-skin-88ml",
+    "category": "skin",
+    "subCategory": "Cleansers",
+    "brand": "CeraVe",
+    "name": "Foaming Daily Gel Cleanser for Normal to Oily Skin (88 ml)",
+    "subtitle": "88 ml · Three Essential Ceramides & MVE Sustained Release",
+    "price": 515,
+    "mrp": 559,
+    "tag": "Weekly Deal",
+    "rating": 4.8,
+    "reviewCount": 56,
+    "inStock": true,
+    "visualForm": "cleanser",
+    "surfaceTone": "#EDF3F7",
+    "accentTone": "#1F5C8B",
+    "imageUrl": "https://media.beautiful.in/media/catalog/product/cache/7c9a3bac3226bb16a4e00479967ed6c2/f/o/foaming_cleanser_3oz_88ml-01.jpg",
+    "galleryImages": [
+      "https://media.beautiful.in/media/catalog/product/cache/7c9a3bac3226bb16a4e00479967ed6c2/f/o/foaming_cleanser_3oz_88ml-01.jpg",
+      "https://media.beautiful.in/media/catalog/product/cache/7c9a3bac3226bb16a4e00479967ed6c2/f/o/foaming_cleanser_3oz_88ml-03.jpg",
+      "https://media.beautiful.in/media/catalog/product/cache/7c9a3bac3226bb16a4e00479967ed6c2/f/o/foaming_cleanser_3oz_88ml-04.jpg",
+      "https://media.beautiful.in/media/catalog/product/cache/7c9a3bac3226bb16a4e00479967ed6c2/f/o/foaming_cleanser_3oz_88ml-05.jpg",
+      "https://media.beautiful.in/media/catalog/product/cache/7c9a3bac3226bb16a4e00479967ed6c2/f/o/foaming_cleanser_3oz_88ml-07-01.jpg",
+      "https://media.beautiful.in/media/catalog/product/cache/7c9a3bac3226bb16a4e00479967ed6c2/f/o/foaming_cleanser_3oz_88ml-08.jpg"
+    ],
+    "description": "Developed with dermatologists, CeraVe Foaming Cleanser has a unique formula with three essential ceramides that cleanse and remove oil without disrupting the protective skin barrier. The gentle foaming action of the cleanser refreshes and cleanses the skin, including removing excess oils and makeup, without over-stripping or leaving the skin feeling tight and dry. This gel-based foaming cleanser is an effective yet non-irritating way to cleanse and care for normal to oily skin.",
+    "keyIngredients": [
+      "Three Essential Ceramides",
+      "MVE Sustained Release"
+    ],
+    "howToUse": "Massage gently onto wet skin in circular motions, avoiding direct eye contact, and rinse clean with lukewarm water.",
+    "variants": [
+      {
+        "label": "88 ml",
+        "price": 515,
+        "mrp": 559
+      }
+    ]
+  },
+  {
+    "id": "bf-1642",
+    "slug": "cerave-facial-moisturizing-lotion-normal-to-dry-skin-spf-30-52ml",
+    "category": "skin",
+    "subCategory": "Sun Care",
+    "brand": "CeraVe",
+    "name": "Facial Moisturizing Lotion Normal to Dry Skin SPF 30 (52 ml)",
+    "subtitle": "52 ml · Three Essential Ceramides & MVE Sustained Release",
+    "price": 1215,
+    "mrp": 1350,
+    "tag": "Weekly Deal",
+    "rating": 4.8,
+    "reviewCount": 63,
+    "inStock": true,
+    "visualForm": "lotion",
+    "surfaceTone": "#FBF7EA",
+    "accentTone": "#9A6B16",
+    "imageUrl": "https://media.beautiful.in/media/catalog/product/cache/7c9a3bac3226bb16a4e00479967ed6c2/c/e/cer0549_1-sep2023_1.jpg",
+    "galleryImages": [
+      "https://media.beautiful.in/media/catalog/product/cache/7c9a3bac3226bb16a4e00479967ed6c2/c/e/cer0549_1-sep2023_1.jpg",
+      "https://media.beautiful.in/media/catalog/product/cache/7c9a3bac3226bb16a4e00479967ed6c2/c/e/cer0549_1-sep2023_2.jpg",
+      "https://media.beautiful.in/media/catalog/product/cache/7c9a3bac3226bb16a4e00479967ed6c2/c/e/cer0549_1-sep2023_3.jpg",
+      "https://media.beautiful.in/media/catalog/product/cache/7c9a3bac3226bb16a4e00479967ed6c2/c/e/cer0549_1-sep2023_4.jpg",
+      "https://media.beautiful.in/media/catalog/product/cache/7c9a3bac3226bb16a4e00479967ed6c2/c/e/cer0549_1-sep2023_5.jpg",
+      "https://media.beautiful.in/media/catalog/product/cache/7c9a3bac3226bb16a4e00479967ed6c2/c/e/cer0549_1-sep2023_6.jpg",
+      "https://media.beautiful.in/media/catalog/product/cache/7c9a3bac3226bb16a4e00479967ed6c2/c/e/cer0549_1-sep2023_7.jpg",
+      "https://media.beautiful.in/media/catalog/product/cache/7c9a3bac3226bb16a4e00479967ed6c2/o/l/old-2023-10-22t114948.871.png"
+    ],
+    "description": "Developed with dermatologists, CeraVe AM SPF 30 Moisturizing Facial Lotion with Sunscreen moisturizes throughout the day and helps restore the protective skin barrier. This sunscreen lotion is formulated with broad-spectrum SPF 30 sunscreen for daily UV protection and protects your skin from damaging UVA and UVB rays.",
+    "keyIngredients": [
+      "Three Essential Ceramides",
+      "MVE Sustained Release"
+    ],
+    "howToUse": "Apply liberally 15 minutes before sun exposure and reapply every 2 hours or after swimming or sweating.",
+    "variants": [
+      {
+        "label": "52 ml",
+        "price": 1215,
+        "mrp": 1350
+      }
+    ]
+  },
+  {
+    "id": "bf-1643",
+    "slug": "cerave-gel-creme-hydratant-oil-control-52-ml",
+    "category": "skin",
+    "subCategory": "Moisturizers",
+    "brand": "CeraVe",
+    "name": "Gel Crème Hydratant Oil Control Moisturising (52 ml)",
+    "subtitle": "52 ml · Three Essential Ceramides & MVE Sustained Release",
+    "price": 1080,
+    "mrp": 1200,
+    "tag": "Weekly Deal",
+    "rating": 4.8,
+    "reviewCount": 70,
+    "inStock": true,
+    "visualForm": "jar",
+    "surfaceTone": "#EEF4FA",
+    "accentTone": "#1F5C8B",
+    "imageUrl": "https://media.beautiful.in/media/catalog/product/cache/7c9a3bac3226bb16a4e00479967ed6c2/3/3/3337875904513-14.jpg",
+    "galleryImages": [
+      "https://media.beautiful.in/media/catalog/product/cache/7c9a3bac3226bb16a4e00479967ed6c2/3/3/3337875904513-14.jpg",
+      "https://media.beautiful.in/media/catalog/product/cache/7c9a3bac3226bb16a4e00479967ed6c2/3/3/3337875904513-1.jpg",
+      "https://media.beautiful.in/media/catalog/product/cache/7c9a3bac3226bb16a4e00479967ed6c2/3/3/3337875904513-8.jpg",
+      "https://media.beautiful.in/media/catalog/product/cache/7c9a3bac3226bb16a4e00479967ed6c2/3/3/3337875904513-11.jpg",
+      "https://media.beautiful.in/media/catalog/product/cache/7c9a3bac3226bb16a4e00479967ed6c2/3/3/3337875904513-7.jpg",
+      "https://media.beautiful.in/media/catalog/product/cache/7c9a3bac3226bb16a4e00479967ed6c2/3/3/3337875904513-9.jpg",
+      "https://media.beautiful.in/media/catalog/product/cache/7c9a3bac3226bb16a4e00479967ed6c2/3/3/3337875904513-10.jpg",
+      "https://media.beautiful.in/media/catalog/product/cache/7c9a3bac3226bb16a4e00479967ed6c2/3/3/3337875904513-4.jpg",
+      "https://media.beautiful.in/media/catalog/product/cache/7c9a3bac3226bb16a4e00479967ed6c2/3/3/3337875904513-5.jpg",
+      "https://media.beautiful.in/media/catalog/product/cache/7c9a3bac3226bb16a4e00479967ed6c2/3/3/3337875904513-6.jpg",
+      "https://media.beautiful.in/media/catalog/product/cache/7c9a3bac3226bb16a4e00479967ed6c2/3/3/3337875904513-12.jpg",
+      "https://media.beautiful.in/media/catalog/product/cache/7c9a3bac3226bb16a4e00479967ed6c2/3/3/3337875904513-2.jpg",
+      "https://media.beautiful.in/media/catalog/product/cache/7c9a3bac3226bb16a4e00479967ed6c2/3/3/3337875904513-3.jpg"
+    ],
+    "description": "Your search for the best moisturizer for oily skin ends here! Introducing CeraVe Oil Control Moisturizing Gel Cream – a new-age daily face moisturizer that helps rebalance oily skin. Moisturization is the key aspect in an oily skincare routine and selecting the right formula and ingredients can make a real difference in the health and appearance of your unique skin type.",
+    "keyIngredients": [
+      "Three Essential Ceramides",
+      "MVE Sustained Release"
+    ],
+    "howToUse": "Apply liberally to face and neck (or affected areas) as often as needed to lock in barrier hydration.",
+    "variants": [
+      {
+        "label": "52 ml",
+        "price": 1080,
+        "mrp": 1200
+      }
+    ]
+  },
+  {
+    "id": "bf-1644",
+    "slug": "cerave-psoriasis-cleanser-237-ml",
+    "category": "skin",
+    "subCategory": "Cleansers",
+    "brand": "CeraVe",
+    "name": "Psoriasis Cleanser (237 ml)",
+    "subtitle": "237 ml · Three Essential Ceramides & Salicylic Acid",
+    "price": 2375,
+    "mrp": null,
+    "tag": "Bestseller",
+    "rating": 4.8,
+    "reviewCount": 77,
+    "inStock": true,
+    "visualForm": "cleanser",
+    "surfaceTone": "#EDF3F7",
+    "accentTone": "#1F5C8B",
+    "imageUrl": "https://media.beautiful.in/media/catalog/product/cache/7c9a3bac3226bb16a4e00479967ed6c2/_/3/_3606000538047-main.jpg",
+    "galleryImages": [
+      "https://media.beautiful.in/media/catalog/product/cache/7c9a3bac3226bb16a4e00479967ed6c2/_/3/_3606000538047-main.jpg",
+      "https://media.beautiful.in/media/catalog/product/cache/7c9a3bac3226bb16a4e00479967ed6c2/_/3/_3606000538047-2.jpg",
+      "https://media.beautiful.in/media/catalog/product/cache/7c9a3bac3226bb16a4e00479967ed6c2/_/3/_3606000538047-3.jpg"
+    ],
+    "description": "Psoriasis-prone skin has special needs, and it requires gentle exfoliation along with soothing and moisture-retaining ingredients to help calm your skin. A psoriasis body wash with salicylic acid helps relieve the itching, scaling, redness, flaking and irritation associated with psoriasis and helps prevent the recurrence of these symptoms.",
+    "keyIngredients": [
+      "Three Essential Ceramides",
+      "Salicylic Acid",
+      "MVE Sustained Release"
+    ],
+    "howToUse": "Massage gently onto wet skin in circular motions, avoiding direct eye contact, and rinse clean with lukewarm water.",
+    "variants": [
+      {
+        "label": "237 ml",
+        "price": 2375,
+        "mrp": null
+      }
+    ]
+  },
+  {
+    "id": "bf-1645",
+    "slug": "cerave-sa-smoothing-cleanser-for-dry-rough-bumpy-skin-236-ml",
+    "category": "skin",
+    "subCategory": "Cleansers",
+    "brand": "CeraVe",
+    "name": "SA Smoothing Cleanser For Dry Rough Bumpy Skin (236 ml)",
+    "subtitle": "236 ml · Three Essential Ceramides & Hyaluronic Acid",
+    "price": 1181,
+    "mrp": 1299,
+    "tag": "Weekly Deal",
+    "rating": 4.8,
+    "reviewCount": 84,
+    "inStock": true,
+    "visualForm": "cleanser",
+    "surfaceTone": "#EDF3F7",
+    "accentTone": "#1F5C8B",
+    "imageUrl": "https://media.beautiful.in/media/catalog/product/cache/7c9a3bac3226bb16a4e00479967ed6c2/_/3/_3337875684118-main.jpg",
+    "galleryImages": [
+      "https://media.beautiful.in/media/catalog/product/cache/7c9a3bac3226bb16a4e00479967ed6c2/_/3/_3337875684118-main.jpg",
+      "https://media.beautiful.in/media/catalog/product/cache/7c9a3bac3226bb16a4e00479967ed6c2/_/3/_3337875684118-3.jpg",
+      "https://media.beautiful.in/media/catalog/product/cache/7c9a3bac3226bb16a4e00479967ed6c2/_/3/_3337875684118-2.jpg"
+    ],
+    "description": "CeraVe SA Smoothing Cleanser for the face and body. This cleanser helps to alleviate rough and bumpy skin texture, leaving skin feeling smoother. The Salicyclic Acid in the formula gently exfoliates the skin, without compromising the skin’s natural barrier. Developed with dermatologists, this daily foaming cleanser helps protect the skin’s natural barrier with three essential ceramides and hydrates the skin with Hyaluronic Acid. Suitable for rough and bumpy skin. Also suitable for skin prone to Keratosis Piliaris.",
+    "keyIngredients": [
+      "Three Essential Ceramides",
+      "Hyaluronic Acid",
+      "Salicylic Acid"
+    ],
+    "howToUse": "Massage gently onto wet skin in circular motions, avoiding direct eye contact, and rinse clean with lukewarm water.",
+    "variants": [
+      {
+        "label": "236 ml",
+        "price": 1181,
+        "mrp": 1299
+      }
+    ]
+  },
+  {
+    "id": "bf-1646",
+    "slug": "cerave-hydrating-facial-cleanser-normal-to-dry-skin-12-fl-oz-355-ml",
+    "category": "skin",
+    "subCategory": "Cleansers",
+    "brand": "CeraVe",
+    "name": "Hydrating Facial Cleanser Normal to Dry Skin 12 FL OZ (355 ml)",
+    "subtitle": "355 ml · Three Essential Ceramides & Hyaluronic Acid",
+    "price": 1965,
+    "mrp": null,
+    "tag": "Bestseller",
+    "rating": 4.8,
+    "reviewCount": 91,
+    "inStock": true,
+    "visualForm": "cleanser",
+    "surfaceTone": "#EDF3F7",
+    "accentTone": "#1F5C8B",
+    "imageUrl": "https://media.beautiful.in/media/catalog/product/cache/7c9a3bac3226bb16a4e00479967ed6c2/_/3/_3606000537699-main.jpg",
+    "galleryImages": [
+      "https://media.beautiful.in/media/catalog/product/cache/7c9a3bac3226bb16a4e00479967ed6c2/_/3/_3606000537699-main.jpg",
+      "https://media.beautiful.in/media/catalog/product/cache/7c9a3bac3226bb16a4e00479967ed6c2/_/3/_3606000537699-2.jpg",
+      "https://media.beautiful.in/media/catalog/product/cache/7c9a3bac3226bb16a4e00479967ed6c2/_/3/_3606000537699-3.jpg",
+      "https://media.beautiful.in/media/catalog/product/cache/7c9a3bac3226bb16a4e00479967ed6c2/_/3/_3606000537699-5.jpg",
+      "https://media.beautiful.in/media/catalog/product/cache/7c9a3bac3226bb16a4e00479967ed6c2/_/3/_3606000537699-4.jpg"
+    ],
+    "description": "CeraVe Hydrating Facial Cleanser is a gentle face wash that cleanses without compromising your skin's natural defenses. Ceramides and hyaluronic acid, are key ingredients in the formula, which work to replenish your skin's barrier and lock in essential moisture. The result? A clean, comfortable feeling that lasts.",
+    "keyIngredients": [
+      "Three Essential Ceramides",
+      "Hyaluronic Acid",
+      "MVE Sustained Release"
+    ],
+    "howToUse": "Massage gently onto wet skin in circular motions, avoiding direct eye contact, and rinse clean with lukewarm water.",
+    "variants": [
+      {
+        "label": "355 ml",
+        "price": 1965,
+        "mrp": null
+      }
+    ]
+  },
+  {
+    "id": "bf-1647",
+    "slug": "cerave-eye-repair-cream-14-ml",
+    "category": "skin",
+    "subCategory": "Serums & Essence",
+    "brand": "CeraVe",
+    "name": "Eye Repair Cream (14 ml)",
+    "subtitle": "14 ml · Three Essential Ceramides & Hyaluronic Acid",
+    "price": 1695,
+    "mrp": null,
+    "tag": "Bestseller",
+    "rating": 4.8,
+    "reviewCount": 98,
+    "inStock": false,
+    "visualForm": "jar",
+    "surfaceTone": "#EFEFF8",
+    "accentTone": "#4338CA",
+    "imageUrl": "https://media.beautiful.in/media/catalog/product/cache/7c9a3bac3226bb16a4e00479967ed6c2/_/3/_3337875597272-main.jpg",
+    "description": "The delicate skin around your eyes can be prone to puffiness, dark circles, and other visible signs of fatigue. Adding a moisturizing eye cream to your daily skincare routine can help hydrate, brighten, and smooth your under-eye area. When selecting a moisturizing eye cream for puffy, tired-looking eyes and dark circles, look for products formulated with beneficial ingredients–like ceramides , hyaluronic acid , and niacinamide –to lock in moisture and help maintain your skin’s protective barrier.",
+    "keyIngredients": [
+      "Three Essential Ceramides",
+      "Hyaluronic Acid",
+      "Niacinamide"
+    ],
+    "howToUse": "Dot gently around the eye orbital area and pat softly until absorbed morning and night.",
+    "variants": [
+      {
+        "label": "14 ml",
+        "price": 1695,
+        "mrp": null
+      }
+    ]
+  },
+  {
+    "id": "bf-1648",
+    "slug": "cerave-daily-moisturizing-lotion-normal-to-dry-skin-12-fl-oz-355-ml",
+    "category": "skin",
+    "subCategory": "Moisturizers",
+    "brand": "CeraVe",
+    "name": "Daily Moisturizing Lotion Normal to Dry Skin 12 FL OZ (355 ml)",
+    "subtitle": "355 ml · Three Essential Ceramides & MVE Sustained Release",
+    "price": 1895,
+    "mrp": null,
+    "tag": "Bestseller",
+    "rating": 4.8,
+    "reviewCount": 105,
+    "inStock": false,
+    "visualForm": "lotion",
+    "surfaceTone": "#EEF4FA",
+    "accentTone": "#1F5C8B",
+    "imageUrl": "https://media.beautiful.in/media/catalog/product/cache/7c9a3bac3226bb16a4e00479967ed6c2/_/3/_3606000537743-main.jpg",
+    "galleryImages": [
+      "https://media.beautiful.in/media/catalog/product/cache/7c9a3bac3226bb16a4e00479967ed6c2/_/3/_3606000537743-main.jpg",
+      "https://media.beautiful.in/media/catalog/product/cache/7c9a3bac3226bb16a4e00479967ed6c2/_/3/_3606000537743-2.jpg",
+      "https://media.beautiful.in/media/catalog/product/cache/7c9a3bac3226bb16a4e00479967ed6c2/_/3/_3606000537743-5.jpg",
+      "https://media.beautiful.in/media/catalog/product/cache/7c9a3bac3226bb16a4e00479967ed6c2/_/3/_3606000537743-3.jpg",
+      "https://media.beautiful.in/media/catalog/product/cache/7c9a3bac3226bb16a4e00479967ed6c2/_/3/_3606000537743-4.jpg"
+    ],
+    "description": "For normal to dry skin. Provides patented controlled release of ingredients to help repair & restore your skin's natural protective barrier.",
+    "keyIngredients": [
+      "Three Essential Ceramides",
+      "MVE Sustained Release"
+    ],
+    "howToUse": "Apply liberally to face and neck (or affected areas) as often as needed to lock in barrier hydration.",
+    "variants": [
+      {
+        "label": "355 ml",
+        "price": 1895,
+        "mrp": null
+      }
+    ]
+  },
+  {
+    "id": "bf-1649",
+    "slug": "cerave-moisturizing-cream-for-normal-to-dry-skin-453-g-453g",
+    "category": "skin",
+    "subCategory": "Moisturizers",
+    "brand": "CeraVe",
+    "name": "Moisturizing Cream for Normal to Dry Skin (453 g)",
+    "subtitle": "453 g · Three Essential Ceramides & Hyaluronic Acid",
+    "price": 3078,
+    "mrp": 3080,
+    "tag": "Weekly Deal",
+    "rating": 4.8,
+    "reviewCount": 112,
+    "inStock": true,
+    "visualForm": "jar",
+    "surfaceTone": "#EEF4FA",
+    "accentTone": "#1F5C8B",
+    "imageUrl": "https://media.beautiful.in/media/catalog/product/cache/7c9a3bac3226bb16a4e00479967ed6c2/_/3/_3606000537668-main.jpg",
+    "galleryImages": [
+      "https://media.beautiful.in/media/catalog/product/cache/7c9a3bac3226bb16a4e00479967ed6c2/_/3/_3606000537668-main.jpg",
+      "https://media.beautiful.in/media/catalog/product/cache/7c9a3bac3226bb16a4e00479967ed6c2/_/3/_3606000537668-2.jpg",
+      "https://media.beautiful.in/media/catalog/product/cache/7c9a3bac3226bb16a4e00479967ed6c2/_/3/_3606000537668-6.jpg",
+      "https://media.beautiful.in/media/catalog/product/cache/7c9a3bac3226bb16a4e00479967ed6c2/_/3/_3606000537668-5.jpg",
+      "https://media.beautiful.in/media/catalog/product/cache/7c9a3bac3226bb16a4e00479967ed6c2/_/3/_3606000537668-4.jpg",
+      "https://media.beautiful.in/media/catalog/product/cache/7c9a3bac3226bb16a4e00479967ed6c2/_/3/_3606000537668-3.jpg"
+    ],
+    "description": "A compromised skin barrier can lead to skin that looks dry , scaly , rough, or flaky . It might also feel irritated, itchy , or uncomfortable. This is because, when your skin barrier is disrupted, it may be unable to keep essential moisture in (and harmful irritants out). Including a barrier-restoring cream with ingredients like hyaluronic acid and ceramides in your daily skincare routine can help restore the look and feel of smooth, supple, and healthy-looking skin.",
+    "keyIngredients": [
+      "Three Essential Ceramides",
+      "Hyaluronic Acid",
+      "MVE Sustained Release"
+    ],
+    "howToUse": "Apply liberally to face and neck (or affected areas) as often as needed to lock in barrier hydration.",
+    "variants": [
+      {
+        "label": "453 g",
+        "price": 3078,
+        "mrp": 3080
+      }
+    ]
+  },
+  {
+    "id": "bf-1650",
+    "slug": "cerave-renewing-sa-cleanser-normal-skin-16-fl-oz-473-ml",
+    "category": "skin",
+    "subCategory": "Cleansers",
+    "brand": "CeraVe",
+    "name": "Renewing SA Cleanser Normal Skin 16 FL OZ (473 ml)",
+    "subtitle": "473 ml · Three Essential Ceramides & Salicylic Acid",
+    "price": 2495,
+    "mrp": null,
+    "tag": "Bestseller",
+    "rating": 4.8,
+    "reviewCount": 119,
+    "inStock": false,
+    "visualForm": "cleanser",
+    "surfaceTone": "#EDF3F7",
+    "accentTone": "#1F5C8B",
+    "imageUrl": "https://media.beautiful.in/media/catalog/product/cache/7c9a3bac3226bb16a4e00479967ed6c2/_/3/_3606000560994-main.jpg",
+    "galleryImages": [
+      "https://media.beautiful.in/media/catalog/product/cache/7c9a3bac3226bb16a4e00479967ed6c2/_/3/_3606000560994-main.jpg",
+      "https://media.beautiful.in/media/catalog/product/cache/7c9a3bac3226bb16a4e00479967ed6c2/_/3/_3606000560994-3.png",
+      "https://media.beautiful.in/media/catalog/product/cache/7c9a3bac3226bb16a4e00479967ed6c2/_/3/_3606000560994-4.png"
+    ],
+    "description": "A gentle salicylic acid cleanser can help exfoliate and smooth your skin while also effectively removing oil and dirt, sweeping away dead cells, and softening rough skin–without leaving skin feeling dry. Cleansing with CeraVe Renewing SA Cleanser, a salicylic acid cleanser enhanced with barrier-restoring ingredients like ceramides , can help keep moisture in while keeping irritants out. CeraVe Renewing SA Cleanser provides gentle, non-irritating exfoliation without harsh microbeads that can scratch your skin.",
+    "keyIngredients": [
+      "Three Essential Ceramides",
+      "Salicylic Acid",
+      "MVE Sustained Release"
+    ],
+    "howToUse": "Massage gently onto wet skin in circular motions, avoiding direct eye contact, and rinse clean with lukewarm water.",
+    "variants": [
+      {
+        "label": "473 ml",
+        "price": 2495,
+        "mrp": null
+      }
+    ]
+  },
+  {
+    "id": "bf-1651",
+    "slug": "cerave-hydrating-foaming-oil-cleanser-236-ml",
+    "category": "skin",
+    "subCategory": "Cleansers",
+    "brand": "CeraVe",
+    "name": "Hydrating Foaming Oil Cleanser (236 ml)",
+    "subtitle": "236 ml · Three Essential Ceramides & Squalane & Replenishing Lipids",
+    "price": 1650,
+    "mrp": null,
+    "tag": "Bestseller",
+    "rating": 4.8,
+    "reviewCount": 126,
+    "inStock": false,
+    "visualForm": "cleanser",
+    "surfaceTone": "#EDF3F7",
+    "accentTone": "#1F5C8B",
+    "imageUrl": "https://media.beautiful.in/media/catalog/product/cache/7c9a3bac3226bb16a4e00479967ed6c2/_/3/_3337875773430-main.jpg",
+    "galleryImages": [
+      "https://media.beautiful.in/media/catalog/product/cache/7c9a3bac3226bb16a4e00479967ed6c2/_/3/_3337875773430-main.jpg",
+      "https://media.beautiful.in/media/catalog/product/cache/7c9a3bac3226bb16a4e00479967ed6c2/_/3/_3337875773430-2.jpg",
+      "https://media.beautiful.in/media/catalog/product/cache/7c9a3bac3226bb16a4e00479967ed6c2/_/3/_3337875773430-6.jpg",
+      "https://media.beautiful.in/media/catalog/product/cache/7c9a3bac3226bb16a4e00479967ed6c2/_/3/_3337875773430-5.jpg",
+      "https://media.beautiful.in/media/catalog/product/cache/7c9a3bac3226bb16a4e00479967ed6c2/_/3/_3337875773430-4.jpg",
+      "https://media.beautiful.in/media/catalog/product/cache/7c9a3bac3226bb16a4e00479967ed6c2/_/3/_3337875773430-3.jpg"
+    ],
+    "description": "Traditional oil cleansers use oils and other nourishing ingredients to help hydrate and thoroughly remove impurities, dirt, and excess oil that can build up on your skin. We recommend choosing a formula that combines oil-based ingredients and surfactants, like our Hydrating Foaming Oil Cleanser, which cleanses without disrupting the skin barrier or stripping the skin of essential moisture. Developed with dermatologists , CeraVe Hydrating Foaming Oil Cleanser transforms from an oil into a soft lathering foam.",
+    "keyIngredients": [
+      "Three Essential Ceramides",
+      "Squalane & Replenishing Lipids",
+      "MVE Sustained Release"
+    ],
+    "howToUse": "Massage gently onto wet skin in circular motions, avoiding direct eye contact, and rinse clean with lukewarm water.",
+    "variants": [
+      {
+        "label": "236 ml",
+        "price": 1650,
+        "mrp": null
+      }
+    ]
+  },
+  {
+    "id": "bf-1652",
+    "slug": "cerave-itch-relief-moisturizing-lotion-237-ml",
+    "category": "bath-body",
+    "subCategory": "Body Lotions",
+    "brand": "CeraVe",
+    "name": "Itch Relief Moisturizing Lotion (237 ml)",
+    "subtitle": "237 ml · Three Essential Ceramides & MVE Sustained Release",
+    "price": 2220,
+    "mrp": null,
+    "tag": "Bestseller",
+    "rating": 4.8,
+    "reviewCount": 133,
+    "inStock": false,
+    "visualForm": "lotion",
+    "surfaceTone": "#EDF4F8",
+    "accentTone": "#1F5C8B",
+    "imageUrl": "https://media.beautiful.in/media/catalog/product/cache/7c9a3bac3226bb16a4e00479967ed6c2/_/3/_3606000537637-main.jpg",
+    "galleryImages": [
+      "https://media.beautiful.in/media/catalog/product/cache/7c9a3bac3226bb16a4e00479967ed6c2/_/3/_3606000537637-main.jpg",
+      "https://media.beautiful.in/media/catalog/product/cache/7c9a3bac3226bb16a4e00479967ed6c2/_/3/_3606000537637-3.jpg",
+      "https://media.beautiful.in/media/catalog/product/cache/7c9a3bac3226bb16a4e00479967ed6c2/_/3/_3606000537637-2.jpg",
+      "https://media.beautiful.in/media/catalog/product/cache/7c9a3bac3226bb16a4e00479967ed6c2/_/3/_3606000537637-4.jpg",
+      "https://media.beautiful.in/media/catalog/product/cache/7c9a3bac3226bb16a4e00479967ed6c2/_/3/_3606000537637-7.jpg",
+      "https://media.beautiful.in/media/catalog/product/cache/7c9a3bac3226bb16a4e00479967ed6c2/_/3/_3606000537637-6.jpg",
+      "https://media.beautiful.in/media/catalog/product/cache/7c9a3bac3226bb16a4e00479967ed6c2/_/3/_3606000537637-5.jpg"
+    ],
+    "description": "Itch associated with dry skin, minor skin irritations, insect bites and sunburn can all benefit from a fast-acting, long-lasting anti-itch lotion. In addition, an itch relief lotion with ceramides that help restore the skin’s natural barrier and helps maintain moisture to can improve your skin's overall comfort.",
+    "keyIngredients": [
+      "Three Essential Ceramides",
+      "MVE Sustained Release"
+    ],
+    "howToUse": "Apply liberally to dry, rough, or hands and body skin as needed for lasting barrier comfort.",
+    "variants": [
+      {
+        "label": "237 ml",
+        "price": 2220,
+        "mrp": null
+      }
+    ]
+  },
+  {
+    "id": "bf-1653",
+    "slug": "cerave-pm-facial-night-moisturizing-lotion-89-ml",
+    "category": "skin",
+    "subCategory": "Moisturizers",
+    "brand": "CeraVe",
+    "name": "PM Facial Night Moisturizing Lotion (89 ml)",
+    "subtitle": "89 ml · Three Essential Ceramides & MVE Sustained Release",
+    "price": 1865,
+    "mrp": null,
+    "tag": "Bestseller",
+    "rating": 4.8,
+    "reviewCount": 140,
+    "inStock": false,
+    "visualForm": "lotion",
+    "surfaceTone": "#EEF4FA",
+    "accentTone": "#1F5C8B",
+    "imageUrl": "https://media.beautiful.in/media/catalog/product/cache/7c9a3bac3226bb16a4e00479967ed6c2/_/3/_3606000537453-main.jpg",
+    "galleryImages": [
+      "https://media.beautiful.in/media/catalog/product/cache/7c9a3bac3226bb16a4e00479967ed6c2/_/3/_3606000537453-main.jpg",
+      "https://media.beautiful.in/media/catalog/product/cache/7c9a3bac3226bb16a4e00479967ed6c2/_/3/_3606000537453-2.jpg",
+      "https://media.beautiful.in/media/catalog/product/cache/7c9a3bac3226bb16a4e00479967ed6c2/_/3/_3606000537453-4.jpg",
+      "https://media.beautiful.in/media/catalog/product/cache/7c9a3bac3226bb16a4e00479967ed6c2/_/3/_3606000537453-3.jpg",
+      "https://media.beautiful.in/media/catalog/product/cache/7c9a3bac3226bb16a4e00479967ed6c2/_/3/_3606000537453-6.jpg",
+      "https://media.beautiful.in/media/catalog/product/cache/7c9a3bac3226bb16a4e00479967ed6c2/_/3/_3606000537453-5.jpg",
+      "https://media.beautiful.in/media/catalog/product/cache/7c9a3bac3226bb16a4e00479967ed6c2/_/3/_3606000537453-7.jpg"
+    ],
+    "description": "No matter what your skin type is—even if it's oily—your skin needs moisture around the clock. But it may need other things too—like soothing ingredients, softer texture, and help restoring its natural moisture barrier. Incorporating a rich, yet lightweight night cream—like CeraVe PM Facial Moisturizing Lotion—into your nighttime skincare routine can provide all those benefits and more.",
+    "keyIngredients": [
+      "Three Essential Ceramides",
+      "MVE Sustained Release"
+    ],
+    "howToUse": "Apply liberally to face and neck (or affected areas) as often as needed to lock in barrier hydration.",
+    "variants": [
+      {
+        "label": "89 ml",
+        "price": 1865,
+        "mrp": null
+      }
+    ]
+  },
+  {
+    "id": "bf-1654",
+    "slug": "cerave-am-facial-moisturizing-lotion-with-sunscreen-89-ml",
+    "category": "skin",
+    "subCategory": "Sun Care",
+    "brand": "CeraVe",
+    "name": "AM Facial Moisturizing Lotion With Sunscreen (89 ml)",
+    "subtitle": "89 ml · Three Essential Ceramides & MVE Sustained Release",
+    "price": 1895,
+    "mrp": null,
+    "tag": "Bestseller",
+    "rating": 4.8,
+    "reviewCount": 147,
+    "inStock": true,
+    "visualForm": "lotion",
+    "surfaceTone": "#FBF7EA",
+    "accentTone": "#9A6B16",
+    "imageUrl": "https://media.beautiful.in/media/catalog/product/cache/7c9a3bac3226bb16a4e00479967ed6c2/_/3/_3606000537460-main.jpg",
+    "galleryImages": [
+      "https://media.beautiful.in/media/catalog/product/cache/7c9a3bac3226bb16a4e00479967ed6c2/_/3/_3606000537460-main.jpg",
+      "https://media.beautiful.in/media/catalog/product/cache/7c9a3bac3226bb16a4e00479967ed6c2/_/3/_3606000537460-15.jpg",
+      "https://media.beautiful.in/media/catalog/product/cache/7c9a3bac3226bb16a4e00479967ed6c2/_/3/_3606000537460-16.jpg",
+      "https://media.beautiful.in/media/catalog/product/cache/7c9a3bac3226bb16a4e00479967ed6c2/_/3/_3606000537460-3.jpg",
+      "https://media.beautiful.in/media/catalog/product/cache/7c9a3bac3226bb16a4e00479967ed6c2/_/3/_3606000537460-8.jpg",
+      "https://media.beautiful.in/media/catalog/product/cache/7c9a3bac3226bb16a4e00479967ed6c2/_/3/_3606000537460-4.jpg",
+      "https://media.beautiful.in/media/catalog/product/cache/7c9a3bac3226bb16a4e00479967ed6c2/_/3/_3606000537460-6.jpg",
+      "https://media.beautiful.in/media/catalog/product/cache/7c9a3bac3226bb16a4e00479967ed6c2/_/3/_3606000537460-14.jpg",
+      "https://media.beautiful.in/media/catalog/product/cache/7c9a3bac3226bb16a4e00479967ed6c2/_/3/_3606000537460-13.jpg",
+      "https://media.beautiful.in/media/catalog/product/cache/7c9a3bac3226bb16a4e00479967ed6c2/_/3/_3606000537460-5.jpg",
+      "https://media.beautiful.in/media/catalog/product/cache/7c9a3bac3226bb16a4e00479967ed6c2/_/3/_3606000537460-12.jpg",
+      "https://media.beautiful.in/media/catalog/product/cache/7c9a3bac3226bb16a4e00479967ed6c2/_/3/_3606000537460-11.jpg",
+      "https://media.beautiful.in/media/catalog/product/cache/7c9a3bac3226bb16a4e00479967ed6c2/_/3/_3606000537460-10.jpg",
+      "https://media.beautiful.in/media/catalog/product/cache/7c9a3bac3226bb16a4e00479967ed6c2/_/3/_3606000537460-7.jpg",
+      "https://media.beautiful.in/media/catalog/product/cache/7c9a3bac3226bb16a4e00479967ed6c2/_/3/_3606000537460-2.jpg"
+    ],
+    "description": "Moisturizer and sunscreen are two essential steps in any skincare routine for healthy-looking skin. To help keep things simple, you can use a facial moisturizer that includes broad-spectrum SPF 30 sunscreen, like our AM Facial Moisturizing Lotion. Facial moisturizers with sunscreen allow you to hydrate your skin and help protect it from the sun’s rays in one convenient step. However, sunscreens must be reapplied at least every two hours for sunscreen protection.",
+    "keyIngredients": [
+      "Three Essential Ceramides",
+      "MVE Sustained Release"
+    ],
+    "howToUse": "Apply liberally 15 minutes before sun exposure and reapply every 2 hours or after swimming or sweating.",
+    "variants": [
+      {
+        "label": "89 ml",
+        "price": 1895,
+        "mrp": null
+      }
+    ]
+  },
+  {
+    "id": "bf-1655",
+    "slug": "cerave-skin-renewing-night-cream-48-g",
+    "category": "skin",
+    "subCategory": "Moisturizers",
+    "brand": "CeraVe",
+    "name": "Skin Renewing Night Cream (48 g)",
+    "subtitle": "48 g · Three Essential Ceramides & MVE Sustained Release",
+    "price": 2015,
+    "mrp": null,
+    "tag": "Bestseller",
+    "rating": 4.8,
+    "reviewCount": 154,
+    "inStock": false,
+    "visualForm": "jar",
+    "surfaceTone": "#EEF4FA",
+    "accentTone": "#1F5C8B",
+    "imageUrl": "https://media.beautiful.in/media/catalog/product/cache/7c9a3bac3226bb16a4e00479967ed6c2/_/3/_3606000537606-main.jpg",
+    "galleryImages": [
+      "https://media.beautiful.in/media/catalog/product/cache/7c9a3bac3226bb16a4e00479967ed6c2/_/3/_3606000537606-main.jpg",
+      "https://media.beautiful.in/media/catalog/product/cache/7c9a3bac3226bb16a4e00479967ed6c2/_/3/_3606000537606-9.jpg",
+      "https://media.beautiful.in/media/catalog/product/cache/7c9a3bac3226bb16a4e00479967ed6c2/_/3/_3606000537606-8.jpg",
+      "https://media.beautiful.in/media/catalog/product/cache/7c9a3bac3226bb16a4e00479967ed6c2/_/3/_3606000537606-7.jpg",
+      "https://media.beautiful.in/media/catalog/product/cache/7c9a3bac3226bb16a4e00479967ed6c2/_/3/_3606000537606-6.jpg",
+      "https://media.beautiful.in/media/catalog/product/cache/7c9a3bac3226bb16a4e00479967ed6c2/_/3/_3606000537606-5.jpg",
+      "https://media.beautiful.in/media/catalog/product/cache/7c9a3bac3226bb16a4e00479967ed6c2/_/3/_3606000537606-4.jpg",
+      "https://media.beautiful.in/media/catalog/product/cache/7c9a3bac3226bb16a4e00479967ed6c2/_/3/_3606000537606-3.jpg",
+      "https://media.beautiful.in/media/catalog/product/cache/7c9a3bac3226bb16a4e00479967ed6c2/_/3/_3606000537606-2.jpg"
+    ],
+    "description": "The formulation of skin-identical ceramides with MultiVesicular Emulsion Technology (MVE) was the birth of CeraVe. We have the only line of skincare products with a unique blend of three essential ceramides, plus patented MVE technology that gradually releases our ceramide-enriched formula over an extended period of time. MVE is like a sphere with a series of layers that slowly dissolves, releasing the ingredients into your skin.",
+    "keyIngredients": [
+      "Three Essential Ceramides",
+      "MVE Sustained Release"
+    ],
+    "howToUse": "Apply liberally to face and neck (or affected areas) as often as needed to lock in barrier hydration.",
+    "variants": [
+      {
+        "label": "48 g",
+        "price": 2015,
+        "mrp": null
+      }
+    ]
+  },
+  {
+    "id": "bf-1656",
+    "slug": "cerave-hydrating-hyaluronic-acid-serum-30-ml",
+    "category": "skin",
+    "subCategory": "Serums & Essence",
+    "brand": "CeraVe",
+    "name": "Hydrating Hyaluronic Acid Serum (30 ml)",
+    "subtitle": "30 ml · Three Essential Ceramides & Hyaluronic Acid",
+    "price": 1625,
+    "mrp": null,
+    "tag": "Bestseller",
+    "rating": 4.8,
+    "reviewCount": 161,
+    "inStock": false,
+    "visualForm": "serum",
+    "surfaceTone": "#EFEFF8",
+    "accentTone": "#4338CA",
+    "imageUrl": "https://media.beautiful.in/media/catalog/product/cache/7c9a3bac3226bb16a4e00479967ed6c2/_/3/_3606000527997-main.jpg",
+    "galleryImages": [
+      "https://media.beautiful.in/media/catalog/product/cache/7c9a3bac3226bb16a4e00479967ed6c2/_/3/_3606000527997-main.jpg",
+      "https://media.beautiful.in/media/catalog/product/cache/7c9a3bac3226bb16a4e00479967ed6c2/_/3/_3606000527997-4.jpg",
+      "https://media.beautiful.in/media/catalog/product/cache/7c9a3bac3226bb16a4e00479967ed6c2/_/3/_3606000527997-3.jpg",
+      "https://media.beautiful.in/media/catalog/product/cache/7c9a3bac3226bb16a4e00479967ed6c2/_/3/_3606000527997-2.jpg"
+    ],
+    "description": "Hyaluronic acid is a powerful hydrating ingredient found naturally in your skin. However, as you age, it becomes depleted, which is why you may need to replenish it in order to help prevent dry skin. CeraVe Hydrating Hyaluronic Acid Serum helps bind moisture to your skin’s surface, smoothing it and providing up to 24 hours of hydration. With vitamin B 5 and three essential ceramides that work together to lock in skins moisture and help restore your skin’s protective barrier.",
+    "keyIngredients": [
+      "Three Essential Ceramides",
+      "Hyaluronic Acid",
+      "MVE Sustained Release"
+    ],
+    "howToUse": "Apply evenly to cleansed face and neck daily before moisturizer; use SPF during the day with retinol or vitamin C.",
+    "variants": [
+      {
+        "label": "30 ml",
+        "price": 1625,
+        "mrp": null
+      }
+    ]
+  },
+  {
+    "id": "bf-1657",
+    "slug": "cerave-skin-renewing-retinol-serum-30-ml",
+    "category": "skin",
+    "subCategory": "Serums & Essence",
+    "brand": "CeraVe",
+    "name": "Skin Renewing Retinol Serum (30 ml)",
+    "subtitle": "30 ml · Three Essential Ceramides & Encapsulated Retinol",
+    "price": 2994,
+    "mrp": null,
+    "tag": "Bestseller",
+    "rating": 4.8,
+    "reviewCount": 168,
+    "inStock": false,
+    "visualForm": "serum",
+    "surfaceTone": "#EFEFF8",
+    "accentTone": "#4338CA",
+    "imageUrl": "https://media.beautiful.in/media/catalog/product/cache/7c9a3bac3226bb16a4e00479967ed6c2/_/3/_3606000537316-main.jpg",
+    "galleryImages": [
+      "https://media.beautiful.in/media/catalog/product/cache/7c9a3bac3226bb16a4e00479967ed6c2/_/3/_3606000537316-main.jpg",
+      "https://media.beautiful.in/media/catalog/product/cache/7c9a3bac3226bb16a4e00479967ed6c2/_/3/_3606000537316-2.jpg",
+      "https://media.beautiful.in/media/catalog/product/cache/7c9a3bac3226bb16a4e00479967ed6c2/_/3/_3606000537316-6.jpg",
+      "https://media.beautiful.in/media/catalog/product/cache/7c9a3bac3226bb16a4e00479967ed6c2/_/3/_3606000537316-3.jpg",
+      "https://media.beautiful.in/media/catalog/product/cache/7c9a3bac3226bb16a4e00479967ed6c2/_/3/_3606000537316-4.jpg",
+      "https://media.beautiful.in/media/catalog/product/cache/7c9a3bac3226bb16a4e00479967ed6c2/_/3/_3606000537316-8.jpg",
+      "https://media.beautiful.in/media/catalog/product/cache/7c9a3bac3226bb16a4e00479967ed6c2/_/3/_3606000537316-7.jpg",
+      "https://media.beautiful.in/media/catalog/product/cache/7c9a3bac3226bb16a4e00479967ed6c2/_/3/_3606000537316-5.jpg"
+    ],
+    "description": "Retinol is an essential ingredient in any anti-aging skincare routine. A retinol serum is an effective product for improving the appearance of fine lines, wrinkles, skin texture and radiance. When looking for a face serum to add to your skincare routine, look for ingredients like ceramides that help restore and protect your skin barrier. It may take some time for your skin to adapt to retinol, so plan to slowly work your way up to daily use to avoid skin irritation.",
+    "keyIngredients": [
+      "Three Essential Ceramides",
+      "Encapsulated Retinol",
+      "MVE Sustained Release"
+    ],
+    "howToUse": "Apply evenly to cleansed face and neck daily before moisturizer; use SPF during the day with retinol or vitamin C.",
+    "variants": [
+      {
+        "label": "30 ml",
+        "price": 2994,
+        "mrp": null
+      }
+    ]
+  },
+  {
+    "id": "bf-1658",
+    "slug": "cerave-moisturising-cream-50ml",
+    "category": "skin",
+    "subCategory": "Moisturizers",
+    "brand": "CeraVe",
+    "name": "Moisturising Cream (50 ml)",
+    "subtitle": "50 ml · Three Essential Ceramides & MVE Sustained Release",
+    "price": 612,
+    "mrp": 615,
+    "tag": "Weekly Deal",
+    "rating": 4.8,
+    "reviewCount": 175,
+    "inStock": true,
+    "visualForm": "jar",
+    "surfaceTone": "#EEF4FA",
+    "accentTone": "#1F5C8B",
+    "imageUrl": "https://media.beautiful.in/media/catalog/product/cache/7c9a3bac3226bb16a4e00479967ed6c2/_/3/_3337875597371-main.jpg",
+    "description": "A weakened skin barrier is the primary cause of dry skin, which leads to moisture loss and causes itchy and dry skin in various parts of the body, including the face. Hence, it is crucial to have a deep nourishing moisturizer in your skincare regimen to take the best care of your dry skin. CeraVe Moisturizing Cream is an ideal moisturizer for dry skin as it provides 24-hour hydration to keep skin dryness at bay.",
+    "keyIngredients": [
+      "Three Essential Ceramides",
+      "MVE Sustained Release"
+    ],
+    "howToUse": "Apply liberally to face and neck (or affected areas) as often as needed to lock in barrier hydration.",
+    "variants": [
+      {
+        "label": "50 ml",
+        "price": 612,
+        "mrp": 615
+      }
+    ]
+  },
+  {
+    "id": "bf-1659",
+    "slug": "cerave-hydrating-mineral-sunscreen-spf30-50-ml",
+    "category": "skin",
+    "subCategory": "Sun Care",
+    "brand": "CeraVe",
+    "name": "Hydrating Mineral Sunscreen SPF 30+ (50 ml)",
+    "subtitle": "50 ml · Three Essential Ceramides & Zinc Oxide & Titanium Dioxide",
+    "price": 2220,
+    "mrp": null,
+    "tag": "Bestseller",
+    "rating": 4.8,
+    "reviewCount": 42,
+    "inStock": false,
+    "visualForm": "lotion",
+    "surfaceTone": "#FBF7EA",
+    "accentTone": "#9A6B16",
+    "imageUrl": "https://media.beautiful.in/media/catalog/product/cache/7c9a3bac3226bb16a4e00479967ed6c2/_/3/_3606000512313-main.jpg",
+    "description": "Our broad spectrum 100%-mineral SPF 30 lotion with titanium dioxide and zinc oxide helps form a barrier on the surface of your skin to reflect the sun’s rays and protect sensitive and all other types of skin from UV damage.",
+    "keyIngredients": [
+      "Three Essential Ceramides",
+      "Zinc Oxide & Titanium Dioxide",
+      "MVE Sustained Release"
+    ],
+    "howToUse": "Apply liberally 15 minutes before sun exposure and reapply every 2 hours or after swimming or sweating.",
+    "variants": [
+      {
+        "label": "50 ml",
+        "price": 2220,
+        "mrp": null
+      }
+    ]
+  },
+  {
+    "id": "bf-1660",
+    "slug": "cerave-hydrating-facial-cleanser-for-normal-to-dry-skin-87-ml",
+    "category": "skin",
+    "subCategory": "Cleansers",
+    "brand": "CeraVe",
+    "name": "Hydrating Facial Cleanser for Normal to Dry Skin (87 ml)",
+    "subtitle": "87 ml · Three Essential Ceramides & Hyaluronic Acid",
+    "price": 795,
+    "mrp": null,
+    "tag": "Bestseller",
+    "rating": 4.8,
+    "reviewCount": 49,
+    "inStock": false,
+    "visualForm": "cleanser",
+    "surfaceTone": "#EDF3F7",
+    "accentTone": "#1F5C8B",
+    "imageUrl": "https://media.beautiful.in/media/catalog/product/cache/7c9a3bac3226bb16a4e00479967ed6c2/_/3/_3606000537576-main.jpg",
+    "galleryImages": [
+      "https://media.beautiful.in/media/catalog/product/cache/7c9a3bac3226bb16a4e00479967ed6c2/_/3/_3606000537576-main.jpg",
+      "https://media.beautiful.in/media/catalog/product/cache/7c9a3bac3226bb16a4e00479967ed6c2/_/3/_3606000537576-11.jpg",
+      "https://media.beautiful.in/media/catalog/product/cache/7c9a3bac3226bb16a4e00479967ed6c2/_/3/_3606000537576-10.jpg",
+      "https://media.beautiful.in/media/catalog/product/cache/7c9a3bac3226bb16a4e00479967ed6c2/_/3/_3606000537576-2.jpg",
+      "https://media.beautiful.in/media/catalog/product/cache/7c9a3bac3226bb16a4e00479967ed6c2/_/3/_3606000537576-9.jpg",
+      "https://media.beautiful.in/media/catalog/product/cache/7c9a3bac3226bb16a4e00479967ed6c2/_/3/_3606000537576-8.jpg",
+      "https://media.beautiful.in/media/catalog/product/cache/7c9a3bac3226bb16a4e00479967ed6c2/_/3/_3606000537576-7.jpg",
+      "https://media.beautiful.in/media/catalog/product/cache/7c9a3bac3226bb16a4e00479967ed6c2/_/3/_3606000537576-5.jpg",
+      "https://media.beautiful.in/media/catalog/product/cache/7c9a3bac3226bb16a4e00479967ed6c2/_/3/_3606000537576-4.jpg",
+      "https://media.beautiful.in/media/catalog/product/cache/7c9a3bac3226bb16a4e00479967ed6c2/_/3/_3606000537576-6.jpg",
+      "https://media.beautiful.in/media/catalog/product/cache/7c9a3bac3226bb16a4e00479967ed6c2/_/3/_3606000537576-3.jpg"
+    ],
+    "description": "A cleanser can remove dirt, makeup and other debris, but a hydrating cleanser, like CeraVe Hydrating Facial Cleanser, can do all that without disrupting the skin’s natural protective barrier or stripping the skin of its natural moisture. Developed with dermatologists, CeraVe Hydrating Facial Cleanser is a gentle face wash with ingredients like ceramides and hyaluronic acid that work to restore the skin’s natural barrier to help the skin lock in moisture.",
+    "keyIngredients": [
+      "Three Essential Ceramides",
+      "Hyaluronic Acid",
+      "MVE Sustained Release"
+    ],
+    "howToUse": "Massage gently onto wet skin in circular motions, avoiding direct eye contact, and rinse clean with lukewarm water.",
+    "variants": [
+      {
+        "label": "87 ml",
+        "price": 795,
+        "mrp": null
+      }
+    ]
+  },
+  {
+    "id": "bf-1661",
+    "slug": "cerave-foaming-facial-cleanser-for-normal-to-oily-skin-12-fl-oz-355-ml",
+    "category": "skin",
+    "subCategory": "Cleansers",
+    "brand": "CeraVe",
+    "name": "Foaming Facial Cleanser for Normal to Oily Skin 12 FL OZ (355 ml)",
+    "subtitle": "355 ml · Three Essential Ceramides & MVE Sustained Release",
+    "price": 1920,
+    "mrp": null,
+    "tag": "Bestseller",
+    "rating": 4.8,
+    "reviewCount": 56,
+    "inStock": false,
+    "visualForm": "cleanser",
+    "surfaceTone": "#EDF3F7",
+    "accentTone": "#1F5C8B",
+    "imageUrl": "https://media.beautiful.in/media/catalog/product/cache/7c9a3bac3226bb16a4e00479967ed6c2/_/3/_3606000537750-main.jpg",
+    "galleryImages": [
+      "https://media.beautiful.in/media/catalog/product/cache/7c9a3bac3226bb16a4e00479967ed6c2/_/3/_3606000537750-main.jpg",
+      "https://media.beautiful.in/media/catalog/product/cache/7c9a3bac3226bb16a4e00479967ed6c2/_/3/_3606000537750-3.jpg",
+      "https://media.beautiful.in/media/catalog/product/cache/7c9a3bac3226bb16a4e00479967ed6c2/_/3/_3606000537750-2.jpg"
+    ],
+    "description": "A foaming gel face wash is ideal for removing excess oil, dirt, and makeup. When choosing a facial cleanser for normal to oily skin, it’s important to look for a formula that's gentle, won’t disrupt your skin’s natural protective barrier (which can leave skin feeling dry or tight), and contains ingredients that help maintain its moisture balance. When selecting a face wash for normal to oily skin, it’s essential to look for a formula that will deeply cleanse, without disrupting your skin’s natural moisture barrier.",
+    "keyIngredients": [
+      "Three Essential Ceramides",
+      "MVE Sustained Release"
+    ],
+    "howToUse": "Massage gently onto wet skin in circular motions, avoiding direct eye contact, and rinse clean with lukewarm water.",
+    "variants": [
+      {
+        "label": "355 ml",
+        "price": 1920,
+        "mrp": null
+      }
+    ]
+  },
+  {
+    "id": "bf-1662",
+    "slug": "cerave-moisturising-cream-for-dry-to-very-dry-skin-177-ml",
+    "category": "skin",
+    "subCategory": "Moisturizers",
+    "brand": "CeraVe",
+    "name": "Moisturising Cream for Dry to Very Dry Skin (177 ml)",
+    "subtitle": "177 ml · Three Essential Ceramides & MVE Sustained Release",
+    "price": 1134,
+    "mrp": 1259,
+    "tag": "Weekly Deal",
+    "rating": 4.8,
+    "reviewCount": 63,
+    "inStock": true,
+    "visualForm": "jar",
+    "surfaceTone": "#EEF4FA",
+    "accentTone": "#1F5C8B",
+    "imageUrl": "https://media.beautiful.in/media/catalog/product/cache/7c9a3bac3226bb16a4e00479967ed6c2/_/3/_3337875598996-main.jpg",
+    "galleryImages": [
+      "https://media.beautiful.in/media/catalog/product/cache/7c9a3bac3226bb16a4e00479967ed6c2/_/3/_3337875598996-main.jpg",
+      "https://media.beautiful.in/media/catalog/product/cache/7c9a3bac3226bb16a4e00479967ed6c2/_/3/_3337875598996-3.jpg",
+      "https://media.beautiful.in/media/catalog/product/cache/7c9a3bac3226bb16a4e00479967ed6c2/_/3/_3337875598996-2.jpg"
+    ],
+    "description": "A weakened skin barrier is the primary cause of dry skin, which leads to moisture loss and causes itchy and dry skin in various parts of the body, including the face. Hence, it is crucial to have a deep nourishing moisturizer in your skincare regimen to take the best care of your dry skin. CeraVe Moisturizing Cream is an ideal moisturizer for dry skin as it provides 24-hour hydration to keep skin dryness at bay.",
+    "keyIngredients": [
+      "Three Essential Ceramides",
+      "MVE Sustained Release"
+    ],
+    "howToUse": "Apply liberally to face and neck (or affected areas) as often as needed to lock in barrier hydration.",
+    "variants": [
+      {
+        "label": "177 ml",
+        "price": 1134,
+        "mrp": 1259
+      }
+    ]
+  },
+  {
+    "id": "bf-1663",
+    "slug": "cerave-acne-foaming-cream-cleanser-150-ml",
+    "category": "skin",
+    "subCategory": "Cleansers",
+    "brand": "CeraVe",
+    "name": "Acne Foaming Cream Cleanser (150 ml)",
+    "subtitle": "150 ml · Three Essential Ceramides & Benzoyl Peroxide",
+    "price": 1980,
+    "mrp": null,
+    "tag": "Bestseller",
+    "rating": 4.8,
+    "reviewCount": 70,
+    "inStock": false,
+    "visualForm": "cleanser",
+    "surfaceTone": "#EDF3F7",
+    "accentTone": "#1F5C8B",
+    "imageUrl": "https://media.beautiful.in/media/catalog/product/cache/7c9a3bac3226bb16a4e00479967ed6c2/_/3/_3606000512238-main.jpg",
+    "galleryImages": [
+      "https://media.beautiful.in/media/catalog/product/cache/7c9a3bac3226bb16a4e00479967ed6c2/_/3/_3606000512238-main.jpg",
+      "https://media.beautiful.in/media/catalog/product/cache/7c9a3bac3226bb16a4e00479967ed6c2/_/3/_3606000512238-2.jpg",
+      "https://media.beautiful.in/media/catalog/product/cache/7c9a3bac3226bb16a4e00479967ed6c2/_/3/_3606000512238-5.jpg",
+      "https://media.beautiful.in/media/catalog/product/cache/7c9a3bac3226bb16a4e00479967ed6c2/_/3/_3606000512238-4.jpg",
+      "https://media.beautiful.in/media/catalog/product/cache/7c9a3bac3226bb16a4e00479967ed6c2/_/3/_3606000512238-3.jpg"
+    ],
+    "description": "Acne is a common skin concern at any age, spanning from the teen years to adulthood. An effective acne cleanser is the first step in your anti-acne regimen , and it sets the stage for other products that follow, including over-the-counter and prescription-based treatments. CeraVe is the #1 dermatologist-recommended cleanser brand for acne*, and our first acne-treatment product with 4% benzoyl peroxide is backed by well-established skincare knowledge and expertise.",
+    "keyIngredients": [
+      "Three Essential Ceramides",
+      "Benzoyl Peroxide",
+      "MVE Sustained Release"
+    ],
+    "howToUse": "Massage gently onto wet skin in circular motions, avoiding direct eye contact, and rinse clean with lukewarm water.",
+    "variants": [
+      {
+        "label": "150 ml",
+        "price": 1980,
+        "mrp": null
+      }
+    ]
+  },
+  {
+    "id": "bf-1664",
+    "slug": "cerave-blemish-control-gel-with-aha-bha-40ml",
+    "category": "skin",
+    "subCategory": "Serums & Essence",
+    "brand": "CeraVe",
+    "name": "Blemish Control Gel With AHA & BHA (40 ml)",
+    "subtitle": "40 ml · Three Essential Ceramides & AHA (Glycolic & Lactic Acid)",
+    "price": 765,
+    "mrp": 850,
+    "tag": "Weekly Deal",
+    "rating": 4.8,
+    "reviewCount": 77,
+    "inStock": true,
+    "visualForm": "serum",
+    "surfaceTone": "#EEF6F8",
+    "accentTone": "#0F6280",
+    "imageUrl": "https://media.beautiful.in/media/catalog/product/cache/7c9a3bac3226bb16a4e00479967ed6c2/_/3/_3337875782357-3.jpg",
+    "galleryImages": [
+      "https://media.beautiful.in/media/catalog/product/cache/7c9a3bac3226bb16a4e00479967ed6c2/_/3/_3337875782357-3.jpg",
+      "https://media.beautiful.in/media/catalog/product/cache/7c9a3bac3226bb16a4e00479967ed6c2/_/3/_3337875782357-main.jpg",
+      "https://media.beautiful.in/media/catalog/product/cache/7c9a3bac3226bb16a4e00479967ed6c2/_/3/_3337875782357-4.jpg",
+      "https://media.beautiful.in/media/catalog/product/cache/7c9a3bac3226bb16a4e00479967ed6c2/_/3/_3337875782357-2.png",
+      "https://media.beautiful.in/media/catalog/product/cache/7c9a3bac3226bb16a4e00479967ed6c2/_/3/_3337875782357-6.jpg",
+      "https://media.beautiful.in/media/catalog/product/cache/7c9a3bac3226bb16a4e00479967ed6c2/_/3/_3337875782357-5.jpg"
+    ],
+    "description": "CeraVe Blemish Control Gel is a facial moisturiser for blemish-prone skin & blackheads, helping skin look noticeably clearer. The formula penetrates pores to eliminate the cause of spots & blemishes, while protecting the skin’s natural barrier.",
+    "keyIngredients": [
+      "Three Essential Ceramides",
+      "AHA (Glycolic & Lactic Acid)",
+      "MVE Sustained Release"
+    ],
+    "howToUse": "Apply a thin layer to cleansed skin in the evening to target blemishes and refine pores.",
+    "variants": [
+      {
+        "label": "40 ml",
+        "price": 765,
+        "mrp": 850
+      }
+    ]
+  },
+  {
+    "id": "bf-1665",
+    "slug": "cerave-blemish-control-cleanser-236ml",
+    "category": "skin",
+    "subCategory": "Cleansers",
+    "brand": "CeraVe",
+    "name": "Blemish Control Cleanser (236 ml)",
+    "subtitle": "236 ml · Three Essential Ceramides & MVE Sustained Release",
+    "price": 1125,
+    "mrp": 1250,
+    "tag": "Weekly Deal",
+    "rating": 4.8,
+    "reviewCount": 84,
+    "inStock": true,
+    "visualForm": "cleanser",
+    "surfaceTone": "#EDF3F7",
+    "accentTone": "#1F5C8B",
+    "imageUrl": "https://media.beautiful.in/media/catalog/product/cache/7c9a3bac3226bb16a4e00479967ed6c2/3/3/3337875784054-main.jpg",
+    "galleryImages": [
+      "https://media.beautiful.in/media/catalog/product/cache/7c9a3bac3226bb16a4e00479967ed6c2/3/3/3337875784054-main.jpg",
+      "https://media.beautiful.in/media/catalog/product/cache/7c9a3bac3226bb16a4e00479967ed6c2/3/3/3337875784054-3.jpg",
+      "https://media.beautiful.in/media/catalog/product/cache/7c9a3bac3226bb16a4e00479967ed6c2/3/3/3337875784054-2.jpg",
+      "https://media.beautiful.in/media/catalog/product/cache/7c9a3bac3226bb16a4e00479967ed6c2/3/3/3337875784054-9.jpg",
+      "https://media.beautiful.in/media/catalog/product/cache/7c9a3bac3226bb16a4e00479967ed6c2/3/3/3337875784054-5.jpg",
+      "https://media.beautiful.in/media/catalog/product/cache/7c9a3bac3226bb16a4e00479967ed6c2/3/3/3337875784054-7.jpg",
+      "https://media.beautiful.in/media/catalog/product/cache/7c9a3bac3226bb16a4e00479967ed6c2/3/3/3337875784054-6.jpg",
+      "https://media.beautiful.in/media/catalog/product/cache/7c9a3bac3226bb16a4e00479967ed6c2/3/3/3337875784054-4.jpg",
+      "https://media.beautiful.in/media/catalog/product/cache/7c9a3bac3226bb16a4e00479967ed6c2/3/3/3337875784054-8.jpg"
+    ],
+    "description": "CeraVe Blemish Control Cleanser is a facial hygiene care developed with dermatologists, for acne-prone skin. It unclogs pores, eliminates imperfections and excess sebum, maintaining the skin's protective barrier.",
+    "keyIngredients": [
+      "Three Essential Ceramides",
+      "MVE Sustained Release"
+    ],
+    "howToUse": "Massage gently onto wet skin in circular motions, avoiding direct eye contact, and rinse clean with lukewarm water.",
+    "variants": [
+      {
+        "label": "236 ml",
+        "price": 1125,
+        "mrp": 1250
+      }
+    ]
+  },
+  {
+    "id": "bf-1666",
+    "slug": "cerave-hydrating-mineral-sunscreen-broad-spectrum-spf-50-face-75-ml",
+    "category": "skin",
+    "subCategory": "Sun Care",
+    "brand": "CeraVe",
+    "name": "Hydrating Mineral Sunscreen Broad Spectrum SPF 50 Face (75 ml)",
+    "subtitle": "75 ml · Three Essential Ceramides & Niacinamide",
+    "price": 2015,
+    "mrp": null,
+    "tag": "Bestseller",
+    "rating": 4.8,
+    "reviewCount": 91,
+    "inStock": false,
+    "visualForm": "lotion",
+    "surfaceTone": "#FBF7EA",
+    "accentTone": "#9A6B16",
+    "imageUrl": "https://media.beautiful.in/media/catalog/product/cache/7c9a3bac3226bb16a4e00479967ed6c2/_/3/_3606000514959-2.jpg",
+    "galleryImages": [
+      "https://media.beautiful.in/media/catalog/product/cache/7c9a3bac3226bb16a4e00479967ed6c2/_/3/_3606000514959-2.jpg",
+      "https://media.beautiful.in/media/catalog/product/cache/7c9a3bac3226bb16a4e00479967ed6c2/_/3/_3606000514959-main.jpg",
+      "https://media.beautiful.in/media/catalog/product/cache/7c9a3bac3226bb16a4e00479967ed6c2/_/3/_3606000514959-3.jpg"
+    ],
+    "description": "Protect your skin from the sun with a gentle, yet effective face lotion. CeraVe Hydrating Mineral Sunscreen Face Lotion with Broad Spectrum SPF 50 is a 100%-mineral, oil-free sunscreen with titanium dioxide and zinc oxide that forms a protective barrier on your skin’s surface to help reflect the sun’s UVA and UVB rays without irritating sensitive skin. Our formula has three essential ceramides to help restore the skin’s barrier and provide long-lasting hydration, as well as niacinamide to help calm your skin.",
+    "keyIngredients": [
+      "Three Essential Ceramides",
+      "Niacinamide",
+      "Zinc Oxide & Titanium Dioxide"
+    ],
+    "howToUse": "Apply liberally 15 minutes before sun exposure and reapply every 2 hours or after swimming or sweating.",
+    "variants": [
+      {
+        "label": "75 ml",
+        "price": 2015,
+        "mrp": null
+      }
+    ]
+  },
+  {
+    "id": "bf-1667",
+    "slug": "cerave-facial-moisturizing-lotion-with-sunscreen-spf-30-oil-free-60ml",
+    "category": "skin",
+    "subCategory": "Sun Care",
+    "brand": "CeraVe",
+    "name": "Facial Moisturizing Lotion With Sunscreen SPF 30 Oil Free (60 ml)",
+    "subtitle": "60 ml · Three Essential Ceramides & Niacinamide",
+    "price": 1895,
+    "mrp": null,
+    "tag": "Bestseller",
+    "rating": 4.8,
+    "reviewCount": 98,
+    "inStock": false,
+    "visualForm": "lotion",
+    "surfaceTone": "#FBF7EA",
+    "accentTone": "#9A6B16",
+    "imageUrl": "https://media.beautiful.in/media/catalog/product/cache/7c9a3bac3226bb16a4e00479967ed6c2/_/3/_3606000534674-main.jpg",
+    "description": "A hydrating face lotion is a key part of any morning skincare routine–and a moisturizer with broad spectrum SPF is critical for helping to protect your skin from damaging UVA and UVB rays. For the hydrating effects of moisturizer and to restore the skin barrier, look for ingredients like hyalunoric acid, niacinamide and ceramides and a non-comedogenic formula, like CeraVe AM Facial Moisturizing Lotion with SPF 30, which won’t clog pores or cause acne flare-ups.",
+    "keyIngredients": [
+      "Three Essential Ceramides",
+      "Niacinamide",
+      "MVE Sustained Release"
+    ],
+    "howToUse": "Apply liberally 15 minutes before sun exposure and reapply every 2 hours or after swimming or sweating.",
+    "variants": [
+      {
+        "label": "60 ml",
+        "price": 1895,
+        "mrp": null
+      }
+    ]
+  },
+  {
+    "id": "bf-1668",
+    "slug": "cerave-moisturizing-cream-for-normal-to-dry-skin-539ml",
+    "category": "skin",
+    "subCategory": "Moisturizers",
+    "brand": "CeraVe",
+    "name": "Moisturizing Cream for Normal to Dry Skin (539 ml)",
+    "subtitle": "539 ml · Three Essential Ceramides & MVE Sustained Release",
+    "price": 2695,
+    "mrp": null,
+    "tag": "Bestseller",
+    "rating": 4.8,
+    "reviewCount": 105,
+    "inStock": false,
+    "visualForm": "jar",
+    "surfaceTone": "#EEF4FA",
+    "accentTone": "#1F5C8B",
+    "imageUrl": "https://media.beautiful.in/media/catalog/product/cache/7c9a3bac3226bb16a4e00479967ed6c2/_/3/_3606000537361-main.jpg",
+    "galleryImages": [
+      "https://media.beautiful.in/media/catalog/product/cache/7c9a3bac3226bb16a4e00479967ed6c2/_/3/_3606000537361-main.jpg",
+      "https://media.beautiful.in/media/catalog/product/cache/7c9a3bac3226bb16a4e00479967ed6c2/_/3/_3606000537361-2.jpg"
+    ],
+    "description": "CeraVe Moisturizing Cream Daily Face and Body Moisturizer for Dry Skin with Pump 19 Ounce Not intended for use by pregnant or lactating women. If you are on any medication,consult your doctor before use. Avoid this if you are allergic. Discontinue use and consult your doctor or health care professional if any adverse reaction occur. Keep out of reach of children. Store in a cool dry place. Do not use if outer bottle seal is missing, torn or damaged in any way.",
+    "keyIngredients": [
+      "Three Essential Ceramides",
+      "MVE Sustained Release"
+    ],
+    "howToUse": "Apply liberally to face and neck (or affected areas) as often as needed to lock in barrier hydration.",
+    "variants": [
+      {
+        "label": "539 ml",
+        "price": 2695,
+        "mrp": null
+      }
+    ]
+  },
+  {
+    "id": "bf-1669",
+    "slug": "cerave-sa-smoothing-cream-177ml-170g",
+    "category": "skin",
+    "subCategory": "Moisturizers",
+    "brand": "CeraVe",
+    "name": "SA Smoothing Cream 177 ml/170 g",
+    "subtitle": "177 ml/170 g · Three Essential Ceramides & Salicylic Acid",
+    "price": 2124,
+    "mrp": null,
+    "tag": "Bestseller",
+    "rating": 4.8,
+    "reviewCount": 112,
+    "inStock": true,
+    "visualForm": "jar",
+    "surfaceTone": "#EEF4FA",
+    "accentTone": "#1F5C8B",
+    "imageUrl": "https://media.beautiful.in/media/catalog/product/cache/7c9a3bac3226bb16a4e00479967ed6c2/3/3/3337875684095-1.jpg",
+    "description": "This moisturizer for dry skin helps improve skin texture thanks to its formulation with 3 essential ceramides. Softens the rough skin of areas such as elbows, knees, . and also contains salicylic acid and LHA for gentle exfoliation. The formula is completed with 22210% urea to hydrate and niacimide that helps soothe the skin. Hypoallergenic and perfumeless formula. Shop Online Cerave SA Anti-Rough Smoothing Cream 170g at best price.",
+    "keyIngredients": [
+      "Three Essential Ceramides",
+      "Salicylic Acid",
+      "MVE Sustained Release"
+    ],
+    "howToUse": "Apply liberally to face and neck (or affected areas) as often as needed to lock in barrier hydration.",
+    "variants": [
+      {
+        "label": "177 ml/170 g",
+        "price": 2124,
+        "mrp": null
+      }
+    ]
+  }
+];
+
+export const SALLY_HANSEN_PRODUCTS: Product[] = [
+  {
+    id: 'bf-1670',
+    slug: 'sally-hansen-airbrush-legs-leg-makeup-medium-glow-124-7gm',
+    category: 'makeup',
+    subCategory: 'Face',
+    brand: 'Sally Hansen',
+    name: 'Airbrush Legs Leg Makeup — Medium Glow (124.7 g)',
+    subtitle: '124.7 g · Medium Glow · Palmaria Extract & Transfer-Resistant',
+    price: 2195,
+    mrp: null,
+    tag: 'Bestseller',
+    rating: 4.8,
+    reviewCount: 64,
+    inStock: true,
+    visualForm: 'mist',
+    surfaceTone: '#FFF7ED',
+    accentTone: '#C2410C',
+    imageUrl: 'https://media.beautiful.in/media/catalog/product/cache/7c9a3bac3226bb16a4e00479967ed6c2/u/n/untitled_design_1_.png',
+    description: 'Get flawless, sun-kissed legs effortlessly with Sally Hansen Airbrush Legs Instant Spray Makeup in Medium Glow. Enriched with Palmaria extract to help smooth and even skin tone, this lightweight water- and transfer-resistant formula delivers streak-free full matte coverage for up to 10 hours, minimizing the appearance of freckles, veins, and imperfections while washing off easily with soap and water.',
+    keyIngredients: ['Palmaria Extract', 'Vitamin E', 'Silky Micro-Pigments'],
+    howToUse: 'Shake can well, spray directly into hand, and smooth evenly all over legs. Allow 60 seconds to set before dressing.',
+    variants: [{ label: 'Medium Glow · 124.7 g', price: 2195, mrp: null, swatchHex: '#D89C6D' }],
+  },
+  {
+    id: 'bf-1671',
+    slug: 'sally-hansen-airbrush-legs-leg-makeup-tan-glow-124-7gm',
+    category: 'makeup',
+    subCategory: 'Face',
+    brand: 'Sally Hansen',
+    name: 'Airbrush Legs Leg Makeup — Tan Glow (124.7 g)',
+    subtitle: '124.7 g · Tan Glow · Palmaria Extract & Transfer-Resistant',
+    price: 2195,
+    mrp: null,
+    tag: 'Bestseller',
+    rating: 4.8,
+    reviewCount: 58,
+    inStock: true,
+    visualForm: 'mist',
+    surfaceTone: '#FFF7ED',
+    accentTone: '#C2410C',
+    imageUrl: 'https://media.beautiful.in/media/catalog/product/cache/7c9a3bac3226bb16a4e00479967ed6c2/u/n/untitled_design.png',
+    description: 'Achieve a warm, sun-kissed bronzed finish instantly without sun exposure using Sally Hansen Airbrush Legs Instant Spray Makeup in Tan Glow. Infused with Palmaria extract to help smooth and illuminate skin tone, this water- and transfer-resistant formula stays streak-free for up to 10 hours and conceals uneven tone, freckles, and bruises.',
+    keyIngredients: ['Palmaria Extract', 'Vitamin E', 'Warm Bronze Micro-Pigments'],
+    howToUse: 'Shake can well, spray into hand, blend evenly over clean dry legs, and wait 60 seconds before dressing.',
+    variants: [{ label: 'Tan Glow · 124.7 g', price: 2195, mrp: null, swatchHex: '#BC7C4E' }],
+  },
+  {
+    id: 'bf-1672',
+    slug: 'sally-hansen-air-brush-legs-makeup-tan-glow-75-ml',
+    category: 'makeup',
+    subCategory: 'Face',
+    brand: 'Sally Hansen',
+    name: 'Airbrush Legs Makeup — Tan Glow (75 ml)',
+    subtitle: '75 ml · Tan Glow · Travel-Friendly Spray Mist',
+    price: 1869,
+    mrp: null,
+    tag: 'New',
+    rating: 4.7,
+    reviewCount: 41,
+    inStock: true,
+    visualForm: 'mist',
+    surfaceTone: '#FFF7ED',
+    accentTone: '#C2410C',
+    imageUrl: 'https://media.beautiful.in/media/catalog/product/cache/7c9a3bac3226bb16a4e00479967ed6c2/l/u/luawxr2nf81f.jpg',
+    description: 'Airbrush Legs in a compact 75 ml travel spray delivers fresh, natural-looking Tan Glow coverage that resists water and transfer so it will not rub off on clothes. Formulated with Palmaria extract to stimulate microcirculation for firmer-looking legs while blurring freckles, veins, and skin imperfections.',
+    keyIngredients: ['Palmaria Extract', 'Silk Amino Complex', 'Transfer-Resistant Polymer'],
+    howToUse: 'Shake well, hold can 15 cm from skin or spray directly into palm, apply evenly across legs, and allow 60 seconds to dry.',
+    variants: [{ label: 'Tan Glow · 75 ml', price: 1869, mrp: null, swatchHex: '#BC7C4E' }],
+  },
+  {
+    id: 'bf-1673',
+    slug: 'sally-hansen-medium-glow-legs-airbrush-75-ml',
+    category: 'makeup',
+    subCategory: 'Face',
+    brand: 'Sally Hansen',
+    name: 'Airbrush Legs Spray — Medium Glow (75 ml)',
+    subtitle: '75 ml · Medium Glow · Travel-Friendly Spray Mist',
+    price: 2340,
+    mrp: null,
+    tag: 'New',
+    rating: 4.7,
+    reviewCount: 37,
+    inStock: true,
+    visualForm: 'mist',
+    surfaceTone: '#FFF7ED',
+    accentTone: '#C2410C',
+    imageUrl: 'https://media.beautiful.in/media/catalog/product/cache/7c9a3bac3226bb16a4e00479967ed6c2/s/a/sally-hansen-airbrush-legs-medium-glow.jpg',
+    description: 'Spray-on leg and body perfection in a handy 75 ml size that stays fresh and natural-looking all day without streaking. Enriched with Palmaria extract to support microcirculation for smoother, firmer-looking legs while instantly evening out freckles, veins, and surface imperfections.',
+    keyIngredients: ['Palmaria Extract', 'Illuminating Mica', 'Water-Resistant Polymer'],
+    howToUse: 'Shake well, spray into hand or from 15 cm away, blend evenly across legs and feet, and wait 60 seconds before dressing.',
+    variants: [{ label: 'Medium Glow · 75 ml', price: 2340, mrp: null, swatchHex: '#D89C6D' }],
+  },
+];
+
+export const PRODUCTS: Product[] = [...CORE_PRODUCTS, ...ALAN_TRUMAN_PRODUCTS, ...LOREAL_PRO_PRODUCTS, ...WELLA_PRO_PRODUCTS, ...MOM_BABY_IMPORT_PRODUCTS, ...TIGI_BED_HEAD_PRODUCTS, ...CERAVE_IMPORT_PRODUCTS, ...SALLY_HANSEN_PRODUCTS];
 
 export const STORES: StoreLocation[] = [
   {

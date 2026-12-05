@@ -395,10 +395,12 @@ test('phone normalization, email auth validation, and auth error mapping work ac
 });
 
 test('every brand on Brands page and every product brand has a registered logo specification', async () => {
+  const fs = await import('node:fs');
+  const path = await import('node:path');
   const { BRANDS, PRODUCTS } = await import('../data/catalog');
   const { BRAND_LOGO_REGISTRY, getBrandLogoMeta } = await import('./brandLogos');
 
-  assert.equal(BRANDS.length, 108);
+  assert.equal(BRANDS.length, 109);
   for (const brand of BRANDS) {
     assert.ok(
       BRAND_LOGO_REGISTRY[brand.id],
@@ -407,7 +409,23 @@ test('every brand on Brands page and every product brand has a registered logo s
     const meta = getBrandLogoMeta(brand.id);
     assert.ok(meta.primaryColor.startsWith('#'));
     assert.ok(meta.accentColor.startsWith('#'));
+    assert.ok(
+      meta.logoUrl.startsWith('/assets/brand-logos/'),
+      `Missing local logoUrl for ${brand.id}`
+    );
+    const diskPath = path.join(process.cwd(), 'public', meta.logoUrl);
+    assert.ok(
+      fs.existsSync(diskPath) && fs.statSync(diskPath).size > 0,
+      `Missing or empty logo asset on disk at ${diskPath}`
+    );
+    assert.ok(
+      meta.showcaseImageUrl.startsWith('https://'),
+      `Missing HTTPS showcaseImageUrl for ${brand.id}`
+    );
   }
+
+  assert.equal(getBrandLogoMeta('serge-lutens').logoOnDark, true);
+  assert.equal(getBrandLogoMeta('ikonic-me').logoOnDark, true);
 
   const brandNames = new Set(BRANDS.map((b) => b.name.toLowerCase()));
   for (const product of PRODUCTS) {
@@ -487,7 +505,7 @@ test('all 15 + 50 imported fragrance products from CSV exist in Fragrance depart
     'Gift Sets',
   ]);
   const fragranceProducts = filterProducts(PRODUCTS, { category: 'fragrance' });
-  assert.equal(PRODUCTS.length, 1552);
+  assert.equal(PRODUCTS.length, 1624);
   assert.equal(fragranceProducts.length, 684);
 
   for (const handle of [...batch1Handles, ...batch2Handles]) {
@@ -2599,6 +2617,144 @@ test('all 19 Tigi Bed Head Hair products exist with clean metadata and auto-sele
   }
 });
 
+test('groupBrandsAlphabetically and getBrandIndexKey organize all 108 brands cleanly into # and A-Z sections', async () => {
+  const { BRANDS, PRODUCTS } = await import('../data/catalog');
+  const {
+    BRAND_INDEX_KEYS,
+    filterDirectoryBrands,
+    getBrandIndexKey,
+    groupBrandsAlphabetically,
+  } = await import('./storeLogic');
 
+  assert.equal(BRAND_INDEX_KEYS[0], '#');
+  assert.equal(BRAND_INDEX_KEYS.length, 27);
+  assert.equal(getBrandIndexKey('4711'), '#');
+  assert.equal(getBrandIndexKey("L'Oréal Professionnel"), 'L');
+  assert.equal(getBrandIndexKey('Alan Truman'), 'A');
+  assert.equal(getBrandIndexKey('Yves Saint Laurent'), 'Y');
 
+  const groups = groupBrandsAlphabetically(BRANDS);
+  assert.equal(groups[0].key, '#');
+  assert.deepEqual(
+    groups[0].brands.map((b) => b.name),
+    ['4711']
+  );
 
+  const totalGrouped = groups.reduce((sum, g) => sum + g.brands.length, 0);
+  assert.equal(totalGrouped, BRANDS.length);
+
+  const lGroup = groups.find((g) => g.key === 'L');
+  assert.ok(lGroup);
+  assert.ok(lGroup.brands.some((b) => b.name === "L'Oréal Professionnel"));
+  assert.ok(lGroup.brands.some((b) => b.name === 'La Roche-Posay'));
+
+  const hairBrands = filterDirectoryBrands(BRANDS, PRODUCTS, {
+    department: 'hair',
+    query: 'tigi',
+  });
+  assert.equal(hairBrands.length, 1);
+  assert.equal(hairBrands[0].name, 'Tigi Bed Head');
+});
+
+test('all 68 net-new CeraVe products (79 total) import cleanly across Makeup, Skin, Bath & Body, and Mom & Baby', async () => {
+  const { BRANDS, CATEGORIES, CERAVE_IMPORT_PRODUCTS, PRODUCTS } = await import('../data/catalog');
+  const { BRAND_LOGO_REGISTRY } = await import('./brandLogos');
+  const { filterDirectoryBrands, filterProducts, resolveBrandAutoDepartment } = await import('./storeLogic');
+
+  assert.equal(CERAVE_IMPORT_PRODUCTS.length, 68);
+  const allCerave = PRODUCTS.filter((p) => p.brand === 'CeraVe');
+  assert.equal(allCerave.length, 79);
+
+  const allowedDepts = new Set(['makeup', 'skin', 'bath-body', 'mom-baby']);
+  const catSubMap = new Map(CATEGORIES.map((c) => [c.id, new Set(c.subCategories)]));
+
+  for (const item of allCerave) {
+    assert.ok(allowedDepts.has(item.category), `Unexpected CeraVe department ${item.category} on ${item.slug}`);
+    assert.ok(catSubMap.get(item.category)?.has(item.subCategory), `Invalid subCategory ${item.subCategory} on ${item.slug}`);
+    assert.ok(item.imageUrl?.startsWith('https://'), `Missing live imageUrl on ${item.slug}`);
+    assert.ok(item.price > 0 && (item.mrp === null || item.mrp > item.price), `Invalid price/mrp on ${item.slug}`);
+    assert.ok(item.variants.length > 0 && item.variants.every((v) => 'mrp' in v));
+    assert.ok(
+      !/#html-body|<style|<[^>]+>|&lt;|&gt;|&amp;|&rsquo;|Fragrancee|skins's/i.test(
+        `${item.name} ${item.description}`
+      ),
+      `Unclean text or HTML artifact on ${item.slug}: ${item.name}`
+    );
+  }
+
+  // Enriched bf-112 and newly imported items
+  assert.ok(CERAVE_IMPORT_PRODUCTS.every((p) => Boolean(p.imageUrl?.startsWith('https://media.beautiful.in/'))));
+  assert.ok(PRODUCTS.find((p) => p.id === 'bf-112')?.imageUrl?.startsWith('https://media.beautiful.in/'));
+
+  // Auto-selection behavior across multi-department CeraVe catalog
+  assert.equal(resolveBrandAutoDepartment(PRODUCTS, 'CeraVe'), 'all');
+  assert.equal(resolveBrandAutoDepartment(PRODUCTS, 'CeraVe', 'skin'), 'skin');
+  assert.equal(resolveBrandAutoDepartment(PRODUCTS, 'CeraVe', 'bath-body'), 'bath-body');
+  assert.equal(resolveBrandAutoDepartment(PRODUCTS, 'CeraVe', 'mom-baby'), 'mom-baby');
+  assert.equal(resolveBrandAutoDepartment(PRODUCTS, 'CeraVe', 'makeup'), 'makeup');
+  assert.equal(resolveBrandAutoDepartment(PRODUCTS, 'CeraVe', 'hair'), 'all');
+
+  assert.equal(filterProducts(PRODUCTS, { category: 'all', brand: 'CeraVe' }).length, 79);
+  assert.equal(filterProducts(PRODUCTS, { category: 'skin', brand: 'CeraVe' }).length, 67);
+  assert.equal(filterProducts(PRODUCTS, { category: 'bath-body', brand: 'CeraVe' }).length, 6);
+  assert.equal(filterProducts(PRODUCTS, { category: 'mom-baby', brand: 'CeraVe' }).length, 4);
+  assert.equal(filterProducts(PRODUCTS, { category: 'makeup', brand: 'CeraVe' }).length, 2);
+
+  for (const dept of ['skin', 'bath-body', 'mom-baby', 'makeup'] as const) {
+    const dirMatches = filterDirectoryBrands(BRANDS, PRODUCTS, { department: dept, query: 'cerave' });
+    assert.equal(dirMatches.length, 1, `CeraVe should appear in Brands directory filter for ${dept}`);
+    assert.equal(dirMatches[0].name, 'CeraVe');
+  }
+
+  const brandRecord = BRANDS.find((b) => b.name === 'CeraVe');
+  assert.ok(brandRecord && BRAND_LOGO_REGISTRY[brandRecord.id]);
+
+  const sampleChecks: Array<[string, string, string]> = [
+    ['cerave-invisible-protection-technology-dermatologist', 'skin', 'Sun Care'],
+    ['cerave-hydrating-facial-toner-200ml', 'skin', 'Toners'],
+    ['resurfacing-retinol-serum-with-ceramides-niacinamide-30ml', 'skin', 'Serums & Essence'],
+    ['cerave-acne-control-face-cleanser-473ml', 'skin', 'Cleansers'],
+    ['cerave-hydrating-body-wash-296ml', 'bath-body', 'Body Wash'],
+    ['cerave-therapeutic-hand-cream-85g', 'bath-body', 'Body Lotions'],
+    ['cerave-baby-moisturizing-cream-226g', 'mom-baby', 'Baby Lotions'],
+    ['cerave-healing-ointment-85-g', 'mom-baby', 'Gentle Care'],
+    ['cerave-hydrating-cream-to-foam-cleanser-removes-makeup-87ml', 'makeup', 'Face'],
+  ];
+  for (const [slug, cat, sub] of sampleChecks) {
+    const found = PRODUCTS.find((p) => p.slug === slug);
+    assert.ok(found, `Missing sample CeraVe product ${slug}`);
+    assert.equal(found.category, cat);
+    assert.equal(found.subCategory, sub);
+  }
+});
+
+test('all 4 Sally Hansen Airbrush Legs products import cleanly into Makeup and auto-select Makeup', async () => {
+  const { BRANDS, CATEGORIES, PRODUCTS, SALLY_HANSEN_PRODUCTS } = await import('../data/catalog');
+  const { BRAND_LOGO_REGISTRY } = await import('./brandLogos');
+  const { filterDirectoryBrands, filterProducts, resolveBrandAutoDepartment } = await import('./storeLogic');
+
+  assert.equal(SALLY_HANSEN_PRODUCTS.length, 4);
+  const sallyItems = PRODUCTS.filter((p) => p.brand === 'Sally Hansen');
+  assert.equal(sallyItems.length, 4);
+
+  const makeupCat = CATEGORIES.find((c) => c.id === 'makeup');
+  assert.ok(makeupCat);
+  const allowedSubs = new Set(makeupCat.subCategories);
+
+  for (const item of sallyItems) {
+    assert.equal(item.category, 'makeup');
+    assert.ok(allowedSubs.has(item.subCategory));
+    assert.ok(item.imageUrl?.startsWith('https://media.beautiful.in/'));
+    assert.ok(item.price > 0 && (item.mrp === null || item.mrp > item.price));
+    assert.ok(item.variants.length > 0 && Boolean(item.variants[0]?.swatchHex));
+    assert.ok(!/<[^>]+>|<!--|&amp;|&nbsp;/i.test(`${item.name} ${item.description}`));
+  }
+
+  assert.equal(resolveBrandAutoDepartment(PRODUCTS, 'Sally Hansen'), 'makeup');
+  assert.equal(filterProducts(PRODUCTS, { category: 'makeup', brand: 'Sally Hansen' }).length, 4);
+
+  const dirMatches = filterDirectoryBrands(BRANDS, PRODUCTS, { department: 'makeup', query: 'sally' });
+  assert.equal(dirMatches.length, 1);
+  assert.equal(dirMatches[0].name, 'Sally Hansen');
+  assert.equal(BRAND_LOGO_REGISTRY['sally-hansen']?.logoUrl, '/assets/brand-logos/sally-hansen.png');
+});
