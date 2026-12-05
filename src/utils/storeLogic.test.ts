@@ -2758,3 +2758,46 @@ test('all 4 Sally Hansen Airbrush Legs products import cleanly into Makeup and a
   assert.equal(dirMatches[0].name, 'Sally Hansen');
   assert.equal(BRAND_LOGO_REGISTRY['sally-hansen']?.logoUrl, '/assets/brand-logos/sally-hansen.png');
 });
+
+test('selectCuratedEditProducts auto-sets 6 diverse photogenic products for Weekly Deals, Must-Haves, and Luxury Edit', async () => {
+  const { PRODUCTS } = await import('../data/catalog');
+  const { isPhotogenicCuratedCandidate, selectCuratedEditProducts } = await import('./storeLogic');
+
+  const sampleDate = new Date('2026-12-05T10:00:00Z');
+
+  for (const tab of ['deals', 'bestsellers', 'luxury'] as const) {
+    const picked = selectCuratedEditProducts(PRODUCTS, tab, { limit: 6, date: sampleDate });
+    assert.equal(picked.length, 6, `${tab} must return 6 auto-curated products`);
+
+    const uniqueBrands = new Set(picked.map((p) => p.brand.toLowerCase()));
+    assert.equal(uniqueBrands.size, 6, `${tab} should feature 6 distinct brands`);
+
+    const uniqueCategories = new Set(picked.map((p) => p.category));
+    assert.ok(uniqueCategories.size >= 4, `${tab} should span at least 4 departments (got ${uniqueCategories.size})`);
+
+    for (const p of picked) {
+      assert.ok(isPhotogenicCuratedCandidate(p), `${tab} selected non-photogenic item ${p.id}`);
+      assert.ok(Boolean(p.imageUrl), `${tab} item ${p.id} must have an imageUrl`);
+      assert.notEqual(p.id, 'bf-21', 'Should exclude oat-chart infographic product bf-21');
+      if (tab === 'deals') {
+        assert.ok(p.mrp && p.mrp > p.price, `Weekly deal ${p.id} must have active discount`);
+      }
+      if (tab === 'luxury') {
+        assert.ok(p.tag === 'Luxury' || p.price >= 3000, `Luxury edit ${p.id} must be prestige tier`);
+      }
+    }
+
+    // Shuffle / rotation produces a refreshed lineup while maintaining constraints
+    const shuffled = selectCuratedEditProducts(PRODUCTS, tab, {
+      limit: 6,
+      date: sampleDate,
+      rotationOffset: 1,
+    });
+    assert.equal(shuffled.length, 6);
+    assert.notDeepEqual(
+      shuffled.map((p) => p.id),
+      picked.map((p) => p.id),
+      `Shuffling ${tab} should rotate auto-selected products`
+    );
+  }
+});

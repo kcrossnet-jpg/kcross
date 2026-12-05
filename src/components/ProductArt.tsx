@@ -65,14 +65,18 @@ export const ProductArt: React.FC<ProductArtProps> = ({
   if (imageUrl && !imageError) {
     return (
       <div
-        className={`relative flex items-center justify-center overflow-hidden select-none bg-white ${className}`}
+        className={`relative flex items-center justify-center overflow-hidden select-none bg-gradient-to-b from-[#FCF9F7] via-[#F7EFEA] to-[#F0E5DF] border-b border-[#EFE3E3]/70 ${className}`}
       >
+        <div
+          aria-hidden="true"
+          className="pointer-events-none absolute inset-0 bg-[radial-gradient(circle_at_50%_42%,rgba(255,255,255,0.9),transparent_72%)]"
+        />
         <img
           src={imageUrl}
           alt={imageAlt || `${brand} product`}
           onError={() => setImageError(true)}
           referrerPolicy="no-referrer"
-          className="h-full w-full object-contain p-1.5 sm:p-2.5 transition-transform duration-300 group-hover:scale-[1.03]"
+          className="relative z-10 h-full w-full object-contain mix-blend-multiply p-3 sm:p-4 transition-transform duration-300 group-hover:scale-[1.04]"
         />
       </div>
     );

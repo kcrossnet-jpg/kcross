@@ -1,8 +1,12 @@
-import React, { useState } from 'react';
-import { ArrowRight, Calendar, MapPin, ShieldCheck, Sparkles, Truck } from 'lucide-react';
+import React, { useMemo, useState } from 'react';
+import { ArrowRight, Calendar, MapPin, RefreshCw, Sparkles, Truck } from 'lucide-react';
 import { BRANDS, CATEGORIES, PRODUCTS, SERVICES, STORES } from '../data/catalog';
 import { ActiveView, CategoryId, Product } from '../types/store';
-import { validateEmail } from '../utils/storeLogic';
+import {
+  CuratedEditTab,
+  selectCuratedEditProducts,
+  validateEmail,
+} from '../utils/storeLogic';
 import { DEPARTMENT_IMAGES } from '../utils/departmentImages';
 import christmasRedBannerBg from '../assets/images/christmas_red_banner_bg_1796199333311.jpg';
 import { ProductArt } from './ProductArt';
@@ -25,7 +29,8 @@ export const HomeView: React.FC<HomeViewProps> = ({
   onNavigateCategory,
   onNavigateView,
 }) => {
-  const [featuredTab, setFeaturedTab] = useState<'deals' | 'bestsellers' | 'luxury'>('deals');
+  const [featuredTab, setFeaturedTab] = useState<CuratedEditTab>('deals');
+  const [curatedShuffle, setCuratedShuffle] = useState(0);
   const [newsletterEmail, setNewsletterEmail] = useState('');
   const [newsletterStatus, setNewsletterStatus] = useState<{ ok: boolean; text: string } | null>(
     null
@@ -38,16 +43,14 @@ export const HomeView: React.FC<HomeViewProps> = ({
     PRODUCTS.find((p) => p.id === 'bf-27')!, // Prada Candy Florale EDT for Women
   ];
 
-  const curatedDealIds = ['bf-61', 'bf-101', 'bf-258', 'bf-422', 'bf-499', 'bf-21'];
-
-  const featuredProducts =
-    featuredTab === 'deals'
-      ? curatedDealIds
-          .map((id) => PRODUCTS.find((p) => p.id === id))
-          .filter((p): p is Product => Boolean(p))
-      : PRODUCTS.filter((p) =>
-          featuredTab === 'bestsellers' ? p.tag === 'Bestseller' : p.tag === 'Luxury'
-        ).slice(0, 6);
+  const featuredProducts = useMemo(
+    () =>
+      selectCuratedEditProducts(PRODUCTS, featuredTab, {
+        limit: 6,
+        rotationOffset: curatedShuffle,
+      }),
+    [featuredTab, curatedShuffle]
+  );
 
   const handleNewsletterSubmit = (e: React.FormEvent) => {
     e.preventDefault();
@@ -237,7 +240,7 @@ export const HomeView: React.FC<HomeViewProps> = ({
       </section>
 
       {/* Section 3: Featured Product Grid */}
-      <section aria-labelledby="featured-heading" className="border-t border-[#EFE3E3] pt-10 sm:pt-12">
+      <section aria-labelledby="featured-heading" className="scroll-mt-32 border-t border-[#EFE3E3] pt-10 sm:pt-12">
         <div className="flex flex-wrap items-center justify-between gap-4 mb-5 sm:mb-6">
           <div>
             <h2
@@ -247,31 +250,43 @@ export const HomeView: React.FC<HomeViewProps> = ({
               Curated edits
             </h2>
             <p className="mt-1 text-sm text-[#755A60]">
-              Weekly markdowns, dermatologist staples, and luxury prestige icons.
+              Auto-set daily across departments · Weekly markdowns, cult staples &amp; luxury icons.
             </p>
           </div>
 
-          <div className="inline-flex w-full sm:w-auto items-center gap-1 rounded-lg bg-[#F7EAEC] p-1">
-            {(
-              [
-                ['deals', 'Weekly Deals'],
-                ['bestsellers', 'Must-Haves'],
-                ['luxury', 'Luxury Edit'],
-              ] as const
-            ).map(([tabKey, label]) => (
-              <button
-                key={tabKey}
-                type="button"
-                onClick={() => setFeaturedTab(tabKey)}
-                className={`flex-1 sm:flex-none text-center rounded-md px-2.5 sm:px-3.5 py-1.5 text-xs font-semibold transition-colors whitespace-nowrap ${
-                  featuredTab === tabKey
-                    ? 'bg-white text-[#241115] shadow-xs'
-                    : 'text-[#755A60] hover:text-[#241115]'
-                }`}
-              >
-                {label}
-              </button>
-            ))}
+          <div className="flex flex-wrap items-center gap-2 w-full sm:w-auto">
+            <div className="inline-flex flex-1 sm:flex-initial items-center gap-1 rounded-lg bg-[#F7EAEC] p-1">
+              {(
+                [
+                  ['deals', 'Weekly Deals'],
+                  ['bestsellers', 'Must-Haves'],
+                  ['luxury', 'Luxury Edit'],
+                ] as const
+              ).map(([tabKey, label]) => (
+                <button
+                  key={tabKey}
+                  type="button"
+                  onClick={() => setFeaturedTab(tabKey)}
+                  aria-pressed={featuredTab === tabKey}
+                  className={`flex-1 sm:flex-none text-center rounded-md px-2.5 sm:px-3.5 py-1.5 text-xs font-semibold transition-colors whitespace-nowrap ${
+                    featuredTab === tabKey
+                      ? 'bg-white text-[#241115] shadow-xs'
+                      : 'text-[#755A60] hover:text-[#241115]'
+                  }`}
+                >
+                  {label}
+                </button>
+              ))}
+            </div>
+            <button
+              type="button"
+              onClick={() => setCuratedShuffle((n) => n + 1)}
+              aria-label="Shuffle auto-set curated products"
+              className="inline-flex items-center gap-1.5 rounded-lg border border-[#E5D3D5] bg-white px-3 py-2 text-xs font-semibold text-[#593E43] transition-colors hover:border-[#B91C1C] hover:text-[#B91C1C] whitespace-nowrap shrink-0"
+            >
+              <RefreshCw className="h-3.5 w-3.5" aria-hidden="true" />
+              <span>Shuffle</span>
+            </button>
           </div>
         </div>
 

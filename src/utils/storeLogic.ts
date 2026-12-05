@@ -1288,3 +1288,194 @@ export function filterDirectoryBrands(
     return true;
   });
 }
+
+export type CuratedEditTab = 'deals' | 'bestsellers' | 'luxury';
+
+const CURATED_EXCLUDED_PRODUCT_IDS = new Set([
+  'bf-21', // Uses an oat-chart infographic instead of a clean bottle packshot
+  'bf-1586', // Uses retail imported stamp & text graphic sidebar
+  'bf-1249', // Uses baked promotional copy overlay on product image
+]);
+
+const CURATED_NON_EDITORIAL_NAME_RE =
+  /swatch|shade\s*card|color\s*chart|anti\s*orange|concentrate|cotton\s*buds|ear\s*protection|talcum|deostick|deodorant\s*stick|combo|twin\s*pack|2\s*piece|refill\s*pack|sachet|tester|vial|miniature/i;
+
+const CURATED_CATEGORY_ORDER: Record<CuratedEditTab, Array<Exclude<CategoryId, 'all'>>> = {
+  deals: ['hair', 'skin', 'appliances', 'fragrance', 'makeup', 'mom-baby', 'bath-body'],
+  bestsellers: ['skin', 'hair', 'makeup', 'appliances', 'fragrance', 'mom-baby', 'bath-body'],
+  luxury: ['fragrance', 'appliances', 'hair', 'skin', 'bath-body', 'makeup', 'mom-baby'],
+};
+
+const ICONIC_MUST_HAVE_BRANDS = new Set([
+  'olaplex',
+  'cerave',
+  'the ordinary',
+  'bioderma',
+  'sally hansen',
+  'tigi bed head',
+  'alan truman',
+  'ikonic professional',
+  'cetaphil baby',
+  'mothercare',
+  'prada',
+  'davidoff',
+  'colorbar',
+  'l\'oréal professionnel',
+]);
+
+const PRESTIGE_LUXURY_BRANDS = new Set([
+  'hermes',
+  'diptyque',
+  'yves saint laurent',
+  'giorgio armani',
+  'versace',
+  'prada',
+  'chanel',
+  'carolina herrera',
+  'bvlgari',
+  'burberry',
+  'olaplex',
+  'wella professionals',
+  'ikonic professional',
+  'alan truman',
+]);
+
+export function getCuratedRotationSeed(date: Date = new Date()): number {
+  const utcDay = Math.floor(
+    Date.UTC(date.getFullYear(), date.getMonth(), date.getDate()) / 86_400_000
+  );
+  return Math.abs(utcDay);
+}
+
+export function isPhotogenicCuratedCandidate(product: Product): boolean {
+  if (!product.inStock) return false;
+  if (CURATED_EXCLUDED_PRODUCT_IDS.has(product.id)) return false;
+  const img = (product.imageUrl || '').trim();
+  if (!img || (!/^https?:\/\//i.test(img) && !img.startsWith('/'))) return false;
+  if (product.price < 350) return false;
+  if (CURATED_NON_EDITORIAL_NAME_RE.test(product.name)) return false;
+  return true;
+}
+
+export function selectCuratedEditProducts(
+  products: Product[],
+  tab: CuratedEditTab,
+  options: {
+    limit?: number;
+    rotationOffset?: number;
+    date?: Date;
+  } = {}
+): Product[] {
+  const limit = Math.max(1, options.limit ?? 6);
+  const seed = getCuratedRotationSeed(options.date) + Math.max(0, Math.floor(options.rotationOffset ?? 0));
+
+  const photogenic = products.filter(isPhotogenicCuratedCandidate);
+
+  const tabFiltered = photogenic.filter((p) => {
+    const disc = getDiscountPercent(p.price, p.mrp);
+    if (tab === 'deals') {
+      return disc >= 15;
+    }
+    if (tab === 'bestsellers') {
+      return p.tag === 'Bestseller' || p.tag === 'Salon Pro' || (p.rating >= 4.8 && p.reviewCount >= 120);
+    }
+    return p.tag === 'Luxury' || p.price >= 3000;
+  });
+
+  const scoreProduct = (p: Product): number => {
+    const disc = getDiscountPercent(p.price, p.mrp);
+    const brandLower = p.brand.toLowerCase();
+    const popularity = p.rating * 10 + Math.log10(p.reviewCount + 10) * 8;
+    if (tab === 'deals') {
+      return (
+        disc * 1.6 +
+        popularity +
+        (ICONIC_MUST_HAVE_BRANDS.has(brandLower) ? 10 : 0) +
+        (p.tag === 'Weekly Deal' ? 6 : 0)
+      );
+    }
+    if (tab === 'bestsellers') {
+      return (
+        popularity +
+        (p.tag === 'Bestseller' ? 14 : p.tag === 'Salon Pro' ? 9 : 0) +
+        (ICONIC_MUST_HAVE_BRANDS.has(brandLower) ? 16 : 0)
+      );
+    }
+    const pricePrestige = Math.min(24, Math.floor(p.price / 550));
+    return (
+      popularity +
+      pricePrestige +
+      (p.tag === 'Luxury' ? 18 : 0) +
+      (PRESTIGE_LUXURY_BRANDS.has(brandLower) ? 20 : 0)
+    );
+  };
+
+  // Group highest-scoring unique-brand items per category so each category rotates across top picks
+  const categoryOrder = CURATED_CATEGORY_ORDER[tab];
+  const byCategory = new Map<Exclude<CategoryId, 'all'>, Product[]>();
+  for (const cat of categoryOrder) {
+    const catPool = tabFiltered
+      .filter((p) => p.category === cat)
+      .sort((a, b) => scoreProduct(b) - scoreProduct(a) || a.id.localeCompare(b.id));
+
+    const uniqueBrandTop: Product[] = [];
+    const seenCatBrands = new Set<string>();
+    for (const item of catPool) {
+      const bKey = item.brand.toLowerCase();
+      if (!seenCatBrands.has(bKey)) {
+        seenCatBrands.add(bKey);
+        uniqueBrandTop.push(item);
+      }
+      if (uniqueBrandTop.length >= 6) break;
+    }
+    if (uniqueBrandTop.length > 0) {
+      byCategory.set(cat, uniqueBrandTop);
+    }
+  }
+
+  const picked: Product[] = [];
+  const pickedIds = new Set<string>();
+  const pickedBrands = new Set<string>();
+
+  const tryPickFromList = (list: Product[], startIdx: number): boolean => {
+    for (let step = 0; step < list.length; step++) {
+      const candidate = list[(startIdx + step) % list.length];
+      const bKey = candidate.brand.toLowerCase();
+      if (!pickedIds.has(candidate.id) && !pickedBrands.has(bKey)) {
+        picked.push(candidate);
+        pickedIds.add(candidate.id);
+        pickedBrands.add(bKey);
+        return true;
+      }
+    }
+    return false;
+  };
+
+  // Pass 1: Pick 1 hero item per department following priority order & daily/user rotation
+  for (let i = 0; i < categoryOrder.length && picked.length < limit; i++) {
+    const cat = categoryOrder[i];
+    const list = byCategory.get(cat);
+    if (!list || list.length === 0) continue;
+    tryPickFromList(list, (seed + i) % list.length);
+  }
+
+  // Pass 2: If fewer than `limit` categories had eligible items, top up with top-scored remaining distinct-brand items
+  if (picked.length < limit) {
+    const remainingPool = [...tabFiltered]
+      .sort((a, b) => scoreProduct(b) - scoreProduct(a) || a.id.localeCompare(b.id));
+    if (remainingPool.length > 0) {
+      const topSlice = remainingPool.slice(0, Math.min(remainingPool.length, 36));
+      for (let round = 0; round < topSlice.length && picked.length < limit; round++) {
+        const candidate = topSlice[(seed + round) % topSlice.length];
+        const bKey = candidate.brand.toLowerCase();
+        if (!pickedIds.has(candidate.id) && !pickedBrands.has(bKey)) {
+          picked.push(candidate);
+          pickedIds.add(candidate.id);
+          pickedBrands.add(bKey);
+        }
+      }
+    }
+  }
+
+  return picked.slice(0, limit);
+}
