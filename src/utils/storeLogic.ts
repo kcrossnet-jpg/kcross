@@ -1480,8 +1480,16 @@ export function selectCuratedEditProducts(
   return picked.slice(0, limit);
 }
 
+export const DEFAULT_WORKERS_ORDER_NOTIFY_URL =
+  'https://kcross-india-store.kcross-net.workers.dev/api/orders/notify';
+
 export const DEFAULT_LINKED_ORDER_NOTIFY_URL =
   'https://ais-dev-m74s7pmzbjtzijkkao2zb3-175090436975.asia-east1.run.app/api/orders/notify';
+
+export const DEFAULT_LINKED_ORDER_NOTIFY_URLS = [
+  DEFAULT_WORKERS_ORDER_NOTIFY_URL,
+  DEFAULT_LINKED_ORDER_NOTIFY_URL,
+] as const;
 
 const CLOUD_RUN_AI_STUDIO_ORIGIN_RE =
   /^https:\/\/ais-(?:dev|pre)-[a-z0-9-]+-\d+\.[a-z0-9-]+\.run\.app$/i;
@@ -1537,7 +1545,9 @@ export function collectOrderNotifyTargets(envWebhookUrl?: string): string[] {
     }
   };
 
-  addCandidate(DEFAULT_LINKED_ORDER_NOTIFY_URL);
+  for (const url of DEFAULT_LINKED_ORDER_NOTIFY_URLS) {
+    addCandidate(url);
+  }
   if (envWebhookUrl && envWebhookUrl.trim()) {
     for (const part of envWebhookUrl.split(',')) {
       addCandidate(part);
@@ -1556,7 +1566,8 @@ export function isTrustedNotificationOrigin(origin: string, appUrl?: string): bo
       normalized === 'http://localhost:3000' ||
       normalized === 'https://localhost:3000' ||
       normalized === 'https://kcrossindia.store' ||
-      normalized === 'https://www.kcrossindia.store'
+      normalized === 'https://www.kcrossindia.store' ||
+      normalized === 'https://kcross-india-store.kcross-net.workers.dev'
     ) {
       return true;
     }
@@ -1621,4 +1632,148 @@ export function buildRemoteOrderNotifyBody(params: {
     sentAt: params.sentAt ?? new Date().toISOString(),
   };
 }
+
+export interface SanitizedStoreConnection {
+  storeName: string;
+  tagline: string;
+  domain: string;
+  backupBackendUrl: string;
+  currency: 'INR';
+  apiKeyConfigured: boolean;
+  webhookUrl: string;
+  webhookEnabled: boolean;
+  autoSyncStorefront: boolean;
+  lastSyncAt: string;
+  syncStatus: 'connected' | 'disconnected';
+}
+
+export interface StoreWebhookLogEntry {
+  id: string;
+  event: string;
+  payloadSummary: string;
+  status: 'delivered' | 'queued' | 'failed';
+  statusCode: number;
+  createdAt: string;
+}
+
+export interface SanitizedStoreSyncBackup {
+  counts: {
+    products: number;
+    priceLogs: number;
+    inventoryMovements: number;
+    customers: number;
+    orders: number;
+  };
+  connection: SanitizedStoreConnection;
+  webhookLogs: StoreWebhookLogEntry[];
+}
+
+export function sanitizeStoreSyncBackup(raw: unknown): SanitizedStoreSyncBackup | null {
+  if (!raw || typeof raw !== 'object' || Array.isArray(raw)) {
+    return null;
+  }
+  const obj = raw as Record<string, unknown>;
+  const conn =
+    obj.connection && typeof obj.connection === 'object' && !Array.isArray(obj.connection)
+      ? (obj.connection as Record<string, unknown>)
+      : null;
+
+  if (!conn) {
+    return null;
+  }
+
+  const rawDomain = typeof conn.domain === 'string' ? conn.domain.trim() : '';
+  const safeDomain =
+    rawDomain && isSafeHttpsWebhookUrl(rawDomain)
+      ? new URL(rawDomain).origin
+      : 'https://kcross-india-store.kcross-net.workers.dev';
+
+  const rawBackupBackend =
+    typeof conn.backupBackendUrl === 'string' ? conn.backupBackendUrl.trim() : '';
+  const safeBackupBackend =
+    rawBackupBackend && isSafeHttpsWebhookUrl(rawBackupBackend)
+      ? new URL(rawBackupBackend).toString()
+      : '';
+
+  const rawWebhook = typeof conn.webhookUrl === 'string' ? conn.webhookUrl.trim() : '';
+  const safeWebhook =
+    rawWebhook && isSafeHttpsWebhookUrl(rawWebhook)
+      ? new URL(rawWebhook).toString()
+      : DEFAULT_WORKERS_ORDER_NOTIFY_URL;
+
+  const storeName =
+    typeof conn.storeName === 'string' && conn.storeName.trim()
+      ? conn.storeName.trim().slice(0, 80)
+      : 'kcross india store';
+  const tagline =
+    typeof conn.tagline === 'string' && conn.tagline.trim()
+      ? conn.tagline.trim().slice(0, 120)
+      : 'India Beauty Commerce';
+
+  const rawApiKey = typeof conn.apiKey === 'string' ? conn.apiKey.trim() : '';
+  const lastSyncAt =
+    typeof conn.lastSyncAt === 'string' && !Number.isNaN(Date.parse(conn.lastSyncAt))
+      ? new Date(conn.lastSyncAt).toISOString()
+      : new Date().toISOString();
+
+  const rawLogs = Array.isArray(obj.webhookLogs) ? obj.webhookLogs : [];
+  const webhookLogs: StoreWebhookLogEntry[] = rawLogs
+    .slice(0, 50)
+    .map((entry, idx): StoreWebhookLogEntry | null => {
+      if (!entry || typeof entry !== 'object' || Array.isArray(entry)) return null;
+      const item = entry as Record<string, unknown>;
+      const id =
+        typeof item.id === 'string' && item.id.trim()
+          ? item.id.trim().slice(0, 64)
+          : `wh_log_${idx}`;
+      const event =
+        typeof item.event === 'string' && item.event.trim()
+          ? item.event.trim().slice(0, 64)
+          : 'sync.event';
+      const payloadSummary =
+        typeof item.payloadSummary === 'string'
+          ? item.payloadSummary.trim().slice(0, 240)
+          : '';
+      const rawStatus = typeof item.status === 'string' ? item.status.trim() : 'delivered';
+      const status: StoreWebhookLogEntry['status'] =
+        rawStatus === 'failed' ? 'failed' : rawStatus === 'queued' ? 'queued' : 'delivered';
+      const statusCode =
+        typeof item.statusCode === 'number' && Number.isFinite(item.statusCode)
+          ? Math.min(599, Math.max(100, Math.round(item.statusCode)))
+          : 200;
+      const createdAt =
+        typeof item.createdAt === 'string' && !Number.isNaN(Date.parse(item.createdAt))
+          ? new Date(item.createdAt).toISOString()
+          : lastSyncAt;
+      return { id, event, payloadSummary, status, statusCode, createdAt };
+    })
+    .filter((entry): entry is StoreWebhookLogEntry => entry !== null);
+
+  return {
+    counts: {
+      products: Array.isArray(obj.products) ? obj.products.length : 0,
+      priceLogs: Array.isArray(obj.priceLogs) ? obj.priceLogs.length : 0,
+      inventoryMovements: Array.isArray(obj.inventoryMovements)
+        ? obj.inventoryMovements.length
+        : 0,
+      customers: Array.isArray(obj.customers) ? obj.customers.length : 0,
+      orders: Array.isArray(obj.orders) ? obj.orders.length : 0,
+    },
+    connection: {
+      storeName,
+      tagline,
+      domain: safeDomain,
+      backupBackendUrl: safeBackupBackend,
+      currency: 'INR',
+      apiKeyConfigured: rawApiKey.length > 0,
+      webhookUrl: safeWebhook,
+      webhookEnabled: conn.webhookEnabled !== false,
+      autoSyncStorefront: conn.autoSyncStorefront !== false,
+      lastSyncAt,
+      syncStatus: conn.syncStatus === 'disconnected' ? 'disconnected' : 'connected',
+    },
+    webhookLogs,
+  };
+}
+
 

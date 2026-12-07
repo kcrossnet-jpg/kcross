@@ -7,9 +7,13 @@ import {
 export interface LinkedNotifyEndpointStatus {
   ok: boolean;
   connected: boolean;
+  storeName?: string;
+  domain?: string;
+  syncStatus?: 'connected' | 'disconnected';
   targetOrigin: string | null;
   targetPath: string | null;
   linkedUrl: string | null;
+  targets?: string[];
 }
 
 export async function getLinkedOrderNotifyStatus(): Promise<LinkedNotifyEndpointStatus | null> {
@@ -24,9 +28,13 @@ export async function getLinkedOrderNotifyStatus(): Promise<LinkedNotifyEndpoint
       return {
         ok: data.ok,
         connected: data.connected,
+        storeName: data.storeName,
+        domain: data.domain,
+        syncStatus: data.syncStatus,
         targetOrigin: data.targetOrigin ?? null,
         targetPath: data.targetPath ?? null,
         linkedUrl: data.linkedUrl ?? null,
+        targets: Array.isArray(data.targets) ? data.targets : undefined,
       };
     }
   } catch {

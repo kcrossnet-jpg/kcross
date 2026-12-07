@@ -2860,13 +2860,69 @@ test('linked /api/orders/notify webhook validation, trusted origins, and payload
   assert.ok(remoteBody.text.includes('LK-204518'));
   assert.equal(remoteBody.sentAt, '2026-12-07T08:00:00.000Z');
 
-  const { collectOrderNotifyTargets } = await import('./storeLogic');
+  const {
+    collectOrderNotifyTargets,
+    DEFAULT_WORKERS_ORDER_NOTIFY_URL,
+    sanitizeStoreSyncBackup,
+  } = await import('./storeLogic');
   const merged = collectOrderNotifyTargets(
     `https://kcross-india-store.kcross-net.workers.dev/, ${DEFAULT_LINKED_ORDER_NOTIFY_URL}, https://localhost:9999/bad`
   );
   assert.deepEqual(merged, [
+    DEFAULT_WORKERS_ORDER_NOTIFY_URL,
     DEFAULT_LINKED_ORDER_NOTIFY_URL,
     'https://kcross-india-store.kcross-net.workers.dev/',
   ]);
+
+  // Verify Workers origin is also trusted
+  assert.equal(
+    isTrustedNotificationOrigin('https://kcross-india-store.kcross-net.workers.dev'),
+    true
+  );
+
+  // Verify backup JSON parser strips raw apiKey and rejects unsafe URLs
+  const sanitized = sanitizeStoreSyncBackup({
+    products: [],
+    priceLogs: [],
+    inventoryMovements: [],
+    customers: [],
+    orders: [],
+    connection: {
+      storeName: 'kcross india store',
+      tagline: 'India Beauty Commerce',
+      domain: 'https://kcross-india-store.kcross-net.workers.dev',
+      backupBackendUrl: 'http://127.0.0.1:8080/unsafe',
+      currency: 'INR',
+      apiKey: 'sample_placeholder_token_not_returned',
+      webhookUrl: 'https://kcross-india-store.kcross-net.workers.dev/api/orders/notify',
+      webhookEnabled: true,
+      autoSyncStorefront: true,
+      lastSyncAt: '2026-12-07T08:28:23.299Z',
+      syncStatus: 'connected',
+    },
+    webhookLogs: [
+      {
+        id: 'wh_96272744',
+        event: 'backup.restored',
+        payloadSummary: 'Restored backup snapshot (0 products, 0 orders, 0 customers)',
+        status: 'delivered',
+        statusCode: 200,
+        createdAt: '2026-12-07T08:28:23.299Z',
+      },
+    ],
+  });
+  assert.ok(sanitized);
+  assert.equal(sanitized.connection.storeName, 'kcross india store');
+  assert.equal(sanitized.connection.domain, 'https://kcross-india-store.kcross-net.workers.dev');
+  assert.equal(sanitized.connection.webhookUrl, DEFAULT_WORKERS_ORDER_NOTIFY_URL);
+  assert.equal(sanitized.connection.backupBackendUrl, '');
+  assert.equal(sanitized.connection.apiKeyConfigured, true);
+  assert.equal('apiKey' in sanitized.connection, false);
+  assert.equal(sanitized.connection.syncStatus, 'connected');
+  assert.equal(sanitized.webhookLogs.length, 1);
+  assert.equal(sanitized.webhookLogs[0].event, 'backup.restored');
+
+  assert.equal(sanitizeStoreSyncBackup({ products: [] }), null);
 });
+
 

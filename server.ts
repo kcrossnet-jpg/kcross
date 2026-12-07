@@ -64,8 +64,16 @@ interface NotifyRequestBody {
   estimatedDelivery?: unknown;
 }
 
+const DEFAULT_WORKERS_ORDER_NOTIFY_URL =
+  'https://kcross-india-store.kcross-net.workers.dev/api/orders/notify';
+
 const DEFAULT_LINKED_ORDER_NOTIFY_URL =
   'https://ais-dev-m74s7pmzbjtzijkkao2zb3-175090436975.asia-east1.run.app/api/orders/notify';
+
+const DEFAULT_LINKED_ORDER_NOTIFY_URLS = [
+  DEFAULT_WORKERS_ORDER_NOTIFY_URL,
+  DEFAULT_LINKED_ORDER_NOTIFY_URL,
+] as const;
 
 const CLOUD_RUN_AI_STUDIO_ORIGIN_RE =
   /^https:\/\/ais-(?:dev|pre)-[a-z0-9-]+-\d+\.[a-z0-9-]+\.run\.app$/i;
@@ -113,6 +121,7 @@ function isTrustedOrderNotifyOrigin(origin: string): boolean {
       normalized === 'https://localhost:3000' ||
       normalized === 'https://kcrossindia.store' ||
       normalized === 'https://www.kcrossindia.store' ||
+      normalized === 'https://kcross-india-store.kcross-net.workers.dev' ||
       CLOUD_RUN_AI_STUDIO_ORIGIN_RE.test(normalized)
     ) {
       return true;
@@ -151,12 +160,17 @@ function resolveOrderNotifyTargetUrls(): string[] {
     }
   };
 
-  addCandidate(DEFAULT_LINKED_ORDER_NOTIFY_URL);
+  for (const url of DEFAULT_LINKED_ORDER_NOTIFY_URLS) {
+    addCandidate(url);
+  }
   const configured = (process.env.ORDER_EMAIL_WEBHOOK_URL || '').trim();
   if (configured) {
     for (const part of configured.split(',')) {
       addCandidate(part);
     }
+  }
+  if (storeSyncState.connection.webhookEnabled && storeSyncState.connection.webhookUrl) {
+    addCandidate(storeSyncState.connection.webhookUrl);
   }
   return targets;
 }
@@ -171,6 +185,93 @@ function isSelfLoopEndpoint(targetUrl: string): boolean {
   } catch {
     return false;
   }
+}
+
+interface StoreSyncWebhookLog {
+  id: string;
+  event: string;
+  payloadSummary: string;
+  status: 'delivered' | 'queued' | 'failed';
+  statusCode: number;
+  createdAt: string;
+}
+
+interface StoreSyncConnectionState {
+  storeName: string;
+  tagline: string;
+  domain: string;
+  backupBackendUrl: string;
+  currency: 'INR';
+  webhookUrl: string;
+  webhookEnabled: boolean;
+  autoSyncStorefront: boolean;
+  lastSyncAt: string;
+  syncStatus: 'connected' | 'disconnected';
+}
+
+const storeSyncState: {
+  connection: StoreSyncConnectionState;
+  counts: {
+    products: number;
+    priceLogs: number;
+    inventoryMovements: number;
+    customers: number;
+    orders: number;
+  };
+  webhookLogs: StoreSyncWebhookLog[];
+} = {
+  connection: {
+    storeName: 'kcross india store',
+    tagline: 'India Beauty Commerce',
+    domain: isSafeHttpsEndpoint(process.env.STORE_SYNC_DOMAIN || '')
+      ? new URL((process.env.STORE_SYNC_DOMAIN || '').trim()).origin
+      : 'https://kcross-india-store.kcross-net.workers.dev',
+    backupBackendUrl: '',
+    currency: 'INR',
+    webhookUrl: DEFAULT_WORKERS_ORDER_NOTIFY_URL,
+    webhookEnabled: true,
+    autoSyncStorefront: true,
+    lastSyncAt: '2026-12-07T08:28:23.299Z',
+    syncStatus: 'connected',
+  },
+  counts: {
+    products: 0,
+    priceLogs: 0,
+    inventoryMovements: 0,
+    customers: 0,
+    orders: 0,
+  },
+  webhookLogs: [
+    {
+      id: 'wh_96272744',
+      event: 'backup.restored',
+      payloadSummary: 'Restored backup snapshot (0 products, 0 orders, 0 customers)',
+      status: 'delivered',
+      statusCode: 200,
+      createdAt: '2026-12-07T08:28:23.299Z',
+    },
+  ],
+};
+
+function appendStoreSyncLog(entry: StoreSyncWebhookLog) {
+  storeSyncState.webhookLogs = [entry, ...storeSyncState.webhookLogs].slice(0, 25);
+  storeSyncState.connection.lastSyncAt = entry.createdAt;
+}
+
+function getConfiguredSyncApiKey(): string {
+  return (process.env.STORE_SYNC_API_KEY || '').trim();
+}
+
+function extractRequestApiKey(req: Request): string {
+  const headerKey = req.headers['x-api-key'];
+  if (typeof headerKey === 'string' && headerKey.trim()) {
+    return headerKey.trim();
+  }
+  const authHeader = req.headers.authorization;
+  if (typeof authHeader === 'string' && authHeader.toLowerCase().startsWith('bearer ')) {
+    return authHeader.slice(7).trim();
+  }
+  return '';
 }
 
 function buildEmailCopy(params: {
@@ -269,13 +370,13 @@ async function startServer() {
     res.json({ ok: true });
   });
 
-  app.use('/api/orders/notify', (req: Request, res: Response, next: NextFunction) => {
+  app.use(['/api/orders/notify', '/api/store-sync'], (req: Request, res: Response, next: NextFunction) => {
     const origin = req.headers.origin;
     if (typeof origin === 'string' && isTrustedOrderNotifyOrigin(origin)) {
       res.setHeader('Access-Control-Allow-Origin', origin);
       res.setHeader('Vary', 'Origin');
       res.setHeader('Access-Control-Allow-Methods', 'GET, POST, OPTIONS');
-      res.setHeader('Access-Control-Allow-Headers', 'Content-Type');
+      res.setHeader('Access-Control-Allow-Headers', 'Content-Type, Authorization, X-API-Key');
     }
     if (req.method === 'OPTIONS') {
       res.status(204).end();
@@ -300,11 +401,153 @@ async function startServer() {
     }
     res.json({
       ok: true,
-      connected: targets.length > 0,
+      connected: targets.length > 0 && storeSyncState.connection.syncStatus === 'connected',
+      storeName: storeSyncState.connection.storeName,
+      domain: storeSyncState.connection.domain,
+      syncStatus: storeSyncState.connection.syncStatus,
+      webhookEnabled: storeSyncState.connection.webhookEnabled,
+      autoSyncStorefront: storeSyncState.connection.autoSyncStorefront,
       targetOrigin,
       targetPath,
       linkedUrl: primaryUrl,
       targets,
+    });
+  });
+
+  app.get('/api/store-sync/connection', (_req: Request, res: Response) => {
+    const targets = resolveOrderNotifyTargetUrls();
+    res.json({
+      ok: true,
+      connection: {
+        ...storeSyncState.connection,
+        apiKeyConfigured: Boolean(getConfiguredSyncApiKey()),
+      },
+      counts: storeSyncState.counts,
+      linkedTargets: targets,
+      webhookLogs: storeSyncState.webhookLogs,
+    });
+  });
+
+  app.post('/api/store-sync/import', (req: Request, res: Response) => {
+    const configuredKey = getConfiguredSyncApiKey();
+    if (!configuredKey) {
+      res.status(503).json({
+        ok: false,
+        error: 'STORE_SYNC_API_KEY is not configured on the server.',
+      });
+      return;
+    }
+    const suppliedKey = extractRequestApiKey(req);
+    if (!suppliedKey || !timingSafeHexEqual(suppliedKey, configuredKey)) {
+      res.status(401).json({
+        ok: false,
+        error: 'Invalid or missing store sync API key.',
+      });
+      return;
+    }
+
+    const body = req.body as Record<string, unknown> | null;
+    const conn =
+      body && typeof body === 'object' && !Array.isArray(body) && body.connection && typeof body.connection === 'object' && !Array.isArray(body.connection)
+        ? (body.connection as Record<string, unknown>)
+        : null;
+
+    if (!conn) {
+      res.status(400).json({ ok: false, error: 'Valid connection JSON object is required.' });
+      return;
+    }
+
+    const rawDomain = typeof conn.domain === 'string' ? conn.domain.trim() : '';
+    const rawWebhook = typeof conn.webhookUrl === 'string' ? conn.webhookUrl.trim() : '';
+    const rawBackup = typeof conn.backupBackendUrl === 'string' ? conn.backupBackendUrl.trim() : '';
+
+    if (rawDomain && !isSafeHttpsEndpoint(rawDomain)) {
+      res.status(400).json({ ok: false, error: 'Connection domain must be a valid public HTTPS URL.' });
+      return;
+    }
+    if (rawWebhook && !isSafeHttpsEndpoint(rawWebhook)) {
+      res.status(400).json({ ok: false, error: 'Webhook URL must be a valid public HTTPS URL.' });
+      return;
+    }
+    if (rawBackup && !isSafeHttpsEndpoint(rawBackup)) {
+      res.status(400).json({ ok: false, error: 'Backup backend URL must be a valid public HTTPS URL.' });
+      return;
+    }
+
+    storeSyncState.connection = {
+      storeName:
+        typeof conn.storeName === 'string' && conn.storeName.trim()
+          ? conn.storeName.trim().slice(0, 80)
+          : storeSyncState.connection.storeName,
+      tagline:
+        typeof conn.tagline === 'string' && conn.tagline.trim()
+          ? conn.tagline.trim().slice(0, 120)
+          : storeSyncState.connection.tagline,
+      domain: rawDomain ? new URL(rawDomain).origin : storeSyncState.connection.domain,
+      backupBackendUrl: rawBackup ? new URL(rawBackup).toString() : '',
+      currency: 'INR',
+      webhookUrl: rawWebhook ? new URL(rawWebhook).toString() : storeSyncState.connection.webhookUrl,
+      webhookEnabled: conn.webhookEnabled !== false,
+      autoSyncStorefront: conn.autoSyncStorefront !== false,
+      lastSyncAt:
+        typeof conn.lastSyncAt === 'string' && !Number.isNaN(Date.parse(conn.lastSyncAt))
+          ? new Date(conn.lastSyncAt).toISOString()
+          : new Date().toISOString(),
+      syncStatus: conn.syncStatus === 'disconnected' ? 'disconnected' : 'connected',
+    };
+
+    storeSyncState.counts = {
+      products: Array.isArray(body?.products) ? body.products.length : 0,
+      priceLogs: Array.isArray(body?.priceLogs) ? body.priceLogs.length : 0,
+      inventoryMovements: Array.isArray(body?.inventoryMovements)
+        ? body.inventoryMovements.length
+        : 0,
+      customers: Array.isArray(body?.customers) ? body.customers.length : 0,
+      orders: Array.isArray(body?.orders) ? body.orders.length : 0,
+    };
+
+    if (Array.isArray(body?.webhookLogs)) {
+      const sanitizedLogs: StoreSyncWebhookLog[] = [];
+      for (const item of body.webhookLogs.slice(0, 25)) {
+        if (!item || typeof item !== 'object' || Array.isArray(item)) continue;
+        const logObj = item as Record<string, unknown>;
+        const rawStatus = typeof logObj.status === 'string' ? logObj.status : 'delivered';
+        sanitizedLogs.push({
+          id:
+            typeof logObj.id === 'string' && logObj.id.trim()
+              ? logObj.id.trim().slice(0, 64)
+              : `wh_${Date.now().toString(36)}`,
+          event:
+            typeof logObj.event === 'string' && logObj.event.trim()
+              ? logObj.event.trim().slice(0, 64)
+              : 'sync.event',
+          payloadSummary:
+            typeof logObj.payloadSummary === 'string'
+              ? logObj.payloadSummary.trim().slice(0, 240)
+              : '',
+          status:
+            rawStatus === 'failed' ? 'failed' : rawStatus === 'queued' ? 'queued' : 'delivered',
+          statusCode:
+            typeof logObj.statusCode === 'number' && Number.isFinite(logObj.statusCode)
+              ? Math.min(599, Math.max(100, Math.round(logObj.statusCode)))
+              : 200,
+          createdAt:
+            typeof logObj.createdAt === 'string' && !Number.isNaN(Date.parse(logObj.createdAt))
+              ? new Date(logObj.createdAt).toISOString()
+              : new Date().toISOString(),
+        });
+      }
+      storeSyncState.webhookLogs = sanitizedLogs;
+    }
+
+    res.status(200).json({
+      ok: true,
+      connection: {
+        ...storeSyncState.connection,
+        apiKeyConfigured: true,
+      },
+      counts: storeSyncState.counts,
+      linkedTargets: resolveOrderNotifyTargetUrls(),
     });
   });
 
@@ -647,8 +890,21 @@ async function startServer() {
       }
     }
 
+    const syncEvent =
+      stage === 'Placed'
+        ? 'order.created'
+        : stage === 'Processing'
+          ? 'order.processing'
+          : stage === 'Shipped'
+            ? 'order.shipped'
+            : 'order.delivered';
+
     const forwardPayload = JSON.stringify({
       notificationId,
+      event: syncEvent,
+      storeName: storeSyncState.connection.storeName,
+      domain: storeSyncState.connection.domain,
+      currency: storeSyncState.connection.currency,
       orderNumber,
       stage,
       status,
@@ -664,15 +920,21 @@ async function startServer() {
       sentAt,
     });
 
+    const configuredSyncKey = getConfiguredSyncApiKey();
     const targetResults = await Promise.all(
       webhookTargets.map(async (targetUrl) => {
         try {
+          const outboundHeaders: Record<string, string> = {
+            'Content-Type': 'application/json',
+            Accept: 'application/json',
+          };
+          if (configuredSyncKey) {
+            outboundHeaders['X-API-Key'] = configuredSyncKey;
+            outboundHeaders.Authorization = `Bearer ${configuredSyncKey}`;
+          }
           const resp = await fetch(targetUrl, {
             method: 'POST',
-            headers: {
-              'Content-Type': 'application/json',
-              Accept: 'application/json',
-            },
+            headers: outboundHeaders,
             redirect: 'manual',
             signal: AbortSignal.timeout(6000),
             body: forwardPayload,
@@ -700,6 +962,15 @@ async function startServer() {
         deliveryChannel = 'webhook';
       }
     }
+
+    appendStoreSyncLog({
+      id: `wh_${Date.now().toString(36)}`,
+      event: syncEvent,
+      payloadSummary: `Order ${orderNumber} (${stage}) dispatched`,
+      status: remoteSynced ? 'delivered' : 'queued',
+      statusCode: 200,
+      createdAt: sentAt,
+    });
 
     res.status(200).json({
       ok: true,
