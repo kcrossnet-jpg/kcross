@@ -157,6 +157,8 @@ export interface OrderEmailNotification {
   previewText: string;
   sentAt: string;
   deliveryChannel: 'email-api' | 'webhook' | 'automated-dispatch';
+  linkedEndpoint?: string;
+  remoteSynced?: boolean;
 }
 
 export interface PendingCheckoutDraft {

@@ -1479,3 +1479,146 @@ export function selectCuratedEditProducts(
 
   return picked.slice(0, limit);
 }
+
+export const DEFAULT_LINKED_ORDER_NOTIFY_URL =
+  'https://ais-dev-m74s7pmzbjtzijkkao2zb3-175090436975.asia-east1.run.app/api/orders/notify';
+
+const CLOUD_RUN_AI_STUDIO_ORIGIN_RE =
+  /^https:\/\/ais-(?:dev|pre)-[a-z0-9-]+-\d+\.[a-z0-9-]+\.run\.app$/i;
+
+export function isSafeHttpsWebhookUrl(rawUrl: string): boolean {
+  const trimmed = (rawUrl || '').trim();
+  if (!trimmed) return false;
+  try {
+    const parsed = new URL(trimmed);
+    if (parsed.protocol !== 'https:') return false;
+    if (parsed.username || parsed.password) return false;
+    const host = parsed.hostname.replace(/^\[|\]$/g, '').toLowerCase();
+    if (
+      !host ||
+      host === 'localhost' ||
+      host === '127.0.0.1' ||
+      host === '0.0.0.0' ||
+      host === '::1' ||
+      host.startsWith('10.') ||
+      host.startsWith('192.168.') ||
+      host.startsWith('169.254.') ||
+      host.startsWith('fc00:') ||
+      host.startsWith('fd') ||
+      host.startsWith('fe80:') ||
+      host.endsWith('.local') ||
+      host.endsWith('.internal') ||
+      /^172\.(1[6-9]|2\d|3[0-1])\./.test(host) ||
+      /^100\.(6[4-9]|[7-9]\d|1[0-1]\d|12[0-7])\./.test(host)
+    ) {
+      return false;
+    }
+    return true;
+  } catch {
+    return false;
+  }
+}
+
+export function collectOrderNotifyTargets(envWebhookUrl?: string): string[] {
+  const seen = new Set<string>();
+  const targets: string[] = [];
+
+  const addCandidate = (raw: string) => {
+    const trimmed = raw.trim();
+    if (!trimmed || !isSafeHttpsWebhookUrl(trimmed)) return;
+    try {
+      const normalized = new URL(trimmed).toString();
+      if (!seen.has(normalized)) {
+        seen.add(normalized);
+        targets.push(normalized);
+      }
+    } catch {
+      // Ignore invalid URL
+    }
+  };
+
+  addCandidate(DEFAULT_LINKED_ORDER_NOTIFY_URL);
+  if (envWebhookUrl && envWebhookUrl.trim()) {
+    for (const part of envWebhookUrl.split(',')) {
+      addCandidate(part);
+    }
+  }
+  return targets;
+}
+
+export function isTrustedNotificationOrigin(origin: string, appUrl?: string): boolean {
+  const trimmed = (origin || '').trim();
+  if (!trimmed) return false;
+  try {
+    const parsed = new URL(trimmed);
+    const normalized = parsed.origin;
+    if (
+      normalized === 'http://localhost:3000' ||
+      normalized === 'https://localhost:3000' ||
+      normalized === 'https://kcrossindia.store' ||
+      normalized === 'https://www.kcrossindia.store'
+    ) {
+      return true;
+    }
+    if (CLOUD_RUN_AI_STUDIO_ORIGIN_RE.test(normalized)) {
+      return true;
+    }
+    if (appUrl && appUrl.trim()) {
+      try {
+        if (new URL(appUrl.trim()).origin === normalized) {
+          return true;
+        }
+      } catch {
+        // Ignore malformed APP_URL
+      }
+    }
+    return false;
+  } catch {
+    return false;
+  }
+}
+
+export interface RemoteOrderNotifyPayload {
+  notificationId: string;
+  orderNumber: string;
+  stage: OrderTimelineStage;
+  status: OrderRecord['status'];
+  recipientEmail: string;
+  customerName: string;
+  total: number;
+  paymentMethod: OrderRecord['paymentMethod'];
+  itemsSummary: string;
+  estimatedDelivery: string;
+  subject: string;
+  previewText: string;
+  text: string;
+  sentAt: string;
+}
+
+export function buildRemoteOrderNotifyBody(params: {
+  order: OrderRecord;
+  notificationId: string;
+  sentAt?: string;
+  targetStatus?: OrderRecord['status'];
+}): RemoteOrderNotifyPayload {
+  const status = params.targetStatus ?? params.order.status;
+  const payload = buildOrderStatusEmailPayload(params.order, status);
+  const formattedTotal = formatINR(payload.total);
+  return {
+    notificationId: params.notificationId,
+    orderNumber: payload.orderNumber,
+    stage: payload.stage,
+    status: payload.status,
+    recipientEmail: payload.recipientEmail,
+    customerName: payload.customerName,
+    total: payload.total,
+    paymentMethod: payload.paymentMethod,
+    itemsSummary: payload.itemsSummary,
+    estimatedDelivery: payload.estimatedDelivery,
+    subject: payload.subject,
+    previewText: payload.previewText,
+    text: `Hi ${payload.customerName},\n\nOrder ${payload.orderNumber} (${formattedTotal} via ${payload.paymentMethod}) status: ${payload.stage}.\nItems: ${payload.itemsSummary}\nEstimated Delivery: ${payload.estimatedDelivery}\n`,
+    sentAt: params.sentAt ?? new Date().toISOString(),
+  };
+}
+

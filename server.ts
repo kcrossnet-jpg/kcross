@@ -64,23 +64,110 @@ interface NotifyRequestBody {
   estimatedDelivery?: unknown;
 }
 
+const DEFAULT_LINKED_ORDER_NOTIFY_URL =
+  'https://ais-dev-m74s7pmzbjtzijkkao2zb3-175090436975.asia-east1.run.app/api/orders/notify';
+
+const CLOUD_RUN_AI_STUDIO_ORIGIN_RE =
+  /^https:\/\/ais-(?:dev|pre)-[a-z0-9-]+-\d+\.[a-z0-9-]+\.run\.app$/i;
+
 function isSafeHttpsEndpoint(rawUrl: string): boolean {
+  const trimmed = (rawUrl || '').trim();
+  if (!trimmed) return false;
   try {
-    const parsed = new URL(rawUrl);
+    const parsed = new URL(trimmed);
     if (parsed.protocol !== 'https:') return false;
-    const host = parsed.hostname.toLowerCase();
+    if (parsed.username || parsed.password) return false;
+    const host = parsed.hostname.replace(/^\[|\]$/g, '').toLowerCase();
     if (
+      !host ||
       host === 'localhost' ||
       host === '127.0.0.1' ||
+      host === '0.0.0.0' ||
       host === '::1' ||
       host.startsWith('10.') ||
       host.startsWith('192.168.') ||
       host.startsWith('169.254.') ||
-      /^172\.(1[6-9]|2\d|3[0-1])\./.test(host)
+      host.startsWith('fc00:') ||
+      host.startsWith('fd') ||
+      host.startsWith('fe80:') ||
+      host.endsWith('.local') ||
+      host.endsWith('.internal') ||
+      /^172\.(1[6-9]|2\d|3[0-1])\./.test(host) ||
+      /^100\.(6[4-9]|[7-9]\d|1[0-1]\d|12[0-7])\./.test(host)
     ) {
       return false;
     }
     return true;
+  } catch {
+    return false;
+  }
+}
+
+function isTrustedOrderNotifyOrigin(origin: string): boolean {
+  const trimmed = (origin || '').trim();
+  if (!trimmed) return false;
+  try {
+    const normalized = new URL(trimmed).origin;
+    if (
+      normalized === 'http://localhost:3000' ||
+      normalized === 'https://localhost:3000' ||
+      normalized === 'https://kcrossindia.store' ||
+      normalized === 'https://www.kcrossindia.store' ||
+      CLOUD_RUN_AI_STUDIO_ORIGIN_RE.test(normalized)
+    ) {
+      return true;
+    }
+    const appUrl = (process.env.APP_URL || '').trim();
+    if (appUrl) {
+      try {
+        if (new URL(appUrl).origin === normalized) {
+          return true;
+        }
+      } catch {
+        // Ignore malformed APP_URL
+      }
+    }
+    return false;
+  } catch {
+    return false;
+  }
+}
+
+function resolveOrderNotifyTargetUrls(): string[] {
+  const seen = new Set<string>();
+  const targets: string[] = [];
+
+  const addCandidate = (raw: string) => {
+    const trimmed = raw.trim();
+    if (!trimmed || !isSafeHttpsEndpoint(trimmed)) return;
+    try {
+      const normalized = new URL(trimmed).toString();
+      if (!seen.has(normalized)) {
+        seen.add(normalized);
+        targets.push(normalized);
+      }
+    } catch {
+      // Ignore malformed candidate
+    }
+  };
+
+  addCandidate(DEFAULT_LINKED_ORDER_NOTIFY_URL);
+  const configured = (process.env.ORDER_EMAIL_WEBHOOK_URL || '').trim();
+  if (configured) {
+    for (const part of configured.split(',')) {
+      addCandidate(part);
+    }
+  }
+  return targets;
+}
+
+function isSelfLoopEndpoint(targetUrl: string): boolean {
+  const appUrl = (process.env.APP_URL || '').trim();
+  if (!appUrl) return false;
+  try {
+    const target = new URL(targetUrl);
+    const self = new URL(appUrl);
+    return target.origin === self.origin && target.pathname === '/api/orders/notify';
   } catch {
     return false;
   }
@@ -180,6 +267,45 @@ async function startServer() {
 
   app.get('/api/health', (_req: Request, res: Response) => {
     res.json({ ok: true });
+  });
+
+  app.use('/api/orders/notify', (req: Request, res: Response, next: NextFunction) => {
+    const origin = req.headers.origin;
+    if (typeof origin === 'string' && isTrustedOrderNotifyOrigin(origin)) {
+      res.setHeader('Access-Control-Allow-Origin', origin);
+      res.setHeader('Vary', 'Origin');
+      res.setHeader('Access-Control-Allow-Methods', 'GET, POST, OPTIONS');
+      res.setHeader('Access-Control-Allow-Headers', 'Content-Type');
+    }
+    if (req.method === 'OPTIONS') {
+      res.status(204).end();
+      return;
+    }
+    next();
+  });
+
+  app.get('/api/orders/notify/status', (_req: Request, res: Response) => {
+    const targets = resolveOrderNotifyTargetUrls();
+    const primaryUrl = targets[0] || null;
+    let targetOrigin: string | null = null;
+    let targetPath: string | null = null;
+    if (primaryUrl) {
+      try {
+        const parsed = new URL(primaryUrl);
+        targetOrigin = parsed.origin;
+        targetPath = parsed.pathname;
+      } catch {
+        // Ignore parse error
+      }
+    }
+    res.json({
+      ok: true,
+      connected: targets.length > 0,
+      targetOrigin,
+      targetPath,
+      linkedUrl: primaryUrl,
+      targets,
+    });
   });
 
   app.get('/api/payments/razorpay/config', (_req: Request, res: Response) => {
@@ -479,10 +605,23 @@ async function startServer() {
     const sentAt = new Date().toISOString();
     const notificationId = `NTF-${orderNumber}-${Date.now().toString(36).toUpperCase()}`;
     let deliveryChannel: 'email-api' | 'webhook' | 'automated-dispatch' = 'automated-dispatch';
+    let remoteSynced = false;
 
     const resendKey = (process.env.RESEND_API_KEY || '').trim();
     const emailFrom = (process.env.ORDER_EMAIL_FROM || 'kcross india store <orders@kcrossindia.store>').trim();
-    const webhookUrl = (process.env.ORDER_EMAIL_WEBHOOK_URL || '').trim();
+    const webhookTargets = resolveOrderNotifyTargetUrls().filter(
+      (url) => isSafeHttpsEndpoint(url) && !isSelfLoopEndpoint(url)
+    );
+    const primaryUrl = webhookTargets[0];
+    let linkedEndpoint: string | undefined;
+    if (primaryUrl) {
+      try {
+        const parsed = new URL(primaryUrl);
+        linkedEndpoint = `${parsed.origin}${parsed.pathname}`;
+      } catch {
+        linkedEndpoint = undefined;
+      }
+    }
 
     if (resendKey) {
       try {
@@ -492,6 +631,7 @@ async function startServer() {
             Authorization: `Bearer ${resendKey}`,
             'Content-Type': 'application/json',
           },
+          signal: AbortSignal.timeout(6000),
           body: JSON.stringify({
             from: emailFrom,
             to: [recipientEmail],
@@ -505,32 +645,71 @@ async function startServer() {
       } catch {
         // Fallback safely to recorded dispatch
       }
-    } else if (webhookUrl && isSafeHttpsEndpoint(webhookUrl)) {
-      try {
-        const resp = await fetch(webhookUrl, {
-          method: 'POST',
-          headers: { 'Content-Type': 'application/json' },
-          body: JSON.stringify({
-            notificationId,
-            orderNumber,
-            stage,
-            status,
-            recipientEmail,
-            subject: copy.subject,
-            text: copy.textBody,
-            sentAt,
-          }),
-        });
-        if (resp.ok) {
-          deliveryChannel = 'webhook';
+    }
+
+    const forwardPayload = JSON.stringify({
+      notificationId,
+      orderNumber,
+      stage,
+      status,
+      recipientEmail,
+      customerName: customerName || 'Customer',
+      total,
+      paymentMethod,
+      itemsSummary,
+      estimatedDelivery,
+      subject: copy.subject,
+      previewText: copy.previewText,
+      text: copy.textBody,
+      sentAt,
+    });
+
+    const targetResults = await Promise.all(
+      webhookTargets.map(async (targetUrl) => {
+        try {
+          const resp = await fetch(targetUrl, {
+            method: 'POST',
+            headers: {
+              'Content-Type': 'application/json',
+              Accept: 'application/json',
+            },
+            redirect: 'manual',
+            signal: AbortSignal.timeout(6000),
+            body: forwardPayload,
+          });
+          const contentType = (resp.headers.get('content-type') || '').toLowerCase();
+          if (resp.ok && !contentType.includes('text/html')) {
+            if (contentType.includes('application/json')) {
+              const remoteJson = (await resp.json().catch(() => null)) as { ok?: boolean } | null;
+              if (remoteJson && remoteJson.ok === false) {
+                return { url: targetUrl, synced: false };
+              }
+            }
+            return { url: targetUrl, synced: true };
+          }
+          return { url: targetUrl, synced: false };
+        } catch {
+          return { url: targetUrl, synced: false };
         }
-      } catch {
-        // Fallback safely to recorded dispatch
+      })
+    );
+
+    if (targetResults.some((item) => item.synced)) {
+      remoteSynced = true;
+      if (deliveryChannel === 'automated-dispatch') {
+        deliveryChannel = 'webhook';
       }
     }
 
     res.status(200).json({
       ok: true,
+      linkedTarget: linkedEndpoint
+        ? {
+            url: linkedEndpoint,
+            synced: remoteSynced,
+            targets: targetResults,
+          }
+        : undefined,
       notification: {
         id: notificationId,
         orderNumber,
@@ -541,6 +720,7 @@ async function startServer() {
         previewText: copy.previewText,
         sentAt,
         deliveryChannel,
+        ...(linkedEndpoint ? { linkedEndpoint, remoteSynced } : {}),
       },
     });
   });

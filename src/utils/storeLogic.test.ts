@@ -2801,3 +2801,72 @@ test('selectCuratedEditProducts auto-sets 6 diverse photogenic products for Week
     );
   }
 });
+
+test('linked /api/orders/notify webhook validation, trusted origins, and payload formatting block unsafe targets', async () => {
+  const {
+    DEFAULT_LINKED_ORDER_NOTIFY_URL,
+    buildRemoteOrderNotifyBody,
+    isSafeHttpsWebhookUrl,
+    isTrustedNotificationOrigin,
+  } = await import('./storeLogic');
+
+  assert.equal(
+    DEFAULT_LINKED_ORDER_NOTIFY_URL,
+    'https://ais-dev-m74s7pmzbjtzijkkao2zb3-175090436975.asia-east1.run.app/api/orders/notify'
+  );
+  assert.equal(isSafeHttpsWebhookUrl(DEFAULT_LINKED_ORDER_NOTIFY_URL), true);
+
+  // Reject unsafe protocols, credentials, loopback, and private/metadata IPs
+  assert.equal(
+    isSafeHttpsWebhookUrl(
+      'http://ais-dev-m74s7pmzbjtzijkkao2zb3-175090436975.asia-east1.run.app/api/orders/notify'
+    ),
+    false
+  );
+  assert.equal(isSafeHttpsWebhookUrl('https://localhost:3000/api/orders/notify'), false);
+  assert.equal(isSafeHttpsWebhookUrl('https://127.0.0.1/api/orders/notify'), false);
+  assert.equal(isSafeHttpsWebhookUrl('https://169.254.169.254/latest/meta-data'), false);
+  assert.equal(isSafeHttpsWebhookUrl('https://10.0.0.5/api/orders/notify'), false);
+  assert.equal(isSafeHttpsWebhookUrl('https://192.168.1.10/api/orders/notify'), false);
+  assert.equal(isSafeHttpsWebhookUrl('https://172.16.0.4/api/orders/notify'), false);
+  assert.equal(isSafeHttpsWebhookUrl('https://user:pass@example.com/api/orders/notify'), false);
+
+  // Scoped origin allowlist checks
+  assert.equal(isTrustedNotificationOrigin('http://localhost:3000'), true);
+  assert.equal(isTrustedNotificationOrigin('https://kcrossindia.store'), true);
+  assert.equal(
+    isTrustedNotificationOrigin(
+      'https://ais-dev-m74s7pmzbjtzijkkao2zb3-175090436975.asia-east1.run.app'
+    ),
+    true
+  );
+  assert.equal(isTrustedNotificationOrigin('https://evil-phishing.example.com'), false);
+
+  const remoteBody = buildRemoteOrderNotifyBody({
+    order: SEEDED_ORDERS[0],
+    notificationId: 'NTF-LK-204518-TEST',
+    sentAt: '2026-12-07T08:00:00.000Z',
+    targetStatus: 'In Transit',
+  });
+  assert.equal(remoteBody.notificationId, 'NTF-LK-204518-TEST');
+  assert.equal(remoteBody.orderNumber, 'LK-204518');
+  assert.equal(remoteBody.stage, 'Shipped');
+  assert.equal(remoteBody.status, 'In Transit');
+  assert.equal(remoteBody.recipientEmail, 'ananya.d@example.in');
+  assert.equal(remoteBody.customerName, SEEDED_ORDERS[0].customerName);
+  assert.equal(remoteBody.total, SEEDED_ORDERS[0].total);
+  assert.equal(remoteBody.paymentMethod, SEEDED_ORDERS[0].paymentMethod);
+  assert.ok(remoteBody.itemsSummary.length > 0);
+  assert.ok(remoteBody.text.includes('LK-204518'));
+  assert.equal(remoteBody.sentAt, '2026-12-07T08:00:00.000Z');
+
+  const { collectOrderNotifyTargets } = await import('./storeLogic');
+  const merged = collectOrderNotifyTargets(
+    `https://kcross-india-store.kcross-net.workers.dev/, ${DEFAULT_LINKED_ORDER_NOTIFY_URL}, https://localhost:9999/bad`
+  );
+  assert.deepEqual(merged, [
+    DEFAULT_LINKED_ORDER_NOTIFY_URL,
+    'https://kcross-india-store.kcross-net.workers.dev/',
+  ]);
+});
+

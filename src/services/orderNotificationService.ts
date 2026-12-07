@@ -4,6 +4,37 @@ import {
   createOrderEmailNotificationRecord,
 } from '../utils/storeLogic';
 
+export interface LinkedNotifyEndpointStatus {
+  ok: boolean;
+  connected: boolean;
+  targetOrigin: string | null;
+  targetPath: string | null;
+  linkedUrl: string | null;
+}
+
+export async function getLinkedOrderNotifyStatus(): Promise<LinkedNotifyEndpointStatus | null> {
+  try {
+    const response = await fetch('/api/orders/notify/status', {
+      method: 'GET',
+      headers: { Accept: 'application/json' },
+    });
+    if (!response.ok) return null;
+    const data = (await response.json()) as Partial<LinkedNotifyEndpointStatus>;
+    if (typeof data.ok === 'boolean' && typeof data.connected === 'boolean') {
+      return {
+        ok: data.ok,
+        connected: data.connected,
+        targetOrigin: data.targetOrigin ?? null,
+        targetPath: data.targetPath ?? null,
+        linkedUrl: data.linkedUrl ?? null,
+      };
+    }
+  } catch {
+    // Ignore status lookup failures cleanly
+  }
+  return null;
+}
+
 export async function dispatchOrderStatusEmail(
   order: OrderRecord,
   targetStatus: OrderRecord['status'] = order.status
@@ -15,16 +46,20 @@ export async function dispatchOrderStatusEmail(
       method: 'POST',
       headers: {
         'Content-Type': 'application/json',
+        Accept: 'application/json',
       },
       body: JSON.stringify({
         orderNumber: payload.orderNumber,
         status: payload.status,
+        stage: payload.stage,
         recipientEmail: payload.recipientEmail,
         customerName: payload.customerName,
         total: payload.total,
         paymentMethod: payload.paymentMethod,
         itemsSummary: payload.itemsSummary,
         estimatedDelivery: payload.estimatedDelivery,
+        subject: payload.subject,
+        previewText: payload.previewText,
       }),
     });
 
@@ -43,3 +78,4 @@ export async function dispatchOrderStatusEmail(
 
   return createOrderEmailNotificationRecord(order, targetStatus, 'automated-dispatch');
 }
+
