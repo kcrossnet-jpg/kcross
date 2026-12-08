@@ -70,6 +70,9 @@ const DEFAULT_WORKERS_ORDER_NOTIFY_URL =
 const DEFAULT_LINKED_ORDER_NOTIFY_URL =
   'https://ais-dev-m74s7pmzbjtzijkkao2zb3-175090436975.asia-east1.run.app/api/orders/notify';
 
+const DEFAULT_COMMERCE_BACKEND_ORDERS_URL =
+  'https://shopifying-commerce-backend.kcross-net.workers.dev/api/orders';
+
 const DEFAULT_LINKED_ORDER_NOTIFY_URLS = [
   DEFAULT_WORKERS_ORDER_NOTIFY_URL,
   DEFAULT_LINKED_ORDER_NOTIFY_URL,
@@ -122,6 +125,7 @@ function isTrustedOrderNotifyOrigin(origin: string): boolean {
       normalized === 'https://kcrossindia.store' ||
       normalized === 'https://www.kcrossindia.store' ||
       normalized === 'https://kcross-india-store.kcross-net.workers.dev' ||
+      normalized === 'https://shopifying-commerce-backend.kcross-net.workers.dev' ||
       CLOUD_RUN_AI_STUDIO_ORIGIN_RE.test(normalized)
     ) {
       return true;
@@ -274,6 +278,12 @@ function extractRequestApiKey(req: Request): string {
   return '';
 }
 
+function resolveCommerceBackendOrdersUrl(): string | null {
+  const configured = (process.env.COMMERCE_BACKEND_ORDERS_URL || '').trim();
+  const candidate = configured || DEFAULT_COMMERCE_BACKEND_ORDERS_URL;
+  return isSafeHttpsEndpoint(candidate) ? candidate : null;
+}
+
 function buildEmailCopy(params: {
   orderNumber: string;
   stage: 'Placed' | 'Processing' | 'Shipped' | 'Delivered';
@@ -370,19 +380,205 @@ async function startServer() {
     res.json({ ok: true });
   });
 
-  app.use(['/api/orders/notify', '/api/store-sync'], (req: Request, res: Response, next: NextFunction) => {
-    const origin = req.headers.origin;
-    if (typeof origin === 'string' && isTrustedOrderNotifyOrigin(origin)) {
-      res.setHeader('Access-Control-Allow-Origin', origin);
-      res.setHeader('Vary', 'Origin');
-      res.setHeader('Access-Control-Allow-Methods', 'GET, POST, OPTIONS');
-      res.setHeader('Access-Control-Allow-Headers', 'Content-Type, Authorization, X-API-Key');
+  app.use(
+    ['/api/orders/notify', '/api/store-sync', '/api/commerce'],
+    (req: Request, res: Response, next: NextFunction) => {
+      const origin = req.headers.origin;
+      if (typeof origin === 'string' && isTrustedOrderNotifyOrigin(origin)) {
+        res.setHeader('Access-Control-Allow-Origin', origin);
+        res.setHeader('Vary', 'Origin');
+        res.setHeader('Access-Control-Allow-Methods', 'GET, POST, OPTIONS');
+        res.setHeader('Access-Control-Allow-Headers', 'Content-Type, Authorization, X-API-Key');
+      }
+      if (req.method === 'OPTIONS') {
+        res.status(204).end();
+        return;
+      }
+      next();
     }
-    if (req.method === 'OPTIONS') {
-      res.status(204).end();
+  );
+
+  app.get('/api/commerce/status', (_req: Request, res: Response) => {
+    const ordersEndpoint = resolveCommerceBackendOrdersUrl();
+    res.json({
+      ok: true,
+      connected: Boolean(ordersEndpoint),
+      ordersEndpoint,
+    });
+  });
+
+  app.post('/api/commerce/orders', async (req: Request, res: Response) => {
+    const body = (req.body || {}) as {
+      user_id?: unknown;
+      orderNumber?: unknown;
+      items?: unknown;
+      total?: unknown;
+      subtotal?: unknown;
+      couponDiscount?: unknown;
+      shippingFee?: unknown;
+      currency?: unknown;
+      status?: unknown;
+      paymentMethod?: unknown;
+      paymentRef?: unknown;
+      customerName?: unknown;
+      email?: unknown;
+      shippingAddress?: unknown;
+      placedAt?: unknown;
+    };
+
+    const userId = typeof body.user_id === 'string' ? body.user_id.trim().slice(0, 128) : '';
+    const orderNumber =
+      typeof body.orderNumber === 'string' ? body.orderNumber.trim().toUpperCase().slice(0, 32) : '';
+    const rawItems = Array.isArray(body.items) ? body.items : [];
+    const total = Number(body.total);
+
+    if (!userId) {
+      res.status(400).json({ ok: false, error: 'Valid user_id is required.' });
       return;
     }
-    next();
+    if (!orderNumber || !/^[A-Z0-9-]+$/.test(orderNumber)) {
+      res.status(400).json({ ok: false, error: 'Valid orderNumber is required.' });
+      return;
+    }
+    if (rawItems.length === 0 || rawItems.length > 50) {
+      res.status(400).json({ ok: false, error: 'Order must contain between 1 and 50 items.' });
+      return;
+    }
+    if (!Number.isFinite(total) || total < 0 || total > 500000) {
+      res.status(400).json({ ok: false, error: 'Invalid order total.' });
+      return;
+    }
+
+    const sanitizedItems = rawItems
+      .map((item) => {
+        if (!item || typeof item !== 'object' || Array.isArray(item)) return null;
+        const entry = item as Record<string, unknown>;
+        const quantity = Number(entry.quantity);
+        const price = Number(entry.price);
+        if (!Number.isFinite(quantity) || quantity < 1 || quantity > 100) return null;
+        if (!Number.isFinite(price) || price < 0 || price > 500000) return null;
+        return {
+          productId:
+            typeof entry.productId === 'string' ? entry.productId.trim().slice(0, 64) : '',
+          sku: typeof entry.sku === 'string' ? entry.sku.trim().slice(0, 64) : '',
+          brand: typeof entry.brand === 'string' ? entry.brand.trim().slice(0, 80) : '',
+          name: typeof entry.name === 'string' ? entry.name.trim().slice(0, 160) : 'Beauty Item',
+          variantLabel:
+            typeof entry.variantLabel === 'string' ? entry.variantLabel.trim().slice(0, 80) : '',
+          quantity: Math.round(quantity),
+          price,
+        };
+      })
+      .filter((it): it is NonNullable<typeof it> => it !== null);
+
+    if (sanitizedItems.length === 0) {
+      res.status(400).json({ ok: false, error: 'Valid order items are required.' });
+      return;
+    }
+
+    const ordersEndpoint = resolveCommerceBackendOrdersUrl();
+    if (!ordersEndpoint || !isSafeHttpsEndpoint(ordersEndpoint) || isSelfLoopEndpoint(ordersEndpoint)) {
+      res.status(503).json({ ok: false, error: 'Commerce backend orders URL is unavailable.' });
+      return;
+    }
+
+    const forwardHeaders: Record<string, string> = {
+      'Content-Type': 'application/json',
+      Accept: 'application/json',
+    };
+    const configuredSyncKey = getConfiguredSyncApiKey();
+    const callerAuth = req.headers.authorization;
+    if (configuredSyncKey) {
+      forwardHeaders['X-API-Key'] = configuredSyncKey;
+      forwardHeaders.Authorization = `Bearer ${configuredSyncKey}`;
+    } else if (typeof callerAuth === 'string' && callerAuth.toLowerCase().startsWith('bearer ')) {
+      const token = callerAuth.slice(7).trim();
+      if (token && token.length <= 4096) {
+        forwardHeaders.Authorization = `Bearer ${token}`;
+      }
+    }
+
+    const forwardBody = {
+      user_id: userId,
+      orderNumber,
+      items: sanitizedItems,
+      total,
+      subtotal:
+        typeof body.subtotal === 'number' && Number.isFinite(body.subtotal) ? body.subtotal : total,
+      couponDiscount:
+        typeof body.couponDiscount === 'number' && Number.isFinite(body.couponDiscount)
+          ? body.couponDiscount
+          : 0,
+      shippingFee:
+        typeof body.shippingFee === 'number' && Number.isFinite(body.shippingFee)
+          ? body.shippingFee
+          : 0,
+      currency: 'INR',
+      status: 'new',
+      paymentMethod:
+        typeof body.paymentMethod === 'string' ? body.paymentMethod.trim().slice(0, 24) : 'UPI',
+      ...(typeof body.paymentRef === 'string' && body.paymentRef.trim()
+        ? { paymentRef: body.paymentRef.trim().slice(0, 80) }
+        : {}),
+      customerName:
+        typeof body.customerName === 'string' ? body.customerName.trim().slice(0, 120) : 'Customer',
+      email: typeof body.email === 'string' ? body.email.trim().slice(0, 160) : '',
+      ...(body.shippingAddress && typeof body.shippingAddress === 'object'
+        ? { shippingAddress: body.shippingAddress }
+        : {}),
+      placedAt:
+        typeof body.placedAt === 'string' && !Number.isNaN(Date.parse(body.placedAt))
+          ? new Date(body.placedAt).toISOString()
+          : new Date().toISOString(),
+    };
+
+    let synced = false;
+    let remoteOrderId: string | undefined;
+
+    try {
+      const resp = await fetch(ordersEndpoint, {
+        method: 'POST',
+        headers: forwardHeaders,
+        redirect: 'manual',
+        signal: AbortSignal.timeout(6000),
+        body: JSON.stringify(forwardBody),
+      });
+      const contentType = (resp.headers.get('content-type') || '').toLowerCase();
+      if (resp.ok && !contentType.includes('text/html')) {
+        if (contentType.includes('application/json')) {
+          const remoteData = (await resp.json().catch(() => null)) as {
+            orderId?: unknown;
+            id?: unknown;
+            order?: { id?: unknown; orderId?: unknown };
+          } | null;
+          const candidateId =
+            remoteData?.orderId ?? remoteData?.id ?? remoteData?.order?.orderId ?? remoteData?.order?.id;
+          if (typeof candidateId === 'string' && candidateId.trim()) {
+            remoteOrderId = candidateId.trim().slice(0, 64);
+          }
+          synced = true;
+        }
+      }
+    } catch {
+      // Fallback cleanly to queued sync
+    }
+
+    appendStoreSyncLog({
+      id: `wh_${Date.now().toString(36)}`,
+      event: 'order.created',
+      payloadSummary: `Order ${orderNumber} (₹${Math.round(total)}) submitted to Commerce Backend`,
+      status: synced ? 'delivered' : 'queued',
+      statusCode: 200,
+      createdAt: new Date().toISOString(),
+    });
+
+    res.status(200).json({
+      ok: true,
+      synced,
+      orderId: remoteOrderId || orderNumber,
+      orderNumber,
+      backendUrl: ordersEndpoint,
+    });
   });
 
   app.get('/api/orders/notify/status', (_req: Request, res: Response) => {

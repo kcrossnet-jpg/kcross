@@ -248,6 +248,7 @@ export interface OrderRecord {
   total: number;
   estimatedDelivery: string;
   source?: 'cloud' | 'local';
+  backendOrderId?: string;
   statusHistory?: OrderStatusEvent[];
   emailNotifications?: OrderEmailNotification[];
 }

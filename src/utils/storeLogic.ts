@@ -1567,7 +1567,8 @@ export function isTrustedNotificationOrigin(origin: string, appUrl?: string): bo
       normalized === 'https://localhost:3000' ||
       normalized === 'https://kcrossindia.store' ||
       normalized === 'https://www.kcrossindia.store' ||
-      normalized === 'https://kcross-india-store.kcross-net.workers.dev'
+      normalized === 'https://kcross-india-store.kcross-net.workers.dev' ||
+      normalized === 'https://shopifying-commerce-backend.kcross-net.workers.dev'
     ) {
       return true;
     }
@@ -1775,5 +1776,75 @@ export function sanitizeStoreSyncBackup(raw: unknown): SanitizedStoreSyncBackup 
     webhookLogs,
   };
 }
+
+export const DEFAULT_COMMERCE_BACKEND_ORDERS_URL =
+  'https://shopifying-commerce-backend.kcross-net.workers.dev/api/orders';
+
+export interface CommerceBackendOrderPayload {
+  user_id: string;
+  orderNumber: string;
+  items: Array<{
+    productId: string;
+    sku: string;
+    brand: string;
+    name: string;
+    variantLabel: string;
+    quantity: number;
+    price: number;
+  }>;
+  total: number;
+  subtotal: number;
+  couponDiscount: number;
+  shippingFee: number;
+  currency: 'INR';
+  status: 'new';
+  paymentMethod: OrderRecord['paymentMethod'];
+  paymentRef?: string;
+  customerName: string;
+  email: string;
+  shippingAddress: {
+    address: string;
+    city: string;
+    pinCode: string;
+  };
+  placedAt: string;
+}
+
+export function buildCommerceBackendOrderPayload(
+  order: OrderRecord,
+  customerId?: string | null
+): CommerceBackendOrderPayload {
+  const userId = (customerId || order.uid || order.email || 'guest').trim().slice(0, 128);
+  return {
+    user_id: userId,
+    orderNumber: order.orderNumber,
+    items: order.items.map((item) => ({
+      productId: item.productId,
+      sku: item.productId,
+      brand: item.brand,
+      name: item.name,
+      variantLabel: item.variantLabel,
+      quantity: item.quantity,
+      price: item.price,
+    })),
+    total: order.total,
+    subtotal: order.subtotal,
+    couponDiscount: order.couponDiscount,
+    shippingFee: order.shippingFee,
+    currency: 'INR',
+    status: 'new',
+    paymentMethod: order.paymentMethod,
+    ...(order.paymentRef ? { paymentRef: order.paymentRef } : {}),
+    customerName: order.customerName.trim() || 'Customer',
+    email: order.email.trim(),
+    shippingAddress: {
+      address: order.address.trim(),
+      city: order.city.trim(),
+      pinCode: order.pinCode.trim(),
+    },
+    placedAt: order.placedAt,
+  };
+}
+
 
 

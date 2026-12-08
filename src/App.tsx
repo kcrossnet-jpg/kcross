@@ -58,6 +58,7 @@ import {
   subscribeCustomerData,
   syncWishlistToCloud,
 } from './services/customerAccountService';
+import { submitOrderToCommerceBackend } from './services/commerceBackendService';
 import { dispatchOrderStatusEmail } from './services/orderNotificationService';
 import { clearGmailSession } from './services/gmailService';
 import { BagDrawer } from './components/BagDrawer';
@@ -622,6 +623,25 @@ export default function App() {
         notify('Saved locally. Daily cloud database quota reached.');
       }
     });
+
+    void authUser
+      .getIdToken()
+      .catch(() => null)
+      .then((idToken) => submitOrderToCommerceBackend(ownedOrder, idToken, authUser.uid))
+      .then((backendResult) => {
+        if (backendResult.orderId) {
+          setOrders((prev) =>
+            prev.map((o) =>
+              o.orderNumber === ownedOrder.orderNumber
+                ? { ...o, backendOrderId: backendResult.orderId }
+                : o
+            )
+          );
+          if (backendResult.synced && backendResult.orderId !== ownedOrder.orderNumber) {
+            notify(`Order ${ownedOrder.orderNumber} placed (ID: ${backendResult.orderId})`);
+          }
+        }
+      });
 
     void dispatchOrderStatusEmail(ownedOrder, ownedOrder.status).then((notif) => {
       setLatestPaymentNotification(notif);

@@ -2925,4 +2925,34 @@ test('linked /api/orders/notify webhook validation, trusted origins, and payload
   assert.equal(sanitizeStoreSyncBackup({ products: [] }), null);
 });
 
+test('buildCommerceBackendOrderPayload maps orders cleanly to shopifying commerce backend contract', async () => {
+  const {
+    buildCommerceBackendOrderPayload,
+    DEFAULT_COMMERCE_BACKEND_ORDERS_URL,
+    isSafeHttpsWebhookUrl,
+    isTrustedNotificationOrigin,
+  } = await import('./storeLogic');
+
+  assert.equal(
+    DEFAULT_COMMERCE_BACKEND_ORDERS_URL,
+    'https://shopifying-commerce-backend.kcross-net.workers.dev/api/orders'
+  );
+  assert.equal(isSafeHttpsWebhookUrl(DEFAULT_COMMERCE_BACKEND_ORDERS_URL), true);
+  assert.equal(
+    isTrustedNotificationOrigin('https://shopifying-commerce-backend.kcross-net.workers.dev'),
+    true
+  );
+
+  const payload = buildCommerceBackendOrderPayload(SEEDED_ORDERS[0], 'cust_uid_123');
+  assert.equal(payload.user_id, 'cust_uid_123');
+  assert.equal(payload.orderNumber, SEEDED_ORDERS[0].orderNumber);
+  assert.equal(payload.total, SEEDED_ORDERS[0].total);
+  assert.equal(payload.status, 'new');
+  assert.equal(payload.currency, 'INR');
+  assert.equal(payload.items.length, SEEDED_ORDERS[0].items.length);
+  assert.equal(payload.items[0].sku, SEEDED_ORDERS[0].items[0].productId);
+  assert.equal(payload.shippingAddress.pinCode, SEEDED_ORDERS[0].pinCode);
+});
+
+
 
