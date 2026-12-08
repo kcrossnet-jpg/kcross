@@ -32,36 +32,21 @@ export const isFirebaseConfigured = Boolean(
   firebaseConfig.apiKey && firebaseConfig.projectId && firebaseConfig.appId
 );
 
-export const GMAIL_SCOPES = [
-  'https://www.googleapis.com/auth/gmail.send',
-  'https://www.googleapis.com/auth/gmail.compose',
-] as const;
-
 let app: FirebaseApp | null = null;
 let dbInstance: Firestore | null = null;
 let authInstance: Auth | null = null;
 let googleProviderInstance: GoogleAuthProvider | null = null;
-let gmailGoogleProviderInstance: GoogleAuthProvider | null = null;
 
 if (isFirebaseConfigured) {
   app = initializeApp(firebaseConfig);
   dbInstance = firestoreDatabaseId ? getFirestore(app, firestoreDatabaseId) : getFirestore(app);
   authInstance = getAuth(app);
   googleProviderInstance = new GoogleAuthProvider();
-
-  gmailGoogleProviderInstance = new GoogleAuthProvider();
-  for (const scope of GMAIL_SCOPES) {
-    gmailGoogleProviderInstance.addScope(scope);
-  }
-  gmailGoogleProviderInstance.setCustomParameters({
-    prompt: 'consent select_account',
-  });
 }
 
 export const db = dbInstance;
 export const auth = authInstance;
 export const googleProvider = googleProviderInstance;
-export const gmailGoogleProvider = gmailGoogleProviderInstance;
 
 export enum OperationType {
   CREATE = 'create',

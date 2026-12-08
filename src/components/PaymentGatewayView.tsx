@@ -63,7 +63,6 @@ interface PaymentGatewayViewProps {
   onRequireLogin: () => void;
   onPlaceOrder: (order: OrderRecord) => boolean;
   onTrackOrder: (orderNumber: string) => void;
-  onOpenGmailComposer?: (order: OrderRecord) => void;
   onContinueShopping: () => void;
 }
 
@@ -79,7 +78,6 @@ export const PaymentGatewayView: React.FC<PaymentGatewayViewProps> = ({
   onRequireLogin,
   onPlaceOrder,
   onTrackOrder,
-  onOpenGmailComposer,
   onContinueShopping,
 }) => {
   const [method, setMethod] = useState<'UPI' | 'Card' | 'COD'>(draft?.preferredMethod ?? 'UPI');
@@ -394,16 +392,6 @@ export const PaymentGatewayView: React.FC<PaymentGatewayViewProps> = ({
               <FileDown className="h-4 w-4 text-[#B91C1C]" aria-hidden="true" />
               <span>Download Invoice PDF</span>
             </button>
-            {onOpenGmailComposer && (
-              <button
-                type="button"
-                onClick={() => onOpenGmailComposer(confirmedOrder)}
-                className="inline-flex items-center justify-center gap-2 rounded-lg border border-[#B91C1C] bg-[#FDF2F4] px-4 py-3 text-sm font-semibold text-[#B91C1C] hover:bg-[#B91C1C] hover:text-white transition-colors"
-              >
-                <Mail className="h-4 w-4" aria-hidden="true" />
-                <span>Send via Gmail</span>
-              </button>
-            )}
             <button
               type="button"
               onClick={onContinueShopping}

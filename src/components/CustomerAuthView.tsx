@@ -10,7 +10,6 @@ import {
   LogOut,
   Mail,
   MapPin,
-  Package,
   Phone,
   ShieldCheck,
   Sparkles,
@@ -19,7 +18,6 @@ import {
 import {
   ActiveView,
   CustomerProfile,
-  OrderRecord,
   ServiceBooking,
 } from '../types/store';
 import {
@@ -29,7 +27,6 @@ import {
   validateOtpCodeInput,
   validatePhoneNumberInput,
 } from '../utils/storeLogic';
-import { OrderHistoryList } from './OrderHistoryList';
 import { PWAInstallButton } from './MobileAppInstall';
 
 const COUNTRY_CODES = [
@@ -45,7 +42,6 @@ interface CustomerAuthViewProps {
   authReady: boolean;
   authUser: User | null;
   profile: CustomerProfile | null;
-  orders: OrderRecord[];
   bookings: ServiceBooking[];
   wishlistCount: number;
   authError: string | null;
@@ -73,8 +69,6 @@ interface CustomerAuthViewProps {
     defaultPinCode: string;
   }) => Promise<void>;
   onNavigateView: (view: ActiveView) => void;
-  onTrackOrder: (orderNumber: string) => void;
-  onOpenGmailComposer?: (order: OrderRecord) => void;
   onDeleteBooking?: (bookingId: string) => void;
   requireLoginForOrder?: boolean;
 }
@@ -83,7 +77,6 @@ export const CustomerAuthView: React.FC<CustomerAuthViewProps> = ({
   authReady,
   authUser,
   profile,
-  orders,
   bookings,
   wishlistCount,
   authError,
@@ -100,8 +93,6 @@ export const CustomerAuthView: React.FC<CustomerAuthViewProps> = ({
   onSignOut,
   onSaveProfile,
   onNavigateView,
-  onTrackOrder,
-  onOpenGmailComposer,
   onDeleteBooking,
   requireLoginForOrder = false,
 }) => {
@@ -781,14 +772,14 @@ export const CustomerAuthView: React.FC<CustomerAuthViewProps> = ({
                 </div>
 
                 <div className="border-t border-white/15 pt-4 flex items-start gap-3">
-                  <Package className="h-4 w-4 text-[#F4D59A] shrink-0 mt-0.5" aria-hidden="true" />
+                  <MapPin className="h-4 w-4 text-[#F4D59A] shrink-0 mt-0.5" aria-hidden="true" />
                   <div>
                     <h3 className="font-sans text-sm font-semibold text-white">
-                      Order History &amp; Express Delivery Details
+                      Express Delivery Details
                     </h3>
                     <p className="mt-0.5 text-xs text-[#EAD7DB] leading-relaxed">
                       Store your default street address, city, and PIN code for one-tap checkout
-                      prefill and instant order lookup.
+                      prefill.
                     </p>
                   </div>
                 </div>
@@ -874,17 +865,7 @@ export const CustomerAuthView: React.FC<CustomerAuthViewProps> = ({
       </div>
 
       {/* Quick Account Stats */}
-      <div className="grid grid-cols-1 sm:grid-cols-3 gap-4">
-        <div className="rounded-xl border border-[#EFE3E3] bg-white p-4 sm:p-5 flex items-center justify-between">
-          <div>
-            <span className="text-xs text-[#755A60]">Synced Orders</span>
-            <p className="mt-1 font-display text-2xl font-medium text-[#241115] tabular-nums">
-              {orders.length}
-            </p>
-          </div>
-          <Package className="h-5 w-5 text-[#B91C1C]" aria-hidden="true" />
-        </div>
-
+      <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
         <div className="rounded-xl border border-[#EFE3E3] bg-white p-4 sm:p-5 flex items-center justify-between">
           <div>
             <span className="text-xs text-[#755A60]">Studio Appointments</span>
@@ -1064,14 +1045,8 @@ export const CustomerAuthView: React.FC<CustomerAuthViewProps> = ({
           </form>
         </div>
 
-        {/* Order History & Studio Appointments */}
+        {/* Studio Appointments */}
         <div className="lg:col-span-7 space-y-6">
-          <OrderHistoryList
-            orders={orders}
-            onBrowseCatalog={() => onNavigateView('catalog')}
-            onTrackOrder={onTrackOrder}
-            onOpenGmailComposer={onOpenGmailComposer}
-          />
 
           <div className="rounded-2xl border border-[#EFE3E3] bg-white p-5 sm:p-6 space-y-4">
             <div className="flex flex-wrap items-center justify-between gap-2">

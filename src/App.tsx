@@ -60,12 +60,10 @@ import {
 } from './services/customerAccountService';
 import { submitOrderToCommerceBackend } from './services/commerceBackendService';
 import { dispatchOrderStatusEmail } from './services/orderNotificationService';
-import { clearGmailSession } from './services/gmailService';
 import { BagDrawer } from './components/BagDrawer';
 import { BrandsView } from './components/BrandsView';
 import { CatalogView } from './components/CatalogView';
 import { CustomerAuthView } from './components/CustomerAuthView';
-import { GmailOrderComposerModal } from './components/GmailOrderComposerModal';
 import {
   ContactView,
   EditorialPolicyView,
@@ -130,7 +128,6 @@ export default function App() {
   const [pendingOrderLogin, setPendingOrderLogin] = useState(false);
   const [isMobileMenuOpen, setIsMobileMenuOpen] = useState(false);
   const [selectedProduct, setSelectedProduct] = useState<Product | null>(null);
-  const [gmailComposerOrder, setGmailComposerOrder] = useState<OrderRecord | null>(null);
   const [trackOrderSeed, setTrackOrderSeed] = useState<string>('');
   const [showPromoBar, setShowPromoBar] = useState(true);
   const [toast, setToast] = useState<string | null>(null);
@@ -190,7 +187,6 @@ export default function App() {
       setAuthUser(user);
       setAuthReady(true);
       if (!user) {
-        clearGmailSession();
         setCustomerProfile(null);
         setCloudOrders([]);
         setCloudBookings([]);
@@ -207,13 +203,11 @@ export default function App() {
     const prevUid = prevUidRef.current;
 
     if (prevUid !== activeUid) {
-      clearGmailSession();
       setCloudOrders([]);
       setCloudBookings([]);
       setCustomerProfile(null);
       setPendingCheckoutDraft(null);
       setTrackOrderSeed('');
-      setGmailComposerOrder(null);
       setLatestPaymentNotification(null);
       setAuthError(null);
     }
@@ -937,7 +931,6 @@ export default function App() {
     if (!auth) return;
     try {
       await signOut(auth);
-      clearGmailSession();
       hydratedUidRef.current = null;
       window.confirmationResult = undefined;
       setPendingOtpConfirmation(null);
@@ -952,7 +945,6 @@ export default function App() {
       setCustomerProfile(null);
       setPendingCheckoutDraft(null);
       setTrackOrderSeed('');
-      setGmailComposerOrder(null);
       setLatestPaymentNotification(null);
       try {
         localStorage.removeItem('bf_wishlist');
@@ -1345,7 +1337,6 @@ export default function App() {
               setTrackOrderSeed(orderNo);
               navigate('track-order');
             }}
-            onOpenGmailComposer={setGmailComposerOrder}
             onContinueShopping={() => navigateCategory('all', false)}
           />
         )}
@@ -1360,7 +1351,6 @@ export default function App() {
             initialOrderNumber={trackOrderSeed}
             onAdvanceOrderStatus={handleAdvanceOrderStatus}
             onTriggerStatusEmail={handleTriggerStatusEmail}
-            onOpenGmailComposer={setGmailComposerOrder}
           />
         )}
 
@@ -1369,7 +1359,6 @@ export default function App() {
             authReady={authReady}
             authUser={authUser}
             profile={customerProfile}
-            orders={mergedOrders}
             bookings={mergedBookings}
             wishlistCount={wishlistIds.length}
             authError={authError}
@@ -1386,11 +1375,6 @@ export default function App() {
             onSignOut={handleSignOut}
             onSaveProfile={handleSaveProfile}
             onNavigateView={navigate}
-            onTrackOrder={(orderNo) => {
-              setTrackOrderSeed(orderNo);
-              navigate('track-order');
-            }}
-            onOpenGmailComposer={setGmailComposerOrder}
             onDeleteBooking={handleDeleteBooking}
             requireLoginForOrder={pendingOrderLogin}
           />
@@ -1557,18 +1541,6 @@ export default function App() {
         onRemoveItem={handleRemoveItem}
         onApplyCoupon={setAppliedCoupon}
         onProceedToPayment={handleProceedToPayment}
-      />
-
-      <GmailOrderComposerModal
-        order={gmailComposerOrder}
-        onClose={() => setGmailComposerOrder(null)}
-        onSuccess={(result) =>
-          notify(
-            result.mode === 'send'
-              ? `Order email sent via Gmail to ${result.toEmail}`
-              : `Gmail draft saved for ${result.toEmail}`
-          )
-        }
       />
 
       <OfflineIndicator />

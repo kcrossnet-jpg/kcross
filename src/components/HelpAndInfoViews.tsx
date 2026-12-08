@@ -102,7 +102,6 @@ interface TrackOrderViewProps {
     nextStatus: OrderRecord['status']
   ) => Promise<OrderEmailNotification | null>;
   onTriggerStatusEmail?: (order: OrderRecord) => Promise<OrderEmailNotification | null>;
-  onOpenGmailComposer?: (order: OrderRecord) => void;
 }
 
 export const TrackOrderView: React.FC<TrackOrderViewProps> = ({
@@ -114,7 +113,6 @@ export const TrackOrderView: React.FC<TrackOrderViewProps> = ({
   initialOrderNumber = '',
   onAdvanceOrderStatus,
   onTriggerStatusEmail,
-  onOpenGmailComposer,
 }) => {
   const [query, setQuery] = useState(initialOrderNumber);
   const [searched, setSearched] = useState<string>(initialOrderNumber);
@@ -390,16 +388,6 @@ export const TrackOrderView: React.FC<TrackOrderViewProps> = ({
                           : `Advance to ${getOrderStageLabel(nextStatus)}`}
                       </span>
                       <ArrowRight className="h-3.5 w-3.5" aria-hidden="true" />
-                    </button>
-                  )}
-                  {onOpenGmailComposer && (
-                    <button
-                      type="button"
-                      onClick={() => onOpenGmailComposer(found)}
-                      className="inline-flex items-center gap-1.5 rounded-lg border border-[#B91C1C] bg-[#FDF2F4] px-3.5 py-2 text-xs font-semibold text-[#B91C1C] hover:bg-[#B91C1C] hover:text-white transition-colors"
-                    >
-                      <Mail className="h-3.5 w-3.5" aria-hidden="true" />
-                      <span>Compose in Gmail</span>
                     </button>
                   )}
                   {onTriggerStatusEmail && (
