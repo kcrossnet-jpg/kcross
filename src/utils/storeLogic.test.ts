@@ -2954,5 +2954,119 @@ test('buildCommerceBackendOrderPayload maps orders cleanly to shopifying commerc
   assert.equal(payload.shippingAddress.pinCode, SEEDED_ORDERS[0].pinCode);
 });
 
+test('extractGeminiPromptText and buildBeautyAdvisorPrompt handle prompt and REST contents shapes cleanly', async () => {
+  const {
+    buildBeautyAdvisorPrompt,
+    extractGeminiPromptText,
+    GEMINI_ACTIVE_TEXT_MODEL,
+  } = await import('./storeLogic');
+
+  assert.equal(GEMINI_ACTIVE_TEXT_MODEL, 'gemini-4-hydrogen');
+  assert.equal(extractGeminiPromptText({ prompt: '  Explain how AI works in a few words  ' }), 'Explain how AI works in a few words');
+  assert.equal(
+    extractGeminiPromptText({
+      contents: [{ parts: [{ text: 'Morning or night routine?' }] }],
+    }),
+    'Morning or night routine?'
+  );
+  assert.equal(extractGeminiPromptText({ contents: [] }), '');
+  assert.equal(extractGeminiPromptText(null), '');
+
+  const built = buildBeautyAdvisorPrompt('Can I layer this with vitamin C?', {
+    brand: 'CeraVe',
+    name: 'Moisturising Cream',
+    subCategory: 'Moisturizers',
+    keyIngredients: ['Ceramides NP', 'Hyaluronic Acid'],
+    howToUse: 'Apply liberally to face and body.',
+  });
+  assert.ok(built.prompt.includes('CeraVe Moisturising Cream'));
+  assert.ok(built.prompt.includes('Ceramides NP, Hyaluronic Acid'));
+  assert.ok(built.prompt.includes('Can I layer this with vitamin C?'));
+  assert.ok(built.systemInstruction.includes('kcross india store'));
+});
+
+test('normalizeCommerceBackendOrdersUrl appends /api/orders to base worker URL and rejects unsafe URLs', async () => {
+  const { normalizeCommerceBackendOrdersUrl } = await import('./storeLogic');
+
+  assert.equal(
+    normalizeCommerceBackendOrdersUrl('https://shopifying-commerce-backend.kcross-net.workers.dev'),
+    'https://shopifying-commerce-backend.kcross-net.workers.dev/api/orders'
+  );
+  assert.equal(
+    normalizeCommerceBackendOrdersUrl('https://shopifying-commerce-backend.kcross-net.workers.dev/'),
+    'https://shopifying-commerce-backend.kcross-net.workers.dev/api/orders'
+  );
+  assert.equal(
+    normalizeCommerceBackendOrdersUrl('https://shopifying-commerce-backend.kcross-net.workers.dev/api/orders'),
+    'https://shopifying-commerce-backend.kcross-net.workers.dev/api/orders'
+  );
+  assert.equal(
+    normalizeCommerceBackendOrdersUrl(''),
+    'https://shopifying-commerce-backend.kcross-net.workers.dev/api/orders'
+  );
+  assert.equal(normalizeCommerceBackendOrdersUrl('http://localhost:3000'), null);
+});
+
+test('resolveFirebaseConfig ignores placeholder/mismatched Secrets overrides and keeps provisioned applet database', async () => {
+  const { mapEnvToRawFirebaseConfig, resolveFirebaseConfig } = await import('./firebaseConfig');
+
+  const envMapped = mapEnvToRawFirebaseConfig({
+    VITE_FIREBASE_API_KEY: '0',
+    VITE_FIREBASE_AUTH_DOMAIN: '0',
+    VITE_FIREBASE_APP_ID: '118196566563466857443',
+    VITE_FIREBASE_MEASUREMENT_ID: 'https://accounts.google.com/o/oauth2/auth',
+    VITE_FIREBASE_FIRESTORE_DATABASE_ID: 'kcross-india-store',
+  });
+
+  const resolved = resolveFirebaseConfig(envMapped, {
+    projectId: 'protean-glyph-35v9p',
+    appId: '1:383832931978:web:ac91d40bb02261b69e7773',
+    apiKey: 'AIzaSyBl8wjbzSME87cpoWQIWbBVlXHIqqIUgCk',
+    authDomain: 'protean-glyph-35v9p.firebaseapp.com',
+    storageBucket: 'protean-glyph-35v9p.firebasestorage.app',
+    messagingSenderId: '383832931978',
+    firestoreDatabaseId: 'ai-studio-kcrossindiastore-38a9aa78-ebf4-46d3-97b9-77d621ff37a0',
+  });
+
+  assert.equal(resolved.projectId, 'protean-glyph-35v9p');
+  assert.equal(resolved.apiKey, 'AIzaSyBl8wjbzSME87cpoWQIWbBVlXHIqqIUgCk');
+  assert.equal(resolved.authDomain, 'protean-glyph-35v9p.firebaseapp.com');
+  assert.equal(resolved.appId, '1:383832931978:web:ac91d40bb02261b69e7773');
+  assert.equal(resolved.measurementId, '');
+  assert.equal(
+    resolved.firestoreDatabaseId,
+    'ai-studio-kcrossindiastore-38a9aa78-ebf4-46d3-97b9-77d621ff37a0'
+  );
+});
+
+test('sanitizeConfiguredApiKey rejects AI Studio and template placeholders and validateBookingForm accepts international E.164 numbers', async () => {
+  const { sanitizeConfiguredApiKey, validateBookingForm } = await import('./storeLogic');
+
+  assert.equal(sanitizeConfiguredApiKey(undefined), '');
+  assert.equal(sanitizeConfiguredApiKey(''), '');
+  assert.equal(sanitizeConfiguredApiKey('0'), '');
+  assert.equal(sanitizeConfiguredApiKey('null'), '');
+  assert.equal(sanitizeConfiguredApiKey('undefined'), '');
+  assert.equal(sanitizeConfiguredApiKey('MY_GEMINI_API_KEY'), '');
+  assert.equal(sanitizeConfiguredApiKey('YOUR_API_KEY'), '');
+  assert.equal(sanitizeConfiguredApiKey('REPLACE_WITH_KEY'), '');
+  assert.equal(sanitizeConfiguredApiKey('__AISTUDIO_GEMINI_API_KEY__'), '');
+  assert.equal(sanitizeConfiguredApiKey('valid-sample-key-12345'), 'valid-sample-key-12345');
+
+  const today = getLocalIsoDate(0);
+  const intlBooking = validateBookingForm(
+    {
+      serviceId: 'srv-1',
+      storeId: 'store-bom',
+      date: today,
+      timeSlot: '11:00 AM',
+      customerName: 'Maya Lin',
+      email: 'maya@example.com',
+      phoneNumber: '+14155552671',
+    },
+    today
+  );
+  assert.deepEqual(intlBooking, {});
+});
 
 

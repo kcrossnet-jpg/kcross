@@ -1,10 +1,17 @@
 import 'dotenv/config';
+import { GoogleGenAI, ThinkingLevel } from '@google/genai';
 import express from 'express';
 import type { NextFunction, Request, Response } from 'express';
 import crypto from 'node:crypto';
 import fs from 'node:fs';
 import http from 'node:http';
 import path from 'node:path';
+import {
+  extractGeminiPromptText,
+  GEMINI_ACTIVE_TEXT_MODEL,
+  normalizeCommerceBackendOrdersUrl,
+  sanitizeConfiguredApiKey,
+} from './src/utils/storeLogic.ts';
 
 const EMAIL_RE = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
 const ALLOWED_STATUSES = new Set(['Confirmed', 'Packed', 'In Transit', 'Delivered']);
@@ -263,7 +270,7 @@ function appendStoreSyncLog(entry: StoreSyncWebhookLog) {
 }
 
 function getConfiguredSyncApiKey(): string {
-  return (process.env.STORE_SYNC_API_KEY || '').trim();
+  return sanitizeConfiguredApiKey(process.env.STORE_SYNC_API_KEY);
 }
 
 function extractRequestApiKey(req: Request): string {
@@ -279,9 +286,8 @@ function extractRequestApiKey(req: Request): string {
 }
 
 function resolveCommerceBackendOrdersUrl(): string | null {
-  const configured = (process.env.COMMERCE_BACKEND_ORDERS_URL || '').trim();
-  const candidate = configured || DEFAULT_COMMERCE_BACKEND_ORDERS_URL;
-  return isSafeHttpsEndpoint(candidate) ? candidate : null;
+  const normalized = normalizeCommerceBackendOrdersUrl(process.env.COMMERCE_BACKEND_ORDERS_URL);
+  return normalized && isSafeHttpsEndpoint(normalized) ? normalized : null;
 }
 
 function buildEmailCopy(params: {
@@ -330,7 +336,11 @@ function getValidRazorpayCredentials(): { keyId: string; keySecret: string } | n
   const keySecret = (process.env.RAZORPAY_KEY_SECRET || '').trim();
   if (!keyId || !keySecret) return null;
   if (!/^rzp_(test|live)_[A-Za-z0-9]+$/.test(keyId)) return null;
-  if (/^(YOUR_KEY_SECRET|\[YOUR_KEY_SECRET\]|MY_|REPLACE_|changeme)/i.test(keySecret)) {
+  if (
+    keySecret === keyId ||
+    /^rzp_(test|live)_/i.test(keySecret) ||
+    /^(YOUR_KEY_SECRET|\[YOUR_KEY_SECRET\]|MY_|REPLACE_|changeme)/i.test(keySecret)
+  ) {
     return null;
   }
   return { keyId, keySecret };
@@ -370,6 +380,77 @@ function getMerchantUpiConfig(): { merchantVpa: string; merchantName: string } {
   return { merchantVpa, merchantName };
 }
 
+function getConfiguredGeminiApiKey(): string {
+  return sanitizeConfiguredApiKey(process.env.GEMINI_API_KEY);
+}
+
+function createServerGeminiClient(apiKey: string): GoogleGenAI {
+  return new GoogleGenAI({
+    apiKey,
+    httpOptions: {
+      headers: {
+        'User-Agent': 'aistudio-build',
+      },
+    },
+  });
+}
+
+function sleepMs(ms: number): Promise<void> {
+  return new Promise((resolve) => setTimeout(resolve, ms));
+}
+
+function classifyGeminiUpstreamError(error: unknown): {
+  statusCode: number;
+  code: string;
+  message: string;
+} {
+  const rawMessage = error instanceof Error ? error.message : String(error);
+  const rawStatus =
+    typeof (error as { status?: unknown })?.status === 'number'
+      ? ((error as { status: number }).status)
+      : 0;
+
+  if (
+    rawStatus === 401 ||
+    rawStatus === 403 ||
+    /API_KEY_INVALID|API key not valid|PERMISSION_DENIED/i.test(rawMessage)
+  ) {
+    return {
+      statusCode: 403,
+      code: 'API_KEY_INVALID',
+      message:
+        'The Gemini API key could not be verified. Please check GEMINI_API_KEY in the Settings > Secrets panel.',
+    };
+  }
+  if (rawStatus === 429 || /RESOURCE_EXHAUSTED|quota|rate limit/i.test(rawMessage)) {
+    return {
+      statusCode: 429,
+      code: 'RESOURCE_EXHAUSTED',
+      message:
+        'Gemini API quota limit reached. Please wait a moment or select a billing-enabled API key in Settings > Secrets.',
+    };
+  }
+  if (rawStatus === 404 || /NOT_FOUND|is not found/i.test(rawMessage)) {
+    return {
+      statusCode: 404,
+      code: 'MODEL_NOT_FOUND',
+      message: 'The configured Gemini model endpoint is unavailable.',
+    };
+  }
+  if (rawStatus === 400 || /INVALID_ARGUMENT/i.test(rawMessage)) {
+    return {
+      statusCode: 400,
+      code: 'INVALID_ARGUMENT',
+      message: 'Please provide a clear text prompt for the Gemini API.',
+    };
+  }
+  return {
+    statusCode: 502,
+    code: 'GEMINI_UPSTREAM_ERROR',
+    message: rawMessage || 'Unable to reach Gemini API right now.',
+  };
+}
+
 let failedLiveAuthKeyId: string | null = null;
 
 async function startServer() {
@@ -381,7 +462,7 @@ async function startServer() {
   });
 
   app.use(
-    ['/api/orders/notify', '/api/store-sync', '/api/commerce'],
+    ['/api/orders/notify', '/api/store-sync', '/api/commerce', '/api/gemini'],
     (req: Request, res: Response, next: NextFunction) => {
       const origin = req.headers.origin;
       if (typeof origin === 'string' && isTrustedOrderNotifyOrigin(origin)) {
@@ -397,6 +478,97 @@ async function startServer() {
       next();
     }
   );
+
+  app.get('/api/gemini/status', (_req: Request, res: Response) => {
+    const apiKey = getConfiguredGeminiApiKey();
+    res.json({
+      ok: true,
+      configured: Boolean(apiKey),
+      model: GEMINI_ACTIVE_TEXT_MODEL,
+    });
+  });
+
+  app.post('/api/gemini/generate', async (req: Request, res: Response) => {
+    const apiKey = getConfiguredGeminiApiKey();
+    if (!apiKey) {
+      res.status(503).json({
+        ok: false,
+        code: 'API_KEY_MISSING',
+        error:
+          'GEMINI_API_KEY is not configured. Please add your API key in the Settings > Secrets panel.',
+      });
+      return;
+    }
+
+    const prompt = extractGeminiPromptText(req.body);
+    if (!prompt) {
+      res.status(400).json({
+        ok: false,
+        code: 'INVALID_PROMPT',
+        error: 'A non-empty text prompt is required.',
+      });
+      return;
+    }
+
+    const rawSystemInstruction =
+      req.body && typeof req.body === 'object' && typeof (req.body as { systemInstruction?: unknown }).systemInstruction === 'string'
+        ? (req.body as { systemInstruction: string }).systemInstruction.trim().slice(0, 600)
+        : '';
+
+    const ai = createServerGeminiClient(apiKey);
+    const maxAttempts = 3;
+    let lastError: unknown = null;
+
+    for (let attempt = 1; attempt <= maxAttempts; attempt++) {
+      try {
+        const response = await ai.models.generateContent({
+          model: GEMINI_ACTIVE_TEXT_MODEL,
+          contents: prompt,
+          config: {
+            ...(rawSystemInstruction ? { systemInstruction: rawSystemInstruction } : {}),
+            thinkingConfig: { thinkingLevel: ThinkingLevel.LOW },
+          },
+        });
+
+        const text = (response.text || '').trim();
+        if (!text) {
+          res.status(502).json({
+            ok: false,
+            code: 'EMPTY_RESPONSE',
+            error: 'Gemini returned an empty response. Please try rephrasing your question.',
+          });
+          return;
+        }
+
+        res.status(200).json({
+          ok: true,
+          model: GEMINI_ACTIVE_TEXT_MODEL,
+          text,
+        });
+        return;
+      } catch (err) {
+        lastError = err;
+        const classified = classifyGeminiUpstreamError(err);
+        if (classified.statusCode >= 500 && attempt < maxAttempts) {
+          await sleepMs(250 * 2 ** (attempt - 1));
+          continue;
+        }
+        res.status(classified.statusCode).json({
+          ok: false,
+          code: classified.code,
+          error: classified.message,
+        });
+        return;
+      }
+    }
+
+    const finalErr = classifyGeminiUpstreamError(lastError);
+    res.status(finalErr.statusCode).json({
+      ok: false,
+      code: finalErr.code,
+      error: finalErr.message,
+    });
+  });
 
   app.get('/api/commerce/status', (_req: Request, res: Response) => {
     const ordersEndpoint = resolveCommerceBackendOrdersUrl();

@@ -1,4 +1,4 @@
-import {
+import type {
   BeautyService,
   BrandInfo,
   CategoryInfo,
@@ -6,7 +6,7 @@ import {
   OrderRecord,
   Product,
   StoreLocation,
-} from '../types/store';
+} from '../types/store.ts';
 
 export const CATEGORIES: CategoryInfo[] = [
   {

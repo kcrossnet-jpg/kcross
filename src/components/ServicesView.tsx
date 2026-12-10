@@ -15,15 +15,23 @@ interface ServicesViewProps {
     email?: string;
     phoneNumber?: string;
   };
-  onCreateBooking: (booking: ServiceBooking) => void;
+  onCreateBooking: (booking: ServiceBooking) => boolean;
   onDeleteBooking: (bookingId: string) => void;
 }
 
 const TIME_SLOTS = ['11:00 AM', '12:30 PM', '2:30 PM', '4:30 PM', '6:30 PM'];
 
-function toTenDigitMobile(raw?: string): string {
+function formatBookingPhoneInput(raw?: string): string {
   if (!raw) return '';
-  return raw.replace(/^\s*\+91[\s-]?/, '').replace(/\D/g, '').slice(0, 10);
+  const trimmed = raw.trim();
+  if (!trimmed) return '';
+  if (/^\+91[\s-]?/.test(trimmed)) {
+    return trimmed.replace(/^\+91[\s-]?/, '').replace(/\D/g, '').slice(0, 10);
+  }
+  if (trimmed.startsWith('+')) {
+    return '+' + trimmed.slice(1).replace(/\D/g, '').slice(0, 15);
+  }
+  return trimmed.replace(/\D/g, '').slice(0, 10);
 }
 
 export const ServicesView: React.FC<ServicesViewProps> = ({
@@ -41,7 +49,7 @@ export const ServicesView: React.FC<ServicesViewProps> = ({
   const [customerName, setCustomerName] = useState<string>(defaultCustomer?.name ?? '');
   const [email, setEmail] = useState<string>(defaultCustomer?.email ?? '');
   const [phoneNumber, setPhoneNumber] = useState<string>(() =>
-    toTenDigitMobile(defaultCustomer?.phoneNumber)
+    formatBookingPhoneInput(defaultCustomer?.phoneNumber)
   );
   const [notes, setNotes] = useState<string>('');
   const [errors, setErrors] = useState<Record<string, string>>({});
@@ -51,7 +59,7 @@ export const ServicesView: React.FC<ServicesViewProps> = ({
     if (!defaultCustomer) return;
     setCustomerName((prev) => prev || defaultCustomer.name || '');
     setEmail((prev) => prev || defaultCustomer.email || '');
-    setPhoneNumber((prev) => prev || toTenDigitMobile(defaultCustomer.phoneNumber));
+    setPhoneNumber((prev) => prev || formatBookingPhoneInput(defaultCustomer.phoneNumber));
   }, [defaultCustomer]);
 
   const cities = ['All', ...Array.from(new Set(STORES.map((s) => s.city)))];
@@ -99,11 +107,12 @@ export const ServicesView: React.FC<ServicesViewProps> = ({
       createdAt: new Date().toISOString(),
     };
 
-    onCreateBooking(newBooking);
+    const created = onCreateBooking(newBooking);
+    if (!created) return;
     setConfirmedId(id);
     setCustomerName(defaultCustomer?.name ?? '');
     setEmail(defaultCustomer?.email ?? '');
-    setPhoneNumber(toTenDigitMobile(defaultCustomer?.phoneNumber));
+    setPhoneNumber(formatBookingPhoneInput(defaultCustomer?.phoneNumber));
     setNotes('');
   };
 
@@ -363,10 +372,10 @@ export const ServicesView: React.FC<ServicesViewProps> = ({
                 <input
                   id="booking-phone"
                   type="tel"
-                  inputMode="numeric"
+                  inputMode="tel"
                   autoComplete="tel-national"
                   value={phoneNumber}
-                  onChange={(e) => setPhoneNumber(toTenDigitMobile(e.target.value))}
+                  onChange={(e) => setPhoneNumber(formatBookingPhoneInput(e.target.value))}
                   placeholder="10-digit mobile number"
                   className="w-full rounded-lg border border-[#EFE3E3] bg-[#FDFBF9] px-3 py-2.5 text-sm font-mono-num text-[#241115] focus:border-[#B91C1C] focus:outline-none"
                 />

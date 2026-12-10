@@ -54,10 +54,10 @@ import { UpiQuickPayButtons } from './UpiAppLogos';
 interface PaymentGatewayViewProps {
   items: CartItem[];
   appliedCoupon: string | null;
+  draft: PendingCheckoutDraft | null;
   authReady: boolean;
   isAuthenticated: boolean;
   authUserUid?: string | null;
-  draft: PendingCheckoutDraft | null;
   latestNotification?: OrderEmailNotification | null;
   onEditDelivery: () => void;
   onRequireLogin: () => void;
@@ -69,10 +69,10 @@ interface PaymentGatewayViewProps {
 export const PaymentGatewayView: React.FC<PaymentGatewayViewProps> = ({
   items,
   appliedCoupon,
+  draft,
   authReady,
   isAuthenticated,
   authUserUid = null,
-  draft,
   latestNotification,
   onEditDelivery,
   onRequireLogin,
@@ -123,13 +123,6 @@ export const PaymentGatewayView: React.FC<PaymentGatewayViewProps> = ({
   }, []);
 
   useEffect(() => {
-    setConfirmedOrder(null);
-    setCardHolder(draft?.customerName ?? '');
-    setErrors({});
-    setGatewayError(null);
-  }, [authUserUid, isAuthenticated]);
-
-  useEffect(() => {
     const prevDraft = prevDraftRef.current;
     if (draft?.preferredMethod && draft.preferredMethod !== prevDraft?.preferredMethod) {
       setMethod(draft.preferredMethod);
@@ -143,6 +136,13 @@ export const PaymentGatewayView: React.FC<PaymentGatewayViewProps> = ({
     setErrors({});
     setGatewayError(null);
   }, [draft]);
+
+  useEffect(() => {
+    setConfirmedOrder(null);
+    setCardHolder(draft?.customerName ?? '');
+    setErrors({});
+    setGatewayError(null);
+  }, [authUserUid, isAuthenticated]);
 
   useEffect(() => {
     setQrConfirmed(false);
@@ -232,9 +232,17 @@ export const PaymentGatewayView: React.FC<PaymentGatewayViewProps> = ({
 
   if (!authReady) {
     return (
-      <section className="py-12 max-w-3xl mx-auto">
-        <div className="rounded-2xl border border-[#EFE3E3] bg-white p-8 text-center text-sm text-[#755A60]">
-          Checking your customer session before loading payment...
+      <section className="py-12 max-w-xl mx-auto">
+        <div className="rounded-2xl border border-[#EFE3E3] bg-white p-8 text-center space-y-3">
+          <p className="text-xs font-semibold uppercase tracking-wider text-[#B91C1C]">
+            Verifying Account
+          </p>
+          <h1 className="font-display text-2xl font-medium text-[#241115]">
+            Checking customer session...
+          </h1>
+          <p className="text-sm text-[#755A60]">
+            Your order payment page unlocks right after session verification completes.
+          </p>
         </div>
       </section>
     );
@@ -243,19 +251,20 @@ export const PaymentGatewayView: React.FC<PaymentGatewayViewProps> = ({
   if (!isAuthenticated) {
     return (
       <section className="py-12 max-w-xl mx-auto">
-        <div className="rounded-2xl border border-[#F5C2C7] bg-[#FDF2F2] p-8 text-center space-y-4">
-          <Lock className="h-8 w-8 text-[#991B1B] mx-auto" aria-hidden="true" />
-          <h1 className="font-display text-2xl sm:text-3xl font-medium text-[#241115]">
+        <div className="rounded-2xl border border-[#EFE3E3] bg-white p-8 text-center space-y-4">
+          <p className="text-xs font-semibold uppercase tracking-wider text-[#B91C1C]">
+            Account Login Required
+          </p>
+          <h1 className="font-display text-2xl font-medium text-[#241115]">
             Sign in required before payment
           </h1>
-          <p className="text-sm text-[#593E43]">
-            Please sign in to your customer account to complete payment and place your order. Your
-            bag items stay saved.
+          <p className="text-sm text-[#755A60]">
+            Please sign in with Mobile Phone, Email ID, or Google before accessing payment options and placing an order.
           </p>
           <button
             type="button"
             onClick={onRequireLogin}
-            className="rounded-lg bg-[#B91C1C] px-6 py-3 text-sm font-semibold text-white hover:bg-[#991B1B]"
+            className="rounded-lg bg-[#B91C1C] px-5 py-2.5 text-sm font-semibold text-white hover:bg-[#991B1B]"
           >
             Sign In to Continue
           </button>
@@ -431,7 +440,10 @@ export const PaymentGatewayView: React.FC<PaymentGatewayViewProps> = ({
     e.preventDefault();
     setGatewayError(null);
     if (!orderGate.allowed) {
-      onRequireLogin();
+      setGatewayError(orderGate.reason || 'Please sign in before confirming payment.');
+      if (!isAuthenticated) {
+        onRequireLogin();
+      }
       return;
     }
 

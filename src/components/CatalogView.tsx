@@ -159,7 +159,7 @@ export const CatalogView: React.FC<CatalogViewProps> = ({
       </div>
 
       {/* Multi-department breakdown when a cross-department brand is active */}
-      {!activeCatInfo && activeBrandDeptCounts.length > 1 && (
+      {activeBrandDeptCounts.length > 1 && (
         <div className="flex flex-wrap items-center gap-1.5 text-xs">
           <span className="text-[#755A60] font-medium mr-1">
             {brand} in Departments:
@@ -168,7 +168,11 @@ export const CatalogView: React.FC<CatalogViewProps> = ({
             type="button"
             onClick={() => handleCategorySwitch('all')}
             aria-pressed={category === 'all'}
-            className="px-2.5 py-1 rounded-md font-medium border border-[#241115] bg-[#241115] text-white"
+            className={`px-2.5 py-1 rounded-md font-medium border transition-colors ${
+              category === 'all'
+                ? 'border-[#241115] bg-[#241115] text-white'
+                : 'border-[#EFE3E3] bg-white text-[#593E43] hover:border-[#241115]'
+            }`}
           >
             All ({activeBrandDeptCounts.reduce((sum, e) => sum + e.count, 0)})
           </button>
@@ -177,7 +181,12 @@ export const CatalogView: React.FC<CatalogViewProps> = ({
               key={cat.id}
               type="button"
               onClick={() => handleCategorySwitch(cat.id)}
-              className="px-2.5 py-1 rounded-md font-medium border border-[#EFE3E3] bg-white text-[#593E43] hover:border-[#B91C1C]"
+              aria-pressed={category === cat.id}
+              className={`px-2.5 py-1 rounded-md font-medium border transition-colors ${
+                category === cat.id
+                  ? 'border-[#B91C1C] bg-[#B91C1C] text-white'
+                  : 'border-[#EFE3E3] bg-white text-[#593E43] hover:border-[#B91C1C]'
+              }`}
             >
               {cat.label} ({count})
             </button>

@@ -30,13 +30,13 @@ import {
 import { PWAInstallButton } from './MobileAppInstall';
 
 const COUNTRY_CODES = [
-  { code: '+91', label: '+91 (IN)' },
-  { code: '+1', label: '+1 (US/CA)' },
-  { code: '+44', label: '+44 (UK)' },
-  { code: '+971', label: '+971 (UAE)' },
-  { code: '+65', label: '+65 (SG)' },
-  { code: '+61', label: '+61 (AU)' },
-];
+  { code: '+91', label: 'India +91' },
+  { code: '+1', label: 'USA +1' },
+  { code: '+44', label: 'UK +44' },
+  { code: '+971', label: 'UAE +971' },
+  { code: '+65', label: 'SG +65' },
+  { code: '+61', label: 'AU +61' },
+] as const;
 
 interface CustomerAuthViewProps {
   authReady: boolean;
@@ -71,6 +71,7 @@ interface CustomerAuthViewProps {
   onNavigateView: (view: ActiveView) => void;
   onDeleteBooking?: (bookingId: string) => void;
   requireLoginForOrder?: boolean;
+  requireLoginForBooking?: boolean;
 }
 
 export const CustomerAuthView: React.FC<CustomerAuthViewProps> = ({
@@ -95,17 +96,18 @@ export const CustomerAuthView: React.FC<CustomerAuthViewProps> = ({
   onNavigateView,
   onDeleteBooking,
   requireLoginForOrder = false,
+  requireLoginForBooking = false,
 }) => {
-  // Primary sign-in method tab ('mobile' or 'email')
   const [authMethod, setAuthMethod] = useState<'mobile' | 'email'>('mobile');
   const [emailMode, setEmailMode] = useState<'signin' | 'register'>('signin');
 
-  // Mobile Phone OTP state
+  // Mobile Phone OTP UI state
   const [countryDialCode, setCountryDialCode] = useState('+91');
   const [mobileInput, setMobileInput] = useState('');
   const [otpInput, setOtpInput] = useState('');
   const [otpNameInput, setOtpNameInput] = useState('');
-  const [mobileFieldError, setMobileFieldError] = useState<string | null>(null);
+  const [phoneFieldError, setPhoneFieldError] = useState<string | null>(null);
+  const [otpFieldError, setOtpFieldError] = useState<string | null>(null);
   const [resendCooldown, setResendCooldown] = useState(0);
   const recaptchaContainerRef = useRef<HTMLDivElement | null>(null);
 
@@ -129,23 +131,26 @@ export const CustomerAuthView: React.FC<CustomerAuthViewProps> = ({
   const [saveMessage, setSaveMessage] = useState<{ ok: boolean; text: string } | null>(null);
 
   useEffect(() => {
-    if (pendingPhoneLabel) {
-      setResendCooldown(30);
-    } else {
+    setFormErrors({});
+    setSaveMessage(null);
+  }, [authUser?.uid]);
+
+  useEffect(() => {
+    if (!pendingPhoneLabel) {
+      setOtpInput('');
+      setPhoneFieldError(null);
+      setOtpFieldError(null);
       setResendCooldown(0);
     }
   }, [pendingPhoneLabel]);
 
   useEffect(() => {
     if (resendCooldown <= 0) return;
-    const t = setTimeout(() => setResendCooldown((s) => Math.max(0, s - 1)), 1000);
-    return () => clearTimeout(t);
+    const timer = window.setTimeout(() => {
+      setResendCooldown((prev) => Math.max(0, prev - 1));
+    }, 1000);
+    return () => window.clearTimeout(timer);
   }, [resendCooldown]);
-
-  useEffect(() => {
-    setFormErrors({});
-    setSaveMessage(null);
-  }, [authUser?.uid]);
 
   useEffect(() => {
     if (profile) {
@@ -176,7 +181,8 @@ export const CustomerAuthView: React.FC<CustomerAuthViewProps> = ({
 
   const switchAuthMethod = (next: 'mobile' | 'email') => {
     setAuthMethod(next);
-    setMobileFieldError(null);
+    setPhoneFieldError(null);
+    setOtpFieldError(null);
     setEmailErrors({});
     setResetSentMessage(null);
     onClearAuthError();
@@ -189,34 +195,44 @@ export const CustomerAuthView: React.FC<CustomerAuthViewProps> = ({
     onClearAuthError();
   };
 
+  const handleSendOtpClick = async () => {
+    if (isSigningIn || (pendingPhoneLabel && resendCooldown > 0)) return;
+    onClearAuthError();
+    const phoneErr = validatePhoneNumberInput(mobileInput, countryDialCode);
+    setPhoneFieldError(phoneErr);
+    if (phoneErr) return;
+
+    setOtpFieldError(null);
+    const sent = await onSendPhoneOtp(mobileInput, recaptchaContainerRef.current, countryDialCode);
+    if (sent) {
+      setResendCooldown(30);
+    }
+  };
+
   const handleMobileOtpSubmit = async (e: React.FormEvent) => {
     e.preventDefault();
-    setMobileFieldError(null);
+    onClearAuthError();
 
     if (!pendingPhoneLabel) {
-      const err = validatePhoneNumberInput(mobileInput, countryDialCode);
-      if (err) {
-        setMobileFieldError(err);
+      if (!otpInput.trim()) {
+        await handleSendOtpClick();
         return;
       }
-      await onSendPhoneOtp(mobileInput, recaptchaContainerRef.current, countryDialCode);
+      const phoneErr = validatePhoneNumberInput(mobileInput, countryDialCode);
+      setPhoneFieldError(phoneErr);
+      const otpErr = validateOtpCodeInput(otpInput);
+      setOtpFieldError(
+        otpErr || 'Click Send OTP first to receive your 6-digit SMS verification code.'
+      );
       return;
     }
 
     const otpErr = validateOtpCodeInput(otpInput);
-    if (otpErr) {
-      setMobileFieldError(otpErr);
-      return;
-    }
-    const cleanedOtp = otpInput.replace(/\D/g, '');
-    const ok = await onVerifyPhoneOtp(cleanedOtp, otpNameInput);
-    if (ok) {
-      setOtpInput('');
-      setOtpNameInput('');
-    }
+    setOtpFieldError(otpErr);
+    if (otpErr) return;
+
+    await onVerifyPhoneOtp(otpInput, otpNameInput);
   };
-
-
 
   const handleEmailSubmit = async (e: React.FormEvent) => {
     e.preventDefault();
@@ -328,48 +344,21 @@ export const CustomerAuthView: React.FC<CustomerAuthViewProps> = ({
                 <span>Member Access</span>
               </span>
 
-              {/* Primary Method Tabs: Mobile Phone vs Email ID */}
-              <div
-                role="tablist"
-                aria-label="Sign-in method"
-                className="mt-4 grid grid-cols-2 gap-1.5 rounded-xl bg-[#F7EAEC] p-1"
-              >
-                <button
-                  type="button"
-                  role="tab"
-                  aria-selected={authMethod === 'mobile'}
-                  onClick={() => switchAuthMethod('mobile')}
-                  className={`inline-flex items-center justify-center gap-1.5 rounded-lg px-3 py-2.5 text-xs font-semibold transition-colors ${
-                    authMethod === 'mobile'
-                      ? 'bg-white text-[#241115] shadow-sm'
-                      : 'text-[#593E43] hover:text-[#241115]'
-                  }`}
-                >
-                  <Phone className="h-3.5 w-3.5 shrink-0" aria-hidden="true" />
-                  <span>Mobile Phone</span>
-                </button>
-                <button
-                  type="button"
-                  role="tab"
-                  aria-selected={authMethod === 'email'}
-                  onClick={() => switchAuthMethod('email')}
-                  className={`inline-flex items-center justify-center gap-1.5 rounded-lg px-3 py-2.5 text-xs font-semibold transition-colors ${
-                    authMethod === 'email'
-                      ? 'bg-white text-[#241115] shadow-sm'
-                      : 'text-[#593E43] hover:text-[#241115]'
-                  }`}
-                >
-                  <Mail className="h-3.5 w-3.5 shrink-0" aria-hidden="true" />
-                  <span>Email ID</span>
-                </button>
-              </div>
-
               {requireLoginForOrder && (
                 <div
                   role="status"
                   className="mt-4 rounded-xl border border-[#F2C6C6] bg-[#FDF2F4] p-3.5 text-xs text-[#7F1D1D]"
                 >
                   Please sign in to place your order. Your shopping bag items are saved and will open for checkout right after you sign in.
+                </div>
+              )}
+
+              {requireLoginForBooking && !requireLoginForOrder && (
+                <div
+                  role="status"
+                  className="mt-4 rounded-xl border border-[#F2C6C6] bg-[#FDF2F4] p-3.5 text-xs text-[#7F1D1D]"
+                >
+                  Please sign in to confirm your studio appointment. You will return directly to Services after signing in.
                 </div>
               )}
 
@@ -382,125 +371,173 @@ export const CustomerAuthView: React.FC<CustomerAuthViewProps> = ({
                 </div>
               )}
 
-              {/* Tab 1: Sign with Mobile Phone (OTP + Invisible reCAPTCHA) */}
+              {/* Sign-in Method Tabs */}
+              <div
+                role="tablist"
+                aria-label="Sign-in method"
+                className="mt-5 grid grid-cols-2 rounded-xl border border-[#EFE3E3] bg-[#FDFBF9] p-1 gap-1"
+              >
+                <button
+                  type="button"
+                  role="tab"
+                  aria-selected={authMethod === 'mobile'}
+                  onClick={() => switchAuthMethod('mobile')}
+                  className={`inline-flex items-center justify-center gap-2 rounded-lg px-3 py-2.5 text-xs font-semibold transition-colors ${
+                    authMethod === 'mobile'
+                      ? 'bg-[#B91C1C] text-white shadow-xs'
+                      : 'text-[#593E43] hover:text-[#241115]'
+                  }`}
+                >
+                  <Phone className="h-3.5 w-3.5 shrink-0" aria-hidden="true" />
+                  <span>Mobile Phone</span>
+                </button>
+                <button
+                  type="button"
+                  role="tab"
+                  aria-selected={authMethod === 'email'}
+                  onClick={() => switchAuthMethod('email')}
+                  className={`inline-flex items-center justify-center gap-2 rounded-lg px-3 py-2.5 text-xs font-semibold transition-colors ${
+                    authMethod === 'email'
+                      ? 'bg-[#B91C1C] text-white shadow-xs'
+                      : 'text-[#593E43] hover:text-[#241115]'
+                  }`}
+                >
+                  <Mail className="h-3.5 w-3.5 shrink-0" aria-hidden="true" />
+                  <span>Email ID</span>
+                </button>
+              </div>
+
+              {/* Mobile Phone OTP Sign In */}
               {authMethod === 'mobile' && (
-                <form onSubmit={handleMobileOtpSubmit} noValidate className="mt-5 space-y-4">
-                  {!pendingPhoneLabel ? (
-                    <>
-                      <div>
+                <div className="mt-5 space-y-4">
+                  <form onSubmit={handleMobileOtpSubmit} noValidate className="space-y-4">
+                    {/* 1st Bar: Compact Country / Region + Mobile Phone Number */}
+                    <div>
+                      <div className="flex items-center justify-between gap-2 mb-1">
                         <label
                           htmlFor="auth-mobile"
-                          className="block text-xs font-semibold text-[#241115] mb-1.5"
+                          className="block text-xs font-semibold text-[#241115]"
                         >
-                          Enter Mobile Phone Number
+                          Country / Region &amp; Mobile Phone Number
                         </label>
-                        <div className="flex items-stretch rounded-lg border border-[#EFE3E3] bg-[#FDFBF9] focus-within:border-[#B91C1C]">
-                          <label htmlFor="auth-country-code" className="sr-only">
-                            Country code
-                          </label>
-                          <select
-                            id="auth-country-code"
-                            value={countryDialCode}
-                            onChange={(e) => {
-                              setCountryDialCode(e.target.value);
-                              setMobileFieldError(null);
+                        {pendingPhoneLabel && (
+                          <button
+                            type="button"
+                            onClick={() => {
+                              setOtpInput('');
+                              setPhoneFieldError(null);
+                              setOtpFieldError(null);
+                              onResetPhoneOtp();
                             }}
-                            className="rounded-l-lg border-r border-[#EFE3E3] bg-[#F7EAEC] px-2.5 py-2.5 text-xs font-semibold text-[#241115] focus:outline-none"
+                            className="text-[11px] font-semibold text-[#B91C1C] hover:underline shrink-0"
                           >
-                            {COUNTRY_CODES.map((c) => (
-                              <option key={c.code} value={c.code}>
-                                {c.label}
-                              </option>
-                            ))}
-                          </select>
-                          <input
-                            id="auth-mobile"
-                            type="tel"
-                            inputMode="tel"
-                            autoComplete="tel-national"
-                            value={mobileInput}
-                            onChange={(e) => {
-                              setMobileInput(e.target.value);
-                              setMobileFieldError(null);
-                            }}
-                            placeholder={
-                              countryDialCode === '+91' ? '10-digit mobile number' : 'Mobile number'
-                            }
-                            className="w-full rounded-r-lg bg-transparent px-3 py-2.5 text-sm font-mono-num text-[#241115] placeholder:text-[#8E7379] focus:outline-none"
-                          />
-                        </div>
-                        {mobileFieldError ? (
-                          <p className="mt-1.5 text-xs text-[#B91C1C]">{mobileFieldError}</p>
-                        ) : (
-                          <p className="mt-1.5 text-[11px] text-[#755A60]">
-                            We&apos;ll send a 6-digit SMS verification code to sign in with your
-                            mobile phone.
-                          </p>
+                            Change number
+                          </button>
                         )}
                       </div>
 
-                      <button
-                        id="sign-in-button"
-                        type="submit"
-                        disabled={isSigningIn}
-                        className="w-full rounded-lg bg-[#B91C1C] px-5 py-3 text-sm font-semibold text-white transition-colors hover:bg-[#991B1B] disabled:opacity-60"
-                      >
-                        {isSigningIn ? 'Sending Code...' : 'Sign In with Mobile Phone'}
-                      </button>
-                    </>
-                  ) : (
-                    <>
-                      <div className="rounded-xl border border-[#C6DFCB] bg-[#F3FAF5] px-3.5 py-2.5 flex items-center justify-between gap-2 text-xs text-[#1E462A]">
-                        <div>
-                          <span>SMS code sent to </span>
-                          <span className="font-mono-num font-bold text-[#241115]">
-                            {pendingPhoneLabel}
-                          </span>
-                        </div>
-                        <button
-                          type="button"
-                          onClick={() => {
-                            setOtpInput('');
-                            setMobileFieldError(null);
-                            onResetPhoneOtp();
-                          }}
-                          className="font-semibold text-[#B91C1C] hover:underline"
+                      <div className="flex items-stretch gap-2">
+                        <select
+                          id="auth-country-code"
+                          aria-label="Country / Region"
+                          value={countryDialCode}
+                          disabled={Boolean(pendingPhoneLabel)}
+                          onChange={(e) => setCountryDialCode(e.target.value)}
+                          className="w-[106px] sm:w-[116px] shrink-0 rounded-lg border border-[#EFE3E3] bg-[#FDFBF9] px-2.5 py-2.5 text-xs font-medium text-[#241115] focus:border-[#B91C1C] focus:outline-none disabled:opacity-65"
                         >
-                          Change
+                          {COUNTRY_CODES.map((c) => (
+                            <option key={c.code} value={c.code}>
+                              {c.label}
+                            </option>
+                          ))}
+                        </select>
+
+                        <input
+                          id="auth-mobile"
+                          type="tel"
+                          inputMode="tel"
+                          autoComplete="tel-national"
+                          readOnly={Boolean(pendingPhoneLabel)}
+                          value={mobileInput}
+                          onChange={(e) => {
+                            setMobileInput(e.target.value);
+                            if (phoneFieldError) setPhoneFieldError(null);
+                          }}
+                          placeholder={
+                            countryDialCode === '+91' ? '98765 43210' : 'Mobile number'
+                          }
+                          className="flex-1 min-w-0 rounded-lg border border-[#EFE3E3] bg-[#FDFBF9] px-3 py-2.5 text-sm font-mono-num text-[#241115] focus:border-[#B91C1C] focus:outline-none read-only:opacity-75"
+                        />
+
+                        <button
+                          id="sign-in-button"
+                          type="button"
+                          onClick={() => void handleSendOtpClick()}
+                          disabled={isSigningIn || (Boolean(pendingPhoneLabel) && resendCooldown > 0)}
+                          className="shrink-0 rounded-lg border border-[#B91C1C] bg-white px-3 sm:px-3.5 py-2.5 text-xs font-semibold text-[#B91C1C] whitespace-nowrap transition-colors hover:bg-[#B91C1C] hover:text-white disabled:opacity-50"
+                        >
+                          {isSigningIn && !pendingPhoneLabel
+                            ? 'Sending...'
+                            : pendingPhoneLabel
+                            ? resendCooldown > 0
+                              ? `Resend (${resendCooldown}s)`
+                              : 'Resend OTP'
+                            : 'Send OTP'}
                         </button>
                       </div>
 
-                      <div>
-                        <label
-                          htmlFor="auth-otp"
-                          className="block text-xs font-semibold text-[#241115] mb-1.5"
-                        >
-                          6-Digit SMS Verification Code
-                        </label>
+                      {phoneFieldError && (
+                        <p className="mt-1 text-xs text-[#B91C1C]">{phoneFieldError}</p>
+                      )}
+                      {pendingPhoneLabel && (
+                        <p className="mt-1 text-[11px] font-medium text-[#1E462A]">
+                          6-digit verification code sent to{' '}
+                          <span className="font-mono-num font-semibold">{pendingPhoneLabel}</span>.
+                        </p>
+                      )}
+                    </div>
+
+                    {/* 2nd Bar: OTP Verification */}
+                    <div>
+                      <label
+                        htmlFor="auth-otp"
+                        className="block text-xs font-semibold text-[#241115] mb-1"
+                      >
+                        OTP Verification
+                      </label>
+                      <div className="flex items-stretch gap-2">
                         <input
                           id="auth-otp"
                           type="text"
                           inputMode="numeric"
-                          maxLength={6}
-                          autoFocus
                           autoComplete="one-time-code"
+                          maxLength={6}
                           value={otpInput}
                           onChange={(e) => {
                             setOtpInput(e.target.value.replace(/\D/g, '').slice(0, 6));
-                            setMobileFieldError(null);
+                            if (otpFieldError) setOtpFieldError(null);
                           }}
-                          placeholder="••••••"
-                          className="w-full rounded-lg border border-[#EFE3E3] bg-[#FDFBF9] px-3 py-2.5 text-base tracking-[0.35em] font-mono-num text-[#241115] focus:border-[#B91C1C] focus:outline-none"
+                          placeholder="Enter 6-digit OTP"
+                          className="flex-1 min-w-0 rounded-lg border border-[#EFE3E3] bg-[#FDFBF9] px-3 py-2.5 text-sm font-mono-num tracking-[0.2em] text-[#241115] placeholder:tracking-normal focus:border-[#B91C1C] focus:outline-none"
                         />
-                        {mobileFieldError && (
-                          <p className="mt-1 text-xs text-[#B91C1C]">{mobileFieldError}</p>
-                        )}
+                        <button
+                          type="submit"
+                          disabled={isSigningIn}
+                          className="shrink-0 rounded-lg bg-[#B91C1C] px-4 sm:px-5 py-2.5 text-xs sm:text-sm font-semibold text-white whitespace-nowrap transition-colors hover:bg-[#991B1B] disabled:opacity-60"
+                        >
+                          {isSigningIn && pendingPhoneLabel ? 'Verifying...' : 'Verify & Sign In'}
+                        </button>
                       </div>
+                      {otpFieldError && (
+                        <p className="mt-1 text-xs text-[#B91C1C]">{otpFieldError}</p>
+                      )}
+                    </div>
 
+                    {pendingPhoneLabel && (
                       <div>
                         <label
                           htmlFor="auth-otp-name"
-                          className="block text-xs font-semibold text-[#241115] mb-1.5"
+                          className="block text-xs font-semibold text-[#241115] mb-1"
                         >
                           Your Name{' '}
                           <span className="font-normal text-[#755A60]">
@@ -513,210 +550,195 @@ export const CustomerAuthView: React.FC<CustomerAuthViewProps> = ({
                           autoComplete="name"
                           value={otpNameInput}
                           onChange={(e) => setOtpNameInput(e.target.value)}
-                          placeholder="Aarav Sharma"
+                          placeholder="Ananya Sharma"
                           className="w-full rounded-lg border border-[#EFE3E3] bg-[#FDFBF9] px-3 py-2.5 text-sm text-[#241115] focus:border-[#B91C1C] focus:outline-none"
                         />
-                      </div>
-
-                      <div className="flex flex-col sm:flex-row gap-2.5">
-                        <button
-                          type="submit"
-                          disabled={isSigningIn}
-                          className="flex-1 rounded-lg bg-[#B91C1C] px-5 py-3 text-sm font-semibold text-white transition-colors hover:bg-[#991B1B] disabled:opacity-60"
-                        >
-                          {isSigningIn ? 'Verifying...' : 'Verify & Sign In'}
-                        </button>
-                        <button
-                          type="button"
-                          disabled={isSigningIn || resendCooldown > 0}
-                          onClick={async () => {
-                            const sent = await onSendPhoneOtp(
-                              pendingPhoneLabel,
-                              recaptchaContainerRef.current,
-                              countryDialCode
-                            );
-                            if (sent) {
-                              setResendCooldown(30);
-                            }
-                          }}
-                          className="rounded-lg border border-[#EFE3E3] bg-white px-4 py-3 text-xs font-semibold text-[#241115] hover:border-[#241115] disabled:opacity-60 tabular-nums"
-                        >
-                          {resendCooldown > 0 ? `Resend in ${resendCooldown}s` : 'Resend Code'}
-                        </button>
-                      </div>
-                    </>
-                  )}
-                  <div id="recaptcha-container" ref={recaptchaContainerRef} className="min-h-[1px]" />
-                </form>
-              )}
-
-              {/* Tab 2: Email ID Sign In / Register */}
-              {authMethod === 'email' && (
-                <div className="mt-5 space-y-4">
-                  <div className="flex items-center justify-between border-b border-[#F7EAEC] pb-2.5">
-                    <span className="inline-flex items-center gap-1.5 text-xs font-semibold text-[#241115]">
-                      <Mail className="h-3.5 w-3.5 text-[#B91C1C]" aria-hidden="true" />
-                      <span>
-                        {emailMode === 'signin'
-                          ? 'Sign in with Email ID'
-                          : 'Register with Email ID'}
-                      </span>
-                    </span>
-                    <button
-                      type="button"
-                      onClick={() => switchEmailMode(emailMode === 'signin' ? 'register' : 'signin')}
-                      className="text-xs font-semibold text-[#B91C1C] hover:underline"
-                    >
-                      {emailMode === 'signin' ? 'Create Account' : 'Existing user? Sign In'}
-                    </button>
-                  </div>
-
-                  {resetSentMessage && (
-                    <div
-                      role="status"
-                      className="rounded-xl border border-[#C6DFCB] bg-[#F3FAF5] p-3 text-xs text-[#1E462A]"
-                    >
-                      {resetSentMessage}
-                    </div>
-                  )}
-
-                  <form onSubmit={handleEmailSubmit} noValidate className="space-y-3.5">
-                    {emailMode === 'register' && (
-                      <div>
-                        <label
-                          htmlFor="auth-email-name"
-                          className="block text-xs font-semibold text-[#241115] mb-1"
-                        >
-                          Full Name
-                        </label>
-                        <input
-                          id="auth-email-name"
-                          type="text"
-                          autoComplete="name"
-                          value={emailFullName}
-                          onChange={(e) => setEmailFullName(e.target.value)}
-                          placeholder="Your full name"
-                          className="w-full rounded-lg border border-[#EFE3E3] bg-[#FDFBF9] px-3 py-2.5 text-sm text-[#241115] focus:border-[#B91C1C] focus:outline-none"
-                        />
-                        {emailErrors.fullName && (
-                          <p className="mt-1 text-xs text-[#B91C1C]">{emailErrors.fullName}</p>
-                        )}
                       </div>
                     )}
-
-                    <div>
-                      <label
-                        htmlFor="auth-email"
-                        className="block text-xs font-semibold text-[#241115] mb-1"
-                      >
-                        Email ID
-                      </label>
-                      <input
-                        id="auth-email"
-                        type="email"
-                        autoComplete="email"
-                        value={emailInput}
-                        onChange={(e) => setEmailInput(e.target.value)}
-                        placeholder="you@example.com"
-                        className="w-full rounded-lg border border-[#EFE3E3] bg-[#FDFBF9] px-3 py-2.5 text-sm text-[#241115] focus:border-[#B91C1C] focus:outline-none"
-                      />
-                      {emailErrors.email && (
-                        <p className="mt-1 text-xs text-[#B91C1C]">{emailErrors.email}</p>
-                      )}
-                    </div>
-
-                    <div>
-                      <div className="flex items-center justify-between mb-1">
-                        <label
-                          htmlFor="auth-password"
-                          className="block text-xs font-semibold text-[#241115]"
-                        >
-                          Password
-                        </label>
-                        {emailMode === 'signin' && (
-                          <button
-                            type="button"
-                            onClick={handleForgotPassword}
-                            disabled={isSigningIn}
-                            className="text-[11px] font-semibold text-[#B91C1C] hover:underline disabled:opacity-60"
-                          >
-                            Forgot password?
-                          </button>
-                        )}
-                      </div>
-                      <div className="relative">
-                        <input
-                          id="auth-password"
-                          type={showPassword ? 'text' : 'password'}
-                          autoComplete={
-                            emailMode === 'signin' ? 'current-password' : 'new-password'
-                          }
-                          value={passwordInput}
-                          onChange={(e) => setPasswordInput(e.target.value)}
-                          placeholder="Minimum 6 characters"
-                          className="w-full rounded-lg border border-[#EFE3E3] bg-[#FDFBF9] pl-3 pr-10 py-2.5 text-sm text-[#241115] focus:border-[#B91C1C] focus:outline-none"
-                        />
-                        <button
-                          type="button"
-                          onClick={() => setShowPassword((v) => !v)}
-                          aria-label={showPassword ? 'Hide password' : 'Show password'}
-                          className="absolute right-2.5 top-1/2 -translate-y-1/2 p-1 text-[#755A60] hover:text-[#241115]"
-                        >
-                          {showPassword ? (
-                            <EyeOff className="h-4 w-4" aria-hidden="true" />
-                          ) : (
-                            <Eye className="h-4 w-4" aria-hidden="true" />
-                          )}
-                        </button>
-                      </div>
-                      {emailErrors.password && (
-                        <p className="mt-1 text-xs text-[#B91C1C]">{emailErrors.password}</p>
-                      )}
-                    </div>
-
-                    <button
-                      type="submit"
-                      disabled={isSigningIn}
-                      className="w-full rounded-lg bg-[#B91C1C] px-5 py-3 text-sm font-semibold text-white transition-colors hover:bg-[#991B1B] disabled:opacity-60"
-                    >
-                      {isSigningIn
-                        ? emailMode === 'signin'
-                          ? 'Signing In...'
-                          : 'Creating Account...'
-                        : emailMode === 'signin'
-                        ? 'Sign In with Email ID'
-                        : 'Create Account'}
-                    </button>
                   </form>
                 </div>
               )}
 
-              {/* Divider + Social Sign-In (Google) */}
-              <div className="mt-6">
-                <div className="relative flex items-center py-2">
-                  <div className="flex-grow border-t border-[#EFE3E3]" />
-                  <span className="mx-3 text-[11px] font-medium uppercase tracking-wider text-[#8E7379]">
-                    or continue with
-                  </span>
-                  <div className="flex-grow border-t border-[#EFE3E3]" />
-                </div>
+              {/* Invisible Firebase reCAPTCHA anchor */}
+              <div id="recaptcha-container" ref={recaptchaContainerRef} />
 
-                <div className="mt-2">
+              {/* Email ID Sign In / Register */}
+              {authMethod === 'email' && (
+              <div className="mt-5 space-y-4">
+                <div className="flex items-center justify-between border-b border-[#F7EAEC] pb-2.5">
+                  <span className="inline-flex items-center gap-1.5 text-xs font-semibold text-[#241115]">
+                    <Mail className="h-3.5 w-3.5 text-[#B91C1C]" aria-hidden="true" />
+                    <span>
+                      {emailMode === 'signin'
+                        ? 'Sign in with Email ID'
+                        : 'Register with Email ID'}
+                    </span>
+                  </span>
                   <button
                     type="button"
-                    onClick={onSignInWithGoogle}
-                    disabled={isSigningIn}
-                    className="w-full inline-flex items-center justify-center gap-3 rounded-lg border border-[#EFE3E3] bg-white px-5 py-2.5 text-sm font-semibold text-[#241115] transition-colors hover:border-[#241115] hover:bg-[#FDFBF9] disabled:opacity-60"
+                    onClick={() => switchEmailMode(emailMode === 'signin' ? 'register' : 'signin')}
+                    className="text-xs font-semibold text-[#B91C1C] hover:underline"
                   >
-                    <svg className="h-4 w-4 shrink-0" viewBox="0 0 24 24" aria-hidden="true">
-                      <path
-                        fill="#EA4335"
-                        d="M12 10.2v3.9h5.5c-.2 1.3-1.5 3.9-5.5 3.9-3.3 0-6-2.7-6-6s2.7-6 6-6c1.9 0 3.1.8 3.9 1.5l2.7-2.6C16.9 3.3 14.7 2.4 12 2.4 6.7 2.4 2.4 6.7 2.4 12S6.7 21.6 12 21.6c6.9 0 9.6-4.8 9.6-7.3 0-.5-.1-.9-.1-1.3H12z"
-                      />
-                    </svg>
-                    <span>Continue with Google</span>
+                    {emailMode === 'signin' ? 'Create Account' : 'Existing user? Sign In'}
                   </button>
                 </div>
+
+                {resetSentMessage && (
+                  <div
+                    role="status"
+                    className="rounded-xl border border-[#C6DFCB] bg-[#F3FAF5] p-3 text-xs text-[#1E462A]"
+                  >
+                    {resetSentMessage}
+                  </div>
+                )}
+
+                <form onSubmit={handleEmailSubmit} noValidate className="space-y-3.5">
+                  {emailMode === 'register' && (
+                    <div>
+                      <label
+                        htmlFor="auth-email-name"
+                        className="block text-xs font-semibold text-[#241115] mb-1"
+                      >
+                        Full Name
+                      </label>
+                      <input
+                        id="auth-email-name"
+                        type="text"
+                        autoComplete="name"
+                        value={emailFullName}
+                        onChange={(e) => setEmailFullName(e.target.value)}
+                        placeholder="Your full name"
+                        className="w-full rounded-lg border border-[#EFE3E3] bg-[#FDFBF9] px-3 py-2.5 text-sm text-[#241115] focus:border-[#B91C1C] focus:outline-none"
+                      />
+                      {emailErrors.fullName && (
+                        <p className="mt-1 text-xs text-[#B91C1C]">{emailErrors.fullName}</p>
+                      )}
+                    </div>
+                  )}
+
+                  <div>
+                    <label
+                      htmlFor="auth-email"
+                      className="block text-xs font-semibold text-[#241115] mb-1"
+                    >
+                      Email ID
+                    </label>
+                    <input
+                      id="auth-email"
+                      type="email"
+                      autoComplete="email"
+                      value={emailInput}
+                      onChange={(e) => setEmailInput(e.target.value)}
+                      placeholder="you@example.com"
+                      className="w-full rounded-lg border border-[#EFE3E3] bg-[#FDFBF9] px-3 py-2.5 text-sm text-[#241115] focus:border-[#B91C1C] focus:outline-none"
+                    />
+                    {emailErrors.email && (
+                      <p className="mt-1 text-xs text-[#B91C1C]">{emailErrors.email}</p>
+                    )}
+                  </div>
+
+                  <div>
+                    <div className="flex items-center justify-between mb-1">
+                      <label
+                        htmlFor="auth-password"
+                        className="block text-xs font-semibold text-[#241115]"
+                      >
+                        Password
+                      </label>
+                      {emailMode === 'signin' && (
+                        <button
+                          type="button"
+                          onClick={handleForgotPassword}
+                          disabled={isSigningIn}
+                          className="text-[11px] font-semibold text-[#B91C1C] hover:underline disabled:opacity-60"
+                        >
+                          Forgot password?
+                        </button>
+                      )}
+                    </div>
+                    <div className="relative">
+                      <input
+                        id="auth-password"
+                        type={showPassword ? 'text' : 'password'}
+                        autoComplete={
+                          emailMode === 'signin' ? 'current-password' : 'new-password'
+                        }
+                        value={passwordInput}
+                        onChange={(e) => setPasswordInput(e.target.value)}
+                        placeholder="Minimum 6 characters"
+                        className="w-full rounded-lg border border-[#EFE3E3] bg-[#FDFBF9] pl-3 pr-10 py-2.5 text-sm text-[#241115] focus:border-[#B91C1C] focus:outline-none"
+                      />
+                      <button
+                        type="button"
+                        onClick={() => setShowPassword((v) => !v)}
+                        aria-label={showPassword ? 'Hide password' : 'Show password'}
+                        className="absolute right-2.5 top-1/2 -translate-y-1/2 p-1 text-[#755A60] hover:text-[#241115]"
+                      >
+                        {showPassword ? (
+                          <EyeOff className="h-4 w-4" aria-hidden="true" />
+                        ) : (
+                          <Eye className="h-4 w-4" aria-hidden="true" />
+                        )}
+                      </button>
+                    </div>
+                    {emailErrors.password && (
+                      <p className="mt-1 text-xs text-[#B91C1C]">{emailErrors.password}</p>
+                    )}
+                  </div>
+
+                  <button
+                    type="submit"
+                    disabled={isSigningIn}
+                    className="w-full rounded-lg bg-[#B91C1C] px-5 py-3 text-sm font-semibold text-white transition-colors hover:bg-[#991B1B] disabled:opacity-60"
+                  >
+                    {isSigningIn
+                      ? emailMode === 'signin'
+                        ? 'Signing In...'
+                        : 'Creating Account...'
+                      : emailMode === 'signin'
+                      ? 'Sign In with Email ID'
+                      : 'Create Account'}
+                  </button>
+                </form>
+              </div>
+              )}
+
+              {/* Google OAuth Alternative */}
+              <div className="mt-6">
+                <div className="relative flex items-center justify-center">
+                  <div className="border-t border-[#EFE3E3] w-full" />
+                  <span className="bg-white px-3 text-[11px] font-semibold uppercase tracking-wider text-[#755A60] whitespace-nowrap">
+                    or continue with
+                  </span>
+                  <div className="border-t border-[#EFE3E3] w-full" />
+                </div>
+
+                <button
+                  type="button"
+                  onClick={onSignInWithGoogle}
+                  disabled={isSigningIn}
+                  className="mt-4 w-full inline-flex items-center justify-center gap-2.5 rounded-lg border border-[#EFE3E3] bg-[#FDFBF9] px-5 py-3 text-sm font-semibold text-[#241115] transition-colors hover:border-[#241115] hover:bg-white disabled:opacity-60"
+                >
+                  <svg className="h-4 w-4 shrink-0" viewBox="0 0 24 24" aria-hidden="true">
+                    <path
+                      fill="#4285F4"
+                      d="M23.745 12.27c0-.7-.06-1.4-.19-2.07H12v4.51h6.6c-.29 1.52-1.14 2.82-2.4 3.68v3.05h3.88c2.27-2.09 3.665-5.17 3.665-9.17Z"
+                    />
+                    <path
+                      fill="#34A853"
+                      d="M12 24c3.24 0 5.95-1.08 7.93-2.91l-3.88-3.05c-1.08.72-2.45 1.16-4.05 1.16-3.12 0-5.77-2.11-6.72-4.96H1.29v3.14C3.26 21.3 7.31 24 12 24Z"
+                    />
+                    <path
+                      fill="#FBBC05"
+                      d="M5.28 14.24c-.24-.72-.38-1.49-.38-2.24s.14-1.52.38-2.24V6.62H1.29C.47 8.24 0 10.06 0 12s.47 3.76 1.29 5.38l3.99-3.14Z"
+                    />
+                    <path
+                      fill="#EA4335"
+                      d="M12 4.75c1.77 0 3.35.61 4.6 1.8l3.42-3.42C17.95 1.19 15.24 0 12 0 7.31 0 3.26 2.7 1.29 6.62l3.99 3.14c.95-2.85 3.6-4.96 6.72-4.96Z"
+                    />
+                  </svg>
+                  <span>Continue with Google</span>
+                </button>
               </div>
             </div>
 
@@ -800,8 +822,7 @@ export const CustomerAuthView: React.FC<CustomerAuthViewProps> = ({
             </div>
 
             <p className="mt-6 pt-4 border-t border-white/15 text-xs text-[#EAD7DB]">
-              Sign in with Mobile Phone, Email ID, or Google · Protected by private owner-only
-              account storage.
+              Sign in with Mobile Phone, Email ID, or Google · Protected by private owner-only account storage.
             </p>
           </div>
         </div>
@@ -824,7 +845,6 @@ export const CustomerAuthView: React.FC<CustomerAuthViewProps> = ({
 
   return (
     <section className="py-8 sm:py-10 space-y-8">
-
       {/* Header + Sign Out */}
       <div className="flex flex-wrap items-center justify-between gap-4 border-b border-[#EFE3E3] pb-6">
         <div className="flex items-center gap-4 min-w-0">
@@ -1047,7 +1067,6 @@ export const CustomerAuthView: React.FC<CustomerAuthViewProps> = ({
 
         {/* Studio Appointments */}
         <div className="lg:col-span-7 space-y-6">
-
           <div className="rounded-2xl border border-[#EFE3E3] bg-white p-5 sm:p-6 space-y-4">
             <div className="flex flex-wrap items-center justify-between gap-2">
               <h2 className="font-display text-2xl font-medium text-[#241115]">
@@ -1084,12 +1103,9 @@ export const CustomerAuthView: React.FC<CustomerAuthViewProps> = ({
                       <p className="text-xs text-[#755A60]">{b.storeName}</p>
                     </div>
                     <div className="flex items-center gap-3 ml-auto">
-                      <div className="text-right text-xs tabular-nums">
-                        <p className="font-semibold text-[#241115]">{b.date}</p>
+                      <div className="text-right text-xs text-[#241115] tabular-nums">
+                        <p className="font-semibold">{b.date}</p>
                         <p className="text-[#755A60]">{b.timeSlot}</p>
-                        {b.phoneNumber && (
-                          <p className="text-[#755A60] font-mono-num">{b.phoneNumber}</p>
-                        )}
                       </div>
                       {onDeleteBooking && (
                         <button

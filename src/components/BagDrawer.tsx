@@ -1,5 +1,5 @@
 import React, { useEffect, useState } from 'react';
-import { ArrowLeft, CheckCircle2, Lock, ShoppingBag, Trash2, X } from 'lucide-react';
+import { ArrowLeft, Lock, ShoppingBag, Trash2, X } from 'lucide-react';
 import { FREE_SHIPPING_THRESHOLD, PRODUCTS } from '../data/catalog';
 import { CartItem, PendingCheckoutDraft } from '../types/store';
 import {
@@ -26,10 +26,10 @@ interface BagDrawerProps {
     pinCode?: string;
   };
   onClose: () => void;
-  onRequireLogin: () => void;
   onUpdateQuantity: (key: string, delta: number) => void;
   onRemoveItem: (key: string) => void;
   onApplyCoupon: (code: string | null) => void;
+  onRequireLogin: () => void;
   onProceedToPayment: (draft: PendingCheckoutDraft) => void;
 }
 
@@ -42,10 +42,10 @@ export const BagDrawer: React.FC<BagDrawerProps> = ({
   isAuthenticated,
   defaultCustomer,
   onClose,
-  onRequireLogin,
   onUpdateQuantity,
   onRemoveItem,
   onApplyCoupon,
+  onRequireLogin,
   onProceedToPayment,
 }) => {
   const [step, setStep] = useState<'bag' | 'checkout'>(initialStep);
@@ -65,8 +65,8 @@ export const BagDrawer: React.FC<BagDrawerProps> = ({
 
   useEffect(() => {
     if (!isOpen) return;
-    setStep(initialStep);
-  }, [isOpen, initialStep]);
+    setStep(!isAuthenticated && initialStep === 'checkout' ? 'bag' : initialStep);
+  }, [isOpen, initialStep, isAuthenticated]);
 
   useEffect(() => {
     if (!isAuthenticated) {
@@ -76,11 +76,15 @@ export const BagDrawer: React.FC<BagDrawerProps> = ({
       setAddress('');
       setCity('');
       setPinCode('');
-      setPaymentMethod('UPI');
       setErrors({});
-      return;
+      if (step === 'checkout') {
+        setStep('bag');
+      }
     }
-    if (!isOpen || !defaultCustomer) return;
+  }, [isAuthenticated, step]);
+
+  useEffect(() => {
+    if (!isOpen || !isAuthenticated || !defaultCustomer) return;
     setCustomerName((prev) => prev || defaultCustomer.name || '');
     setEmail((prev) => prev || defaultCustomer.email || '');
     setPhoneNumber((prev) => prev || defaultCustomer.phoneNumber || '');
@@ -97,12 +101,6 @@ export const BagDrawer: React.FC<BagDrawerProps> = ({
     window.addEventListener('keydown', onKeyDown);
     return () => window.removeEventListener('keydown', onKeyDown);
   }, [isOpen, onClose]);
-
-  useEffect(() => {
-    if (!isAuthenticated && step === 'checkout') {
-      setStep('bag');
-    }
-  }, [isAuthenticated, step]);
 
   const clearFieldError = (field: string) => {
     setErrors((prev) => {
@@ -137,7 +135,9 @@ export const BagDrawer: React.FC<BagDrawerProps> = ({
     if (!orderGate.allowed) {
       setErrors({ auth: orderGate.reason || 'Please sign in before placing an order.' });
       setStep('bag');
-      onRequireLogin();
+      if (!isAuthenticated) {
+        onRequireLogin();
+      }
       return;
     }
 
@@ -303,6 +303,27 @@ export const BagDrawer: React.FC<BagDrawerProps> = ({
                 ))}
               </div>
 
+              {!isAuthenticated && (
+                <div className="rounded-xl border border-[#F2C6C6] bg-[#FDF2F4] p-3.5 space-y-2">
+                  <div className="flex items-start gap-2.5 text-xs text-[#241115]">
+                    <Lock className="h-4 w-4 text-[#B91C1C] shrink-0 mt-0.5" aria-hidden="true" />
+                    <div>
+                      <p className="font-semibold">Login required to order</p>
+                      <p className="text-[#593E43] mt-0.5">
+                        Sign in with Mobile Phone, Email ID, or Google before entering delivery details and completing payment.
+                      </p>
+                    </div>
+                  </div>
+                  <button
+                    type="button"
+                    onClick={onRequireLogin}
+                    className="w-full rounded-lg border border-[#B91C1C] bg-white px-3 py-2 text-xs font-semibold text-[#B91C1C] hover:bg-[#B91C1C] hover:text-white transition-colors"
+                  >
+                    Sign In to Continue
+                  </button>
+                </div>
+              )}
+
               {/* Coupon Box */}
               <form onSubmit={handleCouponSubmit} className="rounded-xl border border-[#EFE3E3] bg-white p-3.5 space-y-2">
                 <label htmlFor="coupon-input" className="block text-xs font-semibold text-[#241115]">
@@ -347,23 +368,6 @@ export const BagDrawer: React.FC<BagDrawerProps> = ({
                 )}
               </form>
             </>
-          ) : !isAuthenticated ? (
-            <div className="rounded-xl border border-[#F5C2C7] bg-[#FDF2F2] p-5 text-center space-y-3">
-              <Lock className="h-6 w-6 text-[#991B1B] mx-auto" aria-hidden="true" />
-              <h3 className="font-display text-xl font-medium text-[#241115]">
-                Login required to order
-              </h3>
-              <p className="text-xs text-[#755A60]">
-                Please sign in to your customer account before entering delivery details or placing an order.
-              </p>
-              <button
-                type="button"
-                onClick={onRequireLogin}
-                className="w-full rounded-lg bg-[#B91C1C] px-4 py-2.5 text-xs font-semibold text-white hover:bg-[#991B1B]"
-              >
-                Sign In to Continue
-              </button>
-            </div>
           ) : (
             /* Checkout Step */
             <form id="checkout-form" onSubmit={handleCheckoutSubmit} noValidate className="space-y-4">
@@ -538,29 +542,23 @@ export const BagDrawer: React.FC<BagDrawerProps> = ({
               </div>
             </div>
 
-            {!isAuthenticated && (
-              <div
-                role="status"
-                className="flex items-start gap-2 rounded-lg border border-[#F2C6C6] bg-[#FDF2F4] px-3 py-2 text-xs text-[#7F1D1D]"
-              >
-                <Lock className="h-3.5 w-3.5 shrink-0 mt-0.5 text-[#B91C1C]" aria-hidden="true" />
-                <span>
-                  Customer login is required to place an order. Your bag stays saved while you sign in.
-                </span>
-              </div>
+            {!isAuthenticated && step === 'bag' && (
+              <p className="text-[11px] text-[#755A60] flex items-center gap-1.5">
+                <Lock className="h-3.5 w-3.5 text-[#B91C1C] shrink-0" aria-hidden="true" />
+                <span>Customer login is required to place an order (saved to your account).</span>
+              </p>
             )}
 
             {step === 'bag' ? (
               !isAuthenticated ? (
                 <button
-                  key="signin-before-checkout"
+                  key="sign-in-to-checkout"
                   type="button"
                   disabled={!authReady}
                   onClick={onRequireLogin}
-                  className="w-full inline-flex items-center justify-center gap-2 rounded-lg bg-[#241115] px-5 py-3 text-sm font-semibold text-white transition-colors hover:bg-[#3B1A20] disabled:opacity-60"
+                  className="w-full rounded-lg bg-[#241115] px-5 py-3 text-sm font-semibold text-white transition-colors hover:bg-[#3B1A20] disabled:opacity-60"
                 >
-                  <Lock className="h-4 w-4" aria-hidden="true" />
-                  <span>{authReady ? 'Sign In to Checkout' : 'Checking Session...'}</span>
+                  {authReady ? 'Sign In to Checkout' : 'Checking Session...'}
                 </button>
               ) : (
                 <button

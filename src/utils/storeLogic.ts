@@ -2,8 +2,8 @@ import {
   FREE_SHIPPING_THRESHOLD,
   OFFERS,
   STANDARD_SHIPPING_FEE,
-} from '../data/catalog';
-import {
+} from '../data/catalog.ts';
+import type {
   BrandInfo,
   CartItem,
   CategoryId,
@@ -15,7 +15,7 @@ import {
   Product,
   RazorpayOrderPayload,
   ServiceBooking,
-} from '../types/store';
+} from '../types/store.ts';
 
 export interface ProductFilterOptions {
   category: CategoryId;
@@ -473,7 +473,7 @@ export function validateBookingForm(
     errors.phoneNumber =
       (form.phoneNumber ?? '').trim().length === 0
         ? 'Enter your 10-digit mobile number.'
-        : 'Enter a valid 10-digit mobile number.';
+        : 'Enter a valid 10-digit or +<country> mobile number.';
   }
   if ((form.notes ?? '').trim().length > 400) {
     errors.notes = 'Keep skin/hair notes under 400 characters.';
@@ -1780,6 +1780,20 @@ export function sanitizeStoreSyncBackup(raw: unknown): SanitizedStoreSyncBackup 
 export const DEFAULT_COMMERCE_BACKEND_ORDERS_URL =
   'https://shopifying-commerce-backend.kcross-net.workers.dev/api/orders';
 
+export function normalizeCommerceBackendOrdersUrl(rawUrl?: string): string | null {
+  const candidate = (rawUrl || '').trim() || DEFAULT_COMMERCE_BACKEND_ORDERS_URL;
+  if (!isSafeHttpsWebhookUrl(candidate)) return null;
+  try {
+    const parsed = new URL(candidate);
+    if (!parsed.pathname || parsed.pathname === '/') {
+      parsed.pathname = '/api/orders';
+    }
+    return parsed.toString();
+  } catch {
+    return null;
+  }
+}
+
 export interface CommerceBackendOrderPayload {
   user_id: string;
   orderNumber: string;
@@ -1846,5 +1860,94 @@ export function buildCommerceBackendOrderPayload(
   };
 }
 
+export interface GeminiProductContextInput {
+  brand?: string;
+  name?: string;
+  category?: string;
+  subCategory?: string;
+  keyIngredients?: string[];
+  howToUse?: string;
+}
 
+export const GEMINI_ACTIVE_TEXT_MODEL = 'gemini-4-hydrogen' as const;
 
+export function extractGeminiPromptText(rawBody: unknown): string {
+  if (!rawBody || typeof rawBody !== 'object' || Array.isArray(rawBody)) return '';
+  const body = rawBody as Record<string, unknown>;
+  if (typeof body.prompt === 'string' && body.prompt.trim()) {
+    return body.prompt.trim().slice(0, 2000);
+  }
+  if (Array.isArray(body.contents)) {
+    const collected: string[] = [];
+    for (const item of body.contents.slice(0, 6)) {
+      if (!item || typeof item !== 'object' || Array.isArray(item)) continue;
+      const parts = (item as { parts?: unknown }).parts;
+      if (!Array.isArray(parts)) continue;
+      for (const part of parts.slice(0, 6)) {
+        if (part && typeof part === 'object' && typeof (part as { text?: unknown }).text === 'string') {
+          const text = ((part as { text: string }).text || '').trim();
+          if (text) collected.push(text);
+        }
+      }
+    }
+    return collected.join('\n').trim().slice(0, 2000);
+  }
+  return '';
+}
+
+export function buildBeautyAdvisorPrompt(
+  question: string,
+  context?: GeminiProductContextInput | null
+): { prompt: string; systemInstruction: string } {
+  const cleanQuestion = (question || '').trim().slice(0, 1200);
+  const systemInstruction =
+    'You are the kcross india store Beauty & Studio Advisor. Answer in 2 to 4 clear, helpful sentences in plain text without markdown asterisks or hype. Focus on skin, hair, makeup, or fragrance compatibility, layering order, and patch-testing guidance when relevant.';
+
+  if (!context || (!context.name && !context.brand)) {
+    return {
+      prompt: cleanQuestion,
+      systemInstruction,
+    };
+  }
+
+  const brand = (context.brand || '').trim().slice(0, 80);
+  const name = (context.name || '').trim().slice(0, 160);
+  const category = (context.subCategory || context.category || '').trim().slice(0, 80);
+  const ingredients = Array.isArray(context.keyIngredients)
+    ? context.keyIngredients
+        .filter((item): item is string => typeof item === 'string' && item.trim().length > 0)
+        .slice(0, 8)
+        .join(', ')
+    : '';
+  const howToUse = (context.howToUse || '').trim().slice(0, 280);
+
+  const lines = [
+    `Product: ${[brand, name].filter(Boolean).join(' ')}`,
+    ...(category ? [`Category: ${category}`] : []),
+    ...(ingredients ? [`Key Ingredients: ${ingredients}`] : []),
+    ...(howToUse ? [`Usage: ${howToUse}`] : []),
+    `Customer Question: ${cleanQuestion}`,
+  ];
+
+  return {
+    prompt: lines.join('\n'),
+    systemInstruction,
+  };
+}
+
+export function sanitizeConfiguredApiKey(rawKey?: string | null): string {
+  const raw = (rawKey ?? '').trim();
+  if (
+    !raw ||
+    raw === '0' ||
+    raw === 'null' ||
+    raw === 'undefined' ||
+    raw === 'MY_GEMINI_API_KEY' ||
+    /^YOUR_/i.test(raw) ||
+    /^REPLACE_/i.test(raw) ||
+    /^__AISTUDIO_/i.test(raw)
+  ) {
+    return '';
+  }
+  return raw;
+}

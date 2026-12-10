@@ -1,5 +1,6 @@
 import React, { useEffect, useState } from 'react';
-import { Check, Heart, ShieldCheck, Star, X } from 'lucide-react';
+import { Check, Heart, Loader2, Send, ShieldCheck, Sparkles, Star, X } from 'lucide-react';
+import { askProductRoutineAdvisor } from '../services/geminiAdvisorService';
 import { Product } from '../types/store';
 import { formatINR, getDiscountPercent } from '../utils/storeLogic';
 import { ProductArt } from './ProductArt';
@@ -21,10 +22,16 @@ export const ProductDetailModal: React.FC<ProductDetailModalProps> = ({
 }) => {
   const [selectedVariantIdx, setSelectedVariantIdx] = useState(0);
   const [quantity, setQuantity] = useState(1);
-  const [activeTab, setActiveTab] = useState<'overview' | 'ingredients' | 'usage'>('overview');
+  const [activeTab, setActiveTab] = useState<'overview' | 'ingredients' | 'usage' | 'advisor'>(
+    'overview'
+  );
   const [activeImageIdx, setActiveImageIdx] = useState(0);
   const [failedSrcs, setFailedSrcs] = useState<string[]>([]);
   const [variantQuery, setVariantQuery] = useState('');
+  const [advisorPrompt, setAdvisorPrompt] = useState('');
+  const [advisorAnswer, setAdvisorAnswer] = useState<string | null>(null);
+  const [advisorError, setAdvisorError] = useState<string | null>(null);
+  const [isAdvisorLoading, setIsAdvisorLoading] = useState(false);
 
   useEffect(() => {
     setSelectedVariantIdx(0);
@@ -33,6 +40,10 @@ export const ProductDetailModal: React.FC<ProductDetailModalProps> = ({
     setActiveImageIdx(0);
     setFailedSrcs([]);
     setVariantQuery('');
+    setAdvisorPrompt('');
+    setAdvisorAnswer(null);
+    setAdvisorError(null);
+    setIsAdvisorLoading(false);
   }, [product?.id]);
 
   useEffect(() => {
@@ -56,7 +67,34 @@ export const ProductDetailModal: React.FC<ProductDetailModalProps> = ({
         : [];
   const galleryList = rawGalleryList.filter((src) => !failedSrcs.includes(src));
   const safeImageIdx = activeImageIdx < galleryList.length ? activeImageIdx : 0;
-  const activeImageUrl = galleryList[safeImageIdx] ?? product.imageUrl;
+  const activeImageUrl =
+    galleryList[safeImageIdx] ??
+    (product.imageUrl && !failedSrcs.includes(product.imageUrl) ? product.imageUrl : undefined);
+
+  const runRoutineAdvisor = async (questionText: string) => {
+    const trimmed = questionText.trim();
+    if (!trimmed || isAdvisorLoading) return;
+    setAdvisorPrompt(trimmed);
+    setIsAdvisorLoading(true);
+    setAdvisorError(null);
+    try {
+      const res = await askProductRoutineAdvisor(trimmed, {
+        brand: product.brand,
+        name: product.name,
+        category: product.category,
+        subCategory: product.subCategory,
+        keyIngredients: product.keyIngredients,
+        howToUse: product.howToUse,
+      });
+      setAdvisorAnswer(res.text);
+    } catch (err) {
+      setAdvisorError(
+        err instanceof Error ? err.message : 'Unable to fetch routine guidance right now.'
+      );
+    } finally {
+      setIsAdvisorLoading(false);
+    }
+  };
 
   return (
     <div
@@ -300,6 +338,7 @@ export const ProductDetailModal: React.FC<ProductDetailModalProps> = ({
                     ['overview', 'Overview'],
                     ['ingredients', 'Key Ingredients'],
                     ['usage', 'How to Use'],
+                    ['advisor', 'Routine Guide'],
                   ] as const
                 ).map(([tabId, label]) => (
                   <button
@@ -308,13 +347,16 @@ export const ProductDetailModal: React.FC<ProductDetailModalProps> = ({
                     role="tab"
                     aria-selected={activeTab === tabId}
                     onClick={() => setActiveTab(tabId)}
-                    className={`pb-2.5 text-xs font-semibold border-b-2 transition-colors whitespace-nowrap ${
+                    className={`pb-2.5 text-xs font-semibold border-b-2 transition-colors whitespace-nowrap inline-flex items-center gap-1.5 ${
                       activeTab === tabId
                         ? 'border-[#B91C1C] text-[#241115]'
                         : 'border-transparent text-[#755A60] hover:text-[#241115]'
                     }`}
                   >
-                    {label}
+                    {tabId === 'advisor' && (
+                      <Sparkles className="h-3.5 w-3.5 text-[#B91C1C]" aria-hidden="true" />
+                    )}
+                    <span>{label}</span>
                   </button>
                 ))}
               </div>
@@ -332,6 +374,71 @@ export const ProductDetailModal: React.FC<ProductDetailModalProps> = ({
                   </ul>
                 )}
                 {activeTab === 'usage' && <p>{product.howToUse}</p>}
+                {activeTab === 'advisor' && (
+                  <div className="space-y-3">
+                    <div className="flex flex-wrap gap-2">
+                      {[
+                        'Who is this best suited for?',
+                        'Morning or night routine order?',
+                        'Key ingredient pairing tips?',
+                      ].map((chip) => (
+                        <button
+                          key={chip}
+                          type="button"
+                          disabled={isAdvisorLoading}
+                          onClick={() => void runRoutineAdvisor(chip)}
+                          className="rounded-lg border border-[#EFE3E3] bg-white px-2.5 py-1.5 text-xs font-medium text-[#241115] hover:border-[#B91C1C] hover:text-[#B91C1C] disabled:opacity-60 transition-colors"
+                        >
+                          {chip}
+                        </button>
+                      ))}
+                    </div>
+
+                    <form
+                      onSubmit={(e) => {
+                        e.preventDefault();
+                        void runRoutineAdvisor(advisorPrompt);
+                      }}
+                      className="flex gap-2"
+                    >
+                      <input
+                        type="text"
+                        value={advisorPrompt}
+                        onChange={(e) => setAdvisorPrompt(e.target.value)}
+                        placeholder={`Ask about ${product.brand} ${product.name}...`}
+                        aria-label="Ask routine guide question"
+                        className="flex-1 rounded-lg border border-[#EFE3E3] bg-white px-3 py-2 text-xs text-[#241115] placeholder:text-[#755A60] focus:border-[#B91C1C] focus:outline-none"
+                      />
+                      <button
+                        type="submit"
+                        disabled={isAdvisorLoading || !advisorPrompt.trim()}
+                        className="inline-flex items-center gap-1.5 rounded-lg bg-[#B91C1C] px-3.5 py-2 text-xs font-semibold text-white hover:bg-[#991B1B] disabled:opacity-60 transition-colors"
+                      >
+                        {isAdvisorLoading ? (
+                          <Loader2 className="h-3.5 w-3.5 animate-spin" aria-hidden="true" />
+                        ) : (
+                          <Send className="h-3.5 w-3.5" aria-hidden="true" />
+                        )}
+                        <span>{isAdvisorLoading ? 'Thinking...' : 'Ask'}</span>
+                      </button>
+                    </form>
+
+                    {advisorError && (
+                      <div
+                        role="alert"
+                        className="rounded-xl border border-[#F5C2C7] bg-[#FDF2F2] p-3 text-xs text-[#842029]"
+                      >
+                        {advisorError}
+                      </div>
+                    )}
+
+                    {advisorAnswer && (
+                      <div className="rounded-xl border border-[#EFE3E3] bg-white p-3.5 text-xs sm:text-sm text-[#241115] leading-relaxed">
+                        {advisorAnswer}
+                      </div>
+                    )}
+                  </div>
+                )}
               </div>
             </div>
           </div>

@@ -92,11 +92,11 @@ export const WishlistView: React.FC<WishlistViewProps> = ({
 
 interface TrackOrderViewProps {
   orders: OrderRecord[];
+  initialOrderNumber?: string;
   authReady?: boolean;
   isAuthenticated?: boolean;
   authUserUid?: string | null;
   onRequireLogin?: () => void;
-  initialOrderNumber?: string;
   onAdvanceOrderStatus?: (
     order: OrderRecord,
     nextStatus: OrderRecord['status']
@@ -106,11 +106,11 @@ interface TrackOrderViewProps {
 
 export const TrackOrderView: React.FC<TrackOrderViewProps> = ({
   orders,
+  initialOrderNumber = '',
   authReady = true,
   isAuthenticated = true,
   authUserUid = null,
   onRequireLogin,
-  initialOrderNumber = '',
   onAdvanceOrderStatus,
   onTriggerStatusEmail,
 }) => {
@@ -127,9 +127,17 @@ export const TrackOrderView: React.FC<TrackOrderViewProps> = ({
 
   if (!authReady) {
     return (
-      <section className="py-10 space-y-6 max-w-4xl">
-        <div className="rounded-2xl border border-[#EFE3E3] bg-white p-8 text-center text-sm text-[#755A60]">
-          Checking your customer session...
+      <section className="py-10 max-w-3xl">
+        <div className="rounded-2xl border border-[#EFE3E3] bg-white p-8 text-center space-y-2">
+          <p className="text-xs font-semibold uppercase tracking-wider text-[#B91C1C]">
+            Checking Account
+          </p>
+          <h1 className="font-display text-2xl font-medium text-[#241115]">
+            Verifying your customer session...
+          </h1>
+          <p className="text-sm text-[#755A60]">
+            Your private order history will load automatically once authentication completes.
+          </p>
         </div>
       </section>
     );
@@ -137,17 +145,22 @@ export const TrackOrderView: React.FC<TrackOrderViewProps> = ({
 
   if (!isAuthenticated) {
     return (
-      <section className="py-10 space-y-6 max-w-xl mx-auto">
-        <div className="rounded-2xl border border-[#EFE3E3] bg-white p-8 text-center space-y-4">
-          <Lock className="h-8 w-8 text-[#B91C1C] mx-auto" aria-hidden="true" />
+      <section className="py-10 max-w-3xl space-y-6">
+        <div className="border-b border-[#EFE3E3] pb-6">
           <p className="text-xs font-semibold uppercase tracking-wider text-[#B91C1C]">
             Private Order Tracking
           </p>
-          <h1 className="font-display text-2xl sm:text-3xl font-medium text-[#241115]">
-            Sign in to view your orders
+          <h1 className="mt-1 font-display text-3xl sm:text-4xl font-medium text-[#241115]">
+            Track Your Order
           </h1>
-          <p className="text-sm text-[#755A60]">
-            For customer privacy, order details and delivery tracking are shown only for your own signed-in account.
+        </div>
+        <div className="rounded-2xl border border-[#EFE3E3] bg-white p-8 text-center space-y-4">
+          <Lock className="h-9 w-9 text-[#B91C1C] mx-auto" aria-hidden="true" />
+          <h2 className="font-display text-2xl font-medium text-[#241115]">
+            Sign in to view your orders
+          </h2>
+          <p className="text-sm text-[#755A60] max-w-[48ch] mx-auto">
+            Order history, tracking timelines, and invoices are strictly private to your signed-in account.
           </p>
           {onRequireLogin && (
             <button
