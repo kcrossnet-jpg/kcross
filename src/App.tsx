@@ -31,6 +31,7 @@ import {
   ServiceBooking,
 } from './types/store';
 import {
+  buildReorderItems,
   calculateCartTotals,
   canPlaceOrder,
   getOrderStageLabel,
@@ -596,6 +597,32 @@ export default function App() {
     appendOrderNotificationMeta(order.orderNumber, notif);
     notify(`Status email sent to ${notif.recipientEmail}`);
     return notif;
+  };
+
+  const handleReorderOrder = (order: OrderRecord) => {
+    const reorderItems = buildReorderItems(order, PRODUCTS);
+    if (reorderItems.length === 0) {
+      notify('No in-stock catalog items available to reorder from this order.');
+      return;
+    }
+    setCart((prev) => {
+      const next = [...prev];
+      for (const incoming of reorderItems) {
+        const idx = next.findIndex((item) => item.key === incoming.key);
+        if (idx >= 0) {
+          next[idx] = {
+            ...next[idx],
+            quantity: Math.min(10, next[idx].quantity + incoming.quantity),
+          };
+        } else {
+          next.push(incoming);
+        }
+      }
+      return next;
+    });
+    setBagInitialStep('bag');
+    setIsBagOpen(true);
+    notify(`Added ${reorderItems.length} ${reorderItems.length === 1 ? 'item' : 'items'} from ${order.orderNumber} to bag`);
   };
 
   const handleCreateBooking = (booking: ServiceBooking): boolean => {
@@ -1262,6 +1289,7 @@ export default function App() {
             authReady={authReady}
             authUser={authUser}
             profile={customerProfile}
+            orders={mergedOrders}
             bookings={mergedBookings}
             wishlistCount={wishlistIds.length}
             authError={authError}
@@ -1278,6 +1306,11 @@ export default function App() {
             onSignOut={() => void handleSignOut()}
             onSaveProfile={handleSaveProfile}
             onNavigateView={navigate}
+            onTrackOrder={(orderNo) => {
+              setTrackOrderSeed(orderNo);
+              navigate('track-order');
+            }}
+            onReorderOrder={handleReorderOrder}
             onDeleteBooking={handleDeleteBooking}
             requireLoginForOrder={pendingOrderLogin}
             requireLoginForBooking={pendingBookingLogin}

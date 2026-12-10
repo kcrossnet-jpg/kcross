@@ -4,6 +4,7 @@ import {
   deleteDoc,
   doc,
   getDoc,
+  limit,
   onSnapshot,
   query,
   serverTimestamp,
@@ -438,7 +439,8 @@ export function subscribeCustomerData(
   const ordersPath = `users/${uid}/orders`;
   const ordersQuery = query(
     collection(db, 'users', uid, 'orders'),
-    where('uid', '==', uid)
+    where('uid', '==', uid),
+    limit(100)
   );
   const unsubOrders = onSnapshot(
     ordersQuery,
@@ -514,7 +516,8 @@ export function subscribeCustomerData(
   const bookingsPath = `users/${uid}/bookings`;
   const bookingsQuery = query(
     collection(db, 'users', uid, 'bookings'),
-    where('uid', '==', uid)
+    where('uid', '==', uid),
+    limit(100)
   );
   const unsubBookings = onSnapshot(
     bookingsQuery,

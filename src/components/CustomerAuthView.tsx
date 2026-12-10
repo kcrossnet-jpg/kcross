@@ -1,26 +1,49 @@
-import React, { useEffect, useRef, useState } from 'react';
+import React, { useEffect, useMemo, useRef, useState } from 'react';
 import { User } from 'firebase/auth';
 import {
   ArrowRight,
   Calendar,
+  Check,
   CheckCircle2,
+  ChevronDown,
+  Clock,
   Eye,
   EyeOff,
+  FileDown,
   Heart,
   LogOut,
   Mail,
   MapPin,
+  Package,
+  PackageSearch,
   Phone,
+  RotateCcw,
+  Search,
   ShieldCheck,
   Sparkles,
   Trash2,
+  Wallet,
+  X,
 } from 'lucide-react';
+import { PRODUCTS } from '../data/catalog';
 import {
   ActiveView,
   CustomerProfile,
+  OrderRecord,
   ServiceBooking,
 } from '../types/store';
+import { triggerOrderPdfDownload } from '../utils/orderPdf';
 import {
+  buildReorderItems,
+  CustomerOrderHistoryFilter,
+  filterCustomerOrderHistory,
+  formatINR,
+  formatOrderDate,
+  getOrderStageLabel,
+  getOrderTimeline,
+  getOrderTotalItemQuantity,
+  resolveOrderItemsWithCatalog,
+  summarizeCustomerOrders,
   validateCustomerProfileForm,
   validateEmail,
   validateEmailAuthForm,
@@ -28,6 +51,7 @@ import {
   validatePhoneNumberInput,
 } from '../utils/storeLogic';
 import { PWAInstallButton } from './MobileAppInstall';
+import { ProductArt } from './ProductArt';
 
 const COUNTRY_CODES = [
   { code: '+91', label: 'India +91' },
@@ -42,6 +66,7 @@ interface CustomerAuthViewProps {
   authReady: boolean;
   authUser: User | null;
   profile: CustomerProfile | null;
+  orders: OrderRecord[];
   bookings: ServiceBooking[];
   wishlistCount: number;
   authError: string | null;
@@ -69,6 +94,8 @@ interface CustomerAuthViewProps {
     defaultPinCode: string;
   }) => Promise<void>;
   onNavigateView: (view: ActiveView) => void;
+  onTrackOrder?: (orderNumber: string) => void;
+  onReorderOrder?: (order: OrderRecord) => void;
   onDeleteBooking?: (bookingId: string) => void;
   requireLoginForOrder?: boolean;
   requireLoginForBooking?: boolean;
@@ -78,6 +105,7 @@ export const CustomerAuthView: React.FC<CustomerAuthViewProps> = ({
   authReady,
   authUser,
   profile,
+  orders,
   bookings,
   wishlistCount,
   authError,
@@ -94,6 +122,8 @@ export const CustomerAuthView: React.FC<CustomerAuthViewProps> = ({
   onSignOut,
   onSaveProfile,
   onNavigateView,
+  onTrackOrder,
+  onReorderOrder,
   onDeleteBooking,
   requireLoginForOrder = false,
   requireLoginForBooking = false,
@@ -130,9 +160,38 @@ export const CustomerAuthView: React.FC<CustomerAuthViewProps> = ({
   const [isSaving, setIsSaving] = useState(false);
   const [saveMessage, setSaveMessage] = useState<{ ok: boolean; text: string } | null>(null);
 
+  // Customer Order History UI state
+  const [orderFilter, setOrderFilter] = useState<CustomerOrderHistoryFilter>('all');
+  const [orderSearch, setOrderSearch] = useState('');
+  const [expandedOrderNumber, setExpandedOrderNumber] = useState<string | null>(null);
+  const [showAllOrders, setShowAllOrders] = useState(false);
+  const [orderActionBanner, setOrderActionBanner] = useState<string | null>(null);
+  const orderHistoryRef = useRef<HTMLDivElement | null>(null);
+
+  const orderSummary = useMemo(
+    () => summarizeCustomerOrders(orders, authUser?.uid ?? null),
+    [orders, authUser?.uid]
+  );
+
+  const filteredOrders = useMemo(
+    () =>
+      filterCustomerOrderHistory(orders, {
+        filter: orderFilter,
+        query: orderSearch,
+        authUserUid: authUser?.uid ?? null,
+        catalog: PRODUCTS,
+      }),
+    [orders, orderFilter, orderSearch, authUser?.uid]
+  );
+
   useEffect(() => {
     setFormErrors({});
     setSaveMessage(null);
+    setOrderFilter('all');
+    setOrderSearch('');
+    setExpandedOrderNumber(null);
+    setShowAllOrders(false);
+    setOrderActionBanner(null);
   }, [authUser?.uid]);
 
   useEffect(() => {
@@ -807,6 +866,19 @@ export const CustomerAuthView: React.FC<CustomerAuthViewProps> = ({
                 </div>
 
                 <div className="border-t border-white/15 pt-4 flex items-start gap-3">
+                  <Package className="h-4 w-4 text-[#F4D59A] shrink-0 mt-0.5" aria-hidden="true" />
+                  <div>
+                    <h3 className="font-sans text-sm font-semibold text-white">
+                      Complete Order History &amp; Invoices
+                    </h3>
+                    <p className="mt-0.5 text-xs text-[#EAD7DB] leading-relaxed">
+                      View your latest order through every past purchase, inspect fulfillment
+                      timelines, download tax invoices, and reorder favourites.
+                    </p>
+                  </div>
+                </div>
+
+                <div className="border-t border-white/15 pt-4 flex items-start gap-3">
                   <Calendar className="h-4 w-4 text-[#F4D59A] shrink-0 mt-0.5" aria-hidden="true" />
                   <div>
                     <h3 className="font-sans text-sm font-semibold text-white">
@@ -885,15 +957,41 @@ export const CustomerAuthView: React.FC<CustomerAuthViewProps> = ({
       </div>
 
       {/* Quick Account Stats */}
-      <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
+      <div className="grid grid-cols-2 lg:grid-cols-4 gap-3 sm:gap-4">
+        <button
+          type="button"
+          onClick={() =>
+            orderHistoryRef.current?.scrollIntoView({ behavior: 'smooth', block: 'start' })
+          }
+          className="rounded-xl border border-[#EFE3E3] bg-white p-4 sm:p-5 flex items-center justify-between text-left transition-colors hover:border-[#B91C1C]"
+        >
+          <div className="min-w-0">
+            <span className="text-xs text-[#755A60] block">Total Orders</span>
+            <p className="mt-1 font-display text-2xl font-medium text-[#241115] tabular-nums">
+              {orderSummary.totalOrders}
+            </p>
+          </div>
+          <Package className="h-5 w-5 text-[#B91C1C] shrink-0" aria-hidden="true" />
+        </button>
+
         <div className="rounded-xl border border-[#EFE3E3] bg-white p-4 sm:p-5 flex items-center justify-between">
-          <div>
-            <span className="text-xs text-[#755A60]">Studio Appointments</span>
+          <div className="min-w-0">
+            <span className="text-xs text-[#755A60] block">Total Spent</span>
+            <p className="mt-1 font-display text-2xl font-medium text-[#241115] tabular-nums truncate">
+              {formatINR(orderSummary.totalSpent)}
+            </p>
+          </div>
+          <Wallet className="h-5 w-5 text-[#B91C1C] shrink-0" aria-hidden="true" />
+        </div>
+
+        <div className="rounded-xl border border-[#EFE3E3] bg-white p-4 sm:p-5 flex items-center justify-between">
+          <div className="min-w-0">
+            <span className="text-xs text-[#755A60] block">Studio Appointments</span>
             <p className="mt-1 font-display text-2xl font-medium text-[#241115] tabular-nums">
               {bookings.length}
             </p>
           </div>
-          <Calendar className="h-5 w-5 text-[#B91C1C]" aria-hidden="true" />
+          <Calendar className="h-5 w-5 text-[#B91C1C] shrink-0" aria-hidden="true" />
         </div>
 
         <button
@@ -901,19 +999,19 @@ export const CustomerAuthView: React.FC<CustomerAuthViewProps> = ({
           onClick={() => onNavigateView('wishlist')}
           className="rounded-xl border border-[#EFE3E3] bg-white p-4 sm:p-5 flex items-center justify-between text-left transition-colors hover:border-[#B91C1C]"
         >
-          <div>
-            <span className="text-xs text-[#755A60]">Saved Wishlist</span>
+          <div className="min-w-0">
+            <span className="text-xs text-[#755A60] block">Saved Wishlist</span>
             <p className="mt-1 font-display text-2xl font-medium text-[#241115] tabular-nums">
               {wishlistCount} items
             </p>
           </div>
-          <Heart className="h-5 w-5 text-[#B91C1C]" aria-hidden="true" />
+          <Heart className="h-5 w-5 text-[#B91C1C] shrink-0" aria-hidden="true" />
         </button>
       </div>
 
       <div className="grid grid-cols-1 lg:grid-cols-12 gap-6 sm:gap-8 items-start">
         {/* Saved Delivery Address Form */}
-        <div className="lg:col-span-5 rounded-2xl border border-[#EFE3E3] bg-white p-5 sm:p-6">
+        <div className="lg:col-span-5 order-2 lg:order-1 rounded-2xl border border-[#EFE3E3] bg-white p-5 sm:p-6">
           <div className="flex items-center gap-2 text-xs font-semibold uppercase tracking-wider text-[#B91C1C]">
             <MapPin className="h-4 w-4 shrink-0" aria-hidden="true" />
             <span>Express Checkout Profile</span>
@@ -1065,8 +1163,472 @@ export const CustomerAuthView: React.FC<CustomerAuthViewProps> = ({
           </form>
         </div>
 
-        {/* Studio Appointments */}
-        <div className="lg:col-span-7 space-y-6">
+        {/* Right Column: Complete Order History + Studio Appointments */}
+        <div className="lg:col-span-7 order-1 lg:order-2 space-y-6">
+          {/* Customer Order History (Latest to All Past Orders) */}
+          <div
+            id="account-order-history"
+            ref={orderHistoryRef}
+            className="rounded-2xl border border-[#EFE3E3] bg-white p-5 sm:p-6 space-y-4"
+          >
+            <div className="flex flex-wrap items-start justify-between gap-3 border-b border-[#F7EAEC] pb-4">
+              <div>
+                <div className="flex items-center gap-2 text-xs font-semibold uppercase tracking-wider text-[#B91C1C]">
+                  <Package className="h-3.5 w-3.5 shrink-0" aria-hidden="true" />
+                  <span>Orders &amp; Invoices</span>
+                </div>
+                <h2 className="mt-1 font-display text-2xl font-medium text-[#241115]">
+                  Order History
+                </h2>
+                <p className="mt-0.5 text-xs text-[#755A60]">
+                  {orderSummary.totalOrders > 0
+                    ? `Showing your latest order through all ${orderSummary.totalOrders} past ${
+                        orderSummary.totalOrders === 1 ? 'order' : 'orders'
+                      }.`
+                    : 'Every order placed on this account will appear here from latest to oldest.'}
+                </p>
+              </div>
+              <button
+                type="button"
+                onClick={() => onNavigateView('track-order')}
+                className="text-xs font-semibold text-[#B91C1C] hover:underline shrink-0"
+              >
+                Track an Order →
+              </button>
+            </div>
+
+            {orderActionBanner && (
+              <div
+                role="status"
+                className="rounded-xl border border-[#C6DFCB] bg-[#F3FAF5] p-3 text-xs text-[#1E462A] flex items-center justify-between gap-2"
+              >
+                <span className="inline-flex items-center gap-2">
+                  <CheckCircle2 className="h-4 w-4 shrink-0" aria-hidden="true" />
+                  <span>{orderActionBanner}</span>
+                </span>
+                <button
+                  type="button"
+                  onClick={() => setOrderActionBanner(null)}
+                  aria-label="Dismiss notification"
+                  className="p-0.5 text-[#1E462A]/75 hover:text-[#1E462A]"
+                >
+                  <X className="h-3.5 w-3.5" aria-hidden="true" />
+                </button>
+              </div>
+            )}
+
+            {orderSummary.totalOrders === 0 ? (
+              <div className="rounded-xl border border-[#EFE3E3] bg-[#FDFBF9] p-6 sm:p-8 text-center space-y-3">
+                <PackageSearch className="h-8 w-8 text-[#B91C1C] mx-auto" aria-hidden="true" />
+                <div className="space-y-1">
+                  <h3 className="font-display text-xl font-medium text-[#241115]">
+                    No orders placed yet
+                  </h3>
+                  <p className="text-xs text-[#755A60] max-w-[44ch] mx-auto">
+                    Explore skincare, salon haircare, makeup, and fragrance edits. All your placed
+                    orders and PDF tax invoices are saved automatically to your account.
+                  </p>
+                </div>
+                <button
+                  type="button"
+                  onClick={() => onNavigateView('catalog')}
+                  className="inline-flex items-center gap-1.5 rounded-lg bg-[#B91C1C] px-4 py-2 text-xs font-semibold text-white hover:bg-[#991B1B]"
+                >
+                  <span>Explore Catalog</span>
+                  <ArrowRight className="h-3.5 w-3.5" aria-hidden="true" />
+                </button>
+              </div>
+            ) : (
+              <>
+                {/* Filter Tabs + Order Search */}
+                <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+                  <div
+                    role="tablist"
+                    aria-label="Filter order history"
+                    className="inline-flex rounded-lg border border-[#EFE3E3] bg-[#FDFBF9] p-1 gap-1 self-start"
+                  >
+                    {(
+                      [
+                        ['all', `All (${orderSummary.totalOrders})`],
+                        ['active', `In Progress (${orderSummary.activeOrders})`],
+                        ['delivered', `Delivered (${orderSummary.deliveredOrders})`],
+                      ] as const
+                    ).map(([key, label]) => (
+                      <button
+                        key={key}
+                        type="button"
+                        role="tab"
+                        aria-selected={orderFilter === key}
+                        onClick={() => {
+                          setOrderFilter(key);
+                          setShowAllOrders(false);
+                        }}
+                        className={`rounded-md px-2.5 py-1.5 text-xs font-semibold whitespace-nowrap transition-colors ${
+                          orderFilter === key
+                            ? 'bg-[#B91C1C] text-white'
+                            : 'text-[#593E43] hover:text-[#241115]'
+                        }`}
+                      >
+                        {label}
+                      </button>
+                    ))}
+                  </div>
+
+                  <div className="relative flex-1 sm:max-w-[240px]">
+                    <Search
+                      className="h-3.5 w-3.5 text-[#755A60] absolute left-3 top-1/2 -translate-y-1/2"
+                      aria-hidden="true"
+                    />
+                    <input
+                      type="search"
+                      value={orderSearch}
+                      onChange={(e) => setOrderSearch(e.target.value)}
+                      placeholder="Order #, product, city..."
+                      aria-label="Search order history"
+                      className="w-full rounded-lg border border-[#EFE3E3] bg-[#FDFBF9] pl-8 pr-3 py-1.5 text-xs text-[#241115] placeholder:text-[#8E7379] focus:border-[#B91C1C] focus:outline-none"
+                    />
+                  </div>
+                </div>
+
+                {filteredOrders.length === 0 ? (
+                  <div className="rounded-xl border border-[#EFE3E3] bg-[#FDFBF9] p-6 text-center space-y-2.5">
+                    <p className="text-sm font-medium text-[#241115]">
+                      No orders match your current filter.
+                    </p>
+                    <button
+                      type="button"
+                      onClick={() => {
+                        setOrderFilter('all');
+                        setOrderSearch('');
+                      }}
+                      className="text-xs font-semibold text-[#B91C1C] hover:underline"
+                    >
+                      Show all orders
+                    </button>
+                  </div>
+                ) : (
+                  <div className="space-y-3.5">
+                    {(showAllOrders ? filteredOrders : filteredOrders.slice(0, 6)).map((ord) => {
+                      const stage = getOrderStageLabel(ord.status);
+                      const itemQty = getOrderTotalItemQuantity(ord);
+                      const resolvedItems = resolveOrderItemsWithCatalog(ord.items, PRODUCTS);
+                      const isLatestOrder =
+                        orderSummary.latestOrder?.orderNumber === ord.orderNumber;
+                      const isExpanded = expandedOrderNumber === ord.orderNumber;
+                      const timeline = isExpanded ? getOrderTimeline(ord) : [];
+                      const reorderItems = onReorderOrder
+                        ? buildReorderItems(ord, PRODUCTS)
+                        : [];
+                      const previewItems = isExpanded ? resolvedItems : resolvedItems.slice(0, 3);
+                      const extraItemCount = isExpanded
+                        ? 0
+                        : Math.max(0, resolvedItems.length - previewItems.length);
+                      const placedTime = !Number.isNaN(Date.parse(ord.placedAt))
+                        ? new Date(ord.placedAt).toLocaleTimeString('en-IN', {
+                            hour: '2-digit',
+                            minute: '2-digit',
+                          })
+                        : '';
+
+                      return (
+                        <article
+                          key={ord.orderNumber}
+                          className={`rounded-xl border p-4 sm:p-5 space-y-3 transition-colors ${
+                            isLatestOrder
+                              ? 'border-[#E6C4C7] bg-[#FDFBF9]'
+                              : 'border-[#EFE3E3] bg-[#FDFBF9]'
+                          }`}
+                        >
+                          {/* Top Row: Order Number + Stage + Total */}
+                          <div className="flex flex-wrap items-start justify-between gap-3">
+                            <div className="min-w-0 space-y-1">
+                              <div className="flex flex-wrap items-center gap-2">
+                                <span className="font-mono-num text-sm sm:text-base font-bold text-[#241115]">
+                                  {ord.orderNumber}
+                                </span>
+                                <span
+                                  className={`text-xs font-semibold ${
+                                    stage === 'Delivered' ? 'text-[#1E462A]' : 'text-[#B91C1C]'
+                                  }`}
+                                >
+                                  · {stage}
+                                </span>
+                                {isLatestOrder && (
+                                  <span className="text-[11px] font-semibold uppercase tracking-wider text-[#B91C1C]">
+                                    · Latest Order
+                                  </span>
+                                )}
+                              </div>
+                              <p className="text-xs text-[#755A60] flex flex-wrap items-center gap-x-2 gap-y-0.5">
+                                <span>
+                                  Placed {formatOrderDate(ord.placedAt)}
+                                  {placedTime ? ` at ${placedTime}` : ''}
+                                </span>
+                                <span aria-hidden="true">·</span>
+                                <span>{ord.paymentLabel || ord.paymentMethod}</span>
+                                {ord.city && (
+                                  <>
+                                    <span aria-hidden="true">·</span>
+                                    <span>
+                                      {ord.city}
+                                      {ord.pinCode ? ` — ${ord.pinCode}` : ''}
+                                    </span>
+                                  </>
+                                )}
+                              </p>
+                            </div>
+
+                            <div className="text-left sm:text-right shrink-0">
+                              <p className="font-mono-num text-base font-bold text-[#241115]">
+                                {formatINR(ord.total)}
+                              </p>
+                              <p className="text-xs text-[#755A60] tabular-nums">
+                                {itemQty} {itemQty === 1 ? 'item' : 'items'}
+                              </p>
+                            </div>
+                          </div>
+
+                          {/* Compact Item Preview List */}
+                          {previewItems.length > 0 && (
+                            <ul className="space-y-2 border-t border-[#F7EAEC] pt-3">
+                              {previewItems.map((item) => (
+                                <li
+                                  key={item.key}
+                                  className="flex items-center justify-between gap-3 text-xs"
+                                >
+                                  <div className="flex items-center gap-2.5 min-w-0">
+                                    <ProductArt
+                                      form={item.visualForm}
+                                      brand={item.brand}
+                                      surfaceTone={item.surfaceTone}
+                                      accentTone={item.accentTone}
+                                      imageUrl={item.imageUrl}
+                                      imageAlt={item.name}
+                                      className="h-10 w-10 rounded-lg border border-[#EFE3E3] shrink-0"
+                                    />
+                                    <div className="min-w-0">
+                                      <p className="font-medium text-[#241115] truncate">
+                                        {item.brand} · {item.name}
+                                      </p>
+                                      <p className="text-[11px] text-[#755A60] truncate">
+                                        {item.variantLabel} × {item.quantity}
+                                      </p>
+                                    </div>
+                                  </div>
+                                  {item.price > 0 && (
+                                    <span className="font-mono-num font-semibold text-[#241115] shrink-0">
+                                      {formatINR(item.price * item.quantity)}
+                                    </span>
+                                  )}
+                                </li>
+                              ))}
+                              {extraItemCount > 0 && (
+                                <li className="text-[11px] font-medium text-[#755A60] pl-12">
+                                  + {extraItemCount} more{' '}
+                                  {extraItemCount === 1 ? 'product' : 'products'} in this order
+                                </li>
+                              )}
+                            </ul>
+                          )}
+
+                          {/* Action Bar */}
+                          <div className="flex flex-wrap items-center justify-between gap-2.5 border-t border-[#F7EAEC] pt-3">
+                            <button
+                              type="button"
+                              aria-expanded={isExpanded}
+                              onClick={() =>
+                                setExpandedOrderNumber((curr) =>
+                                  curr === ord.orderNumber ? null : ord.orderNumber
+                                )
+                              }
+                              className="inline-flex items-center gap-1.5 text-xs font-semibold text-[#241115] hover:text-[#B91C1C]"
+                            >
+                              <span>{isExpanded ? 'Hide Details' : 'Order Details & Timeline'}</span>
+                              <ChevronDown
+                                className={`h-3.5 w-3.5 transition-transform ${
+                                  isExpanded ? 'rotate-180' : ''
+                                }`}
+                                aria-hidden="true"
+                              />
+                            </button>
+
+                            <div className="flex flex-wrap items-center gap-2">
+                              <button
+                                type="button"
+                                onClick={() => {
+                                  const filename = triggerOrderPdfDownload(ord, PRODUCTS);
+                                  setOrderActionBanner(`Downloaded tax invoice PDF (${filename}).`);
+                                }}
+                                aria-label={`Download PDF invoice for order ${ord.orderNumber}`}
+                                className="inline-flex items-center gap-1.5 rounded-lg border border-[#EFE3E3] bg-white px-3 py-1.5 text-xs font-semibold text-[#241115] hover:border-[#B91C1C] hover:text-[#B91C1C]"
+                              >
+                                <FileDown className="h-3.5 w-3.5 text-[#B91C1C]" aria-hidden="true" />
+                                <span>Invoice PDF</span>
+                              </button>
+
+                              {reorderItems.length > 0 && onReorderOrder && (
+                                <button
+                                  type="button"
+                                  onClick={() => onReorderOrder(ord)}
+                                  className="inline-flex items-center gap-1.5 rounded-lg border border-[#EFE3E3] bg-white px-3 py-1.5 text-xs font-semibold text-[#241115] hover:border-[#241115]"
+                                >
+                                  <RotateCcw className="h-3.5 w-3.5 text-[#593E43]" aria-hidden="true" />
+                                  <span>Buy Again</span>
+                                </button>
+                              )}
+
+                              {onTrackOrder && (
+                                <button
+                                  type="button"
+                                  onClick={() => onTrackOrder(ord.orderNumber)}
+                                  className="inline-flex items-center gap-1 rounded-lg bg-[#B91C1C] px-3 py-1.5 text-xs font-semibold text-white hover:bg-[#991B1B]"
+                                >
+                                  <span>Track</span>
+                                  <ArrowRight className="h-3 w-3" aria-hidden="true" />
+                                </button>
+                              )}
+                            </div>
+                          </div>
+
+                          {/* Expandable Order Details, Shipping & Timeline History */}
+                          {isExpanded && (
+                            <div className="border-t border-[#EFE3E3] pt-4 space-y-4 text-xs">
+                              <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
+                                <div className="rounded-lg border border-[#EFE3E3] bg-white p-3.5 space-y-1">
+                                  <p className="font-semibold text-[#241115]">Delivery &amp; Payment</p>
+                                  <p className="text-[#593E43]">{ord.customerName || profile?.displayName}</p>
+                                  {ord.address && <p className="text-[#755A60]">{ord.address}</p>}
+                                  <p className="text-[#755A60]">
+                                    {ord.city}
+                                    {ord.pinCode ? ` — ${ord.pinCode}` : ''}
+                                  </p>
+                                  {ord.email && <p className="text-[#755A60]">{ord.email}</p>}
+                                  {ord.paymentRef && (
+                                    <p className="font-mono-num text-[#755A60]">
+                                      Payment Ref: {ord.paymentRef}
+                                    </p>
+                                  )}
+                                  <p className="text-[#593E43] pt-1">{ord.estimatedDelivery}</p>
+                                </div>
+
+                                <div className="rounded-lg border border-[#EFE3E3] bg-white p-3.5 space-y-1.5">
+                                  <p className="font-semibold text-[#241115]">Bill Summary</p>
+                                  <div className="flex justify-between text-[#755A60]">
+                                    <span>Items Subtotal</span>
+                                    <span className="font-mono-num text-[#241115]">
+                                      {formatINR(ord.subtotal)}
+                                    </span>
+                                  </div>
+                                  {ord.couponDiscount > 0 && (
+                                    <div className="flex justify-between text-[#1E462A]">
+                                      <span>
+                                        Discount{ord.couponCode ? ` (${ord.couponCode})` : ''}
+                                      </span>
+                                      <span className="font-mono-num">
+                                        -{formatINR(ord.couponDiscount)}
+                                      </span>
+                                    </div>
+                                  )}
+                                  <div className="flex justify-between text-[#755A60]">
+                                    <span>Shipping Fee</span>
+                                    <span className="font-mono-num text-[#241115]">
+                                      {ord.shippingFee === 0 ? 'Free' : formatINR(ord.shippingFee)}
+                                    </span>
+                                  </div>
+                                  <div className="flex justify-between border-t border-[#F7EAEC] pt-1.5 font-semibold text-[#241115]">
+                                    <span>Order Total</span>
+                                    <span className="font-mono-num">{formatINR(ord.total)}</span>
+                                  </div>
+                                </div>
+                              </div>
+
+                              {/* 4-Stage Fulfillment History */}
+                              <div className="rounded-lg border border-[#EFE3E3] bg-white p-3.5 space-y-2.5">
+                                <p className="font-semibold text-[#241115]">Fulfillment History</p>
+                                <ol className="space-y-2">
+                                  {timeline.map((step) => {
+                                    const isDone = step.state === 'completed';
+                                    const isCurr = step.state === 'current';
+                                    return (
+                                      <li
+                                        key={step.stage}
+                                        className="flex items-start justify-between gap-3"
+                                      >
+                                        <div className="flex items-start gap-2.5 min-w-0">
+                                          <span
+                                            className={`mt-0.5 flex h-5 w-5 shrink-0 items-center justify-center rounded-full border text-[10px] font-bold ${
+                                              isDone
+                                                ? 'border-[#1E462A] bg-[#1E462A] text-white'
+                                                : isCurr
+                                                ? 'border-[#B91C1C] bg-[#FDF2F4] text-[#B91C1C]'
+                                                : 'border-[#EFE3E3] bg-[#FDFBF9] text-[#8E7379]'
+                                            }`}
+                                          >
+                                            {isDone ? (
+                                              <Check className="h-3 w-3" aria-hidden="true" />
+                                            ) : (
+                                              <Clock className="h-3 w-3" aria-hidden="true" />
+                                            )}
+                                          </span>
+                                          <div className="min-w-0">
+                                            <p
+                                              className={`font-semibold ${
+                                                step.state === 'upcoming'
+                                                  ? 'text-[#8E7379]'
+                                                  : 'text-[#241115]'
+                                              }`}
+                                            >
+                                              {step.stage}
+                                            </p>
+                                            <p className="text-[11px] text-[#755A60]">
+                                              {step.description}
+                                            </p>
+                                          </div>
+                                        </div>
+                                        {step.timestamp && (
+                                          <span className="font-mono-num text-[11px] text-[#755A60] shrink-0">
+                                            {formatOrderDate(step.timestamp)}
+                                          </span>
+                                        )}
+                                      </li>
+                                    );
+                                  })}
+                                </ol>
+                              </div>
+                            </div>
+                          )}
+                        </article>
+                      );
+                    })}
+
+                    {filteredOrders.length > 6 && (
+                      <div className="pt-1 text-center">
+                        <button
+                          type="button"
+                          onClick={() => setShowAllOrders((prev) => !prev)}
+                          className="inline-flex items-center gap-1.5 rounded-lg border border-[#EFE3E3] bg-[#FDFBF9] px-4 py-2 text-xs font-semibold text-[#241115] hover:border-[#B91C1C] hover:text-[#B91C1C]"
+                        >
+                          <span>
+                            {showAllOrders
+                              ? 'Show Latest 6 Orders'
+                              : `Show All ${filteredOrders.length} Orders`}
+                          </span>
+                          <ChevronDown
+                            className={`h-3.5 w-3.5 transition-transform ${
+                              showAllOrders ? 'rotate-180' : ''
+                            }`}
+                            aria-hidden="true"
+                          />
+                        </button>
+                      </div>
+                    )}
+                  </div>
+                )}
+              </>
+            )}
+          </div>
+
+          {/* Studio Appointments */}
           <div className="rounded-2xl border border-[#EFE3E3] bg-white p-5 sm:p-6 space-y-4">
             <div className="flex flex-wrap items-center justify-between gap-2">
               <h2 className="font-display text-2xl font-medium text-[#241115]">

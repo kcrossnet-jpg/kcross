@@ -3310,3 +3310,206 @@ test('all 9 French Avenue Fragrance products import cleanly and auto-select Frag
   assert.equal(BRAND_LOGO_REGISTRY['french-avenue']?.logoUrl, '/assets/brand-logos/french-avenue.svg');
 });
 
+test('customer account order history summarizes totals, sorts latest to all past orders, filters safely, and builds reorder items', async () => {
+  const {
+    buildReorderItems,
+    filterCustomerOrderHistory,
+    getOrderTotalItemQuantity,
+    summarizeCustomerOrders,
+  } = await import('./storeLogic');
+  const { buildOrderPdfBytes } = await import('./orderPdf');
+
+  const firstProduct = PRODUCTS[0];
+  const secondProduct = PRODUCTS[1];
+
+  const oldestOrder = {
+    ...SEEDED_ORDERS[0],
+    uid: 'cust-1',
+    orderNumber: 'BF-200001',
+    placedAt: '2026-10-05T09:30:00.000Z',
+    status: 'Delivered' as const,
+    city: 'Mumbai',
+    pinCode: '400050',
+    paymentMethod: 'UPI' as const,
+    paymentLabel: 'UPI (priya@okicici)',
+    items: [
+      {
+        key: `${firstProduct.id}::${firstProduct.variants[0].label}`,
+        productId: firstProduct.id,
+        brand: firstProduct.brand,
+        name: firstProduct.name,
+        variantLabel: firstProduct.variants[0].label,
+        price: firstProduct.variants[0].price,
+        mrp: firstProduct.variants[0].mrp,
+        quantity: 2,
+        visualForm: firstProduct.visualForm,
+        surfaceTone: firstProduct.surfaceTone,
+        accentTone: firstProduct.accentTone,
+      },
+    ],
+    total: 2499,
+  };
+
+  const middleOrder = {
+    ...SEEDED_ORDERS[0],
+    uid: 'cust-1',
+    orderNumber: 'BF-200002',
+    placedAt: '2026-11-12T14:15:00.000Z',
+    status: 'Packed' as const,
+    city: 'Bengaluru',
+    pinCode: '560038',
+    paymentMethod: 'Card' as const,
+    paymentLabel: 'Visa •••• 4242',
+    items: [
+      {
+        key: `${secondProduct.id}::${secondProduct.variants[0].label}`,
+        productId: secondProduct.id,
+        brand: secondProduct.brand,
+        name: secondProduct.name,
+        variantLabel: secondProduct.variants[0].label,
+        price: secondProduct.variants[0].price,
+        mrp: secondProduct.variants[0].mrp,
+        quantity: 1,
+        visualForm: secondProduct.visualForm,
+        surfaceTone: secondProduct.surfaceTone,
+        accentTone: secondProduct.accentTone,
+      },
+    ],
+    total: 1850,
+  };
+
+  const latestOrder = {
+    ...SEEDED_ORDERS[0],
+    uid: 'cust-1',
+    orderNumber: 'BF-200003',
+    placedAt: '2026-12-09T18:45:00.000Z',
+    status: 'In Transit' as const,
+    city: 'Delhi',
+    pinCode: '110003',
+    paymentMethod: 'COD' as const,
+    paymentLabel: 'Cash / UPI at Doorstep (COD)',
+    items: [
+      {
+        key: `${firstProduct.id}::${firstProduct.variants[0].label}`,
+        productId: firstProduct.id,
+        brand: firstProduct.brand,
+        name: firstProduct.name,
+        variantLabel: firstProduct.variants[0].label,
+        price: firstProduct.variants[0].price,
+        mrp: firstProduct.variants[0].mrp,
+        quantity: 1,
+        visualForm: firstProduct.visualForm,
+        surfaceTone: firstProduct.surfaceTone,
+        accentTone: firstProduct.accentTone,
+      },
+      {
+        key: `${secondProduct.id}::${secondProduct.variants[0].label}`,
+        productId: secondProduct.id,
+        brand: secondProduct.brand,
+        name: secondProduct.name,
+        variantLabel: secondProduct.variants[0].label,
+        price: secondProduct.variants[0].price,
+        mrp: secondProduct.variants[0].mrp,
+        quantity: 3,
+        visualForm: secondProduct.visualForm,
+        surfaceTone: secondProduct.surfaceTone,
+        accentTone: secondProduct.accentTone,
+      },
+    ],
+    total: 4100,
+  };
+
+  const otherCustomerOrder = {
+    ...SEEDED_ORDERS[0],
+    uid: 'cust-other',
+    orderNumber: 'BF-999999',
+    placedAt: '2026-12-10T10:00:00.000Z',
+    status: 'Delivered' as const,
+    total: 9999,
+  };
+
+  const combinedPool = [oldestOrder, otherCustomerOrder, latestOrder, middleOrder];
+
+  // Fail-closed when unauthenticated or uid empty
+  const emptySummary = summarizeCustomerOrders(combinedPool, null);
+  assert.equal(emptySummary.totalOrders, 0);
+  assert.equal(emptySummary.totalSpent, 0);
+  assert.equal(emptySummary.latestOrder, null);
+  assert.deepEqual(filterCustomerOrderHistory(combinedPool, { authUserUid: '' }), []);
+
+  // Signed-in customer receives exact aggregate totals and chronological latest-first history
+  const summary = summarizeCustomerOrders(combinedPool, 'cust-1');
+  assert.equal(summary.totalOrders, 3);
+  assert.equal(summary.activeOrders, 2);
+  assert.equal(summary.deliveredOrders, 1);
+  assert.equal(summary.totalSpent, 2499 + 1850 + 4100);
+  assert.equal(summary.latestOrder?.orderNumber, 'BF-200003');
+
+  const allSorted = filterCustomerOrderHistory(combinedPool, {
+    authUserUid: 'cust-1',
+    filter: 'all',
+    catalog: PRODUCTS,
+  });
+  assert.deepEqual(
+    allSorted.map((o) => o.orderNumber),
+    ['BF-200003', 'BF-200002', 'BF-200001']
+  );
+
+  // Filter by status tabs
+  const activeOnly = filterCustomerOrderHistory(combinedPool, {
+    authUserUid: 'cust-1',
+    filter: 'active',
+  });
+  assert.deepEqual(
+    activeOnly.map((o) => o.orderNumber),
+    ['BF-200003', 'BF-200002']
+  );
+
+  const deliveredOnly = filterCustomerOrderHistory(combinedPool, {
+    authUserUid: 'cust-1',
+    filter: 'delivered',
+  });
+  assert.deepEqual(
+    deliveredOnly.map((o) => o.orderNumber),
+    ['BF-200001']
+  );
+
+  // Search by order number, city, payment mode, or product name
+  assert.equal(
+    filterCustomerOrderHistory(combinedPool, {
+      authUserUid: 'cust-1',
+      query: 'bengaluru',
+      catalog: PRODUCTS,
+    })[0]?.orderNumber,
+    'BF-200002'
+  );
+  assert.equal(
+    filterCustomerOrderHistory(combinedPool, {
+      authUserUid: 'cust-1',
+      query: 'bf-200001',
+      catalog: PRODUCTS,
+    })[0]?.orderNumber,
+    'BF-200001'
+  );
+  assert.equal(
+    filterCustomerOrderHistory(combinedPool, {
+      authUserUid: 'cust-1',
+      query: secondProduct.name.toLowerCase(),
+      catalog: PRODUCTS,
+    }).length,
+    2
+  );
+
+  assert.equal(getOrderTotalItemQuantity(latestOrder), 4);
+
+  const reorder = buildReorderItems(latestOrder, PRODUCTS);
+  assert.equal(reorder.length, 2);
+  assert.equal(reorder[0].productId, firstProduct.id);
+  assert.equal(reorder[1].quantity, 3);
+
+  // PDF invoice builds cleanly for historical orders too
+  const pdf = new TextDecoder('latin1').decode(buildOrderPdfBytes(oldestOrder, PRODUCTS));
+  assert.ok(pdf.includes('INV-BF-200001'));
+});
+
+

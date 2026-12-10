@@ -1951,3 +1951,152 @@ export function sanitizeConfiguredApiKey(rawKey?: string | null): string {
   }
   return raw;
 }
+
+export type CustomerOrderHistoryFilter = 'all' | 'active' | 'delivered';
+
+export interface CustomerOrderSummary {
+  totalOrders: number;
+  activeOrders: number;
+  deliveredOrders: number;
+  totalSpent: number;
+  latestOrder: OrderRecord | null;
+}
+
+function compareOrdersNewestFirst(a: OrderRecord, b: OrderRecord): number {
+  const timeA = Date.parse(a.placedAt);
+  const timeB = Date.parse(b.placedAt);
+  if (Number.isFinite(timeA) && Number.isFinite(timeB) && timeB !== timeA) {
+    return timeB - timeA;
+  }
+  const cmp = (b.placedAt || '').localeCompare(a.placedAt || '');
+  if (cmp !== 0) return cmp;
+  return b.orderNumber.localeCompare(a.orderNumber);
+}
+
+function filterByAccountUid(orders: OrderRecord[], authUserUid?: string | null): OrderRecord[] {
+  if (authUserUid === undefined) return orders;
+  const cleanUid = (authUserUid ?? '').trim();
+  if (!cleanUid) return [];
+  return orders.filter((o) => o.uid === cleanUid);
+}
+
+export function getOrderTotalItemQuantity(order: OrderRecord): number {
+  if (!Array.isArray(order.items) || order.items.length === 0) return 0;
+  return order.items.reduce(
+    (sum, item) => sum + Math.max(1, Math.round(Number(item.quantity) || 1)),
+    0
+  );
+}
+
+export function summarizeCustomerOrders(
+  orders: OrderRecord[],
+  authUserUid?: string | null
+): CustomerOrderSummary {
+  const scoped = [...filterByAccountUid(orders, authUserUid)].sort(compareOrdersNewestFirst);
+  let activeOrders = 0;
+  let deliveredOrders = 0;
+  let totalSpent = 0;
+
+  for (const ord of scoped) {
+    if (ord.status === 'Delivered') {
+      deliveredOrders += 1;
+    } else {
+      activeOrders += 1;
+    }
+    const amt = Number(ord.total);
+    if (Number.isFinite(amt) && amt > 0) {
+      totalSpent += amt;
+    }
+  }
+
+  return {
+    totalOrders: scoped.length,
+    activeOrders,
+    deliveredOrders,
+    totalSpent,
+    latestOrder: scoped[0] ?? null,
+  };
+}
+
+export function filterCustomerOrderHistory(
+  orders: OrderRecord[],
+  options: {
+    filter?: CustomerOrderHistoryFilter;
+    query?: string;
+    authUserUid?: string | null;
+    catalog?: Product[];
+  } = {}
+): OrderRecord[] {
+  const scoped = [...filterByAccountUid(orders, options.authUserUid)].sort(compareOrdersNewestFirst);
+  const filter = options.filter ?? 'all';
+  const query = (options.query ?? '').trim().toLowerCase();
+  const catalog = options.catalog ?? [];
+
+  return scoped.filter((ord) => {
+    if (filter === 'active' && ord.status === 'Delivered') return false;
+    if (filter === 'delivered' && ord.status !== 'Delivered') return false;
+    if (!query) return true;
+
+    const resolvedItems =
+      catalog.length > 0 ? resolveOrderItemsWithCatalog(ord.items, catalog) : ord.items;
+    const itemText = resolvedItems
+      .map((it) => `${it.brand} ${it.name} ${it.variantLabel}`)
+      .join(' ');
+    const stageLabel = getOrderStageLabel(ord.status);
+    const haystack = [
+      ord.orderNumber,
+      ord.customerName,
+      ord.city,
+      ord.pinCode,
+      ord.paymentMethod,
+      ord.paymentLabel ?? '',
+      ord.paymentRef ?? '',
+      ord.status,
+      stageLabel,
+      itemText,
+    ]
+      .join(' ')
+      .toLowerCase();
+    return haystack.includes(query);
+  });
+}
+
+export function buildReorderItems(order: OrderRecord, catalog: Product[]): CartItem[] {
+  const resolved = resolveOrderItemsWithCatalog(order.items, catalog);
+  const nextItems: CartItem[] = [];
+
+  for (const item of resolved) {
+    if (item.isGiftCard || item.productId === 'cloud-summary') continue;
+    const matchedProduct = catalog.find(
+      (p) =>
+        p.id === item.productId ||
+        (p.brand.toLowerCase() === item.brand.toLowerCase() &&
+          p.name.toLowerCase() === item.name.toLowerCase())
+    );
+    if (!matchedProduct || !matchedProduct.inStock) continue;
+
+    const matchedVariant =
+      matchedProduct.variants.find(
+        (v) => v.label.toLowerCase() === item.variantLabel.toLowerCase()
+      ) ?? matchedProduct.variants[0];
+    const variantLabel = matchedVariant?.label ?? item.variantLabel;
+
+    nextItems.push({
+      key: `${matchedProduct.id}::${variantLabel}`,
+      productId: matchedProduct.id,
+      brand: matchedProduct.brand,
+      name: matchedProduct.name,
+      variantLabel,
+      price: matchedVariant?.price ?? matchedProduct.price,
+      mrp: matchedVariant?.mrp ?? matchedProduct.mrp,
+      quantity: Math.max(1, Math.min(10, Math.round(Number(item.quantity) || 1))),
+      visualForm: matchedProduct.visualForm,
+      imageUrl: matchedProduct.imageUrl,
+      surfaceTone: matchedProduct.surfaceTone,
+      accentTone: matchedProduct.accentTone,
+    });
+  }
+
+  return nextItems;
+}
+
