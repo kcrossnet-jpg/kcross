@@ -400,7 +400,7 @@ test('every brand on Brands page and every product brand has a registered logo s
   const { BRANDS, PRODUCTS } = await import('../data/catalog');
   const { BRAND_LOGO_REGISTRY, getBrandLogoMeta } = await import('./brandLogos');
 
-  assert.equal(BRANDS.length, 110);
+  assert.equal(BRANDS.length, 112);
   for (const brand of BRANDS) {
     assert.ok(
       BRAND_LOGO_REGISTRY[brand.id],
@@ -505,8 +505,8 @@ test('all 15 + 50 imported fragrance products from CSV exist in Fragrance depart
     'Gift Sets',
   ]);
   const fragranceProducts = filterProducts(PRODUCTS, { category: 'fragrance' });
-  assert.equal(PRODUCTS.length, 1730);
-  assert.equal(fragranceProducts.length, 698);
+  assert.equal(PRODUCTS.length, 1766);
+  assert.equal(fragranceProducts.length, 734);
 
   for (const handle of [...batch1Handles, ...batch2Handles]) {
     const product = PRODUCTS.find((p) => p.slug === handle);
@@ -3222,3 +3222,91 @@ test('all 63 net-new Sugar Cosmetics Makeup products (64 total) import cleanly a
   assert.equal(dirMatches[0].name, 'Sugar Cosmetics');
   assert.equal(BRAND_LOGO_REGISTRY['sugar-cosmetics']?.logoUrl, '/assets/brand-logos/sugar-cosmetics.png');
 });
+
+test('all 27 Lattafa Fragrance products import cleanly and auto-select Fragrance department', async () => {
+  const { BRANDS, CATEGORIES, LATTAFA_PRODUCTS, PRODUCTS } = await import('../data/catalog');
+  const { BRAND_LOGO_REGISTRY } = await import('./brandLogos');
+  const { filterDirectoryBrands, filterProducts, resolveBrandAutoDepartment } = await import('./storeLogic');
+
+  assert.equal(LATTAFA_PRODUCTS.length, 27);
+  const lattafaItems = PRODUCTS.filter((p) => p.brand === 'Lattafa');
+  assert.equal(lattafaItems.length, 27);
+
+  const fragranceCat = CATEGORIES.find((c) => c.id === 'fragrance');
+  assert.ok(fragranceCat);
+  const allowedSubs = new Set(fragranceCat.subCategories);
+
+  const uniqueSlugs = new Set(lattafaItems.map((p) => p.slug));
+  assert.equal(uniqueSlugs.size, 27);
+
+  for (const item of lattafaItems) {
+    assert.equal(item.category, 'fragrance');
+    assert.equal(item.subCategory, 'Eau de Parfum');
+    assert.ok(allowedSubs.has(item.subCategory));
+    assert.ok(item.imageUrl?.startsWith('https://cdn.shopify.com/'), `Missing live Shopify image on ${item.slug}`);
+    assert.ok(item.price > 0 && (item.mrp === null || item.mrp > item.price), `Invalid price/mrp on ${item.slug}`);
+    assert.ok(item.variants.length === 1 && 'mrp' in item.variants[0]);
+    assert.ok(
+      !/MRP Rs\.|Goldkrest|Sharaya|Marketed By|lrb\.fragkart|<[^>]+>|&nbsp;|&amp;/i.test(
+        `${item.name} ${item.subtitle} ${item.description} ${item.howToUse}`
+      ),
+      `Unclean boilerplate or HTML entity detected on ${item.slug}`
+    );
+  }
+
+  const hayaati = lattafaItems.find((p) => p.slug === 'hayaati-edp');
+  assert.equal(hayaati?.mrp, null);
+
+  assert.equal(resolveBrandAutoDepartment(PRODUCTS, 'Lattafa'), 'fragrance');
+  assert.equal(filterProducts(PRODUCTS, { category: 'fragrance', brand: 'Lattafa' }).length, 27);
+
+  const dirMatches = filterDirectoryBrands(BRANDS, PRODUCTS, { department: 'fragrance', query: 'lattafa' });
+  assert.equal(dirMatches.length, 1);
+  assert.equal(dirMatches[0].name, 'Lattafa');
+  assert.equal(BRAND_LOGO_REGISTRY['lattafa']?.logoUrl, '/assets/brand-logos/lattafa.svg');
+});
+
+test('all 9 French Avenue Fragrance products import cleanly and auto-select Fragrance department', async () => {
+  const { BRANDS, CATEGORIES, FRENCH_AVENUE_PRODUCTS, PRODUCTS } = await import('../data/catalog');
+  const { BRAND_LOGO_REGISTRY } = await import('./brandLogos');
+  const { filterDirectoryBrands, filterProducts, resolveBrandAutoDepartment } = await import('./storeLogic');
+
+  assert.equal(FRENCH_AVENUE_PRODUCTS.length, 9);
+  const faItems = PRODUCTS.filter((p) => p.brand === 'French Avenue');
+  assert.equal(faItems.length, 9);
+
+  const fragranceCat = CATEGORIES.find((c) => c.id === 'fragrance');
+  assert.ok(fragranceCat);
+  const allowedSubs = new Set(fragranceCat.subCategories);
+
+  const uniqueSlugs = new Set(faItems.map((p) => p.slug));
+  assert.equal(uniqueSlugs.size, 9);
+
+  for (const item of faItems) {
+    assert.equal(item.category, 'fragrance');
+    assert.equal(item.subCategory, 'Eau de Parfum');
+    assert.ok(allowedSubs.has(item.subCategory));
+    assert.ok(item.imageUrl?.startsWith('https://cdn.shopify.com/'), `Missing live Shopify image on ${item.slug}`);
+    assert.ok(item.price > 0 && (item.mrp === null || item.mrp > item.price), `Invalid price/mrp on ${item.slug}`);
+    assert.ok(item.variants.length === 1 && 'mrp' in item.variants[0]);
+    assert.ok(
+      !/MRP Rs\.|Goldkrest|Sharaya|Marketed By|lrb\.fragkart|<[^>]+>|&nbsp;|&amp;/i.test(
+        `${item.name} ${item.subtitle} ${item.description} ${item.howToUse}`
+      ),
+      `Unclean boilerplate or HTML entity detected on ${item.slug}`
+    );
+  }
+
+  const liquidBrun = faItems.find((p) => p.slug === 'liquid-brun-edp');
+  assert.equal(liquidBrun?.price, 3349);
+  assert.equal(liquidBrun?.mrp, 4399);
+
+  assert.equal(resolveBrandAutoDepartment(PRODUCTS, 'French Avenue'), 'fragrance');
+  assert.equal(filterProducts(PRODUCTS, { category: 'fragrance', brand: 'French Avenue' }).length, 9);
+
+  const dirMatches = filterDirectoryBrands(BRANDS, PRODUCTS, { department: 'fragrance', query: 'french avenue' });
+  assert.equal(dirMatches.length, 1);
+  assert.equal(dirMatches[0].name, 'French Avenue');
+  assert.equal(BRAND_LOGO_REGISTRY['french-avenue']?.logoUrl, '/assets/brand-logos/french-avenue.svg');
+});
+

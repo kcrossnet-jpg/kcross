@@ -941,6 +941,22 @@ export const BRANDS: BrandInfo[] = [
     specialty: 'Salon-grade purified-water hair repair systems powered by Keratin & Kale, 911 Quinoa, Pro Silver & 04 Shedding series',
     highlight: '700 Keratin & Kale Mask, 911 Quinoa Serum & 19 Pro Silver',
   },
+  {
+    id: 'lattafa',
+    name: 'Lattafa',
+    origin: 'Dubai, UAE',
+    tier: 'Luxury',
+    specialty: 'Middle Eastern gourmand vanilla, spiced amber, and agarwood (oud) Eau de Parfum creations',
+    highlight: 'Khamrah, Khamrah Qahwa, Asad & Bade’e Al Oud',
+  },
+  {
+    id: 'french-avenue',
+    name: 'French Avenue',
+    origin: 'Dubai, UAE',
+    tier: 'Luxury',
+    specialty: 'Architectural high-concentration Extrait de Parfum and artisanal gourmand-woody scents',
+    highlight: 'Liquid Brun, Vulcan Feu, Aether & Royal Blend Nero',
+  },
 ];
 
 const CORE_PRODUCTS: Product[] = [
@@ -51624,7 +51640,1343 @@ export const SUGAR_COSMETICS_PRODUCTS: Product[] = [
   }
 ];
 
-export const PRODUCTS: Product[] = [...CORE_PRODUCTS, ...ALAN_TRUMAN_PRODUCTS, ...LOREAL_PRO_PRODUCTS, ...WELLA_PRO_PRODUCTS, ...MOM_BABY_IMPORT_PRODUCTS, ...TIGI_BED_HEAD_PRODUCTS, ...CERAVE_IMPORT_PRODUCTS, ...SALLY_HANSEN_PRODUCTS, ...BIOTOP_PRODUCTS, ...JIMMY_CHOO_IMPORT_PRODUCTS, ...SUGAR_COSMETICS_PRODUCTS];
+export const LATTAFA_PRODUCTS: Product[] = [
+  {
+    "id": "bf-1780",
+    "slug": "khamrah-qahwa-edp",
+    "category": "fragrance",
+    "subCategory": "Eau de Parfum",
+    "brand": "Lattafa",
+    "name": "Khamrah Qahwa EDP",
+    "subtitle": "100 ml · Cinnamon, Praline, Vanilla",
+    "price": 3849,
+    "mrp": 5500,
+    "tag": "Bestseller",
+    "rating": 4.9,
+    "reviewCount": 245,
+    "inStock": true,
+    "visualForm": "perfume",
+    "surfaceTone": "#FCF7EC",
+    "accentTone": "#9C7125",
+    "imageUrl": "https://cdn.shopify.com/s/files/1/0494/5353/1290/files/KhamrahQuhwaedp100ml.png?v=1769072191",
+    "galleryImages": [
+      "https://cdn.shopify.com/s/files/1/0494/5353/1290/files/KhamrahQuhwaedp100ml.png?v=1769072191"
+    ],
+    "description": "Warm spiced-gourmand eau de parfum inspired by Arabic roasted coffee rituals, opening with ginger, cinnamon, and cardamom over sweet praline, candied fruit, and white florals atop rich Arabica coffee, tonka bean, and vanilla.",
+    "keyIngredients": [
+      "Cinnamon & Cardamom",
+      "Praline & Candied Fruits",
+      "Vanilla & Coffee",
+      "Tonka Bean"
+    ],
+    "howToUse": "Mist 2–3 sprays onto warm pulse points at wrists, collarbone, and inner elbows; concentrated UAE Eau de Parfum delivers all-day sillage.",
+    "variants": [
+      {
+        "label": "100 ml EDP",
+        "price": 3849,
+        "mrp": 5500
+      }
+    ]
+  },
+  {
+    "id": "bf-1781",
+    "slug": "maahir-black-edition-edp",
+    "category": "fragrance",
+    "subCategory": "Eau de Parfum",
+    "brand": "Lattafa",
+    "name": "Maahir Black Edition EDP",
+    "subtitle": "100 ml · Black Pepper, Cade oil, Leather",
+    "price": 2999,
+    "mrp": 4000,
+    "tag": "New",
+    "rating": 4.7,
+    "reviewCount": 86,
+    "inStock": true,
+    "visualForm": "perfume",
+    "surfaceTone": "#F2EFEF",
+    "accentTone": "#2D2322",
+    "imageUrl": "https://cdn.shopify.com/s/files/1/0494/5353/1290/files/MaahirBlackEditionEDP100ml.png?v=1764319662",
+    "galleryImages": [
+      "https://cdn.shopify.com/s/files/1/0494/5353/1290/files/MaahirBlackEditionEDP100ml.png?v=1764319662"
+    ],
+    "description": "Dark smoky leather-woody eau de parfum opening with crisp black pepper, pink pepper, and saffron before unfolding resinous cade oil, labdanum, and rhubarb over aged leather, cedar, guaiac wood, and patchouli.",
+    "keyIngredients": [
+      "Black Pepper & Pink Pepper",
+      "Cade oil & Labdanum",
+      "Leather & Cedar",
+      "Guaiac Wood"
+    ],
+    "howToUse": "Mist 2–3 sprays onto warm pulse points at wrists, collarbone, and inner elbows; concentrated UAE Eau de Parfum delivers all-day sillage.",
+    "variants": [
+      {
+        "label": "100 ml EDP",
+        "price": 2999,
+        "mrp": 4000
+      }
+    ]
+  },
+  {
+    "id": "bf-1782",
+    "slug": "oud-mood-edp",
+    "category": "fragrance",
+    "subCategory": "Eau de Parfum",
+    "brand": "Lattafa",
+    "name": "Oud Mood EDP",
+    "subtitle": "100 ml · Rose, Agarwood (Oud), Woody Notes",
+    "price": 2349,
+    "mrp": 3000,
+    "tag": "New",
+    "rating": 4.7,
+    "reviewCount": 86,
+    "inStock": true,
+    "visualForm": "perfume",
+    "surfaceTone": "#F2EFEF",
+    "accentTone": "#2D2322",
+    "imageUrl": "https://cdn.shopify.com/s/files/1/0494/5353/1290/files/OudMoodEDP100ml.png?v=1764326611",
+    "galleryImages": [
+      "https://cdn.shopify.com/s/files/1/0494/5353/1290/files/OudMoodEDP100ml.png?v=1764326611"
+    ],
+    "description": "Opulent amber-oud signature eau de parfum blending saffron, rose, and pimento top notes with rich agarwood (oud), sweet caramel, and patchouli over warm resins, incense, amber, and musk.",
+    "keyIngredients": [
+      "Rose & Saffron",
+      "Agarwood (Oud) & Caramel",
+      "Woody Notes & Resins",
+      "Incense"
+    ],
+    "howToUse": "Mist 2–3 sprays onto warm pulse points at wrists, collarbone, and inner elbows; concentrated UAE Eau de Parfum delivers all-day sillage.",
+    "variants": [
+      {
+        "label": "100 ml EDP",
+        "price": 2349,
+        "mrp": 3000
+      }
+    ]
+  },
+  {
+    "id": "bf-1783",
+    "slug": "hayaati-gold-elixir-edp",
+    "category": "fragrance",
+    "subCategory": "Eau de Parfum",
+    "brand": "Lattafa",
+    "name": "Hayaati Gold Elixir EDP",
+    "subtitle": "100 ml · Bergamot, Leather, Vanilla",
+    "price": 2699,
+    "mrp": 2700,
+    "tag": "New",
+    "rating": 4.7,
+    "reviewCount": 86,
+    "inStock": true,
+    "visualForm": "perfume",
+    "surfaceTone": "#FCF7EC",
+    "accentTone": "#9C7125",
+    "imageUrl": "https://cdn.shopify.com/s/files/1/0494/5353/1290/files/HayaatiGoldElixirEDP100ml.png?v=1764326040",
+    "galleryImages": [
+      "https://cdn.shopify.com/s/files/1/0494/5353/1290/files/HayaatiGoldElixirEDP100ml.png?v=1764326040"
+    ],
+    "description": "Radiant leather-fruity unisex eau de parfum opening with bergamot, grapefruit, and cassis into refined saffron, peach, and supple leather over creamy vanilla, amber, vetiver, and musk.",
+    "keyIngredients": [
+      "Bergamot & Grapefruit",
+      "Leather & Saffron",
+      "Vanilla & Amber",
+      "Musk"
+    ],
+    "howToUse": "Mist 2–3 sprays onto warm pulse points at wrists, collarbone, and inner elbows; concentrated UAE Eau de Parfum delivers all-day sillage.",
+    "variants": [
+      {
+        "label": "100 ml EDP",
+        "price": 2699,
+        "mrp": 2700
+      }
+    ]
+  },
+  {
+    "id": "bf-1784",
+    "slug": "fakhar-lattafa-man-edp",
+    "category": "fragrance",
+    "subCategory": "Eau de Parfum",
+    "brand": "Lattafa",
+    "name": "Fakhar Man EDP",
+    "subtitle": "100 ml · Apple, Lavender, Tonka Bean",
+    "price": 2749,
+    "mrp": 3500,
+    "tag": "Bestseller",
+    "rating": 4.9,
+    "reviewCount": 245,
+    "inStock": true,
+    "visualForm": "perfume",
+    "surfaceTone": "#FCF7EC",
+    "accentTone": "#9C7125",
+    "imageUrl": "https://cdn.shopify.com/s/files/1/0494/5353/1290/files/FakharSilverEDP100ml.png?v=1764325038",
+    "galleryImages": [
+      "https://cdn.shopify.com/s/files/1/0494/5353/1290/files/FakharSilverEDP100ml.png?v=1764325038"
+    ],
+    "description": "Crisp aromatic-woody eau de parfum opening with bright apple, bergamot, and ginger above lavender, sage, juniper berries, and geranium on a structured trail of tonka bean, cedar, amberwood, and vetiver.",
+    "keyIngredients": [
+      "Apple & Bergamot",
+      "Lavender & Sage",
+      "Tonka Bean & Cedar",
+      "Amberwood"
+    ],
+    "howToUse": "Mist 2–3 sprays onto warm pulse points at wrists, collarbone, and inner elbows; concentrated UAE Eau de Parfum delivers all-day sillage.",
+    "variants": [
+      {
+        "label": "100 ml EDP",
+        "price": 2749,
+        "mrp": 3500
+      }
+    ]
+  },
+  {
+    "id": "bf-1785",
+    "slug": "khamrah-edp",
+    "category": "fragrance",
+    "subCategory": "Eau de Parfum",
+    "brand": "Lattafa",
+    "name": "Khamrah EDP",
+    "subtitle": "100 ml · Cinnamon, Dates, Vanilla",
+    "price": 3249,
+    "mrp": 4500,
+    "tag": "Bestseller",
+    "rating": 4.9,
+    "reviewCount": 245,
+    "inStock": true,
+    "visualForm": "perfume",
+    "surfaceTone": "#FCF7EC",
+    "accentTone": "#9C7125",
+    "imageUrl": "https://cdn.shopify.com/s/files/1/0494/5353/1290/files/KhamrahEDP100ml.png?v=1764234764",
+    "galleryImages": [
+      "https://cdn.shopify.com/s/files/1/0494/5353/1290/files/KhamrahEDP100ml.png?v=1764234764"
+    ],
+    "description": "Spiced amber-gourmand bestseller opening with warm cinnamon, nutmeg, and bergamot above decadent dates, praline, and tuberose on a lasting dry-down of vanilla, tonka bean, myrrh, benzoin, and akigalawood.",
+    "keyIngredients": [
+      "Cinnamon & Nutmeg",
+      "Dates & Praline",
+      "Vanilla & Tonka Bean",
+      "Amberwood"
+    ],
+    "howToUse": "Mist 2–3 sprays onto warm pulse points at wrists, collarbone, and inner elbows; concentrated UAE Eau de Parfum delivers all-day sillage.",
+    "variants": [
+      {
+        "label": "100 ml EDP",
+        "price": 3249,
+        "mrp": 4500
+      }
+    ]
+  },
+  {
+    "id": "bf-1786",
+    "slug": "asad-edp",
+    "category": "fragrance",
+    "subCategory": "Eau de Parfum",
+    "brand": "Lattafa",
+    "name": "Asad EDP",
+    "subtitle": "100 ml · Black Pepper, Patchouli, Vanilla",
+    "price": 2999,
+    "mrp": 4000,
+    "tag": "Bestseller",
+    "rating": 4.9,
+    "reviewCount": 245,
+    "inStock": true,
+    "visualForm": "perfume",
+    "surfaceTone": "#F2EFEF",
+    "accentTone": "#2D2322",
+    "imageUrl": "https://cdn.shopify.com/s/files/1/0494/5353/1290/files/LattafaAsadEDP100ml.png?v=1763795360",
+    "galleryImages": [
+      "https://cdn.shopify.com/s/files/1/0494/5353/1290/files/LattafaAsadEDP100ml.png?v=1763795360"
+    ],
+    "description": "Bold spiced amber eau de parfum crafted for evening wear, blending black pepper, tobacco, and pineapple over roasted coffee, patchouli, and iris, grounded in vanilla, dry woods, benzoin, and labdanum.",
+    "keyIngredients": [
+      "Black Pepper & Tobacco",
+      "Patchouli & Coffee",
+      "Vanilla & Amber",
+      "Dry Wood"
+    ],
+    "howToUse": "Mist 2–3 sprays onto warm pulse points at wrists, collarbone, and inner elbows; concentrated UAE Eau de Parfum delivers all-day sillage.",
+    "variants": [
+      {
+        "label": "100 ml EDP",
+        "price": 2999,
+        "mrp": 4000
+      }
+    ]
+  },
+  {
+    "id": "bf-1787",
+    "slug": "khamrah-waha-edp",
+    "category": "fragrance",
+    "subCategory": "Eau de Parfum",
+    "brand": "Lattafa",
+    "name": "Khamrah Waha EDP",
+    "subtitle": "100 ml · Bergamot, Cucumber, Vanilla",
+    "price": 3649,
+    "mrp": 5500,
+    "tag": "Luxury",
+    "rating": 4.7,
+    "reviewCount": 86,
+    "inStock": true,
+    "visualForm": "perfume",
+    "surfaceTone": "#EFF6F8",
+    "accentTone": "#27647D",
+    "imageUrl": "https://cdn.shopify.com/s/files/1/0494/5353/1290/files/KhamrahWahaEDP100ml.png?v=1779684872",
+    "galleryImages": [
+      "https://cdn.shopify.com/s/files/1/0494/5353/1290/files/KhamrahWahaEDP100ml.png?v=1779684872"
+    ],
+    "description": "Modern aquatic-aromatic eau de parfum opening with crisp bergamot, yuzu, juniper, and ginger into cool cucumber, sea salt, clary sage, and iris over smooth tonka bean, akigalawood, and vanilla musk.",
+    "keyIngredients": [
+      "Bergamot & Juniper",
+      "Cucumber & Sea Salt",
+      "Vanilla & Ambrofix",
+      "Akigalawood"
+    ],
+    "howToUse": "Mist 2–3 sprays onto warm pulse points at wrists, collarbone, and inner elbows; concentrated UAE Eau de Parfum delivers all-day sillage.",
+    "variants": [
+      {
+        "label": "100 ml EDP",
+        "price": 3649,
+        "mrp": 5500
+      }
+    ]
+  },
+  {
+    "id": "bf-1788",
+    "slug": "asad-elixir-edp",
+    "category": "fragrance",
+    "subCategory": "Eau de Parfum",
+    "brand": "Lattafa",
+    "name": "Asad Elixir EDP",
+    "subtitle": "100 ml · Pink Pepper, Tobacco, Patchouli",
+    "price": 2699,
+    "mrp": 4000,
+    "tag": "New",
+    "rating": 4.7,
+    "reviewCount": 86,
+    "inStock": true,
+    "visualForm": "perfume",
+    "surfaceTone": "#FCF7EC",
+    "accentTone": "#9C7125",
+    "imageUrl": "https://cdn.shopify.com/s/files/1/0494/5353/1290/files/AsadElixirEDP100ml.png?v=1769070207",
+    "galleryImages": [
+      "https://cdn.shopify.com/s/files/1/0494/5353/1290/files/AsadElixirEDP100ml.png?v=1769070207"
+    ],
+    "description": "Intense woody-spicy eau de parfum opening with sparkling pink pepper, saffron, and grapefruit over smoky tobacco, cedarwood, and vanilla on deep patchouli, olibanum, cashmeran, and dry amber.",
+    "keyIngredients": [
+      "Pink Pepper & Saffron",
+      "Tobacco & Cedarwood",
+      "Patchouli & Olibanum",
+      "Cashmeran"
+    ],
+    "howToUse": "Mist 2–3 sprays onto warm pulse points at wrists, collarbone, and inner elbows; concentrated UAE Eau de Parfum delivers all-day sillage.",
+    "variants": [
+      {
+        "label": "100 ml EDP",
+        "price": 2699,
+        "mrp": 4000
+      }
+    ]
+  },
+  {
+    "id": "bf-1789",
+    "slug": "hayaati-edp",
+    "category": "fragrance",
+    "subCategory": "Eau de Parfum",
+    "brand": "Lattafa",
+    "name": "Hayaati EDP",
+    "subtitle": "100 ml · Apple, Cinnamon, Musk",
+    "price": 2799,
+    "mrp": null,
+    "tag": "New",
+    "rating": 4.7,
+    "reviewCount": 86,
+    "inStock": true,
+    "visualForm": "perfume",
+    "surfaceTone": "#FCF7EC",
+    "accentTone": "#9C7125",
+    "imageUrl": "https://cdn.shopify.com/s/files/1/0494/5353/1290/files/HayatiBlackEDP100ml.png?v=1764325651",
+    "galleryImages": [
+      "https://cdn.shopify.com/s/files/1/0494/5353/1290/files/HayatiBlackEDP100ml.png?v=1764325651"
+    ],
+    "description": "Crisp woody-aromatic eau de parfum brightening crisp apple and bergamot with warm cinnamon bark and smooth woods, settling into an approachable, clean base of vanilla and warm musk.",
+    "keyIngredients": [
+      "Apple & Bergamot",
+      "Cinnamon & Woodsy Notes",
+      "Musk & Vanilla"
+    ],
+    "howToUse": "Mist 2–3 sprays onto warm pulse points at wrists, collarbone, and inner elbows; concentrated UAE Eau de Parfum delivers all-day sillage.",
+    "variants": [
+      {
+        "label": "100 ml EDP",
+        "price": 2799,
+        "mrp": null
+      }
+    ]
+  },
+  {
+    "id": "bf-1790",
+    "slug": "raed-silver-edp",
+    "category": "fragrance",
+    "subCategory": "Eau de Parfum",
+    "brand": "Lattafa",
+    "name": "Ra'ed (Silver) EDP",
+    "subtitle": "100 ml · Citruses, Cinnamon, Vanilla",
+    "price": 2649,
+    "mrp": 3500,
+    "tag": "New",
+    "rating": 4.7,
+    "reviewCount": 86,
+    "inStock": true,
+    "visualForm": "perfume",
+    "surfaceTone": "#F2EFEF",
+    "accentTone": "#2D2322",
+    "imageUrl": "https://cdn.shopify.com/s/files/1/0494/5353/1290/files/RA_EDSilverEDP100ml.png?v=1764322075",
+    "galleryImages": [
+      "https://cdn.shopify.com/s/files/1/0494/5353/1290/files/RA_EDSilverEDP100ml.png?v=1764322075"
+    ],
+    "description": "Vibrant oriental-spicy eau de parfum pairing mandarin orange and bright citrus spices with saffron, cinnamon, amber, and cloves on an opulent dry-down of agarwood (oud), leather, vanilla, and ambergris.",
+    "keyIngredients": [
+      "Citruses & Spices",
+      "Cinnamon & Amber",
+      "Vanilla & Musk",
+      "Leather"
+    ],
+    "howToUse": "Mist 2–3 sprays onto warm pulse points at wrists, collarbone, and inner elbows; concentrated UAE Eau de Parfum delivers all-day sillage.",
+    "variants": [
+      {
+        "label": "100 ml EDP",
+        "price": 2649,
+        "mrp": 3500
+      }
+    ]
+  },
+  {
+    "id": "bf-1791",
+    "slug": "khamrah-dukhan-edp",
+    "category": "fragrance",
+    "subCategory": "Eau de Parfum",
+    "brand": "Lattafa",
+    "name": "Khamrah Dukhan EDP",
+    "subtitle": "100 ml · Spices, Incense, Praline",
+    "price": 2999,
+    "mrp": 4500,
+    "tag": "New",
+    "rating": 4.7,
+    "reviewCount": 86,
+    "inStock": true,
+    "visualForm": "perfume",
+    "surfaceTone": "#F2EFEF",
+    "accentTone": "#2D2322",
+    "imageUrl": "https://cdn.shopify.com/s/files/1/0494/5353/1290/files/KhamrahDukhanEDP100ml.png?v=1764046219",
+    "galleryImages": [
+      "https://cdn.shopify.com/s/files/1/0494/5353/1290/files/KhamrahDukhanEDP100ml.png?v=1764046219"
+    ],
+    "description": "Smoky spiced gourmand eau de parfum pairing pimento, mandarin, and warm spices with sacred incense, labdanum, orange blossom, and patchouli over sweet praline, rich tobacco, amber, tonka bean, and benzoin.",
+    "keyIngredients": [
+      "Spices & Pimento",
+      "Incense & Labdanum",
+      "Praline & Tobacco",
+      "Amber"
+    ],
+    "howToUse": "Mist 2–3 sprays onto warm pulse points at wrists, collarbone, and inner elbows; concentrated UAE Eau de Parfum delivers all-day sillage.",
+    "variants": [
+      {
+        "label": "100 ml EDP",
+        "price": 2999,
+        "mrp": 4500
+      }
+    ]
+  },
+  {
+    "id": "bf-1792",
+    "slug": "raed-luxe-gold-edp",
+    "category": "fragrance",
+    "subCategory": "Eau de Parfum",
+    "brand": "Lattafa",
+    "name": "Ra'ed Luxe EDP",
+    "subtitle": "100 ml · Watermelon, Herbal Notes, Ice",
+    "price": 2649,
+    "mrp": 3500,
+    "tag": "New",
+    "rating": 4.7,
+    "reviewCount": 86,
+    "inStock": true,
+    "visualForm": "perfume",
+    "surfaceTone": "#FCF7EC",
+    "accentTone": "#9C7125",
+    "imageUrl": "https://cdn.shopify.com/s/files/1/0494/5353/1290/files/RE_ADLUXEGOLDEDP100ml.png?v=1764322284",
+    "galleryImages": [
+      "https://cdn.shopify.com/s/files/1/0494/5353/1290/files/RE_ADLUXEGOLDEDP100ml.png?v=1764322284"
+    ],
+    "description": "Energetic fruity-aromatic eau de parfum blending watermelon, pineapple, juniper, and pink pepper with herbal sage, lavender, and cinnamon over sandalwood, vetiver, amber, vanilla, and roasted chestnut.",
+    "keyIngredients": [
+      "Watermelon & Juniper",
+      "Herbal Notes & Sage",
+      "Ice & Strawberry",
+      "Vetiver"
+    ],
+    "howToUse": "Mist 2–3 sprays onto warm pulse points at wrists, collarbone, and inner elbows; concentrated UAE Eau de Parfum delivers all-day sillage.",
+    "variants": [
+      {
+        "label": "100 ml EDP",
+        "price": 2649,
+        "mrp": 3500
+      }
+    ]
+  },
+  {
+    "id": "bf-1793",
+    "slug": "maahir-edp",
+    "category": "fragrance",
+    "subCategory": "Eau de Parfum",
+    "brand": "Lattafa",
+    "name": "Maahir EDP",
+    "subtitle": "100 ml · Red Berries, Jasmine, Sandalwood",
+    "price": 2999,
+    "mrp": 4000,
+    "tag": "New",
+    "rating": 4.7,
+    "reviewCount": 86,
+    "inStock": true,
+    "visualForm": "perfume",
+    "surfaceTone": "#F2EFEF",
+    "accentTone": "#2D2322",
+    "imageUrl": "https://cdn.shopify.com/s/files/1/0494/5353/1290/files/MaahirGoldEDP100ml.png?v=1764325297",
+    "galleryImages": [
+      "https://cdn.shopify.com/s/files/1/0494/5353/1290/files/MaahirGoldEDP100ml.png?v=1764325297"
+    ],
+    "description": "Luminous floral-woody eau de parfum opening with red berries, sweet peach, and bergamot over powdery jasmine, peony, and red lily, finishing on creamy sandalwood, vanilla flower, and soft musk.",
+    "keyIngredients": [
+      "Red Berries & Peach",
+      "Jasmine & Peony",
+      "Sandalwood & Vanilla Flower",
+      "Musk"
+    ],
+    "howToUse": "Mist 2–3 sprays onto warm pulse points at wrists, collarbone, and inner elbows; concentrated UAE Eau de Parfum delivers all-day sillage.",
+    "variants": [
+      {
+        "label": "100 ml EDP",
+        "price": 2999,
+        "mrp": 4000
+      }
+    ]
+  },
+  {
+    "id": "bf-1794",
+    "slug": "adeeb-edp",
+    "category": "fragrance",
+    "subCategory": "Eau de Parfum",
+    "brand": "Lattafa",
+    "name": "Adeeb EDP",
+    "subtitle": "80 ml · Tobacco, Spices, Patchouli",
+    "price": 2449,
+    "mrp": 3000,
+    "tag": "New",
+    "rating": 4.7,
+    "reviewCount": 86,
+    "inStock": true,
+    "visualForm": "perfume",
+    "surfaceTone": "#F2EFEF",
+    "accentTone": "#2D2322",
+    "imageUrl": "https://cdn.shopify.com/s/files/1/0494/5353/1290/files/AdeebEDP80ml.png?v=1764320890",
+    "galleryImages": [
+      "https://cdn.shopify.com/s/files/1/0494/5353/1290/files/AdeebEDP80ml.png?v=1764320890"
+    ],
+    "description": "Ethereal smoky-woody eau de parfum uniting warm tobacco, cinnamon, and vanilla over aromatic thyme, cloves, and smoky agarwood (oud), grounded in patchouli, cedar, sandalwood, and black amber.",
+    "keyIngredients": [
+      "Tobacco & Cinnamon",
+      "Spices & Thyme",
+      "Patchouli & Musk",
+      "Cedar"
+    ],
+    "howToUse": "Mist 2–3 sprays onto warm pulse points at wrists, collarbone, and inner elbows; concentrated UAE Eau de Parfum delivers all-day sillage.",
+    "variants": [
+      {
+        "label": "80 ml EDP",
+        "price": 2449,
+        "mrp": 3000
+      }
+    ]
+  },
+  {
+    "id": "bf-1795",
+    "slug": "velvet-musk-edp",
+    "category": "fragrance",
+    "subCategory": "Eau de Parfum",
+    "brand": "Lattafa",
+    "name": "Velvet Musk EDP",
+    "subtitle": "100 ml · White Musk, Iris, Cedarwood",
+    "price": 2299,
+    "mrp": 3000,
+    "tag": "New",
+    "rating": 4.7,
+    "reviewCount": 86,
+    "inStock": true,
+    "visualForm": "perfume",
+    "surfaceTone": "#F2EFEF",
+    "accentTone": "#2D2322",
+    "imageUrl": "https://cdn.shopify.com/s/files/1/0494/5353/1290/files/VelvetMuskEDP100ml.png?v=1764320587",
+    "galleryImages": [
+      "https://cdn.shopify.com/s/files/1/0494/5353/1290/files/VelvetMuskEDP100ml.png?v=1764320587"
+    ],
+    "description": "Smooth woody-musk eau de parfum opening with airy white musk and aromatic black tea over powdery iris and creamy vanilla, settling into cedarwood, coumarin, and warm amber.",
+    "keyIngredients": [
+      "White Musk & Black Tea",
+      "Iris & Vanilla",
+      "Cedarwood & Coumarin",
+      "Amber"
+    ],
+    "howToUse": "Mist 2–3 sprays onto warm pulse points at wrists, collarbone, and inner elbows; concentrated UAE Eau de Parfum delivers all-day sillage.",
+    "variants": [
+      {
+        "label": "100 ml EDP",
+        "price": 2299,
+        "mrp": 3000
+      }
+    ]
+  },
+  {
+    "id": "bf-1796",
+    "slug": "qaaed-edp",
+    "category": "fragrance",
+    "subCategory": "Eau de Parfum",
+    "brand": "Lattafa",
+    "name": "Qaa'ed EDP",
+    "subtitle": "100 ml · Cinnamon, Saffron, Agarwood (Oud)",
+    "price": 2349,
+    "mrp": 3000,
+    "tag": "New",
+    "rating": 4.7,
+    "reviewCount": 86,
+    "inStock": true,
+    "visualForm": "perfume",
+    "surfaceTone": "#F2EFEF",
+    "accentTone": "#2D2322",
+    "imageUrl": "https://cdn.shopify.com/s/files/1/0494/5353/1290/files/Qaa_edEDP100ml.png?v=1764235819",
+    "galleryImages": [
+      "https://cdn.shopify.com/s/files/1/0494/5353/1290/files/Qaa_edEDP100ml.png?v=1764235819"
+    ],
+    "description": "Rich spiced-oud signature eau de parfum layering cinnamon, cardamom, and bergamot over golden saffron, sandalwood, cedar, and carnation, drying down into deep agarwood (oud), leather, vanilla, and amber.",
+    "keyIngredients": [
+      "Cinnamon & Cardamom",
+      "Saffron & Sandalwood",
+      "Agarwood (Oud) & Vanilla",
+      "Leather"
+    ],
+    "howToUse": "Mist 2–3 sprays onto warm pulse points at wrists, collarbone, and inner elbows; concentrated UAE Eau de Parfum delivers all-day sillage.",
+    "variants": [
+      {
+        "label": "100 ml EDP",
+        "price": 2349,
+        "mrp": 3000
+      }
+    ]
+  },
+  {
+    "id": "bf-1797",
+    "slug": "asad-bourbon-edp",
+    "category": "fragrance",
+    "subCategory": "Eau de Parfum",
+    "brand": "Lattafa",
+    "name": "Asad Bourbon EDP",
+    "subtitle": "100 ml · Lavender, Cacao, Bourbon Vanilla",
+    "price": 2999,
+    "mrp": 4200,
+    "tag": "New",
+    "rating": 4.7,
+    "reviewCount": 86,
+    "inStock": true,
+    "visualForm": "perfume",
+    "surfaceTone": "#F2EFEF",
+    "accentTone": "#2D2322",
+    "imageUrl": "https://cdn.shopify.com/s/files/1/0494/5353/1290/files/AsadBourbonEDP100ml.png?v=1777442247",
+    "galleryImages": [
+      "https://cdn.shopify.com/s/files/1/0494/5353/1290/files/AsadBourbonEDP100ml.png?v=1777442247"
+    ],
+    "description": "Refined spicy-gourmand unisex eau de parfum balancing lavender, Mirabelle plum, and pink pepper over rich cacao, nutmeg, and davana, anchored in warm bourbon vanilla, amber, and vetiver.",
+    "keyIngredients": [
+      "Lavender & Mirabelle",
+      "Cacao & Nutmeg",
+      "Bourbon Vanilla & Amber",
+      "Vetiver"
+    ],
+    "howToUse": "Mist 2–3 sprays onto warm pulse points at wrists, collarbone, and inner elbows; concentrated UAE Eau de Parfum delivers all-day sillage.",
+    "variants": [
+      {
+        "label": "100 ml EDP",
+        "price": 2999,
+        "mrp": 4200
+      }
+    ]
+  },
+  {
+    "id": "bf-1798",
+    "slug": "afeef-edp",
+    "category": "fragrance",
+    "subCategory": "Eau de Parfum",
+    "brand": "Lattafa",
+    "name": "Afeef EDP",
+    "subtitle": "100 ml · Peach, Tuberose, Praline",
+    "price": 3299,
+    "mrp": 5000,
+    "tag": "New",
+    "rating": 4.7,
+    "reviewCount": 86,
+    "inStock": true,
+    "visualForm": "perfume",
+    "surfaceTone": "#FCF7EC",
+    "accentTone": "#9C7125",
+    "imageUrl": "https://cdn.shopify.com/s/files/1/0494/5353/1290/files/AfeefEDP100ml.png?v=1764324369",
+    "galleryImages": [
+      "https://cdn.shopify.com/s/files/1/0494/5353/1290/files/AfeefEDP100ml.png?v=1764324369"
+    ],
+    "description": "Luminous floral-praline eau de parfum blending juicy peach, bergamot, and pink pepper into lush tuberose, orange blossom, and jasmine over creamy sandalwood, amber, sweet praline, and patchouli.",
+    "keyIngredients": [
+      "Peach & Pink Pepper",
+      "Tuberose & Orange Blossom",
+      "Praline & Sandalwood",
+      "Amber"
+    ],
+    "howToUse": "Mist 2–3 sprays onto warm pulse points at wrists, collarbone, and inner elbows; concentrated UAE Eau de Parfum delivers all-day sillage.",
+    "variants": [
+      {
+        "label": "100 ml EDP",
+        "price": 3299,
+        "mrp": 5000
+      }
+    ]
+  },
+  {
+    "id": "bf-1799",
+    "slug": "badee-al-oud-honor-glory-edp",
+    "category": "fragrance",
+    "subCategory": "Eau de Parfum",
+    "brand": "Lattafa",
+    "name": "Bade'e Al Oud Honor & Glory EDP",
+    "subtitle": "100 ml · Pineapple, Cinnamon, Vanilla",
+    "price": 2999,
+    "mrp": 4000,
+    "tag": "Bestseller",
+    "rating": 4.9,
+    "reviewCount": 245,
+    "inStock": true,
+    "visualForm": "perfume",
+    "surfaceTone": "#F2EFEF",
+    "accentTone": "#2D2322",
+    "imageUrl": "https://cdn.shopify.com/s/files/1/0494/5353/1290/files/BadeeAlOudHonor_GloryEDP100ml.jpg?v=1764320266",
+    "galleryImages": [
+      "https://cdn.shopify.com/s/files/1/0494/5353/1290/files/BadeeAlOudHonor_GloryEDP100ml.jpg?v=1764320266"
+    ],
+    "description": "Gourmand spiced-amber eau de parfum opening with caramelized pineapple crème brûlée over warm cinnamon, turmeric, black pepper, and benzoin, settling into smooth vanilla, sandalwood, cashmeran, and moss.",
+    "keyIngredients": [
+      "Pineapple & Creme Brulee",
+      "Cinnamon & Turmeric",
+      "Vanilla & Sandalwood",
+      "Cashmeran"
+    ],
+    "howToUse": "Mist 2–3 sprays onto warm pulse points at wrists, collarbone, and inner elbows; concentrated UAE Eau de Parfum delivers all-day sillage.",
+    "variants": [
+      {
+        "label": "100 ml EDP",
+        "price": 2999,
+        "mrp": 4000
+      }
+    ]
+  },
+  {
+    "id": "bf-1800",
+    "slug": "pride-nebras-edp",
+    "category": "fragrance",
+    "subCategory": "Eau de Parfum",
+    "brand": "Lattafa",
+    "name": "Pride Nebras EDP",
+    "subtitle": "100 ml · Red Berries, Vanilla, Sugar",
+    "price": 3999,
+    "mrp": 6000,
+    "tag": "Bestseller",
+    "rating": 4.9,
+    "reviewCount": 245,
+    "inStock": true,
+    "visualForm": "perfume",
+    "surfaceTone": "#FCF7EC",
+    "accentTone": "#9C7125",
+    "imageUrl": "https://cdn.shopify.com/s/files/1/0494/5353/1290/files/NebrasEDP100ml.png?v=1773316222",
+    "galleryImages": [
+      "https://cdn.shopify.com/s/files/1/0494/5353/1290/files/NebrasEDP100ml.png?v=1773316222"
+    ],
+    "description": "Decadent vanilla-berry gourmand eau de parfum bursting with red berries and mandarin orange over creamy vanilla, rich cacao, and soft rose petals on warm sugar, tonka bean, amber, and musk.",
+    "keyIngredients": [
+      "Red Berries & Mandarin Orange",
+      "Vanilla & Cacao",
+      "Sugar & Tonka Bean",
+      "Amber"
+    ],
+    "howToUse": "Mist 2–3 sprays onto warm pulse points at wrists, collarbone, and inner elbows; concentrated UAE Eau de Parfum delivers all-day sillage.",
+    "variants": [
+      {
+        "label": "100 ml EDP",
+        "price": 3999,
+        "mrp": 6000
+      }
+    ]
+  },
+  {
+    "id": "bf-1801",
+    "slug": "mayar-natural-intense-edp",
+    "category": "fragrance",
+    "subCategory": "Eau de Parfum",
+    "brand": "Lattafa",
+    "name": "Mayar Natural Intense EDP",
+    "subtitle": "100 ml · Green Tangerine, Water Lily, Musk",
+    "price": 2649,
+    "mrp": 3500,
+    "tag": "New",
+    "rating": 4.7,
+    "reviewCount": 86,
+    "inStock": true,
+    "visualForm": "perfume",
+    "surfaceTone": "#EFF6F8",
+    "accentTone": "#27647D",
+    "imageUrl": "https://cdn.shopify.com/s/files/1/0494/5353/1290/files/MayarNaturalIntenseEDP100ml.png?v=1764326824",
+    "galleryImages": [
+      "https://cdn.shopify.com/s/files/1/0494/5353/1290/files/MayarNaturalIntenseEDP100ml.png?v=1764326824"
+    ],
+    "description": "Fresh aquatic-floral eau de parfum blending green tangerine, fig, melon, and coconut water above crisp water lily, lotus, and jasmine over airy musk, ambroxan, sandalwood, and soft vanilla.",
+    "keyIngredients": [
+      "Green Tangerine & Fig",
+      "Water Lily & Lotus",
+      "Musk & Ambroxan",
+      "Sandalwood"
+    ],
+    "howToUse": "Mist 2–3 sprays onto warm pulse points at wrists, collarbone, and inner elbows; concentrated UAE Eau de Parfum delivers all-day sillage.",
+    "variants": [
+      {
+        "label": "100 ml EDP",
+        "price": 2649,
+        "mrp": 3500
+      }
+    ]
+  },
+  {
+    "id": "bf-1802",
+    "slug": "hayaati-al-maleky-edp",
+    "category": "fragrance",
+    "subCategory": "Eau de Parfum",
+    "brand": "Lattafa",
+    "name": "Hayaati Al Maleky EDP",
+    "subtitle": "100 ml · Pink Pepper, Cedar, Musk",
+    "price": 1999,
+    "mrp": 2500,
+    "tag": "New",
+    "rating": 4.7,
+    "reviewCount": 86,
+    "inStock": true,
+    "visualForm": "perfume",
+    "surfaceTone": "#FCF7EC",
+    "accentTone": "#9C7125",
+    "imageUrl": "https://cdn.shopify.com/s/files/1/0494/5353/1290/files/HayaatiAlMalikyEDP100ml.png?v=1764326279",
+    "galleryImages": [
+      "https://cdn.shopify.com/s/files/1/0494/5353/1290/files/HayaatiAlMalikyEDP100ml.png?v=1764326279"
+    ],
+    "description": "Charismatic aromatic-amber eau de parfum energizing nutmeg, pink pepper, ginger, and bergamot over sacred incense, cedarwood, and labdanum on warm amber, woods, and crisp ambergris.",
+    "keyIngredients": [
+      "Pink Pepper & Nutmeg",
+      "Cedar & Woody Notes",
+      "Musk & Amber",
+      "Ambergris"
+    ],
+    "howToUse": "Mist 2–3 sprays onto warm pulse points at wrists, collarbone, and inner elbows; concentrated UAE Eau de Parfum delivers all-day sillage.",
+    "variants": [
+      {
+        "label": "100 ml EDP",
+        "price": 1999,
+        "mrp": 2500
+      }
+    ]
+  },
+  {
+    "id": "bf-1803",
+    "slug": "teriaq-edp",
+    "category": "fragrance",
+    "subCategory": "Eau de Parfum",
+    "brand": "Lattafa",
+    "name": "Teriaq EDP",
+    "subtitle": "100 ml · Pink Pepper, White Flowers, Vanilla",
+    "price": 3649,
+    "mrp": 5000,
+    "tag": "Bestseller",
+    "rating": 4.9,
+    "reviewCount": 245,
+    "inStock": true,
+    "visualForm": "perfume",
+    "surfaceTone": "#FCF7EC",
+    "accentTone": "#9C7125",
+    "imageUrl": "https://cdn.shopify.com/s/files/1/0494/5353/1290/files/TeriaqEDP100ml.png?v=1764324651",
+    "galleryImages": [
+      "https://cdn.shopify.com/s/files/1/0494/5353/1290/files/TeriaqEDP100ml.png?v=1764324651"
+    ],
+    "description": "Captivating gourmand-leather eau de parfum blending caramel bitter almond, apricot, and pink pepper above lush honey, rose, rhubarb, and white flowers, settling into creamy vanilla, vetiver, labdanum, and supple leather.",
+    "keyIngredients": [
+      "Pink Pepper & Caramel Bitter Almond",
+      "White Flowers & Rose",
+      "Vanilla & Musk",
+      "Vetiver"
+    ],
+    "howToUse": "Mist 2–3 sprays onto warm pulse points at wrists, collarbone, and inner elbows; concentrated UAE Eau de Parfum delivers all-day sillage.",
+    "variants": [
+      {
+        "label": "100 ml EDP",
+        "price": 3649,
+        "mrp": 5000
+      }
+    ]
+  },
+  {
+    "id": "bf-1804",
+    "slug": "asad-zanzibar-edp",
+    "category": "fragrance",
+    "subCategory": "Eau de Parfum",
+    "brand": "Lattafa",
+    "name": "Asad Zanzibar EDP",
+    "subtitle": "100 ml · Lavender, Coconut Water, Vanilla",
+    "price": 2799,
+    "mrp": 3500,
+    "tag": "New",
+    "rating": 4.7,
+    "reviewCount": 86,
+    "inStock": true,
+    "visualForm": "perfume",
+    "surfaceTone": "#F2EFEF",
+    "accentTone": "#2D2322",
+    "imageUrl": "https://cdn.shopify.com/s/files/1/0494/5353/1290/files/AsadZanzibarEDP100ml.png?v=1764324104",
+    "galleryImages": [
+      "https://cdn.shopify.com/s/files/1/0494/5353/1290/files/AsadZanzibarEDP100ml.png?v=1764324104"
+    ],
+    "description": "Breezy coastal woody-vanilla eau de parfum pairing crisp lavender and black pepper with salted coconut water and powdery iris above warm vanilla and smoky incense.",
+    "keyIngredients": [
+      "Lavender & Black Pepper",
+      "Coconut Water & Iris",
+      "Vanilla & Incense"
+    ],
+    "howToUse": "Mist 2–3 sprays onto warm pulse points at wrists, collarbone, and inner elbows; concentrated UAE Eau de Parfum delivers all-day sillage.",
+    "variants": [
+      {
+        "label": "100 ml EDP",
+        "price": 2799,
+        "mrp": 3500
+      }
+    ]
+  },
+  {
+    "id": "bf-1805",
+    "slug": "raed-oud-edp",
+    "category": "fragrance",
+    "subCategory": "Eau de Parfum",
+    "brand": "Lattafa",
+    "name": "Ra'ed Oud EDP",
+    "subtitle": "100 ml · Saffron, Cypriol Oil or Nagarmotha, Leather",
+    "price": 2649,
+    "mrp": 3500,
+    "tag": "New",
+    "rating": 4.7,
+    "reviewCount": 86,
+    "inStock": true,
+    "visualForm": "perfume",
+    "surfaceTone": "#F2EFEF",
+    "accentTone": "#2D2322",
+    "imageUrl": "https://cdn.shopify.com/s/files/1/0494/5353/1290/files/RA_EDOudEDP100ml.png?v=1764323422",
+    "galleryImages": [
+      "https://cdn.shopify.com/s/files/1/0494/5353/1290/files/RA_EDOudEDP100ml.png?v=1764323422"
+    ],
+    "description": "Regal leather-oud eau de parfum opening with golden saffron, bergamot, and lavender over smoky incense, rose, and cypriol (nagarmotha), anchored in supple leather, agarwood (oud), sandalwood, and amber.",
+    "keyIngredients": [
+      "Saffron & Lavender",
+      "Cypriol Oil or Nagarmotha & Incense",
+      "Leather & Oud",
+      "Sandalwood"
+    ],
+    "howToUse": "Mist 2–3 sprays onto warm pulse points at wrists, collarbone, and inner elbows; concentrated UAE Eau de Parfum delivers all-day sillage.",
+    "variants": [
+      {
+        "label": "100 ml EDP",
+        "price": 2649,
+        "mrp": 3500
+      }
+    ]
+  },
+  {
+    "id": "bf-1806",
+    "slug": "sehr-edp",
+    "category": "fragrance",
+    "subCategory": "Eau de Parfum",
+    "brand": "Lattafa",
+    "name": "Sehr EDP",
+    "subtitle": "100 ml · Bitter Almond, Akigalawood, Vanilla Absolute",
+    "price": 3999,
+    "mrp": 6000,
+    "tag": "Luxury",
+    "rating": 4.7,
+    "reviewCount": 86,
+    "inStock": true,
+    "visualForm": "perfume",
+    "surfaceTone": "#FCF7EC",
+    "accentTone": "#9C7125",
+    "imageUrl": "https://cdn.shopify.com/s/files/1/0494/5353/1290/files/SehrEDP100ml.png?v=1764236034",
+    "galleryImages": [
+      "https://cdn.shopify.com/s/files/1/0494/5353/1290/files/SehrEDP100ml.png?v=1764236034"
+    ],
+    "description": "Sensual almond-floral amber eau de parfum pairing bitter almond and warm cinnamon above sculpted akigalawood, pomarose, and jasmine on a plush base of vanilla absolute, tonka bean, and amber.",
+    "keyIngredients": [
+      "Bitter Almond & Cinnamon",
+      "Akigalawood & Pomarose",
+      "Vanilla Absolute & Tonka Bean",
+      "Amber"
+    ],
+    "howToUse": "Mist 2–3 sprays onto warm pulse points at wrists, collarbone, and inner elbows; concentrated UAE Eau de Parfum delivers all-day sillage.",
+    "variants": [
+      {
+        "label": "100 ml EDP",
+        "price": 3999,
+        "mrp": 6000
+      }
+    ]
+  }
+];
+
+export const FRENCH_AVENUE_PRODUCTS: Product[] = [
+  {
+    "id": "bf-1807",
+    "slug": "liquid-brun-edp",
+    "category": "fragrance",
+    "subCategory": "Eau de Parfum",
+    "brand": "French Avenue",
+    "name": "Liquid Brun EDP",
+    "subtitle": "100 ml · Cinnamon, Bourbon Vanilla & Praline",
+    "price": 3349,
+    "mrp": 4399,
+    "tag": "Bestseller",
+    "rating": 4.9,
+    "reviewCount": 192,
+    "inStock": true,
+    "visualForm": "perfume",
+    "surfaceTone": "#FBF4EB",
+    "accentTone": "#8F5122",
+    "imageUrl": "https://cdn.shopify.com/s/files/1/0494/5353/1290/files/LiquidBrunEDP100ml.png?v=1771929109",
+    "galleryImages": [
+      "https://cdn.shopify.com/s/files/1/0494/5353/1290/files/LiquidBrunEDP100ml.png?v=1771929109"
+    ],
+    "description": "Warm spiced woody-gourmand eau de parfum opening with Ceylon cinnamon, bergamot, cardamom, and orange blossom over velvety Bourbon vanilla and elemi, grounded in rich praline, ambroxan, guaiac wood, and musk.",
+    "keyIngredients": [
+      "Cinnamon & Cardamom",
+      "Orange Blossom",
+      "Bourbon Vanilla & Elemi",
+      "Praline, Guaiac Wood & Ambroxan"
+    ],
+    "howToUse": "Mist 2–3 sprays onto collarbone, wrists, and inner elbows for lasting daytime-to-evening elegance.",
+    "variants": [
+      {
+        "label": "100 ml EDP",
+        "price": 3349,
+        "mrp": 4399
+      }
+    ]
+  },
+  {
+    "id": "bf-1808",
+    "slug": "aromatix-frostbite-extrait-de-parfum",
+    "category": "fragrance",
+    "subCategory": "Eau de Parfum",
+    "brand": "French Avenue",
+    "name": "Aromatix Frostbite Extrait de Parfum",
+    "subtitle": "100 ml · Blueberry, Mango, Cardamom & Sandalwood",
+    "price": 5149,
+    "mrp": 6899,
+    "tag": "Luxury",
+    "rating": 4.9,
+    "reviewCount": 94,
+    "inStock": true,
+    "visualForm": "perfume",
+    "surfaceTone": "#EFF6FA",
+    "accentTone": "#2B6285",
+    "imageUrl": "https://cdn.shopify.com/s/files/1/0494/5353/1290/files/FrostbiteAromatixExtraitdeParfum100ml.png?v=1772005646",
+    "galleryImages": [
+      "https://cdn.shopify.com/s/files/1/0494/5353/1290/files/FrostbiteAromatixExtraitdeParfum100ml.png?v=1772005646"
+    ],
+    "description": "High-concentration woody-aromatic extrait de parfum bursting with crisp blueberry, ripe mango, green apple, bergamot, and cardamom above lavender, violet, geranium, vetiver, and pink pepper on sandalwood, ambergris, vanilla, and oakmoss.",
+    "keyIngredients": [
+      "Blueberry, Mango & Apple",
+      "Bergamot & Cardamom",
+      "Lavender, Vetiver & Pink Pepper",
+      "Sandalwood, Ambergris & Oakmoss"
+    ],
+    "howToUse": "Apply 1–2 sprays to warm pulse points at wrists and neck; high-oil Extrait de Parfum delivers intense projection and all-day sillage.",
+    "variants": [
+      {
+        "label": "100 ml Extrait",
+        "price": 5149,
+        "mrp": 6899
+      }
+    ]
+  },
+  {
+    "id": "bf-1809",
+    "slug": "aether-extrait-de-parfum",
+    "category": "fragrance",
+    "subCategory": "Eau de Parfum",
+    "brand": "French Avenue",
+    "name": "Aether Extrait de Parfum",
+    "subtitle": "100 ml · Crisp Green Apple, Cedar & Oakmoss",
+    "price": 3399,
+    "mrp": 4799,
+    "tag": "Bestseller",
+    "rating": 4.9,
+    "reviewCount": 192,
+    "inStock": true,
+    "visualForm": "perfume",
+    "surfaceTone": "#F1F8F3",
+    "accentTone": "#3B7053",
+    "imageUrl": "https://cdn.shopify.com/s/files/1/0494/5353/1290/files/AetherExtraitdeParfum100ml.png?v=1771934326",
+    "galleryImages": [
+      "https://cdn.shopify.com/s/files/1/0494/5353/1290/files/AetherExtraitdeParfum100ml.png?v=1771934326"
+    ],
+    "description": "Luminous aromatic-fruity extrait de parfum opening with sparkling green apple, mandarin, orange, and bergamot over clean petitgrain, cashmere wood, cedar, and violet leaf atop mossy oakmoss, amber wood, and soft musk.",
+    "keyIngredients": [
+      "Green Apple & Bergamot",
+      "Mandarin & Petitgrain",
+      "Cedar & Cashmere Wood",
+      "Oakmoss, Amber Wood & Musk"
+    ],
+    "howToUse": "Apply 1–2 sprays to warm pulse points at wrists and neck; high-oil Extrait de Parfum delivers intense projection and all-day sillage.",
+    "variants": [
+      {
+        "label": "100 ml Extrait",
+        "price": 3399,
+        "mrp": 4799
+      }
+    ]
+  },
+  {
+    "id": "bf-1810",
+    "slug": "vulcan-feu-extrait-de-parfum",
+    "category": "fragrance",
+    "subCategory": "Eau de Parfum",
+    "brand": "French Avenue",
+    "name": "Vulcan Feu Extrait de Parfum",
+    "subtitle": "100 ml · Tropical Mango, Ginger & Oud",
+    "price": 3349,
+    "mrp": 4699,
+    "tag": "Bestseller",
+    "rating": 4.9,
+    "reviewCount": 192,
+    "inStock": true,
+    "visualForm": "perfume",
+    "surfaceTone": "#FCF3EE",
+    "accentTone": "#B54724",
+    "imageUrl": "https://cdn.shopify.com/s/files/1/0494/5353/1290/files/VulcanFewExtraitdeParfum100ml.png?v=1771930162",
+    "galleryImages": [
+      "https://cdn.shopify.com/s/files/1/0494/5353/1290/files/VulcanFewExtraitdeParfum100ml.png?v=1771930162"
+    ],
+    "description": "Vibrant tropical-amber extrait de parfum uniting juicy mango, zesty ginger, lemon, and red berries above luminous jasmine, coumarin, and cedarwood, anchored in warm agarwood (oud), amber, cypriol, and soft musk.",
+    "keyIngredients": [
+      "Mango & Red Fruits",
+      "Ginger & Zesty Lemon",
+      "Jasmine & Cedarwood",
+      "Oud, Amber & Cypriol"
+    ],
+    "howToUse": "Apply 1–2 sprays to warm pulse points at wrists and neck; high-oil Extrait de Parfum delivers intense projection and all-day sillage.",
+    "variants": [
+      {
+        "label": "100 ml Extrait",
+        "price": 3349,
+        "mrp": 4699
+      }
+    ]
+  },
+  {
+    "id": "bf-1811",
+    "slug": "aromatix-x-xandal-extrait-de-parfum",
+    "category": "fragrance",
+    "subCategory": "Eau de Parfum",
+    "brand": "French Avenue",
+    "name": "Aromatix X Xandal Extrait de Parfum",
+    "subtitle": "100 ml · Trio of Vanilla, Boozy Rum & Chocolate Truffle",
+    "price": 5149,
+    "mrp": 6899,
+    "tag": "Luxury",
+    "rating": 4.9,
+    "reviewCount": 94,
+    "inStock": true,
+    "visualForm": "perfume",
+    "surfaceTone": "#F8F2EE",
+    "accentTone": "#5E3224",
+    "imageUrl": "https://cdn.shopify.com/s/files/1/0494/5353/1290/files/X-XandalExtraitdeParfum100ml.png?v=1772003707",
+    "galleryImages": [
+      "https://cdn.shopify.com/s/files/1/0494/5353/1290/files/X-XandalExtraitdeParfum100ml.png?v=1772003707"
+    ],
+    "description": "Decadent unisex gourmand extrait de parfum layering Madagascar vanilla, Bourbon vanilla, and vanilla caviar over warm spiced rum, dark chocolate truffle, jasmine, and patchouli, settling into vanilla absolute, caramel, tonka bean, and oud.",
+    "keyIngredients": [
+      "Madagascar & Bourbon Vanilla",
+      "Dark Chocolate Truffle",
+      "Spiced Rum & Patchouli",
+      "Caramel, Tonka Bean & Oud"
+    ],
+    "howToUse": "Apply 1–2 sprays to warm pulse points at wrists and neck; high-oil Extrait de Parfum delivers intense projection and all-day sillage.",
+    "variants": [
+      {
+        "label": "100 ml Extrait",
+        "price": 5149,
+        "mrp": 6899
+      }
+    ]
+  },
+  {
+    "id": "bf-1812",
+    "slug": "moonstone-noire-edp",
+    "category": "fragrance",
+    "subCategory": "Eau de Parfum",
+    "brand": "French Avenue",
+    "name": "Moonstone Noire EDP",
+    "subtitle": "100 ml · Smoke, Saffiano Leather & White Oud",
+    "price": 3199,
+    "mrp": 3999,
+    "tag": "New",
+    "rating": 4.7,
+    "reviewCount": 94,
+    "inStock": true,
+    "visualForm": "perfume",
+    "surfaceTone": "#F2F2F5",
+    "accentTone": "#2D2F3B",
+    "imageUrl": "https://cdn.shopify.com/s/files/1/0494/5353/1290/files/MoonstoneNoireEDP100ml.png?v=1772003408",
+    "galleryImages": [
+      "https://cdn.shopify.com/s/files/1/0494/5353/1290/files/MoonstoneNoireEDP100ml.png?v=1772003408"
+    ],
+    "description": "Enigmatic smoky leather eau de parfum opening with wisps of dark incense smoke over crisp vetiver and cedarwood, resting on plush Saffiano leather, creamy vanilla, amber wood, and smooth white oud.",
+    "keyIngredients": [
+      "Smoky Incense Accord",
+      "Vetiver & Cedarwood",
+      "Saffiano Leather",
+      "Vanilla, Amber Wood & White Oud"
+    ],
+    "howToUse": "Mist 2–3 sprays onto collarbone, wrists, and inner elbows for lasting daytime-to-evening elegance.",
+    "variants": [
+      {
+        "label": "100 ml EDP",
+        "price": 3199,
+        "mrp": 3999
+      }
+    ]
+  },
+  {
+    "id": "bf-1813",
+    "slug": "amber-dor-edp",
+    "category": "fragrance",
+    "subCategory": "Eau de Parfum",
+    "brand": "French Avenue",
+    "name": "Amber d'or EDP",
+    "subtitle": "100 ml · Sparkling Bergamot, Melon & Warm Vanilla",
+    "price": 2649,
+    "mrp": 3649,
+    "tag": "New",
+    "rating": 4.7,
+    "reviewCount": 94,
+    "inStock": true,
+    "visualForm": "perfume",
+    "surfaceTone": "#FCF7EC",
+    "accentTone": "#A6772E",
+    "imageUrl": "https://cdn.shopify.com/s/files/1/0494/5353/1290/files/AmberD_OrEDP100ml.png?v=1771932265",
+    "galleryImages": [
+      "https://cdn.shopify.com/s/files/1/0494/5353/1290/files/AmberD_OrEDP100ml.png?v=1771932265"
+    ],
+    "description": "Effortless fruity-amber eau de parfum brightening crisp bergamot over juicy melon and tropical pineapple before drying down into silky woods, warm vanilla, and clean skin musk.",
+    "keyIngredients": [
+      "Sparkling Bergamot",
+      "Juicy Melon & Pineapple",
+      "Warm Vanilla",
+      "Creamy Woods & Musk"
+    ],
+    "howToUse": "Mist 2–3 sprays onto collarbone, wrists, and inner elbows for lasting daytime-to-evening elegance.",
+    "variants": [
+      {
+        "label": "100 ml EDP",
+        "price": 2649,
+        "mrp": 3649
+      }
+    ]
+  },
+  {
+    "id": "bf-1814",
+    "slug": "royal-blend-nero-extrait-de-parfum",
+    "category": "fragrance",
+    "subCategory": "Eau de Parfum",
+    "brand": "French Avenue",
+    "name": "Royal Blend Nero Extrait de Parfum",
+    "subtitle": "100 ml · Crisp Apple, Warm Spices & Oud",
+    "price": 2999,
+    "mrp": 4299,
+    "tag": "Bestseller",
+    "rating": 4.9,
+    "reviewCount": 192,
+    "inStock": true,
+    "visualForm": "perfume",
+    "surfaceTone": "#F6F1EF",
+    "accentTone": "#6E352A",
+    "imageUrl": "https://cdn.shopify.com/s/files/1/0494/5353/1290/files/RoyalBlendNeroExtraitdeparfum100ml.png?v=1771927934",
+    "galleryImages": [
+      "https://cdn.shopify.com/s/files/1/0494/5353/1290/files/RoyalBlendNeroExtraitdeparfum100ml.png?v=1771927934"
+    ],
+    "description": "Sumptuous spiced-gourmand extrait de parfum combining juicy apple, mandarin, and vanilla above velvety rose, ylang-ylang, and warm spices, leaving an opulent trail of agarwood (oud), creamy sandalwood, patchouli, and white musk.",
+    "keyIngredients": [
+      "Apple, Mandarin & Vanilla",
+      "Rose & Ylang-Ylang",
+      "Warm Spices",
+      "Sandalwood, Patchouli & Oud"
+    ],
+    "howToUse": "Apply 1–2 sprays to warm pulse points at wrists and neck; high-oil Extrait de Parfum delivers intense projection and all-day sillage.",
+    "variants": [
+      {
+        "label": "100 ml Extrait",
+        "price": 2999,
+        "mrp": 4299
+      }
+    ]
+  },
+  {
+    "id": "bf-1815",
+    "slug": "pinnace-oryn-edp",
+    "category": "fragrance",
+    "subCategory": "Eau de Parfum",
+    "brand": "French Avenue",
+    "name": "Pinnace Oryn EDP",
+    "subtitle": "100 ml · Sunlit Mandarin, Fresh Ginger & Ambergris",
+    "price": 3399,
+    "mrp": 4899,
+    "tag": "New",
+    "rating": 4.7,
+    "reviewCount": 94,
+    "inStock": true,
+    "visualForm": "perfume",
+    "surfaceTone": "#FDF5EC",
+    "accentTone": "#C4631B",
+    "imageUrl": "https://cdn.shopify.com/s/files/1/0494/5353/1290/files/PinnaceORYNEDP100ml.png?v=1771925518",
+    "galleryImages": [
+      "https://cdn.shopify.com/s/files/1/0494/5353/1290/files/PinnaceORYNEDP100ml.png?v=1771925518"
+    ],
+    "description": "Sun-drenched citrus-marine eau de parfum bursting with realistic bergamot, sweet orange, and sparkling mandarin accented by zesty fresh ginger over a clean, airy dry-down of crisp amber and ambergris.",
+    "keyIngredients": [
+      "Bergamot & Sweet Orange",
+      "Sparkling Mandarin",
+      "Zesty Fresh Ginger",
+      "Amber & Crisp Ambergris"
+    ],
+    "howToUse": "Mist 2–3 sprays onto collarbone, wrists, and inner elbows for lasting daytime-to-evening elegance.",
+    "variants": [
+      {
+        "label": "100 ml EDP",
+        "price": 3399,
+        "mrp": 4899
+      }
+    ]
+  }
+];
+
+export const PRODUCTS: Product[] = [...CORE_PRODUCTS, ...ALAN_TRUMAN_PRODUCTS, ...LOREAL_PRO_PRODUCTS, ...WELLA_PRO_PRODUCTS, ...MOM_BABY_IMPORT_PRODUCTS, ...TIGI_BED_HEAD_PRODUCTS, ...CERAVE_IMPORT_PRODUCTS, ...SALLY_HANSEN_PRODUCTS, ...BIOTOP_PRODUCTS, ...JIMMY_CHOO_IMPORT_PRODUCTS, ...SUGAR_COSMETICS_PRODUCTS, ...LATTAFA_PRODUCTS, ...FRENCH_AVENUE_PRODUCTS];
 
 export const STORES: StoreLocation[] = [
   {

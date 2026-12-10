@@ -1002,6 +1002,24 @@ export const BRAND_LOGO_REGISTRY: Record<string, BrandLogoMeta> = {
     logoUrl: "/assets/brand-logos/biotop-professional.svg",
     showcaseImageUrl: "https://media.beautiful.in/media/catalog/product/cache/7c9a3bac3226bb16a4e00479967ed6c2/b/p/bp_700keratin_kale_serum-65ml_2023.jpg",
   },
+  lattafa: {
+    id: "lattafa",
+    primaryColor: "#181412",
+    accentColor: "#C59B38",
+    surfaceColor: "#FAF6EE",
+    monogram: "LA",
+    logoUrl: "/assets/brand-logos/lattafa.svg",
+    showcaseImageUrl: "https://cdn.shopify.com/s/files/1/0494/5353/1290/files/KhamrahEDP100ml.png?v=1764234764",
+  },
+  "french-avenue": {
+    id: "french-avenue",
+    primaryColor: "#16171B",
+    accentColor: "#B8934A",
+    surfaceColor: "#F9F7F2",
+    monogram: "FA",
+    logoUrl: "/assets/brand-logos/french-avenue.svg",
+    showcaseImageUrl: "https://cdn.shopify.com/s/files/1/0494/5353/1290/files/LiquidBrunEDP100ml.png?v=1771929109",
+  },
 };
 
 export function getBrandLogoMeta(brandId: string): BrandLogoMeta {
