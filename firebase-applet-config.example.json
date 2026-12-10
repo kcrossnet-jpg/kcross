@@ -3,10 +3,10 @@
   "appId": "1:383832931978:web:69e5e7f3effeac339e7773",
   "apiKey": "AIzaSyBl8wjbzSME87cpoWQIWbBVlXHIqqIUgCk",
   "authDomain": "protean-glyph-35v9p.firebaseapp.com",
-  "firestoreDatabaseId": "",
+  "firestoreDatabaseId": "kcross-india-store",
   "storageBucket": "protean-glyph-35v9p.firebasestorage.app",
   "messagingSenderId": "383832931978",
-  "measurementId": "",
+  "measurementId": "https://accounts.google.com/o/oauth2/auth",
   "oAuthClientId": "",
-  "recaptchaSiteKey": ""
+  "recaptchaSiteKey": "AQ.Ab8RN6LmVeuLiYqG2OD6OHYrLCuInCUBtjcZVDxx8AKBGPprqQ"
 }
