@@ -171,7 +171,7 @@ export const BRANDS: BrandInfo[] = [
     origin: 'India',
     tier: 'Everyday Beauty',
     specialty: 'Transfer-proof matte lipsticks, crayons & climate-ready complexion',
-    highlight: 'Matte As Hell Lip Crayon',
+    highlight: 'Matte As Hell Crayon, Smudge Me Not & Rage For Coverage',
   },
   {
     id: 'charlotte-tilbury',
@@ -242,8 +242,8 @@ export const BRANDS: BrandInfo[] = [
     name: 'Jimmy Choo',
     origin: 'London, UK',
     tier: 'Luxury',
-    specialty: 'Contemporary aromatic-woody and amber signature fragrances',
-    highlight: 'Jimmy Choo Man & Urban Hero EDP',
+    specialty: 'Contemporary floral, gourmand, and aromatic-woody luxury fragrances',
+    highlight: 'I Want Choo Forever, Illicit & Jimmy Choo Man',
   },
   {
     id: 'guy-laroche',
@@ -933,6 +933,14 @@ export const BRANDS: BrandInfo[] = [
     specialty: 'Transfer-resistant Airbrush Legs body makeup infused with firming Palmaria extract',
     highlight: 'Airbrush Legs Leg Makeup (Medium Glow & Tan Glow)',
   },
+  {
+    id: 'biotop-professional',
+    name: 'Biotop Professional',
+    origin: 'Israel & USA',
+    tier: 'Salon Pro',
+    specialty: 'Salon-grade purified-water hair repair systems powered by Keratin & Kale, 911 Quinoa, Pro Silver & 04 Shedding series',
+    highlight: '700 Keratin & Kale Mask, 911 Quinoa Serum & 19 Pro Silver',
+  },
 ];
 
 const CORE_PRODUCTS: Product[] = [
@@ -1284,14 +1292,16 @@ const CORE_PRODUCTS: Product[] = [
     subCategory: 'Lips',
     brand: 'Sugar Cosmetics',
     name: 'Matte As Hell Lip Crayon',
-    subtitle: '2.8 gm · Smudge-Proof Silky Matte',
-    price: 699,
+    subtitle: '22 Shades · Smudge-Proof Silky Matte',
+    price: 764,
     mrp: 849,
     tag: 'Bestseller',
     rating: 4.7,
     reviewCount: 684,
     inStock: true,
     visualForm: 'lipstick',
+    imageUrl: "https://media.beautiful.in/media/catalog/product/cache/7c9a3bac3226bb16a4e00479967ed6c2/8/9/8906090490016-1.webp",
+    galleryImages: ["https://media.beautiful.in/media/catalog/product/cache/7c9a3bac3226bb16a4e00479967ed6c2/8/9/8906090490016-1.webp"],
     surfaceTone: '#F6E8EC',
     accentTone: '#A12D4E',
     description:
@@ -1299,9 +1309,28 @@ const CORE_PRODUCTS: Product[] = [
     keyIngredients: ['Jojoba Esters', 'Vitamin E', 'Silky Matte Elastomers'],
     howToUse: 'Outline lips with the tapered tip and fill inward; sharpen with the included dual sharpener.',
     variants: [
-      { label: '01 Scarlett O’Hara (Red)', price: 699, mrp: 849, swatchHex: '#A62135' },
-      { label: '07 Viola (Mauve)', price: 699, mrp: 849, swatchHex: '#8E5163' },
-      { label: '18 Rosalind (Nude Rose)', price: 699, mrp: 849, swatchHex: '#AD6B6A' },
+      {"label":"26 Vianne Rocher (Deep Chocolate Brown)","price":845,"mrp":949,"swatchHex":"#674137"},
+      {"label":"28 Honey Rider (Deep Peach Pink)","price":809,"mrp":899,"swatchHex":"#9E4354"},
+      {"label":"32 Miss Rosa (Dusky Rose)","price":809,"mrp":899,"swatchHex":"#773952"},
+      {"label":"35 Claire Redfield (Pure red)","price":809,"mrp":899,"swatchHex":"#880B2A"},
+      {"label":"36 Veronica Mars (Brown Toned Burnt Orange)","price":845,"mrp":949,"swatchHex":"#682A26"},
+      {"label":"01 Scarlett O'Hara (Red)","price":845,"mrp":949,"swatchHex":"#C1002D"},
+      {"label":"02 Mary Poppins (Fuchsia)","price":764,"mrp":849,"swatchHex":"#B4195F"},
+      {"label":"07 Viola (Mauve Nude)","price":809,"mrp":899,"swatchHex":"#9C444B"},
+      {"label":"08 Jackie Brown (Reddish Brown)","price":834,"mrp":949,"swatchHex":"#A53C3E"},
+      {"label":"10 Cherry Darling (Cherry Red)","price":845,"mrp":949,"swatchHex":"#85141B"},
+      {"label":"11 Elle Woods (Brown Nude)","price":845,"mrp":949,"swatchHex":"#BE4A3F"},
+      {"label":"12 Baby Houseman (Deep Pink)","price":809,"mrp":899,"swatchHex":"#761454"},
+      {"label":"13 Murphy Brown (Chocolate Burgundy)","price":834,"mrp":949,"swatchHex":"#7C464A"},
+      {"label":"15 Stephanie Plum (Plum Mauve)","price":769,"mrp":899,"swatchHex":"#B1829F"},
+      {"label":"17 Brandy Harrington (Rusty Reddish Pink)","price":845,"mrp":949,"swatchHex":"#8C424F"},
+      {"label":"18 Rosalind (Nude Rose)","price":845,"mrp":949,"swatchHex":"#B4717C"},
+      {"label":"19 Emma Woodhouse (Earthy Brown)","price":845,"mrp":949,"swatchHex":"#8F4737"},
+      {"label":"20 Buffy Summers (Mid-tone Warm Nude)","price":845,"mrp":949,"swatchHex":"#7F3A34"},
+      {"label":"22 Donna Pinciotti (Magenta Pink)","price":847,"mrp":949,"swatchHex":"#C63859"},
+      {"label":"23 Jessica Day (Dusty Coral)","price":809,"mrp":899,"swatchHex":"#922129"},
+      {"label":"24 Rachel Berry (Deep Berry)","price":847,"mrp":949,"swatchHex":"#510D1D"},
+      {"label":"25 Lily Aldrin (Mauve Pink)","price":809,"mrp":899,"swatchHex":"#732E3F"},
     ],
   },
   {
@@ -1759,6 +1788,7 @@ const CORE_PRODUCTS: Product[] = [
       'https://media.jimmychoo.com/image/upload/q_auto:best,f_auto,w_1200,h_1200,c_fit/ROWPROD_PRODUCT/images/original/JCMANICE100MLFWMD_0C5795_BOTTLE.jpg',
       'https://media.jimmychoo.com/image/upload/q_auto:best,f_auto,w_1200,h_1200,c_fit/ROWPROD_PRODUCT/images/original/JCMANICE100MLFWMD_0C5795_PACKAGING.jpg',
       'https://media.jimmychoo.com/image/upload/q_auto:best,f_auto,w_1200,h_1200,c_fit/ROWPROD_PRODUCT/images/original/JCMANICE100MLFWMD_0C5795_CAMPAIGN.jpg',
+      'https://cdn.shopify.com/s/files/1/0494/5353/1290/files/JIMMY_CHOO_MAN_ICE_EDT_200ML.png?v=1781584073',
     ],
     surfaceTone: '#F2F4F6',
     accentTone: '#526270',
@@ -1766,7 +1796,10 @@ const CORE_PRODUCTS: Product[] = [
       'Seductive and crisp contemporary fragrance pairing sparkling lime and bergamot top notes with textured cedarwood and an underlying musky base for day-to-night sophistication.',
     keyIngredients: ['Sparkling Lime & Citron', 'Crisp Apple & Cedarwood', 'Vetiver', 'Warm Musk & Ambroxan'],
     howToUse: 'Mist onto collarbone and wrists from 15 cm away.',
-    variants: [{ label: '100 ml EDT', price: 3420, mrp: 5700 }],
+    variants: [
+      { label: '100 ml EDT', price: 3420, mrp: 5700 },
+      { label: '200 ml EDT', price: 8899, mrp: 12499 },
+    ],
   },
   {
     id: 'bf-39',
@@ -46551,7 +46584,5047 @@ export const SALLY_HANSEN_PRODUCTS: Product[] = [
   },
 ];
 
-export const PRODUCTS: Product[] = [...CORE_PRODUCTS, ...ALAN_TRUMAN_PRODUCTS, ...LOREAL_PRO_PRODUCTS, ...WELLA_PRO_PRODUCTS, ...MOM_BABY_IMPORT_PRODUCTS, ...TIGI_BED_HEAD_PRODUCTS, ...CERAVE_IMPORT_PRODUCTS, ...SALLY_HANSEN_PRODUCTS];
+export const BIOTOP_PRODUCTS: Product[] = [
+  {
+    "id": "bf-1674",
+    "slug": "biotop-professional-007-keratin-conditioner-500-ml",
+    "category": "hair",
+    "subCategory": "Shampoo & Bond Care",
+    "brand": "Biotop Professional",
+    "name": "007 Keratin Conditioner (500 ml)",
+    "subtitle": "500 ml · Keratin Protein, Shea Butter & Argan Oil · Salon Repair",
+    "price": 3000,
+    "mrp": 3330,
+    "tag": "Bestseller",
+    "rating": 4.6,
+    "reviewCount": 28,
+    "inStock": true,
+    "visualForm": "shampoo",
+    "surfaceTone": "#FFF7F0",
+    "accentTone": "#C25313",
+    "imageUrl": "https://media.beautiful.in/media/catalog/product/cache/7c9a3bac3226bb16a4e00479967ed6c2/p/e/pezctnddom-1145502_1.jpg",
+    "galleryImages": [
+      "https://media.beautiful.in/media/catalog/product/cache/7c9a3bac3226bb16a4e00479967ed6c2/p/e/pezctnddom-1145502_1.jpg"
+    ],
+    "description": "Ultra-nourishing Keratin conditioner powered by Hydrolyzed Keratin, Shea Butter, Quinoa seed extract, Sunflower oil, and Pro-Vitamin B5 to detangle, soften, and reinforce weak, dry, or frizzy hair.",
+    "keyIngredients": [
+      "Hydrolyzed Keratin",
+      "Shea Butter",
+      "Pro-Vitamin B5",
+      "Argan Oil"
+    ],
+    "howToUse": "Dispense 2–3 pumps onto clean damp hair from mid-lengths to ends, massage gently for 1–2 minutes, and rinse thoroughly.",
+    "variants": [
+      {
+        "label": "500 ml",
+        "price": 3000,
+        "mrp": 3330
+      }
+    ]
+  },
+  {
+    "id": "bf-1675",
+    "slug": "biotop-professional-700-keratin-kale-shampoo-500-ml",
+    "category": "hair",
+    "subCategory": "Shampoo & Bond Care",
+    "brand": "Biotop Professional",
+    "name": "700 Keratin & Kale Shampoo (500 ml)",
+    "subtitle": "500 ml · Hydrolyzed Keratin, Kale & Pro-Vitamin B5 · Sulfate-Free",
+    "price": 3024,
+    "mrp": 3600,
+    "tag": "Weekly Deal",
+    "rating": 4.7,
+    "reviewCount": 35,
+    "inStock": true,
+    "visualForm": "shampoo",
+    "surfaceTone": "#FFF7F0",
+    "accentTone": "#C25313",
+    "imageUrl": "https://media.beautiful.in/media/catalog/product/cache/7c9a3bac3226bb16a4e00479967ed6c2/7/2/7290019419334-1.jpg",
+    "galleryImages": [
+      "https://media.beautiful.in/media/catalog/product/cache/7c9a3bac3226bb16a4e00479967ed6c2/7/2/7290019419334-1.jpg",
+      "https://media.beautiful.in/media/catalog/product/cache/7c9a3bac3226bb16a4e00479967ed6c2/7/2/7290019419334-2.jpg",
+      "https://media.beautiful.in/media/catalog/product/cache/7c9a3bac3226bb16a4e00479967ed6c2/7/2/7290019419334-3.jpg",
+      "https://media.beautiful.in/media/catalog/product/cache/7c9a3bac3226bb16a4e00479967ed6c2/7/2/7290019419334-4.jpg"
+    ],
+    "description": "Smoothing, sulfate- and paraben-free salon shampoo enriched with Hydrolyzed Keratin, calming Kale leaf extract, and Pro-Vitamin B5 to gently cleanse impurities while strengthening and softening coarse, frizzy, or color-treated hair.",
+    "keyIngredients": [
+      "Hydrolyzed Keratin",
+      "Kale Leaf Extract",
+      "Pro-Vitamin B5",
+      "Lactic Acid"
+    ],
+    "howToUse": "Dispense 2–3 pumps into hands, lather with water across scalp and lengths for 30 seconds, rinse thoroughly, and repeat.",
+    "variants": [
+      {
+        "label": "500 ml",
+        "price": 3024,
+        "mrp": 3600
+      }
+    ]
+  },
+  {
+    "id": "bf-1676",
+    "slug": "biotop-professional-700-keratin-kale-shampoo-250-ml",
+    "category": "hair",
+    "subCategory": "Shampoo & Bond Care",
+    "brand": "Biotop Professional",
+    "name": "700 Keratin & Kale Shampoo (250 ml)",
+    "subtitle": "250 ml · Hydrolyzed Keratin, Kale & Pro-Vitamin B5 · Sulfate-Free",
+    "price": 2210,
+    "mrp": 2475,
+    "tag": "Salon Pro",
+    "rating": 4.8,
+    "reviewCount": 42,
+    "inStock": true,
+    "visualForm": "shampoo",
+    "surfaceTone": "#FFF7F0",
+    "accentTone": "#C25313",
+    "imageUrl": "https://media.beautiful.in/media/catalog/product/cache/7c9a3bac3226bb16a4e00479967ed6c2/7/2/7290019419327-1.jpg",
+    "galleryImages": [
+      "https://media.beautiful.in/media/catalog/product/cache/7c9a3bac3226bb16a4e00479967ed6c2/7/2/7290019419327-1.jpg",
+      "https://media.beautiful.in/media/catalog/product/cache/7c9a3bac3226bb16a4e00479967ed6c2/7/2/7290019419327-3.jpg",
+      "https://media.beautiful.in/media/catalog/product/cache/7c9a3bac3226bb16a4e00479967ed6c2/7/2/7290019419327-2.jpg",
+      "https://media.beautiful.in/media/catalog/product/cache/7c9a3bac3226bb16a4e00479967ed6c2/7/2/7290019419327-4.jpg",
+      "https://media.beautiful.in/media/catalog/product/cache/7c9a3bac3226bb16a4e00479967ed6c2/7/2/7290019419327-5.jpg",
+      "https://media.beautiful.in/media/catalog/product/cache/7c9a3bac3226bb16a4e00479967ed6c2/7/2/7290019419327-6.jpg"
+    ],
+    "description": "Smoothing, sulfate- and paraben-free salon shampoo enriched with Hydrolyzed Keratin, calming Kale leaf extract, and Pro-Vitamin B5 to gently cleanse impurities while strengthening and softening coarse, frizzy, or color-treated hair.",
+    "keyIngredients": [
+      "Hydrolyzed Keratin",
+      "Kale Leaf Extract",
+      "Pro-Vitamin B5",
+      "Lactic Acid"
+    ],
+    "howToUse": "Dispense 2–3 pumps into hands, lather with water across scalp and lengths for 30 seconds, rinse thoroughly, and repeat.",
+    "variants": [
+      {
+        "label": "250 ml",
+        "price": 2210,
+        "mrp": 2475
+      }
+    ]
+  },
+  {
+    "id": "bf-1677",
+    "slug": "biotop-007-keratin-hair-mask-masque-250-ml",
+    "category": "hair",
+    "subCategory": "Masks & Treatments",
+    "brand": "Biotop Professional",
+    "name": "007 Keratin Hair Masque (250 ml)",
+    "subtitle": "250 ml · Keratin Protein, Pro-Vitamin B5 & Vitamin E",
+    "price": 2270,
+    "mrp": 2520,
+    "tag": "Bestseller",
+    "rating": 4.9,
+    "reviewCount": 49,
+    "inStock": true,
+    "visualForm": "mask",
+    "surfaceTone": "#FFF7F0",
+    "accentTone": "#C25313",
+    "imageUrl": "https://media.beautiful.in/media/catalog/product/cache/7c9a3bac3226bb16a4e00479967ed6c2/k/n/knzgq6se8q-1132111_1.jpg",
+    "galleryImages": [
+      "https://media.beautiful.in/media/catalog/product/cache/7c9a3bac3226bb16a4e00479967ed6c2/k/n/knzgq6se8q-1132111_1.jpg",
+      "https://media.beautiful.in/media/catalog/product/cache/7c9a3bac3226bb16a4e00479967ed6c2/d/k/dkyzpuhqqs-1132111_5.jpg",
+      "https://media.beautiful.in/media/catalog/product/cache/7c9a3bac3226bb16a4e00479967ed6c2/e/j/ejknhxcg8-1132111_4.jpg",
+      "https://media.beautiful.in/media/catalog/product/cache/7c9a3bac3226bb16a4e00479967ed6c2/c/p/cplpfgwkzf-1132111_3.jpg"
+    ],
+    "description": "Intensive deep-conditioning Keratin Impact masque enriched with Type-B Keratin proteins, Pro-Vitamin B5, aromatic oils, and Vitamin E to rescue thick, coarse, dry, or chemically processed hair with lasting softness and elasticity.",
+    "keyIngredients": [
+      "Hydrolyzed Keratin",
+      "Pro-Vitamin B5",
+      "Vitamin E",
+      "Aromatic Botanical Oils"
+    ],
+    "howToUse": "Apply a generous amount through damp hair from midsection to tips, leave for 2–5 minutes (or 30 seconds for express 700 conditioning), and rinse completely.",
+    "variants": [
+      {
+        "label": "250 ml",
+        "price": 2270,
+        "mrp": 2520
+      }
+    ]
+  },
+  {
+    "id": "bf-1678",
+    "slug": "biotop-professional-911-quinoa-conditioner-250-ml",
+    "category": "hair",
+    "subCategory": "Shampoo & Bond Care",
+    "brand": "Biotop Professional",
+    "name": "911 Quinoa Conditioner (250 ml)",
+    "subtitle": "250 ml · Quinoa Proteins, Argan & Coconut Oils · pH-Balanced",
+    "price": 2210,
+    "mrp": 2475,
+    "tag": "Salon Pro",
+    "rating": 4.6,
+    "reviewCount": 56,
+    "inStock": true,
+    "visualForm": "shampoo",
+    "surfaceTone": "#FBF7EE",
+    "accentTone": "#9A6B2F",
+    "imageUrl": "https://media.beautiful.in/media/catalog/product/cache/7c9a3bac3226bb16a4e00479967ed6c2/7/2/7290019419044-1.png",
+    "galleryImages": [
+      "https://media.beautiful.in/media/catalog/product/cache/7c9a3bac3226bb16a4e00479967ed6c2/7/2/7290019419044-1.png"
+    ],
+    "description": "Ultra-conditioning pH-balanced treatment enriched with superfood Quinoa extract, Coconut, Castor, and Argan oils plus Vitamin E to restore depleted moisture, smooth frizz, and curb breakage in dry, stressed hair.",
+    "keyIngredients": [
+      "Quinoa Seed Extract",
+      "Argan Oil",
+      "Coconut Oil",
+      "Castor Oil"
+    ],
+    "howToUse": "After shampooing, emulsify 2 pumps between palms, work through damp mid-lengths to ends for 2–3 minutes, and rinse thoroughly.",
+    "variants": [
+      {
+        "label": "250 ml",
+        "price": 2210,
+        "mrp": 2475
+      }
+    ]
+  },
+  {
+    "id": "bf-1679",
+    "slug": "biotop-professional-911-quinoa-conditioner-1000-ml",
+    "category": "hair",
+    "subCategory": "Shampoo & Bond Care",
+    "brand": "Biotop Professional",
+    "name": "911 Quinoa Conditioner (1000 ml)",
+    "subtitle": "1000 ml · Quinoa Proteins, Argan & Coconut Oils · pH-Balanced",
+    "price": 4678,
+    "mrp": 5400,
+    "tag": "Salon Pro",
+    "rating": 4.7,
+    "reviewCount": 63,
+    "inStock": true,
+    "visualForm": "shampoo",
+    "surfaceTone": "#FBF7EE",
+    "accentTone": "#9A6B2F",
+    "imageUrl": "https://media.beautiful.in/media/catalog/product/cache/7c9a3bac3226bb16a4e00479967ed6c2/7/2/7290017834900-1.png",
+    "galleryImages": [
+      "https://media.beautiful.in/media/catalog/product/cache/7c9a3bac3226bb16a4e00479967ed6c2/7/2/7290017834900-1.png"
+    ],
+    "description": "Ultra-conditioning pH-balanced treatment enriched with superfood Quinoa extract, Coconut, Castor, and Argan oils plus Vitamin E to restore depleted moisture, smooth frizz, and curb breakage in dry, stressed hair.",
+    "keyIngredients": [
+      "Quinoa Seed Extract",
+      "Argan Oil",
+      "Coconut Oil",
+      "Castor Oil"
+    ],
+    "howToUse": "After shampooing, emulsify 2 pumps between palms, work through damp mid-lengths to ends for 2–3 minutes, and rinse thoroughly.",
+    "variants": [
+      {
+        "label": "1000 ml",
+        "price": 4678,
+        "mrp": 5400
+      }
+    ]
+  },
+  {
+    "id": "bf-1680",
+    "slug": "biotop-professional-007-keratin-impact-conditioner-1000-ml",
+    "category": "hair",
+    "subCategory": "Shampoo & Bond Care",
+    "brand": "Biotop Professional",
+    "name": "007 Keratin Impact Conditioner (1000 ml)",
+    "subtitle": "1000 ml · Keratin Protein, Shea Butter & Argan Oil · Salon Repair",
+    "price": 3960,
+    "mrp": null,
+    "tag": "Bestseller",
+    "rating": 4.8,
+    "reviewCount": 70,
+    "inStock": true,
+    "visualForm": "shampoo",
+    "surfaceTone": "#FFF7F0",
+    "accentTone": "#C25313",
+    "imageUrl": "https://media.beautiful.in/media/catalog/product/cache/7c9a3bac3226bb16a4e00479967ed6c2/7/2/7290017834344-1.jpeg",
+    "galleryImages": [
+      "https://media.beautiful.in/media/catalog/product/cache/7c9a3bac3226bb16a4e00479967ed6c2/7/2/7290017834344-1.jpeg",
+      "https://media.beautiful.in/media/catalog/product/cache/7c9a3bac3226bb16a4e00479967ed6c2/7/2/7290017834344-2.jpeg"
+    ],
+    "description": "Ultra-nourishing Keratin conditioner powered by Hydrolyzed Keratin, Shea Butter, Quinoa seed extract, Sunflower oil, and Pro-Vitamin B5 to detangle, soften, and reinforce weak, dry, or frizzy hair.",
+    "keyIngredients": [
+      "Hydrolyzed Keratin",
+      "Shea Butter",
+      "Pro-Vitamin B5",
+      "Argan Oil"
+    ],
+    "howToUse": "Dispense 2–3 pumps onto clean damp hair from mid-lengths to ends, massage gently for 1–2 minutes, and rinse thoroughly.",
+    "variants": [
+      {
+        "label": "1000 ml",
+        "price": 3960,
+        "mrp": null
+      }
+    ]
+  },
+  {
+    "id": "bf-1681",
+    "slug": "biotop-professional-19-pro-silver-shampoo-250-ml",
+    "category": "hair",
+    "subCategory": "Shampoo & Bond Care",
+    "brand": "Biotop Professional",
+    "name": "19 Pro Silver Shampoo (250 ml)",
+    "subtitle": "250 ml · Green Tea & Abyssinian Oil · Brassiness Neutralizer",
+    "price": 2025,
+    "mrp": 2250,
+    "tag": "Salon Pro",
+    "rating": 4.9,
+    "reviewCount": 77,
+    "inStock": true,
+    "visualForm": "shampoo",
+    "surfaceTone": "#F5F3FA",
+    "accentTone": "#6D4C9E",
+    "imageUrl": "https://media.beautiful.in/media/catalog/product/cache/7c9a3bac3226bb16a4e00479967ed6c2/7/2/7290019419075-1.jpg",
+    "galleryImages": [
+      "https://media.beautiful.in/media/catalog/product/cache/7c9a3bac3226bb16a4e00479967ed6c2/7/2/7290019419075-1.jpg"
+    ],
+    "description": "Color-toning silver shampoo enriched with Green Tea leaf extract, Vitamin E, and Abyssinian oil to neutralize unwanted yellow and brassy tones on platinum blonde, white, and grey hair without stripping scalp moisture.",
+    "keyIngredients": [
+      "Violet Toning Pigments",
+      "Green Tea Leaf Extract",
+      "Abyssinian Seed Oil",
+      "Vitamin E"
+    ],
+    "howToUse": "Lather 2–3 pumps into wet hair and scalp, leave on for 1–2 minutes for balanced toning, and rinse thoroughly.",
+    "variants": [
+      {
+        "label": "250 ml",
+        "price": 2025,
+        "mrp": 2250
+      }
+    ]
+  },
+  {
+    "id": "bf-1682",
+    "slug": "biotop-professional-911-shampoo-250-ml",
+    "category": "hair",
+    "subCategory": "Shampoo & Bond Care",
+    "brand": "Biotop Professional",
+    "name": "911 Quinoa Daily Shampoo (250 ml)",
+    "subtitle": "250 ml · Quinoa Proteins & Vitamin E · SLS/SLES-Free Cleanser",
+    "price": 2079,
+    "mrp": 2475,
+    "tag": "Weekly Deal",
+    "rating": 4.6,
+    "reviewCount": 84,
+    "inStock": true,
+    "visualForm": "shampoo",
+    "surfaceTone": "#FBF7EE",
+    "accentTone": "#9A6B2F",
+    "imageUrl": "https://media.beautiful.in/media/catalog/product/cache/7c9a3bac3226bb16a4e00479967ed6c2/7/2/7290019419037-1.jpg",
+    "galleryImages": [
+      "https://media.beautiful.in/media/catalog/product/cache/7c9a3bac3226bb16a4e00479967ed6c2/7/2/7290019419037-1.jpg"
+    ],
+    "description": "Nutritive, creamy pH-balancing shampoo formulated with Quinoa seed proteins and Vitamin E to replenish amino acids, lock in moisture, and gently cleanse dry, dull, or chemically straightened hair.",
+    "keyIngredients": [
+      "Quinoa Seed Extract",
+      "Vitamin E",
+      "Amino Acids"
+    ],
+    "howToUse": "Dispense 2–3 pumps into wet hands, lather gently across scalp and lengths for 30–60 seconds, rinse thoroughly, and repeat if needed.",
+    "variants": [
+      {
+        "label": "250 ml",
+        "price": 2079,
+        "mrp": 2475
+      }
+    ]
+  },
+  {
+    "id": "bf-1683",
+    "slug": "biotop-professional-20-volumizing-boost-shampoo-330ml",
+    "category": "hair",
+    "subCategory": "Shampoo & Bond Care",
+    "brand": "Biotop Professional",
+    "name": "20 Volumizing Boost Shampoo (330 ml)",
+    "subtitle": "330ml · Antioxidant & Protein Lift · Paraben & SLS-Free",
+    "price": 1881,
+    "mrp": 1980,
+    "tag": "Bestseller",
+    "rating": 4.7,
+    "reviewCount": 30,
+    "inStock": true,
+    "visualForm": "shampoo",
+    "surfaceTone": "#FAF3F5",
+    "accentTone": "#9F3B57",
+    "imageUrl": "https://media.beautiful.in/media/catalog/product/cache/7c9a3bac3226bb16a4e00479967ed6c2/7/2/7290017834641-1.png",
+    "galleryImages": [
+      "https://media.beautiful.in/media/catalog/product/cache/7c9a3bac3226bb16a4e00479967ed6c2/7/2/7290017834641-1.png",
+      "https://media.beautiful.in/media/catalog/product/cache/7c9a3bac3226bb16a4e00479967ed6c2/7/2/7290017834641-2.png"
+    ],
+    "description": "Weightless body-building shampoo formulated with nourishing plant nutrients and antioxidants to gently cleanse fine, flat strands while adding natural lift, bounce, and fullness without residue.",
+    "keyIngredients": [
+      "Volumizing Botanical Proteins",
+      "Antioxidant Complex",
+      "Purified Water"
+    ],
+    "howToUse": "Massage 2–3 pumps into wet scalp and hair, work into a light lather, and rinse thoroughly before conditioning.",
+    "variants": [
+      {
+        "label": "330ml",
+        "price": 1881,
+        "mrp": 1980
+      }
+    ]
+  },
+  {
+    "id": "bf-1684",
+    "slug": "biotop-professional-911-quinoa-conditioner-500-ml",
+    "category": "hair",
+    "subCategory": "Shampoo & Bond Care",
+    "brand": "Biotop Professional",
+    "name": "911 Quinoa Conditioner (500 ml)",
+    "subtitle": "500 ml · Quinoa Proteins, Argan & Coconut Oils · pH-Balanced",
+    "price": 3000,
+    "mrp": 3330,
+    "tag": "Salon Pro",
+    "rating": 4.8,
+    "reviewCount": 37,
+    "inStock": true,
+    "visualForm": "shampoo",
+    "surfaceTone": "#FBF7EE",
+    "accentTone": "#9A6B2F",
+    "imageUrl": "https://media.beautiful.in/media/catalog/product/cache/7c9a3bac3226bb16a4e00479967ed6c2/7/2/7290017834726-1.png",
+    "galleryImages": [
+      "https://media.beautiful.in/media/catalog/product/cache/7c9a3bac3226bb16a4e00479967ed6c2/7/2/7290017834726-1.png",
+      "https://media.beautiful.in/media/catalog/product/cache/7c9a3bac3226bb16a4e00479967ed6c2/7/2/7290017834726-2.jpg"
+    ],
+    "description": "Ultra-conditioning pH-balanced treatment enriched with superfood Quinoa extract, Coconut, Castor, and Argan oils plus Vitamin E to restore depleted moisture, smooth frizz, and curb breakage in dry, stressed hair.",
+    "keyIngredients": [
+      "Quinoa Seed Extract",
+      "Argan Oil",
+      "Coconut Oil",
+      "Castor Oil"
+    ],
+    "howToUse": "After shampooing, emulsify 2 pumps between palms, work through damp mid-lengths to ends for 2–3 minutes, and rinse thoroughly.",
+    "variants": [
+      {
+        "label": "500 ml",
+        "price": 3000,
+        "mrp": 3330
+      }
+    ]
+  },
+  {
+    "id": "bf-1685",
+    "slug": "biotop-professional-911-quinoa-shampoo-500-ml",
+    "category": "hair",
+    "subCategory": "Shampoo & Bond Care",
+    "brand": "Biotop Professional",
+    "name": "911 Quinoa Shampoo (500 ml)",
+    "subtitle": "500 ml · Quinoa Proteins & Vitamin E · SLS/SLES-Free Cleanser",
+    "price": 3213,
+    "mrp": 3600,
+    "tag": "Salon Pro",
+    "rating": 4.9,
+    "reviewCount": 44,
+    "inStock": true,
+    "visualForm": "shampoo",
+    "surfaceTone": "#FBF7EE",
+    "accentTone": "#9A6B2F",
+    "imageUrl": "https://media.beautiful.in/media/catalog/product/cache/7c9a3bac3226bb16a4e00479967ed6c2/7/2/7290017834856-1.png",
+    "galleryImages": [
+      "https://media.beautiful.in/media/catalog/product/cache/7c9a3bac3226bb16a4e00479967ed6c2/7/2/7290017834856-1.png",
+      "https://media.beautiful.in/media/catalog/product/cache/7c9a3bac3226bb16a4e00479967ed6c2/7/2/7290017834856-2.jpg"
+    ],
+    "description": "Nutritive, creamy pH-balancing shampoo formulated with Quinoa seed proteins and Vitamin E to replenish amino acids, lock in moisture, and gently cleanse dry, dull, or chemically straightened hair.",
+    "keyIngredients": [
+      "Quinoa Seed Extract",
+      "Vitamin E",
+      "Amino Acids"
+    ],
+    "howToUse": "Dispense 2–3 pumps into wet hands, lather gently across scalp and lengths for 30–60 seconds, rinse thoroughly, and repeat if needed.",
+    "variants": [
+      {
+        "label": "500 ml",
+        "price": 3213,
+        "mrp": 3600
+      }
+    ]
+  },
+  {
+    "id": "bf-1686",
+    "slug": "biotop-professional-04-shedding-shampoo-250-ml",
+    "category": "hair",
+    "subCategory": "Shampoo & Bond Care",
+    "brand": "Biotop Professional",
+    "name": "04 Shedding Shampoo (250 ml)",
+    "subtitle": "250 ml · Biotin, Red Clover & Amino Acids · Density Support",
+    "price": 2025,
+    "mrp": 2250,
+    "tag": "Bestseller",
+    "rating": 4.6,
+    "reviewCount": 51,
+    "inStock": true,
+    "visualForm": "shampoo",
+    "surfaceTone": "#F1F7F4",
+    "accentTone": "#2E6B56",
+    "imageUrl": "https://media.beautiful.in/media/catalog/product/cache/7c9a3bac3226bb16a4e00479967ed6c2/7/2/7290019419099-1.png",
+    "galleryImages": [
+      "https://media.beautiful.in/media/catalog/product/cache/7c9a3bac3226bb16a4e00479967ed6c2/7/2/7290019419099-1.png"
+    ],
+    "description": "Nutrient-rich strengthening shampoo formulated with Biotin, Red Clover flower extract, and lactic & citric acids to plump fine strands, invigorate the scalp, and help reduce hair fall and breakage.",
+    "keyIngredients": [
+      "Biotin",
+      "Red Clover Extract",
+      "Citric & Lactic Acid",
+      "Amino Acids"
+    ],
+    "howToUse": "Massage 2–3 pumps with water into scalp and hair for 1–2 minutes to gently exfoliate and stimulate roots, rinse thoroughly, and repeat.",
+    "variants": [
+      {
+        "label": "250 ml",
+        "price": 2025,
+        "mrp": 2250
+      }
+    ]
+  },
+  {
+    "id": "bf-1687",
+    "slug": "biotop-professional-911-quinoa-shampoo-1000-ml",
+    "category": "hair",
+    "subCategory": "Shampoo & Bond Care",
+    "brand": "Biotop Professional",
+    "name": "911 Quinoa Shampoo (1000 ml)",
+    "subtitle": "1000 ml · Quinoa Proteins & Vitamin E · SLS/SLES-Free Cleanser",
+    "price": 4678,
+    "mrp": 4950,
+    "tag": "Salon Pro",
+    "rating": 4.7,
+    "reviewCount": 58,
+    "inStock": true,
+    "visualForm": "shampoo",
+    "surfaceTone": "#FBF7EE",
+    "accentTone": "#9A6B2F",
+    "imageUrl": "https://media.beautiful.in/media/catalog/product/cache/7c9a3bac3226bb16a4e00479967ed6c2/7/2/7290017834719-1.png",
+    "galleryImages": [
+      "https://media.beautiful.in/media/catalog/product/cache/7c9a3bac3226bb16a4e00479967ed6c2/7/2/7290017834719-1.png",
+      "https://media.beautiful.in/media/catalog/product/cache/7c9a3bac3226bb16a4e00479967ed6c2/7/2/7290017834719-2.png"
+    ],
+    "description": "Nutritive, creamy pH-balancing shampoo formulated with Quinoa seed proteins and Vitamin E to replenish amino acids, lock in moisture, and gently cleanse dry, dull, or chemically straightened hair.",
+    "keyIngredients": [
+      "Quinoa Seed Extract",
+      "Vitamin E",
+      "Amino Acids"
+    ],
+    "howToUse": "Dispense 2–3 pumps into wet hands, lather gently across scalp and lengths for 30–60 seconds, rinse thoroughly, and repeat if needed.",
+    "variants": [
+      {
+        "label": "1000 ml",
+        "price": 4678,
+        "mrp": 4950
+      }
+    ]
+  },
+  {
+    "id": "bf-1688",
+    "slug": "biotop-professional-700-keratin-kale-conditioner-500-ml",
+    "category": "hair",
+    "subCategory": "Shampoo & Bond Care",
+    "brand": "Biotop Professional",
+    "name": "700 Keratin & Kale Conditioner (500 ml)",
+    "subtitle": "500 ml · Hydrolyzed Keratin, Kale & Shea Butter · Frizz Shield",
+    "price": 3024,
+    "mrp": 3600,
+    "tag": "Weekly Deal",
+    "rating": 4.8,
+    "reviewCount": 65,
+    "inStock": true,
+    "visualForm": "shampoo",
+    "surfaceTone": "#FFF7F0",
+    "accentTone": "#C25313",
+    "imageUrl": "https://media.beautiful.in/media/catalog/product/cache/7c9a3bac3226bb16a4e00479967ed6c2/7/2/7290019419365-1.jpg",
+    "galleryImages": [
+      "https://media.beautiful.in/media/catalog/product/cache/7c9a3bac3226bb16a4e00479967ed6c2/7/2/7290019419365-1.jpg",
+      "https://media.beautiful.in/media/catalog/product/cache/7c9a3bac3226bb16a4e00479967ed6c2/7/2/7290019419365-2.jpg",
+      "https://media.beautiful.in/media/catalog/product/cache/7c9a3bac3226bb16a4e00479967ed6c2/7/2/7290019419365-3.jpg"
+    ],
+    "description": "Restorative salon conditioner infused with Hydrolyzed Keratin, nutrient-dense Kale extract, Shea Butter, and Argan oil to smooth rough cuticles, reduce split ends, and lock in weightless shine for coarse or chemically treated hair.",
+    "keyIngredients": [
+      "Hydrolyzed Keratin",
+      "Kale Leaf Extract",
+      "Shea Butter",
+      "Argan Oil"
+    ],
+    "howToUse": "Dispense 2–3 pumps onto clean damp hair from mid-lengths to ends, massage gently for 1–2 minutes, and rinse thoroughly.",
+    "variants": [
+      {
+        "label": "500 ml",
+        "price": 3024,
+        "mrp": 3600
+      }
+    ]
+  },
+  {
+    "id": "bf-1689",
+    "slug": "biotop-professional-007-keratin-hair-mask-850-ml",
+    "category": "hair",
+    "subCategory": "Masks & Treatments",
+    "brand": "Biotop Professional",
+    "name": "007 Keratin Hair Mask (850 ml)",
+    "subtitle": "850 ml · Keratin Protein, Pro-Vitamin B5 & Vitamin E",
+    "price": 5130,
+    "mrp": 5400,
+    "tag": "Bestseller",
+    "rating": 4.9,
+    "reviewCount": 72,
+    "inStock": true,
+    "visualForm": "mask",
+    "surfaceTone": "#FFF7F0",
+    "accentTone": "#C25313",
+    "imageUrl": "https://media.beautiful.in/media/catalog/product/cache/7c9a3bac3226bb16a4e00479967ed6c2/7/2/7290012254512-1.jpg",
+    "galleryImages": [
+      "https://media.beautiful.in/media/catalog/product/cache/7c9a3bac3226bb16a4e00479967ed6c2/7/2/7290012254512-1.jpg",
+      "https://media.beautiful.in/media/catalog/product/cache/7c9a3bac3226bb16a4e00479967ed6c2/7/2/7290012254512-2.jpg",
+      "https://media.beautiful.in/media/catalog/product/cache/7c9a3bac3226bb16a4e00479967ed6c2/7/2/7290012254512-3.jpg",
+      "https://media.beautiful.in/media/catalog/product/cache/7c9a3bac3226bb16a4e00479967ed6c2/7/2/7290012254512-4.jpg",
+      "https://media.beautiful.in/media/catalog/product/cache/7c9a3bac3226bb16a4e00479967ed6c2/7/2/7290012254512-5.jpg"
+    ],
+    "description": "Intensive deep-conditioning Keratin Impact masque enriched with Type-B Keratin proteins, Pro-Vitamin B5, aromatic oils, and Vitamin E to rescue thick, coarse, dry, or chemically processed hair with lasting softness and elasticity.",
+    "keyIngredients": [
+      "Hydrolyzed Keratin",
+      "Pro-Vitamin B5",
+      "Vitamin E",
+      "Aromatic Botanical Oils"
+    ],
+    "howToUse": "Apply a generous amount through damp hair from midsection to tips, leave for 2–5 minutes (or 30 seconds for express 700 conditioning), and rinse completely.",
+    "variants": [
+      {
+        "label": "850 ml",
+        "price": 5130,
+        "mrp": 5400
+      }
+    ]
+  },
+  {
+    "id": "bf-1690",
+    "slug": "biotop-professional-700-keratin-conditioner-250ml",
+    "category": "hair",
+    "subCategory": "Shampoo & Bond Care",
+    "brand": "Biotop Professional",
+    "name": "700 Keratin Conditioner (250 ml)",
+    "subtitle": "250ml · Keratin Protein, Shea Butter & Argan Oil · Salon Repair",
+    "price": 2025,
+    "mrp": 2250,
+    "tag": "Salon Pro",
+    "rating": 4.6,
+    "reviewCount": 79,
+    "inStock": true,
+    "visualForm": "shampoo",
+    "surfaceTone": "#FFF7F0",
+    "accentTone": "#C25313",
+    "imageUrl": "https://media.beautiful.in/media/catalog/product/cache/7c9a3bac3226bb16a4e00479967ed6c2/2/0/20240523-171923_13b2d912-ebfb-4020-be43-7c2ab1cd058b.jpg",
+    "galleryImages": [
+      "https://media.beautiful.in/media/catalog/product/cache/7c9a3bac3226bb16a4e00479967ed6c2/2/0/20240523-171923_13b2d912-ebfb-4020-be43-7c2ab1cd058b.jpg",
+      "https://media.beautiful.in/media/catalog/product/cache/7c9a3bac3226bb16a4e00479967ed6c2/6/1/61e_uap0gzl._sl1500.jpg",
+      "https://media.beautiful.in/media/catalog/product/cache/7c9a3bac3226bb16a4e00479967ed6c2/8/1/81g_ifqpzvl._sl1500.jpg",
+      "https://media.beautiful.in/media/catalog/product/cache/7c9a3bac3226bb16a4e00479967ed6c2/7/1/71i-tfqxa9l._sl1500.jpg",
+      "https://media.beautiful.in/media/catalog/product/cache/7c9a3bac3226bb16a4e00479967ed6c2/6/1/61bmlsswf3l._sl1500.jpg"
+    ],
+    "description": "Ultra-nourishing Keratin conditioner powered by Hydrolyzed Keratin, Shea Butter, Quinoa seed extract, Sunflower oil, and Pro-Vitamin B5 to detangle, soften, and reinforce weak, dry, or frizzy hair.",
+    "keyIngredients": [
+      "Hydrolyzed Keratin",
+      "Shea Butter",
+      "Pro-Vitamin B5",
+      "Argan Oil"
+    ],
+    "howToUse": "Dispense 2–3 pumps onto clean damp hair from mid-lengths to ends, massage gently for 1–2 minutes, and rinse thoroughly.",
+    "variants": [
+      {
+        "label": "250ml",
+        "price": 2025,
+        "mrp": 2250
+      }
+    ]
+  },
+  {
+    "id": "bf-1691",
+    "slug": "biotop-professional-02-shampoo-eco-dandruff-250-ml",
+    "category": "hair",
+    "subCategory": "Shampoo & Bond Care",
+    "brand": "Biotop Professional",
+    "name": "02 Eco Dandruff Shampoo (250 ml)",
+    "subtitle": "250 ml · Zinc Pyrithione, Chamomile & Pro-Vitamin B5",
+    "price": 2079,
+    "mrp": 2475,
+    "tag": "Weekly Deal",
+    "rating": 4.7,
+    "reviewCount": 86,
+    "inStock": true,
+    "visualForm": "shampoo",
+    "surfaceTone": "#EFF6F8",
+    "accentTone": "#1F637A",
+    "imageUrl": "https://media.beautiful.in/media/catalog/product/cache/7c9a3bac3226bb16a4e00479967ed6c2/7/2/7290019419082-1.png",
+    "galleryImages": [
+      "https://media.beautiful.in/media/catalog/product/cache/7c9a3bac3226bb16a4e00479967ed6c2/7/2/7290019419082-1.png",
+      "https://media.beautiful.in/media/catalog/product/cache/7c9a3bac3226bb16a4e00479967ed6c2/7/2/7290019419082-2.jpg"
+    ],
+    "description": "Clarifying anti-dandruff scalp shampoo formulated with Zinc Pyrithione and botanical soothing actives to clear visible flakes, calm irritation, and maintain balanced scalp hygiene without harsh dryness.",
+    "keyIngredients": [
+      "Zinc Pyrithione",
+      "Chamomile Extract",
+      "Pro-Vitamin B5"
+    ],
+    "howToUse": "Lather a generous amount into wet scalp and hair, leave on for 5 minutes so actives work cleanly, rinse thoroughly, and use 3 times weekly.",
+    "variants": [
+      {
+        "label": "250 ml",
+        "price": 2079,
+        "mrp": 2475
+      }
+    ]
+  },
+  {
+    "id": "bf-1692",
+    "slug": "biotop-professional-700-keratin-kale-conditioner-1000-ml",
+    "category": "hair",
+    "subCategory": "Shampoo & Bond Care",
+    "brand": "Biotop Professional",
+    "name": "700 Keratin & Kale Conditioner (1000 ml)",
+    "subtitle": "1000 ml · Hydrolyzed Keratin, Kale & Shea Butter · Frizz Shield",
+    "price": 4275,
+    "mrp": 4500,
+    "tag": "Bestseller",
+    "rating": 4.8,
+    "reviewCount": 32,
+    "inStock": true,
+    "visualForm": "shampoo",
+    "surfaceTone": "#FFF7F0",
+    "accentTone": "#C25313",
+    "imageUrl": "https://media.beautiful.in/media/catalog/product/cache/7c9a3bac3226bb16a4e00479967ed6c2/7/0/700-keratin_kale-conditioner_1-liter.jpg",
+    "galleryImages": [
+      "https://media.beautiful.in/media/catalog/product/cache/7c9a3bac3226bb16a4e00479967ed6c2/7/0/700-keratin_kale-conditioner_1-liter.jpg",
+      "https://media.beautiful.in/media/catalog/product/cache/7c9a3bac3226bb16a4e00479967ed6c2/7/0/700conditionerbenefits.jpg"
+    ],
+    "description": "Restorative salon conditioner infused with Hydrolyzed Keratin, nutrient-dense Kale extract, Shea Butter, and Argan oil to smooth rough cuticles, reduce split ends, and lock in weightless shine for coarse or chemically treated hair.",
+    "keyIngredients": [
+      "Hydrolyzed Keratin",
+      "Kale Leaf Extract",
+      "Shea Butter",
+      "Argan Oil"
+    ],
+    "howToUse": "Dispense 2–3 pumps onto clean damp hair from mid-lengths to ends, massage gently for 1–2 minutes, and rinse thoroughly.",
+    "variants": [
+      {
+        "label": "1000 ml",
+        "price": 4275,
+        "mrp": 4500
+      }
+    ]
+  },
+  {
+    "id": "bf-1693",
+    "slug": "biotop-professional-700-keratin-kale-hair-serum-65-ml",
+    "category": "hair",
+    "subCategory": "Styling",
+    "brand": "Biotop Professional",
+    "name": "700 Keratin & Kale Hair Serum (65 ml)",
+    "subtitle": "65 ml · Hydrolyzed Keratin & Kale · Heat & UV Protection",
+    "price": 3240,
+    "mrp": 3600,
+    "tag": "Salon Pro",
+    "rating": 4.9,
+    "reviewCount": 39,
+    "inStock": true,
+    "visualForm": "serum",
+    "surfaceTone": "#FFF7F0",
+    "accentTone": "#C25313",
+    "imageUrl": "https://media.beautiful.in/media/catalog/product/cache/7c9a3bac3226bb16a4e00479967ed6c2/b/p/bp_700keratin_kale_serum-65ml_2023.jpg",
+    "galleryImages": [
+      "https://media.beautiful.in/media/catalog/product/cache/7c9a3bac3226bb16a4e00479967ed6c2/b/p/bp_700keratin_kale_serum-65ml_2023.jpg",
+      "https://media.beautiful.in/media/catalog/product/cache/7c9a3bac3226bb16a4e00479967ed6c2/7/0/700_keratin_kale_serum_65ml-back_view_2023.jpg",
+      "https://media.beautiful.in/media/catalog/product/cache/7c9a3bac3226bb16a4e00479967ed6c2/s/c/screenshot_2024-10-30_at_1.43.21_pm.jpg"
+    ],
+    "description": "Non-greasy leave-in styling serum formulated with Hydrolyzed Keratin and Kale leaf extract to strengthen fragile strands, smooth coarse cuticles, guard against heat and UV stress, and banish frizz and split ends.",
+    "keyIngredients": [
+      "Hydrolyzed Keratin",
+      "Kale Leaf Extract",
+      "Vitamin E",
+      "Vitamin A"
+    ],
+    "howToUse": "Work 2 pumps evenly through damp hair before blow-drying, or apply sparingly to dry mid-lengths and ends to tame flyaways.",
+    "variants": [
+      {
+        "label": "65 ml",
+        "price": 3240,
+        "mrp": 3600
+      }
+    ]
+  },
+  {
+    "id": "bf-1694",
+    "slug": "biotop-professional-19-pro-silver-hair-masque-250-ml",
+    "category": "hair",
+    "subCategory": "Masks & Treatments",
+    "brand": "Biotop Professional",
+    "name": "19 Pro Silver Hair Masque (250 ml)",
+    "subtitle": "250 ml · Violet Toning & Omega-3 · Anti-Brassiness Care",
+    "price": 2494,
+    "mrp": 2970,
+    "tag": "Weekly Deal",
+    "rating": 4.6,
+    "reviewCount": 46,
+    "inStock": true,
+    "visualForm": "mask",
+    "surfaceTone": "#F5F3FA",
+    "accentTone": "#6D4C9E",
+    "imageUrl": "https://media.beautiful.in/media/catalog/product/cache/7c9a3bac3226bb16a4e00479967ed6c2/b/i/biotop-professional-19-pro-silver-hair-mask-250ml-new.jpg",
+    "galleryImages": [
+      "https://media.beautiful.in/media/catalog/product/cache/7c9a3bac3226bb16a4e00479967ed6c2/b/i/biotop-professional-19-pro-silver-hair-mask-250ml-new.jpg"
+    ],
+    "description": "Deeply moisturizing violet-toning salon masque enriched with Omega-3 fatty acids and Abyssinian botanical oils to neutralize brassy yellow undertones on silver, grey, white, and platinum blonde hair while restoring silky shine.",
+    "keyIngredients": [
+      "Violet Toning Pigments",
+      "Omega-3 Fatty Acids",
+      "Abyssinian Seed Oil"
+    ],
+    "howToUse": "Distribute evenly through clean, towel-dried hair from mid-lengths to ends, leave on for 2–5 minutes depending on desired cool tone, then rinse thoroughly.",
+    "variants": [
+      {
+        "label": "250 ml",
+        "price": 2494,
+        "mrp": 2970
+      }
+    ]
+  },
+  {
+    "id": "bf-1695",
+    "slug": "biotop-professional-04-shedding-shampoo-250-ml-001909575",
+    "category": "hair",
+    "subCategory": "Shampoo & Bond Care",
+    "brand": "Biotop Professional",
+    "name": "04 Shedding Strengthening Shampoo (250 ml)",
+    "subtitle": "250 ml · Green Tea & Abyssinian Oil · Brassiness Neutralizer",
+    "price": 2025,
+    "mrp": 2250,
+    "tag": "Bestseller",
+    "rating": 4.7,
+    "reviewCount": 53,
+    "inStock": true,
+    "visualForm": "shampoo",
+    "surfaceTone": "#F5F3FA",
+    "accentTone": "#6D4C9E",
+    "imageUrl": "https://media.beautiful.in/media/catalog/product/cache/7c9a3bac3226bb16a4e00479967ed6c2/1/9/197183_2_1800x1800_f2f47805-b089-4b25-99c7-65b36c22a27f.jpg",
+    "galleryImages": [
+      "https://media.beautiful.in/media/catalog/product/cache/7c9a3bac3226bb16a4e00479967ed6c2/1/9/197183_2_1800x1800_f2f47805-b089-4b25-99c7-65b36c22a27f.jpg"
+    ],
+    "description": "Color-toning silver shampoo enriched with Green Tea leaf extract, Vitamin E, and Abyssinian oil to neutralize unwanted yellow and brassy tones on platinum blonde, white, and grey hair without stripping scalp moisture.",
+    "keyIngredients": [
+      "Violet Toning Pigments",
+      "Green Tea Leaf Extract",
+      "Abyssinian Seed Oil",
+      "Vitamin E"
+    ],
+    "howToUse": "Lather 2–3 pumps into wet hair and scalp, leave on for 1–2 minutes for balanced toning, and rinse thoroughly.",
+    "variants": [
+      {
+        "label": "250 ml",
+        "price": 2025,
+        "mrp": 2250
+      }
+    ]
+  },
+  {
+    "id": "bf-1696",
+    "slug": "biotop-professional-02-dandruff-shampoo-250-ml",
+    "category": "hair",
+    "subCategory": "Shampoo & Bond Care",
+    "brand": "Biotop Professional",
+    "name": "02 Dandruff Soothing Shampoo (250 ml)",
+    "subtitle": "250 ml · Zinc Pyrithione, Chamomile & Pro-Vitamin B5",
+    "price": 2025,
+    "mrp": 2250,
+    "tag": "Salon Pro",
+    "rating": 4.8,
+    "reviewCount": 60,
+    "inStock": true,
+    "visualForm": "shampoo",
+    "surfaceTone": "#EFF6F8",
+    "accentTone": "#1F637A",
+    "imageUrl": "https://media.beautiful.in/media/catalog/product/cache/7c9a3bac3226bb16a4e00479967ed6c2/7/2/7290017835600-1.jpg",
+    "galleryImages": [
+      "https://media.beautiful.in/media/catalog/product/cache/7c9a3bac3226bb16a4e00479967ed6c2/7/2/7290017835600-1.jpg"
+    ],
+    "description": "Soothing anti-dandruff cleanser enriched with Chamomile, Zinc Pyrithione, and Pro-Vitamin B5 to calm itchy scalps, relieve flakiness, and provide lasting dandruff protection while keeping hair soft.",
+    "keyIngredients": [
+      "Zinc Pyrithione",
+      "Chamomile Extract",
+      "Pro-Vitamin B5"
+    ],
+    "howToUse": "Lather a generous amount into wet scalp and hair, leave on for 5 minutes so actives work cleanly, rinse thoroughly, and use 3 times weekly.",
+    "variants": [
+      {
+        "label": "250 ml",
+        "price": 2025,
+        "mrp": 2250
+      }
+    ]
+  },
+  {
+    "id": "bf-1697",
+    "slug": "biotop-professional-911-quinoa-hair-mask-250ml",
+    "category": "hair",
+    "subCategory": "Masks & Treatments",
+    "brand": "Biotop Professional",
+    "name": "911 Quinoa Hair Mask (250 ml)",
+    "subtitle": "250ml · Quinoa Proteins & Essential Vitamins · Intense Repair",
+    "price": 2730,
+    "mrp": 3060,
+    "tag": "Salon Pro",
+    "rating": 4.9,
+    "reviewCount": 67,
+    "inStock": true,
+    "visualForm": "mask",
+    "surfaceTone": "#FBF7EE",
+    "accentTone": "#9A6B2F",
+    "imageUrl": "https://media.beautiful.in/media/catalog/product/cache/7c9a3bac3226bb16a4e00479967ed6c2/7/2/7290017834290-1.jpg",
+    "galleryImages": [
+      "https://media.beautiful.in/media/catalog/product/cache/7c9a3bac3226bb16a4e00479967ed6c2/7/2/7290017834290-1.jpg"
+    ],
+    "description": "Rich, indulgent restorative hair mask packed with superfood Quinoa proteins, minerals, and vitamins to penetrate the hair fiber, rebuild elasticity, and revive chemically or environmentally stressed hair.",
+    "keyIngredients": [
+      "Quinoa Seed Extract",
+      "Essential Amino Acids",
+      "Vitamin E",
+      "Macadamia & Argan Oils"
+    ],
+    "howToUse": "Work a generous dollop evenly through clean damp hair from mid-lengths to ends, leave on for 2–5 minutes, and rinse clean.",
+    "variants": [
+      {
+        "label": "250ml",
+        "price": 2730,
+        "mrp": 3060
+      }
+    ]
+  },
+  {
+    "id": "bf-1698",
+    "slug": "biotop-professional-007-keratin-hair-shampoo-1000-ml",
+    "category": "hair",
+    "subCategory": "Shampoo & Bond Care",
+    "brand": "Biotop Professional",
+    "name": "700 Keratin & Kale Shampoo (1000 ml)",
+    "subtitle": "1000 ml · Hydrolyzed Keratin, Kale & Pro-Vitamin B5 · Sulfate-Free",
+    "price": 4678,
+    "mrp": 4950,
+    "tag": "Bestseller",
+    "rating": 4.6,
+    "reviewCount": 74,
+    "inStock": true,
+    "visualForm": "shampoo",
+    "surfaceTone": "#FFF7F0",
+    "accentTone": "#C25313",
+    "imageUrl": "https://media.beautiful.in/media/catalog/product/cache/7c9a3bac3226bb16a4e00479967ed6c2/7/2/7290019419341-biotop-700-shampoo-keratina-para-cabello-danado.jpg",
+    "galleryImages": [
+      "https://media.beautiful.in/media/catalog/product/cache/7c9a3bac3226bb16a4e00479967ed6c2/7/2/7290019419341-biotop-700-shampoo-keratina-para-cabello-danado.jpg"
+    ],
+    "description": "Smoothing, sulfate- and paraben-free salon shampoo enriched with Hydrolyzed Keratin, calming Kale leaf extract, and Pro-Vitamin B5 to gently cleanse impurities while strengthening and softening coarse, frizzy, or color-treated hair.",
+    "keyIngredients": [
+      "Hydrolyzed Keratin",
+      "Kale Leaf Extract",
+      "Pro-Vitamin B5",
+      "Lactic Acid"
+    ],
+    "howToUse": "Dispense 2–3 pumps into hands, lather with water across scalp and lengths for 30 seconds, rinse thoroughly, and repeat.",
+    "variants": [
+      {
+        "label": "1000 ml",
+        "price": 4678,
+        "mrp": 4950
+      }
+    ]
+  },
+  {
+    "id": "bf-1699",
+    "slug": "biotop-professional-911-quinoa-hair-serum-65-ml",
+    "category": "hair",
+    "subCategory": "Styling",
+    "brand": "Biotop Professional",
+    "name": "911 Quinoa Hair Serum (65 ml)",
+    "subtitle": "65 ml · Quinoa Seed Extract & Vitamin E · Weightless Anti-Frizz",
+    "price": 3376,
+    "mrp": 3780,
+    "tag": "Salon Pro",
+    "rating": 4.7,
+    "reviewCount": 81,
+    "inStock": true,
+    "visualForm": "serum",
+    "surfaceTone": "#FBF7EE",
+    "accentTone": "#9A6B2F",
+    "imageUrl": "https://media.beautiful.in/media/catalog/product/cache/7c9a3bac3226bb16a4e00479967ed6c2/b/p/bp_911quinoa-serum65ml_2023.jpg",
+    "galleryImages": [
+      "https://media.beautiful.in/media/catalog/product/cache/7c9a3bac3226bb16a4e00479967ed6c2/b/p/bp_911quinoa-serum65ml_2023.jpg",
+      "https://media.beautiful.in/media/catalog/product/cache/7c9a3bac3226bb16a4e00479967ed6c2/s/c/screenshot_2024-10-30_at_1.47.54_pm.jpg",
+      "https://media.beautiful.in/media/catalog/product/cache/7c9a3bac3226bb16a4e00479967ed6c2/9/1/911_sand.jpg",
+      "https://media.beautiful.in/media/catalog/product/cache/7c9a3bac3226bb16a4e00479967ed6c2/b/p/bp_911-quinoa_nd-serum-65ml-urigrun-2023-b.jpg",
+      "https://media.beautiful.in/media/catalog/product/cache/7c9a3bac3226bb16a4e00479967ed6c2/9/1/911serumbenefits.jpg",
+      "https://media.beautiful.in/media/catalog/product/cache/7c9a3bac3226bb16a4e00479967ed6c2/b/i/biotop_911-quinoa-serum_texture.jpg",
+      "https://media.beautiful.in/media/catalog/product/cache/7c9a3bac3226bb16a4e00479967ed6c2/b/p/bp_911_quinoa_nd-series_comp_2023.jpg"
+    ],
+    "description": "Lightweight, non-greasy leave-in styling serum powered by superfood quinoa proteins, sunflower seed oil, and vitamins A & E to seal cuticles, tame flyaways, reduce split ends, and leave hair glossy and soft.",
+    "keyIngredients": [
+      "Quinoa Seed Extract",
+      "Sunflower Seed Oil",
+      "Vitamin E",
+      "Vitamin A"
+    ],
+    "howToUse": "Before blow-drying, work 2 pumps evenly through damp mid-lengths to ends; smooth a drop over dry hair to seal frizz and add shine.",
+    "variants": [
+      {
+        "label": "65 ml",
+        "price": 3376,
+        "mrp": 3780
+      }
+    ]
+  },
+  {
+    "id": "bf-1700",
+    "slug": "biotop-700-keratin-and-kale-hair-mask-850-ml",
+    "category": "hair",
+    "subCategory": "Masks & Treatments",
+    "brand": "Biotop Professional",
+    "name": "700 Keratin & Kale Hair Mask (850 ml)",
+    "subtitle": "850 ml · Hydrolyzed Keratin & Kale · Deep Frizz Control",
+    "price": 5612,
+    "mrp": 5940,
+    "tag": "Salon Pro",
+    "rating": 4.8,
+    "reviewCount": 88,
+    "inStock": true,
+    "visualForm": "mask",
+    "surfaceTone": "#FFF7F0",
+    "accentTone": "#C25313",
+    "imageUrl": "https://media.beautiful.in/media/catalog/product/cache/7c9a3bac3226bb16a4e00479967ed6c2/7/0/700-keratin_kale-mask-850ml.jpg",
+    "galleryImages": [
+      "https://media.beautiful.in/media/catalog/product/cache/7c9a3bac3226bb16a4e00479967ed6c2/7/0/700-keratin_kale-mask-850ml.jpg"
+    ],
+    "description": "Intensive keratin smoothing mask fortified with Hydrolyzed Keratin, Kale leaf extract, Pro-Vitamin B5, Vitamin E, and Castor oil to rebuild damaged fibers, tame coarse frizz, and boost mirror-like shine—safe for color-treated hair.",
+    "keyIngredients": [
+      "Hydrolyzed Keratin",
+      "Kale Leaf Extract",
+      "Pro-Vitamin B5",
+      "Vitamin E"
+    ],
+    "howToUse": "Apply a generous amount through damp hair from midsection to tips, leave for 2–5 minutes (or 30 seconds for express 700 conditioning), and rinse completely.",
+    "variants": [
+      {
+        "label": "850 ml",
+        "price": 5612,
+        "mrp": 5940
+      }
+    ]
+  },
+  {
+    "id": "bf-1701",
+    "slug": "biotop-professional-911-quinoa-hair-mask-850-ml",
+    "category": "hair",
+    "subCategory": "Masks & Treatments",
+    "brand": "Biotop Professional",
+    "name": "911 Quinoa Hair Mask (850 ml)",
+    "subtitle": "850 ml · Quinoa Proteins & Essential Vitamins · Intense Repair",
+    "price": 5612,
+    "mrp": 5940,
+    "tag": "Bestseller",
+    "rating": 4.9,
+    "reviewCount": 34,
+    "inStock": true,
+    "visualForm": "mask",
+    "surfaceTone": "#FBF7EE",
+    "accentTone": "#9A6B2F",
+    "imageUrl": "https://media.beautiful.in/media/catalog/product/cache/7c9a3bac3226bb16a4e00479967ed6c2/7/2/7290017834733-1.jpeg",
+    "galleryImages": [
+      "https://media.beautiful.in/media/catalog/product/cache/7c9a3bac3226bb16a4e00479967ed6c2/7/2/7290017834733-1.jpeg"
+    ],
+    "description": "Rich, indulgent restorative hair mask packed with superfood Quinoa proteins, minerals, and vitamins to penetrate the hair fiber, rebuild elasticity, and revive chemically or environmentally stressed hair.",
+    "keyIngredients": [
+      "Quinoa Seed Extract",
+      "Essential Amino Acids",
+      "Vitamin E",
+      "Macadamia & Argan Oils"
+    ],
+    "howToUse": "Work a generous dollop evenly through clean damp hair from mid-lengths to ends, leave on for 2–5 minutes, and rinse clean.",
+    "variants": [
+      {
+        "label": "850 ml",
+        "price": 5612,
+        "mrp": 5940
+      }
+    ]
+  },
+  {
+    "id": "bf-1702",
+    "slug": "biotop-keratin-hair-mask-8-45",
+    "category": "hair",
+    "subCategory": "Masks & Treatments",
+    "brand": "Biotop Professional",
+    "name": "700 Keratin & Kale Fast-Repair Hair Mask (250 ml)",
+    "subtitle": "250 ml · Hydrolyzed Keratin & Kale · Deep Frizz Control",
+    "price": 2730,
+    "mrp": 3060,
+    "tag": "Salon Pro",
+    "rating": 4.6,
+    "reviewCount": 41,
+    "inStock": true,
+    "visualForm": "mask",
+    "surfaceTone": "#FFF7F0",
+    "accentTone": "#C25313",
+    "imageUrl": "https://media.beautiful.in/media/catalog/product/cache/7c9a3bac3226bb16a4e00479967ed6c2/0/0/001951278-1_optimised.jpg",
+    "galleryImages": [
+      "https://media.beautiful.in/media/catalog/product/cache/7c9a3bac3226bb16a4e00479967ed6c2/0/0/001951278-1_optimised.jpg",
+      "https://media.beautiful.in/media/catalog/product/cache/7c9a3bac3226bb16a4e00479967ed6c2/0/0/001951278-2_optimised.jpg",
+      "https://media.beautiful.in/media/catalog/product/cache/7c9a3bac3226bb16a4e00479967ed6c2/0/0/001951278-3_optimised.jpg",
+      "https://media.beautiful.in/media/catalog/product/cache/7c9a3bac3226bb16a4e00479967ed6c2/0/0/001951278-4_optimised.jpg",
+      "https://media.beautiful.in/media/catalog/product/cache/7c9a3bac3226bb16a4e00479967ed6c2/0/0/001951278-5_optimised.jpg",
+      "https://media.beautiful.in/media/catalog/product/cache/7c9a3bac3226bb16a4e00479967ed6c2/0/0/001951278-6_optimised.jpg"
+    ],
+    "description": "Intensive keratin smoothing mask fortified with Hydrolyzed Keratin, Kale leaf extract, Pro-Vitamin B5, Vitamin E, and Castor oil to rebuild damaged fibers, tame coarse frizz, and boost mirror-like shine—safe for color-treated hair.",
+    "keyIngredients": [
+      "Hydrolyzed Keratin",
+      "Kale Leaf Extract",
+      "Pro-Vitamin B5",
+      "Vitamin E"
+    ],
+    "howToUse": "Apply a generous amount through damp hair from midsection to tips, leave for 2–5 minutes (or 30 seconds for express 700 conditioning), and rinse completely.",
+    "variants": [
+      {
+        "label": "250 ml",
+        "price": 2730,
+        "mrp": 3060
+      }
+    ]
+  }
+];
+
+export const JIMMY_CHOO_IMPORT_PRODUCTS: Product[] = [
+  {
+    id: 'bf-1703',
+    slug: 'illicit-woman-edp',
+    category: 'fragrance',
+    subCategory: 'Eau de Parfum',
+    brand: 'Jimmy Choo',
+    name: 'Illicit Woman EDP',
+    subtitle: '100 ml · Ginger, Jasmine Sambac, Honey & Amber',
+    price: 5899,
+    mrp: 7600,
+    tag: 'Bestseller',
+    rating: 4.8,
+    reviewCount: 164,
+    inStock: true,
+    visualForm: 'perfume',
+    surfaceTone: '#FCF7EF',
+    accentTone: '#B57B2E',
+    imageUrl: 'https://cdn.shopify.com/s/files/1/0494/5353/1290/files/JimmyChooIllicitEDP100ml_1.jpg?v=1728476870',
+    galleryImages: [
+      'https://cdn.shopify.com/s/files/1/0494/5353/1290/files/JimmyChooIllicitEDP100ml_1.jpg?v=1728476870',
+    ],
+    description:
+      'A hypnotic, modern floral eau de parfum opening with zesty ginger and bitter orange over a luminous heart of jasmine sambac, orange blossom, and rose, melting into warm honey, amber, caramel, sandalwood, vanilla, and cashmere wood.',
+    keyIngredients: ['Ginger & Bitter Orange', 'Jasmine Sambac & Rose', 'Honey & Amber Accord', 'Sandalwood & Cashmere Wood'],
+    howToUse: 'Mist lightly onto pulse points at wrists, neck, and behind the ears for a warm golden floral trail.',
+    variants: [{ label: '100 ml EDP', price: 5899, mrp: 7600 }],
+  },
+  {
+    id: 'bf-1704',
+    slug: 'jimmy-choo-man-intense-edt',
+    category: 'fragrance',
+    subCategory: 'Eau de Toilette',
+    brand: 'Jimmy Choo',
+    name: 'Man Intense EDT',
+    subtitle: '100 ml / 200 ml · Honeydew Melon, Black Pepper & Tonka Bean',
+    price: 5349,
+    mrp: 8650,
+    tag: 'Bestseller',
+    rating: 4.8,
+    reviewCount: 142,
+    inStock: true,
+    visualForm: 'perfume',
+    surfaceTone: '#F1F2F4',
+    accentTone: '#2D3138',
+    imageUrl: 'https://cdn.shopify.com/s/files/1/0494/5353/1290/files/JimmyChooManIntense100ml.png?v=1763029855',
+    galleryImages: [
+      'https://cdn.shopify.com/s/files/1/0494/5353/1290/files/JimmyChooManIntense100ml.png?v=1763029855',
+      'https://cdn.shopify.com/s/files/1/0494/5353/1290/files/Jimmy_Choo_Intense_EDT_200ml.png?v=1775888896',
+    ],
+    description:
+      'Deeper, heightened interpretation of Jimmy Choo Man pairing crisp melon, lavender, and mandarin orange with aromatic geranium, artemisia, and bold black pepper, anchored by rich tonka bean, patchouli, and labdanum.',
+    keyIngredients: ['Melon & Mandarin Orange', 'Lavender & Artemisia', 'Black Pepper & Geranium', 'Tonka Bean, Patchouli & Labdanum'],
+    howToUse: 'Apply 2–3 sprays to neck and chest pulse points for crisp evening projection and longevity.',
+    variants: [
+      { label: '100 ml EDT', price: 5349, mrp: 8650 },
+      { label: '200 ml EDT', price: 8399, mrp: 11500 },
+    ],
+  },
+  {
+    id: 'bf-1705',
+    slug: 'i-want-choo-forever-edp',
+    category: 'fragrance',
+    subCategory: 'Eau de Parfum',
+    brand: 'Jimmy Choo',
+    name: 'I Want Choo Forever Woman EDP',
+    subtitle: '100 ml · Wild Strawberry, Black Cherry Liqueur & Tonka Bean',
+    price: 8499,
+    mrp: 10550,
+    tag: 'Luxury',
+    rating: 4.9,
+    reviewCount: 196,
+    inStock: true,
+    visualForm: 'perfume',
+    surfaceTone: '#F7EEF2',
+    accentTone: '#7E2144',
+    imageUrl: 'https://cdn.shopify.com/s/files/1/0494/5353/1290/files/jimmy-choo_i-want-choo-forever_edp-100ml_01_primary.jpg?v=1793967695',
+    galleryImages: [
+      'https://cdn.shopify.com/s/files/1/0494/5353/1290/files/jimmy-choo_i-want-choo-forever_edp-100ml_01_primary.jpg?v=1793967695',
+      'https://cdn.shopify.com/s/files/1/0494/5353/1290/files/jimmy-choo_i-want-choo-forever_edp-100ml_02_packaging.jpg?v=1793967729',
+      'https://cdn.shopify.com/s/files/1/0494/5353/1290/files/jimmy-choo_i-want-choo-forever_edp-100ml_04_macro.jpg?v=1793967729',
+      'https://cdn.shopify.com/s/files/1/0494/5353/1290/files/jimmy-choo_i-want-choo-forever_edp-100ml_05_conceptual.jpg?v=1794377121',
+    ],
+    description:
+      'An intoxicating chypre-ambery gourmand eau de parfum built for glamorous evening celebrations, layering juicy rose, pink peppercorn, and wild strawberry over dark cherry liqueur, bitter almond oil, jasmine sambac, moss accord, vanilla, and tonka beans.',
+    keyIngredients: ['Wild Strawberry & Pink Pepper', 'Juicy Rose & Jasmine Sambac', 'Black Cherry Liqueur & Bitter Almond', 'Vanilla, Moss & Tonka Bean'],
+    howToUse: 'Spray onto collarbone, inner wrists, and hair mist zone for an enduring evening sillage.',
+    variants: [{ label: '100 ml EDP', price: 8499, mrp: 10550 }],
+  },
+  {
+    id: 'bf-1706',
+    slug: 'jimmy-choo-woman-edp-100ml',
+    category: 'fragrance',
+    subCategory: 'Eau de Parfum',
+    brand: 'Jimmy Choo',
+    name: 'Jimmy Choo Signature Woman EDP',
+    subtitle: '100 ml · Pear, Tiger Orchid, Sweet Toffee & Patchouli',
+    price: 6499,
+    mrp: 9900,
+    tag: 'Luxury',
+    rating: 4.8,
+    reviewCount: 228,
+    inStock: true,
+    visualForm: 'perfume',
+    surfaceTone: '#FBF3F6',
+    accentTone: '#A34866',
+    imageUrl: 'https://cdn.shopify.com/s/files/1/0494/5353/1290/files/JimmyChooEDP100mlcopy.jpg?v=1722666637',
+    galleryImages: [
+      'https://cdn.shopify.com/s/files/1/0494/5353/1290/files/JimmyChooEDP100mlcopy.jpg?v=1722666637',
+    ],
+    description:
+      'The house’s signature fruity-chypre eau de parfum enveloping luminous pear, mandarin orange, and crisp green notes around an exotic tiger orchid heart, finishing in warm sweet toffee and rich Indonesian patchouli.',
+    keyIngredients: ['Crisp Pear & Mandarin Orange', 'Green Notes', 'Tiger Orchid', 'Sweet Toffee & Patchouli'],
+    howToUse: 'Spray cleanly onto dry pulse points at wrists and neck; allow to settle naturally without rubbing.',
+    variants: [{ label: '100 ml EDP', price: 6499, mrp: 9900 }],
+  },
+  {
+    id: 'bf-1707',
+    slug: 'jimmy-choo-man-aqua-edt',
+    category: 'fragrance',
+    subCategory: 'Eau de Toilette',
+    brand: 'Jimmy Choo',
+    name: 'Man Aqua EDT',
+    subtitle: '100 ml · Cardamom, Marine Accord, Clary Sage & Salted Moss',
+    price: 7499,
+    mrp: 11000,
+    tag: 'New',
+    rating: 4.8,
+    reviewCount: 118,
+    inStock: true,
+    visualForm: 'perfume',
+    surfaceTone: '#EFF6FA',
+    accentTone: '#2A6F8E',
+    imageUrl: 'https://cdn.shopify.com/s/files/1/0494/5353/1290/files/jimmy-choo_jimmy-choo-aqua_edt-100ml_01_primary.jpg?v=1793967964',
+    galleryImages: [
+      'https://cdn.shopify.com/s/files/1/0494/5353/1290/files/jimmy-choo_jimmy-choo-aqua_edt-100ml_01_primary.jpg?v=1793967964',
+      'https://cdn.shopify.com/s/files/1/0494/5353/1290/files/jimmy-choo_jimmy-choo-aqua_edt-100ml_04_macro.jpg?v=1793967980',
+      'https://cdn.shopify.com/s/files/1/0494/5353/1290/files/jimmy-choo_jimmy-choo-aqua_edt-100ml_05_conceptual.jpg?v=1794377220',
+    ],
+    description:
+      'A woody-marine fougère crafted by perfumers Paul Guerlain and Julien Rasquinet, pairing sparkling grapefruit and cardamom spice with crisp seawater, geranium, and clary sage over an anchor of patchouli and salted moss.',
+    keyIngredients: ['Cardamom & Grapefruit', 'Marine Accord & Clary Sage', 'Geranium Leaf', 'Patchouli & Salted Moss'],
+    howToUse: 'Mist onto collarbone and wrists after showering for a brisk, ocean-inspired daytime signature.',
+    variants: [{ label: '100 ml EDT', price: 7499, mrp: 11000 }],
+  },
+  {
+    id: 'bf-1708',
+    slug: 'i-want-choo-edp',
+    category: 'fragrance',
+    subCategory: 'Eau de Parfum',
+    brand: 'Jimmy Choo',
+    name: 'I Want Choo Woman EDP',
+    subtitle: '100 ml · Mandarin, Velvet Peach, Red Spider Lily & Vanilla',
+    price: 8499,
+    mrp: 10550,
+    tag: 'Bestseller',
+    rating: 4.9,
+    reviewCount: 204,
+    inStock: true,
+    visualForm: 'perfume',
+    surfaceTone: '#FCF4F0',
+    accentTone: '#C46F4B',
+    imageUrl: 'https://cdn.shopify.com/s/files/1/0494/5353/1290/files/IWantChooEaudeParfum100ml.png?v=1783666244',
+    galleryImages: [
+      'https://cdn.shopify.com/s/files/1/0494/5353/1290/files/IWantChooEaudeParfum100ml.png?v=1783666244',
+      'https://cdn.shopify.com/s/files/1/0494/5353/1290/files/JIMMYCHOOnocolorIWantChoo.jpg?v=1783666243',
+    ],
+    description:
+      'Uplifting oriental-floral eau de parfum sparkling with juicy mandarin and velvety peach before revealing hypnotic red spider lily and jasmine sambac, rounded by creamy vanilla and warm benzoin resin.',
+    keyIngredients: ['Mandarin Juice & Velvet Peach', 'Red Spider Lily', 'Jasmine Sambac', 'Vanilla & Benzoin Resin'],
+    howToUse: 'Apply 2 sprays to warm pulse points at neck and wrists before going out.',
+    variants: [{ label: '100 ml EDP', price: 8499, mrp: 10550 }],
+  },
+  {
+    id: 'bf-1709',
+    slug: 'jimmy-choo-floral-edt',
+    category: 'fragrance',
+    subCategory: 'Eau de Toilette',
+    brand: 'Jimmy Choo',
+    name: 'Floral Woman EDT',
+    subtitle: '90 ml · Nectarine, Magnolia, Sweet Pea & Ambroxan',
+    price: 5999,
+    mrp: 8400,
+    tag: 'New',
+    rating: 4.7,
+    reviewCount: 94,
+    inStock: true,
+    visualForm: 'perfume',
+    surfaceTone: '#F4F9F5',
+    accentTone: '#528A68',
+    imageUrl: 'https://cdn.shopify.com/s/files/1/0494/5353/1290/files/JimmyChooFloralEDT90ml.png?v=1783664660',
+    galleryImages: [
+      'https://cdn.shopify.com/s/files/1/0494/5353/1290/files/JimmyChooFloralEDT90ml.png?v=1783664660',
+      'https://cdn.shopify.com/s/files/1/0494/5353/1290/files/JimmyChoofloral90ml1.jpg?v=1783664661',
+    ],
+    description:
+      'Luminous floral-fruity eau de toilette evoking sunlit springtime blossoms, blending crisp bergamot, tangerine, and nectarine with sheer magnolia flower, apricot blossom, sweet pea, soft musk, and ambroxan.',
+    keyIngredients: ['Bergamot, Tangerine & Nectarine', 'Magnolia & Sweet Pea', 'Apricot Blossom', 'Soft Musk & Ambroxan'],
+    howToUse: 'Spray lightly across neck and wrists throughout the day for a breezy floral aura.',
+    variants: [{ label: '90 ml EDT', price: 5999, mrp: 8400 }],
+  },
+  {
+    id: 'bf-1710',
+    slug: 'jimmy-choo-eau-de-toilette',
+    category: 'fragrance',
+    subCategory: 'Eau de Toilette',
+    brand: 'Jimmy Choo',
+    name: 'Jimmy Choo Signature Woman EDT',
+    subtitle: '100 ml · Crisp Pear, Taif Rose, Orchid & Virginia Cedar',
+    price: 5299,
+    mrp: 8400,
+    tag: 'Bestseller',
+    rating: 4.7,
+    reviewCount: 112,
+    inStock: true,
+    visualForm: 'perfume',
+    surfaceTone: '#FAF2F5',
+    accentTone: '#B55B7A',
+    imageUrl: 'https://cdn.shopify.com/s/files/1/0494/5353/1290/files/JimmyChooWomenEDT100ml.png?v=1783659192',
+    galleryImages: [
+      'https://cdn.shopify.com/s/files/1/0494/5353/1290/files/JimmyChooWomenEDT100ml.png?v=1783659192',
+    ],
+    description:
+      'A radiant floral-fruity eau de toilette with a modern woody base, opening with juicy pear, crisp green notes, and lively ginger over luminous Taif rose and exotic orchid, settling into smooth Virginia cedar.',
+    keyIngredients: ['Pear & Ginger', 'Green Notes', 'Taif Rose & Exotic Orchid', 'Virginia Cedarwood'],
+    howToUse: 'Mist onto collarbone and inner elbows for an effortless daytime floral finish.',
+    variants: [{ label: '100 ml EDT', price: 5299, mrp: 8400 }],
+  },
+  {
+    id: 'bf-1711',
+    slug: 'jimmy-choo-man-extreme-edp',
+    category: 'fragrance',
+    subCategory: 'Eau de Parfum',
+    brand: 'Jimmy Choo',
+    name: 'Man Extreme EDP',
+    subtitle: '100 ml · Red Thyme, Black Pepper, Clary Sage & Tonka Bean',
+    price: 6749,
+    mrp: 9450,
+    tag: 'New',
+    rating: 4.8,
+    reviewCount: 89,
+    inStock: true,
+    visualForm: 'perfume',
+    surfaceTone: '#FAF1F1',
+    accentTone: '#9C2727',
+    imageUrl: 'https://cdn.shopify.com/s/files/1/0494/5353/1290/files/JIMMYCHOOMANEXTREMEEDP100ML.png?v=1781001483',
+    galleryImages: [
+      'https://cdn.shopify.com/s/files/1/0494/5353/1290/files/JIMMYCHOOMANEXTREMEEDP100ML.png?v=1781001483',
+    ],
+    description:
+      'Bold woody-aromatic amber eau de parfum housed in a crimson-lacquered flask, heightening spiced red thyme and black pepper over crisp clary sage and geranium onto smooth tonka bean and vetiver.',
+    keyIngredients: ['Red Thyme & Black Pepper', 'Clary Sage', 'Geranium', 'Tonka Bean & Vetiver'],
+    howToUse: 'Apply 2 sprays onto pulse points at neck and chest for rich year-round wear.',
+    variants: [{ label: '100 ml EDP', price: 6749, mrp: 9450 }],
+  },
+  {
+    id: 'bf-1712',
+    slug: 'illicit-flower-women-edt',
+    category: 'fragrance',
+    subCategory: 'Eau de Toilette',
+    brand: 'Jimmy Choo',
+    name: 'Illicit Flower Women EDT',
+    subtitle: '100 ml · Apricot, Grapefruit Blossom, Rose & Cashmere Wood',
+    price: 6199,
+    mrp: 7600,
+    tag: 'New',
+    rating: 4.7,
+    reviewCount: 78,
+    inStock: true,
+    visualForm: 'perfume',
+    surfaceTone: '#FDF3F5',
+    accentTone: '#C85E79',
+    imageUrl: 'https://cdn.shopify.com/s/files/1/0494/5353/1290/files/Illicit_Flower_EDT_100ml.png?v=1775907246',
+    galleryImages: [
+      'https://cdn.shopify.com/s/files/1/0494/5353/1290/files/Illicit_Flower_EDT_100ml.png?v=1775907246',
+    ],
+    description:
+      'Bright floral-woody musk eau de toilette layering juicy apricot and mandarin orange with airy grapefruit blossom, freesia, rose, pear, and jasmine over soft sandalwood, cashmere wood, vanilla, and benzoin.',
+    keyIngredients: ['Mandarin Orange & Apricot', 'Grapefruit Blossom & Freesia', 'Rose & Jasmine', 'Cashmere Wood & Musk'],
+    howToUse: 'Spray generously on pulse points for an uplifting spring-to-summer floral trail.',
+    variants: [{ label: '100 ml EDT', price: 6199, mrp: 7600 }],
+  },
+  {
+    id: 'bf-1713',
+    slug: 'jimmy-choo-flash-edp',
+    category: 'fragrance',
+    subCategory: 'Eau de Parfum',
+    brand: 'Jimmy Choo',
+    name: 'Flash Woman EDP',
+    subtitle: '100 ml · Pink Pepper, Strawberry, Tuberose & White Wood',
+    price: 5449,
+    mrp: 7900,
+    tag: 'Luxury',
+    rating: 4.7,
+    reviewCount: 105,
+    inStock: true,
+    visualForm: 'perfume',
+    surfaceTone: '#F6F2FA',
+    accentTone: '#6C4A8E',
+    imageUrl: 'https://cdn.shopify.com/s/files/1/0494/5353/1290/files/JimmyChooFlashEDP100ml.png?v=1775714343',
+    galleryImages: [
+      'https://cdn.shopify.com/s/files/1/0494/5353/1290/files/JimmyChooFlashEDP100ml.png?v=1775714343',
+    ],
+    description:
+      'Effervescent white-floral eau de parfum sparked by sparkling pink pepper, strawberry, and tangerine above a radiant bouquet of tuberose, white lily, and jasmine on powdery heliotrope and pale white woods.',
+    keyIngredients: ['Pink Pepper & Tangerine', 'Strawberry', 'Tuberose, White Lily & Jasmine', 'Heliotrope & White Wood'],
+    howToUse: 'Mist onto wrists and décolletage before evening plans for shimmering white-floral projection.',
+    variants: [{ label: '100 ml EDP', price: 5449, mrp: 7900 }],
+  },
+  {
+    id: 'bf-1714',
+    slug: 'jimmy-choo-fever-edp',
+    category: 'fragrance',
+    subCategory: 'Eau de Parfum',
+    brand: 'Jimmy Choo',
+    name: 'Fever Woman EDP',
+    subtitle: '100 ml · Black Plum, Heliotrope, Vanilla Orchid & Roasted Coffee',
+    price: 6299,
+    mrp: 9750,
+    tag: 'Bestseller',
+    rating: 4.8,
+    reviewCount: 156,
+    inStock: true,
+    visualForm: 'perfume',
+    surfaceTone: '#F7EFF4',
+    accentTone: '#6E264D',
+    imageUrl: 'https://cdn.shopify.com/s/files/1/0494/5353/1290/files/FeverEDP100ml.png?v=1764407235',
+    galleryImages: [
+      'https://cdn.shopify.com/s/files/1/0494/5353/1290/files/FeverEDP100ml.png?v=1764407235',
+    ],
+    description:
+      'Addictive floral-gourmand eau de parfum crafted for after-hours allure, uniting syrupy black plum, lychee, and grapefruit with velvety heliotrope, vanilla orchid, jasmine, orange blossom, roasted coffee, hazelnut, and tonka bean.',
+    keyIngredients: ['Black Plum & Lychee', 'Heliotrope & Vanilla Orchid', 'Roasted Coffee & Hazelnut', 'Tonka Bean & Sandalwood'],
+    howToUse: 'Apply 1–2 sprays to neck and wrists to release the warm vanilla-tonka dry-down through evening wear.',
+    variants: [{ label: '100 ml EDP', price: 6299, mrp: 9750 }],
+  },
+  {
+    id: 'bf-1715',
+    slug: 'i-want-choo-le-parfum',
+    category: 'fragrance',
+    subCategory: 'Eau de Parfum',
+    brand: 'Jimmy Choo',
+    name: 'I Want Choo Le Parfum Woman',
+    subtitle: '100 ml · Blackberry, Pear, Jasmine & Praline Accord',
+    price: 8399,
+    mrp: 12400,
+    tag: 'Luxury',
+    rating: 4.9,
+    reviewCount: 134,
+    inStock: true,
+    visualForm: 'perfume',
+    surfaceTone: '#FBF7EE',
+    accentTone: '#9C732B',
+    imageUrl: 'https://cdn.shopify.com/s/files/1/0494/5353/1290/files/IWantChooLeParfum100ml.png?v=1763720058',
+    galleryImages: [
+      'https://cdn.shopify.com/s/files/1/0494/5353/1290/files/IWantChooLeParfum100ml.png?v=1763720058',
+    ],
+    description:
+      'Opulent, high-concentration floral-fruity gourmand parfum encased in a metallic gold bottle, pairing succulent pear, blackberry, and gardenia with earthy patchouli, jasmine, ambrette, rich praline, creamy sandalwood, and moss.',
+    keyIngredients: ['Pear, Blackberry & Gardenia', 'Jasmine & Ambrette', 'Patchouli', 'Praline, Sandalwood & Moss'],
+    howToUse: 'Mist lightly onto pulse points; concentrated parfum extract delivers long-lasting richness from dusk to night.',
+    variants: [{ label: '100 ml EDP', price: 8399, mrp: 12400 }],
+  },
+  {
+    id: 'bf-1716',
+    slug: 'jimmy-choo-man-blue-edt',
+    category: 'fragrance',
+    subCategory: 'Eau de Toilette',
+    brand: 'Jimmy Choo',
+    name: 'Man Blue EDT',
+    subtitle: '100 ml · Clary Sage, Leather, Bergamot & Sandalwood',
+    price: 5299,
+    mrp: 8300,
+    tag: 'Bestseller',
+    rating: 4.8,
+    reviewCount: 149,
+    inStock: true,
+    visualForm: 'perfume',
+    surfaceTone: '#EFF3F8',
+    accentTone: '#284B78',
+    imageUrl: 'https://cdn.shopify.com/s/files/1/0494/5353/1290/files/JimmyChooManBlue100ml_e422262a-7d5b-4f3d-877f-e82974fcb534.png?v=1763030785',
+    galleryImages: [
+      'https://cdn.shopify.com/s/files/1/0494/5353/1290/files/JimmyChooManBlue100ml_e422262a-7d5b-4f3d-877f-e82974fcb534.png?v=1763030785',
+    ],
+    description:
+      'Contemporary woody-aromatic leathery eau de toilette designed for work-to-weekend versatility, blending clary sage, black pepper, bergamot, and lavender with supple leather, ambergris, apple, and pineapple over creamy vanilla, sandalwood, and vetiver.',
+    keyIngredients: ['Lavender, Bergamot & Clary Sage', 'Black Pepper', 'Supple Leather & Ambergris', 'Vanilla, Sandalwood & Vetiver'],
+    howToUse: 'Spray onto chest and pulse points for an effortless, clean woody-leather signature.',
+    variants: [{ label: '100 ml EDT', price: 5299, mrp: 8300 }],
+  },
+];
+
+export const SUGAR_COSMETICS_PRODUCTS: Product[] = [
+  {
+    "id": "bf-1717",
+    "slug": "sugar-grand-finale-dewy-setting-mist",
+    "category": "makeup",
+    "subCategory": "Face",
+    "brand": "Sugar Cosmetics",
+    "name": "Grand Finale Dewy Setting Mist",
+    "subtitle": "Face · SUGAR Cosmetics",
+    "price": 674,
+    "mrp": 749,
+    "tag": "New",
+    "rating": 4.7,
+    "reviewCount": 68,
+    "inStock": true,
+    "visualForm": "mist",
+    "surfaceTone": "#FCF7EE",
+    "accentTone": "#B57B2E",
+    "imageUrl": "https://media.beautiful.in/media/catalog/product/cache/7c9a3bac3226bb16a4e00479967ed6c2/8/9/8904320704902-4.webp",
+    "galleryImages": [
+      "https://media.beautiful.in/media/catalog/product/cache/7c9a3bac3226bb16a4e00479967ed6c2/8/9/8904320704902-4.webp",
+      "https://media.beautiful.in/media/catalog/product/cache/7c9a3bac3226bb16a4e00479967ed6c2/8/9/8904320704902-1.webp",
+      "https://media.beautiful.in/media/catalog/product/cache/7c9a3bac3226bb16a4e00479967ed6c2/8/9/8904320704902-2.jpg",
+      "https://media.beautiful.in/media/catalog/product/cache/7c9a3bac3226bb16a4e00479967ed6c2/8/9/8904320704902-3.webp",
+      "https://media.beautiful.in/media/catalog/product/cache/7c9a3bac3226bb16a4e00479967ed6c2/8/9/8904320704902-5.webp",
+      "https://media.beautiful.in/media/catalog/product/cache/7c9a3bac3226bb16a4e00479967ed6c2/8/9/8904320704902-6.webp"
+    ],
+    "description": "Girls, it's time to bid a farewell to melting and moving makeup and welcome a one-stop solution for all your Makeup setting needs. The SUGAR Grand Finale Setting Mist is here to lock and seal your makeup!",
+    "keyIngredients": [
+      "Micro-Blurring Silica",
+      "Vitamin E",
+      "Skin-Conditioning Emollients"
+    ],
+    "howToUse": "Shake well, hold 15–20 cm from face with eyes closed, and mist in an X-and-T motion to lock makeup in place.",
+    "variants": [
+      {
+        "label": "Standard",
+        "price": 674,
+        "mrp": 749
+      }
+    ]
+  },
+  {
+    "id": "bf-1718",
+    "slug": "sugar-all-set-to-go-translucent-powder",
+    "category": "makeup",
+    "subCategory": "Face",
+    "brand": "Sugar Cosmetics",
+    "name": "All Set To Go Translucent Powder",
+    "subtitle": "Face · SUGAR Cosmetics",
+    "price": 584,
+    "mrp": 649,
+    "tag": "New",
+    "rating": 4.7,
+    "reviewCount": 68,
+    "inStock": true,
+    "visualForm": "jar",
+    "surfaceTone": "#FBF5F2",
+    "accentTone": "#9C5B43",
+    "imageUrl": "https://media.beautiful.in/media/catalog/product/cache/7c9a3bac3226bb16a4e00479967ed6c2/8/9/8906090495004-1.webp",
+    "galleryImages": [
+      "https://media.beautiful.in/media/catalog/product/cache/7c9a3bac3226bb16a4e00479967ed6c2/8/9/8906090495004-1.webp",
+      "https://media.beautiful.in/media/catalog/product/cache/7c9a3bac3226bb16a4e00479967ed6c2/8/9/8906090495004-2.webp",
+      "https://media.beautiful.in/media/catalog/product/cache/7c9a3bac3226bb16a4e00479967ed6c2/8/9/8906090495004-3.webp",
+      "https://media.beautiful.in/media/catalog/product/cache/7c9a3bac3226bb16a4e00479967ed6c2/8/9/8906090495004-4.jpg",
+      "https://media.beautiful.in/media/catalog/product/cache/7c9a3bac3226bb16a4e00479967ed6c2/8/9/8906090495004-5.webp"
+    ],
+    "description": "The fastest route to looking picture-perfect around the clock - say hello to the all-new SUGAR All Set To Go Translucent Powder! Crafted to lock in the base and mask the shine, this lightweight mattifying powder keeps you looking stunningly fresh throughout the day.",
+    "keyIngredients": [
+      "Micro-Blurring Silica",
+      "Vitamin E",
+      "Skin-Conditioning Emollients"
+    ],
+    "howToUse": "Press lightly onto the T-zone and under-eyes with a puff or fluffy brush to blur pores and control shine.",
+    "variants": [
+      {
+        "label": "Standard",
+        "price": 584,
+        "mrp": 649
+      }
+    ]
+  },
+  {
+    "id": "bf-1719",
+    "slug": "sugar-gloss-boss-24hr-eyeliner-01-back-in-black-black",
+    "category": "makeup",
+    "subCategory": "Eyes",
+    "brand": "Sugar Cosmetics",
+    "name": "Gloss Boss 24HR Eyeliner - 01 Back In Black (Black)",
+    "subtitle": "Eyes · SUGAR Cosmetics",
+    "price": 494,
+    "mrp": 549,
+    "tag": "New",
+    "rating": 4.7,
+    "reviewCount": 68,
+    "inStock": true,
+    "visualForm": "concealer",
+    "surfaceTone": "#F2F3F7",
+    "accentTone": "#232533",
+    "imageUrl": "https://media.beautiful.in/media/catalog/product/cache/7c9a3bac3226bb16a4e00479967ed6c2/8/9/8904320706906-4.webp",
+    "galleryImages": [
+      "https://media.beautiful.in/media/catalog/product/cache/7c9a3bac3226bb16a4e00479967ed6c2/8/9/8904320706906-4.webp",
+      "https://media.beautiful.in/media/catalog/product/cache/7c9a3bac3226bb16a4e00479967ed6c2/8/9/8904320706906-1.webp",
+      "https://media.beautiful.in/media/catalog/product/cache/7c9a3bac3226bb16a4e00479967ed6c2/8/9/8904320706906-2.webp",
+      "https://media.beautiful.in/media/catalog/product/cache/7c9a3bac3226bb16a4e00479967ed6c2/8/9/8904320706906-3.webp",
+      "https://media.beautiful.in/media/catalog/product/cache/7c9a3bac3226bb16a4e00479967ed6c2/8/9/8904320706906-5.webp"
+    ],
+    "description": "Eye makeup enthusiasts rejoice! With its incredible shine and luxurious finish, please put your lids together for the SUGAR Gloss Boss 24HR Eyeliner - a highly-pigmented, party-wear eyeliner that dries instantly and leaves you with an intense, smudgeproof look for 24 straight hours.",
+    "keyIngredients": [
+      "Intense Carbon Pigments",
+      "Castor Oil",
+      "Smudge-Resistant Waxes"
+    ],
+    "howToUse": "Glide cleanly along the upper lash line or waterline from inner corner outward for smudge-proof definition.",
+    "variants": [
+      {
+        "label": "Standard",
+        "price": 494,
+        "mrp": 549
+      }
+    ]
+  },
+  {
+    "id": "bf-1720",
+    "slug": "sugar-born-to-wing-gel-eyeliner-01-blackmagic-woman-black",
+    "category": "makeup",
+    "subCategory": "Eyes",
+    "brand": "Sugar Cosmetics",
+    "name": "Born To Wing Gel Eyeliner - 01 Blackmagic Woman (Black)",
+    "subtitle": "Eyes · SUGAR Cosmetics",
+    "price": 584,
+    "mrp": 649,
+    "tag": "New",
+    "rating": 4.7,
+    "reviewCount": 68,
+    "inStock": true,
+    "visualForm": "jar",
+    "surfaceTone": "#F2F3F7",
+    "accentTone": "#232533",
+    "imageUrl": "https://media.beautiful.in/media/catalog/product/cache/7c9a3bac3226bb16a4e00479967ed6c2/s/u/sugarcosmetics-8906090495660-base.jpg",
+    "galleryImages": [
+      "https://media.beautiful.in/media/catalog/product/cache/7c9a3bac3226bb16a4e00479967ed6c2/s/u/sugarcosmetics-8906090495660-base.jpg",
+      "https://media.beautiful.in/media/catalog/product/cache/7c9a3bac3226bb16a4e00479967ed6c2/8/9/8906090495660-1.webp",
+      "https://media.beautiful.in/media/catalog/product/cache/7c9a3bac3226bb16a4e00479967ed6c2/8/9/8906090495660-2.webp",
+      "https://media.beautiful.in/media/catalog/product/cache/7c9a3bac3226bb16a4e00479967ed6c2/8/9/8906090495660-3.webp",
+      "https://media.beautiful.in/media/catalog/product/cache/7c9a3bac3226bb16a4e00479967ed6c2/8/9/8906090495660-4.webp",
+      "https://media.beautiful.in/media/catalog/product/cache/7c9a3bac3226bb16a4e00479967ed6c2/8/9/8906090495660-5.webp"
+    ],
+    "description": "Make way, ladies - the saviour for all your winged eye woes, is here! With its silky smooth formula and a rich matte finish, the Born To Wing Gel Eyeliner, is the queen of ultra-luxe.",
+    "keyIngredients": [
+      "Intense Carbon Pigments",
+      "Castor Oil",
+      "Smudge-Resistant Waxes"
+    ],
+    "howToUse": "Glide cleanly along the upper lash line or waterline from inner corner outward for smudge-proof definition.",
+    "variants": [
+      {
+        "label": "Standard",
+        "price": 584,
+        "mrp": 649
+      }
+    ]
+  },
+  {
+    "id": "bf-1721",
+    "slug": "sugar-tipsy-lips-moisturizing-balm",
+    "category": "makeup",
+    "subCategory": "Lips",
+    "brand": "Sugar Cosmetics",
+    "name": "Tipsy Lips Moisturizing Balm",
+    "subtitle": "6 Shades · Lips Makeup",
+    "price": 179,
+    "mrp": 199,
+    "tag": "Bestseller",
+    "rating": 4.7,
+    "reviewCount": 68,
+    "inStock": true,
+    "visualForm": "lipstick",
+    "surfaceTone": "#FBF1F4",
+    "accentTone": "#A81D46",
+    "imageUrl": "https://media.beautiful.in/media/catalog/product/cache/7c9a3bac3226bb16a4e00479967ed6c2/8/9/8904320706531-1.webp",
+    "galleryImages": [
+      "https://media.beautiful.in/media/catalog/product/cache/7c9a3bac3226bb16a4e00479967ed6c2/8/9/8904320706531-1.webp"
+    ],
+    "description": "Need a nourishing product that serves up yumminess too? No worries! Presenting, SUGAR Tipsy Lips Moisturizing Lip Balm in 7 awesome flavours that are enriched with Vitamin E, Jojoba Oil, Shea Butter, and SPF.",
+    "keyIngredients": [
+      "Vitamin E",
+      "Jojoba Oil",
+      "Shea Butter"
+    ],
+    "howToUse": "Glide smoothly across bare lips anytime for cushioned moisture and subtle sheer tint.",
+    "variants": [
+      {
+        "label": "01 Mojito",
+        "price": 179,
+        "mrp": 199,
+        "swatchHex": "#9AD7C8"
+      },
+      {
+        "label": "02 Cosmopolitan",
+        "price": 179,
+        "mrp": 199,
+        "swatchHex": "#B30721"
+      },
+      {
+        "label": "03 Pinacolada",
+        "price": 179,
+        "mrp": 199,
+        "swatchHex": "#E4D7B7"
+      },
+      {
+        "label": "04 L.I.I.T",
+        "price": 239,
+        "mrp": null,
+        "swatchHex": "#54100F"
+      },
+      {
+        "label": "05 Irish Coffee",
+        "price": 179,
+        "mrp": 199,
+        "swatchHex": "#DDA97C"
+      },
+      {
+        "label": "07 Bramble",
+        "price": 179,
+        "mrp": 199,
+        "swatchHex": "#451623"
+      }
+    ]
+  },
+  {
+    "id": "bf-1722",
+    "slug": "sugar-time-to-shine-lip-gloss",
+    "category": "makeup",
+    "subCategory": "Lips",
+    "brand": "Sugar Cosmetics",
+    "name": "Time To Shine Lip Gloss",
+    "subtitle": "2 Shades · Lips Makeup",
+    "price": 539,
+    "mrp": 599,
+    "tag": "Bestseller",
+    "rating": 4.8,
+    "reviewCount": 184,
+    "inStock": true,
+    "visualForm": "lipstick",
+    "surfaceTone": "#FBF1F4",
+    "accentTone": "#A81D46",
+    "imageUrl": "https://media.beautiful.in/media/catalog/product/cache/7c9a3bac3226bb16a4e00479967ed6c2/8/9/8904320705107-1.jpg",
+    "galleryImages": [
+      "https://media.beautiful.in/media/catalog/product/cache/7c9a3bac3226bb16a4e00479967ed6c2/8/9/8904320705107-1.jpg"
+    ],
+    "description": "A jojoba oil enriched lip gloss that gives a gorgeous shine to your pout and provides conditioning, SUGAR Time To Shine Lip Gloss is all you need in your kit! This best lip gloss lasts from day to night, lends an opaque pigment, hydration and nourishment.",
+    "keyIngredients": [
+      "Vitamin E",
+      "Jojoba Oil",
+      "Rich Velvet Pigments"
+    ],
+    "howToUse": "Sweep across lips with the plush doe-foot applicator solo or layered over matte lipstick.",
+    "variants": [
+      {
+        "label": "02 Velma Pinkley (Pink Nude)",
+        "price": 539,
+        "mrp": 599,
+        "swatchHex": "#BB5964"
+      },
+      {
+        "label": "10 Princess Aurora (Golden Beige With Shimmer)",
+        "price": 539,
+        "mrp": 599,
+        "swatchHex": "#EFCABA"
+      }
+    ]
+  },
+  {
+    "id": "bf-1723",
+    "slug": "sugar-the-most-eligiblur-correcting-primer",
+    "category": "makeup",
+    "subCategory": "Face",
+    "brand": "Sugar Cosmetics",
+    "name": "The Most Eligiblur Correcting Primer",
+    "subtitle": "3 Shades · Face Makeup",
+    "price": 719,
+    "mrp": 799,
+    "tag": "Bestseller",
+    "rating": 4.8,
+    "reviewCount": 184,
+    "inStock": true,
+    "visualForm": "lotion",
+    "surfaceTone": "#FBF5F2",
+    "accentTone": "#9C5B43",
+    "imageUrl": "https://media.beautiful.in/media/catalog/product/cache/7c9a3bac3226bb16a4e00479967ed6c2/8/9/8904320730277-1.jpg",
+    "galleryImages": [
+      "https://media.beautiful.in/media/catalog/product/cache/7c9a3bac3226bb16a4e00479967ed6c2/8/9/8904320730277-1.jpg"
+    ],
+    "description": "Prime, correct & slay a smooth, flawless base! Introducing SUGAR's The Most Eligiblur Correcting Primer that blurs pores, mattifies and colour corrects all your skin concerns instantly. Lightweight, non-oily and super smooth, this pore-blurring yet hydrating formula has the goodness of natural.",
+    "keyIngredients": [
+      "Micro-Blurring Silica",
+      "Vitamin E",
+      "Skin-Conditioning Emollients"
+    ],
+    "howToUse": "Smooth a pea-sized amount evenly over cleansed, moisturized skin 2 minutes before foundation or sun exposure.",
+    "variants": [
+      {
+        "label": "01 Peach Precedent (Peach)",
+        "price": 719,
+        "mrp": 799,
+        "swatchHex": "#E7C09B"
+      },
+      {
+        "label": "02 Onward Orange (Orange)",
+        "price": 719,
+        "mrp": 799,
+        "swatchHex": "#87382C"
+      },
+      {
+        "label": "03 Jade Jockey (Green)",
+        "price": 719,
+        "mrp": 799,
+        "swatchHex": "#B6CD89"
+      }
+    ]
+  },
+  {
+    "id": "bf-1724",
+    "slug": "sugar-stroke-of-genius-heavy-duty-kohl",
+    "category": "makeup",
+    "subCategory": "Eyes",
+    "brand": "Sugar Cosmetics",
+    "name": "Stroke Of Genius Heavy-Duty Kohl",
+    "subtitle": "2 Shades · Eyes Makeup",
+    "price": 472,
+    "mrp": 525,
+    "tag": "Bestseller",
+    "rating": 4.8,
+    "reviewCount": 184,
+    "inStock": true,
+    "visualForm": "concealer",
+    "surfaceTone": "#F2F3F7",
+    "accentTone": "#232533",
+    "imageUrl": "https://media.beautiful.in/media/catalog/product/cache/7c9a3bac3226bb16a4e00479967ed6c2/8/9/8904320706821-1.jpg",
+    "galleryImages": [
+      "https://media.beautiful.in/media/catalog/product/cache/7c9a3bac3226bb16a4e00479967ed6c2/8/9/8904320706821-1.jpg",
+      "https://media.beautiful.in/media/catalog/product/cache/7c9a3bac3226bb16a4e00479967ed6c2/8/9/8904320706821-1.webp"
+    ],
+    "description": "Draw on drama with this absolute genius! Add that extra dose of \"oomph\" to your eye makeup game with SUGAR Stroke Of Genius Heavy-Duty Kohl. This intense kohl pencil boasts of a richly pigmented creamy wax texture that is water-proof and offers a smudge-proof wear of up to 8 hours!",
+    "keyIngredients": [
+      "Intense Carbon Pigments",
+      "Castor Oil",
+      "Smudge-Resistant Waxes"
+    ],
+    "howToUse": "Glide cleanly along the upper lash line or waterline from inner corner outward for smudge-proof definition.",
+    "variants": [
+      {
+        "label": "01 Back to Black",
+        "price": 494,
+        "mrp": 549,
+        "swatchHex": "#17110F"
+      },
+      {
+        "label": "05 Black Magic (Black With Silver Glitter)",
+        "price": 472,
+        "mrp": 525,
+        "swatchHex": "#101213"
+      }
+    ]
+  },
+  {
+    "id": "bf-1725",
+    "slug": "sugar-smudge-me-not-liquid-lipstick",
+    "category": "makeup",
+    "subCategory": "Lips",
+    "brand": "Sugar Cosmetics",
+    "name": "Smudge Me Not Liquid Lipstick",
+    "subtitle": "27 Shades · Lips Makeup",
+    "price": 449,
+    "mrp": 499,
+    "tag": "Bestseller",
+    "rating": 4.8,
+    "reviewCount": 184,
+    "inStock": true,
+    "visualForm": "lipstick",
+    "surfaceTone": "#FBF1F4",
+    "accentTone": "#A81D46",
+    "imageUrl": "https://media.beautiful.in/media/catalog/product/cache/7c9a3bac3226bb16a4e00479967ed6c2/8/9/8906090490153-1.jpg",
+    "galleryImages": [
+      "https://media.beautiful.in/media/catalog/product/cache/7c9a3bac3226bb16a4e00479967ed6c2/8/9/8906090490153-1.jpg"
+    ],
+    "description": "Our show-stopper 'Smudge Me Not Liquid Lipstick' is back with a better formula! This classic bestseller with an intense matte and super-pigmented formula is now 100% vegan, comfortable on lips and ensures a budge-proof matte finish that stays put for more than 12+ hours.",
+    "keyIngredients": [
+      "Vitamin E",
+      "Jojoba Oil",
+      "Rich Velvet Pigments"
+    ],
+    "howToUse": "Outline lip contours cleanly with the applicator or tip, fill inward, and let set for comfortable transfer-resistant wear.",
+    "variants": [
+      {
+        "label": "43 Hot Shot (Hot Pink/Dark Fuchsia Pink)",
+        "price": 449,
+        "mrp": 499,
+        "swatchHex": "#A90F33"
+      },
+      {
+        "label": "44 Preach Peach (Peach Pink)",
+        "price": 449,
+        "mrp": 499,
+        "swatchHex": "#A81B37"
+      },
+      {
+        "label": "46 Rad Red (Orange Toned Red)",
+        "price": 449,
+        "mrp": 499,
+        "swatchHex": "#AB2426"
+      },
+      {
+        "label": "50 Dandy Candy (Pinkish Red)",
+        "price": 449,
+        "mrp": 499,
+        "swatchHex": "#BE1F2F"
+      },
+      {
+        "label": "51 Fine Wine (Burgundy Red)",
+        "price": 449,
+        "mrp": 499,
+        "swatchHex": "#8D2D3B"
+      },
+      {
+        "label": "52 Modern Auburn (Flamenco Red/Deep Red with blue undertone)",
+        "price": 449,
+        "mrp": 499,
+        "swatchHex": "#912932"
+      },
+      {
+        "label": "01 Brazen Raisin (Burgundy)",
+        "price": 449,
+        "mrp": 499,
+        "swatchHex": "#76101C"
+      },
+      {
+        "label": "02 Brink Of Pink (Plum Rose)",
+        "price": 449,
+        "mrp": 499,
+        "swatchHex": "#8A2641"
+      },
+      {
+        "label": "03 Tan Fan (Mauve Nude)",
+        "price": 449,
+        "mrp": 499,
+        "swatchHex": "#AB4E59"
+      },
+      {
+        "label": "07 Rethink Pink (Fuchsia)",
+        "price": 449,
+        "mrp": 499,
+        "swatchHex": "#AF2258"
+      },
+      {
+        "label": "08 Wine And Shine (Sangria)",
+        "price": 449,
+        "mrp": 499,
+        "swatchHex": "#6B0332"
+      },
+      {
+        "label": "09 Suave Mauve (Mauve)",
+        "price": 449,
+        "mrp": 499,
+        "swatchHex": "#974C5A"
+      },
+      {
+        "label": "10 Drop Dead Red (Red)",
+        "price": 449,
+        "mrp": 499,
+        "swatchHex": "#A51E2E"
+      },
+      {
+        "label": "11 Greige Rage (Greige Rose)",
+        "price": 449,
+        "mrp": 499,
+        "swatchHex": "#6B313B"
+      },
+      {
+        "label": "12 Don Fawn (Yellow Brown)",
+        "price": 449,
+        "mrp": 499,
+        "swatchHex": "#7B3F36"
+      },
+      {
+        "label": "14 Teak Mystique (Warm Brown)",
+        "price": 449,
+        "mrp": 499,
+        "swatchHex": "#6C372E"
+      },
+      {
+        "label": "16 Bare Flair (Rose Brown)",
+        "price": 449,
+        "mrp": 499,
+        "swatchHex": "#773F46"
+      },
+      {
+        "label": "17 Fiery Berry (Marsala)",
+        "price": 449,
+        "mrp": 499,
+        "swatchHex": "#6C2640"
+      },
+      {
+        "label": "18 Divine Praline (Dusty Burgundy)",
+        "price": 449,
+        "mrp": 499,
+        "swatchHex": "#5A1B22"
+      },
+      {
+        "label": "21 Aubergine Queen (Blackened Burgundy)",
+        "price": 449,
+        "mrp": 499,
+        "swatchHex": "#572728"
+      },
+      {
+        "label": "22 Mia Sangria (Purple Pink)",
+        "price": 449,
+        "mrp": 499,
+        "swatchHex": "#6F2549"
+      },
+      {
+        "label": "24 Vivid Orchid (Bright Orchid)",
+        "price": 449,
+        "mrp": 499,
+        "swatchHex": "#6E2773"
+      },
+      {
+        "label": "25 Very Mulberry (Deep Berry)",
+        "price": 449,
+        "mrp": 499,
+        "swatchHex": "#4F252C"
+      },
+      {
+        "label": "29 Scarlet Starlet (Orange Red)",
+        "price": 449,
+        "mrp": 499,
+        "swatchHex": "#AD3331"
+      },
+      {
+        "label": "30 Peony Genie (Medium Pink)",
+        "price": 449,
+        "mrp": 499,
+        "swatchHex": "#9A384C"
+      },
+      {
+        "label": "39 Pink Sync (Rosy Magenta)",
+        "price": 449,
+        "mrp": 499,
+        "swatchHex": "#993D5C"
+      },
+      {
+        "label": "42 Toast Roast (Deep Reddish Brown)",
+        "price": 449,
+        "mrp": 499,
+        "swatchHex": "#4A1202"
+      }
+    ]
+  },
+  {
+    "id": "bf-1726",
+    "slug": "sugar-set-the-tone-tinted-powder",
+    "category": "makeup",
+    "subCategory": "Face",
+    "brand": "Sugar Cosmetics",
+    "name": "Set The Tone Tinted Powder",
+    "subtitle": "3 Shades · Face Makeup",
+    "price": 674,
+    "mrp": 749,
+    "tag": "Bestseller",
+    "rating": 4.8,
+    "reviewCount": 184,
+    "inStock": true,
+    "visualForm": "jar",
+    "surfaceTone": "#FBF5F2",
+    "accentTone": "#9C5B43",
+    "imageUrl": "https://media.beautiful.in/media/catalog/product/cache/7c9a3bac3226bb16a4e00479967ed6c2/8/9/8904320704155-1.webp",
+    "galleryImages": [
+      "https://media.beautiful.in/media/catalog/product/cache/7c9a3bac3226bb16a4e00479967ed6c2/8/9/8904320704155-1.webp"
+    ],
+    "description": "Slay every look with perfect ease cos' SUGAR Set The Tone Tinted Powder makes its way into the SUGAR beauty clan. It is a finely-milled multipurpose powder that lets you mattify, highlight and bake makeup in style to lend a natural, luminous matte finish.",
+    "keyIngredients": [
+      "Micro-Blurring Silica",
+      "Vitamin E",
+      "Skin-Conditioning Emollients"
+    ],
+    "howToUse": "Press lightly onto the T-zone and under-eyes with a puff or fluffy brush to blur pores and control shine.",
+    "variants": [
+      {
+        "label": "10 Latte (Light)",
+        "price": 674,
+        "mrp": 749,
+        "swatchHex": "#F8D8C1"
+      },
+      {
+        "label": "15 Cappuccino (Light-Medium)",
+        "price": 674,
+        "mrp": 749,
+        "swatchHex": "#F5D4B4"
+      },
+      {
+        "label": "30 Chococcino (Medium)",
+        "price": 675,
+        "mrp": 749,
+        "swatchHex": "#E2C1A8"
+      }
+    ]
+  },
+  {
+    "id": "bf-1727",
+    "slug": "sugar-rage-for-coverage-foundation",
+    "category": "makeup",
+    "subCategory": "Face",
+    "brand": "Sugar Cosmetics",
+    "name": "Rage For Coverage Foundation",
+    "subtitle": "10 Shades · Face Makeup",
+    "price": 719,
+    "mrp": 799,
+    "tag": "Bestseller",
+    "rating": 4.8,
+    "reviewCount": 184,
+    "inStock": true,
+    "visualForm": "concealer",
+    "surfaceTone": "#FBF5F2",
+    "accentTone": "#9C5B43",
+    "imageUrl": "https://media.beautiful.in/media/catalog/product/cache/7c9a3bac3226bb16a4e00479967ed6c2/8/9/8904320708122-1.webp",
+    "galleryImages": [
+      "https://media.beautiful.in/media/catalog/product/cache/7c9a3bac3226bb16a4e00479967ed6c2/8/9/8904320708122-1.webp"
+    ],
+    "description": "Looking for the perfect foundation that looks like skin and feels like a dream? Meet SUGAR Rage For Coverage Foundation that will empower you to achieve a long-lasting, flawless base every time.",
+    "keyIngredients": [
+      "Micro-Blurring Silica",
+      "Vitamin E",
+      "Skin-Conditioning Emollients"
+    ],
+    "howToUse": "Dot onto forehead, cheeks, and chin and blend outward using a damp sponge or buffing brush for a natural finish.",
+    "variants": [
+      {
+        "label": "07 Vanilla Latte (Fair, Golden Undertone)",
+        "price": 764,
+        "mrp": 849,
+        "swatchHex": "#E6C2AA"
+      },
+      {
+        "label": "10 Latte (Light, Warm Undertone)",
+        "price": 719,
+        "mrp": 799,
+        "swatchHex": "#DDBE9E"
+      },
+      {
+        "label": "15 Cappuccino (Light, Cool Undertone)",
+        "price": 719,
+        "mrp": 799,
+        "swatchHex": "#D4AC95"
+      },
+      {
+        "label": "17 Raf (Light, Golden Undertone)",
+        "price": 764,
+        "mrp": 849,
+        "swatchHex": "#D5B584"
+      },
+      {
+        "label": "20 Galão (Light Medium Golden Undertone)",
+        "price": 764,
+        "mrp": 849,
+        "swatchHex": "#CCAC7A"
+      },
+      {
+        "label": "32 Cortado (Medium, Golden Undertone)",
+        "price": 764,
+        "mrp": 849,
+        "swatchHex": "#E6BB83"
+      },
+      {
+        "label": "35 Frappe (Medium, Neutral Undertone)",
+        "price": 764,
+        "mrp": 849,
+        "swatchHex": "#C8AB7E"
+      },
+      {
+        "label": "37 Freddo (Medium Beige, Golden Peach Undertone)",
+        "price": 764,
+        "mrp": 849,
+        "swatchHex": "#DBAF79"
+      },
+      {
+        "label": "40 Breve (Medium Beige, Warm Undertone)",
+        "price": 764,
+        "mrp": 849,
+        "swatchHex": "#CCA875"
+      },
+      {
+        "label": "27 Vienna (Light Medium, Warm Undertone)",
+        "price": 764,
+        "mrp": 849,
+        "swatchHex": "#D8B388"
+      }
+    ]
+  },
+  {
+    "id": "bf-1728",
+    "slug": "sugar-play-vibe-check-liquid-lipstick",
+    "category": "makeup",
+    "subCategory": "Lips",
+    "brand": "Sugar Cosmetics",
+    "name": "Play Vibe Check Liquid Lipstick",
+    "subtitle": "4 Shades · Lips Makeup",
+    "price": 449,
+    "mrp": 499,
+    "tag": "Bestseller",
+    "rating": 4.8,
+    "reviewCount": 184,
+    "inStock": true,
+    "visualForm": "lipstick",
+    "surfaceTone": "#FBF1F4",
+    "accentTone": "#A81D46",
+    "imageUrl": "https://media.beautiful.in/media/catalog/product/cache/7c9a3bac3226bb16a4e00479967ed6c2/8/9/8904320744267-1.webp",
+    "galleryImages": [
+      "https://media.beautiful.in/media/catalog/product/cache/7c9a3bac3226bb16a4e00479967ed6c2/8/9/8904320744267-1.webp"
+    ],
+    "description": "It's time to pucker up because there's a new lippy in town. Meet our Vibe Check Liquid Lipstick. Its ultra-pigmented, comfy and non-drying formula is everything you're looking for in a liquid matte lipstick. Infused with lip-conditioning.",
+    "keyIngredients": [
+      "Vitamin E",
+      "Jojoba Oil",
+      "Rich Velvet Pigments"
+    ],
+    "howToUse": "Outline lip contours cleanly with the applicator or tip, fill inward, and let set for comfortable transfer-resistant wear.",
+    "variants": [
+      {
+        "label": "01 G.O.A.T",
+        "price": 449,
+        "mrp": 499,
+        "swatchHex": "#B56E92"
+      },
+      {
+        "label": "02 Finesse",
+        "price": 449,
+        "mrp": 499,
+        "swatchHex": "#CB5E70"
+      },
+      {
+        "label": "03 Snacc",
+        "price": 449,
+        "mrp": 499,
+        "swatchHex": "#B83076"
+      },
+      {
+        "label": "04 Stan",
+        "price": 449,
+        "mrp": 499,
+        "swatchHex": "#B46A83"
+      }
+    ]
+  },
+  {
+    "id": "bf-1729",
+    "slug": "sugar-play-power-drip-lip-gloss",
+    "category": "makeup",
+    "subCategory": "Lips",
+    "brand": "Sugar Cosmetics",
+    "name": "Play Power Drip Lip Gloss",
+    "subtitle": "3 Shades · Lips Makeup",
+    "price": 359,
+    "mrp": 399,
+    "tag": "Bestseller",
+    "rating": 4.8,
+    "reviewCount": 184,
+    "inStock": true,
+    "visualForm": "lipstick",
+    "surfaceTone": "#FBF1F4",
+    "accentTone": "#A81D46",
+    "imageUrl": "https://media.beautiful.in/media/catalog/product/cache/7c9a3bac3226bb16a4e00479967ed6c2/8/9/8904320745769-1.webp",
+    "galleryImages": [
+      "https://media.beautiful.in/media/catalog/product/cache/7c9a3bac3226bb16a4e00479967ed6c2/8/9/8904320745769-1.webp"
+    ],
+    "description": "Grant your lips a jewel-like gleam with our Power Drip Lip Gloss. Elevate your style with the smooth gliding, non-sticky formula that hydrates and plumps up your pout. Packed with lip-conditioning natural.",
+    "keyIngredients": [
+      "Vitamin E",
+      "Jojoba Oil",
+      "Rich Velvet Pigments"
+    ],
+    "howToUse": "Sweep across lips with the plush doe-foot applicator solo or layered over matte lipstick.",
+    "variants": [
+      {
+        "label": "01 Mood",
+        "price": 359,
+        "mrp": 399,
+        "swatchHex": "#FA91B9"
+      },
+      {
+        "label": "02 Woke",
+        "price": 359,
+        "mrp": 399,
+        "swatchHex": "#CD5271"
+      },
+      {
+        "label": "03 Valid",
+        "price": 359,
+        "mrp": 399,
+        "swatchHex": "#A7514C"
+      }
+    ]
+  },
+  {
+    "id": "bf-1730",
+    "slug": "sugar-play-be-boujee-powder-blush",
+    "category": "makeup",
+    "subCategory": "Face",
+    "brand": "Sugar Cosmetics",
+    "name": "Play Be Boujee Powder Blush",
+    "subtitle": "2 Shades · Face Makeup",
+    "price": 449,
+    "mrp": 499,
+    "tag": "Bestseller",
+    "rating": 4.8,
+    "reviewCount": 184,
+    "inStock": true,
+    "visualForm": "jar",
+    "surfaceTone": "#FDF2F5",
+    "accentTone": "#B84764",
+    "imageUrl": "https://media.beautiful.in/media/catalog/product/cache/7c9a3bac3226bb16a4e00479967ed6c2/8/9/8904320745851-1.webp",
+    "galleryImages": [
+      "https://media.beautiful.in/media/catalog/product/cache/7c9a3bac3226bb16a4e00479967ed6c2/8/9/8904320745851-1.webp"
+    ],
+    "description": "What's making us blush? It's surely our Be Boujee Powder Blush! It's time to turn heads and get noticed with bold, attention-grabbing cheeks.",
+    "keyIngredients": [
+      "Micro-Blurring Silica",
+      "Vitamin E",
+      "Skin-Conditioning Emollients"
+    ],
+    "howToUse": "Press lightly onto the T-zone and under-eyes with a puff or fluffy brush to blur pores and control shine.",
+    "variants": [
+      {
+        "label": "01 Bussin",
+        "price": 449,
+        "mrp": 499,
+        "swatchHex": "#FDF7FA"
+      },
+      {
+        "label": "03 Savage",
+        "price": 449,
+        "mrp": 499,
+        "swatchHex": "#F199AE"
+      }
+    ]
+  },
+  {
+    "id": "bf-1731",
+    "slug": "sugar-nothing-else-matter-longwear-lipstick",
+    "category": "makeup",
+    "subCategory": "Lips",
+    "brand": "Sugar Cosmetics",
+    "name": "Nothing Else Matter Longwear Lipstick",
+    "subtitle": "16 Shades · Lips Makeup",
+    "price": 539,
+    "mrp": 599,
+    "tag": "Bestseller",
+    "rating": 4.8,
+    "reviewCount": 184,
+    "inStock": true,
+    "visualForm": "lipstick",
+    "surfaceTone": "#FBF1F4",
+    "accentTone": "#A81D46",
+    "imageUrl": "https://media.beautiful.in/media/catalog/product/cache/7c9a3bac3226bb16a4e00479967ed6c2/8/9/8906090497534-1.webp",
+    "galleryImages": [
+      "https://media.beautiful.in/media/catalog/product/cache/7c9a3bac3226bb16a4e00479967ed6c2/8/9/8906090497534-1.webp"
+    ],
+    "description": "Our Nothing Else Matters Longwear Lipstick is perfect for daily wear. This lightweight creamy lipstick glides on like butter and gives your lips a comfortable silky-matte finish.",
+    "keyIngredients": [
+      "Vitamin E",
+      "Jojoba Oil",
+      "Rich Velvet Pigments"
+    ],
+    "howToUse": "Outline lip contours cleanly with the applicator or tip, fill inward, and let set for comfortable transfer-resistant wear.",
+    "variants": [
+      {
+        "label": "12 Teak Over (Purple Brown, Brown Burgundy)",
+        "price": 599,
+        "mrp": 699,
+        "swatchHex": "#6C3538"
+      },
+      {
+        "label": "13 Rose Job (Rose Mauve)",
+        "price": 599,
+        "mrp": 699,
+        "swatchHex": "#AE595E"
+      },
+      {
+        "label": "14 Red Herring (Raspberry Pink, Reddish Pink)",
+        "price": 625,
+        "mrp": 699,
+        "swatchHex": "#AB3156"
+      },
+      {
+        "label": "15 Beige Turner (Nude Brown, Peach Brown)",
+        "price": 539,
+        "mrp": 599,
+        "swatchHex": "#A05B4C"
+      },
+      {
+        "label": "16 Cloud Wine (Burgundy, Red Berry)",
+        "price": 625,
+        "mrp": 699,
+        "swatchHex": "#7E212C"
+      },
+      {
+        "label": "18 Scarlet Letter (Pure Red)",
+        "price": 600,
+        "mrp": 699,
+        "swatchHex": "#9D2230"
+      },
+      {
+        "label": "22 Bare Hug (Pink Nude)",
+        "price": 539,
+        "mrp": 599,
+        "swatchHex": "#B2505A"
+      },
+      {
+        "label": "31 Simmer Brown (Milk Chocolate Brown/Almond Brown)",
+        "price": 539,
+        "mrp": 599,
+        "swatchHex": "#8B4033"
+      },
+      {
+        "label": "34 Brownie Point (Brown Toned Burnt Orange/Reddish Brown)",
+        "price": 539,
+        "mrp": 599,
+        "swatchHex": "#6B302F"
+      },
+      {
+        "label": "01 Browning Glory (Caramel Nude)",
+        "price": 625,
+        "mrp": 699,
+        "swatchHex": "#98504B"
+      },
+      {
+        "label": "02 Red Rush (Red with hints of pink orange)",
+        "price": 599,
+        "mrp": 699,
+        "swatchHex": "#9C3643"
+      },
+      {
+        "label": "03 Rust Have (Subtle Burnt Red)",
+        "price": 539,
+        "mrp": 599,
+        "swatchHex": "#A93C32"
+      },
+      {
+        "label": "04 Nude Vibes (Mauve Nude)",
+        "price": 539,
+        "mrp": 599,
+        "swatchHex": "#8B485C"
+      },
+      {
+        "label": "05 Coral Dilemma (Bright Orange Red)",
+        "price": 539,
+        "mrp": 599,
+        "swatchHex": "#C2212E"
+      },
+      {
+        "label": "08 Berry Picking (Berry)",
+        "price": 599,
+        "mrp": 699,
+        "swatchHex": "#871B4F"
+      },
+      {
+        "label": "09 Royal Redding (Dark Red)",
+        "price": 599,
+        "mrp": 699,
+        "swatchHex": "#8A1B35"
+      }
+    ]
+  },
+  {
+    "id": "bf-1732",
+    "slug": "sugar-mousse-muse-lip-cream",
+    "category": "makeup",
+    "subCategory": "Lips",
+    "brand": "Sugar Cosmetics",
+    "name": "Mousse Muse Lip Cream",
+    "subtitle": "11 Shades · Lips Makeup",
+    "price": 539,
+    "mrp": 599,
+    "tag": "Bestseller",
+    "rating": 4.8,
+    "reviewCount": 184,
+    "inStock": true,
+    "visualForm": "lipstick",
+    "surfaceTone": "#FBF1F4",
+    "accentTone": "#A81D46",
+    "imageUrl": "https://media.beautiful.in/media/catalog/product/cache/7c9a3bac3226bb16a4e00479967ed6c2/8/9/8904320723316-1.webp",
+    "galleryImages": [
+      "https://media.beautiful.in/media/catalog/product/cache/7c9a3bac3226bb16a4e00479967ed6c2/8/9/8904320723316-1.webp"
+    ],
+    "description": "Be Your Own Muse! Lusciously creamy, airy-light, and 100% transferproof, SUGAR Mousse Muse Lip Cream delivers intense matte colour in a single swipe. This 24-hour wear, full-coverage lip cream gives you smooth lips and doesn't settle into your lip lines or fade.",
+    "keyIngredients": [
+      "Vitamin E",
+      "Jojoba Oil",
+      "Rich Velvet Pigments"
+    ],
+    "howToUse": "Outline lip contours cleanly with the applicator or tip, fill inward, and let set for comfortable transfer-resistant wear.",
+    "variants": [
+      {
+        "label": "01 Backlit Nude",
+        "price": 539,
+        "mrp": 599,
+        "swatchHex": "#9A575E"
+      },
+      {
+        "label": "02 Pinkie",
+        "price": 539,
+        "mrp": 599,
+        "swatchHex": "#BA2987"
+      },
+      {
+        "label": "03 Red Square",
+        "price": 539,
+        "mrp": 599,
+        "swatchHex": "#A52440"
+      },
+      {
+        "label": "04 Water Lillies",
+        "price": 539,
+        "mrp": 599,
+        "swatchHex": "#873244"
+      },
+      {
+        "label": "05 Red Ballon",
+        "price": 539,
+        "mrp": 599,
+        "swatchHex": "#711B26"
+      },
+      {
+        "label": "06 Harmony in Red",
+        "price": 539,
+        "mrp": 599,
+        "swatchHex": "#9C0613"
+      },
+      {
+        "label": "07 Plum Brandy",
+        "price": 539,
+        "mrp": 599,
+        "swatchHex": "#74284F"
+      },
+      {
+        "label": "08 Spring Flower",
+        "price": 539,
+        "mrp": 599,
+        "swatchHex": "#B44868"
+      },
+      {
+        "label": "10 Almond Blossoms",
+        "price": 539,
+        "mrp": 599,
+        "swatchHex": "#633F47"
+      },
+      {
+        "label": "12 Roseate Spoonbill",
+        "price": 539,
+        "mrp": 599,
+        "swatchHex": "#825455"
+      },
+      {
+        "label": "13 Vandyke Brown",
+        "price": 539,
+        "mrp": 599,
+        "swatchHex": "#582A2C"
+      }
+    ]
+  },
+  {
+    "id": "bf-1733",
+    "slug": "sugar-mettle-satin-lipstick",
+    "category": "makeup",
+    "subCategory": "Lips",
+    "brand": "Sugar Cosmetics",
+    "name": "Mettle Satin Lipstick",
+    "subtitle": "5 Shades · Lips Makeup",
+    "price": 944,
+    "mrp": 1049,
+    "tag": "Bestseller",
+    "rating": 4.8,
+    "reviewCount": 184,
+    "inStock": true,
+    "visualForm": "lipstick",
+    "surfaceTone": "#FBF1F4",
+    "accentTone": "#A81D46",
+    "imageUrl": "https://media.beautiful.in/media/catalog/product/cache/7c9a3bac3226bb16a4e00479967ed6c2/8/9/8904320704803-1.webp",
+    "galleryImages": [
+      "https://media.beautiful.in/media/catalog/product/cache/7c9a3bac3226bb16a4e00479967ed6c2/8/9/8904320704803-1.webp"
+    ],
+    "description": "A premium and highly pigmented lipstick that provides a gorgeous satin finish of opaque colour in a smooth, single swipe. Creamy in texture, the SUGAR Mettle Satin Lipstick comes with a long-lasting finish and is water-proof.",
+    "keyIngredients": [
+      "Vitamin E",
+      "Jojoba Oil",
+      "Rich Velvet Pigments"
+    ],
+    "howToUse": "Outline lip contours cleanly with the applicator or tip, fill inward, and let set for comfortable transfer-resistant wear.",
+    "variants": [
+      {
+        "label": "02 Elizabeth (Rosy Cheeks Pink)",
+        "price": 944,
+        "mrp": 1049,
+        "swatchHex": "#CA687B"
+      },
+      {
+        "label": "03 Emma (Reddish Brown)",
+        "price": 944,
+        "mrp": 1049,
+        "swatchHex": "#8D2026"
+      },
+      {
+        "label": "07 Gabriella (Soft Dusty Nude/Nude Pink)",
+        "price": 944,
+        "mrp": 1049,
+        "swatchHex": "#AC676B"
+      },
+      {
+        "label": "09 Charlotte (True Blue Red)",
+        "price": 944,
+        "mrp": 1049,
+        "swatchHex": "#801F43"
+      },
+      {
+        "label": "10 Diana (Peachy Pink)",
+        "price": 944,
+        "mrp": 1049,
+        "swatchHex": "#CE7176"
+      }
+    ]
+  },
+  {
+    "id": "bf-1734",
+    "slug": "sugar-mettle-liquid-lipstick",
+    "category": "makeup",
+    "subCategory": "Lips",
+    "brand": "Sugar Cosmetics",
+    "name": "Mettle Liquid Lipstick",
+    "subtitle": "8 Shades · Lips Makeup",
+    "price": 1079,
+    "mrp": 1199,
+    "tag": "Bestseller",
+    "rating": 4.8,
+    "reviewCount": 184,
+    "inStock": true,
+    "visualForm": "lipstick",
+    "surfaceTone": "#FBF1F4",
+    "accentTone": "#A81D46",
+    "imageUrl": "https://media.beautiful.in/media/catalog/product/cache/7c9a3bac3226bb16a4e00479967ed6c2/8/9/8904320702137-1.webp",
+    "galleryImages": [
+      "https://media.beautiful.in/media/catalog/product/cache/7c9a3bac3226bb16a4e00479967ed6c2/8/9/8904320702137-1.webp"
+    ],
+    "description": "Get your hot on, ladies! Say hello to the lustrous SUGAR Mettle Liquid Lipstick, a long-lasting and nourishing formula that keeps lips covered with intense bold colour from AM to PM.",
+    "keyIngredients": [
+      "Vitamin E",
+      "Jojoba Oil",
+      "Rich Velvet Pigments"
+    ],
+    "howToUse": "Outline lip contours cleanly with the applicator or tip, fill inward, and let set for comfortable transfer-resistant wear.",
+    "variants": [
+      {
+        "label": "01 Lyra (Cool Toned Plum)",
+        "price": 1124,
+        "mrp": 1249,
+        "swatchHex": "#B46095"
+      },
+      {
+        "label": "02 Vega (Deep Fuchsia)",
+        "price": 1079,
+        "mrp": 1199,
+        "swatchHex": "#811E59"
+      },
+      {
+        "label": "03 Estella (Neutral Pinky Brown)",
+        "price": 1150,
+        "mrp": 1349,
+        "swatchHex": "#9D606B"
+      },
+      {
+        "label": "04 Sirius (Cherry Red)",
+        "price": 1150,
+        "mrp": 1349,
+        "swatchHex": "#AB2520"
+      },
+      {
+        "label": "07 Bellatrix (Mauve pink with brown undertones)",
+        "price": 1150,
+        "mrp": 1349,
+        "swatchHex": "#6D3238"
+      },
+      {
+        "label": "10 Mimosa (Deep pinkish red with blue undertone)",
+        "price": 1079,
+        "mrp": 1199,
+        "swatchHex": "#9E0D2F"
+      },
+      {
+        "label": "11 Rigel (Rusty orange)",
+        "price": 1124,
+        "mrp": 1249,
+        "swatchHex": "#80261E"
+      },
+      {
+        "label": "12 Talitha (Bright magenta with red undertones)",
+        "price": 1079,
+        "mrp": 1199,
+        "swatchHex": "#AF1143"
+      }
+    ]
+  },
+  {
+    "id": "bf-1735",
+    "slug": "sugar-mettle-cream-to-powder-foundation",
+    "category": "makeup",
+    "subCategory": "Face",
+    "brand": "Sugar Cosmetics",
+    "name": "Mettle Cream To Powder Foundation",
+    "subtitle": "15 Shades · Face Makeup",
+    "price": 1079,
+    "mrp": 1199,
+    "tag": "Bestseller",
+    "rating": 4.8,
+    "reviewCount": 184,
+    "inStock": true,
+    "visualForm": "jar",
+    "surfaceTone": "#FBF5F2",
+    "accentTone": "#9C5B43",
+    "imageUrl": "https://media.beautiful.in/media/catalog/product/cache/7c9a3bac3226bb16a4e00479967ed6c2/8/9/8904320747015-1.webp",
+    "galleryImages": [
+      "https://media.beautiful.in/media/catalog/product/cache/7c9a3bac3226bb16a4e00479967ed6c2/8/9/8904320747015-1.webp"
+    ],
+    "description": "Unveil unbeatable coverage and an unmatched base with the all-new SUGAR Mettle Cream To Powder Foundation. This foundation combines the luxuriously smooth texture of a cream with the seamless sensorial lightness of a powder.",
+    "keyIngredients": [
+      "Micro-Blurring Silica",
+      "Vitamin E",
+      "Skin-Conditioning Emollients"
+    ],
+    "howToUse": "Press lightly onto the T-zone and under-eyes with a puff or fluffy brush to blur pores and control shine.",
+    "variants": [
+      {
+        "label": "07 Vanilla Latte",
+        "price": 1079,
+        "mrp": 1199,
+        "swatchHex": "#F1D1B6"
+      },
+      {
+        "label": "10 Latte",
+        "price": 1079,
+        "mrp": 1199,
+        "swatchHex": "#E7C0A5"
+      },
+      {
+        "label": "15 Cappuccino",
+        "price": 1079,
+        "mrp": 1199,
+        "swatchHex": "#EEBA9A"
+      },
+      {
+        "label": "17 Raf",
+        "price": 1079,
+        "mrp": 1199,
+        "swatchHex": "#E0BC8B"
+      },
+      {
+        "label": "20 Galao",
+        "price": 1079,
+        "mrp": 1199,
+        "swatchHex": "#E7C091"
+      },
+      {
+        "label": "27 Vienna",
+        "price": 1079,
+        "mrp": 1199,
+        "swatchHex": "#E7C09B"
+      },
+      {
+        "label": "32 Cortado",
+        "price": 1079,
+        "mrp": 1199,
+        "swatchHex": "#E7B587"
+      },
+      {
+        "label": "35 Frappe",
+        "price": 1079,
+        "mrp": 1199,
+        "swatchHex": "#D9B59E"
+      },
+      {
+        "label": "37 Freddo",
+        "price": 1079,
+        "mrp": 1199,
+        "swatchHex": "#F2BC8D"
+      },
+      {
+        "label": "40 Breve",
+        "price": 1079,
+        "mrp": 1199,
+        "swatchHex": "#D9B07D"
+      },
+      {
+        "label": "42 Glace",
+        "price": 1079,
+        "mrp": 1199,
+        "swatchHex": "#ECB48A"
+      },
+      {
+        "label": "47 Borgia",
+        "price": 1079,
+        "mrp": 1199,
+        "swatchHex": "#DFA47F"
+      },
+      {
+        "label": "48 Irish",
+        "price": 1079,
+        "mrp": 1199,
+        "swatchHex": "#DA9770"
+      },
+      {
+        "label": "52 Corretto",
+        "price": 1079,
+        "mrp": 1199,
+        "swatchHex": "#CA906A"
+      },
+      {
+        "label": "55 Americano",
+        "price": 1079,
+        "mrp": 1199,
+        "swatchHex": "#D4936D"
+      }
+    ]
+  },
+  {
+    "id": "bf-1736",
+    "slug": "sugar-maximeyes-drama-magnetic-lashes-eyeliner",
+    "category": "makeup",
+    "subCategory": "Eyes",
+    "brand": "Sugar Cosmetics",
+    "name": "Maximeyes Drama Magnetic Lashes & Eyeliner",
+    "subtitle": "3 Shades · Eyes Makeup",
+    "price": 629,
+    "mrp": 699,
+    "tag": "Bestseller",
+    "rating": 4.8,
+    "reviewCount": 184,
+    "inStock": true,
+    "visualForm": "concealer",
+    "surfaceTone": "#F2F3F7",
+    "accentTone": "#232533",
+    "imageUrl": "https://media.beautiful.in/media/catalog/product/cache/7c9a3bac3226bb16a4e00479967ed6c2/8/9/8904320744151-1.webp",
+    "galleryImages": [
+      "https://media.beautiful.in/media/catalog/product/cache/7c9a3bac3226bb16a4e00479967ed6c2/8/9/8904320744151-1.webp"
+    ],
+    "description": "Our latest innovation is a game-changer! Try the Maximeyes Drama Magnetic Eyelashes & Eyeliner for all your flirty and fluttery lash looks.",
+    "keyIngredients": [
+      "Intense Carbon Pigments",
+      "Castor Oil",
+      "Smudge-Resistant Waxes"
+    ],
+    "howToUse": "Glide cleanly along the upper lash line or waterline from inner corner outward for smudge-proof definition.",
+    "variants": [
+      {
+        "label": "01 Genuine",
+        "price": 629,
+        "mrp": 699
+      },
+      {
+        "label": "02 Exceptional",
+        "price": 629,
+        "mrp": 699
+      },
+      {
+        "label": "03 Melodrama",
+        "price": 629,
+        "mrp": 699
+      }
+    ]
+  },
+  {
+    "id": "bf-1737",
+    "slug": "sugar-matte-attack-transferproof-lipstick",
+    "category": "makeup",
+    "subCategory": "Lips",
+    "brand": "Sugar Cosmetics",
+    "name": "Matte Attack Transferproof Lipstick",
+    "subtitle": "15 Shades · Lips Makeup",
+    "price": 674,
+    "mrp": 749,
+    "tag": "Bestseller",
+    "rating": 4.8,
+    "reviewCount": 184,
+    "inStock": true,
+    "visualForm": "lipstick",
+    "surfaceTone": "#FBF1F4",
+    "accentTone": "#A81D46",
+    "imageUrl": "https://media.beautiful.in/media/catalog/product/cache/7c9a3bac3226bb16a4e00479967ed6c2/8/9/8904320702274-1.webp",
+    "galleryImages": [
+      "https://media.beautiful.in/media/catalog/product/cache/7c9a3bac3226bb16a4e00479967ed6c2/8/9/8904320702274-1.webp"
+    ],
+    "description": "Isododecane, Ozokerite, Trimethylsiloxysilicate, Cyclopentasiloxane, Paraffin, Polybutene, Microcrystalline Wax, Ethylhexyl Palmitate, Simmondsia Chinensis (Jojoba) Seed Oil, Phenoxyethanol, Tocopheryl Acetate, Quaterniun-90 Bentonite, Propylene Carbonate.",
+    "keyIngredients": [
+      "Vitamin E",
+      "Jojoba Oil",
+      "Rich Velvet Pigments"
+    ],
+    "howToUse": "Outline lip contours cleanly with the applicator or tip, fill inward, and let set for comfortable transfer-resistant wear.",
+    "variants": [
+      {
+        "label": "01 Boldplay (Cardinal Pink)",
+        "price": 674,
+        "mrp": 749,
+        "swatchHex": "#AF1143"
+      },
+      {
+        "label": "02 Red Zeppelin (Chilli Red)",
+        "price": 674,
+        "mrp": 749,
+        "swatchHex": "#991C1A"
+      },
+      {
+        "label": "03 The Grandberries (Dark Berry)",
+        "price": 674,
+        "mrp": 749,
+        "swatchHex": "#71234A"
+      },
+      {
+        "label": "04 Maroon Vibe (Dark Red)",
+        "price": 674,
+        "mrp": 749,
+        "swatchHex": "#761D23"
+      },
+      {
+        "label": "05 Tan Halen (Chocolate Brown)",
+        "price": 674,
+        "mrp": 749,
+        "swatchHex": "#613C36"
+      },
+      {
+        "label": "06 Spring Crimson (Crimson Red)",
+        "price": 674,
+        "mrp": 749,
+        "swatchHex": "#A22B2F"
+      },
+      {
+        "label": "07 Peachwood Mac (Peach Pink)",
+        "price": 674,
+        "mrp": 749,
+        "swatchHex": "#904559"
+      },
+      {
+        "label": "08 Daft Pink (Deep Pink)",
+        "price": 674,
+        "mrp": 749,
+        "swatchHex": "#85164C"
+      },
+      {
+        "label": "09 The Peach Boys (Midtoned Peach)",
+        "price": 674,
+        "mrp": 749,
+        "swatchHex": "#9F4A45"
+      },
+      {
+        "label": "10 Depeach Mode (Peach)",
+        "price": 674,
+        "mrp": 749,
+        "swatchHex": "#BB6451"
+      },
+      {
+        "label": "11 The Blush Eyed Peas (Pink Blush Nude)",
+        "price": 674,
+        "mrp": 749,
+        "swatchHex": "#9D5A6C"
+      },
+      {
+        "label": "13 Plums N Roses (Deep Reddish Plum)",
+        "price": 674,
+        "mrp": 749,
+        "swatchHex": "#561630"
+      },
+      {
+        "label": "14 Caffeine Bandit (Chocolate Brown)",
+        "price": 674,
+        "mrp": 749,
+        "swatchHex": "#674335"
+      },
+      {
+        "label": "15 Salmon Republic (Deep Salmon Pink)",
+        "price": 674,
+        "mrp": 749,
+        "swatchHex": "#903942"
+      },
+      {
+        "label": "17 Grateful Red (Bluish Red, Cool Toned Red)",
+        "price": 674,
+        "mrp": 749,
+        "swatchHex": "#880F37"
+      }
+    ]
+  },
+  {
+    "id": "bf-1738",
+    "slug": "sugar-magic-wand-waterproof-concealer",
+    "category": "makeup",
+    "subCategory": "Face",
+    "brand": "Sugar Cosmetics",
+    "name": "Magic Wand Waterproof Concealer",
+    "subtitle": "6 Shades · Face Makeup",
+    "price": 764,
+    "mrp": 849,
+    "tag": "Bestseller",
+    "rating": 4.8,
+    "reviewCount": 184,
+    "inStock": true,
+    "visualForm": "concealer",
+    "surfaceTone": "#FBF5F2",
+    "accentTone": "#9C5B43",
+    "imageUrl": "https://media.beautiful.in/media/catalog/product/cache/7c9a3bac3226bb16a4e00479967ed6c2/8/9/8904320701604-1.webp",
+    "galleryImages": [
+      "https://media.beautiful.in/media/catalog/product/cache/7c9a3bac3226bb16a4e00479967ed6c2/8/9/8904320701604-1.webp"
+    ],
+    "description": "A full-coverage, ultra-creamy concealer that blurs and brightens skin instantly. This 24-hour wear matte formula blends seamlessly into skin and smoothens the appearance of dark circles, pores and fine lines.",
+    "keyIngredients": [
+      "Micro-Blurring Silica",
+      "Vitamin E",
+      "Skin-Conditioning Emollients"
+    ],
+    "howToUse": "Dot onto forehead, cheeks, and chin and blend outward using a damp sponge or buffing brush for a natural finish.",
+    "variants": [
+      {
+        "label": "07 Vanilla Latte (Fair, Golden Undertone)",
+        "price": 803,
+        "mrp": 899,
+        "swatchHex": "#F3D3B9"
+      },
+      {
+        "label": "12 Con Leche (Light, Golden Undertone)",
+        "price": 764,
+        "mrp": 849,
+        "swatchHex": "#E8C399"
+      },
+      {
+        "label": "15 Cappuccino (Light, Cool Undertone)",
+        "price": 764,
+        "mrp": 849,
+        "swatchHex": "#E4BCAA"
+      },
+      {
+        "label": "30 Chococcino (Medium, Warm Undertone)",
+        "price": 764,
+        "mrp": 849,
+        "swatchHex": "#E5C09D"
+      },
+      {
+        "label": "40 Breve (Medium Beige, Warm Undertone)",
+        "price": 764,
+        "mrp": 849,
+        "swatchHex": "#CEA078"
+      },
+      {
+        "label": "45 Con Panna (Medium Beige, Golden Undertone)",
+        "price": 764,
+        "mrp": 849,
+        "swatchHex": "#C18C63"
+      }
+    ]
+  },
+  {
+    "id": "bf-1739",
+    "slug": "sugar-la-la-love-18hr-liquid-lipstick",
+    "category": "makeup",
+    "subCategory": "Lips",
+    "brand": "Sugar Cosmetics",
+    "name": "La La Love 18HR Liquid Lipstick",
+    "subtitle": "10 Shades · Lips Makeup",
+    "price": 359,
+    "mrp": 399,
+    "tag": "Bestseller",
+    "rating": 4.8,
+    "reviewCount": 184,
+    "inStock": true,
+    "visualForm": "lipstick",
+    "surfaceTone": "#FBF1F4",
+    "accentTone": "#A81D46",
+    "imageUrl": "https://media.beautiful.in/media/catalog/product/cache/7c9a3bac3226bb16a4e00479967ed6c2/8/9/8904320741297-0.webp",
+    "galleryImages": [
+      "https://media.beautiful.in/media/catalog/product/cache/7c9a3bac3226bb16a4e00479967ed6c2/8/9/8904320741297-0.webp"
+    ],
+    "description": "Let your lips be swept away with the love spell of SUGAR's Limited-Edition La La Love 18HR Liquid Lipsticks.",
+    "keyIngredients": [
+      "Vitamin E",
+      "Jojoba Oil",
+      "Rich Velvet Pigments"
+    ],
+    "howToUse": "Outline lip contours cleanly with the applicator or tip, fill inward, and let set for comfortable transfer-resistant wear.",
+    "variants": [
+      {
+        "label": "01 Cherry Crush",
+        "price": 359,
+        "mrp": 399,
+        "swatchHex": "#C56D6D"
+      },
+      {
+        "label": "02 Scarlet Smitten",
+        "price": 359,
+        "mrp": 399,
+        "swatchHex": "#810E14"
+      },
+      {
+        "label": "03 Berry Bliss",
+        "price": 359,
+        "mrp": 399,
+        "swatchHex": "#630E2D"
+      },
+      {
+        "label": "04 Mauve Mack",
+        "price": 359,
+        "mrp": 399,
+        "swatchHex": "#AC526F"
+      },
+      {
+        "label": "05 Pink Platonic",
+        "price": 359,
+        "mrp": 399,
+        "swatchHex": "#C590AC"
+      },
+      {
+        "label": "06 Burgundy Bae",
+        "price": 359,
+        "mrp": 399,
+        "swatchHex": "#791841"
+      },
+      {
+        "label": "07 Rose Revere",
+        "price": 359,
+        "mrp": 399,
+        "swatchHex": "#CA4983"
+      },
+      {
+        "label": "08 Peach Passion",
+        "price": 359,
+        "mrp": 399,
+        "swatchHex": "#B55059"
+      },
+      {
+        "label": "10 Fawn Fling",
+        "price": 359,
+        "mrp": 399,
+        "swatchHex": "#A65F49"
+      },
+      {
+        "label": "11 Chocolate Charm",
+        "price": 359,
+        "mrp": 399,
+        "swatchHex": "#693120"
+      }
+    ]
+  },
+  {
+    "id": "bf-1740",
+    "slug": "sugar-kohl-of-honour-intense-kajal",
+    "category": "makeup",
+    "subCategory": "Eyes",
+    "brand": "Sugar Cosmetics",
+    "name": "Kohl Of Honour Intense Kajal",
+    "subtitle": "6 Shades · Eyes Makeup",
+    "price": 224,
+    "mrp": 249,
+    "tag": "Bestseller",
+    "rating": 4.7,
+    "reviewCount": 68,
+    "inStock": true,
+    "visualForm": "concealer",
+    "surfaceTone": "#F2F3F7",
+    "accentTone": "#232533",
+    "imageUrl": "https://media.beautiful.in/media/catalog/product/cache/7c9a3bac3226bb16a4e00479967ed6c2/8/9/8904320705886-1.webp",
+    "galleryImages": [
+      "https://media.beautiful.in/media/catalog/product/cache/7c9a3bac3226bb16a4e00479967ed6c2/8/9/8904320705886-1.webp"
+    ],
+    "description": "Embrace any eye makeup look with our super-pigmented Kohl Of Honour Intense Kajal. Simple flicks or bold wings, achieve it all with this creamy, easy glide on kajal that ensures smooth application.",
+    "keyIngredients": [
+      "Intense Carbon Pigments",
+      "Castor Oil",
+      "Smudge-Resistant Waxes"
+    ],
+    "howToUse": "Glide cleanly along the upper lash line or waterline from inner corner outward for smudge-proof definition.",
+    "variants": [
+      {
+        "label": "01 Black Out (Black)",
+        "price": 224,
+        "mrp": 249,
+        "swatchHex": "#000000"
+      },
+      {
+        "label": "02 Brown Bag (Chocolate Brown)",
+        "price": 224,
+        "mrp": 249,
+        "swatchHex": "#321F10"
+      },
+      {
+        "label": "03 Aqua Lung (Metallic Mint Green)",
+        "price": 224,
+        "mrp": 249,
+        "swatchHex": "#12837D"
+      },
+      {
+        "label": "04 True Blue (Navy Blue)",
+        "price": 224,
+        "mrp": 249,
+        "swatchHex": "#00234A"
+      },
+      {
+        "label": "05 Go Green (Dark Green)",
+        "price": 224,
+        "mrp": 249,
+        "swatchHex": "#005A47"
+      },
+      {
+        "label": "06 Blue Moon (Metallic Baby Blue)",
+        "price": 224,
+        "mrp": 249,
+        "swatchHex": "#007DAE"
+      }
+    ]
+  },
+  {
+    "id": "bf-1741",
+    "slug": "sugar-goddess-of-flawless-bb-serum",
+    "category": "makeup",
+    "subCategory": "Face",
+    "brand": "Sugar Cosmetics",
+    "name": "Goddess Of Flawless BB Serum",
+    "subtitle": "7 Shades · Face Makeup",
+    "price": 629,
+    "mrp": 699,
+    "tag": "Bestseller",
+    "rating": 4.7,
+    "reviewCount": 68,
+    "inStock": true,
+    "visualForm": "serum",
+    "surfaceTone": "#FBF5F2",
+    "accentTone": "#9C5B43",
+    "imageUrl": "https://media.beautiful.in/media/catalog/product/cache/7c9a3bac3226bb16a4e00479967ed6c2/8/9/8904320740344-1.webp",
+    "galleryImages": [
+      "https://media.beautiful.in/media/catalog/product/cache/7c9a3bac3226bb16a4e00479967ed6c2/8/9/8904320740344-1.webp"
+    ],
+    "description": "Our first-ever BB cream in a serum form! Go glowing with Goddess Of Flawless BB Serum that gives you breathable coverage and radiant-looking complexion. This makeup-skincare hybrid formula with a unique blend of natural.",
+    "keyIngredients": [
+      "Hyaluronic Acid",
+      "Vitamin E",
+      "Jojoba Oil",
+      "SPF UV Filters"
+    ],
+    "howToUse": "Dot onto forehead, cheeks, and chin and blend outward using a damp sponge or buffing brush for a natural finish.",
+    "variants": [
+      {
+        "label": "10 Latte",
+        "price": 629,
+        "mrp": 699,
+        "swatchHex": "#E7D39F"
+      },
+      {
+        "label": "20 Galao",
+        "price": 629,
+        "mrp": 699,
+        "swatchHex": "#EDD99F"
+      },
+      {
+        "label": "27 Vienna",
+        "price": 629,
+        "mrp": 699,
+        "swatchHex": "#EED1AC"
+      },
+      {
+        "label": "32 Cortado",
+        "price": 629,
+        "mrp": 699,
+        "swatchHex": "#E3C28F"
+      },
+      {
+        "label": "42 Glace",
+        "price": 629,
+        "mrp": 699,
+        "swatchHex": "#DBB78A"
+      },
+      {
+        "label": "47 Borgia",
+        "price": 629,
+        "mrp": 699,
+        "swatchHex": "#CDA886"
+      },
+      {
+        "label": "17 Raf",
+        "price": 629,
+        "mrp": 699,
+        "swatchHex": "#E7D39F"
+      }
+    ]
+  },
+  {
+    "id": "bf-1742",
+    "slug": "sugar-goddess-of-flawless-bb-cream",
+    "category": "makeup",
+    "subCategory": "Face",
+    "brand": "Sugar Cosmetics",
+    "name": "Goddess Of Flawless BB Cream",
+    "subtitle": "4 Shades · Face Makeup",
+    "price": 719,
+    "mrp": 799,
+    "tag": "Bestseller",
+    "rating": 4.7,
+    "reviewCount": 68,
+    "inStock": true,
+    "visualForm": "concealer",
+    "surfaceTone": "#FBF5F2",
+    "accentTone": "#9C5B43",
+    "imageUrl": "https://media.beautiful.in/media/catalog/product/cache/7c9a3bac3226bb16a4e00479967ed6c2/8/9/8904320704209-1.webp",
+    "galleryImages": [
+      "https://media.beautiful.in/media/catalog/product/cache/7c9a3bac3226bb16a4e00479967ed6c2/8/9/8904320704209-1.webp"
+    ],
+    "description": "Ace that 'no-makeup' makeup look with our Goddess Of Flawless BB Cream. Our medium coverage multi-tasker comes with a skin mattifying finish and keeps your complexion smooth and fresh all day long.",
+    "keyIngredients": [
+      "Micro-Blurring Silica",
+      "Vitamin E",
+      "Skin-Conditioning Emollients"
+    ],
+    "howToUse": "Dot onto forehead, cheeks, and chin and blend outward using a damp sponge or buffing brush for a natural finish.",
+    "variants": [
+      {
+        "label": "07 Vanilla Latte (Fair)",
+        "price": 719,
+        "mrp": 799,
+        "swatchHex": "#F5DBBA"
+      },
+      {
+        "label": "15 Cappuccino (Light)",
+        "price": 719,
+        "mrp": 799,
+        "swatchHex": "#F1CBB8"
+      },
+      {
+        "label": "25 Macchiato (Light Medium)",
+        "price": 719,
+        "mrp": 799,
+        "swatchHex": "#CAB089"
+      },
+      {
+        "label": "32 Cortado (Medium)",
+        "price": 719,
+        "mrp": 799,
+        "swatchHex": "#E2B69A"
+      }
+    ]
+  },
+  {
+    "id": "bf-1743",
+    "slug": "sugar-face-fwd-highlighter-stick",
+    "category": "makeup",
+    "subCategory": "Face",
+    "brand": "Sugar Cosmetics",
+    "name": "Face Fwd Highlighter Stick",
+    "subtitle": "2 Shades · Face Makeup",
+    "price": 719,
+    "mrp": 799,
+    "tag": "New",
+    "rating": 4.7,
+    "reviewCount": 68,
+    "inStock": true,
+    "visualForm": "jar",
+    "surfaceTone": "#FCF7EE",
+    "accentTone": "#B57B2E",
+    "imageUrl": "https://media.beautiful.in/media/catalog/product/cache/7c9a3bac3226bb16a4e00479967ed6c2/8/9/8904320704469-1.webp",
+    "galleryImages": [
+      "https://media.beautiful.in/media/catalog/product/cache/7c9a3bac3226bb16a4e00479967ed6c2/8/9/8904320704469-1.webp"
+    ],
+    "description": "Presenting, the Face FWD Highlighter Stick! In 3 stunning shades that will surely amp up any look you go for. Get ready to shine on... How to apply: Dab on lightly on the high points of your face and blend with your fingers or a sponge.",
+    "keyIngredients": [
+      "Micro-Blurring Silica",
+      "Vitamin E",
+      "Skin-Conditioning Emollients"
+    ],
+    "howToUse": "Tap excess off the brush or dot stick formulas onto cheekbones and jawline, blending upward seamlessly.",
+    "variants": [
+      {
+        "label": "01 Champagne Champion (Champagne Gold)",
+        "price": 719,
+        "mrp": 799,
+        "swatchHex": "#ECCBB3"
+      },
+      {
+        "label": "02 Royal Rose (Rosey Taupe)",
+        "price": 719,
+        "mrp": 799,
+        "swatchHex": "#D29087"
+      }
+    ]
+  },
+  {
+    "id": "bf-1744",
+    "slug": "sugar-face-fwd-contour-stick",
+    "category": "makeup",
+    "subCategory": "Face",
+    "brand": "Sugar Cosmetics",
+    "name": "Face Fwd Contour Stick",
+    "subtitle": "2 Shades · Face Makeup",
+    "price": 719,
+    "mrp": 799,
+    "tag": "New",
+    "rating": 4.7,
+    "reviewCount": 68,
+    "inStock": true,
+    "visualForm": "concealer",
+    "surfaceTone": "#FBF5F2",
+    "accentTone": "#9C5B43",
+    "imageUrl": "https://media.beautiful.in/media/catalog/product/cache/7c9a3bac3226bb16a4e00479967ed6c2/8/9/8904320704407-1.webp",
+    "galleryImages": [
+      "https://media.beautiful.in/media/catalog/product/cache/7c9a3bac3226bb16a4e00479967ed6c2/8/9/8904320704407-1.webp"
+    ],
+    "description": "Presenting, the Face FWD Contour Stick! Sculpt your face like never before with this brilliant and easy-to-use beauty. Available in 2 awesome shades, you can now complete any look without a worry!",
+    "keyIngredients": [
+      "Micro-Blurring Silica",
+      "Vitamin E",
+      "Skin-Conditioning Emollients"
+    ],
+    "howToUse": "Tap excess off the brush or dot stick formulas onto cheekbones and jawline, blending upward seamlessly.",
+    "variants": [
+      {
+        "label": "01 Fawn First (Milk Chocolate Brown)",
+        "price": 719,
+        "mrp": 799,
+        "swatchHex": "#B37E68"
+      },
+      {
+        "label": "02 Espresso Edge (Coffee Brown)",
+        "price": 719,
+        "mrp": 799,
+        "swatchHex": "#936356"
+      }
+    ]
+  },
+  {
+    "id": "bf-1745",
+    "slug": "sugar-face-fwd-blush-stick",
+    "category": "makeup",
+    "subCategory": "Face",
+    "brand": "Sugar Cosmetics",
+    "name": "Face Fwd Blush Stick",
+    "subtitle": "2 Shades · Face Makeup",
+    "price": 719,
+    "mrp": 799,
+    "tag": "New",
+    "rating": 4.7,
+    "reviewCount": 68,
+    "inStock": true,
+    "visualForm": "jar",
+    "surfaceTone": "#FDF2F5",
+    "accentTone": "#B84764",
+    "imageUrl": "https://media.beautiful.in/media/catalog/product/cache/7c9a3bac3226bb16a4e00479967ed6c2/8/9/8904320704384-1.webp",
+    "galleryImages": [
+      "https://media.beautiful.in/media/catalog/product/cache/7c9a3bac3226bb16a4e00479967ed6c2/8/9/8904320704384-1.webp"
+    ],
+    "description": "Presenting, the SUGAR Face FWD Blush Stick range in 3 gorgeous shades to give your face just the right pop of colour when you need it! Just a few dabs go a long way, and the colours are buildable to get the desired intensity with a flawless matte finish.",
+    "keyIngredients": [
+      "Micro-Blurring Silica",
+      "Vitamin E",
+      "Skin-Conditioning Emollients"
+    ],
+    "howToUse": "Tap excess off the brush or dot stick formulas onto cheekbones and jawline, blending upward seamlessly.",
+    "variants": [
+      {
+        "label": "02 Pink Prime (Rose Pink)",
+        "price": 719,
+        "mrp": 799,
+        "swatchHex": "#FAEFEF"
+      },
+      {
+        "label": "03 Mauve Marvel (Plum)",
+        "price": 719,
+        "mrp": 799,
+        "swatchHex": "#B35F69"
+      }
+    ]
+  },
+  {
+    "id": "bf-1746",
+    "slug": "sugar-drop-the-base-serum-foundation",
+    "category": "makeup",
+    "subCategory": "Face",
+    "brand": "Sugar Cosmetics",
+    "name": "Drop The Base Serum Foundation",
+    "subtitle": "4 Shades · Face Makeup",
+    "price": 809,
+    "mrp": 899,
+    "tag": "Bestseller",
+    "rating": 4.8,
+    "reviewCount": 184,
+    "inStock": true,
+    "visualForm": "serum",
+    "surfaceTone": "#FBF5F2",
+    "accentTone": "#9C5B43",
+    "imageUrl": "https://media.beautiful.in/media/catalog/product/cache/7c9a3bac3226bb16a4e00479967ed6c2/8/9/8904320700010-1.webp",
+    "galleryImages": [
+      "https://media.beautiful.in/media/catalog/product/cache/7c9a3bac3226bb16a4e00479967ed6c2/8/9/8904320700010-1.webp"
+    ],
+    "description": "Looking for a long-lasting foundation that feels light on skin? Our Drop The Base Serum Foundation with its feather-light liquid formula gives your skin a natural and luminous finish. This intensely hydrating, medium-buildable coverage foundation easily blends and brightens your skin.",
+    "keyIngredients": [
+      "Micro-Blurring Silica",
+      "Vitamin E",
+      "Skin-Conditioning Emollients"
+    ],
+    "howToUse": "Dot onto forehead, cheeks, and chin and blend outward using a damp sponge or buffing brush for a natural finish.",
+    "variants": [
+      {
+        "label": "10 Latte (Light, Warm Undertone)",
+        "price": 809,
+        "mrp": 899,
+        "swatchHex": "#EBD8C2"
+      },
+      {
+        "label": "15 Cappuccino (Light, Cool Undertone)",
+        "price": 809,
+        "mrp": 899,
+        "swatchHex": "#E4BCAA"
+      },
+      {
+        "label": "17 Raf (Light, Golden Undertone)",
+        "price": 809,
+        "mrp": 899,
+        "swatchHex": "#F2D4B7"
+      },
+      {
+        "label": "27 Vienna (Light Medium, Warm Undertone)",
+        "price": 809,
+        "mrp": 899,
+        "swatchHex": "#EEC7A4"
+      }
+    ]
+  },
+  {
+    "id": "bf-1747",
+    "slug": "sugar-dream-cover-spf15-mattifying-compact",
+    "category": "makeup",
+    "subCategory": "Face",
+    "brand": "Sugar Cosmetics",
+    "name": "Dream Cover SPF15 Mattifying Compact",
+    "subtitle": "4 Shades · Face Makeup",
+    "price": 488,
+    "mrp": 549,
+    "tag": "Bestseller",
+    "rating": 4.7,
+    "reviewCount": 68,
+    "inStock": true,
+    "visualForm": "jar",
+    "surfaceTone": "#FBF5F2",
+    "accentTone": "#9C5B43",
+    "imageUrl": "https://media.beautiful.in/media/catalog/product/cache/7c9a3bac3226bb16a4e00479967ed6c2/8/9/8906090499545-1.webp",
+    "galleryImages": [
+      "https://media.beautiful.in/media/catalog/product/cache/7c9a3bac3226bb16a4e00479967ed6c2/8/9/8906090499545-1.webp"
+    ],
+    "description": "Flawless base is no more a dream! The Dream Cover SPF15 Mattifying Compact is a lightweight setting powder that sets your makeup and leaves it fresh all day long. The oil-control formula lends a soft-focus matte finish and the SPF15 sun protection keeps your skin free from sun worries.",
+    "keyIngredients": [
+      "Vitamin E",
+      "SPF UV Filters"
+    ],
+    "howToUse": "Press lightly onto the T-zone and under-eyes with a puff or fluffy brush to blur pores and control shine.",
+    "variants": [
+      {
+        "label": "10 Latte (light)",
+        "price": 488,
+        "mrp": 549,
+        "swatchHex": "#FBD5B7"
+      },
+      {
+        "label": "15 Cappuccino (light-medium)",
+        "price": 488,
+        "mrp": 549,
+        "swatchHex": "#F7C1A0"
+      },
+      {
+        "label": "30 Chococcino (medium)",
+        "price": 490,
+        "mrp": 549,
+        "swatchHex": "#FABC93"
+      },
+      {
+        "label": "45 Con Panna (medium-deep)",
+        "price": 488,
+        "mrp": 549,
+        "swatchHex": "#ECAC83"
+      }
+    ]
+  },
+  {
+    "id": "bf-1748",
+    "slug": "sugar-contour-de-force-mini-highlighter",
+    "category": "makeup",
+    "subCategory": "Face",
+    "brand": "Sugar Cosmetics",
+    "name": "Contour De Force Mini Highlighter",
+    "subtitle": "3 Shades · Face Makeup",
+    "price": 382,
+    "mrp": 425,
+    "tag": "New",
+    "rating": 4.7,
+    "reviewCount": 68,
+    "inStock": true,
+    "visualForm": "jar",
+    "surfaceTone": "#FCF7EE",
+    "accentTone": "#B57B2E",
+    "imageUrl": "https://media.beautiful.in/media/catalog/product/cache/7c9a3bac3226bb16a4e00479967ed6c2/8/9/8906090492263-1.webp",
+    "galleryImages": [
+      "https://media.beautiful.in/media/catalog/product/cache/7c9a3bac3226bb16a4e00479967ed6c2/8/9/8906090492263-1.webp"
+    ],
+    "description": "For the times you crave an envy-inducing glow to replace your favourite Instagram filter, a few swipes of the SUGAR Contour De Force Mini Highlighter will do the trick and more.",
+    "keyIngredients": [
+      "Micro-Blurring Silica",
+      "Vitamin E",
+      "Skin-Conditioning Emollients"
+    ],
+    "howToUse": "Tap excess off the brush or dot stick formulas onto cheekbones and jawline, blending upward seamlessly.",
+    "variants": [
+      {
+        "label": "01 Champagne Champion (Champagne Gold)",
+        "price": 382,
+        "mrp": 425,
+        "swatchHex": "#D6B2A6"
+      },
+      {
+        "label": "02 Gold Glory (Golden Bronze)",
+        "price": 382,
+        "mrp": 425,
+        "swatchHex": "#CFAA8D"
+      },
+      {
+        "label": "04 Royal Rose (Rosey Taupe)",
+        "price": 382,
+        "mrp": 425,
+        "swatchHex": "#CD9E8A"
+      }
+    ]
+  },
+  {
+    "id": "bf-1749",
+    "slug": "sugar-contour-de-force-mini-bronzer",
+    "category": "makeup",
+    "subCategory": "Face",
+    "brand": "Sugar Cosmetics",
+    "name": "Contour De Force Mini Bronzer",
+    "subtitle": "3 Shades · Face Makeup",
+    "price": 365,
+    "mrp": 425,
+    "tag": "New",
+    "rating": 4.7,
+    "reviewCount": 68,
+    "inStock": true,
+    "visualForm": "jar",
+    "surfaceTone": "#FBF5F2",
+    "accentTone": "#9C5B43",
+    "imageUrl": "https://media.beautiful.in/media/catalog/product/cache/7c9a3bac3226bb16a4e00479967ed6c2/8/9/8904320712495-7.jpg",
+    "galleryImages": [
+      "https://media.beautiful.in/media/catalog/product/cache/7c9a3bac3226bb16a4e00479967ed6c2/8/9/8904320712495-7.jpg"
+    ],
+    "description": "Get an instant sun-kissed glow that lasts! Your search for a flattering matte bronzer that adds warmth and definition to your face ends here.",
+    "keyIngredients": [
+      "Micro-Blurring Silica",
+      "Vitamin E",
+      "Skin-Conditioning Emollients"
+    ],
+    "howToUse": "Tap excess off the brush or dot stick formulas onto cheekbones and jawline, blending upward seamlessly.",
+    "variants": [
+      {
+        "label": "03 Caramel Captain (Chestnut Brown)",
+        "price": 382,
+        "mrp": 425,
+        "swatchHex": "#B9835C"
+      },
+      {
+        "label": "01 Taupe Topper (Cool-toned Brown Gray Undertone)",
+        "price": 366,
+        "mrp": 425,
+        "swatchHex": "#996F59"
+      },
+      {
+        "label": "02 Woody Wonder (Warm Brown)",
+        "price": 365,
+        "mrp": 425,
+        "swatchHex": "#9A6345"
+      }
+    ]
+  },
+  {
+    "id": "bf-1750",
+    "slug": "sugar-contour-de-force-mini-blush",
+    "category": "makeup",
+    "subCategory": "Face",
+    "brand": "Sugar Cosmetics",
+    "name": "Contour De Force Mini Blush",
+    "subtitle": "4 Shades · Face Makeup",
+    "price": 324,
+    "mrp": 375,
+    "tag": "Bestseller",
+    "rating": 4.7,
+    "reviewCount": 68,
+    "inStock": true,
+    "visualForm": "jar",
+    "surfaceTone": "#FDF2F5",
+    "accentTone": "#B84764",
+    "imageUrl": "https://media.beautiful.in/media/catalog/product/cache/7c9a3bac3226bb16a4e00479967ed6c2/m/i/mini.jpg",
+    "galleryImages": [
+      "https://media.beautiful.in/media/catalog/product/cache/7c9a3bac3226bb16a4e00479967ed6c2/m/i/mini.jpg"
+    ],
+    "description": "Transform your skin from forgettable to flawless with a pretty pop of colour from the SUGAR Contour De Force Mini Blush. Light and infinitely blendable, a kiss of this blush on your cheeks is all it takes to make you look radiant with minimal effort.",
+    "keyIngredients": [
+      "Micro-Blurring Silica",
+      "Vitamin E",
+      "Skin-Conditioning Emollients"
+    ],
+    "howToUse": "Tap excess off the brush or dot stick formulas onto cheekbones and jawline, blending upward seamlessly.",
+    "variants": [
+      {
+        "label": "01 Peach Peak (Soft Peach Pink)",
+        "price": 337,
+        "mrp": 375,
+        "swatchHex": "#CB5D4E"
+      },
+      {
+        "label": "02 Pink Pinnacle (Deep Rose)",
+        "price": 324,
+        "mrp": 375,
+        "swatchHex": "#8C4436"
+      },
+      {
+        "label": "03 Mauve Marvel (Plum)",
+        "price": 324,
+        "mrp": 375,
+        "swatchHex": "#924E49"
+      },
+      {
+        "label": "4 Salmon Superstar (Warm Peach)",
+        "price": 325,
+        "mrp": 375,
+        "swatchHex": "#BA5D64"
+      }
+    ]
+  },
+  {
+    "id": "bf-1751",
+    "slug": "sugar-contour-de-force-face-palette",
+    "category": "makeup",
+    "subCategory": "Face",
+    "brand": "Sugar Cosmetics",
+    "name": "Contour De Force Face Palette",
+    "subtitle": "3 Shades · Face Makeup",
+    "price": 719,
+    "mrp": 799,
+    "tag": "New",
+    "rating": 4.7,
+    "reviewCount": 68,
+    "inStock": true,
+    "visualForm": "jar",
+    "surfaceTone": "#FBF5F2",
+    "accentTone": "#9C5B43",
+    "imageUrl": "https://media.beautiful.in/media/catalog/product/cache/7c9a3bac3226bb16a4e00479967ed6c2/8/9/8906090492249-1.webp",
+    "galleryImages": [
+      "https://media.beautiful.in/media/catalog/product/cache/7c9a3bac3226bb16a4e00479967ed6c2/8/9/8906090492249-1.webp"
+    ],
+    "description": "Looking runway ready in just a few swipes is not a distant dream anymore! Presenting our SUGAR Contour De Force Face Palette that houses a power-packed trio of a matte bronzer, a radiant highlighter and a dreamy blush.",
+    "keyIngredients": [
+      "Micro-Blurring Silica",
+      "Vitamin E",
+      "Skin-Conditioning Emollients"
+    ],
+    "howToUse": "Tap excess off the brush or dot stick formulas onto cheekbones and jawline, blending upward seamlessly.",
+    "variants": [
+      {
+        "label": "03 Fierce Feat",
+        "price": 719,
+        "mrp": 799,
+        "swatchHex": "#DAAB97"
+      },
+      {
+        "label": "01 Subtle Summit",
+        "price": 719,
+        "mrp": 799,
+        "swatchHex": "#DDB7A1"
+      },
+      {
+        "label": "02 Vivid Victory",
+        "price": 719,
+        "mrp": 799,
+        "swatchHex": "#DE989A"
+      }
+    ]
+  },
+  {
+    "id": "bf-1752",
+    "slug": "sugar-contour-de-force-eyes-and-face-palette",
+    "category": "makeup",
+    "subCategory": "Eyes",
+    "brand": "Sugar Cosmetics",
+    "name": "Contour De Force Eyes And Face Palette",
+    "subtitle": "3 Shades · Eyes Makeup",
+    "price": 989,
+    "mrp": 1099,
+    "tag": "New",
+    "rating": 4.7,
+    "reviewCount": 68,
+    "inStock": true,
+    "visualForm": "jar",
+    "surfaceTone": "#F2F3F7",
+    "accentTone": "#232533",
+    "imageUrl": "https://media.beautiful.in/media/catalog/product/cache/7c9a3bac3226bb16a4e00479967ed6c2/8/9/8904320724092-1.webp",
+    "galleryImages": [
+      "https://media.beautiful.in/media/catalog/product/cache/7c9a3bac3226bb16a4e00479967ed6c2/8/9/8904320724092-1.webp"
+    ],
+    "description": "Do you prefer subtle and nude makeup or bold and feisty with a splash of colour?",
+    "keyIngredients": [
+      "Intense Carbon Pigments",
+      "Castor Oil",
+      "Smudge-Resistant Waxes"
+    ],
+    "howToUse": "Sweep matte shades into the crease and pat shimmer tones onto the lid center using a flat shader brush.",
+    "variants": [
+      {
+        "label": "01 - Warm Win",
+        "price": 989,
+        "mrp": 1099
+      },
+      {
+        "label": "02 - Pink Pro",
+        "price": 989,
+        "mrp": 1099
+      },
+      {
+        "label": "03 Cool Conquest",
+        "price": 989,
+        "mrp": 1099
+      }
+    ]
+  },
+  {
+    "id": "bf-1753",
+    "slug": "sugar-bold-unfold-waterproof-mascara",
+    "category": "makeup",
+    "subCategory": "Eyes",
+    "brand": "Sugar Cosmetics",
+    "name": "Bold Unfold Waterproof Mascara",
+    "subtitle": "2 Shades · Eyes Makeup",
+    "price": 539,
+    "mrp": 599,
+    "tag": "New",
+    "rating": 4.7,
+    "reviewCount": 68,
+    "inStock": true,
+    "visualForm": "concealer",
+    "surfaceTone": "#F2F3F7",
+    "accentTone": "#232533",
+    "imageUrl": "https://media.beautiful.in/media/catalog/product/cache/7c9a3bac3226bb16a4e00479967ed6c2/8/9/8904320735630-1.webp",
+    "galleryImages": [
+      "https://media.beautiful.in/media/catalog/product/cache/7c9a3bac3226bb16a4e00479967ed6c2/8/9/8904320735630-1.webp"
+    ],
+    "description": "It's time to make the best lash decision! Flaunt breathtaking fuller, thicker and dramatic lashes that can withstand anything! Introducing our Bold Unfold Waterproof Mascara to enhance, lift and define your lashes in one single swipe.",
+    "keyIngredients": [
+      "Intense Carbon Pigments",
+      "Castor Oil",
+      "Smudge-Resistant Waxes"
+    ],
+    "howToUse": "Wiggle the wand from lash roots upward in zigzag strokes; apply a second coat for amplified volume.",
+    "variants": [
+      {
+        "label": "01 Black Diamond",
+        "price": 539,
+        "mrp": 599,
+        "swatchHex": "#000000"
+      },
+      {
+        "label": "02 Star Sapphire",
+        "price": 539,
+        "mrp": 599,
+        "swatchHex": "#0054C9"
+      }
+    ]
+  },
+  {
+    "id": "bf-1754",
+    "slug": "sugar-bling-leader-illuminating-sunscreen-spf35-pa",
+    "category": "makeup",
+    "subCategory": "Face",
+    "brand": "Sugar Cosmetics",
+    "name": "Bling Leader Illuminating Sunscreen SPF35 PA+++",
+    "subtitle": "2 Shades · Face Makeup",
+    "price": 539,
+    "mrp": 599,
+    "tag": "New",
+    "rating": 4.7,
+    "reviewCount": 68,
+    "inStock": true,
+    "visualForm": "lotion",
+    "surfaceTone": "#FCF7EE",
+    "accentTone": "#B57B2E",
+    "imageUrl": "https://media.beautiful.in/media/catalog/product/cache/7c9a3bac3226bb16a4e00479967ed6c2/8/9/8904320730239-1.webp",
+    "galleryImages": [
+      "https://media.beautiful.in/media/catalog/product/cache/7c9a3bac3226bb16a4e00479967ed6c2/8/9/8904320730239-1.webp"
+    ],
+    "description": "Sun or shade, achieve radiance that doesn't FADE! Look bright while enjoying the sun with the SUGAR Bling Leader Illuminating Sunscreen SPF35 PA+++!",
+    "keyIngredients": [
+      "Vitamin C",
+      "Shea Butter",
+      "SPF UV Filters"
+    ],
+    "howToUse": "Smooth a pea-sized amount evenly over cleansed, moisturized skin 2 minutes before foundation or sun exposure.",
+    "variants": [
+      {
+        "label": "01 Gold Diggin",
+        "price": 539,
+        "mrp": 599,
+        "swatchHex": "#FBEFB3"
+      },
+      {
+        "label": "02 Pink Trippin",
+        "price": 539,
+        "mrp": 599,
+        "swatchHex": "#FFD9E6"
+      }
+    ]
+  },
+  {
+    "id": "bf-1755",
+    "slug": "sugar-bling-leader-illuminating-moisturizer",
+    "category": "makeup",
+    "subCategory": "Face",
+    "brand": "Sugar Cosmetics",
+    "name": "Bling Leader Illuminating Moisturizer",
+    "subtitle": "3 Shades · Face Makeup",
+    "price": 629,
+    "mrp": 699,
+    "tag": "New",
+    "rating": 4.7,
+    "reviewCount": 68,
+    "inStock": true,
+    "visualForm": "lotion",
+    "surfaceTone": "#FCF7EE",
+    "accentTone": "#B57B2E",
+    "imageUrl": "https://media.beautiful.in/media/catalog/product/cache/7c9a3bac3226bb16a4e00479967ed6c2/8/9/8904320704278-1.webp",
+    "galleryImages": [
+      "https://media.beautiful.in/media/catalog/product/cache/7c9a3bac3226bb16a4e00479967ed6c2/8/9/8904320704278-1.webp"
+    ],
+    "description": "A hydrating and lightweight moisturizer that gives your face the perfect glow. Enriched with Vitamin E and Shea Butter, SUGAR Bling Leader Illuminating Moisturizer helps protect your skin against pollution and leaves it soft and smooth.",
+    "keyIngredients": [
+      "Vitamin E",
+      "Shea Butter"
+    ],
+    "howToUse": "Smooth a pea-sized amount evenly over cleansed, moisturized skin 2 minutes before foundation or sun exposure.",
+    "variants": [
+      {
+        "label": "01 Gold Diggin' - warm gold with a pearl finish",
+        "price": 629,
+        "mrp": 699,
+        "swatchHex": "#FCEFB3"
+      },
+      {
+        "label": "02 Pink Trippin' - cool pink with a pearl finish",
+        "price": 629,
+        "mrp": 699,
+        "swatchHex": "#FFD9E6"
+      },
+      {
+        "label": "03 Peach Poppin' - warm peach with a pearl finish",
+        "price": 629,
+        "mrp": 699,
+        "swatchHex": "#FFD7A6"
+      }
+    ]
+  },
+  {
+    "id": "bf-1756",
+    "slug": "sugar-blend-the-rules-eyeshadow-palette",
+    "category": "makeup",
+    "subCategory": "Eyes",
+    "brand": "Sugar Cosmetics",
+    "name": "Blend The Rules Eyeshadow Palette",
+    "subtitle": "8 Shades · Eyes Makeup",
+    "price": 1124,
+    "mrp": 1249,
+    "tag": "Bestseller",
+    "rating": 4.7,
+    "reviewCount": 68,
+    "inStock": true,
+    "visualForm": "jar",
+    "surfaceTone": "#F2F3F7",
+    "accentTone": "#232533",
+    "imageUrl": "https://media.beautiful.in/media/catalog/product/cache/7c9a3bac3226bb16a4e00479967ed6c2/8/9/8904320702649-1.webp",
+    "galleryImages": [
+      "https://media.beautiful.in/media/catalog/product/cache/7c9a3bac3226bb16a4e00479967ed6c2/8/9/8904320702649-1.webp"
+    ],
+    "description": "Keep your eyes on the prize and slay all your eye looks with this stunner! Our Blend The Rules Eyeshadow Palette gives you a jaw-dropping collection of 8 striking palettes each packed with 8 irresistible shades.",
+    "keyIngredients": [
+      "Intense Carbon Pigments",
+      "Castor Oil",
+      "Smudge-Resistant Waxes"
+    ],
+    "howToUse": "Sweep matte shades into the crease and pat shimmer tones onto the lid center using a flat shader brush.",
+    "variants": [
+      {
+        "label": "01 Flawless (Warm Neutrals)",
+        "price": 1124,
+        "mrp": 1249
+      },
+      {
+        "label": "02 Warrior (Smokey Hues)",
+        "price": 1124,
+        "mrp": 1249
+      },
+      {
+        "label": "03 Fantasy (Mystique Mauve)",
+        "price": 1124,
+        "mrp": 1249
+      },
+      {
+        "label": "04 Fetish (Subtle Nudes)",
+        "price": 1124,
+        "mrp": 1249
+      },
+      {
+        "label": "05 Willow (Brazen Browns)",
+        "price": 1124,
+        "mrp": 1249
+      },
+      {
+        "label": "06 Starlight (Tempting Pinks)",
+        "price": 1124,
+        "mrp": 1249
+      },
+      {
+        "label": "07 Ivy (Enchanting Emeralds)",
+        "price": 1124,
+        "mrp": 1249
+      },
+      {
+        "label": "08 Reflection (Galactic Glitter)",
+        "price": 1124,
+        "mrp": 1249
+      }
+    ]
+  },
+  {
+    "id": "bf-1757",
+    "slug": "sugar-arch-arrival-brow-definer",
+    "category": "makeup",
+    "subCategory": "Eyes",
+    "brand": "Sugar Cosmetics",
+    "name": "Arch Arrival Brow Definer",
+    "subtitle": "4 Shades · Eyes Makeup",
+    "price": 472,
+    "mrp": 525,
+    "tag": "Bestseller",
+    "rating": 4.7,
+    "reviewCount": 68,
+    "inStock": true,
+    "visualForm": "concealer",
+    "surfaceTone": "#F2F3F7",
+    "accentTone": "#232533",
+    "imageUrl": "https://media.beautiful.in/media/catalog/product/cache/7c9a3bac3226bb16a4e00479967ed6c2/8/9/8906090491761-1.webp",
+    "galleryImages": [
+      "https://media.beautiful.in/media/catalog/product/cache/7c9a3bac3226bb16a4e00479967ed6c2/8/9/8906090491761-1.webp"
+    ],
+    "description": "Whether you like them naturally groomed or strikingly bold, perfecting your brow game is a fine art. With SUGAR Arch Arrival Brow Definer, you can now discover the artist in you and score your brow goals in no time.",
+    "keyIngredients": [
+      "Intense Carbon Pigments",
+      "Castor Oil",
+      "Smudge-Resistant Waxes"
+    ],
+    "howToUse": "Outline brow arches with light hair-like strokes, fill sparse gaps, and blend upward with the spoolie.",
+    "variants": [
+      {
+        "label": "03 Woody Scooby (Deep Brown)",
+        "price": 472,
+        "mrp": 525,
+        "swatchHex": "#4F3E36"
+      },
+      {
+        "label": "04 Felix Onyx (Dark Blackish Brown)",
+        "price": 472,
+        "mrp": 525,
+        "swatchHex": "#402E2A"
+      },
+      {
+        "label": "01 Jerry Brown (Medium Brown)",
+        "price": 472,
+        "mrp": 525,
+        "swatchHex": "#371B17"
+      },
+      {
+        "label": "02 Taupe Tom (Grey Brown)",
+        "price": 472,
+        "mrp": 525,
+        "swatchHex": "#453B3C"
+      }
+    ]
+  },
+  {
+    "id": "bf-1758",
+    "slug": "sugar-aquaholic-hydrating-foundation",
+    "category": "makeup",
+    "subCategory": "Face",
+    "brand": "Sugar Cosmetics",
+    "name": "Aquaholic Hydrating Foundation",
+    "subtitle": "10 Shades · Face Makeup",
+    "price": 809,
+    "mrp": 899,
+    "tag": "Bestseller",
+    "rating": 4.7,
+    "reviewCount": 68,
+    "inStock": true,
+    "visualForm": "concealer",
+    "surfaceTone": "#FBF5F2",
+    "accentTone": "#9C5B43",
+    "imageUrl": "https://media.beautiful.in/media/catalog/product/cache/7c9a3bac3226bb16a4e00479967ed6c2/8/9/8904320732585-0.webp",
+    "galleryImages": [
+      "https://media.beautiful.in/media/catalog/product/cache/7c9a3bac3226bb16a4e00479967ed6c2/8/9/8904320732585-0.webp"
+    ],
+    "description": "SUGAR Aquaholic Hydrating Foundation gives your skin the pampering it deserves and seamless coverage that does not smudge, budge or transfer! Get all-day comfort with this long-wear foundation that feels super light on skin.",
+    "keyIngredients": [
+      "Micro-Blurring Silica",
+      "Vitamin E",
+      "Skin-Conditioning Emollients"
+    ],
+    "howToUse": "Dot onto forehead, cheeks, and chin and blend outward using a damp sponge or buffing brush for a natural finish.",
+    "variants": [
+      {
+        "label": "07 Vanilla Latte",
+        "price": 809,
+        "mrp": 899,
+        "swatchHex": "#F7D4BE"
+      },
+      {
+        "label": "10 Latte",
+        "price": 809,
+        "mrp": 899,
+        "swatchHex": "#E3CBAE"
+      },
+      {
+        "label": "15 Cappuccino",
+        "price": 809,
+        "mrp": 899,
+        "swatchHex": "#E8B69E"
+      },
+      {
+        "label": "17 Raf",
+        "price": 809,
+        "mrp": 899,
+        "swatchHex": "#E1C6A5"
+      },
+      {
+        "label": "20 Galao",
+        "price": 809,
+        "mrp": 899,
+        "swatchHex": "#EBC8A3"
+      },
+      {
+        "label": "27 Vienna",
+        "price": 809,
+        "mrp": 899,
+        "swatchHex": "#E7C7A7"
+      },
+      {
+        "label": "35 Frappe",
+        "price": 809,
+        "mrp": 899,
+        "swatchHex": "#C89E96"
+      },
+      {
+        "label": "37 Freddo",
+        "price": 809,
+        "mrp": 899,
+        "swatchHex": "#E4BE97"
+      },
+      {
+        "label": "40 Breve",
+        "price": 809,
+        "mrp": 899,
+        "swatchHex": "#E5A87D"
+      },
+      {
+        "label": "47 Borgia",
+        "price": 809,
+        "mrp": 899,
+        "swatchHex": "#F0A878"
+      }
+    ]
+  },
+  {
+    "id": "bf-1759",
+    "slug": "sugar-coffee-culture-lip-scrub",
+    "category": "makeup",
+    "subCategory": "Lips",
+    "brand": "Sugar Cosmetics",
+    "name": "Coffee Culture Lip Scrub",
+    "subtitle": "Lips · SUGAR Cosmetics",
+    "price": 269,
+    "mrp": 299,
+    "tag": "New",
+    "rating": 4.7,
+    "reviewCount": 68,
+    "inStock": true,
+    "visualForm": "lipstick",
+    "surfaceTone": "#FBF1F4",
+    "accentTone": "#A81D46",
+    "imageUrl": "https://media.beautiful.in/media/catalog/product/cache/7c9a3bac3226bb16a4e00479967ed6c2/8/9/8904320715731-1.webp",
+    "galleryImages": [
+      "https://media.beautiful.in/media/catalog/product/cache/7c9a3bac3226bb16a4e00479967ed6c2/8/9/8904320715731-1.webp",
+      "https://media.beautiful.in/media/catalog/product/cache/7c9a3bac3226bb16a4e00479967ed6c2/8/9/8904320715731-2.webp",
+      "https://media.beautiful.in/media/catalog/product/cache/7c9a3bac3226bb16a4e00479967ed6c2/8/9/8904320715731-3.webp",
+      "https://media.beautiful.in/media/catalog/product/cache/7c9a3bac3226bb16a4e00479967ed6c2/8/9/8904320715731-4.webp",
+      "https://media.beautiful.in/media/catalog/product/cache/7c9a3bac3226bb16a4e00479967ed6c2/8/9/8904320715731-5.webp",
+      "https://media.beautiful.in/media/catalog/product/cache/7c9a3bac3226bb16a4e00479967ed6c2/8/9/8904320715731-6.webp"
+    ],
+    "description": "Are dry, flaky lips ruining your perfect pout? We got your back! Try the super nourishing SUGAR Coffee Culture Lip Scrub.",
+    "keyIngredients": [
+      "Jojoba Oil",
+      "Coffee Extracts"
+    ],
+    "howToUse": "Swipe gently across clean lips, massage in soft circular motions, and wipe clean before applying lip balm or lipstick.",
+    "variants": [
+      {
+        "label": "Standard",
+        "price": 269,
+        "mrp": 299
+      }
+    ]
+  },
+  {
+    "id": "bf-1760",
+    "slug": "sugar-seal-the-show-lip-primer",
+    "category": "makeup",
+    "subCategory": "Lips",
+    "brand": "Sugar Cosmetics",
+    "name": "Seal The Show Lip Primer",
+    "subtitle": "Lips · SUGAR Cosmetics",
+    "price": 584,
+    "mrp": 649,
+    "tag": "New",
+    "rating": 4.7,
+    "reviewCount": 68,
+    "inStock": true,
+    "visualForm": "lipstick",
+    "surfaceTone": "#FBF1F4",
+    "accentTone": "#A81D46",
+    "imageUrl": "https://media.beautiful.in/media/catalog/product/cache/7c9a3bac3226bb16a4e00479967ed6c2/8/9/8906090496834-1.webp",
+    "galleryImages": [
+      "https://media.beautiful.in/media/catalog/product/cache/7c9a3bac3226bb16a4e00479967ed6c2/8/9/8906090496834-1.webp",
+      "https://media.beautiful.in/media/catalog/product/cache/7c9a3bac3226bb16a4e00479967ed6c2/8/9/8906090496834-2.webp",
+      "https://media.beautiful.in/media/catalog/product/cache/7c9a3bac3226bb16a4e00479967ed6c2/8/9/8906090496834-3.jpg",
+      "https://media.beautiful.in/media/catalog/product/cache/7c9a3bac3226bb16a4e00479967ed6c2/8/9/8906090496834-4.webp",
+      "https://media.beautiful.in/media/catalog/product/cache/7c9a3bac3226bb16a4e00479967ed6c2/8/9/8906090496834-5.webp",
+      "https://media.beautiful.in/media/catalog/product/cache/7c9a3bac3226bb16a4e00479967ed6c2/8/9/8906090496834-6.webp"
+    ],
+    "description": "Lipstick aficionados, listen up! The ultimate lip game-changer is here. To put an end to your lipstick woes and to bring huge smiles to your faces, literally - we bring you the hero behind the scenes, SUGAR Seal The Show Lip Primer.",
+    "keyIngredients": [
+      "Vitamin E",
+      "Jojoba Oil",
+      "Rich Velvet Pigments"
+    ],
+    "howToUse": "Apply a thin, even layer over bare lips and let set for 30 seconds before lipstick application.",
+    "variants": [
+      {
+        "label": "Standard",
+        "price": 584,
+        "mrp": 649
+      }
+    ]
+  },
+  {
+    "id": "bf-1761",
+    "slug": "sugar-powder-play-translucent-compact",
+    "category": "makeup",
+    "subCategory": "Face",
+    "brand": "Sugar Cosmetics",
+    "name": "Powder Play Translucent Compact",
+    "subtitle": "Face · SUGAR Cosmetics",
+    "price": 584,
+    "mrp": 649,
+    "tag": "New",
+    "rating": 4.7,
+    "reviewCount": 68,
+    "inStock": true,
+    "visualForm": "jar",
+    "surfaceTone": "#FBF5F2",
+    "accentTone": "#9C5B43",
+    "imageUrl": "https://media.beautiful.in/media/catalog/product/cache/7c9a3bac3226bb16a4e00479967ed6c2/8/9/8904320704506-1.webp",
+    "galleryImages": [
+      "https://media.beautiful.in/media/catalog/product/cache/7c9a3bac3226bb16a4e00479967ed6c2/8/9/8904320704506-1.webp",
+      "https://media.beautiful.in/media/catalog/product/cache/7c9a3bac3226bb16a4e00479967ed6c2/8/9/8904320704506-2.webp",
+      "https://media.beautiful.in/media/catalog/product/cache/7c9a3bac3226bb16a4e00479967ed6c2/8/9/8904320704506-3.jpg",
+      "https://media.beautiful.in/media/catalog/product/cache/7c9a3bac3226bb16a4e00479967ed6c2/8/9/8904320704506-4.webp"
+    ],
+    "description": "Lightweight, long-lasting, oil-controlling & providing the most flawless finish, SUGAR Powder Play Translucent Compact is skin-perfecting, suits all skin types and keeps skin fresh all day long.",
+    "keyIngredients": [
+      "Micro-Blurring Silica",
+      "Vitamin E",
+      "Skin-Conditioning Emollients"
+    ],
+    "howToUse": "Press lightly onto the T-zone and under-eyes with a puff or fluffy brush to blur pores and control shine.",
+    "variants": [
+      {
+        "label": "Standard",
+        "price": 584,
+        "mrp": 649
+      }
+    ]
+  },
+  {
+    "id": "bf-1762",
+    "slug": "sugar-powder-play-banana-compact",
+    "category": "makeup",
+    "subCategory": "Face",
+    "brand": "Sugar Cosmetics",
+    "name": "Powder Play Banana Compact",
+    "subtitle": "Face · SUGAR Cosmetics",
+    "price": 584,
+    "mrp": 649,
+    "tag": "New",
+    "rating": 4.7,
+    "reviewCount": 68,
+    "inStock": true,
+    "visualForm": "jar",
+    "surfaceTone": "#FCF7EE",
+    "accentTone": "#B57B2E",
+    "imageUrl": "https://media.beautiful.in/media/catalog/product/cache/7c9a3bac3226bb16a4e00479967ed6c2/8/9/8904320704513-1.webp",
+    "galleryImages": [
+      "https://media.beautiful.in/media/catalog/product/cache/7c9a3bac3226bb16a4e00479967ed6c2/8/9/8904320704513-1.webp",
+      "https://media.beautiful.in/media/catalog/product/cache/7c9a3bac3226bb16a4e00479967ed6c2/8/9/8904320704513-2.webp",
+      "https://media.beautiful.in/media/catalog/product/cache/7c9a3bac3226bb16a4e00479967ed6c2/8/9/8904320704513-3.webp",
+      "https://media.beautiful.in/media/catalog/product/cache/7c9a3bac3226bb16a4e00479967ed6c2/8/9/8904320704513-4.webp",
+      "https://media.beautiful.in/media/catalog/product/cache/7c9a3bac3226bb16a4e00479967ed6c2/8/9/8904320704513-5.webp",
+      "https://media.beautiful.in/media/catalog/product/cache/7c9a3bac3226bb16a4e00479967ed6c2/8/9/8904320704513-6.jpg"
+    ],
+    "description": "A skin-perfecting powder that reduces shine, sets makeup for longer wear and adds a warm highlight to skin. Creates a smooth base, is long-lasting, oil-controlling and suitable for subtle baking.",
+    "keyIngredients": [
+      "Micro-Blurring Silica",
+      "Vitamin E",
+      "Skin-Conditioning Emollients"
+    ],
+    "howToUse": "Press lightly onto the T-zone and under-eyes with a puff or fluffy brush to blur pores and control shine.",
+    "variants": [
+      {
+        "label": "Standard",
+        "price": 584,
+        "mrp": 649
+      }
+    ]
+  },
+  {
+    "id": "bf-1763",
+    "slug": "sugar-grand-finale-spf30-setting-mist",
+    "category": "makeup",
+    "subCategory": "Face",
+    "brand": "Sugar Cosmetics",
+    "name": "Grand Finale SPF30 Setting Mist",
+    "subtitle": "Face · SUGAR Cosmetics",
+    "price": 674,
+    "mrp": 749,
+    "tag": "New",
+    "rating": 4.7,
+    "reviewCount": 68,
+    "inStock": true,
+    "visualForm": "mist",
+    "surfaceTone": "#FBF5F2",
+    "accentTone": "#9C5B43",
+    "imageUrl": "https://media.beautiful.in/media/catalog/product/cache/7c9a3bac3226bb16a4e00479967ed6c2/8/9/8904320704926-1.webp",
+    "galleryImages": [
+      "https://media.beautiful.in/media/catalog/product/cache/7c9a3bac3226bb16a4e00479967ed6c2/8/9/8904320704926-1.webp",
+      "https://media.beautiful.in/media/catalog/product/cache/7c9a3bac3226bb16a4e00479967ed6c2/8/9/8904320704926-2.webp",
+      "https://media.beautiful.in/media/catalog/product/cache/7c9a3bac3226bb16a4e00479967ed6c2/8/9/8904320704926-3.webp",
+      "https://media.beautiful.in/media/catalog/product/cache/7c9a3bac3226bb16a4e00479967ed6c2/8/9/8904320704926-4.webp",
+      "https://media.beautiful.in/media/catalog/product/cache/7c9a3bac3226bb16a4e00479967ed6c2/8/9/8904320704926-5.webp",
+      "https://media.beautiful.in/media/catalog/product/cache/7c9a3bac3226bb16a4e00479967ed6c2/8/9/8904320704926-6.webp"
+    ],
+    "description": "The best of the best in makeup & skincare has arrived! Do you crave for a product that offers ultimate sun-protection whilst keeping your makeup in place all-day long? Well, we've got your back. Behold, the game changer!",
+    "keyIngredients": [
+      "Micro-Blurring Silica",
+      "Vitamin E",
+      "Skin-Conditioning Emollients"
+    ],
+    "howToUse": "Shake well, hold 15–20 cm from face with eyes closed, and mist in an X-and-T motion to lock makeup in place.",
+    "variants": [
+      {
+        "label": "Standard",
+        "price": 674,
+        "mrp": 749
+      }
+    ]
+  },
+  {
+    "id": "bf-1764",
+    "slug": "sugar-grand-finale-matte-setting-mist",
+    "category": "makeup",
+    "subCategory": "Face",
+    "brand": "Sugar Cosmetics",
+    "name": "Grand Finale Matte Setting Mist",
+    "subtitle": "Face · SUGAR Cosmetics",
+    "price": 674,
+    "mrp": 749,
+    "tag": "New",
+    "rating": 4.7,
+    "reviewCount": 68,
+    "inStock": true,
+    "visualForm": "mist",
+    "surfaceTone": "#FBF5F2",
+    "accentTone": "#9C5B43",
+    "imageUrl": "https://media.beautiful.in/media/catalog/product/cache/7c9a3bac3226bb16a4e00479967ed6c2/8/9/8904320704896-4.webp",
+    "galleryImages": [
+      "https://media.beautiful.in/media/catalog/product/cache/7c9a3bac3226bb16a4e00479967ed6c2/8/9/8904320704896-4.webp",
+      "https://media.beautiful.in/media/catalog/product/cache/7c9a3bac3226bb16a4e00479967ed6c2/8/9/8904320704896-1.webp",
+      "https://media.beautiful.in/media/catalog/product/cache/7c9a3bac3226bb16a4e00479967ed6c2/8/9/8904320704896-2.webp",
+      "https://media.beautiful.in/media/catalog/product/cache/7c9a3bac3226bb16a4e00479967ed6c2/8/9/8904320704896-3.jpg",
+      "https://media.beautiful.in/media/catalog/product/cache/7c9a3bac3226bb16a4e00479967ed6c2/8/9/8904320704896-5.webp"
+    ],
+    "description": "Girls, it's time to bid a farewell to melting and moving makeup and welcome a one-stop solution for all your Makeup setting needs. The SUGAR Grand Finale Setting Mist is here to lock and seal your makeup!",
+    "keyIngredients": [
+      "Micro-Blurring Silica",
+      "Vitamin E",
+      "Skin-Conditioning Emollients"
+    ],
+    "howToUse": "Shake well, hold 15–20 cm from face with eyes closed, and mist in an X-and-T motion to lock makeup in place.",
+    "variants": [
+      {
+        "label": "Standard",
+        "price": 674,
+        "mrp": 749
+      }
+    ]
+  },
+  {
+    "id": "bf-1765",
+    "slug": "sugar-grand-finale-highlighting-setting-mist",
+    "category": "makeup",
+    "subCategory": "Face",
+    "brand": "Sugar Cosmetics",
+    "name": "Grand Finale Highlighting Setting Mist",
+    "subtitle": "Face · SUGAR Cosmetics",
+    "price": 674,
+    "mrp": 749,
+    "tag": "New",
+    "rating": 4.7,
+    "reviewCount": 68,
+    "inStock": true,
+    "visualForm": "mist",
+    "surfaceTone": "#FBF5F2",
+    "accentTone": "#9C5B43",
+    "imageUrl": "https://media.beautiful.in/media/catalog/product/cache/7c9a3bac3226bb16a4e00479967ed6c2/8/9/8904320704919-2.webp",
+    "galleryImages": [
+      "https://media.beautiful.in/media/catalog/product/cache/7c9a3bac3226bb16a4e00479967ed6c2/8/9/8904320704919-2.webp",
+      "https://media.beautiful.in/media/catalog/product/cache/7c9a3bac3226bb16a4e00479967ed6c2/8/9/8904320704919-1.jpg",
+      "https://media.beautiful.in/media/catalog/product/cache/7c9a3bac3226bb16a4e00479967ed6c2/8/9/8904320704919-3.webp",
+      "https://media.beautiful.in/media/catalog/product/cache/7c9a3bac3226bb16a4e00479967ed6c2/8/9/8904320704919-4.webp",
+      "https://media.beautiful.in/media/catalog/product/cache/7c9a3bac3226bb16a4e00479967ed6c2/8/9/8904320704919-5.webp",
+      "https://media.beautiful.in/media/catalog/product/cache/7c9a3bac3226bb16a4e00479967ed6c2/8/9/8904320704919-6.webp"
+    ],
+    "description": "Illuminating superfine setting mist infused with light-reflecting pearl luminizers and hydrating betaine to lock makeup in place while imparting a soft, lit-from-within radiance.",
+    "keyIngredients": [
+      "Micro-Blurring Silica",
+      "Vitamin E",
+      "Skin-Conditioning Emollients"
+    ],
+    "howToUse": "Shake well, hold 15–20 cm from face with eyes closed, and mist in an X-and-T motion to lock makeup in place.",
+    "variants": [
+      {
+        "label": "Standard",
+        "price": 674,
+        "mrp": 749
+      }
+    ]
+  },
+  {
+    "id": "bf-1766",
+    "slug": "sugar-face-fwd-primer-stick",
+    "category": "makeup",
+    "subCategory": "Face",
+    "brand": "Sugar Cosmetics",
+    "name": "Face Fwd Primer Stick",
+    "subtitle": "Face · SUGAR Cosmetics",
+    "price": 719,
+    "mrp": 799,
+    "tag": "New",
+    "rating": 4.7,
+    "reviewCount": 68,
+    "inStock": true,
+    "visualForm": "lotion",
+    "surfaceTone": "#FBF5F2",
+    "accentTone": "#9C5B43",
+    "imageUrl": "https://media.beautiful.in/media/catalog/product/cache/7c9a3bac3226bb16a4e00479967ed6c2/8/9/8904320704483-1.webp",
+    "galleryImages": [
+      "https://media.beautiful.in/media/catalog/product/cache/7c9a3bac3226bb16a4e00479967ed6c2/8/9/8904320704483-1.webp",
+      "https://media.beautiful.in/media/catalog/product/cache/7c9a3bac3226bb16a4e00479967ed6c2/8/9/8904320704483-2.webp",
+      "https://media.beautiful.in/media/catalog/product/cache/7c9a3bac3226bb16a4e00479967ed6c2/8/9/8904320704483-3.webp",
+      "https://media.beautiful.in/media/catalog/product/cache/7c9a3bac3226bb16a4e00479967ed6c2/8/9/8904320704483-4.jpg",
+      "https://media.beautiful.in/media/catalog/product/cache/7c9a3bac3226bb16a4e00479967ed6c2/8/9/8904320704483-5.webp",
+      "https://media.beautiful.in/media/catalog/product/cache/7c9a3bac3226bb16a4e00479967ed6c2/8/9/8904320704483-6.webp"
+    ],
+    "description": "Presenting, the Face FWD Primer Stick! Suitable for all skin types, this brilliant product reduces the visibility of pores and wrinkles almost immediately! What's more, you don't even need to blend it out after applying directly to clean skin.",
+    "keyIngredients": [
+      "Micro-Blurring Silica",
+      "Vitamin E",
+      "Skin-Conditioning Emollients"
+    ],
+    "howToUse": "Smooth a pea-sized amount evenly over cleansed, moisturized skin 2 minutes before foundation or sun exposure.",
+    "variants": [
+      {
+        "label": "Standard",
+        "price": 719,
+        "mrp": 799
+      }
+    ]
+  },
+  {
+    "id": "bf-1767",
+    "slug": "sugar-face-fwd-corrector-stick-02-onward-orange-orange",
+    "category": "makeup",
+    "subCategory": "Face",
+    "brand": "Sugar Cosmetics",
+    "name": "Face Fwd Corrector Stick - 02 Onward Orange (Orange)",
+    "subtitle": "Face · SUGAR Cosmetics",
+    "price": 719,
+    "mrp": 799,
+    "tag": "New",
+    "rating": 4.7,
+    "reviewCount": 68,
+    "inStock": true,
+    "visualForm": "concealer",
+    "surfaceTone": "#FBF5F2",
+    "accentTone": "#9C5B43",
+    "imageUrl": "https://media.beautiful.in/media/catalog/product/cache/7c9a3bac3226bb16a4e00479967ed6c2/8/9/8904320704438-1.webp",
+    "galleryImages": [
+      "https://media.beautiful.in/media/catalog/product/cache/7c9a3bac3226bb16a4e00479967ed6c2/8/9/8904320704438-1.webp",
+      "https://media.beautiful.in/media/catalog/product/cache/7c9a3bac3226bb16a4e00479967ed6c2/8/9/8904320704438-2.webp",
+      "https://media.beautiful.in/media/catalog/product/cache/7c9a3bac3226bb16a4e00479967ed6c2/8/9/8904320704438-3.jpg",
+      "https://media.beautiful.in/media/catalog/product/cache/7c9a3bac3226bb16a4e00479967ed6c2/8/9/8904320704438-4.jpg",
+      "https://media.beautiful.in/media/catalog/product/cache/7c9a3bac3226bb16a4e00479967ed6c2/8/9/8904320704438-5.jpg",
+      "https://media.beautiful.in/media/catalog/product/cache/7c9a3bac3226bb16a4e00479967ed6c2/8/9/8904320704438-6.webp"
+    ],
+    "description": "Meet the super effective Face FWD Corrector Stick. Comes in 3 shades that address DARK CIRCLES, HYPERPIGMENTATION, BLEMISHES, REDNESS, SCARS and SPOTS!",
+    "keyIngredients": [
+      "Micro-Blurring Silica",
+      "Vitamin E",
+      "Skin-Conditioning Emollients"
+    ],
+    "howToUse": "Dot onto forehead, cheeks, and chin and blend outward using a damp sponge or buffing brush for a natural finish.",
+    "variants": [
+      {
+        "label": "Standard",
+        "price": 719,
+        "mrp": 799
+      }
+    ]
+  },
+  {
+    "id": "bf-1768",
+    "slug": "sugar-citrus-got-real-spf30-sunscreen",
+    "category": "makeup",
+    "subCategory": "Face",
+    "brand": "Sugar Cosmetics",
+    "name": "Citrus Got Real SPF30 Sunscreen",
+    "subtitle": "Face · SUGAR Cosmetics",
+    "price": 359,
+    "mrp": 399,
+    "tag": "New",
+    "rating": 4.7,
+    "reviewCount": 68,
+    "inStock": true,
+    "visualForm": "lotion",
+    "surfaceTone": "#FBF5F2",
+    "accentTone": "#9C5B43",
+    "imageUrl": "https://media.beautiful.in/media/catalog/product/cache/7c9a3bac3226bb16a4e00479967ed6c2/8/9/8904320706999-1.webp",
+    "galleryImages": [
+      "https://media.beautiful.in/media/catalog/product/cache/7c9a3bac3226bb16a4e00479967ed6c2/8/9/8904320706999-1.webp",
+      "https://media.beautiful.in/media/catalog/product/cache/7c9a3bac3226bb16a4e00479967ed6c2/8/9/8904320706999-2.webp",
+      "https://media.beautiful.in/media/catalog/product/cache/7c9a3bac3226bb16a4e00479967ed6c2/8/9/8904320706999-3.webp",
+      "https://media.beautiful.in/media/catalog/product/cache/7c9a3bac3226bb16a4e00479967ed6c2/8/9/8904320706999-4.webp"
+    ],
+    "description": "Keep your skin healthy while enjoying summertime using the new SUGAR Citrus Got Real SPF30 Sunscreen that works perfect in hot, humid weather and gives a fresh glow to your complexion.",
+    "keyIngredients": [
+      "Vitamin C",
+      "SPF UV Filters"
+    ],
+    "howToUse": "Smooth a pea-sized amount evenly over cleansed, moisturized skin 2 minutes before foundation or sun exposure.",
+    "variants": [
+      {
+        "label": "Standard",
+        "price": 359,
+        "mrp": 399
+      }
+    ]
+  },
+  {
+    "id": "bf-1769",
+    "slug": "sugar-base-of-glory-pore-minimizing-primer",
+    "category": "makeup",
+    "subCategory": "Face",
+    "brand": "Sugar Cosmetics",
+    "name": "Base Of Glory Pore Minimizing Primer",
+    "subtitle": "Face · SUGAR Cosmetics",
+    "price": 777,
+    "mrp": 869,
+    "tag": "Bestseller",
+    "rating": 4.8,
+    "reviewCount": 184,
+    "inStock": true,
+    "visualForm": "lotion",
+    "surfaceTone": "#FBF5F2",
+    "accentTone": "#9C5B43",
+    "imageUrl": "https://media.beautiful.in/media/catalog/product/cache/7c9a3bac3226bb16a4e00479967ed6c2/8/9/8906090497428-1.webp",
+    "galleryImages": [
+      "https://media.beautiful.in/media/catalog/product/cache/7c9a3bac3226bb16a4e00479967ed6c2/8/9/8906090497428-1.webp",
+      "https://media.beautiful.in/media/catalog/product/cache/7c9a3bac3226bb16a4e00479967ed6c2/8/9/8906090497428-2.webp",
+      "https://media.beautiful.in/media/catalog/product/cache/7c9a3bac3226bb16a4e00479967ed6c2/8/9/8906090497428-3.webp",
+      "https://media.beautiful.in/media/catalog/product/cache/7c9a3bac3226bb16a4e00479967ed6c2/8/9/8906090497428-4.webp",
+      "https://media.beautiful.in/media/catalog/product/cache/7c9a3bac3226bb16a4e00479967ed6c2/8/9/8906090497428-5.jpg",
+      "https://media.beautiful.in/media/catalog/product/cache/7c9a3bac3226bb16a4e00479967ed6c2/8/9/8906090497428-6.webp"
+    ],
+    "description": "Flawless base for the win! Our Base Of Glory Pore Minimizing Primer is here to take your base makeup game to the highest level. This oil-control, gel-based face primer blurs pores and wrinkles and smoothes out skin texture.",
+    "keyIngredients": [
+      "Micro-Blurring Silica",
+      "Vitamin E",
+      "Skin-Conditioning Emollients"
+    ],
+    "howToUse": "Smooth a pea-sized amount evenly over cleansed, moisturized skin 2 minutes before foundation or sun exposure.",
+    "variants": [
+      {
+        "label": "Standard",
+        "price": 777,
+        "mrp": 869
+      }
+    ]
+  },
+  {
+    "id": "bf-1770",
+    "slug": "sugar-aquaholic-priming-moisturizer",
+    "category": "makeup",
+    "subCategory": "Face",
+    "brand": "Sugar Cosmetics",
+    "name": "Aquaholic Priming Moisturizer",
+    "subtitle": "Face · SUGAR Cosmetics",
+    "price": 584,
+    "mrp": 649,
+    "tag": "New",
+    "rating": 4.7,
+    "reviewCount": 68,
+    "inStock": true,
+    "visualForm": "lotion",
+    "surfaceTone": "#FBF5F2",
+    "accentTone": "#9C5B43",
+    "imageUrl": "https://media.beautiful.in/media/catalog/product/cache/7c9a3bac3226bb16a4e00479967ed6c2/8/9/8904320701246-1.webp",
+    "galleryImages": [
+      "https://media.beautiful.in/media/catalog/product/cache/7c9a3bac3226bb16a4e00479967ed6c2/8/9/8904320701246-1.webp",
+      "https://media.beautiful.in/media/catalog/product/cache/7c9a3bac3226bb16a4e00479967ed6c2/8/9/8904320701246-2.webp",
+      "https://media.beautiful.in/media/catalog/product/cache/7c9a3bac3226bb16a4e00479967ed6c2/8/9/8904320701246-3.webp",
+      "https://media.beautiful.in/media/catalog/product/cache/7c9a3bac3226bb16a4e00479967ed6c2/8/9/8904320701246-4.jpg"
+    ],
+    "description": "It soothes skin from irritation & dryness. Glides on easily, locks down moisture to keep the skin refreshed. It is ultra-lightweight, non-greasy and refreshing. A perfect mix of makeup & skincare, this is an absolute must-have.",
+    "keyIngredients": [
+      "Micro-Blurring Silica",
+      "Vitamin E",
+      "Skin-Conditioning Emollients"
+    ],
+    "howToUse": "Smooth a pea-sized amount evenly over cleansed, moisturized skin 2 minutes before foundation or sun exposure.",
+    "variants": [
+      {
+        "label": "Standard",
+        "price": 584,
+        "mrp": 649
+      }
+    ]
+  },
+  {
+    "id": "bf-1771",
+    "slug": "sugar-all-set-to-go-banana-powder",
+    "category": "makeup",
+    "subCategory": "Face",
+    "brand": "Sugar Cosmetics",
+    "name": "All Set To Go Banana Powder",
+    "subtitle": "Face · SUGAR Cosmetics",
+    "price": 584,
+    "mrp": 649,
+    "tag": "New",
+    "rating": 4.7,
+    "reviewCount": 68,
+    "inStock": true,
+    "visualForm": "jar",
+    "surfaceTone": "#FCF7EE",
+    "accentTone": "#B57B2E",
+    "imageUrl": "https://media.beautiful.in/media/catalog/product/cache/7c9a3bac3226bb16a4e00479967ed6c2/8/9/8904320703165-1.webp",
+    "galleryImages": [
+      "https://media.beautiful.in/media/catalog/product/cache/7c9a3bac3226bb16a4e00479967ed6c2/8/9/8904320703165-1.webp",
+      "https://media.beautiful.in/media/catalog/product/cache/7c9a3bac3226bb16a4e00479967ed6c2/8/9/8904320703165-2.webp",
+      "https://media.beautiful.in/media/catalog/product/cache/7c9a3bac3226bb16a4e00479967ed6c2/8/9/8904320703165-3.webp",
+      "https://media.beautiful.in/media/catalog/product/cache/7c9a3bac3226bb16a4e00479967ed6c2/8/9/8904320703165-4.webp",
+      "https://media.beautiful.in/media/catalog/product/cache/7c9a3bac3226bb16a4e00479967ed6c2/8/9/8904320703165-5.webp"
+    ],
+    "description": "Go ahead and set things right as SUGAR All Set To Go Banana Powder makes its way to the gorgeous makeup clan. A flattering setting powder that diminishes the appearance of fine lines, absorbs oil and colour corrects discolouration, its yellow/golden tone suits all skin tones.",
+    "keyIngredients": [
+      "Micro-Blurring Silica",
+      "Vitamin E",
+      "Skin-Conditioning Emollients"
+    ],
+    "howToUse": "Press lightly onto the T-zone and under-eyes with a puff or fluffy brush to blur pores and control shine.",
+    "variants": [
+      {
+        "label": "Standard",
+        "price": 584,
+        "mrp": 649
+      }
+    ]
+  },
+  {
+    "id": "bf-1772",
+    "slug": "sugar-uptown-curl-lengthening-mascara-01-black-beauty-black",
+    "category": "makeup",
+    "subCategory": "Eyes",
+    "brand": "Sugar Cosmetics",
+    "name": "Uptown Curl Lengthening Mascara - 01 Black Beauty (Black)",
+    "subtitle": "Eyes · SUGAR Cosmetics",
+    "price": 494,
+    "mrp": 549,
+    "tag": "New",
+    "rating": 4.7,
+    "reviewCount": 68,
+    "inStock": true,
+    "visualForm": "concealer",
+    "surfaceTone": "#F2F3F7",
+    "accentTone": "#232533",
+    "imageUrl": "https://media.beautiful.in/media/catalog/product/cache/7c9a3bac3226bb16a4e00479967ed6c2/8/9/8904320706463-1.webp",
+    "galleryImages": [
+      "https://media.beautiful.in/media/catalog/product/cache/7c9a3bac3226bb16a4e00479967ed6c2/8/9/8904320706463-1.webp",
+      "https://media.beautiful.in/media/catalog/product/cache/7c9a3bac3226bb16a4e00479967ed6c2/8/9/8904320706463-2.webp",
+      "https://media.beautiful.in/media/catalog/product/cache/7c9a3bac3226bb16a4e00479967ed6c2/8/9/8904320706463-3.webp",
+      "https://media.beautiful.in/media/catalog/product/cache/7c9a3bac3226bb16a4e00479967ed6c2/8/9/8904320706463-4.webp",
+      "https://media.beautiful.in/media/catalog/product/cache/7c9a3bac3226bb16a4e00479967ed6c2/8/9/8904320706463-5.jpg",
+      "https://media.beautiful.in/media/catalog/product/cache/7c9a3bac3226bb16a4e00479967ed6c2/8/9/8904320706463-6.webp"
+    ],
+    "description": "Get ready to stir up a storm with a wink. Here is the SUGAR Uptown Curl Lengthening Mascara - fulfilling all your lash fantasies.",
+    "keyIngredients": [
+      "Intense Carbon Pigments",
+      "Castor Oil",
+      "Smudge-Resistant Waxes"
+    ],
+    "howToUse": "Wiggle the wand from lash roots upward in zigzag strokes; apply a second coat for amplified volume.",
+    "variants": [
+      {
+        "label": "Standard",
+        "price": 494,
+        "mrp": 549
+      }
+    ]
+  },
+  {
+    "id": "bf-1773",
+    "slug": "sugar-eyes-eyes-baby-gel-eyeliner-esmeralda",
+    "category": "makeup",
+    "subCategory": "Eyes",
+    "brand": "Sugar Cosmetics",
+    "name": "Eyes Eyes Baby Gel Eyeliner - Esmeralda",
+    "subtitle": "Eyes · SUGAR Cosmetics",
+    "price": 449,
+    "mrp": 499,
+    "tag": "New",
+    "rating": 4.7,
+    "reviewCount": 68,
+    "inStock": true,
+    "visualForm": "jar",
+    "surfaceTone": "#F2F3F7",
+    "accentTone": "#232533",
+    "imageUrl": "https://media.beautiful.in/media/catalog/product/cache/7c9a3bac3226bb16a4e00479967ed6c2/8/9/8904320731694-1.webp",
+    "galleryImages": [
+      "https://media.beautiful.in/media/catalog/product/cache/7c9a3bac3226bb16a4e00479967ed6c2/8/9/8904320731694-1.webp",
+      "https://media.beautiful.in/media/catalog/product/cache/7c9a3bac3226bb16a4e00479967ed6c2/8/9/8904320731694-2.webp",
+      "https://media.beautiful.in/media/catalog/product/cache/7c9a3bac3226bb16a4e00479967ed6c2/8/9/8904320731694-3.webp",
+      "https://media.beautiful.in/media/catalog/product/cache/7c9a3bac3226bb16a4e00479967ed6c2/8/9/8904320731694-4.webp",
+      "https://media.beautiful.in/media/catalog/product/cache/7c9a3bac3226bb16a4e00479967ed6c2/8/9/8904320731694-5.webp",
+      "https://media.beautiful.in/media/catalog/product/cache/7c9a3bac3226bb16a4e00479967ed6c2/8/9/8904320731694-6.webp"
+    ],
+    "description": "Take your EYEtistry to the next level with the ultimate Eyes Eyes Baby Gel Eyeliner. This 16-hour wear, creamy and long-lasting gel eyeliner lets you define, shape and line your eyes in any look you desire. Experience the smooth precision of gel eyeliner with an ease of a pencil.",
+    "keyIngredients": [
+      "Intense Carbon Pigments",
+      "Castor Oil",
+      "Smudge-Resistant Waxes"
+    ],
+    "howToUse": "Glide cleanly along the upper lash line or waterline from inner corner outward for smudge-proof definition.",
+    "variants": [
+      {
+        "label": "Standard",
+        "price": 449,
+        "mrp": 499
+      }
+    ]
+  },
+  {
+    "id": "bf-1774",
+    "slug": "sugar-lash-mob-limitless-mascara",
+    "category": "makeup",
+    "subCategory": "Eyes",
+    "brand": "Sugar Cosmetics",
+    "name": "Lash Mob Limitless Mascara",
+    "subtitle": "Eyes · SUGAR Cosmetics",
+    "price": 764,
+    "mrp": 849,
+    "tag": "New",
+    "rating": 4.7,
+    "reviewCount": 68,
+    "inStock": true,
+    "visualForm": "concealer",
+    "surfaceTone": "#F2F3F7",
+    "accentTone": "#232533",
+    "imageUrl": "https://media.beautiful.in/media/catalog/product/cache/7c9a3bac3226bb16a4e00479967ed6c2/8/9/8906090490146-1.webp",
+    "galleryImages": [
+      "https://media.beautiful.in/media/catalog/product/cache/7c9a3bac3226bb16a4e00479967ed6c2/8/9/8906090490146-1.webp",
+      "https://media.beautiful.in/media/catalog/product/cache/7c9a3bac3226bb16a4e00479967ed6c2/8/9/8906090490146-2.webp",
+      "https://media.beautiful.in/media/catalog/product/cache/7c9a3bac3226bb16a4e00479967ed6c2/8/9/8906090490146-3.webp",
+      "https://media.beautiful.in/media/catalog/product/cache/7c9a3bac3226bb16a4e00479967ed6c2/8/9/8906090490146-4.webp"
+    ],
+    "description": "Looking for a magic wand that will transform you from Plain Jane to Queen Bee in seconds? The Lash Mob Limitless Mascara from SUGAR gives you just the drama your eyes need!",
+    "keyIngredients": [
+      "Intense Carbon Pigments",
+      "Castor Oil",
+      "Smudge-Resistant Waxes"
+    ],
+    "howToUse": "Wiggle the wand from lash roots upward in zigzag strokes; apply a second coat for amplified volume.",
+    "variants": [
+      {
+        "label": "Standard",
+        "price": 764,
+        "mrp": 849
+      }
+    ]
+  },
+  {
+    "id": "bf-1775",
+    "slug": "sugar-graphic-jam-36hr-eyeliner-01-blackest-black",
+    "category": "makeup",
+    "subCategory": "Eyes",
+    "brand": "Sugar Cosmetics",
+    "name": "Graphic Jam 36HR Eyeliner - 01 Blackest Black",
+    "subtitle": "Eyes · SUGAR Cosmetics",
+    "price": 642,
+    "mrp": 749,
+    "tag": "New",
+    "rating": 4.7,
+    "reviewCount": 68,
+    "inStock": true,
+    "visualForm": "concealer",
+    "surfaceTone": "#F2F3F7",
+    "accentTone": "#232533",
+    "imageUrl": "https://media.beautiful.in/media/catalog/product/cache/7c9a3bac3226bb16a4e00479967ed6c2/8/9/8904320706302-2.webp",
+    "galleryImages": [
+      "https://media.beautiful.in/media/catalog/product/cache/7c9a3bac3226bb16a4e00479967ed6c2/8/9/8904320706302-2.webp",
+      "https://media.beautiful.in/media/catalog/product/cache/7c9a3bac3226bb16a4e00479967ed6c2/8/9/8904320706302-1.webp",
+      "https://media.beautiful.in/media/catalog/product/cache/7c9a3bac3226bb16a4e00479967ed6c2/8/9/8904320706302-3.webp",
+      "https://media.beautiful.in/media/catalog/product/cache/7c9a3bac3226bb16a4e00479967ed6c2/8/9/8904320706302-4.webp",
+      "https://media.beautiful.in/media/catalog/product/cache/7c9a3bac3226bb16a4e00479967ed6c2/8/9/8904320706302-5.jpg"
+    ],
+    "description": "We've fallen eyes over heels over our new bold eyeliner that lasts up to 36Hrs and delivers intense black payoff! Effortless to apply with a precise tip, SUGAR's Graphic Jam 36HR Eyeliner glides on beautifully, leaving a richly pigmented, matte line up for attention.",
+    "keyIngredients": [
+      "Intense Carbon Pigments",
+      "Castor Oil",
+      "Smudge-Resistant Waxes"
+    ],
+    "howToUse": "Glide cleanly along the upper lash line or waterline from inner corner outward for smudge-proof definition.",
+    "variants": [
+      {
+        "label": "Standard",
+        "price": 642,
+        "mrp": 749
+      }
+    ]
+  },
+  {
+    "id": "bf-1776",
+    "slug": "sugar-eye-warned-you-so-double-matte-eyeliner-01-black-swan-black",
+    "category": "makeup",
+    "subCategory": "Eyes",
+    "brand": "Sugar Cosmetics",
+    "name": "Eye Warned You So! Double Matte Eyeliner - 01 Black Swan (Black)",
+    "subtitle": "Eyes · SUGAR Cosmetics",
+    "price": 674,
+    "mrp": 749,
+    "tag": "New",
+    "rating": 4.7,
+    "reviewCount": 68,
+    "inStock": true,
+    "visualForm": "concealer",
+    "surfaceTone": "#F2F3F7",
+    "accentTone": "#232533",
+    "imageUrl": "https://media.beautiful.in/media/catalog/product/cache/7c9a3bac3226bb16a4e00479967ed6c2/8/9/8906090494007-1.webp",
+    "galleryImages": [
+      "https://media.beautiful.in/media/catalog/product/cache/7c9a3bac3226bb16a4e00479967ed6c2/8/9/8906090494007-1.webp",
+      "https://media.beautiful.in/media/catalog/product/cache/7c9a3bac3226bb16a4e00479967ed6c2/8/9/8906090494007-2.webp",
+      "https://media.beautiful.in/media/catalog/product/cache/7c9a3bac3226bb16a4e00479967ed6c2/8/9/8906090494007-3.webp",
+      "https://media.beautiful.in/media/catalog/product/cache/7c9a3bac3226bb16a4e00479967ed6c2/8/9/8906090494007-4.jpg",
+      "https://media.beautiful.in/media/catalog/product/cache/7c9a3bac3226bb16a4e00479967ed6c2/8/9/8906090494007-5.webp"
+    ],
+    "description": "An intensely pigmented liquid eyeliner with 17+ hour, moisture-resistant wear. With a highly precise application and an ultra-matte finish, SUGAR Eye Warned You So! Double Matte Eyeliner is available in 4 bold shades and is perfect for any eye makeup style.",
+    "keyIngredients": [
+      "Intense Carbon Pigments",
+      "Castor Oil",
+      "Smudge-Resistant Waxes"
+    ],
+    "howToUse": "Glide cleanly along the upper lash line or waterline from inner corner outward for smudge-proof definition.",
+    "variants": [
+      {
+        "label": "Standard",
+        "price": 674,
+        "mrp": 749
+      }
+    ]
+  },
+  {
+    "id": "bf-1777",
+    "slug": "sugar-eye-told-you-so-smudgeproof-eyeliner-01-black-swan-black",
+    "category": "makeup",
+    "subCategory": "Eyes",
+    "brand": "Sugar Cosmetics",
+    "name": "Eye Told You So! Smudgeproof Eyeliner - 01 Black Swan (Black)",
+    "subtitle": "Eyes · SUGAR Cosmetics",
+    "price": 629,
+    "mrp": 699,
+    "tag": "New",
+    "rating": 4.7,
+    "reviewCount": 68,
+    "inStock": true,
+    "visualForm": "concealer",
+    "surfaceTone": "#F2F3F7",
+    "accentTone": "#232533",
+    "imageUrl": "https://media.beautiful.in/media/catalog/product/cache/7c9a3bac3226bb16a4e00479967ed6c2/8/9/8906090490122-1.jpg",
+    "galleryImages": [
+      "https://media.beautiful.in/media/catalog/product/cache/7c9a3bac3226bb16a4e00479967ed6c2/8/9/8906090490122-1.jpg",
+      "https://media.beautiful.in/media/catalog/product/cache/7c9a3bac3226bb16a4e00479967ed6c2/8/9/8906090490122-1.webp",
+      "https://media.beautiful.in/media/catalog/product/cache/7c9a3bac3226bb16a4e00479967ed6c2/8/9/8906090490122-2.webp",
+      "https://media.beautiful.in/media/catalog/product/cache/7c9a3bac3226bb16a4e00479967ed6c2/8/9/8906090490122-3.webp",
+      "https://media.beautiful.in/media/catalog/product/cache/7c9a3bac3226bb16a4e00479967ed6c2/8/9/8906090490122-4.webp",
+      "https://media.beautiful.in/media/catalog/product/cache/7c9a3bac3226bb16a4e00479967ed6c2/8/9/8906090490122-5.webp"
+    ],
+    "description": "SUGAR Eye Told You So! Smudgeproof Eyeliner is an easy-to-apply eyeliner with a smudgeproof, budgeproof and water-resistant formula that lasts for 24 hours straight and gives a gorgeous silky matte finish. This liquid eyeliner is available in 4 rich shades.",
+    "keyIngredients": [
+      "Intense Carbon Pigments",
+      "Castor Oil",
+      "Smudge-Resistant Waxes"
+    ],
+    "howToUse": "Glide cleanly along the upper lash line or waterline from inner corner outward for smudge-proof definition.",
+    "variants": [
+      {
+        "label": "Standard",
+        "price": 629,
+        "mrp": 699
+      }
+    ]
+  },
+  {
+    "id": "bf-1778",
+    "slug": "sugar-double-date-extreme-volume-mascara-duo",
+    "category": "makeup",
+    "subCategory": "Eyes",
+    "brand": "Sugar Cosmetics",
+    "name": "Double Date Extreme Volume Mascara Duo",
+    "subtitle": "Eyes · SUGAR Cosmetics",
+    "price": 803,
+    "mrp": 899,
+    "tag": "New",
+    "rating": 4.7,
+    "reviewCount": 68,
+    "inStock": true,
+    "visualForm": "concealer",
+    "surfaceTone": "#F2F3F7",
+    "accentTone": "#232533",
+    "imageUrl": "https://media.beautiful.in/media/catalog/product/cache/7c9a3bac3226bb16a4e00479967ed6c2/8/9/8904320731274-1.jpg",
+    "galleryImages": [
+      "https://media.beautiful.in/media/catalog/product/cache/7c9a3bac3226bb16a4e00479967ed6c2/8/9/8904320731274-1.jpg",
+      "https://media.beautiful.in/media/catalog/product/cache/7c9a3bac3226bb16a4e00479967ed6c2/8/9/8904320731274-1.webp",
+      "https://media.beautiful.in/media/catalog/product/cache/7c9a3bac3226bb16a4e00479967ed6c2/8/9/8904320731274-2.webp",
+      "https://media.beautiful.in/media/catalog/product/cache/7c9a3bac3226bb16a4e00479967ed6c2/8/9/8904320731274-3.webp",
+      "https://media.beautiful.in/media/catalog/product/cache/7c9a3bac3226bb16a4e00479967ed6c2/8/9/8904320731274-4.webp",
+      "https://media.beautiful.in/media/catalog/product/cache/7c9a3bac3226bb16a4e00479967ed6c2/8/9/8904320731274-5.webp"
+    ],
+    "description": "Say hello to va-va-voom voluminous, doll-like lashes that'll leave everyone stunned! Introducing the SUGAR Double Date Extreme Volume Mascara that gives you super-defined, dramatic eyelashes in one swipe.",
+    "keyIngredients": [
+      "Intense Carbon Pigments",
+      "Castor Oil",
+      "Smudge-Resistant Waxes"
+    ],
+    "howToUse": "Wiggle the wand from lash roots upward in zigzag strokes; apply a second coat for amplified volume.",
+    "variants": [
+      {
+        "label": "Standard",
+        "price": 803,
+        "mrp": 899
+      }
+    ]
+  },
+  {
+    "id": "bf-1779",
+    "slug": "sugar-arrested-for-overstay-waterproof-eyeliner-01-i-ll-be-black-black",
+    "category": "makeup",
+    "subCategory": "Eyes",
+    "brand": "Sugar Cosmetics",
+    "name": "Arrested For Overstay Waterproof Eyeliner - 01 I'll Be Black (Black)",
+    "subtitle": "Eyes · SUGAR Cosmetics",
+    "price": 834,
+    "mrp": 949,
+    "tag": "New",
+    "rating": 4.7,
+    "reviewCount": 68,
+    "inStock": true,
+    "visualForm": "concealer",
+    "surfaceTone": "#F2F3F7",
+    "accentTone": "#232533",
+    "imageUrl": "https://media.beautiful.in/media/catalog/product/cache/7c9a3bac3226bb16a4e00479967ed6c2/8/9/8906090491235-2.jpg",
+    "galleryImages": [
+      "https://media.beautiful.in/media/catalog/product/cache/7c9a3bac3226bb16a4e00479967ed6c2/8/9/8906090491235-2.jpg",
+      "https://media.beautiful.in/media/catalog/product/cache/7c9a3bac3226bb16a4e00479967ed6c2/8/9/8906090491235-1.webp",
+      "https://media.beautiful.in/media/catalog/product/cache/7c9a3bac3226bb16a4e00479967ed6c2/8/9/8906090491235-2.webp",
+      "https://media.beautiful.in/media/catalog/product/cache/7c9a3bac3226bb16a4e00479967ed6c2/8/9/8906090491235-3.jpg",
+      "https://media.beautiful.in/media/catalog/product/cache/7c9a3bac3226bb16a4e00479967ed6c2/8/9/8906090491235-4.jpg",
+      "https://media.beautiful.in/media/catalog/product/cache/7c9a3bac3226bb16a4e00479967ed6c2/8/9/8906090491235-5.jpg"
+    ],
+    "description": "Always on the go but can't live without a little wing? Your search for that perfect feline flick ends right here, right now! The SUGAR Arrested For Overstay Waterproof Eyeliner (quite literally a pen! ) glides on smoothly and stays on until you say when.",
+    "keyIngredients": [
+      "Intense Carbon Pigments",
+      "Castor Oil",
+      "Smudge-Resistant Waxes"
+    ],
+    "howToUse": "Glide cleanly along the upper lash line or waterline from inner corner outward for smudge-proof definition.",
+    "variants": [
+      {
+        "label": "Standard",
+        "price": 834,
+        "mrp": 949
+      }
+    ]
+  }
+];
+
+export const PRODUCTS: Product[] = [...CORE_PRODUCTS, ...ALAN_TRUMAN_PRODUCTS, ...LOREAL_PRO_PRODUCTS, ...WELLA_PRO_PRODUCTS, ...MOM_BABY_IMPORT_PRODUCTS, ...TIGI_BED_HEAD_PRODUCTS, ...CERAVE_IMPORT_PRODUCTS, ...SALLY_HANSEN_PRODUCTS, ...BIOTOP_PRODUCTS, ...JIMMY_CHOO_IMPORT_PRODUCTS, ...SUGAR_COSMETICS_PRODUCTS];
 
 export const STORES: StoreLocation[] = [
   {

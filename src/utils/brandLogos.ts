@@ -993,6 +993,15 @@ export const BRAND_LOGO_REGISTRY: Record<string, BrandLogoMeta> = {
     logoUrl: "/assets/brand-logos/sally-hansen.png",
     showcaseImageUrl: "https://media.beautiful.in/media/catalog/product/cache/7c9a3bac3226bb16a4e00479967ed6c2/u/n/untitled_design_1_.png",
   },
+  "biotop-professional": {
+    id: "biotop-professional",
+    primaryColor: "#232222",
+    accentColor: "#E15301",
+    surfaceColor: "#FFF6F0",
+    monogram: "BP",
+    logoUrl: "/assets/brand-logos/biotop-professional.svg",
+    showcaseImageUrl: "https://media.beautiful.in/media/catalog/product/cache/7c9a3bac3226bb16a4e00479967ed6c2/b/p/bp_700keratin_kale_serum-65ml_2023.jpg",
+  },
 };
 
 export function getBrandLogoMeta(brandId: string): BrandLogoMeta {

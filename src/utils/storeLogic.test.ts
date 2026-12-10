@@ -400,7 +400,7 @@ test('every brand on Brands page and every product brand has a registered logo s
   const { BRANDS, PRODUCTS } = await import('../data/catalog');
   const { BRAND_LOGO_REGISTRY, getBrandLogoMeta } = await import('./brandLogos');
 
-  assert.equal(BRANDS.length, 109);
+  assert.equal(BRANDS.length, 110);
   for (const brand of BRANDS) {
     assert.ok(
       BRAND_LOGO_REGISTRY[brand.id],
@@ -505,8 +505,8 @@ test('all 15 + 50 imported fragrance products from CSV exist in Fragrance depart
     'Gift Sets',
   ]);
   const fragranceProducts = filterProducts(PRODUCTS, { category: 'fragrance' });
-  assert.equal(PRODUCTS.length, 1624);
-  assert.equal(fragranceProducts.length, 684);
+  assert.equal(PRODUCTS.length, 1730);
+  assert.equal(fragranceProducts.length, 698);
 
   for (const handle of [...batch1Handles, ...batch2Handles]) {
     const product = PRODUCTS.find((p) => p.slug === handle);
@@ -3069,4 +3069,156 @@ test('sanitizeConfiguredApiKey rejects AI Studio and template placeholders and v
   assert.deepEqual(intlBooking, {});
 });
 
+test('all 29 Biotop Professional Hair products import cleanly and auto-select Hair department', async () => {
+  const { BIOTOP_PRODUCTS, BRANDS, CATEGORIES, PRODUCTS } = await import('../data/catalog');
+  const { BRAND_LOGO_REGISTRY } = await import('./brandLogos');
+  const { filterDirectoryBrands, filterProducts, resolveBrandAutoDepartment } = await import('./storeLogic');
 
+  assert.equal(BIOTOP_PRODUCTS.length, 29);
+  const biotopItems = PRODUCTS.filter((p) => p.brand === 'Biotop Professional');
+  assert.equal(biotopItems.length, 29);
+
+  const hairCat = CATEGORIES.find((c) => c.id === 'hair');
+  assert.ok(hairCat);
+  const allowedSubs = new Set(hairCat.subCategories);
+
+  for (const item of biotopItems) {
+    assert.equal(item.category, 'hair');
+    assert.ok(allowedSubs.has(item.subCategory), `Invalid Hair subCategory ${item.subCategory} on ${item.slug}`);
+    assert.ok(item.imageUrl?.startsWith('https://media.beautiful.in/'), `Missing live CDN image on ${item.slug}`);
+    assert.ok(item.price > 0 && (item.mrp === null || item.mrp > item.price), `Invalid price/mrp on ${item.slug}`);
+    assert.ok(item.variants.length > 0 && item.variants.every((v) => 'mrp' in v));
+    assert.ok(
+      !/#html-body|<style|<[^>]+>|&lt;|&gt;|&amp;|&rsquo;|&bull;/i.test(
+        `${item.name} ${item.subtitle} ${item.description} ${item.howToUse}`
+      ),
+      `Unclean text or HTML entity detected on ${item.slug}`
+    );
+  }
+
+  assert.equal(resolveBrandAutoDepartment(PRODUCTS, 'Biotop Professional'), 'hair');
+  assert.equal(filterProducts(PRODUCTS, { category: 'hair', brand: 'Biotop Professional' }).length, 29);
+  assert.equal(filterProducts(PRODUCTS, { category: 'hair', subCategory: 'Styling', brand: 'Biotop Professional' }).length, 2);
+  assert.equal(filterProducts(PRODUCTS, { category: 'hair', subCategory: 'Masks & Treatments', brand: 'Biotop Professional' }).length, 7);
+  assert.equal(filterProducts(PRODUCTS, { category: 'hair', subCategory: 'Shampoo & Bond Care', brand: 'Biotop Professional' }).length, 20);
+
+  const dirMatches = filterDirectoryBrands(BRANDS, PRODUCTS, { department: 'hair', query: 'biotop' });
+  assert.equal(dirMatches.length, 1);
+  assert.equal(dirMatches[0].name, 'Biotop Professional');
+  assert.equal(BRAND_LOGO_REGISTRY['biotop-professional']?.logoUrl, '/assets/brand-logos/biotop-professional.svg');
+});
+
+test('all 14 net-new Jimmy Choo Fragrance products import cleanly and auto-select Fragrance department', async () => {
+  const { BRANDS, CATEGORIES, JIMMY_CHOO_IMPORT_PRODUCTS, PRODUCTS } = await import('../data/catalog');
+  const { BRAND_LOGO_REGISTRY } = await import('./brandLogos');
+  const { filterDirectoryBrands, filterProducts, resolveBrandAutoDepartment } = await import('./storeLogic');
+
+  assert.equal(JIMMY_CHOO_IMPORT_PRODUCTS.length, 14);
+  const jcItems = PRODUCTS.filter((p) => p.brand === 'Jimmy Choo');
+  assert.equal(jcItems.length, 17);
+
+  const fragranceCat = CATEGORIES.find((c) => c.id === 'fragrance');
+  assert.ok(fragranceCat);
+  const allowedSubs = new Set(fragranceCat.subCategories);
+
+  const uniqueSlugs = new Set(jcItems.map((p) => p.slug));
+  assert.equal(uniqueSlugs.size, 17);
+
+  for (const item of jcItems) {
+    assert.equal(item.category, 'fragrance');
+    assert.ok(
+      allowedSubs.has(item.subCategory),
+      `Invalid Fragrance subCategory ${item.subCategory} on ${item.slug}`
+    );
+    assert.ok(
+      item.imageUrl?.startsWith('https://'),
+      `Missing live HTTPS image on ${item.slug}`
+    );
+    assert.ok(
+      item.price > 0 && (item.mrp === null || item.mrp > item.price),
+      `Invalid price/mrp on ${item.slug}`
+    );
+    assert.ok(item.variants.length > 0 && item.variants.every((v) => 'mrp' in v));
+    assert.ok(
+      !/MRP Rs\.|Goldkrest|BACCAROSE|lrb\.fragkart|miniature Perfume does not come with sprayer|body spray for women|<[^>]+>|&nbsp;|&amp;/i.test(
+        `${item.name} ${item.subtitle} ${item.description} ${item.howToUse}`
+      ),
+      `Unclean boilerplate or HTML entity detected on ${item.slug}`
+    );
+  }
+
+  const manIce = jcItems.find((p) => p.id === 'bf-38');
+  assert.equal(manIce?.variants.length, 2);
+  const manIntense = jcItems.find((p) => p.id === 'bf-1704');
+  assert.equal(manIntense?.variants.length, 2);
+
+  assert.equal(resolveBrandAutoDepartment(PRODUCTS, 'Jimmy Choo'), 'fragrance');
+  assert.equal(filterProducts(PRODUCTS, { category: 'fragrance', brand: 'Jimmy Choo' }).length, 17);
+  assert.equal(
+    filterProducts(PRODUCTS, { category: 'fragrance', subCategory: 'Eau de Parfum', brand: 'Jimmy Choo' }).length,
+    9
+  );
+  assert.equal(
+    filterProducts(PRODUCTS, { category: 'fragrance', subCategory: 'Eau de Toilette', brand: 'Jimmy Choo' }).length,
+    8
+  );
+
+  const dirMatches = filterDirectoryBrands(BRANDS, PRODUCTS, { department: 'fragrance', query: 'jimmy' });
+  assert.equal(dirMatches.length, 1);
+  assert.equal(dirMatches[0].name, 'Jimmy Choo');
+  assert.equal(BRAND_LOGO_REGISTRY['jimmy-choo']?.logoUrl, '/assets/brand-logos/jimmy-choo.svg');
+});
+
+test('all 63 net-new Sugar Cosmetics Makeup products (64 total) import cleanly and auto-select Makeup department', async () => {
+  const { BRANDS, CATEGORIES, PRODUCTS, SUGAR_COSMETICS_PRODUCTS } = await import('../data/catalog');
+  const { BRAND_LOGO_REGISTRY } = await import('./brandLogos');
+  const { filterDirectoryBrands, filterProducts, resolveBrandAutoDepartment } = await import('./storeLogic');
+
+  assert.equal(SUGAR_COSMETICS_PRODUCTS.length, 63);
+  const sugarItems = PRODUCTS.filter((p) => p.brand === 'Sugar Cosmetics');
+  assert.equal(sugarItems.length, 64);
+
+  const makeupCat = CATEGORIES.find((c) => c.id === 'makeup');
+  assert.ok(makeupCat);
+  const allowedSubs = new Set(makeupCat.subCategories);
+
+  const uniqueSlugs = new Set(sugarItems.map((p) => p.slug));
+  assert.equal(uniqueSlugs.size, 64);
+
+  for (const item of sugarItems) {
+    assert.equal(item.category, 'makeup');
+    assert.ok(
+      allowedSubs.has(item.subCategory),
+      `Invalid Makeup subCategory ${item.subCategory} on ${item.slug}`
+    );
+    assert.ok(
+      item.imageUrl?.startsWith('https://media.beautiful.in/'),
+      `Missing live Beautiful.in image on ${item.slug}`
+    );
+    assert.ok(
+      item.price > 0 && (item.mrp === null || item.mrp > item.price),
+      `Invalid price/mrp on ${item.slug}`
+    );
+    assert.ok(item.variants.length > 0 && item.variants.every((v) => 'mrp' in v));
+    assert.ok(
+      !/PrivacyPrivacy|Word to Clean|<[^>]+>|&nbsp;|&amp;|&gt;|&lt;/i.test(
+        `${item.name} ${item.subtitle} ${item.description} ${item.howToUse}`
+      ),
+      `Unclean text or HTML entity detected on ${item.slug}`
+    );
+  }
+
+  const lipCrayon = sugarItems.find((p) => p.id === 'bf-19');
+  assert.ok(lipCrayon && lipCrayon.variants.length === 22);
+
+  assert.equal(resolveBrandAutoDepartment(PRODUCTS, 'Sugar Cosmetics'), 'makeup');
+  assert.equal(filterProducts(PRODUCTS, { category: 'makeup', brand: 'Sugar Cosmetics' }).length, 64);
+  assert.equal(filterProducts(PRODUCTS, { category: 'makeup', subCategory: 'Face', brand: 'Sugar Cosmetics' }).length, 33);
+  assert.equal(filterProducts(PRODUCTS, { category: 'makeup', subCategory: 'Eyes', brand: 'Sugar Cosmetics' }).length, 17);
+  assert.equal(filterProducts(PRODUCTS, { category: 'makeup', subCategory: 'Lips', brand: 'Sugar Cosmetics' }).length, 14);
+
+  const dirMatches = filterDirectoryBrands(BRANDS, PRODUCTS, { department: 'makeup', query: 'sugar' });
+  assert.equal(dirMatches.length, 1);
+  assert.equal(dirMatches[0].name, 'Sugar Cosmetics');
+  assert.equal(BRAND_LOGO_REGISTRY['sugar-cosmetics']?.logoUrl, '/assets/brand-logos/sugar-cosmetics.png');
+});
