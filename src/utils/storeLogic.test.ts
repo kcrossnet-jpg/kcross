@@ -400,7 +400,7 @@ test('every brand on Brands page and every product brand has a registered logo s
   const { BRANDS, PRODUCTS } = await import('../data/catalog');
   const { BRAND_LOGO_REGISTRY, getBrandLogoMeta } = await import('./brandLogos');
 
-  assert.equal(BRANDS.length, 113);
+  assert.equal(BRANDS.length, 114);
   for (const brand of BRANDS) {
     assert.ok(
       BRAND_LOGO_REGISTRY[brand.id],
@@ -505,7 +505,7 @@ test('all 15 + 50 imported fragrance products from CSV exist in Fragrance depart
     'Gift Sets',
   ]);
   const fragranceProducts = filterProducts(PRODUCTS, { category: 'fragrance' });
-  assert.equal(PRODUCTS.length, 1819);
+  assert.equal(PRODUCTS.length, 1830);
   assert.equal(fragranceProducts.length, 734);
 
   for (const handle of [...batch1Handles, ...batch2Handles]) {
@@ -2045,7 +2045,7 @@ test('Ikonic Me Ultralight 2000 Hair Dryer imports cleanly into Appliances and a
   );
 
   const appliancesProducts = filterProducts(PRODUCTS, { category: 'appliances' });
-  assert.equal(appliancesProducts.length, 83);
+  assert.equal(appliancesProducts.length, 94);
 
   const dryer = PRODUCTS.find(
     (p) => p.slug === 'ikonic-me-ultralight-2000-hair-dryer-orange'
@@ -3646,5 +3646,65 @@ test('mobile phone sign-in is marked temporarily unavailable and defaults auth m
   assert.equal(resolveAvailableAuthMethod('mobile'), 'email');
   assert.equal(resolveAvailableAuthMethod(undefined), 'email');
   assert.equal(resolveAvailableAuthMethod('email'), 'email');
+});
+
+test('all 11 Wahl Appliances products import cleanly into Appliances and auto-select Appliances department', async () => {
+  const { BRANDS, CATEGORIES, PRODUCTS, WAHL_PRODUCTS } = await import('../data/catalog');
+  const { BRAND_LOGO_REGISTRY } = await import('./brandLogos');
+  const { filterDirectoryBrands, filterProducts, resolveBrandAutoDepartment } = await import('./storeLogic');
+
+  assert.equal(WAHL_PRODUCTS.length, 11);
+  const wahlItems = PRODUCTS.filter((p) => p.brand === 'Wahl');
+  assert.equal(wahlItems.length, 11);
+
+  const appliancesCat = CATEGORIES.find((c) => c.id === 'appliances');
+  assert.ok(appliancesCat);
+  const allowedSubs = new Set(appliancesCat.subCategories);
+
+  const uniqueSlugs = new Set(PRODUCTS.map((p) => p.slug));
+  const uniqueIds = new Set(PRODUCTS.map((p) => p.id));
+  assert.equal(uniqueSlugs.size, PRODUCTS.length);
+  assert.equal(uniqueIds.size, PRODUCTS.length);
+
+  for (const item of wahlItems) {
+    assert.equal(item.category, 'appliances');
+    assert.ok(
+      allowedSubs.has(item.subCategory),
+      `Invalid Appliances subCategory ${item.subCategory} on ${item.slug}`
+    );
+    assert.ok(
+      item.imageUrl?.startsWith('https://media.beautiful.in/'),
+      `Missing live Beautiful.in image on ${item.slug}`
+    );
+    assert.ok(
+      item.price > 0 && item.mrp !== null && item.mrp > item.price,
+      `Invalid price/mrp on ${item.slug}`
+    );
+    assert.ok(item.variants.length > 0 && item.variants.every((v) => v.price === item.price));
+    assert.ok(
+      !/<[^>]+>|&nbsp;|&amp;|&gt;|&lt;/i.test(
+        `${item.name} ${item.subtitle} ${item.description} ${item.howToUse}`
+      ),
+      `Unclean text or HTML entity detected on ${item.slug}`
+    );
+  }
+
+  assert.equal(
+    filterProducts(PRODUCTS, { category: 'appliances', subCategory: 'Grooming & Trimmers', brand: 'Wahl' }).length,
+    10
+  );
+  assert.equal(
+    filterProducts(PRODUCTS, { category: 'appliances', subCategory: 'Hair Styling Tools', brand: 'Wahl' }).length,
+    1
+  );
+
+  // Auto-select Appliances department & directory match
+  assert.equal(resolveBrandAutoDepartment(PRODUCTS, 'Wahl'), 'appliances');
+  assert.equal(filterProducts(PRODUCTS, { category: 'all', query: 'wahl' }).length, 11);
+
+  const dirMatches = filterDirectoryBrands(BRANDS, PRODUCTS, { department: 'appliances', query: 'wahl' });
+  assert.equal(dirMatches.length, 1);
+  assert.equal(dirMatches[0].name, 'Wahl');
+  assert.equal(BRAND_LOGO_REGISTRY['wahl']?.logoUrl, '/assets/brand-logos/wahl.svg');
 });
 

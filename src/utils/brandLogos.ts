@@ -1029,6 +1029,15 @@ export const BRAND_LOGO_REGISTRY: Record<string, BrandLogoMeta> = {
     logoUrl: "/assets/brand-logos/kerastase.svg",
     showcaseImageUrl: "https://www.kerastase.in/dw/image/v2/BJSQ_PRD/on/demandware.static/-/Sites-kerastase-master-catalog/en_IN/dw8a4ed698/2025/KER_00328/KER_00328_Gloss_Shampoo_texture_new.jpg",
   },
+  wahl: {
+    id: "wahl",
+    primaryColor: "#18181B",
+    accentColor: "#C8102E",
+    surfaceColor: "#F6F6F7",
+    monogram: "WL",
+    logoUrl: "/assets/brand-logos/wahl.svg",
+    showcaseImageUrl: "https://media.beautiful.in/media/catalog/product/cache/7c9a3bac3226bb16a4e00479967ed6c2/0/4/043917020938-1.jpg",
+  },
 };
 
 export function getBrandLogoMeta(brandId: string): BrandLogoMeta {
