@@ -87,7 +87,11 @@ export function filterProducts(
   products: Product[],
   options: ProductFilterOptions
 ): Product[] {
-  const query = (options.query ?? '').trim().toLowerCase();
+  const query = (options.query ?? '')
+    .trim()
+    .normalize('NFD')
+    .replace(/[\u0300-\u036f]/g, '')
+    .toLowerCase();
   const brandFilter = (options.brand ?? '').trim().toLowerCase();
   const subCat = (options.subCategory ?? '').trim().toLowerCase();
 
@@ -115,6 +119,8 @@ export function filterProducts(
         ...product.keyIngredients,
       ]
         .join(' ')
+        .normalize('NFD')
+        .replace(/[\u0300-\u036f]/g, '')
         .toLowerCase();
       if (!haystack.includes(query)) {
         return false;
@@ -1271,7 +1277,11 @@ export function filterDirectoryBrands(
 ): BrandInfo[] {
   const dept = options.department ?? 'all';
   const tier = options.tier ?? 'All';
-  const q = (options.query ?? '').trim().toLowerCase();
+  const q = (options.query ?? '')
+    .trim()
+    .normalize('NFD')
+    .replace(/[\u0300-\u036f]/g, '')
+    .toLowerCase();
 
   return brands.filter((b) => {
     if (tier !== 'All' && b.tier !== tier) return false;
@@ -1282,7 +1292,10 @@ export function filterDirectoryBrands(
       if (!hasDeptProduct) return false;
     }
     if (q) {
-      const hay = `${b.name} ${b.specialty} ${b.highlight}`.toLowerCase();
+      const hay = `${b.name} ${b.specialty} ${b.highlight}`
+        .normalize('NFD')
+        .replace(/[\u0300-\u036f]/g, '')
+        .toLowerCase();
       if (!hay.includes(q)) return false;
     }
     return true;

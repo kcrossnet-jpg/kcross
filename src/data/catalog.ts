@@ -957,6 +957,14 @@ export const BRANDS: BrandInfo[] = [
     specialty: 'Architectural high-concentration Extrait de Parfum and artisanal gourmand-woody scents',
     highlight: 'Liquid Brun, Vulcan Feu, Aether & Royal Blend Nero',
   },
+  {
+    id: 'kerastase',
+    name: 'Kérastase',
+    origin: 'Paris, France',
+    tier: 'Salon Pro',
+    specialty: 'Haute luxury French salon haircare baths, serums, hair oils, repairing masks & heat-protect styling',
+    highlight: 'Elixir Ultime Oil-in-Serum, 8H Magic Night Serum, Genesis Hydra & Première Repair',
+  },
 ];
 
 const CORE_PRODUCTS: Product[] = [
@@ -52976,7 +52984,2004 @@ export const FRENCH_AVENUE_PRODUCTS: Product[] = [
   }
 ];
 
-export const PRODUCTS: Product[] = [...CORE_PRODUCTS, ...ALAN_TRUMAN_PRODUCTS, ...LOREAL_PRO_PRODUCTS, ...WELLA_PRO_PRODUCTS, ...MOM_BABY_IMPORT_PRODUCTS, ...TIGI_BED_HEAD_PRODUCTS, ...CERAVE_IMPORT_PRODUCTS, ...SALLY_HANSEN_PRODUCTS, ...BIOTOP_PRODUCTS, ...JIMMY_CHOO_IMPORT_PRODUCTS, ...SUGAR_COSMETICS_PRODUCTS, ...LATTAFA_PRODUCTS, ...FRENCH_AVENUE_PRODUCTS];
+export const KERASTASE_PRODUCTS: Product[] = [
+  {
+    "id": "bf-1816",
+    "slug": "kerastase-gloss-absolu-anti-frizz-shampoo",
+    "category": "hair",
+    "subCategory": "Shampoo & Bond Care",
+    "brand": "Kérastase",
+    "name": "Gloss Absolu Anti-Frizz Shampoo",
+    "subtitle": "250 ml · Hyaluronic & Glycolic Acid Hydra-Glazing Shampoo",
+    "price": 2755,
+    "mrp": 2900,
+    "tag": "New",
+    "rating": 4.7,
+    "reviewCount": 680,
+    "inStock": true,
+    "visualForm": "shampoo",
+    "surfaceTone": "#FDF4F6",
+    "accentTone": "#C04A6E",
+    "imageUrl": "https://www.kerastase.in/dw/image/v2/BJSQ_PRD/on/demandware.static/-/Sites-kerastase-master-catalog/en_IN/dw8a4ed698/2025/KER_00328/KER_00328_Gloss_Shampoo_texture_new.jpg",
+    "galleryImages": [
+      "https://www.kerastase.in/dw/image/v2/BJSQ_PRD/on/demandware.static/-/Sites-kerastase-master-catalog/en_IN/dw8a4ed698/2025/KER_00328/KER_00328_Gloss_Shampoo_texture_new.jpg",
+      "https://www.kerastase.in/dw/image/v2/BJSQ_PRD/on/demandware.static/-/Sites-kerastase-master-catalog/en_IN/dw6ff8fa31/2025/KER_00328/KER_00328_shampoo_packshot_image_250ml_2.jpg",
+      "https://www.kerastase.in/dw/image/v2/BJSQ_PRD/on/demandware.static/-/Sites-kerastase-master-catalog/en_IN/dwf7ac0f62/2025/KER_00328/KER_00328_shampoo_packshot_image_250ml_3.jpg"
+    ],
+    "description": "Hydra-illuminating anti-frizz shampoo for long, frizz-prone hair needing airy bounce and mirror-like gloss. Formulated with Hyaluronic Acid, Glycolic Acid, and Wild Rose in Oil, it gently purifies while sealing cuticles for up to 4 days of silky smoothness and luminous shine.",
+    "keyIngredients": [
+      "Hyaluronic Acid",
+      "Glycolic Acid",
+      "Wild Rose in Oil"
+    ],
+    "howToUse": "Apply a coin-sized amount to wet hair and scalp, emulsify into a delicate lather, massage gently, and rinse thoroughly.",
+    "variants": [
+      {
+        "label": "250 ml Bottle",
+        "price": 2755,
+        "mrp": 2900
+      }
+    ]
+  },
+  {
+    "id": "bf-1817",
+    "slug": "kerastase-discipline-bain-fluidealiste-gentle-shampoo-sulphate-free",
+    "category": "hair",
+    "subCategory": "Shampoo & Bond Care",
+    "brand": "Kérastase",
+    "name": "Discipline Bain Fluidealiste Gentle Shampoo (Sulphate-Free)",
+    "subtitle": "250 ml · Sulphate-Free Morpho-Kératine Smoothing Shampoo",
+    "price": 2755,
+    "mrp": 2900,
+    "tag": "Bestseller",
+    "rating": 4.2,
+    "reviewCount": 78,
+    "inStock": true,
+    "visualForm": "shampoo",
+    "surfaceTone": "#FCF2EE",
+    "accentTone": "#C65D3B",
+    "imageUrl": "https://www.kerastase.in/dw/image/v2/BJSQ_PRD/on/demandware.static/-/Sites-kerastase-master-catalog/en_IN/dwd951db65/2022/discipline/KER_00039/new/KER_00039_Discipline_Shampoo_texture_1.jpg",
+    "galleryImages": [
+      "https://www.kerastase.in/dw/image/v2/BJSQ_PRD/on/demandware.static/-/Sites-kerastase-master-catalog/en_IN/dwd951db65/2022/discipline/KER_00039/new/KER_00039_Discipline_Shampoo_texture_1.jpg",
+      "https://www.kerastase.in/dw/image/v2/BJSQ_PRD/on/demandware.static/-/Sites-kerastase-master-catalog/en_IN/dw9b2a7ca8/2022/discipline/KER_00039/new/KER_00039_Discipline_Shampoo_texture_2.jpg",
+      "https://www.kerastase.in/dw/image/v2/BJSQ_PRD/on/demandware.static/-/Sites-kerastase-master-catalog/en_IN/dwed32af49/2022/discipline/KER_00039/new/KER_00039_Discipline_Shampoo_texture_3.jpg"
+    ],
+    "description": "Gentle sulphate-free smoothing shampoo crafted to tame frizzy, unruly, and colour-sensitised hair. Enriched with Morpho-Kératine and Surface Perfector agents, it coats each fibre in weightless discipline for fluid movement, softness, and effortless detangling.",
+    "keyIngredients": [
+      "Morpho-Kératine Complex",
+      "Surface Perfector",
+      "High-Precision Care Agent"
+    ],
+    "howToUse": "Work through damp hair from scalp to ends, massage lightly to cleanse without stripping colour, leave briefly, and rinse clean.",
+    "variants": [
+      {
+        "label": "250 ml Bottle",
+        "price": 2755,
+        "mrp": 2900
+      }
+    ]
+  },
+  {
+    "id": "bf-1818",
+    "slug": "kerastase-genesis-nutri-anti-hair-fall-shampoo",
+    "category": "hair",
+    "subCategory": "Shampoo & Bond Care",
+    "brand": "Kérastase",
+    "name": "Genesis Nutri Anti-hair Fall Shampoo",
+    "subtitle": "250 ml · Edelweiss & Ginger Root Fortifying Shampoo (Dry Hair)",
+    "price": 2755,
+    "mrp": 2900,
+    "tag": "Bestseller",
+    "rating": 4.2,
+    "reviewCount": 86,
+    "inStock": true,
+    "visualForm": "shampoo",
+    "surfaceTone": "#FDF5F7",
+    "accentTone": "#B84A62",
+    "imageUrl": "https://www.kerastase.in/dw/image/v2/BJSQ_PRD/on/demandware.static/-/Sites-kerastase-master-catalog/en_IN/dwc5925593/2024/KER_00051/250ml/KER_00051_Genesis_Shampoo_texture_new.jpg",
+    "galleryImages": [
+      "https://www.kerastase.in/dw/image/v2/BJSQ_PRD/on/demandware.static/-/Sites-kerastase-master-catalog/en_IN/dwc5925593/2024/KER_00051/250ml/KER_00051_Genesis_Shampoo_texture_new.jpg",
+      "https://www.kerastase.in/dw/image/v2/BJSQ_PRD/on/demandware.static/-/Sites-kerastase-master-catalog/en_IN/dwd70bb5ab/2024/KER_00051/250ml/KER_00051_shampoo_packshot_image_250ml_2.jpg",
+      "https://www.kerastase.in/dw/image/v2/BJSQ_PRD/on/demandware.static/-/Sites-kerastase-master-catalog/en_IN/dw0f28cd65/2024/KER_00051/250ml/KER_00051_shampoo_packshot_image_250ml_3.jpg"
+    ],
+    "description": "Rich dual-action fortifying shampoo designed for dry, thickened, and weakened hair prone to breakage hair-fall. Powered by Edelweiss Native Cells and Ginger Root extract, it gently washes away impurities while intensely nourishing and reinforcing fragile fibres.",
+    "keyIngredients": [
+      "Edelweiss Native Cells",
+      "Ginger Root Extract",
+      "Botanical Lipid Conditioners"
+    ],
+    "howToUse": "Apply to wet hair, massage scalp and lengths to build a rich creamy foam, then rinse completely and follow with Genesis Mask.",
+    "variants": [
+      {
+        "label": "250 ml Bottle",
+        "price": 2755,
+        "mrp": 2900
+      }
+    ]
+  },
+  {
+    "id": "bf-1819",
+    "slug": "kerastase-genesis-hydra-anti-hair-fall-shampoo",
+    "category": "hair",
+    "subCategory": "Shampoo & Bond Care",
+    "brand": "Kérastase",
+    "name": "Genesis Hydra Anti-hair Fall Shampoo",
+    "subtitle": "250 ml – 500 ml · Edelweiss & Ginger Clarifying Anti-Hair Fall Shampoo",
+    "price": 2755,
+    "mrp": 2900,
+    "tag": "Bestseller",
+    "rating": 4.1,
+    "reviewCount": 219,
+    "inStock": true,
+    "visualForm": "shampoo",
+    "surfaceTone": "#FDF5F7",
+    "accentTone": "#B84A62",
+    "imageUrl": "https://www.kerastase.in/dw/image/v2/BJSQ_PRD/on/demandware.static/-/Sites-kerastase-master-catalog/en_IN/dwc36b4e2b/2024/KER_00049/250ml/KER_00049_Genesis_250ml_Shampoo_texture_new.jpg",
+    "galleryImages": [
+      "https://www.kerastase.in/dw/image/v2/BJSQ_PRD/on/demandware.static/-/Sites-kerastase-master-catalog/en_IN/dwc36b4e2b/2024/KER_00049/250ml/KER_00049_Genesis_250ml_Shampoo_texture_new.jpg",
+      "https://www.kerastase.in/dw/image/v2/BJSQ_PRD/on/demandware.static/-/Sites-kerastase-master-catalog/en_IN/dw24a36db9/2024/KER_00049/500ml/KER_00049_Genesis_500ml_Shampoo_texture-update.jpg",
+      "https://www.kerastase.in/dw/image/v2/BJSQ_PRD/on/demandware.static/-/Sites-kerastase-master-catalog/en_IN/dw94105370/2024/KER_00049/Refill/KER_00049_Genesis_500ml_Refill_Shampoo_texture_new.jpg"
+    ],
+    "description": "Clarifying fortifying shampoo tailored for normal-to-oily weakened hair prone to fall due to breakage. Infused with Ginger Root and Edelweiss Native Cells, it removes excess sebum and pollution buildup while strengthening root-to-tip resilience with a lightweight touch.",
+    "keyIngredients": [
+      "Ginger Root Extract",
+      "Edelweiss Native Cells",
+      "Amino Acid Strengthening Complex"
+    ],
+    "howToUse": "Massage into wet scalp using fingertips to stimulate micro-circulation, rinse thoroughly, and pair with Genesis Fortifying Serum.",
+    "variants": [
+      {
+        "label": "250 ml Bottle",
+        "price": 2755,
+        "mrp": 2900
+      },
+      {
+        "label": "500 ml Refillable Bottle",
+        "price": 4703,
+        "mrp": 4950
+      },
+      {
+        "label": "500 ml Refill Pouch",
+        "price": 4275,
+        "mrp": 4500
+      }
+    ]
+  },
+  {
+    "id": "bf-1820",
+    "slug": "kerastase-chroma-absolu-respect-shampoo-for-fine-colour-treated-hair-sulphate-free",
+    "category": "hair",
+    "subCategory": "Shampoo & Bond Care",
+    "brand": "Kérastase",
+    "name": "Chroma Absolu Respect Shampoo for Fine Colour-Treated Hair (Sulphate-Free)",
+    "subtitle": "250 ml – 500 ml · Sulphate-Free Amino Acid Colour Shampoo (Fine Hair)",
+    "price": 2755,
+    "mrp": 2900,
+    "tag": "Salon Pro",
+    "rating": 4,
+    "reviewCount": 163,
+    "inStock": true,
+    "visualForm": "shampoo",
+    "surfaceTone": "#FDF3F5",
+    "accentTone": "#B5495B",
+    "imageUrl": "https://www.kerastase.in/dw/image/v2/BJSQ_PRD/on/demandware.static/-/Sites-kerastase-master-catalog/en_IN/dw0d124371/2022/KER_00117/KER_00117_Chroma_absolu_Shampoo_texture_1.jpg",
+    "galleryImages": [
+      "https://www.kerastase.in/dw/image/v2/BJSQ_PRD/on/demandware.static/-/Sites-kerastase-master-catalog/en_IN/dw0d124371/2022/KER_00117/KER_00117_Chroma_absolu_Shampoo_texture_1.jpg",
+      "https://www.kerastase.in/dw/image/v2/BJSQ_PRD/on/demandware.static/-/Sites-kerastase-master-catalog/en_IN/dw3992b598/Kerastase_range/Chroma_Absolu/KER_00117_Chroma_absolu_500ml_Shampoo_texture_new.jpg",
+      "https://www.kerastase.in/dw/image/v2/BJSQ_PRD/on/demandware.static/-/Sites-kerastase-master-catalog/en_IN/dw49a56892/Kerastase_range/Chroma_Absolu/KER_00117/KER_00117_500ml_refill_packshot1_saving-update.jpg"
+    ],
+    "description": "Weightless sulphate-free colour-protecting shampoo formulated for fine-to-medium sensitised or colour-treated hair. Powered by Amino Acid, Lactic Acid, and Centella Asiatica, it preserves colour vibrancy while reducing porosity and sealing frayed cuticles.",
+    "keyIngredients": [
+      "Amino Acid",
+      "Lactic Acid & Tartaric Acid",
+      "Centella Asiatica"
+    ],
+    "howToUse": "Distribute evenly across wet hair starting at the roots, massage gently into a soft foam, rinse well, and repeat if desired.",
+    "variants": [
+      {
+        "label": "250 ml Bottle",
+        "price": 2755,
+        "mrp": 2900
+      },
+      {
+        "label": "500 ml Refillable Bottle",
+        "price": 4703,
+        "mrp": 4950
+      },
+      {
+        "label": "500 ml Refill Pouch",
+        "price": 4275,
+        "mrp": 4500
+      }
+    ]
+  },
+  {
+    "id": "bf-1821",
+    "slug": "kerastase-chroma-absolu-riche-chroma-respect-shampoo-for-thick-colour-treated-hair-sulphate-free",
+    "category": "hair",
+    "subCategory": "Shampoo & Bond Care",
+    "brand": "Kérastase",
+    "name": "Chroma Absolu Riche Chroma Respect Shampoo for Thick Colour-Treated Hair (Sulphate-Free)",
+    "subtitle": "250 ml · Sulphate-Free Nourishing Colour Shampoo (Thick Hair)",
+    "price": 2755,
+    "mrp": 2900,
+    "rating": 4.5,
+    "reviewCount": 86,
+    "inStock": true,
+    "visualForm": "shampoo",
+    "surfaceTone": "#FDF3F5",
+    "accentTone": "#B5495B",
+    "imageUrl": "https://www.kerastase.in/dw/image/v2/BJSQ_PRD/on/demandware.static/-/Sites-kerastase-master-catalog/en_IN/dw46196d02/2022/KER_00118/KER_00118_Chroma_absolu_Shampoo_texture_1.jpg",
+    "galleryImages": [
+      "https://www.kerastase.in/dw/image/v2/BJSQ_PRD/on/demandware.static/-/Sites-kerastase-master-catalog/en_IN/dw46196d02/2022/KER_00118/KER_00118_Chroma_absolu_Shampoo_texture_1.jpg",
+      "https://www.kerastase.in/dw/image/v2/BJSQ_PRD/on/demandware.static/-/Sites-kerastase-master-catalog/en_IN/dw55f70cab/2022/KER_00118/KER_00118_Chroma_absolu_Shampoo_texture_2.jpg",
+      "https://www.kerastase.in/dw/image/v2/BJSQ_PRD/on/demandware.static/-/Sites-kerastase-master-catalog/en_IN/dwd85a475d/2022/KER_00118/KER_00118_Chroma_absolu_Shampoo_texture_4.jpg"
+    ],
+    "description": "Richly nourishing sulphate-free colour bath created for medium-to-thick colour-treated hair. Combining restoring Amino Acid, gentle Lactic Acid, Tartaric Acid, and soothing Centella Asiatica, it strengthens damaged strands, curbs frizz, and locks in radiant tonal depth.",
+    "keyIngredients": [
+      "Amino Acid",
+      "Lactic Acid",
+      "Tartaric Acid",
+      "Centella Asiatica"
+    ],
+    "howToUse": "Apply generously to wet hair, massage from scalp through thick lengths to emulsify, and rinse thoroughly.",
+    "variants": [
+      {
+        "label": "250 ml Bottle",
+        "price": 2755,
+        "mrp": 2900
+      }
+    ]
+  },
+  {
+    "id": "bf-1822",
+    "slug": "kerastase-densifique-bain-densite-homme-shampoo",
+    "category": "hair",
+    "subCategory": "Shampoo & Bond Care",
+    "brand": "Kérastase",
+    "name": "Densifique Bain Densité Homme Shampoo",
+    "subtitle": "250 ml · Biotin & Taurine Thickening Shampoo for Men",
+    "price": 2755,
+    "mrp": 2900,
+    "rating": 4,
+    "reviewCount": 24,
+    "inStock": true,
+    "visualForm": "shampoo",
+    "surfaceTone": "#F4F5F7",
+    "accentTone": "#3F4A59",
+    "imageUrl": "https://www.kerastase.in/dw/image/v2/BJSQ_PRD/on/demandware.static/-/Sites-kerastase-master-catalog/en_IN/dw04652ff5/2022/densifique/KER_00030/KER_00030_Densifique_Shampoo_texture_new.jpg",
+    "galleryImages": [
+      "https://www.kerastase.in/dw/image/v2/BJSQ_PRD/on/demandware.static/-/Sites-kerastase-master-catalog/en_IN/dw04652ff5/2022/densifique/KER_00030/KER_00030_Densifique_Shampoo_texture_new.jpg"
+    ],
+    "description": "Daily thickening hair bath engineered for men experiencing fine or thinning hair. Formulated with invigorating Biotin and energizing Taurine plus conditioning polymers, it cleanses the scalp cleanly while delivering immediate root lift and fuller-looking density.",
+    "keyIngredients": [
+      "Biotin (Vitamin B7)",
+      "Taurine",
+      "Texturising Care Polymers"
+    ],
+    "howToUse": "Work onto wet scalp and hair, massage gently with fingertips, rinse thoroughly, and style as usual.",
+    "variants": [
+      {
+        "label": "250 ml Bottle",
+        "price": 2755,
+        "mrp": 2900
+      }
+    ]
+  },
+  {
+    "id": "bf-1823",
+    "slug": "kerastase-densifique-bain-densite-shampoo",
+    "category": "hair",
+    "subCategory": "Shampoo & Bond Care",
+    "brand": "Kérastase",
+    "name": "Densifique Bain Densité Shampoo",
+    "subtitle": "250 ml · Hyaluronic Acid & Ceramides Bodifying Shampoo",
+    "price": 2755,
+    "mrp": 2900,
+    "tag": "Salon Pro",
+    "rating": 4.3,
+    "reviewCount": 163,
+    "inStock": true,
+    "visualForm": "shampoo",
+    "surfaceTone": "#F8F8FA",
+    "accentTone": "#475569",
+    "imageUrl": "https://www.kerastase.in/dw/image/v2/BJSQ_PRD/on/demandware.static/-/Sites-kerastase-master-catalog/en_IN/dw06e3f701/2022/densifique/KER_00029/KER_00029_Densifique_Shampoo_texture_new.jpg",
+    "galleryImages": [
+      "https://www.kerastase.in/dw/image/v2/BJSQ_PRD/on/demandware.static/-/Sites-kerastase-master-catalog/en_IN/dw06e3f701/2022/densifique/KER_00029/KER_00029_Densifique_Shampoo_texture_new.jpg"
+    ],
+    "description": "Bodifying shampoo formulated for fine hair lacking density, bounce, and substance. Combining plumping Hyaluronic Acid, strengthening Gluco-Peptides, and restorative Ceramides, it awakens dormant radiance and boosts hair fibre suppleness from root to tip.",
+    "keyIngredients": [
+      "Hyaluronic Acid",
+      "Gluco-Peptides",
+      "Ceramides"
+    ],
+    "howToUse": "Massage through wet hair and scalp, emulsify gently, wait 1–2 minutes for full fibre conditioning, and rinse thoroughly.",
+    "variants": [
+      {
+        "label": "250 ml Bottle",
+        "price": 2755,
+        "mrp": 2900
+      }
+    ]
+  },
+  {
+    "id": "bf-1824",
+    "slug": "kerastase-curl-manifesto-bain-hydratation-douceur-shampoo-sulphate-free",
+    "category": "hair",
+    "subCategory": "Shampoo & Bond Care",
+    "brand": "Kérastase",
+    "name": "Curl Manifesto Bain Hydratation Douceur Shampoo (Sulphate-Free)",
+    "subtitle": "250 ml · Sulphate-Free Manuka Honey & Ceramide Curl Cleanser",
+    "price": 2755,
+    "mrp": 2900,
+    "rating": 4.5,
+    "reviewCount": 94,
+    "inStock": true,
+    "visualForm": "shampoo",
+    "surfaceTone": "#FDF6EE",
+    "accentTone": "#A85832",
+    "imageUrl": "https://www.kerastase.in/dw/image/v2/BJSQ_PRD/on/demandware.static/-/Sites-kerastase-master-catalog/en_IN/dwcc344219/2022/KER_00021/KER_00021_Curl_Manifesto_Shampoo_texture_1.jpg",
+    "galleryImages": [
+      "https://www.kerastase.in/dw/image/v2/BJSQ_PRD/on/demandware.static/-/Sites-kerastase-master-catalog/en_IN/dwcc344219/2022/KER_00021/KER_00021_Curl_Manifesto_Shampoo_texture_1.jpg",
+      "https://www.kerastase.in/dw/image/v2/BJSQ_PRD/on/demandware.static/-/Sites-kerastase-master-catalog/en_IN/dw824a284e/2022/KER_00021/KER_00021_Curl_Manifesto_Shampoo_texture_2.jpg",
+      "https://www.kerastase.in/dw/image/v2/BJSQ_PRD/on/demandware.static/-/Sites-kerastase-master-catalog/en_IN/dw2eb11617/2022/KER_00021/KER_00021_Curl_Manifesto_Shampoo_texture_4.jpg"
+    ],
+    "description": "Ultra-gentle hydrating cream shampoo crafted for curly, very curly, and coily hair textures. Enriched with nutrient-rich Manuka Honey, Glycerin, and strengthening Ceramide, it sweeps away scalp buildup without stripping precious natural oils for bouncy curl definition.",
+    "keyIngredients": [
+      "Manuka Honey",
+      "Biomimetic Ceramide",
+      "Plant Glycerin"
+    ],
+    "howToUse": "Work evenly across wet scalp and curls, add water to build a creamy lather, massage gently, and detangle during rinse.",
+    "variants": [
+      {
+        "label": "250 ml Bottle",
+        "price": 2755,
+        "mrp": 2900
+      }
+    ]
+  },
+  {
+    "id": "bf-1825",
+    "slug": "kerastase-premiere-decalcifying-repairing-pre-shampoo-concentrate-mini",
+    "category": "hair",
+    "subCategory": "Shampoo & Bond Care",
+    "brand": "Kérastase",
+    "name": "Première Decalcifying & Repairing Pre-Shampoo Concentrate Mini",
+    "subtitle": "45 ml · Citric Acid & Glycine Calcium-Removing Pre-Shampoo",
+    "price": 2375,
+    "mrp": 2500,
+    "tag": "New",
+    "rating": 4.5,
+    "reviewCount": 12,
+    "inStock": true,
+    "visualForm": "shampoo",
+    "surfaceTone": "#FBF7EE",
+    "accentTone": "#9A742B",
+    "imageUrl": "https://www.kerastase.in/dw/image/v2/BJSQ_PRD/on/demandware.static/-/Sites-kerastase-master-catalog/en_IN/dw1fedc075/Kerastase_range/Shampoo/KER_00277/45ml/KER_00277_pre_shampoo_packshot_image_45ml_1.jpg",
+    "galleryImages": [
+      "https://www.kerastase.in/dw/image/v2/BJSQ_PRD/on/demandware.static/-/Sites-kerastase-master-catalog/en_IN/dw1fedc075/Kerastase_range/Shampoo/KER_00277/45ml/KER_00277_pre_shampoo_packshot_image_45ml_1.jpg",
+      "https://www.kerastase.in/dw/image/v2/BJSQ_PRD/on/demandware.static/-/Sites-kerastase-master-catalog/en_IN/dw6a65a424/Kerastase_range/Shampoo/KER_00277/45ml/KER_00277_pre_shampoo_packshot_image_45ml_2.jpg",
+      "https://www.kerastase.in/dw/image/v2/BJSQ_PRD/on/demandware.static/-/Sites-kerastase-master-catalog/en_IN/dw6e6b26f1/Kerastase_range/Shampoo/KER_00277/45ml/KER_00277_pre_shampoo_packshot_image_45ml_3.jpg"
+    ],
+    "description": "Dual-action decalcifying and repairing pre-shampoo concentrate designed to reverse persistent chemical and heat damage. High-concentration Citric Acid strips dulling hard-water calcium buildup while Glycine reconnects broken keratin chains inside the hair fibre.",
+    "keyIngredients": [
+      "8% Pure Citric Acid & Glycine",
+      "Glycine Peptide Repair",
+      "Calcium-Chelating Complex"
+    ],
+    "howToUse": "Apply generously to wet lengths before shampooing, leave on for 5 minutes without rinsing, and layer Première Shampoo directly on top.",
+    "variants": [
+      {
+        "label": "45 ml Concentrate",
+        "price": 2375,
+        "mrp": 2500
+      }
+    ]
+  },
+  {
+    "id": "bf-1826",
+    "slug": "kerastase-premiere-decalcifying-repairing-shampoo",
+    "category": "hair",
+    "subCategory": "Shampoo & Bond Care",
+    "brand": "Kérastase",
+    "name": "Première Decalcifying & Repairing Shampoo",
+    "subtitle": "250 ml – 500 ml · Citric Acid & Glycine Damage Repair Shampoo",
+    "price": 3230,
+    "mrp": 3400,
+    "tag": "Bestseller",
+    "rating": 4.6,
+    "reviewCount": 318,
+    "inStock": true,
+    "visualForm": "shampoo",
+    "surfaceTone": "#FBF7EE",
+    "accentTone": "#9A742B",
+    "imageUrl": "https://www.kerastase.in/dw/image/v2/BJSQ_PRD/on/demandware.static/-/Sites-kerastase-master-catalog/en_IN/dw1883d2a7/Kerastase_range/Shampoo/KER_00278/new/KER_00278_Premiere_Shampoo_texture_1.jpg",
+    "galleryImages": [
+      "https://www.kerastase.in/dw/image/v2/BJSQ_PRD/on/demandware.static/-/Sites-kerastase-master-catalog/en_IN/dw1883d2a7/Kerastase_range/Shampoo/KER_00278/new/KER_00278_Premiere_Shampoo_texture_1.jpg",
+      "https://www.kerastase.in/dw/image/v2/BJSQ_PRD/on/demandware.static/-/Sites-kerastase-master-catalog/en_IN/dw31dd4255/2025/KER_00278/500ml/KER_00278_500ml_packshot1-update.jpg",
+      "https://www.kerastase.in/dw/image/v2/BJSQ_PRD/on/demandware.static/-/Sites-kerastase-master-catalog/en_IN/dw22ff212e/2025/KER_00278/Refill/KER_00278_500ml_refill_packshot1-update.jpg"
+    ],
+    "description": "Sulphate-free dual-action repairing shampoo that neutralises excess calcium from hard water while rebuilding inner keratin bonds in damaged, over-processed hair. Leaves fragile strands supple, resilient, and noticeably shinier.",
+    "keyIngredients": [
+      "Citric Acid",
+      "Glycine Amino Acid",
+      "Peptide Bond Builders"
+    ],
+    "howToUse": "Layer over Première Pre-Shampoo Concentrate or apply directly to wet hair, massage gently into a rich foam, and rinse thoroughly.",
+    "variants": [
+      {
+        "label": "250 ml Bottle",
+        "price": 3230,
+        "mrp": 3400
+      },
+      {
+        "label": "500 ml Refillable Bottle",
+        "price": 5415,
+        "mrp": 5700
+      },
+      {
+        "label": "500 ml Refill Pouch",
+        "price": 4940,
+        "mrp": 5200
+      }
+    ]
+  },
+  {
+    "id": "bf-1827",
+    "slug": "kerastase-specifique-bain-prevention-shampoo",
+    "category": "hair",
+    "subCategory": "Shampoo & Bond Care",
+    "brand": "Kérastase",
+    "name": "Specifique Bain Prevention Shampoo",
+    "subtitle": "250 ml · Système Pro-Actif Anti-Hair Fall Scalp Bath",
+    "price": 2755,
+    "mrp": 2900,
+    "rating": 3.5,
+    "reviewCount": 20,
+    "inStock": true,
+    "visualForm": "shampoo",
+    "surfaceTone": "#F1F7F8",
+    "accentTone": "#1F6E7A",
+    "imageUrl": "https://www.kerastase.in/dw/image/v2/BJSQ_PRD/on/demandware.static/-/Sites-kerastase-master-catalog/en_IN/dwc50eeff2/2022/specifique/KER_00092_Specifique_Shampoo_texture_new.jpg",
+    "galleryImages": [
+      "https://www.kerastase.in/dw/image/v2/BJSQ_PRD/on/demandware.static/-/Sites-kerastase-master-catalog/en_IN/dwc50eeff2/2022/specifique/KER_00092_Specifique_Shampoo_texture_new.jpg",
+      "https://www.kerastase.in/dw/image/v2/BJSQ_PRD/on/demandware.static/-/Sites-kerastase-master-catalog/en_IN/dwf3f38b52/2022/specifique/KER_00092_instruction_image.jpg"
+    ],
+    "description": "Frequent-use scalp-balancing shampoo formulated to normalise scalp micro-flora and reduce the risk of hair thinning. Powered by Système Pro-Actif stimulating and soothing agents, it relieves scalp discomfort while subtly texturising strands for immediate airy volume.",
+    "keyIngredients": [
+      "Système Pro-Actif Complex",
+      "Salicylic Acid",
+      "Glycerin"
+    ],
+    "howToUse": "Apply to wet hair, massage scalp gently using circular fingertips to stimulate circulation, leave 2 minutes, and rinse well.",
+    "variants": [
+      {
+        "label": "250 ml Bottle",
+        "price": 2755,
+        "mrp": 2900
+      }
+    ]
+  },
+  {
+    "id": "bf-1828",
+    "slug": "kerastase-chronologiste-bain-regenerant-shampoo",
+    "category": "hair",
+    "subCategory": "Shampoo & Bond Care",
+    "brand": "Kérastase",
+    "name": "Chronologiste Bain Régénérant Shampoo",
+    "subtitle": "250 ml · Abyssine, Hyaluronic Acid & Vitamin E Youth Shampoo",
+    "price": 3230,
+    "mrp": 3400,
+    "tag": "Bestseller",
+    "rating": 4.7,
+    "reviewCount": 140,
+    "inStock": true,
+    "visualForm": "shampoo",
+    "surfaceTone": "#F4F3F2",
+    "accentTone": "#1E1B18",
+    "imageUrl": "https://www.kerastase.in/dw/image/v2/BJSQ_PRD/on/demandware.static/-/Sites-kerastase-master-catalog/en_IN/dw24732148/Kerastase_range/Shampoo/3474636728268/KER_00014_Chronologiste_Shampoo_texture_new.jpg",
+    "galleryImages": [
+      "https://www.kerastase.in/dw/image/v2/BJSQ_PRD/on/demandware.static/-/Sites-kerastase-master-catalog/en_IN/dw24732148/Kerastase_range/Shampoo/3474636728268/KER_00014_Chronologiste_Shampoo_texture_new.jpg",
+      "https://www.kerastase.in/dw/image/v2/BJSQ_PRD/on/demandware.static/-/Sites-kerastase-master-catalog/en_IN/dw857868b2/Kerastase_range/Shampoo/3474636728268/KER_00014_ingridents_image.jpg"
+    ],
+    "description": "Youth-revitalising anti-ageing shampoo designed for dull, devitalised hair and scalp. Infused with Abyssine, plumping Hyaluronic Acid, and antioxidant Vitamin E, it removes impurities while restoring youthful bounce, hydration, and fine tea-rose-musk fragrance.",
+    "keyIngredients": [
+      "Abyssine Molecule",
+      "Hyaluronic Acid",
+      "Antioxidant Vitamin E"
+    ],
+    "howToUse": "Apply to damp hair starting at the scalp, massage gently across scalp and lengths, emulsify with warm water, and rinse.",
+    "variants": [
+      {
+        "label": "250 ml Bottle",
+        "price": 3230,
+        "mrp": 3400
+      }
+    ]
+  },
+  {
+    "id": "bf-1829",
+    "slug": "kerastase-specifique-bain-divalent-shampoo",
+    "category": "hair",
+    "subCategory": "Shampoo & Bond Care",
+    "brand": "Kérastase",
+    "name": "Specifique Bain Divalent Shampoo",
+    "subtitle": "250 ml · Amino Acid & Vitamin B6 Oily-Root Balancing Shampoo",
+    "price": 2755,
+    "mrp": 2900,
+    "rating": 3.9,
+    "reviewCount": 31,
+    "inStock": true,
+    "visualForm": "shampoo",
+    "surfaceTone": "#F1F7F8",
+    "accentTone": "#1F6E7A",
+    "imageUrl": "https://www.kerastase.in/dw/image/v2/BJSQ_PRD/on/demandware.static/-/Sites-kerastase-master-catalog/en_IN/dwf9e08ce8/2022/specifique/KER_00086_Specifique_Shampoo_texture_new.jpg",
+    "galleryImages": [
+      "https://www.kerastase.in/dw/image/v2/BJSQ_PRD/on/demandware.static/-/Sites-kerastase-master-catalog/en_IN/dwf9e08ce8/2022/specifique/KER_00086_Specifique_Shampoo_texture_new.jpg",
+      "https://www.kerastase.in/dw/image/v2/BJSQ_PRD/on/demandware.static/-/Sites-kerastase-master-catalog/en_IN/dwa1c2f015/2021/specifique/KER_00086_instruction_image.jpg"
+    ],
+    "description": "Targeted zone-balancing shampoo crafted for oily scalps paired with dry, sensitised lengths. Combining purifying Amino Acid and nourishing Vitamin B6, it regulates excess sebum at the root while hydrating parched ends without heaviness.",
+    "keyIngredients": [
+      "Glycine Amino Acid",
+      "Vitamin B6",
+      "Scalp-Balancing Surfactants"
+    ],
+    "howToUse": "Apply to wet roots first, massage thoroughly to lift excess oil, work lather briefly down the lengths, and rinse clean.",
+    "variants": [
+      {
+        "label": "250 ml Bottle",
+        "price": 2755,
+        "mrp": 2900
+      }
+    ]
+  },
+  {
+    "id": "bf-1830",
+    "slug": "kerastase-blond-absolu-bain-ultra-violet-purple-shampoo",
+    "category": "hair",
+    "subCategory": "Shampoo & Bond Care",
+    "brand": "Kérastase",
+    "name": "Blond Absolu Bain Ultra-Violet Purple Shampoo",
+    "subtitle": "250 ml · Hyaluronic Acid & Edelweiss Purple Anti-Brass Shampoo",
+    "price": 2755,
+    "mrp": 2900,
+    "tag": "Salon Pro",
+    "rating": 4.6,
+    "reviewCount": 131,
+    "inStock": true,
+    "visualForm": "shampoo",
+    "surfaceTone": "#F6F2FA",
+    "accentTone": "#6D4AA6",
+    "imageUrl": "https://www.kerastase.in/dw/image/v2/BJSQ_PRD/on/demandware.static/-/Sites-kerastase-master-catalog/default/dw427f8b79/2022/KER_00003/KER_00003%20(1).jpg",
+    "galleryImages": [
+      "https://www.kerastase.in/dw/image/v2/BJSQ_PRD/on/demandware.static/-/Sites-kerastase-master-catalog/default/dw427f8b79/2022/KER_00003/KER_00003%20(1).jpg",
+      "https://www.kerastase.in/dw/image/v2/BJSQ_PRD/on/demandware.static/-/Sites-kerastase-master-catalog/default/dw741f3b69/2022/KER_00003/KER_00003%20(2).jpg"
+    ],
+    "description": "Intensive purple toning shampoo created for bleached, cool blonde, highlighted, and grey hair. Packed with Ultra-Violet neutralising pigments, Hyaluronic Acid, and Edelweiss Flower extract, it cancels unwanted yellow brassiness while boosting luminosity and hydration.",
+    "keyIngredients": [
+      "Ultra-Violet Pigments",
+      "Hyaluronic Acid",
+      "Edelweiss Flower Extract"
+    ],
+    "howToUse": "Apply to wet hair, massage evenly through mid-lengths and ends, leave on for 2 minutes (or longer for cooler toning), and rinse thoroughly.",
+    "variants": [
+      {
+        "label": "250 ml Bottle",
+        "price": 2755,
+        "mrp": 2900
+      }
+    ]
+  },
+  {
+    "id": "bf-1831",
+    "slug": "kerastase-nutritive-nourishing-shampoo",
+    "category": "hair",
+    "subCategory": "Shampoo & Bond Care",
+    "brand": "Kérastase",
+    "name": "Nutritive Nourishing Shampoo",
+    "subtitle": "250 ml – 500 ml · Plant-Based Proteins & Niacinamide Rich Shampoo",
+    "price": 2755,
+    "mrp": 2900,
+    "tag": "Bestseller",
+    "rating": 4.5,
+    "reviewCount": 328,
+    "inStock": true,
+    "visualForm": "shampoo",
+    "surfaceTone": "#FDF5EF",
+    "accentTone": "#C2592B",
+    "imageUrl": "https://www.kerastase.in/dw/image/v2/BJSQ_PRD/on/demandware.static/-/Sites-kerastase-master-catalog/en_IN/dw67e997dd/2025/KER_00250/KER_00250_Nutritive_250ml_Shampoo_texture_new.jpg",
+    "galleryImages": [
+      "https://www.kerastase.in/dw/image/v2/BJSQ_PRD/on/demandware.static/-/Sites-kerastase-master-catalog/en_IN/dw67e997dd/2025/KER_00250/KER_00250_Nutritive_250ml_Shampoo_texture_new.jpg",
+      "https://www.kerastase.in/dw/image/v2/BJSQ_PRD/on/demandware.static/-/Sites-kerastase-master-catalog/en_IN/dwfc27a832/2025/KER_00250/500ml/KER_00250_Nutritive_500ml_Shampoo_texture_new.jpg",
+      "https://www.kerastase.in/dw/image/v2/BJSQ_PRD/on/demandware.static/-/Sites-kerastase-master-catalog/en_IN/dwc0ab4d9d/2025/KER_00250/Refill/KER_00250_Nutritive_500ml_Refill_Shampoo_texture_new.jpg"
+    ],
+    "description": "Ultra-nourishing creamy gel shampoo engineered for dry to very dry hair in need of deep lipid replenishment. Enriched with Plant-Based Proteins and Niacinamide, its anti-dryness formula cushions weakened fibres, restores smoothness, and prevents moisture loss.",
+    "keyIngredients": [
+      "Plant-Based Proteins",
+      "Niacinamide (Vitamin B3)",
+      "Anti-Dryness Polymers"
+    ],
+    "howToUse": "Apply to wet hair, work into a creamy lather across scalp and dry lengths, rinse well, and repeat if extra cleansing is needed.",
+    "variants": [
+      {
+        "label": "250 ml Bottle",
+        "price": 2755,
+        "mrp": 2900
+      },
+      {
+        "label": "500 ml Refillable Bottle",
+        "price": 4703,
+        "mrp": 4950
+      },
+      {
+        "label": "500 ml Refill Pouch",
+        "price": 4275,
+        "mrp": 4500
+      }
+    ]
+  },
+  {
+    "id": "bf-1832",
+    "slug": "kerastase-fresh-affair-dry-shampoo",
+    "category": "hair",
+    "subCategory": "Shampoo & Bond Care",
+    "brand": "Kérastase",
+    "name": "Fresh Affair Dry Shampoo",
+    "subtitle": "143 g · Rice Starch & Vitamin E Fine-Fragrance Dry Shampoo",
+    "price": 3895,
+    "mrp": 4100,
+    "rating": 3.4,
+    "reviewCount": 16,
+    "inStock": true,
+    "visualForm": "shampoo",
+    "surfaceTone": "#FDF8EE",
+    "accentTone": "#B87A1E",
+    "imageUrl": "https://www.kerastase.in/dw/image/v2/BJSQ_PRD/on/demandware.static/-/Sites-kerastase-master-catalog/en_IN/dwab45a0b1/2022/KER_00053/Dry_Affair_Shampoo_1_1500x1500.jpg",
+    "galleryImages": [
+      "https://www.kerastase.in/dw/image/v2/BJSQ_PRD/on/demandware.static/-/Sites-kerastase-master-catalog/en_IN/dwab45a0b1/2022/KER_00053/Dry_Affair_Shampoo_1_1500x1500.jpg",
+      "https://www.kerastase.in/dw/image/v2/BJSQ_PRD/on/demandware.static/-/Sites-kerastase-master-catalog/en_IN/dw8b3045a1/2022/KER_00053/Dry_Affair_Shampoo_2_1500x1500.jpg",
+      "https://www.kerastase.in/dw/image/v2/BJSQ_PRD/on/demandware.static/-/Sites-kerastase-master-catalog/en_IN/dwade76e78/2022/KER_00053/Dry_Affair_Shampoo_3_1500x1500.jpg"
+    ],
+    "description": "Fine-fragrance oil-absorbing dry shampoo infused with Vitamin E, micro-fine Rice Starch, and signature Neroli fragrance. Instantly refreshes greasy roots, extends blowout longevity, and imparts clean airy lift without chalky residue.",
+    "keyIngredients": [
+      "Oil-Absorbing Rice Starch",
+      "Vitamin E",
+      "Neroli Oil Fragrance"
+    ],
+    "howToUse": "Shake vigorously, hold 15 cm away from dry roots, spray evenly across hair sections, brush or massage through after 1 minute.",
+    "variants": [
+      {
+        "label": "143 g Spray",
+        "price": 3895,
+        "mrp": 4100
+      }
+    ]
+  },
+  {
+    "id": "bf-1833",
+    "slug": "kerastase-symbiose-bain-creme-anti-dandruff-shampoo",
+    "category": "hair",
+    "subCategory": "Shampoo & Bond Care",
+    "brand": "Kérastase",
+    "name": "Symbiose Bain Crème Anti-Dandruff Shampoo",
+    "subtitle": "250 ml · Salicylic Acid & Piroctone Olamine Moisturising Dandruff Care",
+    "price": 2755,
+    "mrp": 2900,
+    "tag": "New",
+    "rating": 3.6,
+    "reviewCount": 16,
+    "inStock": true,
+    "visualForm": "shampoo",
+    "surfaceTone": "#F5F6F8",
+    "accentTone": "#3D4654",
+    "imageUrl": "https://www.kerastase.in/dw/image/v2/BJSQ_PRD/on/demandware.static/-/Sites-kerastase-master-catalog/en_IN/dwa0d582df/2022/KER_00226/KER_00226_shampoo_packshot_image_250ml_1.jpg",
+    "galleryImages": [
+      "https://www.kerastase.in/dw/image/v2/BJSQ_PRD/on/demandware.static/-/Sites-kerastase-master-catalog/en_IN/dwa0d582df/2022/KER_00226/KER_00226_shampoo_packshot_image_250ml_1.jpg",
+      "https://www.kerastase.in/dw/image/v2/BJSQ_PRD/on/demandware.static/-/Sites-kerastase-master-catalog/en_IN/dwef11e829/2022/KER_00226/KER_00226_shampoo_packshot_image_250ml_2.jpg",
+      "https://www.kerastase.in/dw/image/v2/BJSQ_PRD/on/demandware.static/-/Sites-kerastase-master-catalog/en_IN/dw24435263/2022/KER_00226/KER_00226_shampoo_packshot_image_250ml_5.jpg"
+    ],
+    "description": "Silicone-free, sulphate-free creamy anti-dandruff shampoo formulated for dry hair and sensitive scalps prone to visible flaking. Pairing exfoliating Salicylic Acid with regulating Piroctone Olamine and hydrating Glycerin, it clears flakes gently while keeping hair supple.",
+    "keyIngredients": [
+      "Salicylic Acid",
+      "Piroctone Olamine",
+      "Moisturising Glycerin"
+    ],
+    "howToUse": "Apply to wet hair, emulsify into a comforting lather over the scalp, leave briefly to act on flakes, and rinse thoroughly.",
+    "variants": [
+      {
+        "label": "250 ml Bottle",
+        "price": 2755,
+        "mrp": 2900
+      }
+    ]
+  },
+  {
+    "id": "bf-1834",
+    "slug": "kerastase-genesis-homme-anti-hair-fall-thickening-shampoo-for-men",
+    "category": "hair",
+    "subCategory": "Shampoo & Bond Care",
+    "brand": "Kérastase",
+    "name": "Genesis Homme Anti-Hair Fall Thickening Shampoo For Men",
+    "subtitle": "250 ml · Creatine & Ginger Root Men’s Thickening Shampoo",
+    "price": 2755,
+    "mrp": 2900,
+    "rating": 4.8,
+    "reviewCount": 76,
+    "inStock": true,
+    "visualForm": "shampoo",
+    "surfaceTone": "#F2F2F4",
+    "accentTone": "#2D2D34",
+    "imageUrl": "https://www.kerastase.in/dw/image/v2/BJSQ_PRD/on/demandware.static/-/Sites-kerastase-master-catalog/en_IN/dwc464df9f/2026/KER_00174/KER_00174_shampoo_packshot_image_250ml_1.jpg",
+    "galleryImages": [
+      "https://www.kerastase.in/dw/image/v2/BJSQ_PRD/on/demandware.static/-/Sites-kerastase-master-catalog/en_IN/dwc464df9f/2026/KER_00174/KER_00174_shampoo_packshot_image_250ml_1.jpg",
+      "https://www.kerastase.in/dw/image/v2/BJSQ_PRD/on/demandware.static/-/Sites-kerastase-master-catalog/en_IN/dw4d2c291d/2026/KER_00174/KER_00174_shampoo_packshot_image_250ml_2.jpg",
+      "https://www.kerastase.in/dw/image/v2/BJSQ_PRD/on/demandware.static/-/Sites-kerastase-master-catalog/en_IN/dwf1f131c3/2026/KER_00174/KER_00174_shampoo_packshot_image_250ml_3.jpg"
+    ],
+    "description": "Instant-density strengthening shampoo for men with fine or weakened hair prone to thinning. Infused with Creatine and Ginger Root extract, it expands each fibre’s natural texture for immediate fullness while fortifying scalp resilience.",
+    "keyIngredients": [
+      "Creatine",
+      "Ginger Root Extract",
+      "Texturising Polymers"
+    ],
+    "howToUse": "Work through wet hair and scalp, massage thoroughly to activate the thick texture-boosting lather, then rinse clean.",
+    "variants": [
+      {
+        "label": "250 ml Bottle",
+        "price": 2755,
+        "mrp": 2900
+      }
+    ]
+  },
+  {
+    "id": "bf-1835",
+    "slug": "kerastase-genesis-homme-anti-hair-fall-purifying-shampoo-for-men",
+    "category": "hair",
+    "subCategory": "Shampoo & Bond Care",
+    "brand": "Kérastase",
+    "name": "Genesis Homme Anti-Hair Fall Purifying Shampoo For Men",
+    "subtitle": "250 ml · Creatine & Ginger Root Men’s Purifying Scalp Shampoo",
+    "price": 2755,
+    "mrp": 2900,
+    "rating": 4.8,
+    "reviewCount": 70,
+    "inStock": true,
+    "visualForm": "shampoo",
+    "surfaceTone": "#F2F2F4",
+    "accentTone": "#2D2D34",
+    "imageUrl": "https://www.kerastase.in/dw/image/v2/BJSQ_PRD/on/demandware.static/-/Sites-kerastase-master-catalog/en_IN/dwb363e54b/2026/KER_00175/KER_00175_shampoo_packshot_image_250ml_1.jpg",
+    "galleryImages": [
+      "https://www.kerastase.in/dw/image/v2/BJSQ_PRD/on/demandware.static/-/Sites-kerastase-master-catalog/en_IN/dwb363e54b/2026/KER_00175/KER_00175_shampoo_packshot_image_250ml_1.jpg",
+      "https://www.kerastase.in/dw/image/v2/BJSQ_PRD/on/demandware.static/-/Sites-kerastase-master-catalog/en_IN/dw40c6f06e/2026/KER_00175/KER_00175_shampoo_packshot_image_250ml_2.jpg",
+      "https://www.kerastase.in/dw/image/v2/BJSQ_PRD/on/demandware.static/-/Sites-kerastase-master-catalog/en_IN/dw81a85b85/2026/KER_00175/KER_00175_shampoo_packshot_image_250ml_3.jpg"
+    ],
+    "description": "Deep-cleansing fortifying daily shampoo crafted for men with oily scalps and weakened hair. Combining strengthening Creatine with protective Ginger Root, it eliminates stubborn styling buildup, excess sebum, and impurities while leaving hair light and resilient.",
+    "keyIngredients": [
+      "Creatine",
+      "Ginger Root Extract",
+      "Clarifying Cleansing Agents"
+    ],
+    "howToUse": "Massage into wet hair and scalp using gentle pressure, rinse completely, and follow with Genesis Homme styling care.",
+    "variants": [
+      {
+        "label": "250 ml Bottle",
+        "price": 2755,
+        "mrp": 2900
+      }
+    ]
+  },
+  {
+    "id": "bf-1836",
+    "slug": "kerastase-gloss-absolu-creme-anti-frizz-shampoo-for-bouncy-glossy-hair",
+    "category": "hair",
+    "subCategory": "Shampoo & Bond Care",
+    "brand": "Kérastase",
+    "name": "Gloss Absolu Crème Anti-Frizz Shampoo For Bouncy, Glossy Hair",
+    "subtitle": "250 ml · Sulphate-Free Hydra-Glaze Crème Shampoo (Thick Hair)",
+    "price": 2755,
+    "mrp": 2900,
+    "tag": "New",
+    "rating": 4.7,
+    "reviewCount": 120,
+    "inStock": true,
+    "visualForm": "shampoo",
+    "surfaceTone": "#FDF4F6",
+    "accentTone": "#C04A6E",
+    "imageUrl": "https://www.kerastase.in/dw/image/v2/BJSQ_PRD/on/demandware.static/-/Sites-kerastase-master-catalog/en_IN/dw42b574f3/2026/KER_00366/KER_00366_Gloss_absolu_cream_250ml_Shampoo_1.jpg",
+    "galleryImages": [
+      "https://www.kerastase.in/dw/image/v2/BJSQ_PRD/on/demandware.static/-/Sites-kerastase-master-catalog/en_IN/dw42b574f3/2026/KER_00366/KER_00366_Gloss_absolu_cream_250ml_Shampoo_1.jpg",
+      "https://www.kerastase.in/dw/image/v2/BJSQ_PRD/on/demandware.static/-/Sites-kerastase-master-catalog/en_IN/dwc2d2fc7b/2026/KER_00366/KER_00366_Gloss_absolu_cream_250ml_Shampoo_2.jpg",
+      "https://www.kerastase.in/dw/image/v2/BJSQ_PRD/on/demandware.static/-/Sites-kerastase-master-catalog/en_IN/dwa32a7e10/2026/KER_00366/KER_00366_Gloss_absolu_cream_250ml_Shampoo_3.jpg"
+    ],
+    "description": "Rich hydra-illuminating crème cleanser without added sulphates, developed specifically for medium-to-thick, frizz-prone hair. Combining Hyaluronic Acid, Glycolic Acid, and Wild Rose in Oil, it cushions coarse strands in moisture for bouncy, high-gloss frizz control.",
+    "keyIngredients": [
+      "Hyaluronic Acid",
+      "Glycolic Acid",
+      "Wild Rose in Oil"
+    ],
+    "howToUse": "Apply to wet scalp and lengths, add water to whip into an ultra-creamy lather, massage gently, and rinse thoroughly.",
+    "variants": [
+      {
+        "label": "250 ml Bottle",
+        "price": 2755,
+        "mrp": 2900
+      }
+    ]
+  },
+  {
+    "id": "bf-1837",
+    "slug": "kerastase-specifique-bain-vital-dermo-calm-shampoo",
+    "category": "hair",
+    "subCategory": "Shampoo & Bond Care",
+    "brand": "Kérastase",
+    "name": "Specifique Bain Vital Dermo-Calm Shampoo",
+    "subtitle": "250 ml · Calophyllum Oil & Piroctone Olamine Sensitive Scalp Wash",
+    "price": 2755,
+    "mrp": 2900,
+    "rating": 3.8,
+    "reviewCount": 15,
+    "inStock": true,
+    "visualForm": "shampoo",
+    "surfaceTone": "#F1F7F8",
+    "accentTone": "#1F6E7A",
+    "imageUrl": "https://www.kerastase.in/dw/image/v2/BJSQ_PRD/on/demandware.static/-/Sites-kerastase-master-catalog/default/dwcd714a86/2022/bain_vital_dermo_calm_shampoo/Specifique%20Bain%20Vital%20Dermo-Calm%20Shampoo.jpg",
+    "galleryImages": [
+      "https://www.kerastase.in/dw/image/v2/BJSQ_PRD/on/demandware.static/-/Sites-kerastase-master-catalog/default/dwcd714a86/2022/bain_vital_dermo_calm_shampoo/Specifique%20Bain%20Vital%20Dermo-Calm%20Shampoo.jpg",
+      "https://www.kerastase.in/dw/image/v2/BJSQ_PRD/on/demandware.static/-/Sites-kerastase-master-catalog/default/dwe94edfba/2022/bain_vital_dermo_calm_shampoo/KER_00083-2.jpg",
+      "https://www.kerastase.in/dw/image/v2/BJSQ_PRD/on/demandware.static/-/Sites-kerastase-master-catalog/default/dw7bf3570b/2022/bain_vital_dermo_calm_shampoo/KER_00083-3.jpg"
+    ],
+    "description": "Hypoallergenic, silicone-free soothing bath formulated for sensitive scalps and combination roots. Enriched with anti-inflammatory Calophyllum Inophyllum (Tamanu) Oil, purifying Piroctone Olamine, and Glycerin, it calms itchiness while restoring hair softness.",
+    "keyIngredients": [
+      "Calophyllum (Tamanu) Oil",
+      "Piroctone Olamine",
+      "Hydrating Glycerin"
+    ],
+    "howToUse": "Massage gently onto wet scalp with fingertips to calm and cleanse without friction, emulsify through hair, and rinse well.",
+    "variants": [
+      {
+        "label": "250 ml Bottle",
+        "price": 2755,
+        "mrp": 2900
+      }
+    ]
+  },
+  {
+    "id": "bf-1838",
+    "slug": "kerastase-genesis-anti-hair-fall-scalp-serum",
+    "category": "hair",
+    "subCategory": "Masks & Treatments",
+    "brand": "Kérastase",
+    "name": "Genesis Anti-Hair Fall Scalp Serum",
+    "subtitle": "90 ml / 30 ml · Aminexil 1.5%, Ginger Root & Caffeine Daily Serum",
+    "price": 4845,
+    "mrp": 5100,
+    "tag": "Bestseller",
+    "rating": 4.2,
+    "reviewCount": 305,
+    "inStock": true,
+    "visualForm": "serum",
+    "surfaceTone": "#FDF5F7",
+    "accentTone": "#B84A62",
+    "imageUrl": "https://www.kerastase.in/dw/image/v2/BJSQ_PRD/on/demandware.static/-/Sites-kerastase-master-catalog/en_IN/dwa4a5b795/2024/KER_00050/90ml/KER_00050_Genesis_Serum_texture_new.jpg",
+    "galleryImages": [
+      "https://www.kerastase.in/dw/image/v2/BJSQ_PRD/on/demandware.static/-/Sites-kerastase-master-catalog/en_IN/dwa4a5b795/2024/KER_00050/90ml/KER_00050_Genesis_Serum_texture_new.jpg",
+      "https://www.kerastase.in/dw/image/v2/BJSQ_PRD/on/demandware.static/-/Sites-kerastase-master-catalog/en_IN/dw48bb22a8/2024/KER_00050/30ml/KER_00050_serum_packshot_image_30ml_1.jpg"
+    ],
+    "description": "Clinically formulated daily anti-hair fall fortifying serum designed to strengthen weakened roots and reduce hair fall from breakage. Powered by 1.5% Aminexil, Caffeine, and Ginger Root extract, this lightweight jelly serum anchors hair follicles firmly while soothing the scalp.",
+    "keyIngredients": [
+      "Aminexil 1.5%",
+      "Ginger Root Extract",
+      "Caffeine"
+    ],
+    "howToUse": "Apply 4 pipette doses daily in the morning or before bed to a dry or towel-dried scalp, section by section, massage gently, and do not rinse.",
+    "variants": [
+      {
+        "label": "90 ml Bottle",
+        "price": 4845,
+        "mrp": 5100
+      },
+      {
+        "label": "30 ml Bottle",
+        "price": 2945,
+        "mrp": 3100
+      }
+    ]
+  },
+  {
+    "id": "bf-1839",
+    "slug": "kerastase-gloss-absolu-glaze-drops-oil-in-serum",
+    "category": "hair",
+    "subCategory": "Masks & Treatments",
+    "brand": "Kérastase",
+    "name": "Gloss Absolu Glaze Drops Oil-In-Serum",
+    "subtitle": "45 ml · Wild Rose in Oil Lightweight High-Gloss Hair Oil",
+    "price": 3610,
+    "mrp": 3800,
+    "tag": "New",
+    "rating": 4.5,
+    "reviewCount": 14,
+    "inStock": true,
+    "visualForm": "serum",
+    "surfaceTone": "#FDF4F6",
+    "accentTone": "#C04A6E",
+    "imageUrl": "https://www.kerastase.in/dw/image/v2/BJSQ_PRD/on/demandware.static/-/Sites-kerastase-master-catalog/en_IN/dw3422d1a4/2025/KER_00331/D2C_Kerastase%20Glaze%20Drops_PDP_1500x1500_1.jpg",
+    "galleryImages": [
+      "https://www.kerastase.in/dw/image/v2/BJSQ_PRD/on/demandware.static/-/Sites-kerastase-master-catalog/en_IN/dw3422d1a4/2025/KER_00331/D2C_Kerastase%20Glaze%20Drops_PDP_1500x1500_1.jpg"
+    ],
+    "description": "Weightless high-gloss oil-in-serum infused with Wild Rose in Oil for long, frizz-prone hair craving mirror shine without heaviness. Smooths flyaways instantly, leaves lengths bouncy and silky, and finishes hair with an alluring citrus-floral veil.",
+    "keyIngredients": [
+      "Wild Rose in Oil",
+      "Gloss-Sealing Esters",
+      "Botanical Shine Emollients"
+    ],
+    "howToUse": "Apply a few drops with the precision dropper across mid-lengths and dry ends after styling; do not rinse.",
+    "variants": [
+      {
+        "label": "45 ml Bottle",
+        "price": 3610,
+        "mrp": 3800
+      }
+    ]
+  },
+  {
+    "id": "bf-1840",
+    "slug": "kerastase-elixir-ultime-hair-oil-in-serum",
+    "category": "hair",
+    "subCategory": "Masks & Treatments",
+    "brand": "Kérastase",
+    "name": "Elixir Ultime Hair Oil-in-Serum",
+    "subtitle": "75 ml / 30 ml · French & Wild Camellia Refillable Shine Hair Oil",
+    "price": 5605,
+    "mrp": 5900,
+    "tag": "Bestseller",
+    "rating": 4.4,
+    "reviewCount": 28,
+    "inStock": true,
+    "visualForm": "serum",
+    "surfaceTone": "#FBF7EE",
+    "accentTone": "#9A742B",
+    "imageUrl": "https://www.kerastase.in/dw/image/v2/BJSQ_PRD/on/demandware.static/-/Sites-kerastase-master-catalog/en_IN/dw77ef8787/2024/KER_00303/75ml/KER_00303_Elixir_Serum_75ml_texture_new.jpg",
+    "galleryImages": [
+      "https://www.kerastase.in/dw/image/v2/BJSQ_PRD/on/demandware.static/-/Sites-kerastase-master-catalog/en_IN/dw77ef8787/2024/KER_00303/75ml/KER_00303_Elixir_Serum_75ml_texture_new.jpg",
+      "https://www.kerastase.in/dw/image/v2/BJSQ_PRD/on/demandware.static/-/Sites-kerastase-master-catalog/en_IN/dwb898c18f/2024/KER_00303/Refill/KER_00303_Elixir_Serum_75ml_refill_texture_new.jpg",
+      "https://www.kerastase.in/dw/image/v2/BJSQ_PRD/on/demandware.static/-/Sites-kerastase-master-catalog/en_IN/dw47f3258e/2024/KER_00303/30ml/KER_00303_Elixir_Serum_30ml_texture_new.jpg"
+    ],
+    "description": "Iconic refillable beautifying hair oil-in-serum crafted with cold-processed French Camellia and Wild Camellia oils. Protects hair against heat tools up to 230°C, controls frizz for up to 96 hours, softens coarse ends, and amplifies multi-dimensional radiance without greasiness.",
+    "keyIngredients": [
+      "French Camellia Oil",
+      "Wild Camellia Extract",
+      "Nourishing Marula & Argan Oil"
+    ],
+    "howToUse": "Warm 1–2 drops between palms and distribute evenly through damp hair before blow-drying or onto dry lengths as a glossy finishing oil.",
+    "variants": [
+      {
+        "label": "75 ml Refillable Bottle",
+        "price": 5605,
+        "mrp": 5900
+      },
+      {
+        "label": "75 ml Refill Bottle",
+        "price": 4275,
+        "mrp": 4500
+      },
+      {
+        "label": "30 ml Bottle",
+        "price": 2565,
+        "mrp": 2700
+      }
+    ]
+  },
+  {
+    "id": "bf-1841",
+    "slug": "kerastase-premiere-anti-frizz-filler-serum",
+    "category": "hair",
+    "subCategory": "Masks & Treatments",
+    "brand": "Kérastase",
+    "name": "Première Anti-Frizz Filler Serum",
+    "subtitle": "90 ml · Peptide & 230°C Thermo-Sealing Repair Hair Serum",
+    "price": 4370,
+    "mrp": 4600,
+    "tag": "New",
+    "rating": 4.7,
+    "reviewCount": 53,
+    "inStock": true,
+    "visualForm": "serum",
+    "surfaceTone": "#FBF7EE",
+    "accentTone": "#9A742B",
+    "imageUrl": "https://www.kerastase.in/dw/image/v2/BJSQ_PRD/on/demandware.static/-/Sites-kerastase-master-catalog/default/dw73ec58b0/Kerastase_range/Oils_Serums/KER_00281/Serum/KER_00281-IMAGE1.jpg",
+    "galleryImages": [
+      "https://www.kerastase.in/dw/image/v2/BJSQ_PRD/on/demandware.static/-/Sites-kerastase-master-catalog/default/dw73ec58b0/Kerastase_range/Oils_Serums/KER_00281/Serum/KER_00281-IMAGE1.jpg"
+    ],
+    "description": "Leave-in repairing anti-frizz serum engineered to seal frayed cuticles, refill porous hair surfaces, and lock out humidity on chemically damaged or bleached hair. Formulated with amino acid peptides, it restores elasticity and delivers 230°C heat protection.",
+    "keyIngredients": [
+      "Amino Acid Peptides",
+      "Citric Acid Chelation Aid",
+      "Thermo-Protective Polymers"
+    ],
+    "howToUse": "Work 1–2 pumps evenly along towel-dried lengths and ends, leave in without rinsing, and blow-dry or style as desired.",
+    "variants": [
+      {
+        "label": "90 ml Bottle",
+        "price": 4370,
+        "mrp": 4600
+      }
+    ]
+  },
+  {
+    "id": "bf-1842",
+    "slug": "kerastase-nutritive-8h-magic-night-serum",
+    "category": "hair",
+    "subCategory": "Masks & Treatments",
+    "brand": "Kérastase",
+    "name": "Nutritive 8H Magic Night Serum",
+    "subtitle": "90 ml / 30 ml · Plant Proteins & Niacinamide Overnight Leave-In Serum",
+    "price": 4180,
+    "mrp": 4400,
+    "tag": "Bestseller",
+    "rating": 4,
+    "reviewCount": 18,
+    "inStock": true,
+    "visualForm": "serum",
+    "surfaceTone": "#FDF5EF",
+    "accentTone": "#C2592B",
+    "imageUrl": "https://www.kerastase.in/dw/image/v2/BJSQ_PRD/on/demandware.static/-/Sites-kerastase-master-catalog/en_IN/dw02e21cc0/Kerastase_range/Oils_Serums/KER_00258/KER_00258_Nutritive_Serum_texture_new.jpg",
+    "galleryImages": [
+      "https://www.kerastase.in/dw/image/v2/BJSQ_PRD/on/demandware.static/-/Sites-kerastase-master-catalog/en_IN/dw02e21cc0/Kerastase_range/Oils_Serums/KER_00258/KER_00258_Nutritive_Serum_texture_new.jpg",
+      "https://www.kerastase.in/dw/image/v2/BJSQ_PRD/on/demandware.static/-/Sites-kerastase-master-catalog/en_IN/dwdc540531/Kerastase_range/Oils_Serums/KER_00258/D2C_Kerastase_Nutritive_PDP%201_1500x1500_V1.jpg"
+    ],
+    "description": "Beloved overnight restorative serum that transforms dry, tangled hair while you sleep with zero pillow transfer. Enriched with Plant-Based Proteins and Niacinamide, it delivers 8 hours of sustained lipid nutrition for soft, detangled, morning-ready strands.",
+    "keyIngredients": [
+      "Plant-Based Proteins",
+      "Niacinamide (Vitamin B3)",
+      "Glycerin"
+    ],
+    "howToUse": "Dispense 2–4 pumps into palms before sleep and work evenly from mid-lengths through ends; leave in overnight with no morning rinse required.",
+    "variants": [
+      {
+        "label": "90 ml Bottle",
+        "price": 4180,
+        "mrp": 4400
+      },
+      {
+        "label": "30 ml Bottle",
+        "price": 2565,
+        "mrp": 2700
+      }
+    ]
+  },
+  {
+    "id": "bf-1843",
+    "slug": "kerastase-nutritive-genesis-magic-night-duo",
+    "category": "hair",
+    "subCategory": "Masks & Treatments",
+    "brand": "Kérastase",
+    "name": "Nutritive & Genesis Magic Night Duo",
+    "subtitle": "2 × 90 ml Set · 8H Magic Night Serum + Genesis Anti-Hair Fall Serum",
+    "price": 9025,
+    "mrp": 9500,
+    "tag": "Luxury",
+    "rating": 5,
+    "reviewCount": 8,
+    "inStock": true,
+    "visualForm": "serum",
+    "surfaceTone": "#FDF5F7",
+    "accentTone": "#B84A62",
+    "imageUrl": "https://www.kerastase.in/dw/image/v2/BJSQ_PRD/on/demandware.static/-/Sites-kerastase-master-catalog/en_IN/dw1e2660da/2025/KER_00374/D2C_Kerastase_Genesis_PDP%201_1500x1500_V1.jpg",
+    "galleryImages": [
+      "https://www.kerastase.in/dw/image/v2/BJSQ_PRD/on/demandware.static/-/Sites-kerastase-master-catalog/en_IN/dw1e2660da/2025/KER_00374/D2C_Kerastase_Genesis_PDP%201_1500x1500_V1.jpg"
+    ],
+    "description": "Curated two-step nighttime transformation ritual pairing the full-size Genesis Anti-Hair Fall Scalp Serum (90 ml) with Nutritive 8H Magic Night Serum (90 ml). Simultaneously anchors hair roots to reduce hair fall while intensely nourishing dry lengths overnight.",
+    "keyIngredients": [
+      "Aminexil 1.5% & Ginger Root",
+      "Plant-Based Proteins",
+      "Niacinamide (Vitamin B3)"
+    ],
+    "howToUse": "Apply 4 doses of Genesis Serum to dry or towel-dried scalp sections, then work 2 pumps of 8H Magic Night Serum through lengths before sleep.",
+    "variants": [
+      {
+        "label": "2 × 90 ml Duo Set",
+        "price": 9025,
+        "mrp": 9500
+      }
+    ]
+  },
+  {
+    "id": "bf-1844",
+    "slug": "kerastase-genesis-homme-anti-hair-fall-fortifying-serum-for-men",
+    "category": "hair",
+    "subCategory": "Masks & Treatments",
+    "brand": "Kérastase",
+    "name": "Genesis Homme Anti-Hair Fall Fortifying Serum For Men",
+    "subtitle": "90 ml · Aminexil, Creatine & Ginger Root Men’s Scalp Serum",
+    "price": 5035,
+    "mrp": 5300,
+    "rating": 4.6,
+    "reviewCount": 76,
+    "inStock": true,
+    "visualForm": "serum",
+    "surfaceTone": "#F2F2F4",
+    "accentTone": "#2D2D34",
+    "imageUrl": "https://www.kerastase.in/dw/image/v2/BJSQ_PRD/on/demandware.static/-/Sites-kerastase-master-catalog/en_IN/dwcaf2705a/2026/KER_00178/KER_00178_serum_packshot_image_90ml_1.jpg",
+    "galleryImages": [
+      "https://www.kerastase.in/dw/image/v2/BJSQ_PRD/on/demandware.static/-/Sites-kerastase-master-catalog/en_IN/dwcaf2705a/2026/KER_00178/KER_00178_serum_packshot_image_90ml_1.jpg"
+    ],
+    "description": "Targeted daily leave-in serum formulated for men experiencing weakened roots or thinning hair. Powered by 1.5% Aminexil, Creatine, and Ginger Root extract, it reinforces the hair fibre at the bulb, reduces hair fall within 6 weeks, and soothes the scalp.",
+    "keyIngredients": [
+      "Aminexil 1.5%",
+      "Creatine",
+      "Ginger Root Extract"
+    ],
+    "howToUse": "Apply 4 pipettes to dry or towel-dried scalp once daily, massage gently section by section to absorb, and leave in without rinsing.",
+    "variants": [
+      {
+        "label": "90 ml Bottle",
+        "price": 5035,
+        "mrp": 5300
+      }
+    ]
+  },
+  {
+    "id": "bf-1845",
+    "slug": "kerastase-nutritive-genesis-magic-night-duo-travel-size",
+    "category": "hair",
+    "subCategory": "Masks & Treatments",
+    "brand": "Kérastase",
+    "name": "Nutritive & Genesis Magic Night Duo Travel Size",
+    "subtitle": "2 × 30 ml Travel Set · Night Serum + Anti-Hair Fall Scalp Serum",
+    "price": 5510,
+    "mrp": 5800,
+    "rating": 4.5,
+    "reviewCount": 32,
+    "inStock": true,
+    "visualForm": "serum",
+    "surfaceTone": "#FDF5EF",
+    "accentTone": "#C2592B",
+    "imageUrl": "https://www.kerastase.in/dw/image/v2/BJSQ_PRD/on/demandware.static/-/Sites-kerastase-master-catalog/en_IN/dwfabbba74/2025/D2C_Kerastase_Genesis_PDP%201A_1500x1500_V1.jpg",
+    "galleryImages": [
+      "https://www.kerastase.in/dw/image/v2/BJSQ_PRD/on/demandware.static/-/Sites-kerastase-master-catalog/en_IN/dwfabbba74/2025/D2C_Kerastase_Genesis_PDP%201A_1500x1500_V1.jpg",
+      "https://www.kerastase.in/dw/image/v2/BJSQ_PRD/on/demandware.static/-/Sites-kerastase-master-catalog/en_IN/dw77ef8787/2024/KER_00303/75ml/KER_00303_Elixir_Serum_75ml_texture_new.jpg",
+      "https://www.kerastase.in/dw/image/v2/BJSQ_PRD/on/demandware.static/-/Sites-kerastase-master-catalog/en_IN/dwd951db65/2022/discipline/KER_00039/new/KER_00039_Discipline_Shampoo_texture_1.jpg",
+      "https://www.kerastase.in/dw/image/v2/BJSQ_PRD/on/demandware.static/-/Sites-kerastase-master-catalog/en_IN/dwa4a5b795/2024/KER_00050/90ml/KER_00050_Genesis_Serum_texture_new.jpg"
+    ],
+    "description": "TSA-friendly travel ritual combining 30 ml bottles of Nutritive 8H Magic Night Serum and Genesis Anti-Hair Fall Scalp Serum. Delivers complete root strengthening and overnight strand replenishment wherever you travel.",
+    "keyIngredients": [
+      "Aminexil & Ginger Root",
+      "Plant-Based Proteins",
+      "Niacinamide (Vitamin B3)"
+    ],
+    "howToUse": "Apply Genesis Serum along clean scalp partings at night, followed by 8H Magic Night Serum smoothed from mid-lengths to ends.",
+    "variants": [
+      {
+        "label": "2 × 30 ml Travel Duo",
+        "price": 5510,
+        "mrp": 5800
+      }
+    ]
+  },
+  {
+    "id": "bf-1846",
+    "slug": "kerastase-specifique-potentialiste-hair-scalp-serum",
+    "category": "hair",
+    "subCategory": "Masks & Treatments",
+    "brand": "Kérastase",
+    "name": "Specifique Potentialiste Hair & Scalp Serum",
+    "subtitle": "90 ml · 10% Bifidus Prebiotic & 1% Vitamin C Scalp Defence",
+    "price": 5320,
+    "mrp": 5600,
+    "rating": 3.9,
+    "reviewCount": 24,
+    "inStock": true,
+    "visualForm": "serum",
+    "surfaceTone": "#F1F7F8",
+    "accentTone": "#1F6E7A",
+    "imageUrl": "https://www.kerastase.in/dw/image/v2/BJSQ_PRD/on/demandware.static/-/Sites-kerastase-master-catalog/default/dw34b2b4cd/2022/specifique/ker_serum_potentialiste_3474636954704_alt1.jpg",
+    "galleryImages": [
+      "https://www.kerastase.in/dw/image/v2/BJSQ_PRD/on/demandware.static/-/Sites-kerastase-master-catalog/default/dw34b2b4cd/2022/specifique/ker_serum_potentialiste_3474636954704_alt1.jpg"
+    ],
+    "description": "Universal antioxidant scalp defence serum formulated with microbiome skincare science for oily, dry, or sensitive scalps. Combining 10% Bifidus Prebiotic fractions and 1% Vitamin C glucoside, it rebalances scalp microbiota and refreshes roots with a cooling sensation.",
+    "keyIngredients": [
+      "10% Bifidus Prebiotic",
+      "1% Antioxidant Vitamin C",
+      "Niacinamide"
+    ],
+    "howToUse": "Use once daily for 3 weeks by applying 3 pipettes across dry or towel-dried scalp sections; massage lightly and leave in.",
+    "variants": [
+      {
+        "label": "90 ml Bottle",
+        "price": 5320,
+        "mrp": 5600
+      }
+    ]
+  },
+  {
+    "id": "bf-1847",
+    "slug": "kerastase-symbiose-anti-dandruff-night-scalp-serum",
+    "category": "hair",
+    "subCategory": "Masks & Treatments",
+    "brand": "Kérastase",
+    "name": "Symbiose Anti-Dandruff Night Scalp Serum",
+    "subtitle": "90 ml · Salicylic Acid, Bifidus & Piroctone Olamine Night Treatment",
+    "price": 4845,
+    "mrp": 5100,
+    "tag": "New",
+    "rating": 3.9,
+    "reviewCount": 8,
+    "inStock": true,
+    "visualForm": "serum",
+    "surfaceTone": "#F5F6F8",
+    "accentTone": "#3D4654",
+    "imageUrl": "https://www.kerastase.in/dw/image/v2/BJSQ_PRD/on/demandware.static/-/Sites-kerastase-master-catalog/en_IN/dw19778564/2022/KER_00229/KER_00229_serum_packshot_image_90ml_1.jpg",
+    "galleryImages": [
+      "https://www.kerastase.in/dw/image/v2/BJSQ_PRD/on/demandware.static/-/Sites-kerastase-master-catalog/en_IN/dw19778564/2022/KER_00229/KER_00229_serum_packshot_image_90ml_1.jpg"
+    ],
+    "description": "Silicone-free, sulphate-free intensive overnight serum that targets stubborn flakes at the cellular root while respecting sensitive scalps. Powered by Salicylic Acid, Piroctone Olamine, and Bifidus extract for continuous anti-dandruff comfort.",
+    "keyIngredients": [
+      "Salicylic Acid",
+      "Piroctone Olamine",
+      "Bifidus Prebiotic Extract"
+    ],
+    "howToUse": "Apply 3–4 pipettes section by section onto dry or towel-dried scalp three times a week before bedtime; massage and leave overnight.",
+    "variants": [
+      {
+        "label": "90 ml Bottle",
+        "price": 4845,
+        "mrp": 5100
+      }
+    ]
+  },
+  {
+    "id": "bf-1848",
+    "slug": "kerastase-gloss-absolu-anti-frizz-heat-protectant-spray",
+    "category": "hair",
+    "subCategory": "Styling",
+    "brand": "Kérastase",
+    "name": "Gloss Absolu Anti-Frizz Heat Protectant Spray",
+    "subtitle": "190 ml · Hyaluronic & Glycolic Acid All-in-One Gloss Mist",
+    "price": 3040,
+    "mrp": 3200,
+    "tag": "New",
+    "rating": 4.4,
+    "reviewCount": 65,
+    "inStock": true,
+    "visualForm": "mist",
+    "surfaceTone": "#FDF4F6",
+    "accentTone": "#C04A6E",
+    "imageUrl": "https://www.kerastase.in/dw/image/v2/BJSQ_PRD/on/demandware.static/-/Sites-kerastase-master-catalog/en_IN/dw2993e0ab/2025/KER_00330/KER_00330_Gloss_Spray_texture_new.jpg",
+    "galleryImages": [
+      "https://www.kerastase.in/dw/image/v2/BJSQ_PRD/on/demandware.static/-/Sites-kerastase-master-catalog/en_IN/dw2993e0ab/2025/KER_00330/KER_00330_Gloss_Spray_texture_new.jpg"
+    ],
+    "description": "Featherlight all-in-one smoothing and heat-protective spray for long, frizz-prone hair. Infused with Hyaluronic Acid, Glycolic Acid, and Wild Rose in Oil, it detangles, shields against blow-dry heat, tames humidity, and leaves lengths supple with radiant gloss.",
+    "keyIngredients": [
+      "Hyaluronic Acid",
+      "Glycolic Acid",
+      "Wild Rose in Oil"
+    ],
+    "howToUse": "Mist generously onto washed, towel-dried hair from mid-lengths to ends, comb through gently, and blow-dry or air-dry.",
+    "variants": [
+      {
+        "label": "190 ml Spray",
+        "price": 3040,
+        "mrp": 3200
+      }
+    ]
+  },
+  {
+    "id": "bf-1849",
+    "slug": "kerastase-discipline-fluidissime-anti-frizz-spray",
+    "category": "hair",
+    "subCategory": "Styling",
+    "brand": "Kérastase",
+    "name": "Discipline Fluidissime Anti-Frizz Spray",
+    "subtitle": "150 ml · Morpho-Kératine & Xylose 72H Humidity Shield Mist",
+    "price": 3040,
+    "mrp": 3200,
+    "rating": 2.2,
+    "reviewCount": 12,
+    "inStock": true,
+    "visualForm": "mist",
+    "surfaceTone": "#FCF2EE",
+    "accentTone": "#C65D3B",
+    "imageUrl": "https://www.kerastase.in/dw/image/v2/BJSQ_PRD/on/demandware.static/-/Sites-kerastase-master-catalog/en_IN/dwf8df9c05/2022/discipline/KER_00036/3474630655201_Fluidissime-Anti-Frizz-Spray-1.jpg",
+    "galleryImages": [
+      "https://www.kerastase.in/dw/image/v2/BJSQ_PRD/on/demandware.static/-/Sites-kerastase-master-catalog/en_IN/dwf8df9c05/2022/discipline/KER_00036/3474630655201_Fluidissime-Anti-Frizz-Spray-1.jpg"
+    ],
+    "description": "Weightless thermo-protective mist created to tame frizzy, hard-to-manage hair during blow-drying. Combining Morpho-Kératine and Xylose heat shield actives, it speeds up styling time, suppresses static for up to 72 hours, and boosts mirror-smooth shine.",
+    "keyIngredients": [
+      "Morpho-Kératine Complex",
+      "Xylose Heat Protectant",
+      "Shine-Amplifying Conditioners"
+    ],
+    "howToUse": "Shake well and mist evenly onto damp, towel-dried lengths before blow-drying; do not rinse.",
+    "variants": [
+      {
+        "label": "150 ml Spray",
+        "price": 3040,
+        "mrp": 3200
+      }
+    ]
+  },
+  {
+    "id": "bf-1850",
+    "slug": "kerastase-curl-manifesto-creme-de-jour-fondamentale-leave-in-cream",
+    "category": "hair",
+    "subCategory": "Styling",
+    "brand": "Kérastase",
+    "name": "Curl Manifesto Crème De Jour Fondamentale Leave-In Cream",
+    "subtitle": "150 ml · Manuka Honey & Ceramide Curl-Defining Moisturiser",
+    "price": 3040,
+    "mrp": 3200,
+    "tag": "Salon Pro",
+    "rating": 4.4,
+    "reviewCount": 87,
+    "inStock": true,
+    "visualForm": "serum",
+    "surfaceTone": "#FDF6EE",
+    "accentTone": "#A85832",
+    "imageUrl": "https://www.kerastase.in/dw/image/v2/BJSQ_PRD/on/demandware.static/-/Sites-kerastase-master-catalog/en_IN/dw69755685/2022/KER_00102/KER_00102_Curl_Manifesto_Cream_texture_new.jpg",
+    "galleryImages": [
+      "https://www.kerastase.in/dw/image/v2/BJSQ_PRD/on/demandware.static/-/Sites-kerastase-master-catalog/en_IN/dw69755685/2022/KER_00102/KER_00102_Curl_Manifesto_Cream_texture_new.jpg"
+    ],
+    "description": "Silky smoothing leave-in cream formulated for wavy, curly, and coily hair needing daily hydration and frizz seal. Powered by Manuka Honey and restorative Ceramide, it shields curls from heat up to 230°C and maintains airy definition without crunch.",
+    "keyIngredients": [
+      "Manuka Honey",
+      "Biomimetic Ceramide",
+      "Silky Plant Emollients"
+    ],
+    "howToUse": "Rake a generous amount through damp hair from ends up toward mid-lengths, scrunch gently to shape curls, and diffuse or air-dry.",
+    "variants": [
+      {
+        "label": "150 ml Bottle",
+        "price": 3040,
+        "mrp": 3200
+      }
+    ]
+  },
+  {
+    "id": "bf-1851",
+    "slug": "kerastase-curl-manifesto-gelee-curl-contour-gel-cream",
+    "category": "hair",
+    "subCategory": "Styling",
+    "brand": "Kérastase",
+    "name": "Curl Manifesto Gelée Curl Contour Gel-Cream",
+    "subtitle": "150 ml · Manuka Honey & Ceramide Crunch-Free Defining Gel",
+    "price": 3040,
+    "mrp": 3200,
+    "rating": 4.5,
+    "reviewCount": 75,
+    "inStock": true,
+    "visualForm": "serum",
+    "surfaceTone": "#FDF6EE",
+    "accentTone": "#A85832",
+    "imageUrl": "https://www.kerastase.in/dw/image/v2/BJSQ_PRD/on/demandware.static/-/Sites-kerastase-master-catalog/en_IN/dw1017fe02/2022/KER_00023/KER_00023_Curl_Manifesto_Gel_texture_new.jpg",
+    "galleryImages": [
+      "https://www.kerastase.in/dw/image/v2/BJSQ_PRD/on/demandware.static/-/Sites-kerastase-master-catalog/en_IN/dw1017fe02/2022/KER_00023/KER_00023_Curl_Manifesto_Gel_texture_new.jpg"
+    ],
+    "description": "Hybrid curl-enhancing gel-cream blending the hydration of a cream with the lasting hold of a gel. Enriched with Manuka Honey, Ceramides, and Shea Butter, it locks curl bounce and pattern up to 24 hours without stiffness or flaking.",
+    "keyIngredients": [
+      "Manuka Honey",
+      "Ceramides",
+      "Nourishing Shea Butter"
+    ],
+    "howToUse": "Emulsify 2–4 pumps between hands, glaze over damp curly sections, scrunch upwards to coax curl bounce, and air-dry or diffuse.",
+    "variants": [
+      {
+        "label": "150 ml Bottle",
+        "price": 3040,
+        "mrp": 3200
+      }
+    ]
+  },
+  {
+    "id": "bf-1852",
+    "slug": "kerastase-genesis-homme-anti-hair-fall-thickening-clay",
+    "category": "hair",
+    "subCategory": "Styling",
+    "brand": "Kérastase",
+    "name": "Genesis Homme Anti-Hair Fall Thickening Clay",
+    "subtitle": "75 ml · Creatine & Ginger Root Men’s Matte Volumising Wax",
+    "price": 2945,
+    "mrp": 3100,
+    "tag": "Bestseller",
+    "rating": 4.7,
+    "reviewCount": 156,
+    "inStock": true,
+    "visualForm": "jar",
+    "surfaceTone": "#F2F2F4",
+    "accentTone": "#2D2D34",
+    "imageUrl": "https://www.kerastase.in/dw/image/v2/BJSQ_PRD/on/demandware.static/-/Sites-kerastase-master-catalog/en_IN/dw4253a1c3/2026/KER_00177/KER_00177_wax_packshot_image_75ml_1.jpg",
+    "galleryImages": [
+      "https://www.kerastase.in/dw/image/v2/BJSQ_PRD/on/demandware.static/-/Sites-kerastase-master-catalog/en_IN/dw4253a1c3/2026/KER_00177/KER_00177_wax_packshot_image_75ml_1.jpg"
+    ],
+    "description": "Sculpting thickening molding clay engineered for men with fine or thinning hair seeking instant fuller texture. Powered by Creatine and Ginger Root, it expands hair fibre diameter visually, imparts natural matte finish with flexible medium hold, and leaves zero sticky buildup.",
+    "keyIngredients": [
+      "Creatine",
+      "Ginger Root Extract",
+      "Texturising Matte Clays"
+    ],
+    "howToUse": "Warm a small scoop between fingertips and work quickly through dry hair to shape volume, texture, and flexible separation.",
+    "variants": [
+      {
+        "label": "75 ml Jar",
+        "price": 2945,
+        "mrp": 3100
+      }
+    ]
+  },
+  {
+    "id": "bf-1853",
+    "slug": "kerastase-genesis-defense-blow-dry-primer",
+    "category": "hair",
+    "subCategory": "Styling",
+    "brand": "Kérastase",
+    "name": "Genesis Défense Blow Dry Primer",
+    "subtitle": "150 ml · Edelweiss & Ginger Root 220°C Heat-Protecting Cream",
+    "price": 3040,
+    "mrp": 3200,
+    "tag": "Bestseller",
+    "rating": 4.5,
+    "reviewCount": 108,
+    "inStock": true,
+    "visualForm": "serum",
+    "surfaceTone": "#FDF5F7",
+    "accentTone": "#B84A62",
+    "imageUrl": "https://www.kerastase.in/dw/image/v2/BJSQ_PRD/on/demandware.static/-/Sites-kerastase-master-catalog/en_IN/dwe297f9b6/2024/KER_00048/150ml/KER_00048_Genesis_Spray_texture_new.jpg",
+    "galleryImages": [
+      "https://www.kerastase.in/dw/image/v2/BJSQ_PRD/on/demandware.static/-/Sites-kerastase-master-catalog/en_IN/dwe297f9b6/2024/KER_00048/150ml/KER_00048_Genesis_Spray_texture_new.jpg"
+    ],
+    "description": "Fortifying anti-hair-fall milky primer that protects weakened hair against breakage during brushing and thermal styling up to 220°C. Infused with Edelweiss Native Cells and Ginger Root extract, it detangles immediately and seals split ends against humidity.",
+    "keyIngredients": [
+      "Edelweiss Native Cells",
+      "Ginger Root Extract",
+      "Thermo-Seal Agents"
+    ],
+    "howToUse": "Apply 2–4 pumps onto towel-dried lengths before heat styling; leave in and blow-dry as desired.",
+    "variants": [
+      {
+        "label": "150 ml Bottle",
+        "price": 3040,
+        "mrp": 3200
+      }
+    ]
+  },
+  {
+    "id": "bf-1854",
+    "slug": "kerastase-nutritive-blow-dry-primer",
+    "category": "hair",
+    "subCategory": "Styling",
+    "brand": "Kérastase",
+    "name": "Nutritive Blow Dry Primer",
+    "subtitle": "150 ml · Plant-Based Proteins & Niacinamide Frizz-Control Lotion",
+    "price": 3040,
+    "mrp": 3200,
+    "rating": 3.8,
+    "reviewCount": 8,
+    "inStock": true,
+    "visualForm": "serum",
+    "surfaceTone": "#FDF5EF",
+    "accentTone": "#C2592B",
+    "imageUrl": "https://www.kerastase.in/dw/image/v2/BJSQ_PRD/on/demandware.static/-/Sites-kerastase-master-catalog/en_IN/dwf8d288b2/Kerastase_range/Styling/KER_00255/KER_NUTRITIVE_2023_NECTAR-THERMIQUE-new.jpg",
+    "galleryImages": [
+      "https://www.kerastase.in/dw/image/v2/BJSQ_PRD/on/demandware.static/-/Sites-kerastase-master-catalog/en_IN/dwf8d288b2/Kerastase_range/Styling/KER_00255/KER_NUTRITIVE_2023_NECTAR-THERMIQUE-new.jpg"
+    ],
+    "description": "Rich leave-in anti-frizz blow-dry milk crafted for dry-to-very-dry medium and thick hair. Powered by Plant-Based Proteins and Niacinamide, it delivers 230°C thermal defence while infusing brittle strands with lasting softness and moisture.",
+    "keyIngredients": [
+      "Plant-Based Proteins",
+      "Niacinamide (Vitamin B3)",
+      "Nourishing Heat Polymers"
+    ],
+    "howToUse": "Distribute a walnut-sized dollop onto towel-dried mid-lengths and ends, detangle smoothly, and blow-dry.",
+    "variants": [
+      {
+        "label": "150 ml Bottle",
+        "price": 3040,
+        "mrp": 3200
+      }
+    ]
+  },
+  {
+    "id": "bf-1855",
+    "slug": "kerastase-gloss-absolu-anti-frizz-foaming-conditioner",
+    "category": "hair",
+    "subCategory": "Masks & Treatments",
+    "brand": "Kérastase",
+    "name": "Gloss Absolu Anti-Frizz Foaming Conditioner",
+    "subtitle": "250 ml · Hyaluronic & Glycolic Acid Lightweight Gloss Milk",
+    "price": 3325,
+    "mrp": 3500,
+    "tag": "New",
+    "rating": 3.7,
+    "reviewCount": 9,
+    "inStock": true,
+    "visualForm": "mask",
+    "surfaceTone": "#FDF4F6",
+    "accentTone": "#C04A6E",
+    "imageUrl": "https://www.kerastase.in/dw/image/v2/BJSQ_PRD/on/demandware.static/-/Sites-kerastase-master-catalog/en_IN/dw2ef4e94f/2025/KER_00329/KER_00329_Gloss_conditioner_texture_new.jpg",
+    "galleryImages": [
+      "https://www.kerastase.in/dw/image/v2/BJSQ_PRD/on/demandware.static/-/Sites-kerastase-master-catalog/en_IN/dw2ef4e94f/2025/KER_00329/KER_00329_Gloss_conditioner_texture_new.jpg"
+    ],
+    "description": "Weightless gloss-enhancing foaming conditioner crafted for long, frizz-prone hair needing effortless detangling and mirror radiance. Combining Hyaluronic Acid, Glycolic Acid, and Wild Rose in Oil, it plumps lengths cleanly without weighing down fine-to-medium strands.",
+    "keyIngredients": [
+      "Hyaluronic Acid",
+      "Glycolic Acid",
+      "Wild Rose in Oil"
+    ],
+    "howToUse": "Apply generously through washed, towel-dried lengths and ends, leave on for 3–5 minutes, and rinse thoroughly.",
+    "variants": [
+      {
+        "label": "250 ml Bottle",
+        "price": 3325,
+        "mrp": 3500
+      }
+    ]
+  },
+  {
+    "id": "bf-1856",
+    "slug": "kerastase-discipline-maskeratine-mask",
+    "category": "hair",
+    "subCategory": "Masks & Treatments",
+    "brand": "Kérastase",
+    "name": "Discipline Maskeratine Mask",
+    "subtitle": "200 ml · Morpho-Kératine Intensive 72H Anti-Frizz Hair Mask",
+    "price": 3753,
+    "mrp": 3950,
+    "tag": "Bestseller",
+    "rating": 4.4,
+    "reviewCount": 108,
+    "inStock": true,
+    "visualForm": "mask",
+    "surfaceTone": "#FCF2EE",
+    "accentTone": "#C65D3B",
+    "imageUrl": "https://www.kerastase.in/dw/image/v2/BJSQ_PRD/on/demandware.static/-/Sites-kerastase-master-catalog/en_IN/dw6bd7b0ed/Kerastase_range/Discipline/KER_00040_Discipline_Mask_texture_new.jpg",
+    "galleryImages": [
+      "https://www.kerastase.in/dw/image/v2/BJSQ_PRD/on/demandware.static/-/Sites-kerastase-master-catalog/en_IN/dw6bd7b0ed/Kerastase_range/Discipline/KER_00040_Discipline_Mask_texture_new.jpg"
+    ],
+    "description": "Deeply restorative smoothing mask engineered to soften coarse, frizzy, and unruly hair. Formulated with Morpho-Kératine Complex, lipid softeners, and surface-sealing agents, it dramatically boosts manageability, fluidity, and humidity control.",
+    "keyIngredients": [
+      "Morpho-Kératine Complex",
+      "Softening Botanical Lipids",
+      "Starch Conditioning Agent"
+    ],
+    "howToUse": "Work through damp washed mid-lengths and ends, massage smoothly into strands, leave on for 5 minutes, emulsify, and rinse clean.",
+    "variants": [
+      {
+        "label": "200 ml Jar",
+        "price": 3753,
+        "mrp": 3950
+      }
+    ]
+  },
+  {
+    "id": "bf-1857",
+    "slug": "kerastase-genesis-reconstituant-hair-mask",
+    "category": "hair",
+    "subCategory": "Masks & Treatments",
+    "brand": "Kérastase",
+    "name": "Genesis Reconstituant Hair Mask",
+    "subtitle": "200 ml · Edelweiss & Ginger Anti-Breakage Strengthening Mask",
+    "price": 3753,
+    "mrp": 3950,
+    "tag": "Bestseller",
+    "rating": 4.2,
+    "reviewCount": 83,
+    "inStock": true,
+    "visualForm": "mask",
+    "surfaceTone": "#FDF5F7",
+    "accentTone": "#B84A62",
+    "imageUrl": "https://www.kerastase.in/dw/image/v2/BJSQ_PRD/on/demandware.static/-/Sites-kerastase-master-catalog/en_IN/dw8ddb3a33/2024/KER_00052/200ml/KER_00052_Genesis_Mask_texture_new.jpg",
+    "galleryImages": [
+      "https://www.kerastase.in/dw/image/v2/BJSQ_PRD/on/demandware.static/-/Sites-kerastase-master-catalog/en_IN/dw8ddb3a33/2024/KER_00052/200ml/KER_00052_Genesis_Mask_texture_new.jpg"
+    ],
+    "description": "Rich fortifying treatment mask formulated to rescue weakened, dry hair prone to snapping and breakage hair-fall. Powered by Edelweiss Native Cells and Ginger Root, it deeply nourishes damaged zones while restoring suppleness and comb-through resistance.",
+    "keyIngredients": [
+      "Edelweiss Native Cells",
+      "Ginger Root Extract",
+      "Intense Lipid Emollients"
+    ],
+    "howToUse": "Apply to washed, towel-dried hair from mid-lengths to ends, leave on for 5 minutes for deep fibre repair, emulsify, and rinse thoroughly.",
+    "variants": [
+      {
+        "label": "200 ml Jar",
+        "price": 3753,
+        "mrp": 3950
+      }
+    ]
+  },
+  {
+    "id": "bf-1858",
+    "slug": "kerastase-genesis-renforcateur-conditioner",
+    "category": "hair",
+    "subCategory": "Masks & Treatments",
+    "brand": "Kérastase",
+    "name": "Genesis Renforçateur Conditioner",
+    "subtitle": "200 ml · Sulphate-Free Silicone-Free Anti-Breakage Fondant",
+    "price": 3325,
+    "mrp": 3500,
+    "tag": "Bestseller",
+    "rating": 4.5,
+    "reviewCount": 197,
+    "inStock": true,
+    "visualForm": "mask",
+    "surfaceTone": "#FDF5F7",
+    "accentTone": "#B84A62",
+    "imageUrl": "https://www.kerastase.in/dw/image/v2/BJSQ_PRD/on/demandware.static/-/Sites-kerastase-master-catalog/en_IN/dw3555e3a5/2024/KER_00047/200ml/KER_00047_Genesis_Conditioner_texture_new.jpg",
+    "galleryImages": [
+      "https://www.kerastase.in/dw/image/v2/BJSQ_PRD/on/demandware.static/-/Sites-kerastase-master-catalog/en_IN/dw3555e3a5/2024/KER_00047/200ml/KER_00047_Genesis_Conditioner_texture_new.jpg"
+    ],
+    "description": "Lightweight silicone-free reinforcing conditioner built for fine, oily, or weakened hair experiencing mid-length breakage. Blending Ginger Root extract with Edelweiss Native Cells, it fortifies hair elasticity with zero heavy buildup.",
+    "keyIngredients": [
+      "Ginger Root Extract",
+      "Edelweiss Native Cells",
+      "Cationic Detangling Complex"
+    ],
+    "howToUse": "Smooth through damp mid-lengths and ends after Genesis Hydra Shampoo, leave 2–3 minutes, emulsify lightly, and rinse.",
+    "variants": [
+      {
+        "label": "200 ml Bottle",
+        "price": 3325,
+        "mrp": 3500
+      }
+    ]
+  },
+  {
+    "id": "bf-1859",
+    "slug": "kerastase-chroma-absolu-masque-chroma-filler-mask",
+    "category": "hair",
+    "subCategory": "Masks & Treatments",
+    "brand": "Kérastase",
+    "name": "Chroma Absolu Masque Chroma Filler Mask",
+    "subtitle": "200 ml · Amino & Centella Deep Colour-Protecting Hair Mask",
+    "price": 3753,
+    "mrp": 3950,
+    "tag": "Salon Pro",
+    "rating": 4.5,
+    "reviewCount": 102,
+    "inStock": true,
+    "visualForm": "mask",
+    "surfaceTone": "#FDF3F5",
+    "accentTone": "#B5495B",
+    "imageUrl": "https://www.kerastase.in/dw/image/v2/BJSQ_PRD/on/demandware.static/-/Sites-kerastase-master-catalog/en_IN/dwcb938025/Kerastase_range/Chroma_Absolu/KER_00120_Chroma_absolu_Mask_texture_new.jpg",
+    "galleryImages": [
+      "https://www.kerastase.in/dw/image/v2/BJSQ_PRD/on/demandware.static/-/Sites-kerastase-master-catalog/en_IN/dwcb938025/Kerastase_range/Chroma_Absolu/KER_00120_Chroma_absolu_Mask_texture_new.jpg"
+    ],
+    "description": "Rich porosity-filling repair mask created for medium-to-thick colour-treated or sensitised hair. Combining Amino Acid, Lactic Acid, and healing Centella Asiatica, it rebuilds damaged fibre cores while locking in true pigment vibrancy and shine.",
+    "keyIngredients": [
+      "Amino Acid",
+      "Lactic Acid",
+      "Centella Asiatica"
+    ],
+    "howToUse": "Apply evenly onto washed, towel-dried lengths and ends, leave 5 minutes, add warm water to emulsify, and rinse well.",
+    "variants": [
+      {
+        "label": "200 ml Jar",
+        "price": 3753,
+        "mrp": 3950
+      }
+    ]
+  },
+  {
+    "id": "bf-1860",
+    "slug": "kerastase-curl-manifesto-masque-beurre-haute-nutrition-mask",
+    "category": "hair",
+    "subCategory": "Masks & Treatments",
+    "brand": "Kérastase",
+    "name": "Curl Manifesto Masque Beurre Haute Nutrition Mask",
+    "subtitle": "200 ml · Manuka Honey & Ceramide Deep Curly Hair Mask",
+    "price": 3753,
+    "mrp": 3950,
+    "rating": 4.3,
+    "reviewCount": 95,
+    "inStock": true,
+    "visualForm": "mask",
+    "surfaceTone": "#FDF6EE",
+    "accentTone": "#A85832",
+    "imageUrl": "https://www.kerastase.in/dw/image/v2/BJSQ_PRD/on/demandware.static/-/Sites-kerastase-master-catalog/en_IN/dw45aedf09/2022/KER_00025/KER_00025_Curl_Manifesto_Mask_texture_new.jpg",
+    "galleryImages": [
+      "https://www.kerastase.in/dw/image/v2/BJSQ_PRD/on/demandware.static/-/Sites-kerastase-master-catalog/en_IN/dw45aedf09/2022/KER_00025/KER_00025_Curl_Manifesto_Mask_texture_new.jpg"
+    ],
+    "description": "Extra-rich nurturing butter mask tailored for dry curly, very curly, and coily hair types. Infused with Manuka Honey, Glycerin, and strengthening Ceramide, it replenishes up to +81% moisture to soften coarse coils and prevent breakage while detangling.",
+    "keyIngredients": [
+      "Manuka Honey",
+      "Biomimetic Ceramide",
+      "Plant Glycerin"
+    ],
+    "howToUse": "Distribute through wet sections from tips upward, detangle gently with fingers or a wide-tooth comb, leave 5–30 minutes, and rinse clean.",
+    "variants": [
+      {
+        "label": "200 ml Jar",
+        "price": 3753,
+        "mrp": 3950
+      }
+    ]
+  },
+  {
+    "id": "bf-1861",
+    "slug": "kerastase-premiere-anti-breakage-repairing-mask",
+    "category": "hair",
+    "subCategory": "Masks & Treatments",
+    "brand": "Kérastase",
+    "name": "Première Anti-Breakage & Repairing Mask",
+    "subtitle": "200 ml · Peptide & Glycine Bond-Rebuilding Mask for Damaged Hair",
+    "price": 4370,
+    "mrp": 4600,
+    "tag": "Bestseller",
+    "rating": 4.5,
+    "reviewCount": 57,
+    "inStock": true,
+    "visualForm": "mask",
+    "surfaceTone": "#FBF7EE",
+    "accentTone": "#9A742B",
+    "imageUrl": "https://www.kerastase.in/dw/image/v2/BJSQ_PRD/on/demandware.static/-/Sites-kerastase-master-catalog/en_IN/dw972cd36e/Kerastase_range/Shampoo/KER_00280/KER_00280_Premiere_Mask_texture_new.jpg",
+    "galleryImages": [
+      "https://www.kerastase.in/dw/image/v2/BJSQ_PRD/on/demandware.static/-/Sites-kerastase-master-catalog/en_IN/dw972cd36e/Kerastase_range/Shampoo/KER_00280/KER_00280_Premiere_Mask_texture_new.jpg"
+    ],
+    "description": "Intensive dual-action bond-repairing mask crafted to restore rigidity and strength to bleached, heat-damaged, or calcium-stressed hair. Powered by Glycine and Peptide chains, it refills inner cortex density, curbs breakage, and brings back mirror gloss.",
+    "keyIngredients": [
+      "Glycine Amino Acid",
+      "Restoring Peptides",
+      "Lipid Barrier Conditioners"
+    ],
+    "howToUse": "After cleansing with Première Shampoo, apply smoothly along towel-dried lengths and ends, wait 5 minutes, and rinse thoroughly.",
+    "variants": [
+      {
+        "label": "200 ml Jar",
+        "price": 4370,
+        "mrp": 4600
+      }
+    ]
+  },
+  {
+    "id": "bf-1862",
+    "slug": "kerastase-nutritive-riche-nourishing-mask",
+    "category": "hair",
+    "subCategory": "Masks & Treatments",
+    "brand": "Kérastase",
+    "name": "Nutritive Riche Nourishing Mask",
+    "subtitle": "200 ml · Plant Proteins & Niacinamide Rich Mask (Thick Dry Hair)",
+    "price": 3753,
+    "mrp": 3950,
+    "rating": 5,
+    "reviewCount": 8,
+    "inStock": true,
+    "visualForm": "mask",
+    "surfaceTone": "#FDF5EF",
+    "accentTone": "#C2592B",
+    "imageUrl": "https://www.kerastase.in/dw/image/v2/BJSQ_PRD/on/demandware.static/-/Sites-kerastase-master-catalog/en_IN/dw03b46fce/Kerastase_range/Conditioners_Masks/KER_00253/KER_NUTRITIVE_2023_MASQUINTENSE-RICHE_200ml-new.jpg",
+    "galleryImages": [
+      "https://www.kerastase.in/dw/image/v2/BJSQ_PRD/on/demandware.static/-/Sites-kerastase-master-catalog/en_IN/dw03b46fce/Kerastase_range/Conditioners_Masks/KER_00253/KER_NUTRITIVE_2023_MASQUINTENSE-RICHE_200ml-new.jpg"
+    ],
+    "description": "Ultra-concentrated Masquintense Riche butter mask formulated specifically for thick, very dry hair starved of essential nutrition. Powered by Plant-Based Proteins and Niacinamide, it seals dry cuticles with rich lipid comfort while preserving airy bounce.",
+    "keyIngredients": [
+      "Plant-Based Proteins",
+      "Niacinamide (Vitamin B3)",
+      "Anti-Dryness Polymers"
+    ],
+    "howToUse": "Smooth a coin-to-walnut-sized scoop evenly down wet mid-lengths and ends, wait 3–5 minutes, emulsify, and rinse well.",
+    "variants": [
+      {
+        "label": "200 ml Jar",
+        "price": 3753,
+        "mrp": 3950
+      }
+    ]
+  },
+  {
+    "id": "bf-1863",
+    "slug": "kerastase-chronologiste-intense-regenerant-hair-mask",
+    "category": "hair",
+    "subCategory": "Masks & Treatments",
+    "brand": "Kérastase",
+    "name": "Chronologiste Intense Régénérant Hair Mask",
+    "subtitle": "200 ml · Abyssine, Hyaluronic Acid & Vitamin E Youth Mask",
+    "price": 4370,
+    "mrp": 4600,
+    "tag": "Luxury",
+    "rating": 4.8,
+    "reviewCount": 266,
+    "inStock": true,
+    "visualForm": "mask",
+    "surfaceTone": "#F4F3F2",
+    "accentTone": "#1E1B18",
+    "imageUrl": "https://www.kerastase.in/dw/image/v2/BJSQ_PRD/on/demandware.static/-/Sites-kerastase-master-catalog/en_IN/dw7f150943/2022/KER_00012/new_images/KER_00012_Chronologiste_Mask_texture_new.jpg",
+    "galleryImages": [
+      "https://www.kerastase.in/dw/image/v2/BJSQ_PRD/on/demandware.static/-/Sites-kerastase-master-catalog/en_IN/dw7f150943/2022/KER_00012/new_images/KER_00012_Chronologiste_Mask_texture_new.jpg",
+      "https://www.kerastase.in/dw/image/v2/BJSQ_PRD/on/demandware.static/-/Sites-kerastase-master-catalog/en_IN/dwae5c7d91/2022/KER_00012/Chronologiste-Masque1_new.jpg"
+    ],
+    "description": "Haute luxury youth-revitalising hair mask engineered to replenish radiance, softness, and elasticity along lengths and ends. Infused with Abyssine, Hyaluronic Acid, and antioxidant Vitamin E, it deeply hydrates while enveloping hair in Chronologiste’s signature fine fragrance.",
+    "keyIngredients": [
+      "Abyssine Molecule",
+      "Hyaluronic Acid",
+      "Vitamin E"
+    ],
+    "howToUse": "Apply from roots to ends after Chronologiste Bain Régénérant, massage gently into lengths, leave on for 5 minutes, and rinse cleanly.",
+    "variants": [
+      {
+        "label": "200 ml Jar",
+        "price": 4370,
+        "mrp": 4600
+      }
+    ]
+  },
+  {
+    "id": "bf-1864",
+    "slug": "kerastase-blond-absolu-cicaflash-conditioner",
+    "category": "hair",
+    "subCategory": "Masks & Treatments",
+    "brand": "Kérastase",
+    "name": "Blond Absolu Cicaflash Conditioner",
+    "subtitle": "250 ml · Hyaluronic Acid & Edelweiss Purple Hybrid Treatment",
+    "price": 3325,
+    "mrp": 3500,
+    "tag": "Bestseller",
+    "rating": 4.8,
+    "reviewCount": 531,
+    "inStock": true,
+    "visualForm": "mask",
+    "surfaceTone": "#F6F2FA",
+    "accentTone": "#6D4AA6",
+    "imageUrl": "https://www.kerastase.in/dw/image/v2/BJSQ_PRD/on/demandware.static/-/Sites-kerastase-master-catalog/en_IN/dw52bc361f/2022/KER_00005/KER_Blond-Absolu-Cicaflash_Iconic.jpg",
+    "galleryImages": [
+      "https://www.kerastase.in/dw/image/v2/BJSQ_PRD/on/demandware.static/-/Sites-kerastase-master-catalog/en_IN/dw52bc361f/2022/KER_00005/KER_Blond-Absolu-Cicaflash_Iconic.jpg"
+    ],
+    "description": "Cult hybrid treatment delivering the deep repair performance of a mask with the featherlight finish of a daily conditioner for bleached or highlighted blondes. Enriched with Hyaluronic Acid and Edelweiss Flower, it heals fragile fibres immediately without weighing hair down.",
+    "keyIngredients": [
+      "Hyaluronic Acid",
+      "Edelweiss Flower Extract",
+      "Opalescent Lavender Care Complex"
+    ],
+    "howToUse": "Apply a hazelnut-sized amount to washed, towel-dried lengths and ends, leave for 2–3 minutes, emulsify, and rinse thoroughly.",
+    "variants": [
+      {
+        "label": "250 ml Bottle",
+        "price": 3325,
+        "mrp": 3500
+      }
+    ]
+  },
+  {
+    "id": "bf-1865",
+    "slug": "kerastase-nutritive-nourishing-mask",
+    "category": "hair",
+    "subCategory": "Masks & Treatments",
+    "brand": "Kérastase",
+    "name": "Nutritive Nourishing Mask",
+    "subtitle": "200 ml · Plant Proteins & Niacinamide Mask (Fine-to-Medium Hair)",
+    "price": 3753,
+    "mrp": 3950,
+    "rating": 3,
+    "reviewCount": 8,
+    "inStock": true,
+    "visualForm": "mask",
+    "surfaceTone": "#FDF5EF",
+    "accentTone": "#C2592B",
+    "imageUrl": "https://www.kerastase.in/dw/image/v2/BJSQ_PRD/on/demandware.static/-/Sites-kerastase-master-catalog/en_IN/dw2e4bc5ae/Kerastase_range/Conditioners_Masks/KER_00252/KER_00252_Nutritive_Mask_texture_new.jpg",
+    "galleryImages": [
+      "https://www.kerastase.in/dw/image/v2/BJSQ_PRD/on/demandware.static/-/Sites-kerastase-master-catalog/en_IN/dw2e4bc5ae/Kerastase_range/Conditioners_Masks/KER_00252/KER_00252_Nutritive_Mask_texture_new.jpg"
+    ],
+    "description": "Targeted Masquintense ultra-nourishing cream mask designed for fine-to-medium dry hair. Infused with Plant-Based Proteins and Niacinamide, it deeply restores moisture and detangles easily while maintaining feathery body and shine.",
+    "keyIngredients": [
+      "Plant-Based Proteins",
+      "Niacinamide (Vitamin B3)",
+      "Essential Fatty Lipids"
+    ],
+    "howToUse": "Work onto damp lengths after shampooing, let absorb for 3–5 minutes, add water to emulsify, and rinse clean.",
+    "variants": [
+      {
+        "label": "200 ml Jar",
+        "price": 3753,
+        "mrp": 3950
+      }
+    ]
+  },
+  {
+    "id": "bf-1866",
+    "slug": "kerastase-specifique-hydra-apaisant-mask",
+    "category": "hair",
+    "subCategory": "Masks & Treatments",
+    "brand": "Kérastase",
+    "name": "Specifique Hydra Apaisant Mask",
+    "subtitle": "200 ml · Rhamnose & Complexe AOX Silicone-Free Scalp Mask",
+    "price": 3753,
+    "mrp": 3950,
+    "rating": 4,
+    "reviewCount": 15,
+    "inStock": true,
+    "visualForm": "mask",
+    "surfaceTone": "#F1F7F8",
+    "accentTone": "#1F6E7A",
+    "imageUrl": "https://www.kerastase.in/dw/image/v2/BJSQ_PRD/on/demandware.static/-/Sites-kerastase-master-catalog/en_IN/dw5931fa83/2022/masque_hydra_apaisant_hair_mask/KER_00084_Specifique_Mask_texture_new.jpg",
+    "galleryImages": [
+      "https://www.kerastase.in/dw/image/v2/BJSQ_PRD/on/demandware.static/-/Sites-kerastase-master-catalog/en_IN/dw5931fa83/2022/masque_hydra_apaisant_hair_mask/KER_00084_Specifique_Mask_texture_new.jpg"
+    ],
+    "description": "Cooling silicone-free scalp and hair renewing mask safe for oily, dry, or irritated scalps. Combining soothing L-Carnosine, fibroblast-stimulating Rhamnose, and antioxidant Vitamin E, it calms scalp discomfort while improving hair quality.",
+    "keyIngredients": [
+      "Rhamnose",
+      "L-Carnosine & Complexe AOX",
+      "Vitamin E"
+    ],
+    "howToUse": "Apply directly onto damp scalp and smooth through lengths; massage gently for 3 minutes and rinse thoroughly.",
+    "variants": [
+      {
+        "label": "200 ml Jar",
+        "price": 3753,
+        "mrp": 3950
+      }
+    ]
+  },
+  {
+    "id": "bf-1867",
+    "slug": "kerastase-gloss-absolu-creme-anti-frizz-mask-for-bouncy-glossy-hair",
+    "category": "hair",
+    "subCategory": "Masks & Treatments",
+    "brand": "Kérastase",
+    "name": "Gloss Absolu Crème Anti-Frizz Mask For Bouncy, Glossy Hair",
+    "subtitle": "200 ml · Hyaluronic, Glycolic & Wild Rose Rich Gloss Mask",
+    "price": 3753,
+    "mrp": 3950,
+    "tag": "New",
+    "rating": 4.6,
+    "reviewCount": 113,
+    "inStock": true,
+    "visualForm": "mask",
+    "surfaceTone": "#FDF4F6",
+    "accentTone": "#C04A6E",
+    "imageUrl": "https://www.kerastase.in/dw/image/v2/BJSQ_PRD/on/demandware.static/-/Sites-kerastase-master-catalog/en_IN/dw95b042c5/2026/KER_00367/KER_00367_Gloss_absolu_cream_200ml_mask_1.jpg",
+    "galleryImages": [
+      "https://www.kerastase.in/dw/image/v2/BJSQ_PRD/on/demandware.static/-/Sites-kerastase-master-catalog/en_IN/dw95b042c5/2026/KER_00367/KER_00367_Gloss_absolu_cream_200ml_mask_1.jpg"
+    ],
+    "description": "Whipped hydra-smoothing hair mask engineered specifically for medium-to-thick, frizzy hair craving bouncy gloss without stiffness. Infused with Hyaluronic Acid, Glycolic Acid, and Wild Rose in Oil, it floods coarse strands with sleek luminosity.",
+    "keyIngredients": [
+      "Hyaluronic Acid",
+      "Glycolic Acid",
+      "Wild Rose in Oil"
+    ],
+    "howToUse": "Distribute through damp washed lengths and ends, allow 3–5 minutes for glazing hydration, and rinse thoroughly.",
+    "variants": [
+      {
+        "label": "200 ml Jar",
+        "price": 3753,
+        "mrp": 3950
+      }
+    ]
+  },
+  {
+    "id": "bf-1868",
+    "slug": "kerastase-densifique-masque-densite-mask",
+    "category": "hair",
+    "subCategory": "Masks & Treatments",
+    "brand": "Kérastase",
+    "name": "Densifique Masque Densité Mask",
+    "subtitle": "200 ml · Hyaluronic Acid & Gluco-Peptide Thickening Hair Mask",
+    "price": 3753,
+    "mrp": 3950,
+    "tag": "Salon Pro",
+    "rating": 4.7,
+    "reviewCount": 196,
+    "inStock": true,
+    "visualForm": "mask",
+    "surfaceTone": "#F8F8FA",
+    "accentTone": "#475569",
+    "imageUrl": "https://www.kerastase.in/dw/image/v2/BJSQ_PRD/on/demandware.static/-/Sites-kerastase-master-catalog/en_IN/dw4c790e37/2022/densifique/KER_00031/KER_00031_Densifique_Mask_texture_new.jpg",
+    "galleryImages": [
+      "https://www.kerastase.in/dw/image/v2/BJSQ_PRD/on/demandware.static/-/Sites-kerastase-master-catalog/en_IN/dw4c790e37/2022/densifique/KER_00031/KER_00031_Densifique_Mask_texture_new.jpg"
+    ],
+    "description": "Weightless bodifying gel-cream mask crafted for thinning hair in need of resilience and fullness. Infused with Hyaluronic Acid, Gluco-Peptide, and Ceramides, it smooths damaged cuticles while adding immediate plumping texture from root to tip.",
+    "keyIngredients": [
+      "Hyaluronic Acid",
+      "Gluco-Peptide",
+      "Ceramides"
+    ],
+    "howToUse": "Apply evenly through damp washed hair from 1–2 cm away from the scalp to ends, leave on 3–5 minutes, emulsify, and rinse.",
+    "variants": [
+      {
+        "label": "200 ml Jar",
+        "price": 3753,
+        "mrp": 3950
+      }
+    ]
+  }
+];
+
+export const PRODUCTS: Product[] = [...CORE_PRODUCTS, ...ALAN_TRUMAN_PRODUCTS, ...LOREAL_PRO_PRODUCTS, ...WELLA_PRO_PRODUCTS, ...MOM_BABY_IMPORT_PRODUCTS, ...TIGI_BED_HEAD_PRODUCTS, ...CERAVE_IMPORT_PRODUCTS, ...SALLY_HANSEN_PRODUCTS, ...BIOTOP_PRODUCTS, ...JIMMY_CHOO_IMPORT_PRODUCTS, ...SUGAR_COSMETICS_PRODUCTS, ...LATTAFA_PRODUCTS, ...FRENCH_AVENUE_PRODUCTS, ...KERASTASE_PRODUCTS];
 
 export const STORES: StoreLocation[] = [
   {

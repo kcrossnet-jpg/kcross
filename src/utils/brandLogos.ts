@@ -1020,6 +1020,15 @@ export const BRAND_LOGO_REGISTRY: Record<string, BrandLogoMeta> = {
     logoUrl: "/assets/brand-logos/french-avenue.svg",
     showcaseImageUrl: "https://cdn.shopify.com/s/files/1/0494/5353/1290/files/LiquidBrunEDP100ml.png?v=1771929109",
   },
+  kerastase: {
+    id: "kerastase",
+    primaryColor: "#141414",
+    accentColor: "#C59B38",
+    surfaceColor: "#FBF8F3",
+    monogram: "KP",
+    logoUrl: "/assets/brand-logos/kerastase.svg",
+    showcaseImageUrl: "https://www.kerastase.in/dw/image/v2/BJSQ_PRD/on/demandware.static/-/Sites-kerastase-master-catalog/en_IN/dw8a4ed698/2025/KER_00328/KER_00328_Gloss_Shampoo_texture_new.jpg",
+  },
 };
 
 export function getBrandLogoMeta(brandId: string): BrandLogoMeta {

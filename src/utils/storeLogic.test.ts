@@ -400,7 +400,7 @@ test('every brand on Brands page and every product brand has a registered logo s
   const { BRANDS, PRODUCTS } = await import('../data/catalog');
   const { BRAND_LOGO_REGISTRY, getBrandLogoMeta } = await import('./brandLogos');
 
-  assert.equal(BRANDS.length, 112);
+  assert.equal(BRANDS.length, 113);
   for (const brand of BRANDS) {
     assert.ok(
       BRAND_LOGO_REGISTRY[brand.id],
@@ -505,7 +505,7 @@ test('all 15 + 50 imported fragrance products from CSV exist in Fragrance depart
     'Gift Sets',
   ]);
   const fragranceProducts = filterProducts(PRODUCTS, { category: 'fragrance' });
-  assert.equal(PRODUCTS.length, 1766);
+  assert.equal(PRODUCTS.length, 1819);
   assert.equal(fragranceProducts.length, 734);
 
   for (const handle of [...batch1Handles, ...batch2Handles]) {
@@ -3512,4 +3512,101 @@ test('customer account order history summarizes totals, sorts latest to all past
   assert.ok(pdf.includes('INV-BF-200001'));
 });
 
+test('all 53 Kérastase Hair products (shampoos, oils & serums, styling, conditioners & masks; 65 variants) import cleanly with 5% off MRP and auto-select Hair department', async () => {
+  const { BRANDS, CATEGORIES, KERASTASE_PRODUCTS, PRODUCTS } = await import('../data/catalog');
+  const { BRAND_LOGO_REGISTRY } = await import('./brandLogos');
+  const { filterDirectoryBrands, filterProducts, resolveBrandAutoDepartment } = await import('./storeLogic');
 
+  assert.equal(KERASTASE_PRODUCTS.length, 53);
+  const kerastaseItems = PRODUCTS.filter((p) => p.brand === 'Kérastase');
+  assert.equal(kerastaseItems.length, 53);
+
+  // Check global catalog uniqueness (IDs and slugs)
+  assert.equal(new Set(PRODUCTS.map((p) => p.id)).size, PRODUCTS.length);
+  assert.equal(new Set(PRODUCTS.map((p) => p.slug)).size, PRODUCTS.length);
+
+  const hairCat = CATEGORIES.find((c) => c.id === 'hair');
+  assert.ok(hairCat);
+  const allowedSubs = new Set(hairCat.subCategories);
+
+  const totalVariants = kerastaseItems.reduce((sum, item) => sum + item.variants.length, 0);
+  assert.equal(totalVariants, 65);
+
+  for (const item of kerastaseItems) {
+    assert.equal(item.category, 'hair');
+    assert.ok(allowedSubs.has(item.subCategory), `Unexpected Hair subCategory ${item.subCategory} on ${item.slug}`);
+    assert.ok(
+      item.imageUrl?.startsWith('https://www.kerastase.in/dw/image/'),
+      `Missing Kérastase HTTPS CDN image on ${item.slug}`
+    );
+    assert.ok(item.galleryImages && item.galleryImages.length >= 1);
+    assert.ok(item.mrp !== null && item.mrp > item.price, `Expected 5% off MRP on ${item.slug}`);
+    assert.equal(item.price, Math.round(item.mrp * 0.95), `Exact 5% discount mismatch on ${item.slug}`);
+
+    for (const v of item.variants) {
+      assert.ok(v.mrp !== null && v.mrp > v.price, `Expected 5% off variant MRP on ${item.slug} ${v.label}`);
+      assert.equal(v.price, Math.round(v.mrp * 0.95), `Exact 5% variant discount mismatch on ${item.slug} ${v.label}`);
+    }
+
+    assert.ok(item.keyIngredients.length >= 3);
+    assert.ok(
+      !/<[^>]+>|&nbsp;|&amp;|&gt;|&lt;|Country Of Origin|Manufacturer Name/i.test(
+        `${item.name} ${item.subtitle} ${item.description} ${item.howToUse}`
+      ),
+      `Unclean markup or boilerplate detected on ${item.slug}`
+    );
+  }
+
+  // Verify flagship refillable shampoo + oil-in-serum multi-variants & 5% off MRP
+  const premiere = kerastaseItems.find((p) => p.slug === 'kerastase-premiere-decalcifying-repairing-shampoo');
+  assert.ok(premiere);
+  assert.equal(premiere.mrp, 3400);
+  assert.equal(premiere.price, 3230);
+  assert.equal(premiere.variants.length, 3);
+  assert.deepEqual(
+    premiere.variants.map((v) => [v.label, v.mrp, v.price]),
+    [
+      ['250 ml Bottle', 3400, 3230],
+      ['500 ml Refillable Bottle', 5700, 5415],
+      ['500 ml Refill Pouch', 5200, 4940],
+    ]
+  );
+
+  const elixir = kerastaseItems.find((p) => p.slug === 'kerastase-elixir-ultime-hair-oil-in-serum');
+  assert.ok(elixir);
+  assert.equal(elixir.category, 'hair');
+  assert.equal(elixir.subCategory, 'Masks & Treatments');
+  assert.equal(elixir.mrp, 5900);
+  assert.equal(elixir.price, 5605);
+  assert.deepEqual(
+    elixir.variants.map((v) => [v.label, v.mrp, v.price]),
+    [
+      ['75 ml Refillable Bottle', 5900, 5605],
+      ['75 ml Refill Bottle', 4500, 4275],
+      ['30 ml Bottle', 2700, 2565],
+    ]
+  );
+
+  // Verify subcategory distribution across Hair (22 Shampoos, 24 Oils/Serums/Masks/Conditioners, 7 Styling)
+  assert.equal(
+    filterProducts(PRODUCTS, { category: 'hair', subCategory: 'Shampoo & Bond Care', brand: 'Kérastase' }).length,
+    22
+  );
+  assert.equal(
+    filterProducts(PRODUCTS, { category: 'hair', subCategory: 'Masks & Treatments', brand: 'Kérastase' }).length,
+    24
+  );
+  assert.equal(
+    filterProducts(PRODUCTS, { category: 'hair', subCategory: 'Styling', brand: 'Kérastase' }).length,
+    7
+  );
+
+  // Auto-select Hair department & accent-insensitive search
+  assert.equal(resolveBrandAutoDepartment(PRODUCTS, 'Kérastase'), 'hair');
+  assert.equal(filterProducts(PRODUCTS, { category: 'all', query: 'kerastase' }).length, 53);
+
+  const dirMatches = filterDirectoryBrands(BRANDS, PRODUCTS, { department: 'hair', query: 'kerastase' });
+  assert.equal(dirMatches.length, 1);
+  assert.equal(dirMatches[0].name, 'Kérastase');
+  assert.equal(BRAND_LOGO_REGISTRY['kerastase']?.logoUrl, '/assets/brand-logos/kerastase.svg');
+});
