@@ -800,6 +800,39 @@ export function sanitizeMerchantUpiName(
   return trimmed;
 }
 
+export const CARD_PAYMENT_TEMPORARILY_UNAVAILABLE = true;
+export const MOBILE_SIGNIN_TEMPORARILY_UNAVAILABLE = true;
+
+export function isAuthMethodAvailable(method: 'mobile' | 'email'): boolean {
+  if (method === 'mobile' && MOBILE_SIGNIN_TEMPORARILY_UNAVAILABLE) {
+    return false;
+  }
+  return true;
+}
+
+export function resolveAvailableAuthMethod(
+  preferred?: 'mobile' | 'email' | null
+): 'email' | 'mobile' {
+  if (preferred === 'mobile' && !MOBILE_SIGNIN_TEMPORARILY_UNAVAILABLE) {
+    return 'mobile';
+  }
+  return 'email';
+}
+
+export function isPaymentMethodAvailable(method: 'UPI' | 'Card' | 'COD'): boolean {
+  if (method === 'Card' && CARD_PAYMENT_TEMPORARILY_UNAVAILABLE) {
+    return false;
+  }
+  return true;
+}
+
+export function resolveAvailablePaymentMethod(
+  preferred?: 'UPI' | 'Card' | 'COD' | null
+): 'UPI' | 'COD' {
+  if (preferred === 'COD') return 'COD';
+  return 'UPI';
+}
+
 export function validatePaymentDetails(
   input: PaymentVerificationInput,
   now: Date = new Date()

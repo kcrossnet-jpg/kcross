@@ -42,6 +42,8 @@ import {
   getOrderStageLabel,
   getOrderTimeline,
   getOrderTotalItemQuantity,
+  isAuthMethodAvailable,
+  resolveAvailableAuthMethod,
   resolveOrderItemsWithCatalog,
   summarizeCustomerOrders,
   validateCustomerProfileForm,
@@ -128,7 +130,10 @@ export const CustomerAuthView: React.FC<CustomerAuthViewProps> = ({
   requireLoginForOrder = false,
   requireLoginForBooking = false,
 }) => {
-  const [authMethod, setAuthMethod] = useState<'mobile' | 'email'>('mobile');
+  const mobileSignInAvailable = isAuthMethodAvailable('mobile');
+  const [authMethod, setAuthMethod] = useState<'mobile' | 'email'>(() =>
+    resolveAvailableAuthMethod('mobile')
+  );
   const [emailMode, setEmailMode] = useState<'signin' | 'register'>('signin');
 
   // Mobile Phone OTP UI state
@@ -239,6 +244,7 @@ export const CustomerAuthView: React.FC<CustomerAuthViewProps> = ({
   }, [profile, authUser]);
 
   const switchAuthMethod = (next: 'mobile' | 'email') => {
+    if (!isAuthMethodAvailable(next)) return;
     setAuthMethod(next);
     setPhoneFieldError(null);
     setOtpFieldError(null);
@@ -255,6 +261,7 @@ export const CustomerAuthView: React.FC<CustomerAuthViewProps> = ({
   };
 
   const handleSendOtpClick = async () => {
+    if (!isAuthMethodAvailable('mobile')) return;
     if (isSigningIn || (pendingPhoneLabel && resendCooldown > 0)) return;
     onClearAuthError();
     const phoneErr = validatePhoneNumberInput(mobileInput, countryDialCode);
@@ -270,6 +277,7 @@ export const CustomerAuthView: React.FC<CustomerAuthViewProps> = ({
 
   const handleMobileOtpSubmit = async (e: React.FormEvent) => {
     e.preventDefault();
+    if (!isAuthMethodAvailable('mobile')) return;
     onClearAuthError();
 
     if (!pendingPhoneLabel) {
@@ -390,7 +398,10 @@ export const CustomerAuthView: React.FC<CustomerAuthViewProps> = ({
             Login or Register
           </h1>
           <p className="mt-1.5 text-sm text-[#755A60] max-w-[62ch]">
-            Sign in with your mobile phone number, use your Email ID, or continue with Google.
+            Sign in with your Email ID or continue with Google.{' '}
+            {!mobileSignInAvailable && (
+              <span className="text-[#593E43]">(Mobile Phone sign-in temporarily unavailable)</span>
+            )}
           </p>
         </div>
 
@@ -439,35 +450,75 @@ export const CustomerAuthView: React.FC<CustomerAuthViewProps> = ({
                 <button
                   type="button"
                   role="tab"
-                  aria-selected={authMethod === 'mobile'}
+                  disabled={!mobileSignInAvailable}
+                  aria-disabled={!mobileSignInAvailable}
+                  aria-selected={mobileSignInAvailable && authMethod === 'mobile'}
                   onClick={() => switchAuthMethod('mobile')}
-                  className={`inline-flex items-center justify-center gap-2 rounded-lg px-3 py-2.5 text-xs font-semibold transition-colors ${
-                    authMethod === 'mobile'
+                  className={`flex flex-col items-center justify-center rounded-lg px-3 py-2 text-xs font-semibold transition-colors ${
+                    !mobileSignInAvailable
+                      ? 'bg-[#FAF3F4]/70 text-[#8E7379] cursor-not-allowed opacity-80'
+                      : authMethod === 'mobile'
                       ? 'bg-[#B91C1C] text-white shadow-xs'
                       : 'text-[#593E43] hover:text-[#241115]'
                   }`}
                 >
-                  <Phone className="h-3.5 w-3.5 shrink-0" aria-hidden="true" />
-                  <span>Mobile Phone</span>
+                  <span className="inline-flex items-center gap-1.5">
+                    <Phone className="h-3.5 w-3.5 shrink-0" aria-hidden="true" />
+                    <span>Mobile Phone</span>
+                  </span>
+                  {!mobileSignInAvailable && (
+                    <span className="mt-0.5 text-[10px] font-medium text-[#8E7379]">
+                      Temporarily unavailable
+                    </span>
+                  )}
                 </button>
                 <button
                   type="button"
                   role="tab"
                   aria-selected={authMethod === 'email'}
                   onClick={() => switchAuthMethod('email')}
-                  className={`inline-flex items-center justify-center gap-2 rounded-lg px-3 py-2.5 text-xs font-semibold transition-colors ${
+                  className={`flex flex-col items-center justify-center rounded-lg px-3 py-2 text-xs font-semibold transition-colors ${
                     authMethod === 'email'
                       ? 'bg-[#B91C1C] text-white shadow-xs'
                       : 'text-[#593E43] hover:text-[#241115]'
                   }`}
                 >
-                  <Mail className="h-3.5 w-3.5 shrink-0" aria-hidden="true" />
-                  <span>Email ID</span>
+                  <span className="inline-flex items-center gap-1.5">
+                    <Mail className="h-3.5 w-3.5 shrink-0" aria-hidden="true" />
+                    <span>Email ID</span>
+                  </span>
+                  <span
+                    className={`mt-0.5 text-[10px] font-medium ${
+                      authMethod === 'email' ? 'text-white/85' : 'text-[#755A60]'
+                    }`}
+                  >
+                    Password sign in
+                  </span>
                 </button>
               </div>
 
+              {/* Mobile Phone OTP Sign In (Temporarily Unavailable Notice) */}
+              {authMethod === 'mobile' && !mobileSignInAvailable && (
+                <div className="mt-5 rounded-xl border border-[#F2C6C6] bg-[#FDF2F4] p-4 space-y-2.5 text-xs text-[#7F1D1D]">
+                  <p className="font-semibold text-sm text-[#241115]">
+                    Mobile Phone sign-in is temporarily unavailable
+                  </p>
+                  <p>
+                    SMS OTP sign-in is undergoing maintenance right now. Please sign in with your
+                    Email ID or Google account.
+                  </p>
+                  <button
+                    type="button"
+                    onClick={() => switchAuthMethod('email')}
+                    className="rounded-lg bg-[#B91C1C] px-3.5 py-2 text-xs font-semibold text-white hover:bg-[#991B1B]"
+                  >
+                    Sign In with Email ID
+                  </button>
+                </div>
+              )}
+
               {/* Mobile Phone OTP Sign In */}
-              {authMethod === 'mobile' && (
+              {authMethod === 'mobile' && mobileSignInAvailable && (
                 <div className="mt-5 space-y-4">
                   <form onSubmit={handleMobileOtpSubmit} noValidate className="space-y-4">
                     {/* 1st Bar: Compact Country / Region + Mobile Phone Number */}
@@ -523,7 +574,7 @@ export const CustomerAuthView: React.FC<CustomerAuthViewProps> = ({
                             if (phoneFieldError) setPhoneFieldError(null);
                           }}
                           placeholder={
-                            countryDialCode === '+91' ? '98765 43210' : 'Mobile number'
+                            countryDialCode === '+91' ? '10-digit mobile number' : 'Mobile number'
                           }
                           className="flex-1 min-w-0 rounded-lg border border-[#EFE3E3] bg-[#FDFBF9] px-3 py-2.5 text-sm font-mono-num text-[#241115] focus:border-[#B91C1C] focus:outline-none read-only:opacity-75"
                         />
@@ -894,7 +945,7 @@ export const CustomerAuthView: React.FC<CustomerAuthViewProps> = ({
             </div>
 
             <p className="mt-6 pt-4 border-t border-white/15 text-xs text-[#EAD7DB]">
-              Sign in with Mobile Phone, Email ID, or Google · Protected by private owner-only account storage.
+              Sign in with Email ID or Google · Mobile Phone sign-in temporarily unavailable · Protected by private owner-only account storage.
             </p>
           </div>
         </div>
@@ -1091,7 +1142,7 @@ export const CustomerAuthView: React.FC<CustomerAuthViewProps> = ({
                   type="tel"
                   value={profilePhone}
                   onChange={(e) => setProfilePhone(e.target.value)}
-                  placeholder="Enter mobile number with country code"
+                  placeholder="10-digit mobile number"
                   className="w-full rounded-lg border border-[#EFE3E3] bg-[#FDFBF9] px-3 py-2.5 text-sm font-mono-num text-[#241115] focus:border-[#B91C1C] focus:outline-none"
                 />
                 {formErrors.phoneNumber && (

@@ -31,14 +31,13 @@ import {
   calculateCartTotals,
   canPlaceOrder,
   DEFAULT_MERCHANT_UPI_VPA,
-  detectCardNetwork,
-  formatCardExpiryDisplay,
-  formatCardNumberDisplay,
   formatINR,
   formatMaskedPaymentLabel,
   generateOrderNumber,
   generatePaymentReference,
+  isPaymentMethodAvailable,
   ORDER_TIMELINE_STEPS,
+  resolveAvailablePaymentMethod,
   sanitizeMerchantUpiName,
   validatePaymentDetails,
 } from '../utils/storeLogic';
@@ -80,7 +79,9 @@ export const PaymentGatewayView: React.FC<PaymentGatewayViewProps> = ({
   onTrackOrder,
   onContinueShopping,
 }) => {
-  const [method, setMethod] = useState<'UPI' | 'Card' | 'COD'>(draft?.preferredMethod ?? 'UPI');
+  const [method, setMethod] = useState<'UPI' | 'Card' | 'COD'>(() =>
+    resolveAvailablePaymentMethod(draft?.preferredMethod)
+  );
   const [upiMode, setUpiMode] = useState<'vpa' | 'qr'>('qr');
   const [upiId, setUpiId] = useState('');
   const [qrConfirmed, setQrConfirmed] = useState(false);
@@ -125,7 +126,7 @@ export const PaymentGatewayView: React.FC<PaymentGatewayViewProps> = ({
   useEffect(() => {
     const prevDraft = prevDraftRef.current;
     if (draft?.preferredMethod && draft.preferredMethod !== prevDraft?.preferredMethod) {
-      setMethod(draft.preferredMethod);
+      setMethod(resolveAvailablePaymentMethod(draft.preferredMethod));
     }
     if (draft?.customerName) {
       setCardHolder((prev) =>
@@ -259,7 +260,7 @@ export const PaymentGatewayView: React.FC<PaymentGatewayViewProps> = ({
             Sign in required before payment
           </h1>
           <p className="text-sm text-[#755A60]">
-            Please sign in with Mobile Phone, Email ID, or Google before accessing payment options and placing an order.
+            Please sign in with Email ID or Google before accessing payment options and placing an order.
           </p>
           <button
             type="button"
@@ -447,6 +448,14 @@ export const PaymentGatewayView: React.FC<PaymentGatewayViewProps> = ({
       return;
     }
 
+    if (!isPaymentMethodAvailable(method)) {
+      setMethod('UPI');
+      setGatewayError(
+        'Credit / Debit Card payments are temporarily unavailable. Please pay using UPI / QR Pay or Cash on Delivery.'
+      );
+      return;
+    }
+
     const trimmedUpiId = upiId.trim();
     const paymentInput = {
       method,
@@ -578,8 +587,6 @@ export const PaymentGatewayView: React.FC<PaymentGatewayViewProps> = ({
     }
   };
 
-  const cardNetwork = detectCardNetwork(cardNumber);
-
   return (
     <section className="py-8 sm:py-10 space-y-6">
       {/* Header & Stepper */}
@@ -601,8 +608,9 @@ export const PaymentGatewayView: React.FC<PaymentGatewayViewProps> = ({
             Complete Payment
           </h1>
           <p className="mt-1 text-xs sm:text-sm text-[#755A60]">
-            Choose UPI, Credit/Debit Card, or Cash on Delivery to place order{' '}
-            <strong className="text-[#241115] tabular-nums">{formatINR(totals.total)}</strong>.
+            Choose UPI / QR Pay or Cash on Delivery to place order{' '}
+            <strong className="text-[#241115] tabular-nums">{formatINR(totals.total)}</strong>{' '}
+            <span className="text-[#8E7379]">(Credit / Debit Card temporarily unavailable)</span>.
           </p>
         </div>
 
@@ -632,36 +640,60 @@ export const PaymentGatewayView: React.FC<PaymentGatewayViewProps> = ({
               {(
                 [
                   { id: 'UPI', label: 'UPI / QR Pay', sub: 'GPay, PhonePe, Paytm', Icon: Smartphone },
-                  { id: 'Card', label: 'Credit / Debit Card', sub: 'Visa, Mastercard, RuPay', Icon: CreditCard },
+                  { id: 'Card', label: 'Credit / Debit Card', sub: 'Temporarily unavailable', Icon: CreditCard },
                   { id: 'COD', label: 'Cash on Delivery', sub: 'Zero extra fee', Icon: Banknote },
                 ] as const
               ).map(({ id, label, sub, Icon }) => {
-                const active = method === id;
+                const available = isPaymentMethodAvailable(id);
+                const active = available && method === id;
                 return (
                   <button
                     key={id}
                     type="button"
                     role="tab"
+                    disabled={!available}
+                    aria-disabled={!available}
                     aria-selected={active}
                     onClick={() => {
+                      if (!available) return;
                       setMethod(id);
                       setErrors({});
                       setGatewayError(null);
                     }}
                     className={`rounded-xl border p-3.5 text-left transition-colors ${
-                      active
+                      !available
+                        ? 'border-[#EFE3E3] bg-[#FAF3F4]/70 text-[#8E7379] cursor-not-allowed opacity-80'
+                        : active
                         ? 'border-[#B91C1C] bg-[#FDF2F4]'
                         : 'border-[#EFE3E3] bg-[#FDFBF9] hover:border-[#241115]'
                     }`}
                   >
                     <div className="flex items-center gap-2">
                       <Icon
-                        className={`h-4 w-4 ${active ? 'text-[#B91C1C]' : 'text-[#593E43]'}`}
+                        className={`h-4 w-4 ${
+                          !available
+                            ? 'text-[#8E7379]'
+                            : active
+                            ? 'text-[#B91C1C]'
+                            : 'text-[#593E43]'
+                        }`}
                         aria-hidden="true"
                       />
-                      <span className="text-xs font-semibold text-[#241115]">{label}</span>
+                      <span
+                        className={`text-xs font-semibold ${
+                          !available ? 'text-[#593E43]' : 'text-[#241115]'
+                        }`}
+                      >
+                        {label}
+                      </span>
                     </div>
-                    <p className="mt-1 text-[11px] text-[#755A60]">{sub}</p>
+                    <p
+                      className={`mt-1 text-[11px] ${
+                        !available ? 'font-medium text-[#991B1B]' : 'text-[#755A60]'
+                      }`}
+                    >
+                      {sub}
+                    </p>
                   </button>
                 );
               })}
@@ -918,108 +950,28 @@ export const PaymentGatewayView: React.FC<PaymentGatewayViewProps> = ({
             </div>
           )}
 
-          {/* Sub-Page 2: Card Payment */}
+          {/* Sub-Page 2: Card Payment (Temporarily Unavailable) */}
           {method === 'Card' && (
             <div className="space-y-4 border-t border-[#F7EAEC] pt-5">
-              <div className="flex items-center justify-between gap-2">
-                <h2 className="font-display text-xl font-medium text-[#241115]">
-                  Credit or Debit Card Details
-                </h2>
-                <span className="rounded-md border border-[#EFE3E3] bg-[#FDFBF9] px-2.5 py-1 text-[11px] font-semibold text-[#241115]">
-                  {cardNetwork}
-                </span>
-              </div>
-
-              <div>
-                <label htmlFor="pay-card-holder" className="block text-xs font-semibold text-[#241115] mb-1">
-                  Cardholder Full Name
-                </label>
-                <input
-                  id="pay-card-holder"
-                  type="text"
-                  autoComplete="cc-name"
-                  value={cardHolder}
-                  onChange={(e) => {
-                    setCardHolder(e.target.value);
-                    clearFieldError('cardHolder');
+              <div className="rounded-xl border border-[#F2C6C6] bg-[#FDF2F4] p-4 space-y-2.5 text-xs text-[#7F1D1D]">
+                <p className="font-semibold text-sm text-[#241115]">
+                  Credit / Debit Card is temporarily unavailable
+                </p>
+                <p>
+                  Card checkout is undergoing maintenance right now. Please complete your order using
+                  UPI / QR Pay or Cash on Delivery.
+                </p>
+                <button
+                  type="button"
+                  onClick={() => {
+                    setMethod('UPI');
+                    setErrors({});
+                    setGatewayError(null);
                   }}
-                  placeholder="Name on card"
-                  className="w-full rounded-lg border border-[#EFE3E3] bg-[#FDFBF9] px-3.5 py-2.5 text-sm text-[#241115] focus:border-[#B91C1C] focus:outline-none"
-                />
-                {errors.cardHolder && (
-                  <p className="mt-1 text-xs text-[#B91C1C]">{errors.cardHolder}</p>
-                )}
-              </div>
-
-              <div>
-                <label htmlFor="pay-card-number" className="block text-xs font-semibold text-[#241115] mb-1">
-                  Card Number
-                </label>
-                <input
-                  id="pay-card-number"
-                  type="text"
-                  inputMode="numeric"
-                  autoComplete="cc-number"
-                  value={cardNumber}
-                  onChange={(e) => {
-                    setCardNumber(formatCardNumberDisplay(e.target.value));
-                    clearFieldError('cardNumber');
-                  }}
-                  placeholder="4111 2222 3333 4444"
-                  maxLength={23}
-                  className="w-full rounded-lg border border-[#EFE3E3] bg-[#FDFBF9] px-3.5 py-2.5 text-sm font-mono-num text-[#241115] focus:border-[#B91C1C] focus:outline-none"
-                />
-                {errors.cardNumber && (
-                  <p className="mt-1 text-xs text-[#B91C1C]">{errors.cardNumber}</p>
-                )}
-              </div>
-
-              <div className="grid grid-cols-2 gap-3">
-                <div>
-                  <label htmlFor="pay-card-expiry" className="block text-xs font-semibold text-[#241115] mb-1">
-                    Expiry Date (MM/YY)
-                  </label>
-                  <input
-                    id="pay-card-expiry"
-                    type="text"
-                    inputMode="numeric"
-                    autoComplete="cc-exp"
-                    value={cardExpiry}
-                    onChange={(e) => {
-                      setCardExpiry(formatCardExpiryDisplay(e.target.value));
-                      clearFieldError('cardExpiry');
-                    }}
-                    placeholder="08/29"
-                    maxLength={5}
-                    className="w-full rounded-lg border border-[#EFE3E3] bg-[#FDFBF9] px-3.5 py-2.5 text-sm font-mono-num text-[#241115] focus:border-[#B91C1C] focus:outline-none"
-                  />
-                  {errors.cardExpiry && (
-                    <p className="mt-1 text-xs text-[#B91C1C]">{errors.cardExpiry}</p>
-                  )}
-                </div>
-
-                <div>
-                  <label htmlFor="pay-card-cvv" className="block text-xs font-semibold text-[#241115] mb-1">
-                    CVV
-                  </label>
-                  <input
-                    id="pay-card-cvv"
-                    type="password"
-                    inputMode="numeric"
-                    autoComplete="cc-csc"
-                    value={cardCvv}
-                    onChange={(e) => {
-                      setCardCvv(e.target.value.replace(/\D/g, '').slice(0, 4));
-                      clearFieldError('cardCvv');
-                    }}
-                    placeholder="•••"
-                    maxLength={4}
-                    className="w-full rounded-lg border border-[#EFE3E3] bg-[#FDFBF9] px-3.5 py-2.5 text-sm font-mono-num text-[#241115] focus:border-[#B91C1C] focus:outline-none"
-                  />
-                  {errors.cardCvv && (
-                    <p className="mt-1 text-xs text-[#B91C1C]">{errors.cardCvv}</p>
-                  )}
-                </div>
+                  className="rounded-lg bg-[#B91C1C] px-3.5 py-2 text-xs font-semibold text-white hover:bg-[#991B1B]"
+                >
+                  Pay via UPI / QR Pay
+                </button>
               </div>
             </div>
           )}
@@ -1091,7 +1043,7 @@ export const PaymentGatewayView: React.FC<PaymentGatewayViewProps> = ({
             <button
               id={method === 'UPI' || method === 'Card' ? 'rzp-button1' : undefined}
               type="submit"
-              disabled={isProcessing || !orderGate.allowed}
+              disabled={isProcessing || !orderGate.allowed || !isPaymentMethodAvailable(method)}
               className="w-full inline-flex items-center justify-center gap-2 rounded-lg bg-[#B91C1C] px-6 py-3.5 text-sm font-semibold text-white transition-colors hover:bg-[#991B1B] disabled:opacity-60"
             >
               <ShieldCheck className="h-4 w-4" aria-hidden="true" />

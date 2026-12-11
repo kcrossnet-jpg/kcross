@@ -3610,3 +3610,41 @@ test('all 53 Kérastase Hair products (shampoos, oils & serums, styling, conditi
   assert.equal(dirMatches[0].name, 'Kérastase');
   assert.equal(BRAND_LOGO_REGISTRY['kerastase']?.logoUrl, '/assets/brand-logos/kerastase.svg');
 });
+
+test('credit / debit card is marked temporarily unavailable and 10-digit mobile numbers validate cleanly', async () => {
+  const {
+    CARD_PAYMENT_TEMPORARILY_UNAVAILABLE,
+    isPaymentMethodAvailable,
+    resolveAvailablePaymentMethod,
+    validatePhoneNumberInput,
+    normalizePhoneNumberWithCountry,
+  } = await import('./storeLogic');
+
+  assert.equal(CARD_PAYMENT_TEMPORARILY_UNAVAILABLE, true);
+  assert.equal(isPaymentMethodAvailable('Card'), false);
+  assert.equal(isPaymentMethodAvailable('UPI'), true);
+  assert.equal(isPaymentMethodAvailable('COD'), true);
+  assert.equal(resolveAvailablePaymentMethod('Card'), 'UPI');
+  assert.equal(resolveAvailablePaymentMethod(undefined), 'UPI');
+  assert.equal(resolveAvailablePaymentMethod('UPI'), 'UPI');
+  assert.equal(resolveAvailablePaymentMethod('COD'), 'COD');
+
+  assert.equal(validatePhoneNumberInput('78765 43210', '+91'), null);
+  assert.equal(normalizePhoneNumberWithCountry('78765 43210', '+91'), '+917876543210');
+});
+
+test('mobile phone sign-in is marked temporarily unavailable and defaults auth method to email', async () => {
+  const {
+    MOBILE_SIGNIN_TEMPORARILY_UNAVAILABLE,
+    isAuthMethodAvailable,
+    resolveAvailableAuthMethod,
+  } = await import('./storeLogic');
+
+  assert.equal(MOBILE_SIGNIN_TEMPORARILY_UNAVAILABLE, true);
+  assert.equal(isAuthMethodAvailable('mobile'), false);
+  assert.equal(isAuthMethodAvailable('email'), true);
+  assert.equal(resolveAvailableAuthMethod('mobile'), 'email');
+  assert.equal(resolveAvailableAuthMethod(undefined), 'email');
+  assert.equal(resolveAvailableAuthMethod('email'), 'email');
+});
+

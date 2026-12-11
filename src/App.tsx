@@ -36,6 +36,7 @@ import {
   canPlaceOrder,
   getOrderStageLabel,
   getUserScopedStorageKey,
+  isAuthMethodAvailable,
   LEGACY_SHARED_USER_STORAGE_KEYS,
   mapFirebaseAuthError,
   normalizePhoneNumberWithCountry,
@@ -706,6 +707,10 @@ export default function App() {
     recaptchaContainer: HTMLElement | null,
     countryDialCode = '+91'
   ): Promise<boolean> => {
+    if (!isAuthMethodAvailable('mobile')) {
+      setAuthError('Mobile Phone sign-in is temporarily unavailable. Please use Email ID or Google.');
+      return false;
+    }
     if (!auth) {
       showFirebaseEnvError();
       return false;
@@ -754,6 +759,10 @@ export default function App() {
     otpCode: string,
     optionalName?: string
   ): Promise<boolean> => {
+    if (!isAuthMethodAvailable('mobile')) {
+      setAuthError('Mobile Phone sign-in is temporarily unavailable. Please use Email ID or Google.');
+      return false;
+    }
     const confirmation = phoneConfirmationRef.current;
     if (!confirmation) {
       setAuthError('Verification session expired. Request a new SMS code.');

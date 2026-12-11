@@ -6,6 +6,8 @@ import {
   calculateCartTotals,
   canPlaceOrder,
   formatINR,
+  isPaymentMethodAvailable,
+  resolveAvailablePaymentMethod,
   validateCheckoutForm,
 } from '../utils/storeLogic';
 import { ProductArt } from './ProductArt';
@@ -56,7 +58,7 @@ export const BagDrawer: React.FC<BagDrawerProps> = ({
   const [address, setAddress] = useState('');
   const [city, setCity] = useState('');
   const [pinCode, setPinCode] = useState('');
-  const [paymentMethod, setPaymentMethod] = useState<'UPI' | 'Card' | 'COD'>('UPI');
+  const [paymentMethod, setPaymentMethod] = useState<'UPI' | 'COD'>('UPI');
   const [errors, setErrors] = useState<Record<string, string>>({});
 
   useEffect(() => {
@@ -141,6 +143,7 @@ export const BagDrawer: React.FC<BagDrawerProps> = ({
       return;
     }
 
+    const safePaymentMethod = resolveAvailablePaymentMethod(paymentMethod);
     const validation = validateCheckoutForm({
       customerName,
       email,
@@ -148,7 +151,7 @@ export const BagDrawer: React.FC<BagDrawerProps> = ({
       address,
       city,
       pinCode,
-      paymentMethod,
+      paymentMethod: safePaymentMethod,
     });
     setErrors(validation);
     if (Object.keys(validation).length > 0) return;
@@ -160,7 +163,7 @@ export const BagDrawer: React.FC<BagDrawerProps> = ({
       address: address.trim(),
       city: city.trim(),
       pinCode: pinCode.trim(),
-      preferredMethod: paymentMethod,
+      preferredMethod: safePaymentMethod,
     });
   };
 
@@ -310,7 +313,7 @@ export const BagDrawer: React.FC<BagDrawerProps> = ({
                     <div>
                       <p className="font-semibold">Login required to order</p>
                       <p className="text-[#593E43] mt-0.5">
-                        Sign in with Mobile Phone, Email ID, or Google before entering delivery details and completing payment.
+                        Sign in with Email ID or Google before entering delivery details and completing payment.
                       </p>
                     </div>
                   </div>
@@ -492,20 +495,42 @@ export const BagDrawer: React.FC<BagDrawerProps> = ({
                   Payment Method
                 </span>
                 <div className="grid grid-cols-3 gap-2">
-                  {(['UPI', 'Card', 'COD'] as const).map((method) => (
-                    <button
-                      key={method}
-                      type="button"
-                      onClick={() => setPaymentMethod(method)}
-                      className={`rounded-lg border px-2 py-2.5 text-xs font-semibold leading-tight transition-colors ${
-                        paymentMethod === method
-                          ? 'border-[#B91C1C] bg-[#B91C1C]/10 text-[#B91C1C]'
-                          : 'border-[#EFE3E3] bg-white text-[#241115]'
-                      }`}
-                    >
-                      {method === 'COD' ? 'Cash on Delivery' : method}
-                    </button>
-                  ))}
+                  {(['UPI', 'Card', 'COD'] as const).map((method) => {
+                    const available = isPaymentMethodAvailable(method);
+                    const selected = available && paymentMethod === method;
+                    return (
+                      <button
+                        key={method}
+                        type="button"
+                        disabled={!available}
+                        aria-disabled={!available}
+                        onClick={() => {
+                          if (!available) return;
+                          setPaymentMethod(method === 'COD' ? 'COD' : 'UPI');
+                        }}
+                        className={`rounded-lg border px-2 py-2.5 text-xs font-semibold leading-tight transition-colors ${
+                          !available
+                            ? 'border-[#EFE3E3] bg-[#FAF3F4]/70 text-[#8E7379] cursor-not-allowed opacity-80'
+                            : selected
+                            ? 'border-[#B91C1C] bg-[#B91C1C]/10 text-[#B91C1C]'
+                            : 'border-[#EFE3E3] bg-white text-[#241115]'
+                        }`}
+                      >
+                        <span className="block">
+                          {method === 'COD'
+                            ? 'Cash on Delivery'
+                            : method === 'Card'
+                            ? 'Credit / Debit Card'
+                            : 'UPI'}
+                        </span>
+                        {!available && (
+                          <span className="mt-0.5 block text-[10px] font-medium text-[#991B1B]">
+                            Temporarily unavailable
+                          </span>
+                        )}
+                      </button>
+                    );
+                  })}
                 </div>
               </div>
             </form>
