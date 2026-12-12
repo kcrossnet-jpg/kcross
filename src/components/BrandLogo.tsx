@@ -325,52 +325,6 @@ export const BrandLogo: React.FC<BrandLogoProps> = ({
           </svg>
         );
 
-      case 'cosrx':
-        return (
-          <svg
-            viewBox="0 0 260 72"
-            className="h-14 w-full max-w-[230px]"
-            role="img"
-            aria-label={`${brandName} logo`}
-          >
-            <rect x="34" y="18" width="32" height="32" rx="4" fill="#111111" />
-            <text
-              x="50"
-              y="39"
-              textAnchor="middle"
-              fill="#FFFFFF"
-              fontFamily={SANS}
-              fontSize="14"
-              fontWeight="800"
-              letterSpacing="0.5"
-            >
-              RX
-            </text>
-            <text
-              x="78"
-              y="42"
-              fill="#111111"
-              fontFamily={SANS}
-              fontSize="28"
-              fontWeight="800"
-              letterSpacing="3"
-            >
-              COSRX
-            </text>
-            <text
-              x="79"
-              y="57"
-              fill="#52525B"
-              fontFamily={SANS}
-              fontSize="7.2"
-              fontWeight="600"
-              letterSpacing="2"
-            >
-              EXPECTING TOMORROW · SEOUL
-            </text>
-          </svg>
-        );
-
       case 'bioderma':
         return (
           <svg
@@ -1184,20 +1138,6 @@ export const BrandLogo: React.FC<BrandLogoProps> = ({
           </svg>
         );
 
-      case 'lume':
-        return (
-          <svg viewBox="0 0 260 72" className="h-14 w-full max-w-[230px]" role="img" aria-label={`${brandName} logo`}>
-            <circle cx="48" cy="36" r="14" fill="none" stroke="#8C3B58" strokeWidth="1.8" />
-            <circle cx="48" cy="36" r="4" fill="#C2410C" />
-            <text x="74" y="42" fill="#1C1613" fontFamily={SERIF} fontSize="29" fontWeight="700" letterSpacing="4">
-              LUMÉ
-            </text>
-            <text x="75" y="56" fill="#8C3B58" fontFamily={SANS} fontSize="7" fontWeight="700" letterSpacing="2.4">
-              BARRIER BOTANICALS
-            </text>
-          </svg>
-        );
-
       case 'azzaro':
         return (
           <svg viewBox="0 0 260 72" className="h-14 w-full max-w-[230px]" role="img" aria-label={`${brandName} logo`}>
@@ -1349,20 +1289,6 @@ export const BrandLogo: React.FC<BrandLogoProps> = ({
             </text>
             <text x="130" y="56" textAnchor="middle" fill="#B07D2B" fontFamily={SANS} fontSize="8" fontWeight="700" letterSpacing="3.4">
               PROFESSIONALS
-            </text>
-          </svg>
-        );
-
-      case 'beaver':
-        return (
-          <svg viewBox="0 0 260 72" className="h-14 w-full max-w-[230px]" role="img" aria-label={`${brandName} logo`}>
-            <circle cx="48" cy="36" r="13" fill="none" stroke="#4A3728" strokeWidth="1.8" />
-            <path d="M44 41 Q48 28 53 31 Q52 40 44 41 Z" fill="#8C6239" />
-            <text x="72" y="41" fill="#4A3728" fontFamily={SERIF} fontSize="26" fontWeight="700" letterSpacing="3">
-              BEAVER
-            </text>
-            <text x="73" y="55" fill="#8C6239" fontFamily={SANS} fontSize="7" fontWeight="700" letterSpacing="2.2">
-              PROFESSIONAL BOTANICAL HAIR CARE
             </text>
           </svg>
         );
@@ -2198,7 +2124,90 @@ export const BrandLogo: React.FC<BrandLogoProps> = ({
               cantu
             </text>
             <text x="130" y="56" textAnchor="middle" fill="#7C2D12" fontFamily={SANS} fontSize="7" fontWeight="700" letterSpacing="3">
-              KIDS CARE
+              SHEA BUTTER HAIR CARE
+            </text>
+          </svg>
+        );
+
+      case 'moroccanoil':
+        return (
+          <svg viewBox="0 0 260 72" className="h-14 w-full max-w-[230px]" role="img" aria-label={`${brandName} logo`}>
+            <rect x="24" y="16" width="38" height="38" rx="8" fill="#00A9CE" />
+            <text x="43" y="44" textAnchor="middle" fill="#E87722" fontFamily={SANS} fontSize="24" fontWeight="800">
+              M
+            </text>
+            <text x="74" y="38" fill="#0F172A" fontFamily={SANS} fontSize="16" fontWeight="800" letterSpacing="2">
+              MOROCCANOIL
+            </text>
+            <text x="75" y="52" fill="#E87722" fontFamily={SANS} fontSize="7" fontWeight="700" letterSpacing="2.8">
+              ARGAN OIL HAIRCARE
+            </text>
+          </svg>
+        );
+
+      case 'nars':
+        return (
+          <svg viewBox="0 0 260 72" className="h-14 w-full max-w-[230px]" role="img" aria-label={`${brandName} logo`}>
+            <text x="130" y="42" textAnchor="middle" fill="#111111" fontFamily={SANS} fontSize="34" fontWeight="900" letterSpacing="8">
+              NARS
+            </text>
+            <line x1="66" y1="50" x2="194" y2="50" stroke="#B91C1C" strokeWidth="1.8" />
+            <text x="130" y="61" textAnchor="middle" fill="#52525B" fontFamily={SANS} fontSize="7" fontWeight="700" letterSpacing="3.4">
+              PARIS · NEW YORK
+            </text>
+          </svg>
+        );
+
+      case 'tarte':
+        return (
+          <svg viewBox="0 0 260 72" className="h-14 w-full max-w-[230px]" role="img" aria-label={`${brandName} logo`}>
+            <circle cx="72" cy="36" r="12" fill="#6D28D9" />
+            <path d="M72 28 C68 33 68 39 72 44 C76 39 76 33 72 28 Z" fill="#F5D0FE" />
+            <text x="94" y="43" fill="#4C1D95" fontFamily={SERIF} fontSize="30" fontStyle="italic" fontWeight="700" letterSpacing="1">
+              tarte
+            </text>
+            <text x="95" y="56" fill="#7C3AED" fontFamily={SANS} fontSize="6.6" fontWeight="700" letterSpacing="2.2">
+              HIGH-PERFORMANCE NATURALS
+            </text>
+          </svg>
+        );
+
+      case 'natasha-denona':
+        return (
+          <svg viewBox="0 0 260 72" className="h-14 w-full max-w-[230px]" role="img" aria-label={`${brandName} logo`}>
+            <rect x="24" y="14" width="212" height="44" rx="4" fill="none" stroke="#18181B" strokeWidth="1.3" />
+            <text x="130" y="36" textAnchor="middle" fill="#18181B" fontFamily={SERIF} fontSize="19" fontWeight="700" letterSpacing="2.6">
+              NATASHA DENONA
+            </text>
+            <line x1="56" y1="42" x2="204" y2="42" stroke="#A67C46" strokeWidth="1.2" />
+            <text x="130" y="52" textAnchor="middle" fill="#A67C46" fontFamily={SANS} fontSize="6.6" fontWeight="700" letterSpacing="2.8">
+              MAKEUP ARTIST PALETTES
+            </text>
+          </svg>
+        );
+
+      case 'fenty-beauty':
+        return (
+          <svg viewBox="0 0 260 72" className="h-14 w-full max-w-[230px]" role="img" aria-label={`${brandName} logo`}>
+            <text x="130" y="37" textAnchor="middle" fill="#111111" fontFamily={SANS} fontSize="19" fontWeight="800" letterSpacing="3.8">
+              FENTY BEAUTY
+            </text>
+            <line x1="50" y1="45" x2="210" y2="45" stroke="#9F1239" strokeWidth="1.8" />
+            <text x="130" y="57" textAnchor="middle" fill="#9F1239" fontFamily={SANS} fontSize="7.4" fontWeight="700" letterSpacing="3.8">
+              BY RIHANNA
+            </text>
+          </svg>
+        );
+
+      case 'too-faced':
+        return (
+          <svg viewBox="0 0 260 72" className="h-14 w-full max-w-[230px]" role="img" aria-label={`${brandName} logo`}>
+            <line x1="48" y1="16" x2="212" y2="16" stroke="#DB2777" strokeWidth="1.2" />
+            <text x="130" y="42" textAnchor="middle" fill="#1F191C" fontFamily={SERIF} fontSize="27" fontStyle="italic" fontWeight="700" letterSpacing="1">
+              Too Faced
+            </text>
+            <text x="130" y="56" textAnchor="middle" fill="#DB2777" fontFamily={SANS} fontSize="7" fontWeight="700" letterSpacing="2.8">
+              OWN YOUR PRETTY · CALIFORNIA
             </text>
           </svg>
         );

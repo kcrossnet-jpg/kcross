@@ -25,9 +25,9 @@ test('filterProducts filters by category, brand, query, and sorts', () => {
   const olaplex = filterProducts(PRODUCTS, { category: 'all', brand: 'OLAPLEX' });
   assert.equal(olaplex.length, 6);
 
-  const search = filterProducts(PRODUCTS, { category: 'all', query: 'snail' });
+  const search = filterProducts(PRODUCTS, { category: 'all', query: 'mela b3 anti-spot' });
   assert.equal(search.length, 1);
-  assert.equal(search[0].brand, 'COSRX');
+  assert.equal(search[0].brand, 'La Roche-Posay');
 
   const asc = filterProducts(PRODUCTS, { category: 'all', sortBy: 'price-asc' });
   assert.ok(asc[0].price <= asc[1].price);
@@ -400,7 +400,7 @@ test('every brand on Brands page and every product brand has a registered logo s
   const { BRANDS, PRODUCTS } = await import('../data/catalog');
   const { BRAND_LOGO_REGISTRY, getBrandLogoMeta } = await import('./brandLogos');
 
-  assert.equal(BRANDS.length, 114);
+  assert.equal(BRANDS.length, 116);
   for (const brand of BRANDS) {
     assert.ok(
       BRAND_LOGO_REGISTRY[brand.id],
@@ -505,7 +505,7 @@ test('all 15 + 50 imported fragrance products from CSV exist in Fragrance depart
     'Gift Sets',
   ]);
   const fragranceProducts = filterProducts(PRODUCTS, { category: 'fragrance' });
-  assert.equal(PRODUCTS.length, 1932);
+  assert.equal(PRODUCTS.length, 2175);
   assert.equal(fragranceProducts.length, 744);
 
   for (const handle of [...batch1Handles, ...batch2Handles]) {
@@ -535,7 +535,6 @@ test('all 171 multi-department products from 4products_export map cleanly withou
     { slug: 'bblunt-born_again-sha-200ml', category: 'hair', brand: 'BBlunt' },
     { slug: 'bigen-mens-beard_color-b101', category: 'hair', brand: 'Bigen' },
     { slug: 'wella_pro-multi_blonde', category: 'hair', brand: 'Wella Professionals' },
-    { slug: 'b0002_0001_0002', category: 'hair', brand: 'Beaver' },
     { slug: 'bioderma_node_ds_sha', category: 'hair', brand: 'Bioderma' },
     { slug: 'a0004-01-01-200ml', category: 'bath-body', brand: 'Aveeno' },
     { slug: 'b0006-02-01', category: 'bath-body', brand: 'Brut' },
@@ -662,7 +661,7 @@ test('all 14 new Colorbar lines and merged 30-shade foundation from 9products_ex
   }
 });
 
-test('all 19 Hair products across BBlunt, Loreal Professionnel, Loreal Paris, Keune, and John Frieda import cleanly', () => {
+test('all 18 Hair products across BBlunt, Loreal Professionnel, Loreal Paris, and John Frieda import cleanly', () => {
   const hairBatch = [
     { slug: 'bblunt-blown_away-volumizing-leave_in_spray-150ml', brand: 'BBlunt', subCategory: 'Styling', hasImg: true },
     { slug: 'bblunt-climate_control-anti_frizz-leave_in_cream-150g', brand: 'BBlunt', subCategory: 'Styling', hasImg: true },
@@ -677,7 +676,6 @@ test('all 19 Hair products across BBlunt, Loreal Professionnel, Loreal Paris, Ke
     { slug: 'lor_pro-inoa-dev-20vol-1000ml', brand: "L'Oréal Professionnel", subCategory: 'Colour & Beard', hasImg: false },
     { slug: 'lor_pro-inoa-dev-30vol-1000ml', brand: "L'Oréal Professionnel", subCategory: 'Colour & Beard', hasImg: false },
     { slug: 'loreal_paris-casting_creme_gloss-hair_color', brand: "L'Oréal Paris", subCategory: 'Colour & Beard', hasImg: false, variants: 11 },
-    { slug: 'k0003-106', brand: 'Keune', subCategory: 'Styling', hasImg: false },
     { slug: 'j0001-01-01-01', brand: 'John Frieda', subCategory: 'Styling', hasImg: true },
     { slug: 'j0001-01-01-02', brand: 'John Frieda', subCategory: 'Styling', hasImg: true },
     { slug: 'j0001-01-01-03', brand: 'John Frieda', subCategory: 'Masks & Treatments', hasImg: true },
@@ -702,7 +700,7 @@ test('all 19 Hair products across BBlunt, Loreal Professionnel, Loreal Paris, Ke
     }
   }
 
-  for (const singleDeptBrand of ['BBlunt', "L'Oréal Professionnel", "L'Oréal Paris", 'Keune', 'John Frieda']) {
+  for (const singleDeptBrand of ['BBlunt', "L'Oréal Professionnel", "L'Oréal Paris", 'John Frieda']) {
     const matches = filterProducts(PRODUCTS, { category: 'all', brand: singleDeptBrand });
     assert.ok(matches.length >= 1);
     assert.ok(matches.every((p) => p.category === 'hair'), `${singleDeptBrand} should map exclusively to Hair`);
@@ -899,7 +897,7 @@ test('all 96 products across Matrix Biolage/Opti.Care, Schwarzkopf Igora Royal, 
   const mirabelleItems = filterProducts(PRODUCTS, { category: 'skin', brand: 'Mirabelle' });
   assert.equal(mirabelleItems.length, 24);
   assert.ok(mirabelleItems.every((p) => p.subCategory === 'Serums & Essence'));
-  assert.ok(mirabelleItems.every((p) => p.imageUrl === undefined));
+  assert.ok(mirabelleItems.every((p) => Boolean(p.imageUrl?.startsWith('https://media.beautiful.in/'))));
   assert.ok(mirabelleItems.every((p) => !/Beautiful|mybeautiful|<[^>]+>|\uFFFD/i.test(p.description)));
 });
 
@@ -2475,9 +2473,9 @@ test('all 100 net-new Mom & Baby products import cleanly without HTML boilerplat
 
   const importedItems = PRODUCTS.filter((p) => {
     const numId = Number(p.id.replace('bf-', ''));
-    return numId >= 1483 && numId <= 1582;
+    return numId >= 1483 && numId <= 1582 && p.id !== 'bf-1503' && p.id !== 'bf-1523';
   });
-  assert.equal(importedItems.length, 100);
+  assert.equal(importedItems.length, 98);
   assert.ok(importedItems.every((p) => p.category === 'mom-baby'));
   assert.ok(importedItems.every((p) => allowedSubs.has(p.subCategory)));
   assert.ok(
@@ -2508,8 +2506,6 @@ test('all 100 net-new Mom & Baby products import cleanly without HTML boilerplat
     'Banana Boat': 2,
     "Palmer's": 2,
     Desitin: 1,
-    'La Roche-Posay': 1,
-    Cantu: 1,
     Nivea: 1,
     Vaseline: 1,
     'Aveeno Baby': 29,
@@ -3843,5 +3839,161 @@ test('all 10 net-new Prada Fragrance products (19 total) import cleanly and auto
   assert.equal(dirMatches[0].name, 'Prada');
   assert.equal(BRAND_LOGO_REGISTRY['prada']?.logoUrl, '/assets/brand-logos/prada.svg');
 });
+
+test('COSRX, Keune, Lumé, and Beaver are completely removed while Mirabelle, La Roche-Posay, Moroccanoil, and Cantu import cleanly and auto-select Skin and Hair', async () => {
+  const {
+    BRANDS,
+    CANTU_IMPORT_PRODUCTS,
+    CATEGORIES,
+    LA_ROCHE_POSAY_IMPORT_PRODUCTS,
+    MOROCCANOIL_PRODUCTS,
+    PRODUCTS,
+  } = await import('../data/catalog');
+  const { BRAND_LOGO_REGISTRY } = await import('./brandLogos');
+  const { filterDirectoryBrands, filterProducts, resolveBrandAutoDepartment } = await import('./storeLogic');
+
+  // Removed brands must not exist in BRANDS, BRAND_LOGO_REGISTRY, or PRODUCTS
+  for (const [id, name] of [
+    ['cosrx', 'COSRX'],
+    ['keune', 'Keune'],
+    ['lume', 'Lumé'],
+    ['beaver', 'Beaver'],
+  ]) {
+    assert.equal(BRANDS.some((b) => b.id === id || b.name === name), false, `Removed brand still in BRANDS: ${name}`);
+    assert.equal(BRAND_LOGO_REGISTRY[id], undefined, `Removed brand still in BRAND_LOGO_REGISTRY: ${id}`);
+    assert.equal(
+      PRODUCTS.some((p) => p.brand.toLowerCase() === name.toLowerCase()),
+      false,
+      `Removed brand still has products: ${name}`
+    );
+  }
+
+  assert.equal(LA_ROCHE_POSAY_IMPORT_PRODUCTS.length, 51);
+  assert.equal(MOROCCANOIL_PRODUCTS.length, 42);
+  assert.equal(CANTU_IMPORT_PRODUCTS.length, 34);
+
+  const skinCat = CATEGORIES.find((c) => c.id === 'skin');
+  const hairCat = CATEGORIES.find((c) => c.id === 'hair');
+  assert.ok(skinCat && hairCat);
+  const skinSubs = new Set(skinCat.subCategories);
+  const hairSubs = new Set(hairCat.subCategories);
+
+  const brandSpecs = [
+    { name: 'Mirabelle', id: 'mirabelle', dept: 'skin' as const, count: 24, subs: skinSubs, logoExt: '.webp' },
+    { name: 'La Roche-Posay', id: 'la-roche-posay', dept: 'skin' as const, count: 52, subs: skinSubs, logoExt: '.svg' },
+    { name: 'Moroccanoil', id: 'moroccanoil', dept: 'hair' as const, count: 42, subs: hairSubs, logoExt: '.svg' },
+    { name: 'Cantu', id: 'cantu', dept: 'hair' as const, count: 35, subs: hairSubs, logoExt: '.png' },
+  ];
+
+  for (const spec of brandSpecs) {
+    const items = PRODUCTS.filter((p) => p.brand === spec.name);
+    assert.equal(items.length, spec.count, `Unexpected count for ${spec.name}`);
+    assert.equal(
+      resolveBrandAutoDepartment(PRODUCTS, spec.name),
+      spec.dept,
+      `${spec.name} must auto-select ${spec.dept}`
+    );
+    assert.equal(filterProducts(PRODUCTS, { category: spec.dept, brand: spec.name }).length, spec.count);
+
+    for (const item of items) {
+      assert.equal(item.category, spec.dept);
+      assert.ok(spec.subs.has(item.subCategory), `Invalid ${spec.dept} subCategory ${item.subCategory} on ${item.slug}`);
+      assert.ok(
+        item.imageUrl?.startsWith('https://media.beautiful.in/') && !item.imageUrl.includes('placeholder'),
+        `Missing valid imageUrl on ${item.slug}`
+      );
+      assert.ok(item.price > 0 && (item.mrp === null || item.mrp > item.price), `Invalid price/mrp on ${item.slug}`);
+      assert.ok(
+        !/#html-body|<style|<[^>]+>|&nbsp;|&amp;|&gt;|&lt;|Beautiful\.in|About this item|Country of Origin|\uFFFD|â€™|we\?ve|Why It Works:\./i.test(
+          `${item.name} ${item.subtitle} ${item.description} ${item.howToUse}`
+        ),
+        `Unclean copy or HTML artifact on ${item.slug}`
+      );
+    }
+
+    const dirMatches = filterDirectoryBrands(BRANDS, PRODUCTS, {
+      department: spec.dept,
+      query: spec.name.split(' ')[0],
+    });
+    assert.ok(dirMatches.some((b) => b.name === spec.name));
+    assert.ok(BRAND_LOGO_REGISTRY[spec.id]?.logoUrl.endsWith(spec.logoExt));
+  }
+});
+
+test('The Ordinary imports cleanly under Skin and NARS, Tarte, Natasha Denona, Fenty Beauty, and Too Faced import cleanly under Makeup with auto-selected departments', async () => {
+  const {
+    BRANDS,
+    CATEGORIES,
+    FENTY_BEAUTY_PRODUCTS,
+    NARS_PRODUCTS,
+    NATASHA_DENONA_PRODUCTS,
+    PRODUCTS,
+    TARTE_PRODUCTS,
+    THE_ORDINARY_IMPORT_PRODUCTS,
+    TOO_FACED_PRODUCTS,
+  } = await import('../data/catalog');
+  const { BRAND_LOGO_REGISTRY } = await import('./brandLogos');
+  const { filterDirectoryBrands, filterProducts, resolveBrandAutoDepartment } = await import('./storeLogic');
+
+  assert.equal(THE_ORDINARY_IMPORT_PRODUCTS.length, 27);
+  assert.equal(NARS_PRODUCTS.length, 37);
+  assert.equal(TARTE_PRODUCTS.length, 17);
+  assert.equal(NATASHA_DENONA_PRODUCTS.length, 5);
+  assert.equal(FENTY_BEAUTY_PRODUCTS.length, 22);
+  assert.equal(TOO_FACED_PRODUCTS.length, 24);
+
+  const skinCat = CATEGORIES.find((c) => c.id === 'skin');
+  const makeupCat = CATEGORIES.find((c) => c.id === 'makeup');
+  assert.ok(skinCat && makeupCat);
+  const skinSubs = new Set(skinCat.subCategories);
+  const makeupSubs = new Set(makeupCat.subCategories);
+
+  const specs = [
+    { name: 'The Ordinary', id: 'the-ordinary', dept: 'skin' as const, count: 29, subs: skinSubs },
+    { name: 'NARS', id: 'nars', dept: 'makeup' as const, count: 37, subs: makeupSubs },
+    { name: 'Tarte', id: 'tarte', dept: 'makeup' as const, count: 17, subs: makeupSubs },
+    { name: 'Natasha Denona', id: 'natasha-denona', dept: 'makeup' as const, count: 5, subs: makeupSubs },
+    { name: 'Fenty Beauty', id: 'fenty-beauty', dept: 'makeup' as const, count: 22, subs: makeupSubs },
+    { name: 'Too Faced', id: 'too-faced', dept: 'makeup' as const, count: 24, subs: makeupSubs },
+  ];
+
+  for (const spec of specs) {
+    assert.ok(BRANDS.some((b) => b.id === spec.id && b.name === spec.name), `Missing BRANDS entry for ${spec.name}`);
+    assert.ok(BRAND_LOGO_REGISTRY[spec.id]?.logoUrl.endsWith('.svg'), `Missing .svg logo for ${spec.name}`);
+
+    const items = PRODUCTS.filter((p) => p.brand === spec.name);
+    assert.equal(items.length, spec.count, `Unexpected product count for ${spec.name}`);
+    assert.equal(
+      resolveBrandAutoDepartment(PRODUCTS, spec.name),
+      spec.dept,
+      `${spec.name} must auto-select ${spec.dept}`
+    );
+    assert.equal(filterProducts(PRODUCTS, { category: spec.dept, brand: spec.name }).length, spec.count);
+
+    for (const item of items) {
+      assert.equal(item.category, spec.dept);
+      assert.ok(spec.subs.has(item.subCategory), `Invalid ${spec.dept} subCategory "${item.subCategory}" on ${item.slug}`);
+      assert.ok(
+        item.imageUrl?.startsWith('https://media.beautiful.in/') && !item.imageUrl.includes('placeholder'),
+        `Missing live imageUrl on ${item.slug}`
+      );
+      assert.ok(item.price > 0 && (item.mrp === null || item.mrp > item.price), `Invalid price/mrp on ${item.slug}`);
+      assert.ok(
+        !/#html-body|<style|<[^>]+>|&nbsp;|&amp;|&gt;|&lt;|Beautiful\.in|About this item|Country of Origin|\uFFFD|â€™|we\?ve/i.test(
+          `${item.name} ${item.subtitle} ${item.description} ${item.howToUse}`
+        ),
+        `Unclean copy or HTML artifact on ${item.slug}`
+      );
+    }
+
+    const dirMatches = filterDirectoryBrands(BRANDS, PRODUCTS, {
+      department: spec.dept,
+      query: spec.name,
+    });
+    assert.ok(dirMatches.some((b) => b.name === spec.name), `${spec.name} not found in ${spec.dept} directory`);
+  }
+});
+
+
 
 

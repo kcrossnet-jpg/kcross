@@ -118,14 +118,6 @@ export const BRANDS: BrandInfo[] = [
     highlight: 'Moisturising Cream, SA Smoothing & Mineral SPF',
   },
   {
-    id: 'cosrx',
-    name: 'COSRX',
-    origin: 'Seoul, South Korea',
-    tier: 'Derm Skincare',
-    specialty: 'Minimalist high-potency K-beauty essences and barrier repair',
-    highlight: 'Advanced Snail 96 Mucin Essence',
-  },
-  {
     id: 'bioderma',
     name: 'Bioderma',
     origin: 'Lyon, France',
@@ -286,14 +278,6 @@ export const BRANDS: BrandInfo[] = [
     highlight: 'Club De Nuit Intense & Niche Bucephalus',
   },
   {
-    id: 'lume',
-    name: 'Lumé',
-    origin: 'India',
-    tier: 'Derm Skincare',
-    specialty: 'Signature fragrance-free botanical barrier cleansers and niacinamide serums',
-    highlight: 'Dew Cleansing Gel & Barrier Repair Serum',
-  },
-  {
     id: 'azzaro',
     name: 'Azzaro',
     origin: 'Paris, France',
@@ -307,7 +291,7 @@ export const BRANDS: BrandInfo[] = [
     origin: 'Canada · DECIEM',
     tier: 'Derm Skincare',
     specialty: 'Clinical-strength, transparent active formulations at honest value',
-    highlight: 'Caffeine Solution 5% + EGCG & Buffet',
+    highlight: 'Niacinamide 10% + Zinc 1%, AHA 30% + BHA 2% & Multi-Peptide',
   },
   {
     id: 'carmex',
@@ -382,14 +366,6 @@ export const BRANDS: BrandInfo[] = [
     highlight: 'Blondor Plex & Multi Blonde Powder',
   },
   {
-    id: 'beaver',
-    name: 'Beaver',
-    origin: 'Professional Botanical Salon Care',
-    tier: 'Salon Pro',
-    specialty: 'Sulfate-free Moroccan argan, marula, cherry blossom & tea tree hair systems',
-    highlight: 'Argan Oil of Morocco & Marula Series',
-  },
-  {
     id: 'hugo-boss',
     name: 'Hugo Boss',
     origin: 'Metzingen, Germany',
@@ -460,14 +436,6 @@ export const BRANDS: BrandInfo[] = [
     tier: 'Everyday Beauty',
     specialty: 'Ammonia-free Casting Crème Gloss conditioning hair colour with royal jelly',
     highlight: 'Casting Crème Gloss Hair Color',
-  },
-  {
-    id: 'keune',
-    name: 'Keune',
-    origin: 'Soest, Netherlands',
-    tier: 'Salon Pro',
-    specialty: 'Salon-grade Dutch hair styling lacquers with UV shield and 24-hour humidity control',
-    highlight: 'Style High Impact Spray Nº106',
   },
   {
     id: 'john-frieda',
@@ -888,18 +856,18 @@ export const BRANDS: BrandInfo[] = [
   {
     id: 'la-roche-posay',
     name: 'La Roche-Posay',
-    origin: 'France',
+    origin: 'France · Laboratoire Dermatologique',
     tier: 'Derm Skincare',
-    specialty: 'Dermatological thermal-spring photoprotection crafted for reactive, atopic-prone baby skin',
-    highlight: 'Anthelios Dermo-Pediatrics Baby SPF 50+ Lotion',
+    specialty: 'French dermatological thermal-spring skincare featuring Anthelios UV protection, Effaclar, Cicaplast B5+, Toleriane & Lipikar',
+    highlight: 'Anthelios UVMune 400 SPF 50+, Effaclar Duo+M & Cicaplast Baume B5+',
   },
   {
     id: 'cantu',
     name: 'Cantu',
     origin: 'USA',
     tier: 'Everyday Beauty',
-    specialty: 'Pure shea butter, coconut oil & honey formulas nourishing kids’ curls, coils and waves',
-    highlight: 'Kids Leave-In Conditioner (283 g)',
+    specialty: 'Unrefined pure shea butter and avocado oil sulfate-free cleansers, leave-ins, deep masques & curl definers',
+    highlight: 'Shea Butter Coconut Curling Cream, Leave-In Repair & Avocado Line',
   },
   {
     id: 'nivea',
@@ -972,6 +940,54 @@ export const BRANDS: BrandInfo[] = [
     tier: 'Salon Pro',
     specialty: 'Heritage American precision barbershop clippers, cordless trimmers, travel shavers & thermal styling tools',
     highlight: 'Super Taper Clipper, Legend Clipper, Beret Trimmer & Peanut',
+  },
+  {
+    id: 'moroccanoil',
+    name: 'Moroccanoil',
+    origin: 'Mediterranean & New York',
+    tier: 'Salon Pro',
+    specialty: 'Iconic antioxidant-rich Moroccan argan oil hair treatments, hydration & moisture repair shampoos, masks & curl stylers',
+    highlight: 'Moroccanoil Treatment Oil, Intense Hydrating Mask & Moisture Repair',
+  },
+  {
+    id: 'nars',
+    name: 'NARS',
+    origin: 'New York, USA',
+    tier: 'Luxury',
+    specialty: 'Artistry-led Sheer Glow & Natural Radiant foundations, iconic Orgasm blushes & Radiant Creamy concealers',
+    highlight: 'Radiant Creamy Concealer, Orgasm Blush & Sheer Glow',
+  },
+  {
+    id: 'tarte',
+    name: 'Tarte',
+    origin: 'New York, USA',
+    tier: 'Luxury',
+    specialty: 'Cruelty-free high-performance complexion led by full-coverage vegan Shape Tape Contour Concealers',
+    highlight: 'Shape Tape Contour Concealer & Ultra Creamy Edit',
+  },
+  {
+    id: 'natasha-denona',
+    name: 'Natasha Denona',
+    origin: 'Makeup Artist Studio',
+    tier: 'Luxury',
+    specialty: 'Ultra-pigmented creamy matte, metallic & duo-chrome 15-shade luxury eyeshadow palettes',
+    highlight: 'Glam, I Need a Warm, Golden & Retro Palettes',
+  },
+  {
+    id: 'fenty-beauty',
+    name: 'Fenty Beauty',
+    origin: 'Los Angeles, USA · By Rihanna',
+    tier: 'Luxury',
+    specialty: 'Inclusive Soft Matte Longwear foundations, Gloss Bomb Universal lip luminizers & Diamond Bomb highlighters',
+    highlight: 'Gloss Bomb, Diamond Bomb & Soft Matte Foundation',
+  },
+  {
+    id: 'too-faced',
+    name: 'Too Faced',
+    origin: 'California, USA',
+    tier: 'Luxury',
+    specialty: 'Cruelty-free Born This Way undetectable complexion & iconic Lip Injection plumping glosses',
+    highlight: 'Born This Way Foundation, Concealer & Lip Injection',
   },
 ];
 
@@ -1160,29 +1176,6 @@ const CORE_PRODUCTS: Product[] = [
     ],
   },
   {
-    id: 'bf-10',
-    slug: 'cosrx-advanced-snail-96-mucin-essence',
-    category: 'skin',
-    subCategory: 'Serums & Essence',
-    brand: 'COSRX',
-    name: 'Advanced Snail 96 Mucin Power Essence',
-    subtitle: '100 ml · 96.3% Snail Secretion Filtrate',
-    price: 1160,
-    mrp: 1450,
-    tag: 'Bestseller',
-    rating: 4.8,
-    reviewCount: 1120,
-    inStock: true,
-    visualForm: 'serum',
-    surfaceTone: '#F2EFE9',
-    accentTone: '#49423B',
-    description:
-      'Weightless glass-skin essence packed with 96.3% snail secretion filtrate to calm redness, plump dehydration lines, and repair texture.',
-    keyIngredients: ['96.3% Snail Secretion Filtrate', 'Sodium Hyaluronate', 'Allantoin', 'Panthenol'],
-    howToUse: 'After toning, pat 1–2 pumps gently into face and neck before moisturizer.',
-    variants: [{ label: '100 ml Pump', price: 1160, mrp: 1450 }],
-  },
-  {
     id: 'bf-11',
     slug: 'bioderma-sensibio-h2o-micellar',
     category: 'skin',
@@ -1209,29 +1202,6 @@ const CORE_PRODUCTS: Product[] = [
       { label: '250 ml', price: 720, mrp: 850 },
       { label: '500 ml', price: 1290, mrp: 1490 },
     ],
-  },
-  {
-    id: 'bf-12',
-    slug: 'beauty-of-joseon-relief-sun-spf50',
-    category: 'skin',
-    subCategory: 'Sun Care',
-    brand: 'COSRX',
-    name: 'Relief Sun Rice + Probiotics SPF50+',
-    subtitle: '50 ml · Zero White Cast Chemical UV Filter',
-    price: 1280,
-    mrp: 1500,
-    tag: 'New',
-    rating: 4.9,
-    reviewCount: 485,
-    inStock: true,
-    visualForm: 'lotion',
-    surfaceTone: '#F4F1EA',
-    accentTone: '#8C7456',
-    description:
-      'Creamy Korean daily sunscreen enriched with 30% rice extract and grain-fermented probiotics for seamless, dewy broad-spectrum protection.',
-    keyIngredients: ['30% Oryza Sativa (Rice) Extract', 'Niacinamide', 'Lactobacillus Ferment'],
-    howToUse: 'Apply two finger-lengths evenly over face and neck as the final morning skincare step.',
-    variants: [{ label: '50 ml Tube', price: 1280, mrp: 1500 }],
   },
   {
     id: 'bf-13',
@@ -1438,52 +1408,6 @@ const CORE_PRODUCTS: Product[] = [
       { label: '400 ml', price: 895, mrp: 1050 },
       { label: '230 ml', price: 590, mrp: 680 },
     ],
-  },
-  {
-    id: 'bf-23',
-    slug: 'lume-dew-cleansing-gel',
-    category: 'skin',
-    subCategory: 'Cleansers',
-    brand: 'Lumé',
-    name: 'Dew Cleansing Gel',
-    subtitle: '150 ml · pH-Balanced Botanical Gel',
-    price: 649,
-    mrp: 799,
-    tag: 'Bestseller',
-    rating: 4.7,
-    reviewCount: 164,
-    inStock: true,
-    visualForm: 'cleanser',
-    surfaceTone: '#F7EBF0',
-    accentTone: '#B83A6B',
-    description:
-      'Everyday kcross india store signature gel cleanser crafted without synthetic fragrance to remove sunscreen and leave skin supple.',
-    keyIngredients: ['Centella Asiatica', 'Glycerin', 'Oat Amino Acids'],
-    howToUse: 'Massage 1 pump onto wet skin for 30 seconds and rinse with cool water.',
-    variants: [{ label: '150 ml', price: 649, mrp: 799 }],
-  },
-  {
-    id: 'bf-24',
-    slug: 'lume-barrier-repair-serum',
-    category: 'skin',
-    subCategory: 'Serums & Essence',
-    brand: 'Lumé',
-    name: 'Barrier Repair Serum',
-    subtitle: '30 ml · 5% Niacinamide + Ceramide Complex',
-    price: 1199,
-    mrp: null,
-    tag: 'New',
-    rating: 4.8,
-    reviewCount: 118,
-    inStock: true,
-    visualForm: 'serum',
-    surfaceTone: '#F4ECE6',
-    accentTone: '#8C5B42',
-    description:
-      'Calming daily barrier serum combining 5% niacinamide, panthenol, and bio-identical ceramides for resilient, balanced skin.',
-    keyIngredients: ['5% Niacinamide', 'Ceramide NP', 'Panthenol B5', 'Madecassoside'],
-    howToUse: 'Press 3 drops onto damp skin morning and night before moisturizer.',
-    variants: [{ label: '30 ml Dropper', price: 1199, mrp: null }],
   },
   {
     id: 'bf-26',
@@ -2970,20 +2894,21 @@ const CORE_PRODUCTS: Product[] = [
     brand: "The Ordinary",
     name: "Caffeine Solution 5% + EGCG (30 ml)",
     subtitle: "30 ml · 5% Caffeine & Epigallocatechin Gallatyl Glucoside (EGCG)",
-    price: 1656,
-    mrp: null,
-    tag: "Bestseller",
+    price: 810,
+    mrp: 900,
+    tag: "Weekly Deal",
     rating: 4.8,
     reviewCount: 89,
     inStock: true,
     visualForm: "serum",
-    imageUrl: "https://cdn.shopify.com/s/files/1/0285/1763/0090/products/T0003-12-03-30ml-1.jpg?v=1614502257",
+    imageUrl: "https://media.beautiful.in/media/catalog/product/cache/7c9a3bac3226bb16a4e00479967ed6c2/_/7/_769915190670-main.jpg",
+    galleryImages: ["https://media.beautiful.in/media/catalog/product/cache/7c9a3bac3226bb16a4e00479967ed6c2/_/7/_769915190670-main.jpg"],
     surfaceTone: "#F2F1EE",
     accentTone: "#262626",
-    description: "Caffeine Solution 5% + EGCG Reduces Appearance of Eye Contour Pigmentation and of Puffiness ph 4.50-5.00 water-free alcohol-free oil-free silicone-free nut-free vegan gluten-free cruelty-free This light-textured formula contains an extremely high 5% concentration of caffeine, supplemented with.",
+    description: "This light-textured formula contains an extremely high 5% concentration of caffeine, supplemented with highly-purified Epigallocatechin Gallatyl Glucoside (EGCG) from green tea leaves to help reduce looks of puffiness and dark circles in the eye contour.",
     keyIngredients: ["5% Caffeine","Epigallocatechin Gallatyl Glucoside (EGCG)","Lactic Acid"],
-    howToUse: "Pat or press gently onto clean skin morning and evening before moisturizer.",
-    variants: [{"label":"30 ml","price":1656,"mrp":null}],
+    howToUse: "Pat or press gently onto clean eye contour morning and evening before moisturizer.",
+    variants: [{"label":"30 ml","price":810,"mrp":900}],
   },
   {
     id: "bf-94",
@@ -5418,50 +5343,6 @@ const CORE_PRODUCTS: Product[] = [
     variants: [{"label":"200 g","price":405,"mrp":450}],
   },
   {
-    id: "bf-200",
-    slug: "b0002_0001_0001",
-    category: "hair",
-    subCategory: "Shampoo & Bond Care",
-    brand: "Beaver",
-    name: "Argan Oil of Morocco Conditioner",
-    subtitle: "350 ml · Moroccan Argan Oil & Hydrolyzed Keratin",
-    price: 864,
-    mrp: 960,
-    tag: "Salon Pro",
-    rating: 4.5,
-    reviewCount: 198,
-    inStock: true,
-    visualForm: "shampoo",
-    surfaceTone: "#F5F0EA",
-    accentTone: "#7D5A3C",
-    description: "Beaver Damage Repair Argan Oil of Morocco Conditioner (350 ml) Strenghten, Repair and Brighten Infused with Argan Oil of Morocco, the conditioner soothes dry, damaged hair to leave it soft, manageable and noticeably smoother.",
-    keyIngredients: ["Moroccan Argan Oil","Hydrolyzed Keratin","Sulfate-Free Amino Cleanser"],
-    howToUse: "After shampooing, glide through damp mid-lengths to ends, wait 2–3 minutes, and rinse thoroughly.",
-    variants: [{"label":"350 ml","price":864,"mrp":960}],
-  },
-  {
-    id: "bf-201",
-    slug: "b0002_0001_0003",
-    category: "hair",
-    subCategory: "Masks & Treatments",
-    brand: "Beaver",
-    name: "Argan Oil of Morocco Serum",
-    subtitle: "150 ml · Moroccan Argan Oil & Hydrolyzed Keratin",
-    price: 783,
-    mrp: 870,
-    tag: "Salon Pro",
-    rating: 4.6,
-    reviewCount: 215,
-    inStock: true,
-    visualForm: "serum",
-    surfaceTone: "#F5F0EA",
-    accentTone: "#7D5A3C",
-    description: "Beaver Damage Repair Argan Oil of Morocco Leave-in Treatment Serum (150 ml) Argan oil (argania spinosa kernel oil) repairs the hair core, replenishes the nutrition, protects hair from heat damage, reduces the split-end, restores strength, shine softness and silky.",
-    keyIngredients: ["Moroccan Argan Oil","Hydrolyzed Keratin","Sulfate-Free Amino Cleanser"],
-    howToUse: "Apply 1–2 drops evenly through damp or dry mid-lengths and ends before styling.",
-    variants: [{"label":"150 ml","price":783,"mrp":870}],
-  },
-  {
     id: "bf-202",
     slug: "a0007_0001_0005",
     category: "skin",
@@ -6124,204 +6005,6 @@ const CORE_PRODUCTS: Product[] = [
     variants: [{"label":"150 g","price":865,"mrp":910}],
   },
   {
-    id: "bf-234",
-    slug: "b0002_0001_0002",
-    category: "hair",
-    subCategory: "Shampoo & Bond Care",
-    brand: "Beaver",
-    name: "Argan Oil of Morocco Shampoo",
-    subtitle: "350 ml · Moroccan Argan Oil & Hydrolyzed Keratin",
-    price: 864,
-    mrp: 960,
-    tag: "Salon Pro",
-    rating: 4.9,
-    reviewCount: 206,
-    inStock: true,
-    visualForm: "shampoo",
-    surfaceTone: "#F5F0EA",
-    accentTone: "#7D5A3C",
-    description: "Beaver Damage Repair Argan Oil of Morocco Shampoo (350 ml) Strenghten, Repair and Brighten A lightweight and repairing formula infused with argan oil of morocco to protect, nourish, penetrate the hair and plump up the cuticle from the inside out.",
-    keyIngredients: ["Moroccan Argan Oil","Hydrolyzed Keratin","Sulfate-Free Amino Cleanser"],
-    howToUse: "Massage into wet scalp and hair to build a gentle lather, then rinse clean with lukewarm water.",
-    variants: [{"label":"350 ml","price":864,"mrp":960}],
-  },
-  {
-    id: "bf-235",
-    slug: "b0002_0001_0004",
-    category: "hair",
-    subCategory: "Shampoo & Bond Care",
-    brand: "Beaver",
-    name: "Cherry Blossom Conditioner",
-    subtitle: "350 ml · Prunus Serrulata Cherry Blossom & Glycerin",
-    price: 864,
-    mrp: 960,
-    tag: "Salon Pro",
-    rating: 4.5,
-    reviewCount: 33,
-    inStock: true,
-    visualForm: "shampoo",
-    surfaceTone: "#F5F0EA",
-    accentTone: "#7D5A3C",
-    description: "(350 ml) Balance, Soften and Weightless This luxurious conditioner both moisturises and detangles hair without adding extra weight making it perfect for those looking to thicken fine or limp hair.",
-    keyIngredients: ["Prunus Serrulata Cherry Blossom","Glycerin","Sulfate-Free Botanical Base"],
-    howToUse: "After shampooing, glide through damp mid-lengths to ends, wait 2–3 minutes, and rinse thoroughly.",
-    variants: [{"label":"350 ml","price":864,"mrp":960}],
-  },
-  {
-    id: "bf-236",
-    slug: "b0002_0001_0005",
-    category: "hair",
-    subCategory: "Shampoo & Bond Care",
-    brand: "Beaver",
-    name: "Cherry Blossom Shampoo",
-    subtitle: "350 ml · Prunus Serrulata Cherry Blossom & Glycerin",
-    price: 864,
-    mrp: 960,
-    tag: "Salon Pro",
-    rating: 4.6,
-    reviewCount: 50,
-    inStock: true,
-    visualForm: "shampoo",
-    surfaceTone: "#F5F0EA",
-    accentTone: "#7D5A3C",
-    description: "(350 ml) Balance, Soften and Weightless This innovative formula with cherry blossom extracts, balances and energizes the scalp and fortifies the bulb while restoring strength, density and vitality to hair.",
-    keyIngredients: ["Prunus Serrulata Cherry Blossom","Glycerin","Sulfate-Free Botanical Base"],
-    howToUse: "Massage into wet scalp and hair to build a gentle lather, then rinse clean with lukewarm water.",
-    variants: [{"label":"350 ml","price":864,"mrp":960}],
-  },
-  {
-    id: "bf-237",
-    slug: "b0002_0001_0006",
-    category: "hair",
-    subCategory: "Shampoo & Bond Care",
-    brand: "Beaver",
-    name: "Coconut Oil and Milk Conditioner",
-    subtitle: "350 ml · Organic Coconut Oil & Coconut Milk Protein",
-    price: 864,
-    mrp: 960,
-    tag: "Salon Pro",
-    rating: 4.7,
-    reviewCount: 67,
-    inStock: true,
-    visualForm: "shampoo",
-    surfaceTone: "#F5F0EA",
-    accentTone: "#7D5A3C",
-    description: "Beaver Moisturizing Coconut Oil and Milk Conditioner (350 ml) Hydrate, Strengthen and Elastic Formulated with a super moisturising blend of coconut oil and aloe, it effectively helps to smooth and hydrate without weighing the hair down and promotes softer healthier hair.",
-    keyIngredients: ["Organic Coconut Oil","Coconut Milk Protein","Quinoa Seed Extract"],
-    howToUse: "After shampooing, glide through damp mid-lengths to ends, wait 2–3 minutes, and rinse thoroughly.",
-    variants: [{"label":"350 ml","price":864,"mrp":960}],
-  },
-  {
-    id: "bf-238",
-    slug: "b0002_0001_0007",
-    category: "hair",
-    subCategory: "Shampoo & Bond Care",
-    brand: "Beaver",
-    name: "Coconut Oil and Milk Shampoo",
-    subtitle: "350 ml · Organic Coconut Oil & Coconut Milk Protein",
-    price: 864,
-    mrp: 960,
-    tag: "Salon Pro",
-    rating: 4.8,
-    reviewCount: 84,
-    inStock: true,
-    visualForm: "shampoo",
-    surfaceTone: "#F5F0EA",
-    accentTone: "#7D5A3C",
-    description: "Beaver Moisturizing Coconut Oil and Milk Shampoo (350 ml) Hydrate, Strengthen and Elastic Formulated with a super moisturising blend o coconut oil and aloe vera extracts, it cleanses the hair without drying, and helps to smooth and protect unruly hair.",
-    keyIngredients: ["Organic Coconut Oil","Coconut Milk Protein","Quinoa Seed Extract"],
-    howToUse: "Massage into wet scalp and hair to build a gentle lather, then rinse clean with lukewarm water.",
-    variants: [{"label":"350 ml","price":864,"mrp":960}],
-  },
-  {
-    id: "bf-239",
-    slug: "b0002_0001_0008",
-    category: "hair",
-    subCategory: "Shampoo & Bond Care",
-    brand: "Beaver",
-    name: "Marula Oil Conditioner",
-    subtitle: "350 ml · Cold-Pressed Marula Oil & Antioxidant Oleic Acid",
-    price: 864,
-    mrp: 960,
-    tag: "Salon Pro",
-    rating: 4.9,
-    reviewCount: 101,
-    inStock: true,
-    visualForm: "shampoo",
-    surfaceTone: "#F5F0EA",
-    accentTone: "#7D5A3C",
-    description: "Beaver Marula Oil Miracle Beauty Oil Conditioner (350 ml) Nourish, Smooth, Brighten and Volume Infused with marula oil, reveals soft, lustrous hair while protecting colour vibrancy with this luxurious, concentrated daily hydrating conditioner.",
-    keyIngredients: ["Cold-Pressed Marula Oil","Antioxidant Oleic Acid","Vitamin E"],
-    howToUse: "After shampooing, glide through damp mid-lengths to ends, wait 2–3 minutes, and rinse thoroughly.",
-    variants: [{"label":"350 ml","price":864,"mrp":960}],
-  },
-  {
-    id: "bf-240",
-    slug: "b0002_0001_0009",
-    category: "hair",
-    subCategory: "Shampoo & Bond Care",
-    brand: "Beaver",
-    name: "Marula Oil Shampoo",
-    subtitle: "350 ml · Cold-Pressed Marula Oil & Antioxidant Oleic Acid",
-    price: 864,
-    mrp: 960,
-    tag: "Salon Pro",
-    rating: 4.5,
-    reviewCount: 118,
-    inStock: true,
-    visualForm: "shampoo",
-    surfaceTone: "#F5F0EA",
-    accentTone: "#7D5A3C",
-    description: "Beaver Marula Oil Miracle Beauty Oil Shampoo (350 ml) Nourish, Smooth, Brighten and Volume Enriched with Marula Oils, Promote shine while natural moisturisers help to smooth and gloss the hair’s surface. Features Brings deep nourishing and long-lasting moisturizing to dry & frizz hair.",
-    keyIngredients: ["Cold-Pressed Marula Oil","Antioxidant Oleic Acid","Vitamin E"],
-    howToUse: "Massage into wet scalp and hair to build a gentle lather, then rinse clean with lukewarm water.",
-    variants: [{"label":"350 ml","price":864,"mrp":960}],
-  },
-  {
-    id: "bf-241",
-    slug: "b0002_0001_0010",
-    category: "hair",
-    subCategory: "Shampoo & Bond Care",
-    brand: "Beaver",
-    name: "Tea Tree Conditioner",
-    subtitle: "350 ml · Australian Tea Tree Oil & Peppermint Extract",
-    price: 864,
-    mrp: 960,
-    tag: "Salon Pro",
-    rating: 4.6,
-    reviewCount: 135,
-    inStock: true,
-    visualForm: "shampoo",
-    surfaceTone: "#F5F0EA",
-    accentTone: "#7D5A3C",
-    description: "Beaver essential oil of Tea Tree purifying Conditioner (350 ml) Refresh, Anti-Dandruff and soothe Oil from Australian tea tree is known for its antibacterial properties, it also works as an auxiliary product in the control of fungal infections.",
-    keyIngredients: ["Australian Tea Tree Oil","Peppermint Extract","Chamomile Balm"],
-    howToUse: "After shampooing, glide through damp mid-lengths to ends, wait 2–3 minutes, and rinse thoroughly.",
-    variants: [{"label":"350 ml","price":864,"mrp":960}],
-  },
-  {
-    id: "bf-242",
-    slug: "b0002_0001_0011",
-    category: "hair",
-    subCategory: "Shampoo & Bond Care",
-    brand: "Beaver",
-    name: "Tea Tree Shampoo",
-    subtitle: "350 ml · Australian Tea Tree Oil & Peppermint Extract",
-    price: 864,
-    mrp: 960,
-    tag: "Salon Pro",
-    rating: 4.7,
-    reviewCount: 152,
-    inStock: true,
-    visualForm: "shampoo",
-    surfaceTone: "#F5F0EA",
-    accentTone: "#7D5A3C",
-    description: "Beaver essential oil of Tea Tree purifying Conditioner (350 ml) Refresh, Anti-Dandruff and soothe Oil from Australian tea tree is known for its antibacterial properties, it also works as an auxiliary product in the control of fungal infections.",
-    keyIngredients: ["Australian Tea Tree Oil","Peppermint Extract","Chamomile Balm"],
-    howToUse: "Massage into wet scalp and hair to build a gentle lather, then rinse clean with lukewarm water.",
-    variants: [{"label":"350 ml","price":864,"mrp":960}],
-  },
-  {
     id: "bf-243",
     slug: "b0003-02-01-01-100",
     category: "skin",
@@ -6641,21 +6324,21 @@ const CORE_PRODUCTS: Product[] = [
     brand: "The Ordinary",
     name: "Buffet (30 ml)",
     subtitle: "30 ml · Matrixyl 3000 & Synthe-6 & SYN-AKE Peptide Complex",
-    price: 2600,
+    price: 1950,
     mrp: null,
     tag: "Bestseller",
     rating: 4.6,
     reviewCount: 200,
     inStock: true,
     visualForm: "serum",
-    imageUrl: "https://cdn.shopify.com/s/files/1/0285/1763/0090/products/rdn-buffet-30ml.png?v=1626269615",
-    galleryImages: ["https://cdn.shopify.com/s/files/1/0285/1763/0090/products/rdn-buffet-30ml.png?v=1626269615","https://cdn.shopify.com/s/files/1/0285/1763/0090/products/rdn-buffet-swatch.jpg?v=1626269615"],
+    imageUrl: "https://media.beautiful.in/media/catalog/product/cache/7c9a3bac3226bb16a4e00479967ed6c2/_/7/_769915190403-main.jpg",
+    galleryImages: ["https://media.beautiful.in/media/catalog/product/cache/7c9a3bac3226bb16a4e00479967ed6c2/_/7/_769915190403-main.jpg","https://media.beautiful.in/media/catalog/product/cache/7c9a3bac3226bb16a4e00479967ed6c2/_/7/_769915190403-2.jpg"],
     surfaceTone: "#F2F1EE",
     accentTone: "#262626",
-    description: "Technology This formula combines a comprehensive array of studied technologies to target multiple signs of aging at once. The technologies are Matrixyl™ 3000 peptide complex (with palmitoyl tetrapeptide-7), Matrixyl™ synthe'6™ peptide complex (with palmitoyl tripeptide-38), SYN™-AKE peptide complex.",
+    description: "This multi-peptide serum combines Matrixyl 3000, Matrixyl synthe'6, SYN-AKE, and ARGIRELOX peptide complexes with amino acids and hyaluronic acids to target multiple visible signs of aging.",
     keyIngredients: ["Matrixyl 3000 & Synthe-6","SYN-AKE Peptide Complex","11 Skin-Friendly Amino Acids","Hyaluronic Acid"],
-    howToUse: "Pat or press gently onto clean skin morning and evening before moisturizer.",
-    variants: [{"label":"30 ml","price":2600,"mrp":null}],
+    howToUse: "Apply a few drops to the face in the morning and evening after cleansing and before creams.",
+    variants: [{"label":"30 ml","price":1950,"mrp":null}],
   },
   {
     id: "bf-257",
@@ -9214,28 +8897,6 @@ const CORE_PRODUCTS: Product[] = [
     keyIngredients: ["Royal Jelly Conditioning Complex","Ammonia-Free Crème Colorant","Shine-Locking Nutrient Masque"],
     howToUse: "Put on the included gloves, mix developer and crème colourant evenly, apply through damp hair and leave for 20 minutes, then rinse and seal with the royal jelly shine masque.",
     variants: [{"label":"200 Ebony Black","price":525,"mrp":550,"swatchHex":"#1B1918"},{"label":"300 Darkest Brown","price":525,"mrp":550,"swatchHex":"#2F221C"},{"label":"316 Burgundy","price":525,"mrp":550,"swatchHex":"#5C1B33"},{"label":"323 Sonam's Dark Chocolate","price":525,"mrp":550,"swatchHex":"#3C261E"},{"label":"360 Black Cherry","price":525,"mrp":550,"swatchHex":"#421621"},{"label":"400 Dark Brown","price":525,"mrp":550,"swatchHex":"#483024"},{"label":"415 Iced Chocolate","price":525,"mrp":550,"swatchHex":"#4A3228"},{"label":"500 Medium Brown","price":525,"mrp":550,"swatchHex":"#624333"},{"label":"530 Praline Brown","price":525,"mrp":550,"swatchHex":"#7A523B"},{"label":"535 Chocolate","price":525,"mrp":550,"swatchHex":"#583526"},{"label":"550 Mahogany","price":525,"mrp":550,"swatchHex":"#6E2E2B"}],
-  },
-  {
-    id: "bf-368",
-    slug: "k0003-106",
-    category: "hair",
-    subCategory: "Styling",
-    brand: "Keune",
-    name: "Style High Impact Spray Nº106 (300 ml)",
-    subtitle: "300 ml · Level 10 Ultra-Strong Hold · UV Shield & Natural Shine",
-    price: 1283,
-    mrp: 1350,
-    tag: "Salon Pro",
-    rating: 4.8,
-    reviewCount: 94,
-    inStock: true,
-    visualForm: "shampoo",
-    surfaceTone: "#F5F5FA",
-    accentTone: "#4F46E5",
-    description: "Keune's maximum level-10 fixing hairspray delivering 24-hour structured hold with natural sheen, humidity resistance, and an integrated UV filter to shield styles from sun stress.",
-    keyIngredients: ["High-Hold Styling Polymers","UV Sun Filter","Humidity-Lock Conditioning Resin"],
-    howToUse: "Shake well and mist evenly 25–30 cm away over styled dry hair to lock updos, waves, and structured looks all day.",
-    variants: [{"label":"300 ml","price":1283,"mrp":1350}],
   },
   {
     id: "bf-369",
@@ -13536,17 +13197,19 @@ const CORE_PRODUCTS: Product[] = [
     name: "Berries Fairness Facial Mask (25 ml)",
     subtitle: "25 ml · Brightening Essence Mask",
     price: 99,
-    mrp: 99,
+    mrp: null,
     rating: 4.5,
     reviewCount: 70,
     inStock: true,
     visualForm: "serum",
+    imageUrl: "https://media.beautiful.in/media/catalog/product/cache/7c9a3bac3226bb16a4e00479967ed6c2/_/8/_8809311914264-main.jpg",
+    galleryImages: ["https://media.beautiful.in/media/catalog/product/cache/7c9a3bac3226bb16a4e00479967ed6c2/_/8/_8809311914264-main.jpg","https://media.beautiful.in/media/catalog/product/cache/7c9a3bac3226bb16a4e00479967ed6c2/_/8/_8809311914264-2.jpg","https://media.beautiful.in/media/catalog/product/cache/7c9a3bac3226bb16a4e00479967ed6c2/_/8/_8809311914264-3.jpg"],
     surfaceTone: "#FDF6F9",
     accentTone: "#9D174D",
     description: "Berries Fairness Facial Mask (25 ml) is a Korean essence facial mask drenched in 25 ml of concentrated berries botanical extract to deeply hydrate, soothe fatigue, and brighten dull skin in 15 minutes.",
     keyIngredients: ["Berries Extract","Niacinamide","Sodium Hyaluronate","Botanical Essence Complex"],
     howToUse: "Unfold and place the sheet mask onto clean, toned skin for 10–15 minutes, remove, and gently pat remaining essence until absorbed.",
-    variants: [{"label":"25 ml","price":99,"mrp":99}],
+    variants: [{"label":"25 ml","price":99,"mrp":null}],
   },
   {
     id: "bf-552",
@@ -13557,17 +13220,19 @@ const CORE_PRODUCTS: Product[] = [
     name: "Papaya Fairness Facial Mask (25 ml)",
     subtitle: "25 ml · Brightening Essence Mask",
     price: 99,
-    mrp: 99,
+    mrp: null,
     rating: 4.5,
     reviewCount: 71,
     inStock: true,
     visualForm: "serum",
+    imageUrl: "https://media.beautiful.in/media/catalog/product/cache/7c9a3bac3226bb16a4e00479967ed6c2/_/8/_8809311914288-main.jpg",
+    galleryImages: ["https://media.beautiful.in/media/catalog/product/cache/7c9a3bac3226bb16a4e00479967ed6c2/_/8/_8809311914288-main.jpg","https://media.beautiful.in/media/catalog/product/cache/7c9a3bac3226bb16a4e00479967ed6c2/_/8/_8809311914288-5.jpg","https://media.beautiful.in/media/catalog/product/cache/7c9a3bac3226bb16a4e00479967ed6c2/_/8/_8809311914288-4.jpg","https://media.beautiful.in/media/catalog/product/cache/7c9a3bac3226bb16a4e00479967ed6c2/_/8/_8809311914288-3.jpg","https://media.beautiful.in/media/catalog/product/cache/7c9a3bac3226bb16a4e00479967ed6c2/_/8/_8809311914288-2.jpg"],
     surfaceTone: "#FDF6F9",
     accentTone: "#9D174D",
     description: "Papaya Fairness Facial Mask (25 ml) is a Korean essence facial mask drenched in 25 ml of concentrated papaya botanical extract to deeply hydrate, soothe fatigue, and brighten dull skin in 15 minutes.",
     keyIngredients: ["Papaya Extract","Niacinamide","Sodium Hyaluronate","Botanical Essence Complex"],
     howToUse: "Unfold and place the sheet mask onto clean, toned skin for 10–15 minutes, remove, and gently pat remaining essence until absorbed.",
-    variants: [{"label":"25 ml","price":99,"mrp":99}],
+    variants: [{"label":"25 ml","price":99,"mrp":null}],
   },
   {
     id: "bf-553",
@@ -13578,17 +13243,19 @@ const CORE_PRODUCTS: Product[] = [
     name: "Aloe Vera Fairness Facial Mask (25 ml)",
     subtitle: "25 ml · Brightening Essence Mask",
     price: 99,
-    mrp: 99,
+    mrp: null,
     rating: 4.5,
     reviewCount: 72,
     inStock: true,
     visualForm: "serum",
+    imageUrl: "https://media.beautiful.in/media/catalog/product/cache/7c9a3bac3226bb16a4e00479967ed6c2/_/8/_8809311914271-main.jpg",
+    galleryImages: ["https://media.beautiful.in/media/catalog/product/cache/7c9a3bac3226bb16a4e00479967ed6c2/_/8/_8809311914271-main.jpg","https://media.beautiful.in/media/catalog/product/cache/7c9a3bac3226bb16a4e00479967ed6c2/_/8/_8809311914271-5.jpg","https://media.beautiful.in/media/catalog/product/cache/7c9a3bac3226bb16a4e00479967ed6c2/_/8/_8809311914271-4.jpg","https://media.beautiful.in/media/catalog/product/cache/7c9a3bac3226bb16a4e00479967ed6c2/_/8/_8809311914271-3.jpg","https://media.beautiful.in/media/catalog/product/cache/7c9a3bac3226bb16a4e00479967ed6c2/_/8/_8809311914271-2.jpg","https://media.beautiful.in/media/catalog/product/cache/7c9a3bac3226bb16a4e00479967ed6c2/_/8/_8809311914271-6.jpg"],
     surfaceTone: "#FDF6F9",
     accentTone: "#9D174D",
     description: "Aloe Vera Fairness Facial Mask (25 ml) is a Korean essence facial mask drenched in 25 ml of concentrated aloe vera botanical extract to deeply hydrate, soothe fatigue, and brighten dull skin in 15 minutes.",
     keyIngredients: ["Aloe Vera Extract","Niacinamide","Sodium Hyaluronate","Botanical Essence Complex"],
     howToUse: "Unfold and place the sheet mask onto clean, toned skin for 10–15 minutes, remove, and gently pat remaining essence until absorbed.",
-    variants: [{"label":"25 ml","price":99,"mrp":99}],
+    variants: [{"label":"25 ml","price":99,"mrp":null}],
   },
   {
     id: "bf-554",
@@ -13599,17 +13266,19 @@ const CORE_PRODUCTS: Product[] = [
     name: "Cucumber Fairness Facial Mask (25 ml)",
     subtitle: "25 ml · Brightening Essence Mask",
     price: 99,
-    mrp: 99,
+    mrp: null,
     rating: 4.5,
     reviewCount: 73,
     inStock: true,
     visualForm: "serum",
+    imageUrl: "https://media.beautiful.in/media/catalog/product/cache/7c9a3bac3226bb16a4e00479967ed6c2/_/8/_8809311914257-main.jpg",
+    galleryImages: ["https://media.beautiful.in/media/catalog/product/cache/7c9a3bac3226bb16a4e00479967ed6c2/_/8/_8809311914257-main.jpg","https://media.beautiful.in/media/catalog/product/cache/7c9a3bac3226bb16a4e00479967ed6c2/_/8/_8809311914257-2.jpg","https://media.beautiful.in/media/catalog/product/cache/7c9a3bac3226bb16a4e00479967ed6c2/_/8/_8809311914257-3.jpg"],
     surfaceTone: "#FDF6F9",
     accentTone: "#9D174D",
     description: "Cucumber Fairness Facial Mask (25 ml) is a Korean essence facial mask drenched in 25 ml of concentrated cucumber botanical extract to deeply hydrate, soothe fatigue, and brighten dull skin in 15 minutes.",
     keyIngredients: ["Cucumber Extract","Niacinamide","Sodium Hyaluronate","Botanical Essence Complex"],
     howToUse: "Unfold and place the sheet mask onto clean, toned skin for 10–15 minutes, remove, and gently pat remaining essence until absorbed.",
-    variants: [{"label":"25 ml","price":99,"mrp":99}],
+    variants: [{"label":"25 ml","price":99,"mrp":null}],
   },
   {
     id: "bf-555",
@@ -13620,17 +13289,19 @@ const CORE_PRODUCTS: Product[] = [
     name: "Herbs Fairness Facial Mask (25 ml)",
     subtitle: "25 ml · Brightening Essence Mask",
     price: 99,
-    mrp: 99,
+    mrp: null,
     rating: 4.5,
     reviewCount: 74,
     inStock: true,
     visualForm: "serum",
+    imageUrl: "https://media.beautiful.in/media/catalog/product/cache/7c9a3bac3226bb16a4e00479967ed6c2/_/8/_8809311914240-main.jpg",
+    galleryImages: ["https://media.beautiful.in/media/catalog/product/cache/7c9a3bac3226bb16a4e00479967ed6c2/_/8/_8809311914240-main.jpg"],
     surfaceTone: "#FDF6F9",
     accentTone: "#9D174D",
     description: "Herbs Fairness Facial Mask (25 ml) is a Korean essence facial mask drenched in 25 ml of concentrated herbs botanical extract to deeply hydrate, soothe fatigue, and brighten dull skin in 15 minutes.",
     keyIngredients: ["Herbs Extract","Niacinamide","Sodium Hyaluronate","Botanical Essence Complex"],
     howToUse: "Unfold and place the sheet mask onto clean, toned skin for 10–15 minutes, remove, and gently pat remaining essence until absorbed.",
-    variants: [{"label":"25 ml","price":99,"mrp":99}],
+    variants: [{"label":"25 ml","price":99,"mrp":null}],
   },
   {
     id: "bf-556",
@@ -13641,17 +13312,19 @@ const CORE_PRODUCTS: Product[] = [
     name: "Lemon Lime Fairness Facial Mask (25 ml)",
     subtitle: "25 ml · Brightening Essence Mask",
     price: 99,
-    mrp: 99,
+    mrp: null,
     rating: 4.5,
     reviewCount: 75,
     inStock: true,
     visualForm: "serum",
+    imageUrl: "https://media.beautiful.in/media/catalog/product/cache/7c9a3bac3226bb16a4e00479967ed6c2/_/8/_8809311914233-main.jpg",
+    galleryImages: ["https://media.beautiful.in/media/catalog/product/cache/7c9a3bac3226bb16a4e00479967ed6c2/_/8/_8809311914233-main.jpg","https://media.beautiful.in/media/catalog/product/cache/7c9a3bac3226bb16a4e00479967ed6c2/_/8/_8809311914233-2.jpg"],
     surfaceTone: "#FDF6F9",
     accentTone: "#9D174D",
     description: "Lemon Lime Fairness Facial Mask (25 ml) is a Korean essence facial mask drenched in 25 ml of concentrated lemon lime botanical extract to deeply hydrate, soothe fatigue, and brighten dull skin in 15 minutes.",
     keyIngredients: ["Lemon Lime Extract","Niacinamide","Sodium Hyaluronate","Botanical Essence Complex"],
     howToUse: "Unfold and place the sheet mask onto clean, toned skin for 10–15 minutes, remove, and gently pat remaining essence until absorbed.",
-    variants: [{"label":"25 ml","price":99,"mrp":99}],
+    variants: [{"label":"25 ml","price":99,"mrp":null}],
   },
   {
     id: "bf-557",
@@ -13662,17 +13335,19 @@ const CORE_PRODUCTS: Product[] = [
     name: "Neem Essential Facial Sheet Mask (25 ml)",
     subtitle: "25 ml · Korea Essential Sheet Mask",
     price: 129,
-    mrp: 129,
+    mrp: null,
     rating: 4.5,
     reviewCount: 76,
     inStock: true,
     visualForm: "serum",
+    imageUrl: "https://media.beautiful.in/media/catalog/product/cache/7c9a3bac3226bb16a4e00479967ed6c2/_/8/_8809311916510-main.jpg",
+    galleryImages: ["https://media.beautiful.in/media/catalog/product/cache/7c9a3bac3226bb16a4e00479967ed6c2/_/8/_8809311916510-main.jpg","https://media.beautiful.in/media/catalog/product/cache/7c9a3bac3226bb16a4e00479967ed6c2/_/8/_8809311916510-2.jpg","https://media.beautiful.in/media/catalog/product/cache/7c9a3bac3226bb16a4e00479967ed6c2/_/8/_8809311916510-6.jpg","https://media.beautiful.in/media/catalog/product/cache/7c9a3bac3226bb16a4e00479967ed6c2/_/8/_8809311916510-5.jpg","https://media.beautiful.in/media/catalog/product/cache/7c9a3bac3226bb16a4e00479967ed6c2/_/8/_8809311916510-4.jpg","https://media.beautiful.in/media/catalog/product/cache/7c9a3bac3226bb16a4e00479967ed6c2/_/8/_8809311916510-3.jpg"],
     surfaceTone: "#FDF6F9",
     accentTone: "#9D174D",
     description: "Neem Essential Facial Sheet Mask (25 ml) is a Korean essence facial mask drenched in 25 ml of concentrated neem botanical extract to deeply hydrate, soothe fatigue, and brighten dull skin in 15 minutes.",
     keyIngredients: ["Neem Extract","Niacinamide","Sodium Hyaluronate","Botanical Essence Complex"],
     howToUse: "Unfold and place the sheet mask onto clean, toned skin for 10–15 minutes, remove, and gently pat remaining essence until absorbed.",
-    variants: [{"label":"25 ml","price":129,"mrp":129}],
+    variants: [{"label":"25 ml","price":129,"mrp":null}],
   },
   {
     id: "bf-558",
@@ -13683,17 +13358,19 @@ const CORE_PRODUCTS: Product[] = [
     name: "Turmeric Essential Facial Sheet Mask (25 ml)",
     subtitle: "25 ml · Korea Essential Sheet Mask",
     price: 129,
-    mrp: 129,
+    mrp: null,
     rating: 4.5,
     reviewCount: 77,
     inStock: true,
     visualForm: "serum",
+    imageUrl: "https://media.beautiful.in/media/catalog/product/cache/7c9a3bac3226bb16a4e00479967ed6c2/_/8/_8809311916534-main.jpg",
+    galleryImages: ["https://media.beautiful.in/media/catalog/product/cache/7c9a3bac3226bb16a4e00479967ed6c2/_/8/_8809311916534-main.jpg","https://media.beautiful.in/media/catalog/product/cache/7c9a3bac3226bb16a4e00479967ed6c2/_/8/_8809311916534-2.jpg"],
     surfaceTone: "#FDF6F9",
     accentTone: "#9D174D",
     description: "Turmeric Essential Facial Sheet Mask (25 ml) is a Korean essence facial mask drenched in 25 ml of concentrated turmeric botanical extract to deeply hydrate, soothe fatigue, and brighten dull skin in 15 minutes.",
     keyIngredients: ["Turmeric Extract","Niacinamide","Sodium Hyaluronate","Botanical Essence Complex"],
     howToUse: "Unfold and place the sheet mask onto clean, toned skin for 10–15 minutes, remove, and gently pat remaining essence until absorbed.",
-    variants: [{"label":"25 ml","price":129,"mrp":129}],
+    variants: [{"label":"25 ml","price":129,"mrp":null}],
   },
   {
     id: "bf-559",
@@ -13704,17 +13381,19 @@ const CORE_PRODUCTS: Product[] = [
     name: "Tea Tree Essential Facial Sheet Mask (25 ml)",
     subtitle: "25 ml · Korea Essential Sheet Mask",
     price: 129,
-    mrp: 129,
+    mrp: null,
     rating: 4.5,
     reviewCount: 38,
     inStock: true,
     visualForm: "serum",
+    imageUrl: "https://media.beautiful.in/media/catalog/product/cache/7c9a3bac3226bb16a4e00479967ed6c2/_/8/_8809311916404-main.jpg",
+    galleryImages: ["https://media.beautiful.in/media/catalog/product/cache/7c9a3bac3226bb16a4e00479967ed6c2/_/8/_8809311916404-main.jpg","https://media.beautiful.in/media/catalog/product/cache/7c9a3bac3226bb16a4e00479967ed6c2/_/8/_8809311916404-2.jpg","https://media.beautiful.in/media/catalog/product/cache/7c9a3bac3226bb16a4e00479967ed6c2/_/8/_8809311916404-3.jpg"],
     surfaceTone: "#FDF6F9",
     accentTone: "#9D174D",
     description: "Tea Tree Essential Facial Sheet Mask (25 ml) is a Korean essence facial mask drenched in 25 ml of concentrated tea tree botanical extract to deeply hydrate, soothe fatigue, and brighten dull skin in 15 minutes.",
     keyIngredients: ["Tea Tree Extract","Niacinamide","Sodium Hyaluronate","Botanical Essence Complex"],
     howToUse: "Unfold and place the sheet mask onto clean, toned skin for 10–15 minutes, remove, and gently pat remaining essence until absorbed.",
-    variants: [{"label":"25 ml","price":129,"mrp":129}],
+    variants: [{"label":"25 ml","price":129,"mrp":null}],
   },
   {
     id: "bf-560",
@@ -13725,17 +13404,19 @@ const CORE_PRODUCTS: Product[] = [
     name: "Rose Essential Facial Sheet Mask (25 ml)",
     subtitle: "25 ml · Korea Essential Sheet Mask",
     price: 129,
-    mrp: 129,
+    mrp: null,
     rating: 4.5,
     reviewCount: 39,
     inStock: true,
     visualForm: "serum",
+    imageUrl: "https://media.beautiful.in/media/catalog/product/cache/7c9a3bac3226bb16a4e00479967ed6c2/_/8/_8809311916398-main.jpg",
+    galleryImages: ["https://media.beautiful.in/media/catalog/product/cache/7c9a3bac3226bb16a4e00479967ed6c2/_/8/_8809311916398-main.jpg","https://media.beautiful.in/media/catalog/product/cache/7c9a3bac3226bb16a4e00479967ed6c2/_/8/_8809311916398-2.jpg","https://media.beautiful.in/media/catalog/product/cache/7c9a3bac3226bb16a4e00479967ed6c2/_/8/_8809311916398-6.jpg","https://media.beautiful.in/media/catalog/product/cache/7c9a3bac3226bb16a4e00479967ed6c2/_/8/_8809311916398-5.jpg","https://media.beautiful.in/media/catalog/product/cache/7c9a3bac3226bb16a4e00479967ed6c2/_/8/_8809311916398-4.jpg","https://media.beautiful.in/media/catalog/product/cache/7c9a3bac3226bb16a4e00479967ed6c2/_/8/_8809311916398-3.jpg"],
     surfaceTone: "#FDF6F9",
     accentTone: "#9D174D",
     description: "Rose Essential Facial Sheet Mask (25 ml) is a Korean essence facial mask drenched in 25 ml of concentrated rose botanical extract to deeply hydrate, soothe fatigue, and brighten dull skin in 15 minutes.",
     keyIngredients: ["Rose Extract","Niacinamide","Sodium Hyaluronate","Botanical Essence Complex"],
     howToUse: "Unfold and place the sheet mask onto clean, toned skin for 10–15 minutes, remove, and gently pat remaining essence until absorbed.",
-    variants: [{"label":"25 ml","price":129,"mrp":129}],
+    variants: [{"label":"25 ml","price":129,"mrp":null}],
   },
   {
     id: "bf-561",
@@ -13746,17 +13427,19 @@ const CORE_PRODUCTS: Product[] = [
     name: "Coconut Essential Facial Sheet Mask (25 ml)",
     subtitle: "25 ml · Korea Essential Sheet Mask",
     price: 129,
-    mrp: 129,
+    mrp: null,
     rating: 4.5,
     reviewCount: 40,
     inStock: true,
     visualForm: "serum",
+    imageUrl: "https://media.beautiful.in/media/catalog/product/cache/7c9a3bac3226bb16a4e00479967ed6c2/_/8/_8809311916381-main.jpg",
+    galleryImages: ["https://media.beautiful.in/media/catalog/product/cache/7c9a3bac3226bb16a4e00479967ed6c2/_/8/_8809311916381-main.jpg","https://media.beautiful.in/media/catalog/product/cache/7c9a3bac3226bb16a4e00479967ed6c2/_/8/_8809311916381-2.jpg"],
     surfaceTone: "#FDF6F9",
     accentTone: "#9D174D",
     description: "Coconut Essential Facial Sheet Mask (25 ml) is a Korean essence facial mask drenched in 25 ml of concentrated coconut botanical extract to deeply hydrate, soothe fatigue, and brighten dull skin in 15 minutes.",
     keyIngredients: ["Coconut Extract","Niacinamide","Sodium Hyaluronate","Botanical Essence Complex"],
     howToUse: "Unfold and place the sheet mask onto clean, toned skin for 10–15 minutes, remove, and gently pat remaining essence until absorbed.",
-    variants: [{"label":"25 ml","price":129,"mrp":129}],
+    variants: [{"label":"25 ml","price":129,"mrp":null}],
   },
   {
     id: "bf-562",
@@ -13767,17 +13450,19 @@ const CORE_PRODUCTS: Product[] = [
     name: "Charcoal Premium Facial Sheet Mask (25 ml)",
     subtitle: "25 ml · Korea Essential Sheet Mask",
     price: 149,
-    mrp: 149,
+    mrp: null,
     rating: 4.5,
     reviewCount: 41,
     inStock: true,
     visualForm: "serum",
+    imageUrl: "https://media.beautiful.in/media/catalog/product/cache/7c9a3bac3226bb16a4e00479967ed6c2/_/8/_8809311915704-main.jpg",
+    galleryImages: ["https://media.beautiful.in/media/catalog/product/cache/7c9a3bac3226bb16a4e00479967ed6c2/_/8/_8809311915704-main.jpg","https://media.beautiful.in/media/catalog/product/cache/7c9a3bac3226bb16a4e00479967ed6c2/_/8/_8809311915704-2.jpg","https://media.beautiful.in/media/catalog/product/cache/7c9a3bac3226bb16a4e00479967ed6c2/_/8/_8809311915704-3.jpg"],
     surfaceTone: "#FDF6F9",
     accentTone: "#9D174D",
     description: "Charcoal Premium Facial Sheet Mask (25 ml) is an activated Korean charcoal sheet mask soaked in 25 ml of purifying essence to unclog pores, absorb excess sebum, and leave skin fresh and balanced.",
     keyIngredients: ["Charcoal Extract","Niacinamide","Sodium Hyaluronate","Botanical Essence Complex"],
     howToUse: "Unfold and place the sheet mask onto clean, toned skin for 10–15 minutes, remove, and gently pat remaining essence until absorbed.",
-    variants: [{"label":"25 ml","price":149,"mrp":149}],
+    variants: [{"label":"25 ml","price":149,"mrp":null}],
   },
   {
     id: "bf-563",
@@ -13788,17 +13473,19 @@ const CORE_PRODUCTS: Product[] = [
     name: "Carrot Fairness EX Facial Mask (25 ml)",
     subtitle: "25 ml · Fairness EX Essence Mask",
     price: 119,
-    mrp: 119,
+    mrp: null,
     rating: 4.5,
     reviewCount: 42,
     inStock: true,
     visualForm: "serum",
+    imageUrl: "https://media.beautiful.in/media/catalog/product/cache/7c9a3bac3226bb16a4e00479967ed6c2/_/8/_8809624501373-main.jpg",
+    galleryImages: ["https://media.beautiful.in/media/catalog/product/cache/7c9a3bac3226bb16a4e00479967ed6c2/_/8/_8809624501373-main.jpg","https://media.beautiful.in/media/catalog/product/cache/7c9a3bac3226bb16a4e00479967ed6c2/_/8/_8809624501373-3.jpg","https://media.beautiful.in/media/catalog/product/cache/7c9a3bac3226bb16a4e00479967ed6c2/_/8/_8809624501373-2.jpg"],
     surfaceTone: "#FDF6F9",
     accentTone: "#9D174D",
     description: "Carrot Fairness EX Facial Mask (25 ml) is a Korean essence facial mask drenched in 25 ml of concentrated carrot botanical extract to deeply hydrate, soothe fatigue, and brighten dull skin in 15 minutes.",
     keyIngredients: ["Carrot Extract","Niacinamide","Sodium Hyaluronate","Botanical Essence Complex"],
     howToUse: "Unfold and place the sheet mask onto clean, toned skin for 10–15 minutes, remove, and gently pat remaining essence until absorbed.",
-    variants: [{"label":"25 ml","price":119,"mrp":119}],
+    variants: [{"label":"25 ml","price":119,"mrp":null}],
   },
   {
     id: "bf-564",
@@ -13809,17 +13496,19 @@ const CORE_PRODUCTS: Product[] = [
     name: "Avocado Fairness EX Facial Mask (25 ml)",
     subtitle: "25 ml · Fairness EX Essence Mask",
     price: 119,
-    mrp: 119,
+    mrp: null,
     rating: 4.5,
     reviewCount: 43,
     inStock: true,
     visualForm: "serum",
+    imageUrl: "https://media.beautiful.in/media/catalog/product/cache/7c9a3bac3226bb16a4e00479967ed6c2/_/8/_8809624501335-main.jpg",
+    galleryImages: ["https://media.beautiful.in/media/catalog/product/cache/7c9a3bac3226bb16a4e00479967ed6c2/_/8/_8809624501335-main.jpg","https://media.beautiful.in/media/catalog/product/cache/7c9a3bac3226bb16a4e00479967ed6c2/_/8/_8809624501335-2.jpg"],
     surfaceTone: "#FDF6F9",
     accentTone: "#9D174D",
     description: "Avocado Fairness EX Facial Mask (25 ml) is a Korean essence facial mask drenched in 25 ml of concentrated avocado botanical extract to deeply hydrate, soothe fatigue, and brighten dull skin in 15 minutes.",
     keyIngredients: ["Avocado Extract","Niacinamide","Sodium Hyaluronate","Botanical Essence Complex"],
     howToUse: "Unfold and place the sheet mask onto clean, toned skin for 10–15 minutes, remove, and gently pat remaining essence until absorbed.",
-    variants: [{"label":"25 ml","price":119,"mrp":119}],
+    variants: [{"label":"25 ml","price":119,"mrp":null}],
   },
   {
     id: "bf-565",
@@ -13830,17 +13519,19 @@ const CORE_PRODUCTS: Product[] = [
     name: "Honey Fairness EX Facial Mask (25 ml)",
     subtitle: "25 ml · Fairness EX Essence Mask",
     price: 119,
-    mrp: 119,
+    mrp: null,
     rating: 4.5,
     reviewCount: 44,
     inStock: true,
     visualForm: "serum",
+    imageUrl: "https://media.beautiful.in/media/catalog/product/cache/7c9a3bac3226bb16a4e00479967ed6c2/_/8/_8809624501366-main.jpg",
+    galleryImages: ["https://media.beautiful.in/media/catalog/product/cache/7c9a3bac3226bb16a4e00479967ed6c2/_/8/_8809624501366-main.jpg"],
     surfaceTone: "#FDF6F9",
     accentTone: "#9D174D",
     description: "Honey Fairness EX Facial Mask (25 ml) is a Korean essence facial mask drenched in 25 ml of concentrated honey botanical extract to deeply hydrate, soothe fatigue, and brighten dull skin in 15 minutes.",
     keyIngredients: ["Honey Extract","Niacinamide","Sodium Hyaluronate","Botanical Essence Complex"],
     howToUse: "Unfold and place the sheet mask onto clean, toned skin for 10–15 minutes, remove, and gently pat remaining essence until absorbed.",
-    variants: [{"label":"25 ml","price":119,"mrp":119}],
+    variants: [{"label":"25 ml","price":119,"mrp":null}],
   },
   {
     id: "bf-566",
@@ -13851,17 +13542,19 @@ const CORE_PRODUCTS: Product[] = [
     name: "Pomegranate Fairness Ex Facial Mask (25 ml)",
     subtitle: "25 ml · Brightening Essence Mask",
     price: 119,
-    mrp: 119,
+    mrp: null,
     rating: 4.5,
     reviewCount: 45,
     inStock: true,
     visualForm: "serum",
+    imageUrl: "https://media.beautiful.in/media/catalog/product/cache/7c9a3bac3226bb16a4e00479967ed6c2/_/8/_8809624501342-main.jpg",
+    galleryImages: ["https://media.beautiful.in/media/catalog/product/cache/7c9a3bac3226bb16a4e00479967ed6c2/_/8/_8809624501342-main.jpg","https://media.beautiful.in/media/catalog/product/cache/7c9a3bac3226bb16a4e00479967ed6c2/_/8/_8809624501342-2.jpg"],
     surfaceTone: "#FDF6F9",
     accentTone: "#9D174D",
     description: "Pomegranate Fairness Ex Facial Mask (25 ml) is a Korean essence facial mask drenched in 25 ml of concentrated pomegranate botanical extract to deeply hydrate, soothe fatigue, and brighten dull skin in 15 minutes.",
     keyIngredients: ["Pomegranate Extract","Niacinamide","Sodium Hyaluronate","Botanical Essence Complex"],
     howToUse: "Unfold and place the sheet mask onto clean, toned skin for 10–15 minutes, remove, and gently pat remaining essence until absorbed.",
-    variants: [{"label":"25 ml","price":119,"mrp":119}],
+    variants: [{"label":"25 ml","price":119,"mrp":null}],
   },
   {
     id: "bf-567",
@@ -13872,17 +13565,19 @@ const CORE_PRODUCTS: Product[] = [
     name: "Tomato Fairness EX Facial Mask (25 ml)",
     subtitle: "25 ml · Fairness EX Essence Mask",
     price: 119,
-    mrp: 119,
+    mrp: null,
     rating: 4.5,
     reviewCount: 46,
     inStock: true,
     visualForm: "serum",
+    imageUrl: "https://media.beautiful.in/media/catalog/product/cache/7c9a3bac3226bb16a4e00479967ed6c2/_/8/_8809624501328-main.jpg",
+    galleryImages: ["https://media.beautiful.in/media/catalog/product/cache/7c9a3bac3226bb16a4e00479967ed6c2/_/8/_8809624501328-main.jpg","https://media.beautiful.in/media/catalog/product/cache/7c9a3bac3226bb16a4e00479967ed6c2/_/8/_8809624501328-3.jpg","https://media.beautiful.in/media/catalog/product/cache/7c9a3bac3226bb16a4e00479967ed6c2/_/8/_8809624501328-2.jpg"],
     surfaceTone: "#FDF6F9",
     accentTone: "#9D174D",
     description: "Tomato Fairness EX Facial Mask (25 ml) is a Korean essence facial mask drenched in 25 ml of concentrated tomato botanical extract to deeply hydrate, soothe fatigue, and brighten dull skin in 15 minutes.",
     keyIngredients: ["Tomato Extract","Niacinamide","Sodium Hyaluronate","Botanical Essence Complex"],
     howToUse: "Unfold and place the sheet mask onto clean, toned skin for 10–15 minutes, remove, and gently pat remaining essence until absorbed.",
-    variants: [{"label":"25 ml","price":119,"mrp":119}],
+    variants: [{"label":"25 ml","price":119,"mrp":null}],
   },
   {
     id: "bf-568",
@@ -13893,17 +13588,19 @@ const CORE_PRODUCTS: Product[] = [
     name: "Wine Fairness EX Facial Mask (25 ml)",
     subtitle: "25 ml · Fairness EX Essence Mask",
     price: 119,
-    mrp: 119,
+    mrp: null,
     rating: 4.5,
     reviewCount: 47,
     inStock: true,
     visualForm: "serum",
+    imageUrl: "https://media.beautiful.in/media/catalog/product/cache/7c9a3bac3226bb16a4e00479967ed6c2/_/8/_8809624501359-main.jpg",
+    galleryImages: ["https://media.beautiful.in/media/catalog/product/cache/7c9a3bac3226bb16a4e00479967ed6c2/_/8/_8809624501359-main.jpg","https://media.beautiful.in/media/catalog/product/cache/7c9a3bac3226bb16a4e00479967ed6c2/_/8/_8809624501359-4.jpg","https://media.beautiful.in/media/catalog/product/cache/7c9a3bac3226bb16a4e00479967ed6c2/_/8/_8809624501359-3.jpg","https://media.beautiful.in/media/catalog/product/cache/7c9a3bac3226bb16a4e00479967ed6c2/_/8/_8809624501359-2.jpg","https://media.beautiful.in/media/catalog/product/cache/7c9a3bac3226bb16a4e00479967ed6c2/_/8/_8809624501359-5.jpg"],
     surfaceTone: "#FDF6F9",
     accentTone: "#9D174D",
     description: "Wine Fairness EX Facial Mask (25 ml) is a Korean essence facial mask drenched in 25 ml of concentrated wine botanical extract to deeply hydrate, soothe fatigue, and brighten dull skin in 15 minutes.",
     keyIngredients: ["Wine Extract","Niacinamide","Sodium Hyaluronate","Botanical Essence Complex"],
     howToUse: "Unfold and place the sheet mask onto clean, toned skin for 10–15 minutes, remove, and gently pat remaining essence until absorbed.",
-    variants: [{"label":"25 ml","price":119,"mrp":119}],
+    variants: [{"label":"25 ml","price":119,"mrp":null}],
   },
   {
     id: "bf-569",
@@ -13914,17 +13611,19 @@ const CORE_PRODUCTS: Product[] = [
     name: "Argan Oil Ultra Facial Sheet Mask (25 ml)",
     subtitle: "25 ml · Korea Ultra Botanical Mask",
     price: 129,
-    mrp: 129,
+    mrp: null,
     rating: 4.5,
     reviewCount: 48,
     inStock: true,
     visualForm: "serum",
+    imageUrl: "https://media.beautiful.in/media/catalog/product/cache/7c9a3bac3226bb16a4e00479967ed6c2/_/8/_8809624501229-main.jpg",
+    galleryImages: ["https://media.beautiful.in/media/catalog/product/cache/7c9a3bac3226bb16a4e00479967ed6c2/_/8/_8809624501229-main.jpg","https://media.beautiful.in/media/catalog/product/cache/7c9a3bac3226bb16a4e00479967ed6c2/_/8/_8809624501229-6.jpg","https://media.beautiful.in/media/catalog/product/cache/7c9a3bac3226bb16a4e00479967ed6c2/_/8/_8809624501229-5.jpg","https://media.beautiful.in/media/catalog/product/cache/7c9a3bac3226bb16a4e00479967ed6c2/_/8/_8809624501229-4.jpg","https://media.beautiful.in/media/catalog/product/cache/7c9a3bac3226bb16a4e00479967ed6c2/_/8/_8809624501229-3.jpg","https://media.beautiful.in/media/catalog/product/cache/7c9a3bac3226bb16a4e00479967ed6c2/_/8/_8809624501229-2.jpg"],
     surfaceTone: "#FDF6F9",
     accentTone: "#9D174D",
     description: "Argan Oil Ultra Facial Sheet Mask (25 ml) is a Korean essence facial mask drenched in 25 ml of concentrated argan oil botanical extract to deeply hydrate, soothe fatigue, and brighten dull skin in 15 minutes.",
     keyIngredients: ["Argan Oil Extract","Niacinamide","Sodium Hyaluronate","Botanical Essence Complex"],
     howToUse: "Unfold and place the sheet mask onto clean, toned skin for 10–15 minutes, remove, and gently pat remaining essence until absorbed.",
-    variants: [{"label":"25 ml","price":129,"mrp":129}],
+    variants: [{"label":"25 ml","price":129,"mrp":null}],
   },
   {
     id: "bf-570",
@@ -13935,17 +13634,19 @@ const CORE_PRODUCTS: Product[] = [
     name: "Saffron Ultra Facial Sheet Mask (25 ml)",
     subtitle: "25 ml · Korea Ultra Botanical Mask",
     price: 129,
-    mrp: 129,
+    mrp: null,
     rating: 4.5,
     reviewCount: 49,
     inStock: true,
     visualForm: "serum",
+    imageUrl: "https://media.beautiful.in/media/catalog/product/cache/7c9a3bac3226bb16a4e00479967ed6c2/_/8/_8809624501212-main.jpg",
+    galleryImages: ["https://media.beautiful.in/media/catalog/product/cache/7c9a3bac3226bb16a4e00479967ed6c2/_/8/_8809624501212-main.jpg","https://media.beautiful.in/media/catalog/product/cache/7c9a3bac3226bb16a4e00479967ed6c2/_/8/_8809624501212-6.jpg","https://media.beautiful.in/media/catalog/product/cache/7c9a3bac3226bb16a4e00479967ed6c2/_/8/_8809624501212-5.jpg","https://media.beautiful.in/media/catalog/product/cache/7c9a3bac3226bb16a4e00479967ed6c2/_/8/_8809624501212-4.jpg","https://media.beautiful.in/media/catalog/product/cache/7c9a3bac3226bb16a4e00479967ed6c2/_/8/_8809624501212-3.jpg","https://media.beautiful.in/media/catalog/product/cache/7c9a3bac3226bb16a4e00479967ed6c2/_/8/_8809624501212-2.jpg"],
     surfaceTone: "#FDF6F9",
     accentTone: "#9D174D",
     description: "Saffron Ultra Facial Sheet Mask (25 ml) is a Korean essence facial mask drenched in 25 ml of concentrated saffron botanical extract to deeply hydrate, soothe fatigue, and brighten dull skin in 15 minutes.",
     keyIngredients: ["Saffron Extract","Niacinamide","Sodium Hyaluronate","Botanical Essence Complex"],
     howToUse: "Unfold and place the sheet mask onto clean, toned skin for 10–15 minutes, remove, and gently pat remaining essence until absorbed.",
-    variants: [{"label":"25 ml","price":129,"mrp":129}],
+    variants: [{"label":"25 ml","price":129,"mrp":null}],
   },
   {
     id: "bf-571",
@@ -13956,17 +13657,19 @@ const CORE_PRODUCTS: Product[] = [
     name: "Sandalwood Ultra Facial Sheet Mask (25 ml)",
     subtitle: "25 ml · Korea Ultra Botanical Mask",
     price: 129,
-    mrp: 129,
+    mrp: null,
     rating: 4.5,
     reviewCount: 50,
     inStock: true,
     visualForm: "serum",
+    imageUrl: "https://media.beautiful.in/media/catalog/product/cache/7c9a3bac3226bb16a4e00479967ed6c2/_/8/_8809624501243-main.jpg",
+    galleryImages: ["https://media.beautiful.in/media/catalog/product/cache/7c9a3bac3226bb16a4e00479967ed6c2/_/8/_8809624501243-main.jpg","https://media.beautiful.in/media/catalog/product/cache/7c9a3bac3226bb16a4e00479967ed6c2/_/8/_8809624501243-2.jpg"],
     surfaceTone: "#FDF6F9",
     accentTone: "#9D174D",
     description: "Sandalwood Ultra Facial Sheet Mask (25 ml) is a Korean essence facial mask drenched in 25 ml of concentrated sandalwood botanical extract to deeply hydrate, soothe fatigue, and brighten dull skin in 15 minutes.",
     keyIngredients: ["Sandalwood Extract","Niacinamide","Sodium Hyaluronate","Botanical Essence Complex"],
     howToUse: "Unfold and place the sheet mask onto clean, toned skin for 10–15 minutes, remove, and gently pat remaining essence until absorbed.",
-    variants: [{"label":"25 ml","price":129,"mrp":129}],
+    variants: [{"label":"25 ml","price":129,"mrp":null}],
   },
   {
     id: "bf-572",
@@ -13977,17 +13680,19 @@ const CORE_PRODUCTS: Product[] = [
     name: "Sea Buckthorn Ultra Facial Sheet Mask (25 ml)",
     subtitle: "25 ml · Korea Ultra Botanical Mask",
     price: 129,
-    mrp: 129,
+    mrp: null,
     rating: 4.5,
     reviewCount: 51,
     inStock: true,
     visualForm: "serum",
+    imageUrl: "https://media.beautiful.in/media/catalog/product/cache/7c9a3bac3226bb16a4e00479967ed6c2/_/8/_8809624501236-main.jpg",
+    galleryImages: ["https://media.beautiful.in/media/catalog/product/cache/7c9a3bac3226bb16a4e00479967ed6c2/_/8/_8809624501236-main.jpg","https://media.beautiful.in/media/catalog/product/cache/7c9a3bac3226bb16a4e00479967ed6c2/_/8/_8809624501236-2.jpg","https://media.beautiful.in/media/catalog/product/cache/7c9a3bac3226bb16a4e00479967ed6c2/_/8/_8809624501236-6.jpg","https://media.beautiful.in/media/catalog/product/cache/7c9a3bac3226bb16a4e00479967ed6c2/_/8/_8809624501236-5.jpg","https://media.beautiful.in/media/catalog/product/cache/7c9a3bac3226bb16a4e00479967ed6c2/_/8/_8809624501236-4.jpg","https://media.beautiful.in/media/catalog/product/cache/7c9a3bac3226bb16a4e00479967ed6c2/_/8/_8809624501236-3.jpg"],
     surfaceTone: "#FDF6F9",
     accentTone: "#9D174D",
     description: "Sea Buckthorn Ultra Facial Sheet Mask (25 ml) is a Korean essence facial mask drenched in 25 ml of concentrated sea buckthorn botanical extract to deeply hydrate, soothe fatigue, and brighten dull skin in 15 minutes.",
     keyIngredients: ["Sea Buckthorn Extract","Niacinamide","Sodium Hyaluronate","Botanical Essence Complex"],
     howToUse: "Unfold and place the sheet mask onto clean, toned skin for 10–15 minutes, remove, and gently pat remaining essence until absorbed.",
-    variants: [{"label":"25 ml","price":129,"mrp":129}],
+    variants: [{"label":"25 ml","price":129,"mrp":null}],
   },
   {
     id: "bf-573",
@@ -13998,17 +13703,19 @@ const CORE_PRODUCTS: Product[] = [
     name: "Gold Charcoal Dual System Facial Sheet Mask (25 ml)",
     subtitle: "25 ml · Dual System Charcoal Sheet Mask",
     price: 159,
-    mrp: 159,
+    mrp: null,
     rating: 4.5,
     reviewCount: 52,
     inStock: true,
     visualForm: "serum",
+    imageUrl: "https://media.beautiful.in/media/catalog/product/cache/7c9a3bac3226bb16a4e00479967ed6c2/_/8/_8809624502288-main.jpg",
+    galleryImages: ["https://media.beautiful.in/media/catalog/product/cache/7c9a3bac3226bb16a4e00479967ed6c2/_/8/_8809624502288-main.jpg","https://media.beautiful.in/media/catalog/product/cache/7c9a3bac3226bb16a4e00479967ed6c2/_/8/_8809624502288-2.jpg","https://media.beautiful.in/media/catalog/product/cache/7c9a3bac3226bb16a4e00479967ed6c2/_/8/_8809624502288-6.jpg","https://media.beautiful.in/media/catalog/product/cache/7c9a3bac3226bb16a4e00479967ed6c2/_/8/_8809624502288-5.jpg","https://media.beautiful.in/media/catalog/product/cache/7c9a3bac3226bb16a4e00479967ed6c2/_/8/_8809624502288-4.jpg","https://media.beautiful.in/media/catalog/product/cache/7c9a3bac3226bb16a4e00479967ed6c2/_/8/_8809624502288-3.jpg"],
     surfaceTone: "#FDF6F9",
     accentTone: "#9D174D",
     description: "Gold Charcoal Dual System Facial Sheet Mask (25 ml) combines detoxifying charcoal purification with brightening gold essence to draw out pore impurities and restore clear radiance in 15 minutes.",
     keyIngredients: ["Gold Charcoal Extract","Niacinamide","Sodium Hyaluronate","Botanical Essence Complex"],
     howToUse: "Unfold and place the sheet mask onto clean, toned skin for 10–15 minutes, remove, and gently pat remaining essence until absorbed.",
-    variants: [{"label":"25 ml","price":159,"mrp":159}],
+    variants: [{"label":"25 ml","price":159,"mrp":null}],
   },
   {
     id: "bf-574",
@@ -14019,17 +13726,19 @@ const CORE_PRODUCTS: Product[] = [
     name: "Pearl Charcoal Dual System Facial Sheet Mask (25 ml)",
     subtitle: "25 ml · Dual System Charcoal Sheet Mask",
     price: 159,
-    mrp: 159,
+    mrp: null,
     rating: 4.5,
     reviewCount: 53,
     inStock: true,
     visualForm: "serum",
+    imageUrl: "https://media.beautiful.in/media/catalog/product/cache/7c9a3bac3226bb16a4e00479967ed6c2/_/8/_8809624502271-main.jpg",
+    galleryImages: ["https://media.beautiful.in/media/catalog/product/cache/7c9a3bac3226bb16a4e00479967ed6c2/_/8/_8809624502271-main.jpg","https://media.beautiful.in/media/catalog/product/cache/7c9a3bac3226bb16a4e00479967ed6c2/_/8/_8809624502271-2.jpg","https://media.beautiful.in/media/catalog/product/cache/7c9a3bac3226bb16a4e00479967ed6c2/_/8/_8809624502271-5.jpg","https://media.beautiful.in/media/catalog/product/cache/7c9a3bac3226bb16a4e00479967ed6c2/_/8/_8809624502271-4.jpg","https://media.beautiful.in/media/catalog/product/cache/7c9a3bac3226bb16a4e00479967ed6c2/_/8/_8809624502271-3.jpg"],
     surfaceTone: "#FDF6F9",
     accentTone: "#9D174D",
     description: "Pearl Charcoal Dual System Facial Sheet Mask (25 ml) combines detoxifying charcoal purification with brightening pearl essence to draw out pore impurities and restore clear radiance in 15 minutes.",
     keyIngredients: ["Pearl Charcoal Extract","Niacinamide","Sodium Hyaluronate","Botanical Essence Complex"],
     howToUse: "Unfold and place the sheet mask onto clean, toned skin for 10–15 minutes, remove, and gently pat remaining essence until absorbed.",
-    variants: [{"label":"25 ml","price":159,"mrp":159}],
+    variants: [{"label":"25 ml","price":159,"mrp":null}],
   },
   {
     id: "bf-575",
@@ -40205,14 +39914,14 @@ const MOM_BABY_IMPORT_PRODUCTS: Product[] = [
   {
     "id": "bf-1503",
     "slug": "cantu-for-kids-leave-in-conditioner-283-g",
-    "category": "mom-baby",
-    "subCategory": "Gentle Care",
+    "category": "hair",
+    "subCategory": "Masks & Treatments",
     "brand": "Cantu",
     "name": "Kids Leave-In-Conditioner (283 g)",
     "subtitle": "283 g · Shea Butter & Coconut Oil",
     "price": 954,
     "mrp": 955,
-    "tag": "New",
+    "tag": "Weekly Deal",
     "rating": 4.7,
     "reviewCount": 73,
     "inStock": true,
@@ -40221,9 +39930,10 @@ const MOM_BABY_IMPORT_PRODUCTS: Product[] = [
     "accentTone": "#C2410C",
     "imageUrl": "https://media.beautiful.in/media/catalog/product/cache/7c9a3bac3226bb16a4e00479967ed6c2/7/3/7393f810-3bb5-4233-980e-2bc8edd10e59-1000x1000-zsgvbp4akyvzxcc9t5it1vplrjjf0yzhefyomvlo.jpg",
     "galleryImages": [
-      "https://media.beautiful.in/media/catalog/product/cache/7c9a3bac3226bb16a4e00479967ed6c2/7/3/7393f810-3bb5-4233-980e-2bc8edd10e59-1000x1000-zsgvbp4akyvzxcc9t5it1vplrjjf0yzhefyomvlo.jpg"
+          "https://media.beautiful.in/media/catalog/product/cache/7c9a3bac3226bb16a4e00479967ed6c2/7/3/7393f810-3bb5-4233-980e-2bc8edd10e59-1000x1000-zsgvbp4akyvzxcc9t5it1vplrjjf0yzhefyomvlo.jpg",
+          "https://media.beautiful.in/media/catalog/product/cache/7c9a3bac3226bb16a4e00479967ed6c2/6/1/61.avif"
     ],
-    "description": "With Shea Butter, Coconut Oil & Honey. Condition. No Drying Alcohol, Silicones. No Mineral Oil, Sulfates, Parabens, Phthalates, Paraffin or Propylene Glycol. Cruelty Free. Good For :. Type 2 Waves. Type 3 Curls. Type 4 Coils. Cantu Leave-In Conditioning Cream. Intense moisture to help protect against damage. Why It Works:.",
+    "description": "Gentle nourishing leave-in conditioning cream infused with pure shea butter, coconut oil, and honey to soften waves, curls, and coils while defending fragile strands from breakage and frizz without sulfates, silicones, or mineral oil.",
     "keyIngredients": [
       "Shea Butter",
       "Coconut Oil",
@@ -40927,8 +40637,8 @@ const MOM_BABY_IMPORT_PRODUCTS: Product[] = [
   {
     "id": "bf-1523",
     "slug": "la-roche-posay-anthelios-dermo-pediatrics-baby-50-face-and-body-50ml",
-    "category": "mom-baby",
-    "subCategory": "Baby Lotions",
+    "category": "skin",
+    "subCategory": "Sun Care",
     "brand": "La Roche-Posay",
     "name": "Anthelios Dermo-Pediatrics Baby SPF 50+ Face & Body Lotion (50 ml)",
     "subtitle": "50 ml · Shea Butter & Broad-Spectrum UV Filters",
@@ -59541,8 +59251,10253 @@ export const PRADA_IMPORT_PRODUCTS: Product[] = [
     ]
   }
 ];
-export const PRODUCTS: Product[] = [...CORE_PRODUCTS, ...ALAN_TRUMAN_PRODUCTS, ...LOREAL_PRO_PRODUCTS, ...WELLA_PRO_PRODUCTS, ...MOM_BABY_IMPORT_PRODUCTS, ...TIGI_BED_HEAD_PRODUCTS, ...CERAVE_IMPORT_PRODUCTS, ...SALLY_HANSEN_PRODUCTS, ...BIOTOP_PRODUCTS, ...JIMMY_CHOO_IMPORT_PRODUCTS, ...SUGAR_COSMETICS_PRODUCTS, ...LATTAFA_PRODUCTS, ...FRENCH_AVENUE_PRODUCTS, ...KERASTASE_PRODUCTS, ...WAHL_PRODUCTS, ...SCHWARZKOPF_PRO_IMPORT_PRODUCTS, ...PRADA_IMPORT_PRODUCTS];
 
+export const LA_ROCHE_POSAY_IMPORT_PRODUCTS: Product[] = [
+  {
+    "id": "bf-1982",
+    "slug": "la-roche-posay-effaclar-lotion-astringent-micro-exfoliating-for-oily-skin-200-ml",
+    "category": "skin",
+    "subCategory": "Toners",
+    "brand": "La Roche-Posay",
+    "name": "Effaclar Lotion Astringent Micro-Exfoliating for Oily Skin (200 ml)",
+    "subtitle": "200 ml · La Roche-Posay Thermal Spring Water & Salicylic Acid",
+    "price": 1900,
+    "mrp": null,
+    "tag": "New",
+    "rating": 4.6,
+    "reviewCount": 45,
+    "inStock": true,
+    "visualForm": "mist",
+    "surfaceTone": "#F0F7FC",
+    "accentTone": "#0284C7",
+    "imageUrl": "https://media.beautiful.in/media/catalog/product/cache/7c9a3bac3226bb16a4e00479967ed6c2/l/a/la-roche-posay-001932rp_01.jpg",
+    "galleryImages": [
+      "https://media.beautiful.in/media/catalog/product/cache/7c9a3bac3226bb16a4e00479967ed6c2/l/a/la-roche-posay-001932rp_01.jpg",
+      "https://media.beautiful.in/media/catalog/product/cache/7c9a3bac3226bb16a4e00479967ed6c2/7/1/71anayeinbl.jpg"
+    ],
+    "description": "EFFACLAR's line by La Roche Posay . The Effaclar line is suitable for skins between 20 and 30 years, oily and with imperfections. These are skins with excess sebum and glow, with thickened surface, which can cause clogged pores, blackheads, bacterial development, comedones, irregular and dull complexion.",
+    "keyIngredients": [
+      "La Roche-Posay Thermal Spring Water",
+      "Salicylic Acid",
+      "Zinc PCA"
+    ],
+    "howToUse": "Mist or sweep over clean skin with a cotton pad morning and evening before serums and moisturiser.",
+    "variants": [
+      {
+        "label": "200 ml",
+        "price": 1900,
+        "mrp": null
+      }
+    ]
+  },
+  {
+    "id": "bf-1983",
+    "slug": "la-roche-posay-toleriane-double-repair-face-moisturizer-40-ml",
+    "category": "skin",
+    "subCategory": "Moisturizers",
+    "brand": "La Roche-Posay",
+    "name": "Toleriane Double Repair Face Moisturizer (40 ml)",
+    "subtitle": "40 ml · La Roche-Posay Thermal Spring Water & Shea Butter & Glycerin",
+    "price": 1995,
+    "mrp": null,
+    "tag": "New",
+    "rating": 4.7,
+    "reviewCount": 52,
+    "inStock": true,
+    "visualForm": "lotion",
+    "surfaceTone": "#F0F7FC",
+    "accentTone": "#0284C7",
+    "imageUrl": "https://media.beautiful.in/media/catalog/product/cache/7c9a3bac3226bb16a4e00479967ed6c2/d/o/download_1.jpg",
+    "galleryImages": [
+      "https://media.beautiful.in/media/catalog/product/cache/7c9a3bac3226bb16a4e00479967ed6c2/d/o/download_1.jpg",
+      "https://media.beautiful.in/media/catalog/product/cache/7c9a3bac3226bb16a4e00479967ed6c2/i/m/images_1.jpg"
+    ],
+    "description": "Dermatologist-tested La Roche-Posay Toleriane Double Repair Face Moisturizer (40 ml) formulated with Thermal Spring Water to comfort, protect, and support sensitive skin barriers.",
+    "keyIngredients": [
+      "La Roche-Posay Thermal Spring Water",
+      "Shea Butter & Glycerin",
+      "Dermatologist Tested"
+    ],
+    "howToUse": "Apply evenly onto cleansed skin morning and evening as part of your daily dermatological skincare routine.",
+    "variants": [
+      {
+        "label": "40 ml",
+        "price": 1995,
+        "mrp": null
+      }
+    ]
+  },
+  {
+    "id": "bf-1984",
+    "slug": "la-roche-posay-innovation-lipikar-lait-urea-body-lotion-400-ml",
+    "category": "skin",
+    "subCategory": "Moisturizers",
+    "brand": "La Roche-Posay",
+    "name": "Innovation Lipikar Lait Urea Body Lotion (400 ml)",
+    "subtitle": "400 ml · La Roche-Posay Thermal Spring Water & Niacinamide",
+    "price": 2715,
+    "mrp": null,
+    "tag": "New",
+    "rating": 4.8,
+    "reviewCount": 59,
+    "inStock": true,
+    "visualForm": "lotion",
+    "surfaceTone": "#F0F7FC",
+    "accentTone": "#0284C7",
+    "imageUrl": "https://media.beautiful.in/media/catalog/product/cache/7c9a3bac3226bb16a4e00479967ed6c2/c/u/custom_shopify_size-5_bb11f86f-e055-462f-aa00-9f958e644c56_1366x.jpg",
+    "galleryImages": [
+      "https://media.beautiful.in/media/catalog/product/cache/7c9a3bac3226bb16a4e00479967ed6c2/c/u/custom_shopify_size-5_bb11f86f-e055-462f-aa00-9f958e644c56_1366x.jpg",
+      "https://media.beautiful.in/media/catalog/product/cache/7c9a3bac3226bb16a4e00479967ed6c2/7/2/7278150-larocheposay_lipikar_lait_urea_10__400ml_5.jpg",
+      "https://media.beautiful.in/media/catalog/product/cache/7c9a3bac3226bb16a4e00479967ed6c2/7/2/7278150-larocheposay_lipikar_lait_urea_10__400ml_4.jpg",
+      "https://media.beautiful.in/media/catalog/product/cache/7c9a3bac3226bb16a4e00479967ed6c2/7/2/7278150-larocheposay_lipikar_lait_urea_10__400ml_2.jpg",
+      "https://media.beautiful.in/media/catalog/product/cache/7c9a3bac3226bb16a4e00479967ed6c2/7/2/7278150-larocheposay_lipikar_lait_urea_10__400ml_3.jpg"
+    ],
+    "description": "La Roche Posay Lipikar Lait Urea 10% is a moisturizing and soothing lotion. Highly tolerant, it eliminates flaking and soothes irritation, for smoother and more comfortable skin. Ideal for dry, irritated or sensitive skin. La Roche Posay Lipikar Lait Urea 10% helps to moisturize, smooth and soothe the skin.",
+    "keyIngredients": [
+      "La Roche-Posay Thermal Spring Water",
+      "Niacinamide",
+      "5% Urea",
+      "Shea Butter"
+    ],
+    "howToUse": "Apply evenly onto cleansed skin morning and evening as part of your daily dermatological skincare routine.",
+    "variants": [
+      {
+        "label": "400 ml",
+        "price": 2715,
+        "mrp": null
+      }
+    ]
+  },
+  {
+    "id": "bf-1985",
+    "slug": "la-roche-posay-effaclar-purifying-foaming-gel-50-ml",
+    "category": "skin",
+    "subCategory": "Cleansers",
+    "brand": "La Roche-Posay",
+    "name": "Effaclar Purifying Foaming Gel (50 ml)",
+    "subtitle": "50 ml · La Roche-Posay Thermal Spring Water & Salicylic Acid",
+    "price": 600,
+    "mrp": null,
+    "tag": "New",
+    "rating": 4.9,
+    "reviewCount": 66,
+    "inStock": true,
+    "visualForm": "cleanser",
+    "surfaceTone": "#F0F7FC",
+    "accentTone": "#0284C7",
+    "imageUrl": "https://media.beautiful.in/media/catalog/product/cache/7c9a3bac3226bb16a4e00479967ed6c2/l/a/lar0381_1_1_.jpg",
+    "galleryImages": [
+      "https://media.beautiful.in/media/catalog/product/cache/7c9a3bac3226bb16a4e00479967ed6c2/l/a/lar0381_1_1_.jpg",
+      "https://media.beautiful.in/media/catalog/product/cache/7c9a3bac3226bb16a4e00479967ed6c2/l/a/lar0381_1_2__1.jpg",
+      "https://media.beautiful.in/media/catalog/product/cache/7c9a3bac3226bb16a4e00479967ed6c2/l/a/lar0381_1_10__1_.jpg",
+      "https://media.beautiful.in/media/catalog/product/cache/7c9a3bac3226bb16a4e00479967ed6c2/l/a/laroc00000014_2.avif",
+      "https://media.beautiful.in/media/catalog/product/cache/7c9a3bac3226bb16a4e00479967ed6c2/l/a/laroc00000014_1.avif"
+    ],
+    "description": "The Effaclar purifying cleansing gel face wash from La Roche-Posay is a professional grade cleanser for oily, blemish-prone skin. Its gentle foaming texture removes excess oil and impurities without causing dryness.",
+    "keyIngredients": [
+      "La Roche-Posay Thermal Spring Water",
+      "Salicylic Acid",
+      "Zinc PCA"
+    ],
+    "howToUse": "Lather gently with lukewarm water on damp skin morning and evening, then rinse clean and pat dry.",
+    "variants": [
+      {
+        "label": "50 ml",
+        "price": 600,
+        "mrp": null
+      }
+    ]
+  },
+  {
+    "id": "bf-1986",
+    "slug": "la-roche-posay-effaclar-duo-m-gel-with-salicylic-acid-anti-acne-moisturiser-for-acne-prone-skin-40-ml",
+    "category": "skin",
+    "subCategory": "Moisturizers",
+    "brand": "La Roche-Posay",
+    "name": "Effaclar Duo+M Gel with Salicylic acid, Anti-Acne Moisturiser for Acne-Prone Skin (40 ml)",
+    "subtitle": "40 ml · La Roche-Posay Thermal Spring Water & Salicylic Acid",
+    "price": 1197,
+    "mrp": 1250,
+    "tag": "Weekly Deal",
+    "rating": 4.6,
+    "reviewCount": 73,
+    "inStock": true,
+    "visualForm": "lotion",
+    "surfaceTone": "#F0F7FC",
+    "accentTone": "#0284C7",
+    "imageUrl": "https://media.beautiful.in/media/catalog/product/cache/7c9a3bac3226bb16a4e00479967ed6c2/4/2/4296ea2laroc00000010s_13.avif",
+    "galleryImages": [
+      "https://media.beautiful.in/media/catalog/product/cache/7c9a3bac3226bb16a4e00479967ed6c2/4/2/4296ea2laroc00000010s_13.avif",
+      "https://media.beautiful.in/media/catalog/product/cache/7c9a3bac3226bb16a4e00479967ed6c2/4/9/49fafe2laroc00000011_12_1__1.jpg",
+      "https://media.beautiful.in/media/catalog/product/cache/7c9a3bac3226bb16a4e00479967ed6c2/l/a/laroc00000011_1_1__1.jpg",
+      "https://media.beautiful.in/media/catalog/product/cache/7c9a3bac3226bb16a4e00479967ed6c2/4/9/49fafe2laroc00000011_11_1.jpg",
+      "https://media.beautiful.in/media/catalog/product/cache/7c9a3bac3226bb16a4e00479967ed6c2/4/2/4296ea2laroc00000010s_1_1__1.jpg",
+      "https://media.beautiful.in/media/catalog/product/cache/7c9a3bac3226bb16a4e00479967ed6c2/4/9/49fafe2laroc00000011_7_1.jpg"
+    ],
+    "description": "La Roche Posay Effaclar Duo+M leaves skin softer, hydrated, mattified and even. With niacinamide and procerad to calm the skin, reduce redness and prevent red or brown marks. Associates Phylobioma, an active developed by the science of the microbiome, which regulates the skin's pH. Regulates sebum production.",
+    "keyIngredients": [
+      "La Roche-Posay Thermal Spring Water",
+      "Salicylic Acid",
+      "Zinc PCA"
+    ],
+    "howToUse": "Apply evenly onto cleansed skin morning and evening as part of your daily dermatological skincare routine.",
+    "variants": [
+      {
+        "label": "40 ml",
+        "price": 1197,
+        "mrp": 1250
+      }
+    ]
+  },
+  {
+    "id": "bf-1987",
+    "slug": "la-roche-posay-effaclar-duo-m-gel-with-salicylic-acid-anti-acne-moisturiser-for-acne-prone-skin-7-5-ml",
+    "category": "skin",
+    "subCategory": "Moisturizers",
+    "brand": "La Roche-Posay",
+    "name": "Effaclar Duo+M Gel with Salicylic acid, Anti-Acne Moisturiser for Acne-Prone Skin (7.5 ml)",
+    "subtitle": "7.5 ml · La Roche-Posay Thermal Spring Water & Salicylic Acid",
+    "price": 540,
+    "mrp": null,
+    "tag": "New",
+    "rating": 4.7,
+    "reviewCount": 80,
+    "inStock": true,
+    "visualForm": "lotion",
+    "surfaceTone": "#F0F7FC",
+    "accentTone": "#0284C7",
+    "imageUrl": "https://media.beautiful.in/media/catalog/product/cache/7c9a3bac3226bb16a4e00479967ed6c2/4/9/49fafe2laroc00000011_13_1__1.jpg",
+    "galleryImages": [
+      "https://media.beautiful.in/media/catalog/product/cache/7c9a3bac3226bb16a4e00479967ed6c2/4/9/49fafe2laroc00000011_13_1__1.jpg",
+      "https://media.beautiful.in/media/catalog/product/cache/7c9a3bac3226bb16a4e00479967ed6c2/4/9/49fafe2laroc00000011_12_1_.jpg",
+      "https://media.beautiful.in/media/catalog/product/cache/7c9a3bac3226bb16a4e00479967ed6c2/l/a/laroc00000011_1_1_.jpg",
+      "https://media.beautiful.in/media/catalog/product/cache/7c9a3bac3226bb16a4e00479967ed6c2/4/9/49fafe2laroc00000011_11.jpg",
+      "https://media.beautiful.in/media/catalog/product/cache/7c9a3bac3226bb16a4e00479967ed6c2/4/2/4296ea2laroc00000010s_1_2_.jpg",
+      "https://media.beautiful.in/media/catalog/product/cache/7c9a3bac3226bb16a4e00479967ed6c2/4/2/4296ea2laroc00000010s_1_1_.jpg"
+    ],
+    "description": "La Roche Posay Effaclar Duo+M leaves skin softer, hydrated, mattified and even. With niacinamide and procerad to calm the skin, reduce redness and prevent red or brown marks. Associates Phylobioma, an active developed by the science of the microbiome, which regulates the skin's pH. Regulates sebum production.",
+    "keyIngredients": [
+      "La Roche-Posay Thermal Spring Water",
+      "Salicylic Acid",
+      "Zinc PCA"
+    ],
+    "howToUse": "Apply evenly onto cleansed skin morning and evening as part of your daily dermatological skincare routine.",
+    "variants": [
+      {
+        "label": "7.5 ml",
+        "price": 540,
+        "mrp": null
+      }
+    ]
+  },
+  {
+    "id": "bf-1988",
+    "slug": "la-roche-posay-anthelios-uvmune-400-invisible-fluid-spf-50-15-ml",
+    "category": "skin",
+    "subCategory": "Sun Care",
+    "brand": "La Roche-Posay",
+    "name": "Anthelios UVMune 400 Invisible Fluid SPF 50+ (15 ml)",
+    "subtitle": "15 ml · La Roche-Posay Thermal Spring Water & Mexoryl 400 UV Filters",
+    "price": 536,
+    "mrp": 599,
+    "tag": "Weekly Deal",
+    "rating": 4.8,
+    "reviewCount": 87,
+    "inStock": true,
+    "visualForm": "lotion",
+    "surfaceTone": "#F0F7FC",
+    "accentTone": "#0284C7",
+    "imageUrl": "https://media.beautiful.in/media/catalog/product/cache/7c9a3bac3226bb16a4e00479967ed6c2/4/9/49fafe2laroc00000002_12_1_.jpg",
+    "galleryImages": [
+      "https://media.beautiful.in/media/catalog/product/cache/7c9a3bac3226bb16a4e00479967ed6c2/4/9/49fafe2laroc00000002_12_1_.jpg",
+      "https://media.beautiful.in/media/catalog/product/cache/7c9a3bac3226bb16a4e00479967ed6c2/4/9/49fafe2laroc00000002_2.jpg",
+      "https://media.beautiful.in/media/catalog/product/cache/7c9a3bac3226bb16a4e00479967ed6c2/4/9/49fafe2laroc00000002_1.jpg"
+    ],
+    "description": "Introducing La Roche-Posay Anthelios UVMUNE 400 - a broad-spectrum (SPF 50+), ultra-resistant sunscreen specially formulated for optimal sun protection for sensitive skin.",
+    "keyIngredients": [
+      "La Roche-Posay Thermal Spring Water",
+      "Mexoryl 400 UV Filters",
+      "Shea Butter & Glycerin",
+      "Dermatologist Tested"
+    ],
+    "howToUse": "Apply generously 15 minutes before sun exposure and reapply every 2 hours or after swimming and towel drying.",
+    "variants": [
+      {
+        "label": "15 ml",
+        "price": 536,
+        "mrp": 599
+      }
+    ]
+  },
+  {
+    "id": "bf-1989",
+    "slug": "la-roche-posay-mela-b3-anti-spot-serum-concentrate-30-ml",
+    "category": "skin",
+    "subCategory": "Serums & Essence",
+    "brand": "La Roche-Posay",
+    "name": "Mela B3 Anti-Spot Serum Concentrate (30 ml)",
+    "subtitle": "30 ml · La Roche-Posay Thermal Spring Water & Niacinamide",
+    "price": 3119,
+    "mrp": 3300,
+    "tag": "Weekly Deal",
+    "rating": 4.9,
+    "reviewCount": 94,
+    "inStock": true,
+    "visualForm": "serum",
+    "surfaceTone": "#F0F7FC",
+    "accentTone": "#0284C7",
+    "imageUrl": "https://media.beautiful.in/media/catalog/product/cache/7c9a3bac3226bb16a4e00479967ed6c2/1/7/1796635876.jpg",
+    "galleryImages": [
+      "https://media.beautiful.in/media/catalog/product/cache/7c9a3bac3226bb16a4e00479967ed6c2/1/7/1796635876.jpg",
+      "https://media.beautiful.in/media/catalog/product/cache/7c9a3bac3226bb16a4e00479967ed6c2/b/3/b3serum_600x.jpg"
+    ],
+    "description": "La Roche-Posay Mela B3 Anti-Spot Serum Concentrate 30 ml. The La Roche-Posay Mela B3 Dark Spot Serum is designed to visibly reduce a variety of skin discolorations, including sun spots, age spots, and post-acne marks.",
+    "keyIngredients": [
+      "La Roche-Posay Thermal Spring Water",
+      "Niacinamide",
+      "Shea Butter & Glycerin",
+      "Dermatologist Tested"
+    ],
+    "howToUse": "Apply evenly onto cleansed skin morning and evening as part of your daily dermatological skincare routine.",
+    "variants": [
+      {
+        "label": "30 ml",
+        "price": 3119,
+        "mrp": 3300
+      }
+    ]
+  },
+  {
+    "id": "bf-1990",
+    "slug": "la-roche-posay-mela-b3-gel-cleanser-face-wash-200-ml",
+    "category": "skin",
+    "subCategory": "Cleansers",
+    "brand": "La Roche-Posay",
+    "name": "Mela B3 Gel Cleanser, Face Wash (200 ml)",
+    "subtitle": "3 G · La Roche-Posay Thermal Spring Water & Niacinamide",
+    "price": 1305,
+    "mrp": 1450,
+    "tag": "Weekly Deal",
+    "rating": 4.6,
+    "reviewCount": 101,
+    "inStock": true,
+    "visualForm": "cleanser",
+    "surfaceTone": "#F0F7FC",
+    "accentTone": "#0284C7",
+    "imageUrl": "https://media.beautiful.in/media/catalog/product/cache/7c9a3bac3226bb16a4e00479967ed6c2/0/0/001965847-1_optimised.jpg",
+    "galleryImages": [
+      "https://media.beautiful.in/media/catalog/product/cache/7c9a3bac3226bb16a4e00479967ed6c2/0/0/001965847-1_optimised.jpg",
+      "https://media.beautiful.in/media/catalog/product/cache/7c9a3bac3226bb16a4e00479967ed6c2/0/0/001965847-2_optimised.jpg",
+      "https://media.beautiful.in/media/catalog/product/cache/7c9a3bac3226bb16a4e00479967ed6c2/0/0/001965847-3_optimised.jpg",
+      "https://media.beautiful.in/media/catalog/product/cache/7c9a3bac3226bb16a4e00479967ed6c2/0/0/001965847-4_optimised.jpg",
+      "https://media.beautiful.in/media/catalog/product/cache/7c9a3bac3226bb16a4e00479967ed6c2/0/0/001965847-5_optimised.jpg",
+      "https://media.beautiful.in/media/catalog/product/cache/7c9a3bac3226bb16a4e00479967ed6c2/0/0/001965847-6_optimised.jpg"
+    ],
+    "description": "La Roche-Posay Mela B3 Gel Cleanser, Face Wash (200 ml). Discover Mela B3 Facial Gel Cleanser with new, multi-patented Melasyl™ and Niacinamide. This gentle cleanser for face cleanses the skin and exfoliates to reveal a more even skin tone.",
+    "keyIngredients": [
+      "La Roche-Posay Thermal Spring Water",
+      "Niacinamide",
+      "Glycerin",
+      "Dermatologist Tested"
+    ],
+    "howToUse": "Lather gently with lukewarm water on damp skin morning and evening, then rinse clean and pat dry.",
+    "variants": [
+      {
+        "label": "3 G",
+        "price": 1305,
+        "mrp": 1450
+      }
+    ]
+  },
+  {
+    "id": "bf-1991",
+    "slug": "la-roche-posay-effaclar-micro-peeling-purifying-gel-200-ml",
+    "category": "skin",
+    "subCategory": "Cleansers",
+    "brand": "La Roche-Posay",
+    "name": "Effaclar Micro-Peeling Purifying Gel (200 ml)",
+    "subtitle": "200 ml · La Roche-Posay Thermal Spring Water & Salicylic Acid",
+    "price": 2195,
+    "mrp": null,
+    "tag": "New",
+    "rating": 4.7,
+    "reviewCount": 108,
+    "inStock": true,
+    "visualForm": "cleanser",
+    "surfaceTone": "#F0F7FC",
+    "accentTone": "#0284C7",
+    "imageUrl": "https://media.beautiful.in/media/catalog/product/cache/7c9a3bac3226bb16a4e00479967ed6c2/l/a/larocheposay-product-acne-effaclar-purifyinggel-200ml-3337872411991-front.jpg",
+    "galleryImages": [
+      "https://media.beautiful.in/media/catalog/product/cache/7c9a3bac3226bb16a4e00479967ed6c2/l/a/larocheposay-product-acne-effaclar-purifyinggel-200ml-3337872411991-front.jpg"
+    ],
+    "description": "A cleansing gel for face and body, especially suited for oily, acne‑prone skin Formulated with salicylic acid (2%) and LHA (0.05%) for micro‑exfoliating action, helping to unclog pores and remove excess sebum Contains zinc gluconate to purify skin and reduce shineThe texture is comfortable, lightweight gel —.",
+    "keyIngredients": [
+      "La Roche-Posay Thermal Spring Water",
+      "Salicylic Acid",
+      "Zinc PCA"
+    ],
+    "howToUse": "Lather gently with lukewarm water on damp skin morning and evening, then rinse clean and pat dry.",
+    "variants": [
+      {
+        "label": "200 ml",
+        "price": 2195,
+        "mrp": null
+      }
+    ]
+  },
+  {
+    "id": "bf-1992",
+    "slug": "la-roche-posay-hyalu-b5-serum-anti-wrinkle-concentrate-30-ml",
+    "category": "skin",
+    "subCategory": "Serums & Essence",
+    "brand": "La Roche-Posay",
+    "name": "Hyalu B5 Serum Anti-Wrinkle Concentrate (30 ml)",
+    "subtitle": "30 ml · La Roche-Posay Thermal Spring Water & Panthenol (Vitamin B5)",
+    "price": 3170,
+    "mrp": null,
+    "tag": "New",
+    "rating": 4.8,
+    "reviewCount": 115,
+    "inStock": true,
+    "visualForm": "serum",
+    "surfaceTone": "#F0F7FC",
+    "accentTone": "#0284C7",
+    "imageUrl": "https://media.beautiful.in/media/catalog/product/cache/7c9a3bac3226bb16a4e00479967ed6c2/8/1/81cx4g3u8ml_1280x.jpg",
+    "galleryImages": [
+      "https://media.beautiful.in/media/catalog/product/cache/7c9a3bac3226bb16a4e00479967ed6c2/8/1/81cx4g3u8ml_1280x.jpg",
+      "https://media.beautiful.in/media/catalog/product/cache/7c9a3bac3226bb16a4e00479967ed6c2/7/1/71oywl-fdol_1280x.jpg",
+      "https://media.beautiful.in/media/catalog/product/cache/7c9a3bac3226bb16a4e00479967ed6c2/6/1/61gqy9crghl_1280x.jpg",
+      "https://media.beautiful.in/media/catalog/product/cache/7c9a3bac3226bb16a4e00479967ed6c2/7/1/71k8tzemtvl_1280x.jpg"
+    ],
+    "description": "This anti-aging ultra hydrating pure hyaluronic acid face care and neck serum leaves skin feeling plump to the touch and helps repair skin by replenishing the natural moisture barrier This skincare serum combines concentrated pure hyaluronic acid, madecassoside and vitamin B5 for optimal effectiveness while a.",
+    "keyIngredients": [
+      "La Roche-Posay Thermal Spring Water",
+      "Panthenol (Vitamin B5)",
+      "Madecassoside",
+      "Hyaluronic Acid"
+    ],
+    "howToUse": "Apply evenly onto cleansed skin morning and evening as part of your daily dermatological skincare routine.",
+    "variants": [
+      {
+        "label": "30 ml",
+        "price": 3170,
+        "mrp": null
+      }
+    ]
+  },
+  {
+    "id": "bf-1993",
+    "slug": "la-roche-posay-cicaplast-baume-b5-repair-moisturiser-balm-15-ml",
+    "category": "skin",
+    "subCategory": "Moisturizers",
+    "brand": "La Roche-Posay",
+    "name": "Cicaplast Baume B5+ Repair Moisturiser Balm, 15 ml",
+    "subtitle": "15 ml · La Roche-Posay Thermal Spring Water & Panthenol (Vitamin B5)",
+    "price": 495,
+    "mrp": 550,
+    "tag": "Weekly Deal",
+    "rating": 4.9,
+    "reviewCount": 122,
+    "inStock": true,
+    "visualForm": "lotion",
+    "surfaceTone": "#F0F7FC",
+    "accentTone": "#0284C7",
+    "imageUrl": "https://media.beautiful.in/media/catalog/product/cache/7c9a3bac3226bb16a4e00479967ed6c2/0/0/001965844-1_optimised.jpg",
+    "galleryImages": [
+      "https://media.beautiful.in/media/catalog/product/cache/7c9a3bac3226bb16a4e00479967ed6c2/0/0/001965844-1_optimised.jpg",
+      "https://media.beautiful.in/media/catalog/product/cache/7c9a3bac3226bb16a4e00479967ed6c2/0/0/001965844-2_optimised.jpg",
+      "https://media.beautiful.in/media/catalog/product/cache/7c9a3bac3226bb16a4e00479967ed6c2/0/0/001965844-3_optimised.jpg",
+      "https://media.beautiful.in/media/catalog/product/cache/7c9a3bac3226bb16a4e00479967ed6c2/0/0/001965844-4_optimised.jpg",
+      "https://media.beautiful.in/media/catalog/product/cache/7c9a3bac3226bb16a4e00479967ed6c2/0/0/001965844-5_optimised.jpg",
+      "https://media.beautiful.in/media/catalog/product/cache/7c9a3bac3226bb16a4e00479967ed6c2/0/0/001965844-6_optimised.jpg"
+    ],
+    "description": "No white marks, does not grease or stick. Paraben Free. Fragrance-free. Without lanolin. Tested on sensitive skin. Soothe skin of the wound care balm for irritated skin. Soothes, regenerates and nourishes sore and irritated skin. Thanks to 5% panthenol, the balm relieves inflammation and is anti-bacterial.",
+    "keyIngredients": [
+      "La Roche-Posay Thermal Spring Water",
+      "Panthenol (Vitamin B5)",
+      "Madecassoside"
+    ],
+    "howToUse": "Apply evenly onto cleansed skin morning and evening as part of your daily dermatological skincare routine.",
+    "variants": [
+      {
+        "label": "15 ml",
+        "price": 495,
+        "mrp": 550
+      }
+    ]
+  },
+  {
+    "id": "bf-1994",
+    "slug": "la-roche-posay-hydrating-cream-spf-50-and-after-sun-milk-50-ml-75-ml",
+    "category": "skin",
+    "subCategory": "Sun Care",
+    "brand": "La Roche-Posay",
+    "name": "Hydrating Cream SPF 50+ and After-Sun Milk (50 ml + 75 ml)",
+    "subtitle": "50 ml + 75 ml · La Roche-Posay Thermal Spring Water & Mexoryl 400 UV Filters",
+    "price": 2195,
+    "mrp": null,
+    "tag": "New",
+    "rating": 4.7,
+    "reviewCount": 136,
+    "inStock": true,
+    "visualForm": "lotion",
+    "surfaceTone": "#F0F7FC",
+    "accentTone": "#0284C7",
+    "imageUrl": "https://media.beautiful.in/media/catalog/product/cache/7c9a3bac3226bb16a4e00479967ed6c2/u/n/untitled_design_23_.png",
+    "galleryImages": [
+      "https://media.beautiful.in/media/catalog/product/cache/7c9a3bac3226bb16a4e00479967ed6c2/u/n/untitled_design_23_.png"
+    ],
+    "description": "La Roche-Posay Anthelios UVMUNE 400 Suncare Cream Sensitive Skin 50+ with Perfumes + Anthelios Post-UV Exposure 75ml Free This offer contains : LA ROCHE POSAY Anthelios Moisturising Sunscreen with Perfumes Very High Protection SPF 50+ Non-greasy Hypoallergenic 50ml.",
+    "keyIngredients": [
+      "La Roche-Posay Thermal Spring Water",
+      "Mexoryl 400 UV Filters",
+      "Shea Butter & Glycerin",
+      "Dermatologist Tested"
+    ],
+    "howToUse": "Apply generously 15 minutes before sun exposure and reapply every 2 hours or after swimming and towel drying.",
+    "variants": [
+      {
+        "label": "50 ml + 75 ml",
+        "price": 2195,
+        "mrp": null
+      }
+    ]
+  },
+  {
+    "id": "bf-1995",
+    "slug": "la-roche-posay-anthelios-invisible-uvmune-400-perfumed-fluid-spf-50-50-ml",
+    "category": "skin",
+    "subCategory": "Sun Care",
+    "brand": "La Roche-Posay",
+    "name": "Anthelios Invisible UVMune 400 Perfumed Fluid SPF 50+ (50 ml)",
+    "subtitle": "50 ml · La Roche-Posay Thermal Spring Water & Mexoryl 400 UV Filters",
+    "price": 2350,
+    "mrp": null,
+    "tag": "New",
+    "rating": 4.8,
+    "reviewCount": 143,
+    "inStock": true,
+    "visualForm": "lotion",
+    "surfaceTone": "#F0F7FC",
+    "accentTone": "#0284C7",
+    "imageUrl": "https://media.beautiful.in/media/catalog/product/cache/7c9a3bac3226bb16a4e00479967ed6c2/u/n/untitled_design_1_.jpg",
+    "galleryImages": [
+      "https://media.beautiful.in/media/catalog/product/cache/7c9a3bac3226bb16a4e00479967ed6c2/u/n/untitled_design_1_.jpg",
+      "https://media.beautiful.in/media/catalog/product/cache/7c9a3bac3226bb16a4e00479967ed6c2/u/n/untitled_design_2_.jpg",
+      "https://media.beautiful.in/media/catalog/product/cache/7c9a3bac3226bb16a4e00479967ed6c2/u/n/untitled_design_3_.jpg",
+      "https://media.beautiful.in/media/catalog/product/cache/7c9a3bac3226bb16a4e00479967ed6c2/u/n/untitled_design_4_.jpg",
+      "https://media.beautiful.in/media/catalog/product/cache/7c9a3bac3226bb16a4e00479967ed6c2/u/n/untitled_design_5_.jpg"
+    ],
+    "description": "La Roche-Posay Anthelios Uvmune 400 Invisible Fluid Perfumed Spf50+ 50ml. La Roche-Posay Anthelios Uvmune 400 Invisible Fluid, enriched Thermal Spring Watern ensures a broad spectrum protection against UVA rays. Enjoy its ultra-light fluid texture, bare skin effect. Non-greasy and invisible finish.",
+    "keyIngredients": [
+      "La Roche-Posay Thermal Spring Water",
+      "Mexoryl 400 UV Filters",
+      "Shea Butter & Glycerin",
+      "Dermatologist Tested"
+    ],
+    "howToUse": "Apply generously 15 minutes before sun exposure and reapply every 2 hours or after swimming and towel drying.",
+    "variants": [
+      {
+        "label": "50 ml",
+        "price": 2350,
+        "mrp": null
+      }
+    ]
+  },
+  {
+    "id": "bf-1996",
+    "slug": "la-roche-posay-hydraphase-ha-light-hyaluronic-acid-50-ml",
+    "category": "skin",
+    "subCategory": "Moisturizers",
+    "brand": "La Roche-Posay",
+    "name": "Hydraphase HA Light Hyaluronic Acid (50 ml)",
+    "subtitle": "50 ml · La Roche-Posay Thermal Spring Water & Hyaluronic Acid",
+    "price": 1885,
+    "mrp": null,
+    "tag": "New",
+    "rating": 4.9,
+    "reviewCount": 150,
+    "inStock": true,
+    "visualForm": "lotion",
+    "surfaceTone": "#F0F7FC",
+    "accentTone": "#0284C7",
+    "imageUrl": "https://media.beautiful.in/media/catalog/product/cache/7c9a3bac3226bb16a4e00479967ed6c2/1/_/1_hydraphase-ha-light.jpg",
+    "galleryImages": [
+      "https://media.beautiful.in/media/catalog/product/cache/7c9a3bac3226bb16a4e00479967ed6c2/1/_/1_hydraphase-ha-light.jpg",
+      "https://media.beautiful.in/media/catalog/product/cache/7c9a3bac3226bb16a4e00479967ed6c2/4/_/4_hydraphase-ha-light_texture.jpg",
+      "https://media.beautiful.in/media/catalog/product/cache/7c9a3bac3226bb16a4e00479967ed6c2/5/_/5_hydraphase-ha-light_how-to-use.jpg",
+      "https://media.beautiful.in/media/catalog/product/cache/7c9a3bac3226bb16a4e00479967ed6c2/3/_/3_hydraphase-ha-light_secondary-packaging.jpg",
+      "https://media.beautiful.in/media/catalog/product/cache/7c9a3bac3226bb16a4e00479967ed6c2/2/_/2_hydraphase-ha-light_secondary-packaging.jpg",
+      "https://media.beautiful.in/media/catalog/product/cache/7c9a3bac3226bb16a4e00479967ed6c2/7/_/7_hydraphase-ha-light_hydration.jpg"
+    ],
+    "description": "Powered by Green Technology, HYDRAPHASE HA LEGERE moisturizes your skin for 72h. Skin is instantly radiant and plumped. APPLY: Apply twice daily. Airless pump-dispenser for optimum protection of the formula. . . TEXTURE. Light, fresh, non-greasy texture. With La Roche-Posay Thermal Spring Water. . .",
+    "keyIngredients": [
+      "La Roche-Posay Thermal Spring Water",
+      "Hyaluronic Acid",
+      "Shea Butter & Glycerin",
+      "Dermatologist Tested"
+    ],
+    "howToUse": "Apply evenly onto cleansed skin morning and evening as part of your daily dermatological skincare routine.",
+    "variants": [
+      {
+        "label": "50 ml",
+        "price": 1885,
+        "mrp": null
+      }
+    ]
+  },
+  {
+    "id": "bf-1997",
+    "slug": "la-roche-posay-lipikar-ap-gentle-foaming-moisturizing-wash-400-ml",
+    "category": "skin",
+    "subCategory": "Cleansers",
+    "brand": "La Roche-Posay",
+    "name": "Lipikar AP+ Gentle Foaming Moisturizing Wash (400 ml)",
+    "subtitle": "400 ml · La Roche-Posay Thermal Spring Water & Niacinamide",
+    "price": 2840,
+    "mrp": null,
+    "tag": "New",
+    "rating": 4.6,
+    "reviewCount": 157,
+    "inStock": true,
+    "visualForm": "cleanser",
+    "surfaceTone": "#F0F7FC",
+    "accentTone": "#0284C7",
+    "imageUrl": "https://media.beautiful.in/media/catalog/product/cache/7c9a3bac3226bb16a4e00479967ed6c2/7/1/71lbkbu7d9l._sl1500_-removebg-preview-fotor-bg-remover-2025082613423.png",
+    "galleryImages": [
+      "https://media.beautiful.in/media/catalog/product/cache/7c9a3bac3226bb16a4e00479967ed6c2/7/1/71lbkbu7d9l._sl1500_-removebg-preview-fotor-bg-remover-2025082613423.png",
+      "https://media.beautiful.in/media/catalog/product/cache/7c9a3bac3226bb16a4e00479967ed6c2/7/1/71yvdkck-7l._sl1500_.jpg",
+      "https://media.beautiful.in/media/catalog/product/cache/7c9a3bac3226bb16a4e00479967ed6c2/8/1/81unzdiarcl._sl1500_.jpg",
+      "https://media.beautiful.in/media/catalog/product/cache/7c9a3bac3226bb16a4e00479967ed6c2/8/1/81mfnwttncl._sl1500_.jpg",
+      "https://media.beautiful.in/media/catalog/product/cache/7c9a3bac3226bb16a4e00479967ed6c2/7/1/71yilmz4d9l._sl1500_.jpg",
+      "https://media.beautiful.in/media/catalog/product/cache/7c9a3bac3226bb16a4e00479967ed6c2/7/1/71dcnrut4kl._sl1500_.jpg"
+    ],
+    "description": "Moisturizing body & face wash for extra dry, sensitive skin provides 24-hour hydration starting in the shower. This comforting foaming wash helps protect skin from the drying effects of water and leaves the skin clean, soft, and instantly soothed. . .",
+    "keyIngredients": [
+      "La Roche-Posay Thermal Spring Water",
+      "Niacinamide",
+      "Glycerin",
+      "Dermatologist Tested"
+    ],
+    "howToUse": "Lather gently with lukewarm water on damp skin morning and evening, then rinse clean and pat dry.",
+    "variants": [
+      {
+        "label": "400 ml",
+        "price": 2840,
+        "mrp": null
+      }
+    ]
+  },
+  {
+    "id": "bf-1998",
+    "slug": "la-roche-posay-toleriane-hydrating-gentle-facial-cleanser-400-ml",
+    "category": "skin",
+    "subCategory": "Cleansers",
+    "brand": "La Roche-Posay",
+    "name": "Toleriane Hydrating Gentle Facial Cleanser (400 ml)",
+    "subtitle": "400 ml · La Roche-Posay Thermal Spring Water & Glycerin",
+    "price": 2695,
+    "mrp": null,
+    "tag": "New",
+    "rating": 4.7,
+    "reviewCount": 164,
+    "inStock": true,
+    "visualForm": "cleanser",
+    "surfaceTone": "#F0F7FC",
+    "accentTone": "#0284C7",
+    "imageUrl": "https://media.beautiful.in/media/catalog/product/cache/7c9a3bac3226bb16a4e00479967ed6c2/5/1/51sbvxjg0wl__92270.jpg",
+    "galleryImages": [
+      "https://media.beautiful.in/media/catalog/product/cache/7c9a3bac3226bb16a4e00479967ed6c2/5/1/51sbvxjg0wl__92270.jpg",
+      "https://media.beautiful.in/media/catalog/product/cache/7c9a3bac3226bb16a4e00479967ed6c2/t/o/toleriane-hydrating-cleanser-recycled_1500x1500.jpg",
+      "https://media.beautiful.in/media/catalog/product/cache/7c9a3bac3226bb16a4e00479967ed6c2/l/a/la-roche-posay-face-cleanser-toleriane-hydratinggentle-howto_rev.jpg",
+      "https://media.beautiful.in/media/catalog/product/cache/7c9a3bac3226bb16a4e00479967ed6c2/l/a/larocheposay-product-tolerianehgcroutine.jpg",
+      "https://media.beautiful.in/media/catalog/product/cache/7c9a3bac3226bb16a4e00479967ed6c2/l/a/larocheposay-product-toleriane-hydratinggentlecleanser-atfdiversity-rev-1500x1500.jpg",
+      "https://media.beautiful.in/media/catalog/product/cache/7c9a3bac3226bb16a4e00479967ed6c2/7/1/71r_uglx-jl__05903.jpg"
+    ],
+    "description": "Toleriane Hydrating Gentle Cleanser is a daily face wash for normal to dry, sensitive skin. Formulated with La Roche-Posay prebiotic thermal spring water, niacinamide, and ceramide-3, this face wash gently cleanses skin of dirt, makeup, and impurities while maintaining skin's natural moisture barrier and pH.",
+    "keyIngredients": [
+      "La Roche-Posay Thermal Spring Water",
+      "Glycerin",
+      "Dermatologist Tested"
+    ],
+    "howToUse": "Lather gently with lukewarm water on damp skin morning and evening, then rinse clean and pat dry.",
+    "variants": [
+      {
+        "label": "400 ml",
+        "price": 2695,
+        "mrp": null
+      }
+    ]
+  },
+  {
+    "id": "bf-1999",
+    "slug": "la-roche-posay-lipikar-ap-m-triple-repair-moisturizing-cream-400-ml",
+    "category": "skin",
+    "subCategory": "Moisturizers",
+    "brand": "La Roche-Posay",
+    "name": "Lipikar AP+M Triple Repair Moisturizing Cream (400 ml)",
+    "subtitle": "400 ml · La Roche-Posay Thermal Spring Water & Niacinamide",
+    "price": 2695,
+    "mrp": null,
+    "tag": "New",
+    "rating": 4.8,
+    "reviewCount": 51,
+    "inStock": true,
+    "visualForm": "lotion",
+    "surfaceTone": "#F0F7FC",
+    "accentTone": "#0284C7",
+    "imageUrl": "https://media.beautiful.in/media/catalog/product/cache/7c9a3bac3226bb16a4e00479967ed6c2/l/i/lipikar.jpg",
+    "galleryImages": [
+      "https://media.beautiful.in/media/catalog/product/cache/7c9a3bac3226bb16a4e00479967ed6c2/l/i/lipikar.jpg",
+      "https://media.beautiful.in/media/catalog/product/cache/7c9a3bac3226bb16a4e00479967ed6c2/l/r/lrp_skin_lipikar_baume_ap_m_400ml_howto-rev.jpg",
+      "https://media.beautiful.in/media/catalog/product/cache/7c9a3bac3226bb16a4e00479967ed6c2/l/a/larocheposay-product-lipikar--lipikar-balm-ap_m-400ml-3337872418570-rev.jpg",
+      "https://media.beautiful.in/media/catalog/product/cache/7c9a3bac3226bb16a4e00479967ed6c2/l/r/lrp_skin_lipikar_baume_ap_m_400ml_3337875696548_clinicalresults-rev.jpg"
+    ],
+    "description": "This triple repair body cream moisturizer (formerly Lipikar Balm AP+) is clinically shown to reduce dry, rough skin and provide 48 hour hydration. Formulated with dermatologist recommended including La Roche-Posay Prebiotic Thermal Water, Ceramide-3, Shea Butter, Glycerin, and Niacinamide.",
+    "keyIngredients": [
+      "La Roche-Posay Thermal Spring Water",
+      "Niacinamide",
+      "Shea Butter & Glycerin",
+      "Dermatologist Tested"
+    ],
+    "howToUse": "Apply evenly onto cleansed skin morning and evening as part of your daily dermatological skincare routine.",
+    "variants": [
+      {
+        "label": "400 ml",
+        "price": 2695,
+        "mrp": null
+      }
+    ]
+  },
+  {
+    "id": "bf-2000",
+    "slug": "la-roche-posay-lipikar-body-lotion-for-normal-to-dry-skin-400-ml",
+    "category": "skin",
+    "subCategory": "Moisturizers",
+    "brand": "La Roche-Posay",
+    "name": "Lipikar Body Lotion for Normal to Dry Skin (400 ml)",
+    "subtitle": "400 ml · La Roche-Posay Thermal Spring Water & Niacinamide",
+    "price": 2695,
+    "mrp": null,
+    "tag": "New",
+    "rating": 4.9,
+    "reviewCount": 58,
+    "inStock": true,
+    "visualForm": "lotion",
+    "surfaceTone": "#F0F7FC",
+    "accentTone": "#0284C7",
+    "imageUrl": "https://media.beautiful.in/media/catalog/product/cache/7c9a3bac3226bb16a4e00479967ed6c2/1/_/1_lipikarlotion_400mlpump.jpg",
+    "galleryImages": [
+      "https://media.beautiful.in/media/catalog/product/cache/7c9a3bac3226bb16a4e00479967ed6c2/1/_/1_lipikarlotion_400mlpump.jpg",
+      "https://media.beautiful.in/media/catalog/product/cache/7c9a3bac3226bb16a4e00479967ed6c2/l/a/la-roche-posay-lipikar-body-lotion-for-dry-skin-3337875549615-5.jpg",
+      "https://media.beautiful.in/media/catalog/product/cache/7c9a3bac3226bb16a4e00479967ed6c2/l/a/la-roche-posay-lipikar-body-lotion-for-dry-skin-3337875549615-2.jpg",
+      "https://media.beautiful.in/media/catalog/product/cache/7c9a3bac3226bb16a4e00479967ed6c2/l/i/lipikar-lotion-recycled_1500x1500.jpg"
+    ],
+    "description": "This daily body lotion for normal to dry skin is formulated with shea butter, glycerin and niacinamide. It helps replenish skin's essential lipids and provide all day hydration. Accepted by the National Eczema Association. Suitable for babies as young as 6 months.",
+    "keyIngredients": [
+      "La Roche-Posay Thermal Spring Water",
+      "Niacinamide",
+      "Shea Butter & Glycerin",
+      "Dermatologist Tested"
+    ],
+    "howToUse": "Apply evenly onto cleansed skin morning and evening as part of your daily dermatological skincare routine.",
+    "variants": [
+      {
+        "label": "400 ml",
+        "price": 2695,
+        "mrp": null
+      }
+    ]
+  },
+  {
+    "id": "bf-2001",
+    "slug": "la-roche-posay-effaclar-k-anti-blackhead-moisturiser-40-ml",
+    "category": "skin",
+    "subCategory": "Moisturizers",
+    "brand": "La Roche-Posay",
+    "name": "Effaclar K+ Anti-Blackhead Moisturiser (40 ml)",
+    "subtitle": "40 ml · La Roche-Posay Thermal Spring Water & Salicylic Acid",
+    "price": 1950,
+    "mrp": null,
+    "tag": "New",
+    "rating": 4.6,
+    "reviewCount": 65,
+    "inStock": true,
+    "visualForm": "lotion",
+    "surfaceTone": "#F0F7FC",
+    "accentTone": "#0284C7",
+    "imageUrl": "https://media.beautiful.in/media/catalog/product/cache/7c9a3bac3226bb16a4e00479967ed6c2/1/1/11134733-1814665245394678__16239.jpg",
+    "galleryImages": [
+      "https://media.beautiful.in/media/catalog/product/cache/7c9a3bac3226bb16a4e00479967ed6c2/1/1/11134733-1814665245394678__16239.jpg",
+      "https://media.beautiful.in/media/catalog/product/cache/7c9a3bac3226bb16a4e00479967ed6c2/1/1/11134733-7194665245569617__58022.jpg"
+    ],
+    "description": "La Roche-Posay research has shown that under the effects of external aggressors (pollutant particles, dust) oily, imperfection-prone skin undergoes oxidation, which can trigger a chain reaction hyper-keratinisation, sebum hyper-production, oxidation of sebum and impurities present at skin surface.",
+    "keyIngredients": [
+      "La Roche-Posay Thermal Spring Water",
+      "Salicylic Acid",
+      "Zinc PCA"
+    ],
+    "howToUse": "Apply evenly onto cleansed skin morning and evening as part of your daily dermatological skincare routine.",
+    "variants": [
+      {
+        "label": "40 ml",
+        "price": 1950,
+        "mrp": null
+      }
+    ]
+  },
+  {
+    "id": "bf-2002",
+    "slug": "la-roche-posay-effaclar-duo-spf-30-40-ml",
+    "category": "skin",
+    "subCategory": "Sun Care",
+    "brand": "La Roche-Posay",
+    "name": "Effaclar Duo(+) SPF 30 (40 ml)",
+    "subtitle": "40 ml · La Roche-Posay Thermal Spring Water & Mexoryl 400 UV Filters",
+    "price": 1995,
+    "mrp": null,
+    "tag": "New",
+    "rating": 4.7,
+    "reviewCount": 72,
+    "inStock": true,
+    "visualForm": "lotion",
+    "surfaceTone": "#F0F7FC",
+    "accentTone": "#0284C7",
+    "imageUrl": "https://media.beautiful.in/media/catalog/product/cache/7c9a3bac3226bb16a4e00479967ed6c2/3/3/3337875549493_en_1.jpg",
+    "galleryImages": [
+      "https://media.beautiful.in/media/catalog/product/cache/7c9a3bac3226bb16a4e00479967ed6c2/3/3/3337875549493_en_1.jpg",
+      "https://media.beautiful.in/media/catalog/product/cache/7c9a3bac3226bb16a4e00479967ed6c2/6/1/61pxzpk1ykl__27854.jpg"
+    ],
+    "description": "EFFACLAR DUO+ SPF30 protects against UV rays and environmental aggressors that can aggravate skin imperfections, fighting breakouts and minimizing the appearance of marks and blemishes. All the of SPF30 protection with the comfort of a daily moisturizer. . .",
+    "keyIngredients": [
+      "La Roche-Posay Thermal Spring Water",
+      "Mexoryl 400 UV Filters",
+      "Salicylic Acid",
+      "Zinc PCA"
+    ],
+    "howToUse": "Apply generously 15 minutes before sun exposure and reapply every 2 hours or after swimming and towel drying.",
+    "variants": [
+      {
+        "label": "40 ml",
+        "price": 1995,
+        "mrp": null
+      }
+    ]
+  },
+  {
+    "id": "bf-2003",
+    "slug": "la-roche-posay-effaclar-duo-m-unifiant-anti-imperfections-tinted-care-deep-shade-40-ml",
+    "category": "skin",
+    "subCategory": "Moisturizers",
+    "brand": "La Roche-Posay",
+    "name": "Effaclar Duo+M Unifiant Anti-Imperfections Tinted Care Deep Shade (40 ml)",
+    "subtitle": "40 ml · La Roche-Posay Thermal Spring Water & Salicylic Acid",
+    "price": 1985,
+    "mrp": null,
+    "tag": "New",
+    "rating": 4.8,
+    "reviewCount": 79,
+    "inStock": true,
+    "visualForm": "lotion",
+    "surfaceTone": "#F0F7FC",
+    "accentTone": "#0284C7",
+    "imageUrl": "https://media.beautiful.in/media/catalog/product/cache/7c9a3bac3226bb16a4e00479967ed6c2/3/3/3337875909273_en_1.jpg",
+    "galleryImages": [
+      "https://media.beautiful.in/media/catalog/product/cache/7c9a3bac3226bb16a4e00479967ed6c2/3/3/3337875909273_en_1.jpg",
+      "https://media.beautiful.in/media/catalog/product/cache/7c9a3bac3226bb16a4e00479967ed6c2/3/3/3337875909273.jpg"
+    ],
+    "description": "La Roche-Posay Effaclar Duo+M Unifying Anti-Imperfections Tinted Care Deep Shade 40ml is a triple-correction treatment specifically formulated for oily and acne-prone skin. This formula includes the revolutionary Phylobioma. Developed using advanced microbiome science, this specifically targets C.",
+    "keyIngredients": [
+      "La Roche-Posay Thermal Spring Water",
+      "Salicylic Acid",
+      "Zinc PCA"
+    ],
+    "howToUse": "Apply evenly onto cleansed skin morning and evening as part of your daily dermatological skincare routine.",
+    "variants": [
+      {
+        "label": "40 ml",
+        "price": 1985,
+        "mrp": null
+      }
+    ]
+  },
+  {
+    "id": "bf-2004",
+    "slug": "la-roche-posay-mela-b3-anti-dark-spots-corrective-spf-30-40-ml",
+    "category": "skin",
+    "subCategory": "Sun Care",
+    "brand": "La Roche-Posay",
+    "name": "Mela B3 Anti-Dark Spots Corrective SPF 30 (40 ml)",
+    "subtitle": "40 ml · La Roche-Posay Thermal Spring Water & Mexoryl 400 UV Filters",
+    "price": 2340,
+    "mrp": null,
+    "tag": "New",
+    "rating": 4.9,
+    "reviewCount": 86,
+    "inStock": true,
+    "visualForm": "lotion",
+    "surfaceTone": "#F0F7FC",
+    "accentTone": "#0284C7",
+    "imageUrl": "https://media.beautiful.in/media/catalog/product/cache/7c9a3bac3226bb16a4e00479967ed6c2/s/h/shop-rt-03236-01-mela-b3-anti-dark-spots-corrective-spf30---40ml--1.jpg",
+    "galleryImages": [
+      "https://media.beautiful.in/media/catalog/product/cache/7c9a3bac3226bb16a4e00479967ed6c2/s/h/shop-rt-03236-01-mela-b3-anti-dark-spots-corrective-spf30---40ml--1.jpg",
+      "https://media.beautiful.in/media/catalog/product/cache/7c9a3bac3226bb16a4e00479967ed6c2/s/h/shop-rt-03236-01-mela-b3-anti-dark-spots-corrective-spf30---40ml--2.jpg"
+    ],
+    "description": "MelaB3 Anti-Dark Spots Corrective SPF30 from La Roche-Posay is a corrective treatment formulated to combat dark spots and hyperpigmentation, while protecting the skin from damage caused by UV rays.",
+    "keyIngredients": [
+      "La Roche-Posay Thermal Spring Water",
+      "Mexoryl 400 UV Filters",
+      "Niacinamide"
+    ],
+    "howToUse": "Apply generously 15 minutes before sun exposure and reapply every 2 hours or after swimming and towel drying.",
+    "variants": [
+      {
+        "label": "40 ml",
+        "price": 2340,
+        "mrp": null
+      }
+    ]
+  },
+  {
+    "id": "bf-2005",
+    "slug": "la-roche-posay-cicaplast-baume-b5-repairing-balm-100-ml",
+    "category": "skin",
+    "subCategory": "Moisturizers",
+    "brand": "La Roche-Posay",
+    "name": "Cicaplast Baume B5+ Repairing Balm (100 ml)",
+    "subtitle": "100 ml · La Roche-Posay Thermal Spring Water & Panthenol (Vitamin B5)",
+    "price": 1885,
+    "mrp": 2000,
+    "tag": "Weekly Deal",
+    "rating": 4.6,
+    "reviewCount": 93,
+    "inStock": true,
+    "visualForm": "lotion",
+    "surfaceTone": "#F0F7FC",
+    "accentTone": "#0284C7",
+    "imageUrl": "https://media.beautiful.in/media/catalog/product/cache/7c9a3bac3226bb16a4e00479967ed6c2/4/1/412tuuanfwl__81105.jpg",
+    "galleryImages": [
+      "https://media.beautiful.in/media/catalog/product/cache/7c9a3bac3226bb16a4e00479967ed6c2/4/1/412tuuanfwl__81105.jpg",
+      "https://media.beautiful.in/media/catalog/product/cache/7c9a3bac3226bb16a4e00479967ed6c2/7/1/71u4vcb5zhl._ac_sl1500_.jpg"
+    ],
+    "description": "Cicaplast Baume B5 Multi-Purpose Repairing Balm soothes, protects and repairs the whole family's sensitive or irritated skin. Suitable for adults, children and babies, it can be used on all kinds of everyday skin irritations and minor injuries and is ideal for use on sensitive skin.",
+    "keyIngredients": [
+      "La Roche-Posay Thermal Spring Water",
+      "Panthenol (Vitamin B5)",
+      "Madecassoside"
+    ],
+    "howToUse": "Apply evenly onto cleansed skin morning and evening as part of your daily dermatological skincare routine.",
+    "variants": [
+      {
+        "label": "100 ml",
+        "price": 1885,
+        "mrp": 2000
+      }
+    ]
+  },
+  {
+    "id": "bf-2006",
+    "slug": "la-roche-posay-cicaplast-baume-b5-spf-50-cream-40-ml",
+    "category": "skin",
+    "subCategory": "Sun Care",
+    "brand": "La Roche-Posay",
+    "name": "Cicaplast Baume B5+ SPF 50 Cream (40 ml)",
+    "subtitle": "40 ml · La Roche-Posay Thermal Spring Water & Mexoryl 400 UV Filters",
+    "price": 1695,
+    "mrp": null,
+    "tag": "New",
+    "rating": 4.7,
+    "reviewCount": 100,
+    "inStock": true,
+    "visualForm": "lotion",
+    "surfaceTone": "#F0F7FC",
+    "accentTone": "#0284C7",
+    "imageUrl": "https://media.beautiful.in/media/catalog/product/cache/7c9a3bac3226bb16a4e00479967ed6c2/3/3/3337875876940_cicaplast-baume-b5_-spf50_40ml_01_la-roche_posay__34438.jpg",
+    "galleryImages": [
+      "https://media.beautiful.in/media/catalog/product/cache/7c9a3bac3226bb16a4e00479967ed6c2/3/3/3337875876940_cicaplast-baume-b5_-spf50_40ml_01_la-roche_posay__34438.jpg",
+      "https://media.beautiful.in/media/catalog/product/cache/7c9a3bac3226bb16a4e00479967ed6c2/3/3/3337875876940_cicaplast-baume-b5_-spf50_40ml_04_la-roche_posay__23260.jpg"
+    ],
+    "description": "A multi-purpose soothing balm that helps repair, hydrate, and protect irritated or damaged skin. Enriched with Vitamin B5 and Madecassoside, it's suitable for all skin types, including sensitive skin and babies. Key and . Panthenol (B5): Accelerates skin recovery and soothes irritation. .",
+    "keyIngredients": [
+      "La Roche-Posay Thermal Spring Water",
+      "Mexoryl 400 UV Filters",
+      "Panthenol (Vitamin B5)",
+      "Madecassoside"
+    ],
+    "howToUse": "Apply generously 15 minutes before sun exposure and reapply every 2 hours or after swimming and towel drying.",
+    "variants": [
+      {
+        "label": "40 ml",
+        "price": 1695,
+        "mrp": null
+      }
+    ]
+  },
+  {
+    "id": "bf-2007",
+    "slug": "la-roche-posay-pure-niacinamide-10-serum-30-ml",
+    "category": "skin",
+    "subCategory": "Serums & Essence",
+    "brand": "La Roche-Posay",
+    "name": "Pure Niacinamide 10 Serum (30 ml)",
+    "subtitle": "30 ml · La Roche-Posay Thermal Spring Water & Niacinamide",
+    "price": 2795,
+    "mrp": null,
+    "tag": "New",
+    "rating": 4.8,
+    "reviewCount": 107,
+    "inStock": true,
+    "visualForm": "serum",
+    "surfaceTone": "#F0F7FC",
+    "accentTone": "#0284C7",
+    "imageUrl": "https://media.beautiful.in/media/catalog/product/cache/7c9a3bac3226bb16a4e00479967ed6c2/3/3/3337875791885_en_1.jpg",
+    "galleryImages": [
+      "https://media.beautiful.in/media/catalog/product/cache/7c9a3bac3226bb16a4e00479967ed6c2/3/3/3337875791885_en_1.jpg",
+      "https://media.beautiful.in/media/catalog/product/cache/7c9a3bac3226bb16a4e00479967ed6c2/l/a/la-roche-posay-serum-pure-niacinamide-30-ml.jpg"
+    ],
+    "description": "PURE NIACINAMIDE 10 SERUM: Our first 10% Niacinamide concentrate. A powerful dermatologically tested formula that contains 10% niacinamide, and 5% HEPES (gently exfoliates). Also contains hyaluronic acid to help retain the skin's natural moisture. Tested on every skin type and tone.",
+    "keyIngredients": [
+      "La Roche-Posay Thermal Spring Water",
+      "Niacinamide",
+      "Shea Butter & Glycerin",
+      "Dermatologist Tested"
+    ],
+    "howToUse": "Apply evenly onto cleansed skin morning and evening as part of your daily dermatological skincare routine.",
+    "variants": [
+      {
+        "label": "30 ml",
+        "price": 2795,
+        "mrp": null
+      }
+    ]
+  },
+  {
+    "id": "bf-2008",
+    "slug": "la-roche-posay-pure-vitamin-c10-serum-30-ml",
+    "category": "skin",
+    "subCategory": "Serums & Essence",
+    "brand": "La Roche-Posay",
+    "name": "Pure Vitamin C10 Serum (30 ml)",
+    "subtitle": "30 ml · La Roche-Posay Thermal Spring Water & 10% Pure Vitamin C",
+    "price": 2695,
+    "mrp": null,
+    "tag": "New",
+    "rating": 4.9,
+    "reviewCount": 114,
+    "inStock": true,
+    "visualForm": "serum",
+    "surfaceTone": "#F0F7FC",
+    "accentTone": "#0284C7",
+    "imageUrl": "https://media.beautiful.in/media/catalog/product/cache/7c9a3bac3226bb16a4e00479967ed6c2/c/-/c-10prokare.jpg",
+    "galleryImages": [
+      "https://media.beautiful.in/media/catalog/product/cache/7c9a3bac3226bb16a4e00479967ed6c2/c/-/c-10prokare.jpg",
+      "https://media.beautiful.in/media/catalog/product/cache/7c9a3bac3226bb16a4e00479967ed6c2/c/-/c-10.jpg"
+    ],
+    "description": "Boost your skin's radiance with La Roche-Posay Pure Vitamin C10 Serum. This powerful serum contains 10% pure Vitamin C, known for its antioxidant properties that help brighten skin and reduce signs of aging. Improve your complexion and achieve a youthful glow with this scientifically formulated serum. . .",
+    "keyIngredients": [
+      "La Roche-Posay Thermal Spring Water",
+      "10% Pure Vitamin C",
+      "Salicylic Acid"
+    ],
+    "howToUse": "Apply evenly onto cleansed skin morning and evening as part of your daily dermatological skincare routine.",
+    "variants": [
+      {
+        "label": "30 ml",
+        "price": 2695,
+        "mrp": null
+      }
+    ]
+  },
+  {
+    "id": "bf-2009",
+    "slug": "la-roche-posay-lipikar-surgras-anti-dryness-cleansing-bar-150-g",
+    "category": "skin",
+    "subCategory": "Cleansers",
+    "brand": "La Roche-Posay",
+    "name": "Lipikar Surgras Anti Dryness Cleansing Bar (150 g)",
+    "subtitle": "150 g · La Roche-Posay Thermal Spring Water & Niacinamide",
+    "price": 1195,
+    "mrp": null,
+    "tag": "New",
+    "rating": 4.6,
+    "reviewCount": 121,
+    "inStock": true,
+    "visualForm": "cleanser",
+    "surfaceTone": "#F0F7FC",
+    "accentTone": "#0284C7",
+    "imageUrl": "https://media.beautiful.in/media/catalog/product/cache/7c9a3bac3226bb16a4e00479967ed6c2/2/0/2022_lrp-lipikar-surgras-cleansing-bar-150g-3433422404533-main.jpg",
+    "galleryImages": [
+      "https://media.beautiful.in/media/catalog/product/cache/7c9a3bac3226bb16a4e00479967ed6c2/2/0/2022_lrp-lipikar-surgras-cleansing-bar-150g-3433422404533-main.jpg",
+      "https://media.beautiful.in/media/catalog/product/cache/7c9a3bac3226bb16a4e00479967ed6c2/2/0/2022_lrp-lipikar-surgras-cleansing-bar-150g-3433422404533-04.jpg",
+      "https://media.beautiful.in/media/catalog/product/cache/7c9a3bac3226bb16a4e00479967ed6c2/2/0/2022_lrp-lipikar-surgras-cleansing-bar-150g-3433422404533-03.jpg",
+      "https://media.beautiful.in/media/catalog/product/cache/7c9a3bac3226bb16a4e00479967ed6c2/2/0/2022_lrp-lipikar-surgras-cleansing-bar-150g-3433422404533-02.jpg",
+      "https://media.beautiful.in/media/catalog/product/cache/7c9a3bac3226bb16a4e00479967ed6c2/2/0/2022_lrp-lipikar-surgras-cleansing-bar-150g-3433422404533-01.jpg",
+      "https://media.beautiful.in/media/catalog/product/cache/7c9a3bac3226bb16a4e00479967ed6c2/2/0/2022_lrp-lipikar-surgras-cleansing-bar-150g-3433422404533-00.jpg"
+    ],
+    "description": "A lipid-concentrated cleansing bar Helps cleanse skin without irritation & preserve its natural protective film Formulated with Niacinamide to recover skin barrier & relieve taut sensation Blended with Shea Butter to intensely restore lipids Leaves skin softer, more comfortable & hydrated Ideal for dry, uncom.",
+    "keyIngredients": [
+      "La Roche-Posay Thermal Spring Water",
+      "Niacinamide",
+      "Glycerin",
+      "Dermatologist Tested"
+    ],
+    "howToUse": "Lather gently with lukewarm water on damp skin morning and evening, then rinse clean and pat dry.",
+    "variants": [
+      {
+        "label": "150 g",
+        "price": 1195,
+        "mrp": null
+      }
+    ]
+  },
+  {
+    "id": "bf-2010",
+    "slug": "la-roche-posay-pure-retinol-face-serum-with-vitamin-b3-30-ml",
+    "category": "skin",
+    "subCategory": "Serums & Essence",
+    "brand": "La Roche-Posay",
+    "name": "Pure Retinol Face Serum with Vitamin B3 - 30 ml",
+    "subtitle": "30 ml · La Roche-Posay Thermal Spring Water & Pure Retinol",
+    "price": 2695,
+    "mrp": null,
+    "tag": "New",
+    "rating": 4.7,
+    "reviewCount": 128,
+    "inStock": true,
+    "visualForm": "serum",
+    "surfaceTone": "#F0F7FC",
+    "accentTone": "#0284C7",
+    "imageUrl": "https://media.beautiful.in/media/catalog/product/cache/7c9a3bac3226bb16a4e00479967ed6c2/l/a/la_roche_posay_-_retinol_b3_se_rum_concentrado_anti-rugas_30ml-4de8cda9_1_.jpeg",
+    "galleryImages": [
+      "https://media.beautiful.in/media/catalog/product/cache/7c9a3bac3226bb16a4e00479967ed6c2/l/a/la_roche_posay_-_retinol_b3_se_rum_concentrado_anti-rugas_30ml-4de8cda9_1_.jpeg"
+    ],
+    "description": "La Roche-Posay Pure Retinol Face Serum with Vitamin B3 (30ml) - La Roche-Posay Pure Retinol Face Serum with Vitamin B3. Size: 30ml (1.0 fl oz) | EAN: 3337875694469 .",
+    "keyIngredients": [
+      "La Roche-Posay Thermal Spring Water",
+      "Pure Retinol",
+      "Vitamin B3"
+    ],
+    "howToUse": "Apply evenly onto cleansed skin morning and evening as part of your daily dermatological skincare routine.",
+    "variants": [
+      {
+        "label": "30 ml",
+        "price": 2695,
+        "mrp": null
+      }
+    ]
+  },
+  {
+    "id": "bf-2011",
+    "slug": "la-roche-posay-lipikar-syndet-ap-400-ml",
+    "category": "skin",
+    "subCategory": "Cleansers",
+    "brand": "La Roche-Posay",
+    "name": "Lipikar Syndet AP+ 400 ml",
+    "subtitle": "400 ml · La Roche-Posay Thermal Spring Water & Niacinamide",
+    "price": 2895,
+    "mrp": null,
+    "tag": "New",
+    "rating": 4.8,
+    "reviewCount": 135,
+    "inStock": true,
+    "visualForm": "cleanser",
+    "surfaceTone": "#F0F7FC",
+    "accentTone": "#0284C7",
+    "imageUrl": "https://media.beautiful.in/media/catalog/product/cache/7c9a3bac3226bb16a4e00479967ed6c2/7/1/71jj5hb4qel._ac_sl1500_.jpg",
+    "galleryImages": [
+      "https://media.beautiful.in/media/catalog/product/cache/7c9a3bac3226bb16a4e00479967ed6c2/7/1/71jj5hb4qel._ac_sl1500_.jpg",
+      "https://media.beautiful.in/media/catalog/product/cache/7c9a3bac3226bb16a4e00479967ed6c2/8/1/81_b3u4a4kl._ac_sl1500_.jpg",
+      "https://media.beautiful.in/media/catalog/product/cache/7c9a3bac3226bb16a4e00479967ed6c2/8/1/81is_ybqhel._ac_sl1500_.jpg",
+      "https://media.beautiful.in/media/catalog/product/cache/7c9a3bac3226bb16a4e00479967ed6c2/8/1/81eqqk8iqil._ac_sl1500_.jpg",
+      "https://media.beautiful.in/media/catalog/product/cache/7c9a3bac3226bb16a4e00479967ed6c2/8/1/81at36wdljl._ac_sl1500_.jpg",
+      "https://media.beautiful.in/media/catalog/product/cache/7c9a3bac3226bb16a4e00479967ed6c2/7/1/71lduorthel._ac_sl1500_.jpg"
+    ],
+    "description": "La Roche-Posay Lipikar Syndet AP+ 400ml La Roche-Posay Lipikar Syndet AP+ 400ml: Your Daily Oasis for Soothed, Healthy Skin. Is your skin prone to dryness, irritation, or the discomfort of eczema? Discover the La Roche-Posay Lipikar Syndet AP+ 400ml , your ultimate solution for transforming sensitive, reactiv.",
+    "keyIngredients": [
+      "La Roche-Posay Thermal Spring Water",
+      "Niacinamide",
+      "Glycerin",
+      "Dermatologist Tested"
+    ],
+    "howToUse": "Lather gently with lukewarm water on damp skin morning and evening, then rinse clean and pat dry.",
+    "variants": [
+      {
+        "label": "400 ml",
+        "price": 2895,
+        "mrp": null
+      }
+    ]
+  },
+  {
+    "id": "bf-2012",
+    "slug": "la-roche-posay-haute-protection-invisible-spray-spf-30-200-ml",
+    "category": "skin",
+    "subCategory": "Sun Care",
+    "brand": "La Roche-Posay",
+    "name": "Haute Protection Invisible Spray SPF 30 (200 ml)",
+    "subtitle": "200 ml · La Roche-Posay Thermal Spring Water & Mexoryl 400 UV Filters",
+    "price": 2622,
+    "mrp": null,
+    "tag": "New",
+    "rating": 4.9,
+    "reviewCount": 142,
+    "inStock": true,
+    "visualForm": "lotion",
+    "surfaceTone": "#F0F7FC",
+    "accentTone": "#0284C7",
+    "imageUrl": "https://media.beautiful.in/media/catalog/product/cache/7c9a3bac3226bb16a4e00479967ed6c2/g/t/gt_45_05413176-6187-458f-9b25-399125d5df86.png",
+    "galleryImages": [
+      "https://media.beautiful.in/media/catalog/product/cache/7c9a3bac3226bb16a4e00479967ed6c2/g/t/gt_45_05413176-6187-458f-9b25-399125d5df86.png"
+    ],
+    "description": "La Roche-Posay Anthelios Invisible Spray SPF50+ is a fluid lotion that is very easy to spread and doesn't leave an oily or sticky residue. The Anthelios [XL]-PROTECT filtering system contains an array of different sunscreen in order to provide a broad protection from UVA and UVB radiation.",
+    "keyIngredients": [
+      "La Roche-Posay Thermal Spring Water",
+      "Mexoryl 400 UV Filters",
+      "Shea Butter & Glycerin",
+      "Dermatologist Tested"
+    ],
+    "howToUse": "Apply generously 15 minutes before sun exposure and reapply every 2 hours or after swimming and towel drying.",
+    "variants": [
+      {
+        "label": "200 ml",
+        "price": 2622,
+        "mrp": null
+      }
+    ]
+  },
+  {
+    "id": "bf-2013",
+    "slug": "la-roche-posay-thermal-spring-water-150-ml",
+    "category": "skin",
+    "subCategory": "Toners",
+    "brand": "La Roche-Posay",
+    "name": "Thermal Spring Water (150 ml)",
+    "subtitle": "150 ml · La Roche-Posay Thermal Spring Water & Shea Butter & Glycerin",
+    "price": 2295,
+    "mrp": null,
+    "tag": "New",
+    "rating": 4.6,
+    "reviewCount": 149,
+    "inStock": true,
+    "visualForm": "mist",
+    "surfaceTone": "#F0F7FC",
+    "accentTone": "#0284C7",
+    "imageUrl": "https://media.beautiful.in/media/catalog/product/cache/7c9a3bac3226bb16a4e00479967ed6c2/g/t/gt_95_f7c1eaaa-786f-4eba-bbdc-cbfc747695c3.png",
+    "galleryImages": [
+      "https://media.beautiful.in/media/catalog/product/cache/7c9a3bac3226bb16a4e00479967ed6c2/g/t/gt_95_f7c1eaaa-786f-4eba-bbdc-cbfc747695c3.png"
+    ],
+    "description": "The unique combination of minerals and trace elements, such as Selenium, give La Roche-Posay thermal spring water scientifically-proven soothing, softening and antioxidant properties . A thermal water spray with a strict formula charter to minimize the risk of intolerance. Suitable for adults and babies.",
+    "keyIngredients": [
+      "La Roche-Posay Thermal Spring Water",
+      "Shea Butter & Glycerin",
+      "Dermatologist Tested"
+    ],
+    "howToUse": "Mist or sweep over clean skin with a cotton pad morning and evening before serums and moisturiser.",
+    "variants": [
+      {
+        "label": "150 ml",
+        "price": 2295,
+        "mrp": null
+      }
+    ]
+  },
+  {
+    "id": "bf-2014",
+    "slug": "la-roche-posay-effaclar-medicated-gel-cleanser-200-ml",
+    "category": "skin",
+    "subCategory": "Cleansers",
+    "brand": "La Roche-Posay",
+    "name": "Effaclar Medicated Gel Cleanser (200 ml)",
+    "subtitle": "200 ml · La Roche-Posay Thermal Spring Water & Salicylic Acid",
+    "price": 2588,
+    "mrp": null,
+    "tag": "New",
+    "rating": 4.7,
+    "reviewCount": 156,
+    "inStock": true,
+    "visualForm": "cleanser",
+    "surfaceTone": "#F0F7FC",
+    "accentTone": "#0284C7",
+    "imageUrl": "https://media.beautiful.in/media/catalog/product/cache/7c9a3bac3226bb16a4e00479967ed6c2/u/n/untitleddesign_04666e53-4cd5-4055-a23c-28aa61f8557b.jpg",
+    "galleryImages": [
+      "https://media.beautiful.in/media/catalog/product/cache/7c9a3bac3226bb16a4e00479967ed6c2/u/n/untitleddesign_04666e53-4cd5-4055-a23c-28aa61f8557b.jpg",
+      "https://media.beautiful.in/media/catalog/product/cache/7c9a3bac3226bb16a4e00479967ed6c2/6/1/61zf-yo9phl._sl1200.jpg",
+      "https://media.beautiful.in/media/catalog/product/cache/7c9a3bac3226bb16a4e00479967ed6c2/6/1/61ejx7vdf1l._sl1200.jpg",
+      "https://media.beautiful.in/media/catalog/product/cache/7c9a3bac3226bb16a4e00479967ed6c2/5/1/51tciztzapl._sl1200.jpg"
+    ],
+    "description": "A medicated gel facial cleanser contains salicylic acid acne medication (2.0%) to combat acne breakouts blended with exclusive microexfoliating lipo hydroxy acid targets oily areas on skin surface to gently remove debris & dirt clinically to reduce excess surface oil leaves skin purified & devoid of shine.",
+    "keyIngredients": [
+      "La Roche-Posay Thermal Spring Water",
+      "Salicylic Acid",
+      "Zinc PCA"
+    ],
+    "howToUse": "Lather gently with lukewarm water on damp skin morning and evening, then rinse clean and pat dry.",
+    "variants": [
+      {
+        "label": "200 ml",
+        "price": 2588,
+        "mrp": null
+      }
+    ]
+  },
+  {
+    "id": "bf-2015",
+    "slug": "la-roche-posay-toleriane-purifying-foaming-cleanser-200-ml",
+    "category": "skin",
+    "subCategory": "Cleansers",
+    "brand": "La Roche-Posay",
+    "name": "Toleriane Purifying Foaming Cleanser (200 ml)",
+    "subtitle": "200 ml · La Roche-Posay Thermal Spring Water & Glycerin",
+    "price": 2490,
+    "mrp": 2765,
+    "tag": "Weekly Deal",
+    "rating": 4.8,
+    "reviewCount": 163,
+    "inStock": true,
+    "visualForm": "cleanser",
+    "surfaceTone": "#F0F7FC",
+    "accentTone": "#0284C7",
+    "imageUrl": "https://media.beautiful.in/media/catalog/product/cache/7c9a3bac3226bb16a4e00479967ed6c2/8/1/81baajgiqcl._sl1500.jpg",
+    "galleryImages": [
+      "https://media.beautiful.in/media/catalog/product/cache/7c9a3bac3226bb16a4e00479967ed6c2/8/1/81baajgiqcl._sl1500.jpg",
+      "https://media.beautiful.in/media/catalog/product/cache/7c9a3bac3226bb16a4e00479967ed6c2/6/1/61bcjzfpvrl._sl1200.jpg",
+      "https://media.beautiful.in/media/catalog/product/cache/7c9a3bac3226bb16a4e00479967ed6c2/6/1/61jmm8zjdtl._sl1200.jpg",
+      "https://media.beautiful.in/media/catalog/product/cache/7c9a3bac3226bb16a4e00479967ed6c2/6/1/61bl-1fsr_l._sl1200.jpg"
+    ],
+    "description": "Gentle and Non-Drying: The Toleriane Purifying Foaming Facial Cleanser is incredibly gentle on the skin. It effectively removes dirt, impurities, and excess oil without causing dryness or irritation. It maintains the skin's natural moisture balance, leaving it feeling clean and refreshed after each use.",
+    "keyIngredients": [
+      "La Roche-Posay Thermal Spring Water",
+      "Glycerin",
+      "Dermatologist Tested"
+    ],
+    "howToUse": "Lather gently with lukewarm water on damp skin morning and evening, then rinse clean and pat dry.",
+    "variants": [
+      {
+        "label": "200 ml",
+        "price": 2490,
+        "mrp": 2765
+      }
+    ]
+  },
+  {
+    "id": "bf-2016",
+    "slug": "la-roche-posay-anthelios-uvmune-400-oil-control-sun-fluid-spf-50-50-ml",
+    "category": "skin",
+    "subCategory": "Sun Care",
+    "brand": "La Roche-Posay",
+    "name": "Anthelios UVMune 400 Oil Control Sun Fluid SPF 50+ (50 ml)",
+    "subtitle": "50 ml · La Roche-Posay Thermal Spring Water & Mexoryl 400 UV Filters",
+    "price": 2663,
+    "mrp": null,
+    "tag": "New",
+    "rating": 4.9,
+    "reviewCount": 50,
+    "inStock": true,
+    "visualForm": "lotion",
+    "surfaceTone": "#F0F7FC",
+    "accentTone": "#0284C7",
+    "imageUrl": "https://media.beautiful.in/media/catalog/product/cache/7c9a3bac3226bb16a4e00479967ed6c2/u/n/untitleddesign_2_2edef621-ecb0-4e9f-bb7e-5fae3e126bbd.png",
+    "galleryImages": [
+      "https://media.beautiful.in/media/catalog/product/cache/7c9a3bac3226bb16a4e00479967ed6c2/u/n/untitleddesign_2_2edef621-ecb0-4e9f-bb7e-5fae3e126bbd.png"
+    ],
+    "description": "Use UVMune 400 Oil Control sun fluid before going out in the sun. Apply the product evenly and generously all over the face, from the top of the forehead to the bottom of the chin.",
+    "keyIngredients": [
+      "La Roche-Posay Thermal Spring Water",
+      "Mexoryl 400 UV Filters",
+      "Shea Butter & Glycerin",
+      "Dermatologist Tested"
+    ],
+    "howToUse": "Apply generously 15 minutes before sun exposure and reapply every 2 hours or after swimming and towel drying.",
+    "variants": [
+      {
+        "label": "50 ml",
+        "price": 2663,
+        "mrp": null
+      }
+    ]
+  },
+  {
+    "id": "bf-2017",
+    "slug": "la-roche-posay-anthelios-uvmune-400-hydrating-tinted-cream-spf-50-50-ml",
+    "category": "skin",
+    "subCategory": "Sun Care",
+    "brand": "La Roche-Posay",
+    "name": "Anthelios UVMune 400 Hydrating Tinted Cream SPF 50+ (50 ml)",
+    "subtitle": "50 ml · La Roche-Posay Thermal Spring Water & Mexoryl 400 UV Filters",
+    "price": 2214,
+    "mrp": null,
+    "tag": "New",
+    "rating": 4.6,
+    "reviewCount": 57,
+    "inStock": true,
+    "visualForm": "lotion",
+    "surfaceTone": "#F0F7FC",
+    "accentTone": "#0284C7",
+    "imageUrl": "https://media.beautiful.in/media/catalog/product/cache/7c9a3bac3226bb16a4e00479967ed6c2/l/a/larocheyposeyantheliosuvmune400hydratingtintedcreamspf50_suncream50ml-7.jpg",
+    "galleryImages": [
+      "https://media.beautiful.in/media/catalog/product/cache/7c9a3bac3226bb16a4e00479967ed6c2/l/a/larocheyposeyantheliosuvmune400hydratingtintedcreamspf50_suncream50ml-7.jpg",
+      "https://media.beautiful.in/media/catalog/product/cache/7c9a3bac3226bb16a4e00479967ed6c2/l/a/larocheyposeyantheliosuvmune400hydratingtintedcreamspf50_suncream50ml-8.jpg",
+      "https://media.beautiful.in/media/catalog/product/cache/7c9a3bac3226bb16a4e00479967ed6c2/l/a/larocheyposeyantheliosuvmune400hydratingtintedcreamspf50_suncream50ml-6.jpg",
+      "https://media.beautiful.in/media/catalog/product/cache/7c9a3bac3226bb16a4e00479967ed6c2/l/a/larocheyposeyantheliosuvmune400hydratingtintedcreamspf50_suncream50ml-4.jpg",
+      "https://media.beautiful.in/media/catalog/product/cache/7c9a3bac3226bb16a4e00479967ed6c2/l/a/larocheyposeyantheliosuvmune400hydratingtintedcreamspf50_suncream50ml-1.jpg",
+      "https://media.beautiful.in/media/catalog/product/cache/7c9a3bac3226bb16a4e00479967ed6c2/l/a/larocheyposeyantheliosuvmune400hydratingtintedcreamspf50_suncream50ml-3.jpg"
+    ],
+    "description": "Our newer, improved version of Anthelios Hydrating Tinted Cream SPF50+. Very high UVA/UVB tinted facial sun protection in a moisturising formula for dry to very dry skin. Our ultimate protection with Ultra Long UVA protection. Specfically developed for sensitive skin.",
+    "keyIngredients": [
+      "La Roche-Posay Thermal Spring Water",
+      "Mexoryl 400 UV Filters",
+      "Shea Butter & Glycerin",
+      "Dermatologist Tested"
+    ],
+    "howToUse": "Apply generously 15 minutes before sun exposure and reapply every 2 hours or after swimming and towel drying.",
+    "variants": [
+      {
+        "label": "50 ml",
+        "price": 2214,
+        "mrp": null
+      }
+    ]
+  },
+  {
+    "id": "bf-2018",
+    "slug": "la-roche-posay-lipikar-ap-gentle-foaming-cleansing-oil-gentle-oil-cleanser-for-face-and-body-formulated-with-niacinamide-750-ml",
+    "category": "skin",
+    "subCategory": "Cleansers",
+    "brand": "La Roche-Posay",
+    "name": "Lipikar AP+ Gentle Foaming Cleansing Oil, Gentle Oil Cleanser for Face and Body Formulated with Niacinamide (750 ml)",
+    "subtitle": "750 ml · La Roche-Posay Thermal Spring Water & Niacinamide",
+    "price": 3545,
+    "mrp": null,
+    "tag": "New",
+    "rating": 4.7,
+    "reviewCount": 64,
+    "inStock": true,
+    "visualForm": "cleanser",
+    "surfaceTone": "#F0F7FC",
+    "accentTone": "#0284C7",
+    "imageUrl": "https://media.beautiful.in/media/catalog/product/cache/7c9a3bac3226bb16a4e00479967ed6c2/l/a/la-roche-posay-lipikar-ap-cleansing-oil-750ml_2.avif",
+    "galleryImages": [
+      "https://media.beautiful.in/media/catalog/product/cache/7c9a3bac3226bb16a4e00479967ed6c2/l/a/la-roche-posay-lipikar-ap-cleansing-oil-750ml_2.avif"
+    ],
+    "description": "Dermatologist-tested La Roche-Posay Lipikar AP+ Gentle Foaming Cleansing Oil, Gentle Oil Cleanser for Face and Body Formulated with Niacinamide (750 ml) formulated with Thermal Spring Water to comfort, protect, and support sensitive skin barriers.",
+    "keyIngredients": [
+      "La Roche-Posay Thermal Spring Water",
+      "Niacinamide",
+      "Glycerin",
+      "Dermatologist Tested"
+    ],
+    "howToUse": "Lather gently with lukewarm water on damp skin morning and evening, then rinse clean and pat dry.",
+    "variants": [
+      {
+        "label": "750 ml",
+        "price": 3545,
+        "mrp": null
+      }
+    ]
+  },
+  {
+    "id": "bf-2019",
+    "slug": "la-roche-posay-lipikar-gel-lavant-shower-gel-750-ml",
+    "category": "skin",
+    "subCategory": "Cleansers",
+    "brand": "La Roche-Posay",
+    "name": "Lipikar Gel Lavant Shower Gel (750 ml)",
+    "subtitle": "750 ml · La Roche-Posay Thermal Spring Water & Niacinamide",
+    "price": 3545,
+    "mrp": null,
+    "tag": "New",
+    "rating": 4.8,
+    "reviewCount": 71,
+    "inStock": true,
+    "visualForm": "cleanser",
+    "surfaceTone": "#F0F7FC",
+    "accentTone": "#0284C7",
+    "imageUrl": "https://media.beautiful.in/media/catalog/product/cache/7c9a3bac3226bb16a4e00479967ed6c2/6/1/61wxwk0cmml._ac_sl1500_.jpg",
+    "galleryImages": [
+      "https://media.beautiful.in/media/catalog/product/cache/7c9a3bac3226bb16a4e00479967ed6c2/6/1/61wxwk0cmml._ac_sl1500_.jpg",
+      "https://media.beautiful.in/media/catalog/product/cache/7c9a3bac3226bb16a4e00479967ed6c2/7/1/71k41q-tgul._ac_sl1500_.jpg",
+      "https://media.beautiful.in/media/catalog/product/cache/7c9a3bac3226bb16a4e00479967ed6c2/7/1/71fr1c-az5l._ac_sl1500_.jpg",
+      "https://media.beautiful.in/media/catalog/product/cache/7c9a3bac3226bb16a4e00479967ed6c2/6/1/61hnoz6ya2l._ac_sl1500_.jpg"
+    ],
+    "description": "Dermatologist-tested La Roche-Posay Lipikar Gel Lavant Shower Gel (750 ml) formulated with Thermal Spring Water to comfort, protect, and support sensitive skin barriers.",
+    "keyIngredients": [
+      "La Roche-Posay Thermal Spring Water",
+      "Niacinamide",
+      "Glycerin",
+      "Dermatologist Tested"
+    ],
+    "howToUse": "Lather gently with lukewarm water on damp skin morning and evening, then rinse clean and pat dry.",
+    "variants": [
+      {
+        "label": "750 ml",
+        "price": 3545,
+        "mrp": null
+      }
+    ]
+  },
+  {
+    "id": "bf-2020",
+    "slug": "la-roche-posay-physiological-soothing-tonic-lotion-200-ml",
+    "category": "skin",
+    "subCategory": "Toners",
+    "brand": "La Roche-Posay",
+    "name": "Physiological Soothing Tonic Lotion (200 ml)",
+    "subtitle": "200 ml · La Roche-Posay Thermal Spring Water & Shea Butter & Glycerin",
+    "price": 1900,
+    "mrp": null,
+    "tag": "New",
+    "rating": 4.9,
+    "reviewCount": 78,
+    "inStock": true,
+    "visualForm": "mist",
+    "surfaceTone": "#F0F7FC",
+    "accentTone": "#0284C7",
+    "imageUrl": "https://media.beautiful.in/media/catalog/product/cache/7c9a3bac3226bb16a4e00479967ed6c2/l/a/la-roche-posay-001853rp_01.jpg",
+    "galleryImages": [
+      "https://media.beautiful.in/media/catalog/product/cache/7c9a3bac3226bb16a4e00479967ed6c2/l/a/la-roche-posay-001853rp_01.jpg",
+      "https://media.beautiful.in/media/catalog/product/cache/7c9a3bac3226bb16a4e00479967ed6c2/7/1/71nt_mdemkl.jpg"
+    ],
+    "description": "A sensitive skin, smooth, perfectly toned and physiological balance. Non-comedogenic. Tones and softens all skin types . Physiologique is the La Roche Posay's recommended line to clean and/or remove make-up: deeply but gently cleansing, with high tolerance and physiological pH, does not contain soap, parabens.",
+    "keyIngredients": [
+      "La Roche-Posay Thermal Spring Water",
+      "Shea Butter & Glycerin",
+      "Dermatologist Tested"
+    ],
+    "howToUse": "Mist or sweep over clean skin with a cotton pad morning and evening before serums and moisturiser.",
+    "variants": [
+      {
+        "label": "200 ml",
+        "price": 1900,
+        "mrp": null
+      }
+    ]
+  },
+  {
+    "id": "bf-2021",
+    "slug": "la-roche-posay-lipikar-surgras-anti-dryness-cream-wash-400-ml",
+    "category": "skin",
+    "subCategory": "Cleansers",
+    "brand": "La Roche-Posay",
+    "name": "Lipikar Surgras Anti Dryness Cream Wash (400 ml)",
+    "subtitle": "400 ml · La Roche-Posay Thermal Spring Water & Niacinamide",
+    "price": 2840,
+    "mrp": null,
+    "tag": "New",
+    "rating": 4.6,
+    "reviewCount": 85,
+    "inStock": true,
+    "visualForm": "cleanser",
+    "surfaceTone": "#F0F7FC",
+    "accentTone": "#0284C7",
+    "imageUrl": "https://media.beautiful.in/media/catalog/product/cache/7c9a3bac3226bb16a4e00479967ed6c2/l/a/la-roche-posay-productpage-eczema-lipikar-surgras-400ml-3433422408586-front.png",
+    "galleryImages": [
+      "https://media.beautiful.in/media/catalog/product/cache/7c9a3bac3226bb16a4e00479967ed6c2/l/a/la-roche-posay-productpage-eczema-lipikar-surgras-400ml-3433422408586-front.png",
+      "https://media.beautiful.in/media/catalog/product/cache/7c9a3bac3226bb16a4e00479967ed6c2/7/1/71brum12mxl.jpg",
+      "https://media.beautiful.in/media/catalog/product/cache/7c9a3bac3226bb16a4e00479967ed6c2/l/a/la-roche-posay-productpage-eczema-lipikar-surgras-400ml-3433422408586-back.jpg"
+    ],
+    "description": "For dry and sensitive skin, LIPIKAR Surgras is a moisturising shower cream that gently cleanses the skin and provides essential lipids to help maintain the skin's natural protective layer. APPLY: Apply daily to wet skin. Massage gently and rinse.",
+    "keyIngredients": [
+      "La Roche-Posay Thermal Spring Water",
+      "Niacinamide",
+      "Glycerin",
+      "Dermatologist Tested"
+    ],
+    "howToUse": "Lather gently with lukewarm water on damp skin morning and evening, then rinse clean and pat dry.",
+    "variants": [
+      {
+        "label": "400 ml",
+        "price": 2840,
+        "mrp": null
+      }
+    ]
+  },
+  {
+    "id": "bf-2022",
+    "slug": "la-roche-posay-toleriane-foaming-gel-double-cleanser-400-ml",
+    "category": "skin",
+    "subCategory": "Cleansers",
+    "brand": "La Roche-Posay",
+    "name": "Toleriane Foaming Gel Double Cleanser (400 ml)",
+    "subtitle": "400 ml · La Roche-Posay Thermal Spring Water & Glycerin",
+    "price": 2840,
+    "mrp": null,
+    "tag": "New",
+    "rating": 4.7,
+    "reviewCount": 92,
+    "inStock": true,
+    "visualForm": "cleanser",
+    "surfaceTone": "#F0F7FC",
+    "accentTone": "#0284C7",
+    "imageUrl": "https://media.beautiful.in/media/catalog/product/cache/7c9a3bac3226bb16a4e00479967ed6c2/7/1/717f3obziel._sl1500_.jpg",
+    "galleryImages": [
+      "https://media.beautiful.in/media/catalog/product/cache/7c9a3bac3226bb16a4e00479967ed6c2/7/1/717f3obziel._sl1500_.jpg",
+      "https://media.beautiful.in/media/catalog/product/cache/7c9a3bac3226bb16a4e00479967ed6c2/7/1/71wtfey1e-l._sl1500_.jpg",
+      "https://media.beautiful.in/media/catalog/product/cache/7c9a3bac3226bb16a4e00479967ed6c2/7/1/71jxtbhddal._sl1500_.jpg",
+      "https://media.beautiful.in/media/catalog/product/cache/7c9a3bac3226bb16a4e00479967ed6c2/9/1/91ld5d6-isl._sl1500_.jpg",
+      "https://media.beautiful.in/media/catalog/product/cache/7c9a3bac3226bb16a4e00479967ed6c2/9/1/91hrzxkrzll._sl1500_.jpg"
+    ],
+    "description": "Toleriane Foaming Gel Double Cleansing - Experience the revolution in skin cleansing - your gentle yet effective solution for sensitive skin. Embrace purity and comfort in one step!. Deep cleansing: Effectively removes stubborn impurities like excess sebum, makeup, dirt, and pollution.",
+    "keyIngredients": [
+      "La Roche-Posay Thermal Spring Water",
+      "Glycerin",
+      "Dermatologist Tested"
+    ],
+    "howToUse": "Lather gently with lukewarm water on damp skin morning and evening, then rinse clean and pat dry.",
+    "variants": [
+      {
+        "label": "400 ml",
+        "price": 2840,
+        "mrp": null
+      }
+    ]
+  },
+  {
+    "id": "bf-2023",
+    "slug": "la-roche-posay-effaclar-micro-peeling-purifying-gel-400-ml",
+    "category": "skin",
+    "subCategory": "Cleansers",
+    "brand": "La Roche-Posay",
+    "name": "Effaclar Micro Peeling Purifying Gel (400 ml)",
+    "subtitle": "400 ml · La Roche-Posay Thermal Spring Water & Salicylic Acid",
+    "price": 2840,
+    "mrp": null,
+    "tag": "New",
+    "rating": 4.8,
+    "reviewCount": 99,
+    "inStock": true,
+    "visualForm": "cleanser",
+    "surfaceTone": "#F0F7FC",
+    "accentTone": "#0284C7",
+    "imageUrl": "https://media.beautiful.in/media/catalog/product/cache/7c9a3bac3226bb16a4e00479967ed6c2/l/a/la-roche-posay-012832rp_01.jpg",
+    "galleryImages": [
+      "https://media.beautiful.in/media/catalog/product/cache/7c9a3bac3226bb16a4e00479967ed6c2/l/a/la-roche-posay-012832rp_01.jpg",
+      "https://media.beautiful.in/media/catalog/product/cache/7c9a3bac3226bb16a4e00479967ed6c2/9/1/911ikfs0xtl__61086.jpg",
+      "https://media.beautiful.in/media/catalog/product/cache/7c9a3bac3226bb16a4e00479967ed6c2/8/1/81wfbudqdcl__64538.jpg",
+      "https://media.beautiful.in/media/catalog/product/cache/7c9a3bac3226bb16a4e00479967ed6c2/6/1/61bilz5vhzl__44960.jpg"
+    ],
+    "description": "The first La Roche-Posay cleanser formulated with micro-exfoliating and purifying agents. Acts on persistent imperfections and sebum while bringing a maximum of comfort to acne-prone skin, even on body. Formula tested under dermatological control. Hypoallergenic. Physiological pH.",
+    "keyIngredients": [
+      "La Roche-Posay Thermal Spring Water",
+      "Salicylic Acid",
+      "Zinc PCA"
+    ],
+    "howToUse": "Lather gently with lukewarm water on damp skin morning and evening, then rinse clean and pat dry.",
+    "variants": [
+      {
+        "label": "400 ml",
+        "price": 2840,
+        "mrp": null
+      }
+    ]
+  },
+  {
+    "id": "bf-2024",
+    "slug": "la-roche-posay-kerium-extra-gentle-soothing-anti-itching-gel-shampoo-400-ml",
+    "category": "skin",
+    "subCategory": "Cleansers",
+    "brand": "La Roche-Posay",
+    "name": "Kerium Extra Gentle Soothing Anti-Itching Gel Shampoo (400 ml)",
+    "subtitle": "400 ml · La Roche-Posay Thermal Spring Water & Glycerin",
+    "price": 2965,
+    "mrp": null,
+    "tag": "New",
+    "rating": 4.9,
+    "reviewCount": 106,
+    "inStock": true,
+    "visualForm": "cleanser",
+    "surfaceTone": "#F0F7FC",
+    "accentTone": "#0284C7",
+    "imageUrl": "https://media.beautiful.in/media/catalog/product/cache/7c9a3bac3226bb16a4e00479967ed6c2/3/3/3337872414282-1.jpg",
+    "galleryImages": [
+      "https://media.beautiful.in/media/catalog/product/cache/7c9a3bac3226bb16a4e00479967ed6c2/3/3/3337872414282-1.jpg",
+      "https://media.beautiful.in/media/catalog/product/cache/7c9a3bac3226bb16a4e00479967ed6c2/3/3/3337872414282-2.jpg",
+      "https://media.beautiful.in/media/catalog/product/cache/7c9a3bac3226bb16a4e00479967ed6c2/3/3/3337872414282-3.jpg"
+    ],
+    "description": "KERIUM EXTRA GENTLE is a shampoo that instantly relieves scalp and provides a long-lasting soothing effect. Suitable for frequent use. APPLY: Lather onto wet hair and then rinse off. Do not swallow, Keep out of reach of children. In case of contact with eyes, rinse immediately and thoroughly.",
+    "keyIngredients": [
+      "La Roche-Posay Thermal Spring Water",
+      "Glycerin",
+      "Dermatologist Tested"
+    ],
+    "howToUse": "Lather gently with lukewarm water on damp skin morning and evening, then rinse clean and pat dry.",
+    "variants": [
+      {
+        "label": "400 ml",
+        "price": 2965,
+        "mrp": null
+      }
+    ]
+  },
+  {
+    "id": "bf-2025",
+    "slug": "la-roche-posay-anthelios-uvmune-400-tinted-fluid-spf-50-50-ml",
+    "category": "skin",
+    "subCategory": "Sun Care",
+    "brand": "La Roche-Posay",
+    "name": "Anthelios UVMune 400 Tinted Fluid SPF 50+ (50 ml)",
+    "subtitle": "50 ml · La Roche-Posay Thermal Spring Water & Mexoryl 400 UV Filters",
+    "price": 2295,
+    "mrp": null,
+    "tag": "New",
+    "rating": 4.6,
+    "reviewCount": 113,
+    "inStock": true,
+    "visualForm": "lotion",
+    "surfaceTone": "#F0F7FC",
+    "accentTone": "#0284C7",
+    "imageUrl": "https://media.beautiful.in/media/catalog/product/cache/7c9a3bac3226bb16a4e00479967ed6c2/_/3/_3337875797641-main.avif",
+    "galleryImages": [
+      "https://media.beautiful.in/media/catalog/product/cache/7c9a3bac3226bb16a4e00479967ed6c2/_/3/_3337875797641-main.avif",
+      "https://media.beautiful.in/media/catalog/product/cache/7c9a3bac3226bb16a4e00479967ed6c2/_/3/_3337875797641-2.avif",
+      "https://media.beautiful.in/media/catalog/product/cache/7c9a3bac3226bb16a4e00479967ed6c2/_/3/_3337875797641-4.avif",
+      "https://media.beautiful.in/media/catalog/product/cache/7c9a3bac3226bb16a4e00479967ed6c2/_/3/_3337875797641-5.avif",
+      "https://media.beautiful.in/media/catalog/product/cache/7c9a3bac3226bb16a4e00479967ed6c2/_/3/_3337875797641-3.avif",
+      "https://media.beautiful.in/media/catalog/product/cache/7c9a3bac3226bb16a4e00479967ed6c2/_/3/_3337875797641-6.avif"
+    ],
+    "description": "Offering very high broad-spectrum protection, La Roche-Posay's Anthelios UVMune 400 Invisible Tinted Fluid with SPF50+ is the ultimate suncare formula for daily use on all skin, even sensitive.",
+    "keyIngredients": [
+      "La Roche-Posay Thermal Spring Water",
+      "Mexoryl 400 UV Filters",
+      "Shea Butter & Glycerin",
+      "Dermatologist Tested"
+    ],
+    "howToUse": "Apply generously 15 minutes before sun exposure and reapply every 2 hours or after swimming and towel drying.",
+    "variants": [
+      {
+        "label": "50 ml",
+        "price": 2295,
+        "mrp": null
+      }
+    ]
+  },
+  {
+    "id": "bf-2026",
+    "slug": "la-roche-posay-anthelios-uvmune-400-invisible-fluid-spf-50-50-ml",
+    "category": "skin",
+    "subCategory": "Sun Care",
+    "brand": "La Roche-Posay",
+    "name": "Anthelios UVMune 400 Invisible Fluid SPF 50+ (50 ml)",
+    "subtitle": "50 ml · La Roche-Posay Thermal Spring Water & Mexoryl 400 UV Filters",
+    "price": 1680,
+    "mrp": null,
+    "tag": "New",
+    "rating": 4.7,
+    "reviewCount": 120,
+    "inStock": true,
+    "visualForm": "lotion",
+    "surfaceTone": "#F0F7FC",
+    "accentTone": "#0284C7",
+    "imageUrl": "https://media.beautiful.in/media/catalog/product/cache/7c9a3bac3226bb16a4e00479967ed6c2/_/3/_3337875797597-3_1.jpg",
+    "galleryImages": [
+      "https://media.beautiful.in/media/catalog/product/cache/7c9a3bac3226bb16a4e00479967ed6c2/_/3/_3337875797597-3_1.jpg",
+      "https://media.beautiful.in/media/catalog/product/cache/7c9a3bac3226bb16a4e00479967ed6c2/_/3/_3337875797597-main_1.jpg",
+      "https://media.beautiful.in/media/catalog/product/cache/7c9a3bac3226bb16a4e00479967ed6c2/_/3/_3337875797597-2_1.jpg",
+      "https://media.beautiful.in/media/catalog/product/cache/7c9a3bac3226bb16a4e00479967ed6c2/l/r/lrpproductpagesunantheliosuvmune400fluidspspf503337875797597frontpng.png",
+      "https://media.beautiful.in/media/catalog/product/cache/7c9a3bac3226bb16a4e00479967ed6c2/f/6/f65c27b0-998a-47fd-89ad-24f8b1636714.047ed0058f9c2751a9d0598b5f03a3ed.jpg",
+      "https://media.beautiful.in/media/catalog/product/cache/7c9a3bac3226bb16a4e00479967ed6c2/l/r/lrpproductpagesunantheliosuvmune400fluidspspf503337875797597backjpg.jpg"
+    ],
+    "description": "ANTHELIOS UVMUNE 400 INVISIBLE FLUID SPF50+ NON-PERFUMED : With MEXORYL400, the most efficient UV filter against the most insidious UV rays : ULTRA LONG UVA*. Ultimate protection (UVB + UVA + ULTRA LONG UVA) against deep cell damage. Tested on sensitive , reactive and intolerant skin.",
+    "keyIngredients": [
+      "La Roche-Posay Thermal Spring Water",
+      "Mexoryl 400 UV Filters",
+      "Shea Butter & Glycerin",
+      "Dermatologist Tested"
+    ],
+    "howToUse": "Apply generously 15 minutes before sun exposure and reapply every 2 hours or after swimming and towel drying.",
+    "variants": [
+      {
+        "label": "50 ml",
+        "price": 1680,
+        "mrp": null
+      }
+    ]
+  },
+  {
+    "id": "bf-2027",
+    "slug": "la-roche-posay-anthelios-dermo-pediatrics-invisible-spray-ultra-protection-spf-50-200-ml",
+    "category": "skin",
+    "subCategory": "Sun Care",
+    "brand": "La Roche-Posay",
+    "name": "Anthelios Dermo-Pediatrics Invisible Spray Ultra Protection SPF 50+ (200 ml)",
+    "subtitle": "200 ml · La Roche-Posay Thermal Spring Water & Mexoryl 400 UV Filters",
+    "price": 2295,
+    "mrp": null,
+    "tag": "New",
+    "rating": 4.8,
+    "reviewCount": 127,
+    "inStock": true,
+    "visualForm": "lotion",
+    "surfaceTone": "#F0F7FC",
+    "accentTone": "#0284C7",
+    "imageUrl": "https://media.beautiful.in/media/catalog/product/cache/7c9a3bac3226bb16a4e00479967ed6c2/_/3/_3337875698696-main.jpg",
+    "galleryImages": [
+      "https://media.beautiful.in/media/catalog/product/cache/7c9a3bac3226bb16a4e00479967ed6c2/_/3/_3337875698696-main.jpg",
+      "https://media.beautiful.in/media/catalog/product/cache/7c9a3bac3226bb16a4e00479967ed6c2/_/3/_3337875698696-4.jpg",
+      "https://media.beautiful.in/media/catalog/product/cache/7c9a3bac3226bb16a4e00479967ed6c2/_/3/_3337875698696-2.jpg",
+      "https://media.beautiful.in/media/catalog/product/cache/7c9a3bac3226bb16a4e00479967ed6c2/_/3/_3337875698696-3.jpg"
+    ],
+    "description": "Provides broad spectrum high protection (UVA, UVB) and helps protects against damage caused by infrared and pollution. For children's sensitive skin. Very water resistant, sweat & sand resistant. Anti-eye stinging. APPLY: Apply the sunscreen product just before exposure.",
+    "keyIngredients": [
+      "La Roche-Posay Thermal Spring Water",
+      "Mexoryl 400 UV Filters",
+      "Shea Butter & Glycerin",
+      "Dermatologist Tested"
+    ],
+    "howToUse": "Apply generously 15 minutes before sun exposure and reapply every 2 hours or after swimming and towel drying.",
+    "variants": [
+      {
+        "label": "200 ml",
+        "price": 2295,
+        "mrp": null
+      }
+    ]
+  },
+  {
+    "id": "bf-2028",
+    "slug": "la-roche-posay-thermal-spring-water-300-ml",
+    "category": "skin",
+    "subCategory": "Toners",
+    "brand": "La Roche-Posay",
+    "name": "Thermal Spring Water (300 ml)",
+    "subtitle": "300 ml · La Roche-Posay Thermal Spring Water & Shea Butter & Glycerin",
+    "price": 2295,
+    "mrp": null,
+    "tag": "New",
+    "rating": 4.9,
+    "reviewCount": 134,
+    "inStock": true,
+    "visualForm": "mist",
+    "surfaceTone": "#F0F7FC",
+    "accentTone": "#0284C7",
+    "imageUrl": "https://media.beautiful.in/media/catalog/product/cache/7c9a3bac3226bb16a4e00479967ed6c2/i/m/img-20240317_115538.jpg",
+    "galleryImages": [
+      "https://media.beautiful.in/media/catalog/product/cache/7c9a3bac3226bb16a4e00479967ed6c2/i/m/img-20240317_115538.jpg",
+      "https://media.beautiful.in/media/catalog/product/cache/7c9a3bac3226bb16a4e00479967ed6c2/i/m/img-20240317_115559.jpg"
+    ],
+    "description": "The unique combination of minerals and trace elements, such as Selenium, give La Roche-Posay thermal spring water scientifically-proven soothing, softening and antioxidant properties . A thermal water spray with a strict formula charter to minimize the risk of intolerance. Suitable for adults and babies.",
+    "keyIngredients": [
+      "La Roche-Posay Thermal Spring Water",
+      "Shea Butter & Glycerin",
+      "Dermatologist Tested"
+    ],
+    "howToUse": "Mist or sweep over clean skin with a cotton pad morning and evening before serums and moisturiser.",
+    "variants": [
+      {
+        "label": "300 ml",
+        "price": 2295,
+        "mrp": null
+      }
+    ]
+  },
+  {
+    "id": "bf-2029",
+    "slug": "la-roche-posay-effaclar-purifying-cleansing-gel-200-ml",
+    "category": "skin",
+    "subCategory": "Cleansers",
+    "brand": "La Roche-Posay",
+    "name": "Effaclar Purifying Cleansing Gel (200 ml)",
+    "subtitle": "200 ml · La Roche-Posay Thermal Spring Water & Salicylic Acid",
+    "price": 1980,
+    "mrp": null,
+    "tag": "New",
+    "rating": 4.6,
+    "reviewCount": 141,
+    "inStock": true,
+    "visualForm": "cleanser",
+    "surfaceTone": "#F0F7FC",
+    "accentTone": "#0284C7",
+    "imageUrl": "https://media.beautiful.in/media/catalog/product/cache/7c9a3bac3226bb16a4e00479967ed6c2/i/m/img-20240320_174747.jpg",
+    "galleryImages": [
+      "https://media.beautiful.in/media/catalog/product/cache/7c9a3bac3226bb16a4e00479967ed6c2/i/m/img-20240320_174747.jpg",
+      "https://media.beautiful.in/media/catalog/product/cache/7c9a3bac3226bb16a4e00479967ed6c2/i/m/img-20240320_174812.jpg"
+    ],
+    "description": "A fresh, foaming, gel facial wash specially formulated for oily, blemish-prone skin. Specifically formulated facial wash for oily, blemish-prone skin. Gently cleanses the skin thanks to its high tolerance foaming power.",
+    "keyIngredients": [
+      "La Roche-Posay Thermal Spring Water",
+      "Salicylic Acid",
+      "Zinc PCA"
+    ],
+    "howToUse": "Lather gently with lukewarm water on damp skin morning and evening, then rinse clean and pat dry.",
+    "variants": [
+      {
+        "label": "200 ml",
+        "price": 1980,
+        "mrp": null
+      }
+    ]
+  },
+  {
+    "id": "bf-2030",
+    "slug": "la-roche-posay-effaclar-foaming-cleansing-gel-400-ml",
+    "category": "skin",
+    "subCategory": "Cleansers",
+    "brand": "La Roche-Posay",
+    "name": "Effaclar Foaming Cleansing Gel (400 ml)",
+    "subtitle": "400 ml · La Roche-Posay Thermal Spring Water & Salicylic Acid",
+    "price": 2695,
+    "mrp": null,
+    "tag": "New",
+    "rating": 4.7,
+    "reviewCount": 148,
+    "inStock": true,
+    "visualForm": "cleanser",
+    "surfaceTone": "#F0F7FC",
+    "accentTone": "#0284C7",
+    "imageUrl": "https://media.beautiful.in/media/catalog/product/cache/7c9a3bac3226bb16a4e00479967ed6c2/5/1/51lngqfopsl._ac_ss1500.jpg",
+    "galleryImages": [
+      "https://media.beautiful.in/media/catalog/product/cache/7c9a3bac3226bb16a4e00479967ed6c2/5/1/51lngqfopsl._ac_ss1500.jpg",
+      "https://media.beautiful.in/media/catalog/product/cache/7c9a3bac3226bb16a4e00479967ed6c2/7/1/71lntl5ysfl._ac_ss1500.jpg",
+      "https://media.beautiful.in/media/catalog/product/cache/7c9a3bac3226bb16a4e00479967ed6c2/7/1/719jkhlhrjl._ac_ss1500.jpg",
+      "https://media.beautiful.in/media/catalog/product/cache/7c9a3bac3226bb16a4e00479967ed6c2/6/1/61ij5kzs01l._ac_ss1000.jpg"
+    ],
+    "description": "The cleansing foam removes impurities and excess sebum Gently removes dirt from the skin Reduces blackheads and keeps shine under control The skin is cleaned and refreshed With skin-soothing La Roche Posay thermal water.",
+    "keyIngredients": [
+      "La Roche-Posay Thermal Spring Water",
+      "Salicylic Acid",
+      "Zinc PCA"
+    ],
+    "howToUse": "Lather gently with lukewarm water on damp skin morning and evening, then rinse clean and pat dry.",
+    "variants": [
+      {
+        "label": "400 ml",
+        "price": 2695,
+        "mrp": null
+      }
+    ]
+  },
+  {
+    "id": "bf-2031",
+    "slug": "la-roche-posay-cicaplast-baume-b5-ultra-repairing-soothing-balm-40-ml",
+    "category": "skin",
+    "subCategory": "Moisturizers",
+    "brand": "La Roche-Posay",
+    "name": "Cicaplast Baume B5+ Ultra-Repairing Soothing Balm (40 ml)",
+    "subtitle": "40 ml · La Roche-Posay Thermal Spring Water & Panthenol (Vitamin B5)",
+    "price": 1195,
+    "mrp": null,
+    "tag": "New",
+    "rating": 4.8,
+    "reviewCount": 155,
+    "inStock": true,
+    "visualForm": "lotion",
+    "surfaceTone": "#F0F7FC",
+    "accentTone": "#0284C7",
+    "imageUrl": "https://media.beautiful.in/media/catalog/product/cache/7c9a3bac3226bb16a4e00479967ed6c2/i/m/img_20230723_194416.jpg",
+    "galleryImages": [
+      "https://media.beautiful.in/media/catalog/product/cache/7c9a3bac3226bb16a4e00479967ed6c2/i/m/img_20230723_194416.jpg",
+      "https://media.beautiful.in/media/catalog/product/cache/7c9a3bac3226bb16a4e00479967ed6c2/u/n/untitleddesign_25_f32f8310-cd67-46cd-b7a0-a5571eec817f.png"
+    ],
+    "description": "La Roche-Posay Cicaplast Baume B5+ Ultra-Repairing Soothing Balm 40ml is a repairing and soothing balm specifically formulated for fragile skin. In fact, this cream soothes uncomfortable, irritated, or damaged skin thanks to a new and improved formula.",
+    "keyIngredients": [
+      "La Roche-Posay Thermal Spring Water",
+      "Panthenol (Vitamin B5)",
+      "Madecassoside"
+    ],
+    "howToUse": "Apply evenly onto cleansed skin morning and evening as part of your daily dermatological skincare routine.",
+    "variants": [
+      {
+        "label": "40 ml",
+        "price": 1195,
+        "mrp": null
+      }
+    ]
+  },
+  {
+    "id": "bf-2032",
+    "slug": "la-roche-posay-anthelios-uvmune-400-oil-control-gel-cream-spf-50-50-ml",
+    "category": "skin",
+    "subCategory": "Sun Care",
+    "brand": "La Roche-Posay",
+    "name": "Anthelios UVMune 400 Oil Control Gel-Cream SPF 50+ (50 ml)",
+    "subtitle": "50 ml · La Roche-Posay Thermal Spring Water & Mexoryl 400 UV Filters",
+    "price": 2310,
+    "mrp": null,
+    "tag": "New",
+    "rating": 4.6,
+    "reviewCount": 49,
+    "inStock": true,
+    "visualForm": "lotion",
+    "surfaceTone": "#F0F7FC",
+    "accentTone": "#0284C7",
+    "imageUrl": "https://media.beautiful.in/media/catalog/product/cache/7c9a3bac3226bb16a4e00479967ed6c2/l/a/la_roche_posey_anthelios_uvmune_400_oil_control_gel-cream_spf_50_50ml_-1.png",
+    "galleryImages": [
+      "https://media.beautiful.in/media/catalog/product/cache/7c9a3bac3226bb16a4e00479967ed6c2/l/a/la_roche_posey_anthelios_uvmune_400_oil_control_gel-cream_spf_50_50ml_-1.png",
+      "https://media.beautiful.in/media/catalog/product/cache/7c9a3bac3226bb16a4e00479967ed6c2/l/a/la_roche_posey_anthelios_uvmune_400_oil_control_gel-cream_spf_50_50ml_-2.png"
+    ],
+    "description": "Anthelios SPF 50+ anti-shine gel -cream is a sun protection product developed by La Roche-Posay . It is ideal for people with combination to oily and sensitive skin. This solar product combines very high protection against UVA, UVB, pollution and oxidative stress.",
+    "keyIngredients": [
+      "La Roche-Posay Thermal Spring Water",
+      "Mexoryl 400 UV Filters",
+      "Shea Butter & Glycerin",
+      "Dermatologist Tested"
+    ],
+    "howToUse": "Apply generously 15 minutes before sun exposure and reapply every 2 hours or after swimming and towel drying.",
+    "variants": [
+      {
+        "label": "50 ml",
+        "price": 2310,
+        "mrp": null
+      }
+    ]
+  }
+];
+
+export const MOROCCANOIL_PRODUCTS: Product[] = [
+  {
+    "id": "bf-2033",
+    "slug": "moroccanoil-extra-volume-shampoo-1000-ml",
+    "category": "hair",
+    "subCategory": "Shampoo & Bond Care",
+    "brand": "Moroccanoil",
+    "name": "Extra Volume Shampoo (1000 ml)",
+    "subtitle": "1000 ml · Antioxidant Argan Oil",
+    "price": 5444,
+    "mrp": 5760,
+    "tag": "Weekly Deal",
+    "rating": 4.7,
+    "reviewCount": 52,
+    "inStock": true,
+    "visualForm": "shampoo",
+    "surfaceTone": "#F0FAFC",
+    "accentTone": "#00A9CE",
+    "imageUrl": "https://media.beautiful.in/media/catalog/product/cache/7c9a3bac3226bb16a4e00479967ed6c2/0/0/001052978-1_optimised.jpg",
+    "galleryImages": [
+      "https://media.beautiful.in/media/catalog/product/cache/7c9a3bac3226bb16a4e00479967ed6c2/0/0/001052978-1_optimised.jpg",
+      "https://media.beautiful.in/media/catalog/product/cache/7c9a3bac3226bb16a4e00479967ed6c2/0/0/001052978-2_optimised.jpg",
+      "https://media.beautiful.in/media/catalog/product/cache/7c9a3bac3226bb16a4e00479967ed6c2/0/0/001052978-3_optimised.jpg",
+      "https://media.beautiful.in/media/catalog/product/cache/7c9a3bac3226bb16a4e00479967ed6c2/0/0/001052978-4_optimised.jpg"
+    ],
+    "description": "Volume Extra Volume Shampoo 1000 ml. Apply to hair after shampooing, leave in for a few minutes, then rinse out for enhanced volume. Form: Liquid.",
+    "keyIngredients": [
+      "Antioxidant Argan Oil",
+      "Linden Bud Extract",
+      "Cocamide Mea"
+    ],
+    "howToUse": "Work through wet hair and scalp, massage to activate rich lather, then rinse thoroughly with water.",
+    "variants": [
+      {
+        "label": "1000 ml",
+        "price": 5444,
+        "mrp": 5760
+      }
+    ]
+  },
+  {
+    "id": "bf-2034",
+    "slug": "moroccanoil-moisture-repair-shampoo-1000-ml",
+    "category": "hair",
+    "subCategory": "Shampoo & Bond Care",
+    "brand": "Moroccanoil",
+    "name": "Moisture Repair Shampoo (1000 ml)",
+    "subtitle": "1000 ml · Antioxidant Argan Oil",
+    "price": 5480,
+    "mrp": 5580,
+    "tag": "Weekly Deal",
+    "rating": 4.8,
+    "reviewCount": 61,
+    "inStock": true,
+    "visualForm": "shampoo",
+    "surfaceTone": "#F0FAFC",
+    "accentTone": "#00A9CE",
+    "imageUrl": "https://media.beautiful.in/media/catalog/product/cache/7c9a3bac3226bb16a4e00479967ed6c2/0/0/001043605-1_optimised.jpg",
+    "galleryImages": [
+      "https://media.beautiful.in/media/catalog/product/cache/7c9a3bac3226bb16a4e00479967ed6c2/0/0/001043605-1_optimised.jpg"
+    ],
+    "description": "Moroccanoil beauty products are designed to take care of yourself, pamper you and feel beautiful every day of the year. Apply to wet hair, massage into a lather, and rinse thoroughly. Form: Liquid. Scent: Unscented.",
+    "keyIngredients": [
+      "Antioxidant Argan Oil",
+      "Linseed Extract",
+      "Hair Conditioning Botanicals"
+    ],
+    "howToUse": "Work through wet hair and scalp, massage to activate rich lather, then rinse thoroughly with water.",
+    "variants": [
+      {
+        "label": "1000 ml",
+        "price": 5480,
+        "mrp": 5580
+      }
+    ]
+  },
+  {
+    "id": "bf-2035",
+    "slug": "moroccanoil-extra-volume-conditioner-1000-ml",
+    "category": "hair",
+    "subCategory": "Shampoo & Bond Care",
+    "brand": "Moroccanoil",
+    "name": "Extra Volume Conditioner (1000 ml)",
+    "subtitle": "1000 ml · Antioxidant Argan Oil",
+    "price": 5560,
+    "mrp": 5850,
+    "tag": "Weekly Deal",
+    "rating": 4.9,
+    "reviewCount": 70,
+    "inStock": true,
+    "visualForm": "shampoo",
+    "surfaceTone": "#F0FAFC",
+    "accentTone": "#00A9CE",
+    "imageUrl": "https://media.beautiful.in/media/catalog/product/cache/7c9a3bac3226bb16a4e00479967ed6c2/0/0/001052979-1_optimised.jpg",
+    "galleryImages": [
+      "https://media.beautiful.in/media/catalog/product/cache/7c9a3bac3226bb16a4e00479967ed6c2/0/0/001052979-1_optimised.jpg"
+    ],
+    "description": "Moroccanoil Large Volume Conditioner 1000ml. After shampooing, apply a small amount to hair, massage into hair, leave for a few minutes, then rinse out. For thin hair, use sparingly to avoid weighing down the hair. Argan Oil. Form: Liquid.",
+    "keyIngredients": [
+      "Antioxidant Argan Oil",
+      "Linden Bud Extract",
+      "Cocamide Mea"
+    ],
+    "howToUse": "Work through wet hair and scalp, massage to activate rich lather, then rinse thoroughly with water.",
+    "variants": [
+      {
+        "label": "1000 ml",
+        "price": 5560,
+        "mrp": 5850
+      }
+    ]
+  },
+  {
+    "id": "bf-2036",
+    "slug": "moroccanoil-treatment-light-hair-oil-200-ml",
+    "category": "hair",
+    "subCategory": "Masks & Treatments",
+    "brand": "Moroccanoil",
+    "name": "Treatment Light Hair Oil (200 ml)",
+    "subtitle": "200 ml · Antioxidant Argan Oil",
+    "price": 4934,
+    "mrp": 5040,
+    "tag": "Weekly Deal",
+    "rating": 4.7,
+    "reviewCount": 79,
+    "inStock": true,
+    "visualForm": "serum",
+    "surfaceTone": "#F0FAFC",
+    "accentTone": "#00A9CE",
+    "imageUrl": "https://media.beautiful.in/media/catalog/product/cache/7c9a3bac3226bb16a4e00479967ed6c2/m/o/moroccanoil-moroccanoil-treatment-light-for-fine-or-lightcolored-hair-200ml68oz-7290011521684_2.jpg",
+    "galleryImages": [
+      "https://media.beautiful.in/media/catalog/product/cache/7c9a3bac3226bb16a4e00479967ed6c2/m/o/moroccanoil-moroccanoil-treatment-light-for-fine-or-lightcolored-hair-200ml68oz-7290011521684_2.jpg",
+      "https://media.beautiful.in/media/catalog/product/cache/7c9a3bac3226bb16a4e00479967ed6c2/m/o/moroccanoil-moroccanoil-treatment-light-for-fine-or-lightcolored-hair-200ml68oz-7290011521684.jpg"
+    ],
+    "description": "A pioneering oil-infused treatment for all hair types. Combines conditioning, styling & finishing effects in one. Instantly reduces frizz & completes the hair look. Enriched with antioxidant argan oil, strengthening proteins & shine-boosting vitamins. Leaves hair smooth, manageable & healthy looking.",
+    "keyIngredients": [
+      "Antioxidant Argan Oil",
+      "Linseed Extract",
+      "Hair Conditioning Botanicals"
+    ],
+    "howToUse": "Apply to clean towel-dried lengths and ends, leave to absorb or rinse after 5–7 minutes as directed.",
+    "variants": [
+      {
+        "label": "200 ml",
+        "price": 4934,
+        "mrp": 5040
+      }
+    ]
+  },
+  {
+    "id": "bf-2037",
+    "slug": "moroccanoil-treatment-original-oil-200-ml",
+    "category": "hair",
+    "subCategory": "Masks & Treatments",
+    "brand": "Moroccanoil",
+    "name": "Treatment Original Oil (200 ml)",
+    "subtitle": "200 ml · Antioxidant Argan Oil",
+    "price": 5171,
+    "mrp": 5470,
+    "tag": "Weekly Deal",
+    "rating": 4.8,
+    "reviewCount": 88,
+    "inStock": true,
+    "visualForm": "serum",
+    "surfaceTone": "#F0FAFC",
+    "accentTone": "#00A9CE",
+    "imageUrl": "https://media.beautiful.in/media/catalog/product/cache/7c9a3bac3226bb16a4e00479967ed6c2/m/o/moroccanoil-oil-treatment-200ml.jpg",
+    "galleryImages": [
+      "https://media.beautiful.in/media/catalog/product/cache/7c9a3bac3226bb16a4e00479967ed6c2/m/o/moroccanoil-oil-treatment-200ml.jpg",
+      "https://media.beautiful.in/media/catalog/product/cache/7c9a3bac3226bb16a4e00479967ed6c2/8/1/81edgrha-wl_6f9e05a9-cd7a-4ad5-a163-269e7ed7dfa2.jpg",
+      "https://media.beautiful.in/media/catalog/product/cache/7c9a3bac3226bb16a4e00479967ed6c2/7/1/71xtye-wbzl_8370f0a6-b05e-437d-9300-1970035b146e.jpg",
+      "https://media.beautiful.in/media/catalog/product/cache/7c9a3bac3226bb16a4e00479967ed6c2/8/1/81uyh6gfwul_bf475231-3d4f-43f8-975a-a4607a597ece.jpg"
+    ],
+    "description": "Moroccan Oil- Oil treatment For All Hair Types, Get the silky, shiny and healthy hair you've always wanted. Moroccan oil Treatment is the product that pioneered oil-infused hair care and created the worldwide buzz on argan oil.",
+    "keyIngredients": [
+      "Antioxidant Argan Oil",
+      "Linseed Extract",
+      "Hair Conditioning Botanicals"
+    ],
+    "howToUse": "Apply to clean towel-dried lengths and ends, leave to absorb or rinse after 5–7 minutes as directed.",
+    "variants": [
+      {
+        "label": "200 ml",
+        "price": 5171,
+        "mrp": 5470
+      }
+    ]
+  },
+  {
+    "id": "bf-2038",
+    "slug": "moroccanoil-moisture-repair-conditioner-1000-ml",
+    "category": "hair",
+    "subCategory": "Shampoo & Bond Care",
+    "brand": "Moroccanoil",
+    "name": "Moisture Repair Conditioner (1000 ml)",
+    "subtitle": "1000 ml · Antioxidant Argan Oil",
+    "price": 5755,
+    "mrp": 5850,
+    "tag": "Weekly Deal",
+    "rating": 4.9,
+    "reviewCount": 97,
+    "inStock": true,
+    "visualForm": "shampoo",
+    "surfaceTone": "#F0FAFC",
+    "accentTone": "#00A9CE",
+    "imageUrl": "https://media.beautiful.in/media/catalog/product/cache/7c9a3bac3226bb16a4e00479967ed6c2/6/1/61if0s2zzdl.jpg",
+    "galleryImages": [
+      "https://media.beautiful.in/media/catalog/product/cache/7c9a3bac3226bb16a4e00479967ed6c2/6/1/61if0s2zzdl.jpg",
+      "https://media.beautiful.in/media/catalog/product/cache/7c9a3bac3226bb16a4e00479967ed6c2/d/6/d613-secondary-thumbnails_amazon_pro-tips_hydrating_1__5.jpg",
+      "https://media.beautiful.in/media/catalog/product/cache/7c9a3bac3226bb16a4e00479967ed6c2/1/1/11_conditioner_moisture-repair_1l_v2.jpg",
+      "https://media.beautiful.in/media/catalog/product/cache/7c9a3bac3226bb16a4e00479967ed6c2/8/1/81ltgblp_xl.jpg",
+      "https://media.beautiful.in/media/catalog/product/cache/7c9a3bac3226bb16a4e00479967ed6c2/7/1/71_sy4g_iml.jpg",
+      "https://media.beautiful.in/media/catalog/product/cache/7c9a3bac3226bb16a4e00479967ed6c2/6/1/61dbc50sods.jpg"
+    ],
+    "description": "Restore damaged hair caused by color, chemical processing or heat styling. Moroccanoil Moisture Repair Conditioner gently and effectively detangles and conditions the hair to leave it hydrated, manageable and strong.",
+    "keyIngredients": [
+      "Antioxidant Argan Oil",
+      "Linseed Extract",
+      "Hair Conditioning Botanicals"
+    ],
+    "howToUse": "Work through wet hair and scalp, massage to activate rich lather, then rinse thoroughly with water.",
+    "variants": [
+      {
+        "label": "1000 ml",
+        "price": 5755,
+        "mrp": 5850
+      }
+    ]
+  },
+  {
+    "id": "bf-2039",
+    "slug": "moroccanoil-treatment-original-100-ml",
+    "category": "hair",
+    "subCategory": "Masks & Treatments",
+    "brand": "Moroccanoil",
+    "name": "Treatment Original (100 ml)",
+    "subtitle": "100 ml · Antioxidant Argan Oil",
+    "price": 4105,
+    "mrp": 4320,
+    "tag": "Weekly Deal",
+    "rating": 4.7,
+    "reviewCount": 106,
+    "inStock": true,
+    "visualForm": "serum",
+    "surfaceTone": "#F0FAFC",
+    "accentTone": "#00A9CE",
+    "imageUrl": "https://media.beautiful.in/media/catalog/product/cache/7c9a3bac3226bb16a4e00479967ed6c2/7/e/7e1knjryj-7290011521011_1.avif",
+    "galleryImages": [
+      "https://media.beautiful.in/media/catalog/product/cache/7c9a3bac3226bb16a4e00479967ed6c2/7/e/7e1knjryj-7290011521011_1.avif",
+      "https://media.beautiful.in/media/catalog/product/cache/7c9a3bac3226bb16a4e00479967ed6c2/a/7/a797ce38-1670-4558-a7e4-8a75e0011d641709119844752-moroccanoil-alcohol-free-treatment-hair-oil---100-ml-7291709-11.jpg",
+      "https://media.beautiful.in/media/catalog/product/cache/7c9a3bac3226bb16a4e00479967ed6c2/p/e/pevvq8all5-7290011521011_5.avif",
+      "https://media.beautiful.in/media/catalog/product/cache/7c9a3bac3226bb16a4e00479967ed6c2/3/e/3e-q6wnsqw-7290011521011_3.avif",
+      "https://media.beautiful.in/media/catalog/product/cache/7c9a3bac3226bb16a4e00479967ed6c2/7/a/7a1ed397-ccf8-45c1-9e6f-425d5a68f52e1709119844741-moroccanoil-alcohol-free-treatment-hair-oil---100-ml-7291709-12.jpg",
+      "https://media.beautiful.in/media/catalog/product/cache/7c9a3bac3226bb16a4e00479967ed6c2/a/u/auimsag3e-7290011521011_4.avif"
+    ],
+    "description": "Say goodbye to bad and lifeless hair with the Moroccanoil Treatment Hair Oil (100ml). This versatile hair oil works as a conditioning, styling, and finishing tool that helps repair strands damaged by heat styling or exposure to environmental factors.",
+    "keyIngredients": [
+      "Antioxidant Argan Oil",
+      "Linseed Extract",
+      "Hair Conditioning Botanicals"
+    ],
+    "howToUse": "Apply to clean towel-dried lengths and ends, leave to absorb or rinse after 5–7 minutes as directed.",
+    "variants": [
+      {
+        "label": "100 ml",
+        "price": 4105,
+        "mrp": 4320
+      }
+    ]
+  },
+  {
+    "id": "bf-2040",
+    "slug": "moroccanoil-moisture-repair-shampoo-250-ml",
+    "category": "hair",
+    "subCategory": "Shampoo & Bond Care",
+    "brand": "Moroccanoil",
+    "name": "Moisture Repair Shampoo (250 ml)",
+    "subtitle": "250 ml · Antioxidant Argan Oil",
+    "price": 2421,
+    "mrp": 2430,
+    "tag": "Weekly Deal",
+    "rating": 4.8,
+    "reviewCount": 115,
+    "inStock": true,
+    "visualForm": "shampoo",
+    "surfaceTone": "#F0FAFC",
+    "accentTone": "#00A9CE",
+    "imageUrl": "https://media.beautiful.in/media/catalog/product/cache/7c9a3bac3226bb16a4e00479967ed6c2/1/0/10f2ca1a-b6e9-4221-834f-e62f075b9a6f1703574943787hairmasksmoroccanoilunisexhairserummoroccanoilunisexhairspra1.jpg",
+    "galleryImages": [
+      "https://media.beautiful.in/media/catalog/product/cache/7c9a3bac3226bb16a4e00479967ed6c2/1/0/10f2ca1a-b6e9-4221-834f-e62f075b9a6f1703574943787hairmasksmoroccanoilunisexhairserummoroccanoilunisexhairspra1.jpg",
+      "https://media.beautiful.in/media/catalog/product/cache/7c9a3bac3226bb16a4e00479967ed6c2/8/3/83698085-bc50-4683-984c-1a1babe44a6b1709120491110-moroccanoil-moisture-repair-shampoo-with-argan-oil--vitamin--5.jpg",
+      "https://media.beautiful.in/media/catalog/product/cache/7c9a3bac3226bb16a4e00479967ed6c2/d/c/dc7a487c-7ab3-4c40-9e4c-7d58bac05d9a1709120491121-moroccanoil-moisture-repair-shampoo-with-argan-oil--vitamin--3.jpg",
+      "https://media.beautiful.in/media/catalog/product/cache/7c9a3bac3226bb16a4e00479967ed6c2/1/7/172561fb-e57d-4882-9dad-6f6019fc78831709120491115-moroccanoil-moisture-repair-shampoo-with-argan-oil--vitamin--4.jpg",
+      "https://media.beautiful.in/media/catalog/product/cache/7c9a3bac3226bb16a4e00479967ed6c2/3/2/32824ccc-5521-49a9-86d6-ae4c37ce9aa31709120491092-moroccanoil-moisture-repair-shampoo-with-argan-oil--vitamin--7.jpg",
+      "https://media.beautiful.in/media/catalog/product/cache/7c9a3bac3226bb16a4e00479967ed6c2/5/1/51d02297-576b-4249-93cb-7fff9890b7a41709120491103-moroccanoil-moisture-repair-shampoo-with-argan-oil--vitamin--6.jpg"
+    ],
+    "description": "Nourish and revive your tresses with the Moroccanoil Moisture Repair Shampoo (250ml). This moisturizing shampoo has antioxidant argan oil, fatty acids, and reconstructive keratin to help repair and restore the health of your strands.",
+    "keyIngredients": [
+      "Antioxidant Argan Oil",
+      "Linseed Extract",
+      "Hair Conditioning Botanicals"
+    ],
+    "howToUse": "Work through wet hair and scalp, massage to activate rich lather, then rinse thoroughly with water.",
+    "variants": [
+      {
+        "label": "250 ml",
+        "price": 2421,
+        "mrp": 2430
+      }
+    ]
+  },
+  {
+    "id": "bf-2041",
+    "slug": "moroccanoil-moisture-repair-conditioner-250-ml",
+    "category": "hair",
+    "subCategory": "Shampoo & Bond Care",
+    "brand": "Moroccanoil",
+    "name": "Moisture Repair Conditioner (250 ml)",
+    "subtitle": "250 ml · Antioxidant Argan Oil",
+    "price": 2379,
+    "mrp": 2430,
+    "tag": "Weekly Deal",
+    "rating": 4.9,
+    "reviewCount": 124,
+    "inStock": true,
+    "visualForm": "shampoo",
+    "surfaceTone": "#F0FAFC",
+    "accentTone": "#00A9CE",
+    "imageUrl": "https://media.beautiful.in/media/catalog/product/cache/7c9a3bac3226bb16a4e00479967ed6c2/f/b/fb9a0abb-13fe-4736-bd05-088215e3195f1703574944547hairmasksmoroccanoilunisexhairserummoroccanoilunisexhairspra1.jpg",
+    "galleryImages": [
+      "https://media.beautiful.in/media/catalog/product/cache/7c9a3bac3226bb16a4e00479967ed6c2/f/b/fb9a0abb-13fe-4736-bd05-088215e3195f1703574944547hairmasksmoroccanoilunisexhairserummoroccanoilunisexhairspra1.jpg",
+      "https://media.beautiful.in/media/catalog/product/cache/7c9a3bac3226bb16a4e00479967ed6c2/0/2/02453b25-0948-454e-8ced-1fe220709c1c1709121856176-moroccanoil-moisture-repair-conditioner-with-argan-oil---250-5.jpg",
+      "https://media.beautiful.in/media/catalog/product/cache/7c9a3bac3226bb16a4e00479967ed6c2/v/_/v_w3r1jftk-7290011521202_1.jpg",
+      "https://media.beautiful.in/media/catalog/product/cache/7c9a3bac3226bb16a4e00479967ed6c2/c/8/c866c8fc-d849-4313-b971-472491baa0271709121856197-moroccanoil-moisture-repair-conditioner-with-argan-oil---250-3.jpg",
+      "https://media.beautiful.in/media/catalog/product/cache/7c9a3bac3226bb16a4e00479967ed6c2/6/3/63756099-7206-400c-821f-ef64570f18481709121856154-moroccanoil-moisture-repair-conditioner-with-argan-oil---250-7.jpg",
+      "https://media.beautiful.in/media/catalog/product/cache/7c9a3bac3226bb16a4e00479967ed6c2/7/1/71d98adf-71c6-4dc3-8742-a15c603359211709121856165-moroccanoil-moisture-repair-conditioner-with-argan-oil---250-6.jpg"
+    ],
+    "description": "For dried, damaged hair, the Moroccanoil Moisture Repair Conditioner (250ml) is a must-have. This moisturizing conditioner replenishes hair with essential nutrients and antioxidants for healthier and hydrated hair.",
+    "keyIngredients": [
+      "Antioxidant Argan Oil",
+      "Linseed Extract",
+      "Hair Conditioning Botanicals"
+    ],
+    "howToUse": "Work through wet hair and scalp, massage to activate rich lather, then rinse thoroughly with water.",
+    "variants": [
+      {
+        "label": "250 ml",
+        "price": 2379,
+        "mrp": 2430
+      }
+    ]
+  },
+  {
+    "id": "bf-2042",
+    "slug": "moroccanoil-hydration-hydrating-shampoo-250-ml",
+    "category": "hair",
+    "subCategory": "Shampoo & Bond Care",
+    "brand": "Moroccanoil",
+    "name": "Hydration Hydrating Shampoo (250 ml)",
+    "subtitle": "250 ml · Antioxidant Argan Oil",
+    "price": 2479,
+    "mrp": 2610,
+    "tag": "Weekly Deal",
+    "rating": 4.7,
+    "reviewCount": 133,
+    "inStock": true,
+    "visualForm": "shampoo",
+    "surfaceTone": "#F0FAFC",
+    "accentTone": "#00A9CE",
+    "imageUrl": "https://media.beautiful.in/media/catalog/product/cache/7c9a3bac3226bb16a4e00479967ed6c2/7/f/7f3f8a4a-3bf1-47fa-a022-2b4cede7764a1703574939997hairmasksmoroccanoilunisexhairserummoroccanoilunisexhairspra1.jpg",
+    "galleryImages": [
+      "https://media.beautiful.in/media/catalog/product/cache/7c9a3bac3226bb16a4e00479967ed6c2/7/f/7f3f8a4a-3bf1-47fa-a022-2b4cede7764a1703574939997hairmasksmoroccanoilunisexhairserummoroccanoilunisexhairspra1.jpg",
+      "https://media.beautiful.in/media/catalog/product/cache/7c9a3bac3226bb16a4e00479967ed6c2/5/f/5f0937c4-2b0f-4f22-a9a7-7d82228759bc1703574940008hairmasksmoroccanoilunisexhairserummoroccanoilunisexhairspra2.jpg",
+      "https://media.beautiful.in/media/catalog/product/cache/7c9a3bac3226bb16a4e00479967ed6c2/3/e/3e5b4e52-8a2f-43ce-8211-8d3cb73792bf1709120283951-moroccanoil-hydrating-shampoo-with-argan-oil--vitamin-e---25-6.jpg",
+      "https://media.beautiful.in/media/catalog/product/cache/7c9a3bac3226bb16a4e00479967ed6c2/4/f/4f6bb8c7-92bf-493b-bc8a-7ac1b3f7c5151709120283962-moroccanoil-hydrating-shampoo-with-argan-oil--vitamin-e---25-5.jpg",
+      "https://media.beautiful.in/media/catalog/product/cache/7c9a3bac3226bb16a4e00479967ed6c2/9/1/91f7a6aa-cd58-4831-8a57-d9143c9f46b11709120283973-moroccanoil-hydrating-shampoo-with-argan-oil--vitamin-e---25-4.jpg",
+      "https://media.beautiful.in/media/catalog/product/cache/7c9a3bac3226bb16a4e00479967ed6c2/d/0/d09b9511-41f1-4f8f-81da-a2effd47c28d1709120283938-moroccanoil-hydrating-shampoo-with-argan-oil--vitamin-e---25-7.jpg"
+    ],
+    "description": "Bring out the beauty of your hair with the Moroccanoil Hydrating Shampoo (250ml). This moisturizing shampoo has a gentle cleansing formula that replenishes dehydrated hair with antioxidant-rich argan oil and nourishing nutrients to combat free radicals, lock in moisture, and slow down the effects of hair agin.",
+    "keyIngredients": [
+      "Antioxidant Argan Oil",
+      "Linseed Extract",
+      "Hair Conditioning Botanicals"
+    ],
+    "howToUse": "Work through wet hair and scalp, massage to activate rich lather, then rinse thoroughly with water.",
+    "variants": [
+      {
+        "label": "250 ml",
+        "price": 2479,
+        "mrp": 2610
+      }
+    ]
+  },
+  {
+    "id": "bf-2043",
+    "slug": "moroccanoil-intense-hydrating-hair-mask-250-ml",
+    "category": "hair",
+    "subCategory": "Masks & Treatments",
+    "brand": "Moroccanoil",
+    "name": "Intense Hydrating Hair Mask (250 ml)",
+    "subtitle": "250 ml · Antioxidant Argan Oil",
+    "price": 3420,
+    "mrp": 3600,
+    "tag": "Weekly Deal",
+    "rating": 4.8,
+    "reviewCount": 142,
+    "inStock": true,
+    "visualForm": "shampoo",
+    "surfaceTone": "#F0FAFC",
+    "accentTone": "#00A9CE",
+    "imageUrl": "https://media.beautiful.in/media/catalog/product/cache/7c9a3bac3226bb16a4e00479967ed6c2/7/2/7290011521004-1.avif",
+    "galleryImages": [
+      "https://media.beautiful.in/media/catalog/product/cache/7c9a3bac3226bb16a4e00479967ed6c2/7/2/7290011521004-1.avif",
+      "https://media.beautiful.in/media/catalog/product/cache/7c9a3bac3226bb16a4e00479967ed6c2/7/2/7290011521004-2.jpg",
+      "https://media.beautiful.in/media/catalog/product/cache/7c9a3bac3226bb16a4e00479967ed6c2/7/2/7290011521004-3.avif",
+      "https://media.beautiful.in/media/catalog/product/cache/7c9a3bac3226bb16a4e00479967ed6c2/7/2/7290011521004-4.avif"
+    ],
+    "description": "Moroccanoil Intense Hydrating Hair Mask 5-MINUTE MIRACLE FOR DEHYDRATED HAIR. Formulated for medium to thick, dry hair, Moroccanoil Intense Hydrating Mask is a rich and creamy deep conditioner that moisturizes and improves texture. It a blend of argan oil, linseed extract, and other nourishing . Use .",
+    "keyIngredients": [
+      "Antioxidant Argan Oil",
+      "Linseed Extract",
+      "Hair Conditioning Botanicals"
+    ],
+    "howToUse": "Apply to clean towel-dried lengths and ends, leave to absorb or rinse after 5–7 minutes as directed.",
+    "variants": [
+      {
+        "label": "250 ml",
+        "price": 3420,
+        "mrp": 3600
+      }
+    ]
+  },
+  {
+    "id": "bf-2044",
+    "slug": "moroccanoil-hydration-hydrating-styling-cream-300-ml",
+    "category": "hair",
+    "subCategory": "Styling",
+    "brand": "Moroccanoil",
+    "name": "Hydration Hydrating Styling Cream (300 ml)",
+    "subtitle": "300 ml · Antioxidant Argan Oil",
+    "price": 3340,
+    "mrp": null,
+    "tag": "New",
+    "rating": 4.9,
+    "reviewCount": 151,
+    "inStock": true,
+    "visualForm": "shampoo",
+    "surfaceTone": "#F0FAFC",
+    "accentTone": "#00A9CE",
+    "imageUrl": "https://media.beautiful.in/media/catalog/product/cache/7c9a3bac3226bb16a4e00479967ed6c2/a/s/asr-rcn4wp-7290011521028_1.avif",
+    "galleryImages": [
+      "https://media.beautiful.in/media/catalog/product/cache/7c9a3bac3226bb16a4e00479967ed6c2/a/s/asr-rcn4wp-7290011521028_1.avif",
+      "https://media.beautiful.in/media/catalog/product/cache/7c9a3bac3226bb16a4e00479967ed6c2/a/b/ab483ca7-f5aa-4dae-b925-edcffdcdf1e51709123604226-moroccanoil-hydrating-styling-hair-cream-for-hydration-to-en-12.jpg",
+      "https://media.beautiful.in/media/catalog/product/cache/7c9a3bac3226bb16a4e00479967ed6c2/a/4/a49e6fb7-0a3f-44e3-a426-1bd4336d72ff1709123604259-moroccanoil-hydrating-styling-hair-cream-for-hydration-to-en-6.jpg",
+      "https://media.beautiful.in/media/catalog/product/cache/7c9a3bac3226bb16a4e00479967ed6c2/8/b/8bff2d4b-2a2a-471e-b6ac-c1739e5abb5c1709123604281-moroccanoil-hydrating-styling-hair-cream-for-hydration-to-en-4.jpg",
+      "https://media.beautiful.in/media/catalog/product/cache/7c9a3bac3226bb16a4e00479967ed6c2/3/b/3b8ebbab-8bb9-4b21-805e-11116a6ebb181709123604291-moroccanoil-hydrating-styling-hair-cream-for-hydration-to-en-3.jpg",
+      "https://media.beautiful.in/media/catalog/product/cache/7c9a3bac3226bb16a4e00479967ed6c2/l/p/lpn9ifq0s-7290011521028_4.jpg"
+    ],
+    "description": "Style your hair any way you want with the Moroccanoil Hydrating Styling Hair Cream (300ml). This anti-frizz hair styling cream is formulated to add shine, definition, and a soft hold to your locks while conditioning them.",
+    "keyIngredients": [
+      "Antioxidant Argan Oil",
+      "Linseed Extract",
+      "Hair Conditioning Botanicals"
+    ],
+    "howToUse": "Work through damp or dry hair from mid-lengths to ends and style as desired.",
+    "variants": [
+      {
+        "label": "300 ml",
+        "price": 3340,
+        "mrp": null
+      }
+    ]
+  },
+  {
+    "id": "bf-2045",
+    "slug": "moroccanoil-extra-volume-shampoo-250-ml",
+    "category": "hair",
+    "subCategory": "Shampoo & Bond Care",
+    "brand": "Moroccanoil",
+    "name": "Extra Volume Shampoo (250 ml)",
+    "subtitle": "250 ml · Antioxidant Argan Oil",
+    "price": 2531,
+    "mrp": 2680,
+    "tag": "Weekly Deal",
+    "rating": 4.7,
+    "reviewCount": 160,
+    "inStock": true,
+    "visualForm": "shampoo",
+    "surfaceTone": "#F0FAFC",
+    "accentTone": "#00A9CE",
+    "imageUrl": "https://media.beautiful.in/media/catalog/product/cache/7c9a3bac3226bb16a4e00479967ed6c2/e/9/e9ea4fe5-2b3d-43be-a355-0d8ab4a136d21707980268755moroccanoillightweightvolumethickeninghairlotionwitharganoil1.jpg",
+    "galleryImages": [
+      "https://media.beautiful.in/media/catalog/product/cache/7c9a3bac3226bb16a4e00479967ed6c2/e/9/e9ea4fe5-2b3d-43be-a355-0d8ab4a136d21707980268755moroccanoillightweightvolumethickeninghairlotionwitharganoil1.jpg",
+      "https://media.beautiful.in/media/catalog/product/cache/7c9a3bac3226bb16a4e00479967ed6c2/5/3/53cabcfa-6688-406e-9ed1-886cd96ab7f81709121650160-moroccanoil-volume-color-safe-extra-volume-shampoo-with-arga-12.jpg",
+      "https://media.beautiful.in/media/catalog/product/cache/7c9a3bac3226bb16a4e00479967ed6c2/d/d/dd4b5fbf-e1fc-4550-a7a1-d6fd027d004d1709121650173-moroccanoil-volume-color-safe-extra-volume-shampoo-with-arga-11.jpg",
+      "https://media.beautiful.in/media/catalog/product/cache/7c9a3bac3226bb16a4e00479967ed6c2/f/7/f7fadd14-7dfb-4975-a7d4-137bb34c66c51709121650184-moroccanoil-volume-color-safe-extra-volume-shampoo-with-arga-7.jpg",
+      "https://media.beautiful.in/media/catalog/product/cache/7c9a3bac3226bb16a4e00479967ed6c2/a/0/a0ed6379-9665-4cc4-8b44-f9dad502d0861709121650194-moroccanoil-volume-color-safe-extra-volume-shampoo-with-arga-6.jpg",
+      "https://media.beautiful.in/media/catalog/product/cache/7c9a3bac3226bb16a4e00479967ed6c2/5/4/54c4952b-95c4-4533-9bf9-7f9b9c70eec51709121650215-moroccanoil-volume-color-safe-extra-volume-shampoo-with-arga-4.jpg"
+    ],
+    "description": "Swap lifeless hair for luscious locks with the Moroccanoil Extra Volume Shampoo (250ml). This moisturizing shampoo gently cleanses the hair, delivering long-lasting shine and body to your hair.",
+    "keyIngredients": [
+      "Antioxidant Argan Oil",
+      "Linden Bud Extract",
+      "Cocamide Mea"
+    ],
+    "howToUse": "Work through wet hair and scalp, massage to activate rich lather, then rinse thoroughly with water.",
+    "variants": [
+      {
+        "label": "250 ml",
+        "price": 2531,
+        "mrp": 2680
+      }
+    ]
+  },
+  {
+    "id": "bf-2046",
+    "slug": "moroccanoil-extra-volume-conditioner-250-ml",
+    "category": "hair",
+    "subCategory": "Shampoo & Bond Care",
+    "brand": "Moroccanoil",
+    "name": "Extra Volume Conditioner (250 ml)",
+    "subtitle": "250 ml · Antioxidant Argan Oil",
+    "price": 2480,
+    "mrp": 2610,
+    "tag": "Weekly Deal",
+    "rating": 4.8,
+    "reviewCount": 169,
+    "inStock": true,
+    "visualForm": "shampoo",
+    "surfaceTone": "#F0FAFC",
+    "accentTone": "#00A9CE",
+    "imageUrl": "https://media.beautiful.in/media/catalog/product/cache/7c9a3bac3226bb16a4e00479967ed6c2/z/e/zeoioq6_ge-7290011521431_1.jpg",
+    "galleryImages": [
+      "https://media.beautiful.in/media/catalog/product/cache/7c9a3bac3226bb16a4e00479967ed6c2/z/e/zeoioq6_ge-7290011521431_1.jpg",
+      "https://media.beautiful.in/media/catalog/product/cache/7c9a3bac3226bb16a4e00479967ed6c2/9/c/9c59ac3c-7fd2-4d33-b25f-ed8861397c9a1709121771206-moroccanoil-color-safe-extra-volume-hair-conditioner-with-ar-13.jpg",
+      "https://media.beautiful.in/media/catalog/product/cache/7c9a3bac3226bb16a4e00479967ed6c2/4/8/485dc55a-fe62-40fa-a8e3-f63198cabf331709121771219-moroccanoil-color-safe-extra-volume-hair-conditioner-with-ar-12.jpg",
+      "https://media.beautiful.in/media/catalog/product/cache/7c9a3bac3226bb16a4e00479967ed6c2/a/4/a4fa3988-8c8b-4c52-9cfe-7b296485ac811709121771230-moroccanoil-color-safe-extra-volume-hair-conditioner-with-ar-11.jpg",
+      "https://media.beautiful.in/media/catalog/product/cache/7c9a3bac3226bb16a4e00479967ed6c2/9/2/92880d4a-944d-44fd-8ceb-b051aabd06e61709121771241-moroccanoil-color-safe-extra-volume-hair-conditioner-with-ar-7.jpg",
+      "https://media.beautiful.in/media/catalog/product/cache/7c9a3bac3226bb16a4e00479967ed6c2/b/a/bafa08ef-c1cc-49d2-9501-ba5f597961821709121771252-moroccanoil-color-safe-extra-volume-hair-conditioner-with-ar-6.jpg"
+    ],
+    "description": "Enjoy ready-to-style hair always with the Moroccanoil Travel Extra Volume Conditioner (250ml). It is a lightweight, revitalizing conditioner that will leave your hair soft, manageable, and shiny.",
+    "keyIngredients": [
+      "Antioxidant Argan Oil",
+      "Linden Bud Extract",
+      "Cocamide Mea"
+    ],
+    "howToUse": "Work through wet hair and scalp, massage to activate rich lather, then rinse thoroughly with water.",
+    "variants": [
+      {
+        "label": "250 ml",
+        "price": 2480,
+        "mrp": 2610
+      }
+    ]
+  },
+  {
+    "id": "bf-2047",
+    "slug": "moroccanoil-texture-clay-75-ml",
+    "category": "hair",
+    "subCategory": "Styling",
+    "brand": "Moroccanoil",
+    "name": "Texture Clay (75 ml)",
+    "subtitle": "75 ml · Antioxidant Argan Oil",
+    "price": 2995,
+    "mrp": 3150,
+    "tag": "Weekly Deal",
+    "rating": 4.9,
+    "reviewCount": 178,
+    "inStock": true,
+    "visualForm": "shampoo",
+    "surfaceTone": "#F0FAFC",
+    "accentTone": "#00A9CE",
+    "imageUrl": "https://media.beautiful.in/media/catalog/product/cache/7c9a3bac3226bb16a4e00479967ed6c2/m/o/motextureclay.jpg",
+    "galleryImages": [
+      "https://media.beautiful.in/media/catalog/product/cache/7c9a3bac3226bb16a4e00479967ed6c2/m/o/motextureclay.jpg",
+      "https://media.beautiful.in/media/catalog/product/cache/7c9a3bac3226bb16a4e00479967ed6c2/6/1/61kwrl7-_gl._sl1500_.jpg",
+      "https://media.beautiful.in/media/catalog/product/cache/7c9a3bac3226bb16a4e00479967ed6c2/6/1/61v7qwnqqcl._sl1500_.jpg",
+      "https://media.beautiful.in/media/catalog/product/cache/7c9a3bac3226bb16a4e00479967ed6c2/7/1/710wkydk4al._sl1500_.jpg"
+    ],
+    "description": "Achieve maximum versatility with Moroccanoil Texture Clay, perfect for both short and long hair. This unisex styler delivers roughed-up, piecey texture and strong hold in a workable clay. Featuring a nourishing blend of argan oil, shea butter and bentonite clay, it leaves a silky, touchable matte finish.",
+    "keyIngredients": [
+      "Antioxidant Argan Oil",
+      "Linseed Extract",
+      "Hair Conditioning Botanicals"
+    ],
+    "howToUse": "Work through damp or dry hair from mid-lengths to ends and style as desired.",
+    "variants": [
+      {
+        "label": "75 ml",
+        "price": 2995,
+        "mrp": 3150
+      }
+    ]
+  },
+  {
+    "id": "bf-2048",
+    "slug": "moroccanoil-frizz-control-shampoo-1000-ml",
+    "category": "hair",
+    "subCategory": "Shampoo & Bond Care",
+    "brand": "Moroccanoil",
+    "name": "Frizz Control Shampoo (1000 ml)",
+    "subtitle": "1000 ml · Antioxidant Argan Oil",
+    "price": 5940,
+    "mrp": null,
+    "tag": "New",
+    "rating": 4.7,
+    "reviewCount": 187,
+    "inStock": true,
+    "visualForm": "shampoo",
+    "surfaceTone": "#F0FAFC",
+    "accentTone": "#00A9CE",
+    "imageUrl": "https://media.beautiful.in/media/catalog/product/cache/7c9a3bac3226bb16a4e00479967ed6c2/6/1/6125ci2hwhl.jpg",
+    "galleryImages": [
+      "https://media.beautiful.in/media/catalog/product/cache/7c9a3bac3226bb16a4e00479967ed6c2/6/1/6125ci2hwhl.jpg",
+      "https://media.beautiful.in/media/catalog/product/cache/7c9a3bac3226bb16a4e00479967ed6c2/8/1/81mx7er-jtl.jpg",
+      "https://media.beautiful.in/media/catalog/product/cache/7c9a3bac3226bb16a4e00479967ed6c2/7/1/71jto4kqwll.jpg",
+      "https://media.beautiful.in/media/catalog/product/cache/7c9a3bac3226bb16a4e00479967ed6c2/8/1/81gax-xpdfl.jpg"
+    ],
+    "description": "Salon-grade Moroccanoil Frizz Control Shampoo (1000 ml) infused with antioxidant-rich Moroccan argan oil to nourish, detangle, boost shine, and restore silky manageability.",
+    "keyIngredients": [
+      "Antioxidant Argan Oil",
+      "Linseed Extract",
+      "Hair Conditioning Botanicals"
+    ],
+    "howToUse": "Work through wet hair and scalp, massage to activate rich lather, then rinse thoroughly with water.",
+    "variants": [
+      {
+        "label": "1000 ml",
+        "price": 5940,
+        "mrp": null
+      }
+    ]
+  },
+  {
+    "id": "bf-2049",
+    "slug": "moroccanoil-frizz-control-conditioner-1000-ml",
+    "category": "hair",
+    "subCategory": "Shampoo & Bond Care",
+    "brand": "Moroccanoil",
+    "name": "Frizz Control Conditioner (1000 ml)",
+    "subtitle": "1000 ml · Antioxidant Argan Oil",
+    "price": 6930,
+    "mrp": null,
+    "tag": "New",
+    "rating": 4.8,
+    "reviewCount": 56,
+    "inStock": true,
+    "visualForm": "shampoo",
+    "surfaceTone": "#F0FAFC",
+    "accentTone": "#00A9CE",
+    "imageUrl": "https://media.beautiful.in/media/catalog/product/cache/7c9a3bac3226bb16a4e00479967ed6c2/0/0/001955821-1_optimised_1.jpg",
+    "galleryImages": [
+      "https://media.beautiful.in/media/catalog/product/cache/7c9a3bac3226bb16a4e00479967ed6c2/0/0/001955821-1_optimised_1.jpg",
+      "https://media.beautiful.in/media/catalog/product/cache/7c9a3bac3226bb16a4e00479967ed6c2/0/0/001955821-2_optimised_1.jpg",
+      "https://media.beautiful.in/media/catalog/product/cache/7c9a3bac3226bb16a4e00479967ed6c2/0/0/001955821-3_optimised_1.jpg",
+      "https://media.beautiful.in/media/catalog/product/cache/7c9a3bac3226bb16a4e00479967ed6c2/0/0/001955821-4_optimised_1.jpg",
+      "https://media.beautiful.in/media/catalog/product/cache/7c9a3bac3226bb16a4e00479967ed6c2/0/0/001955821-5_optimised_1.jpg",
+      "https://media.beautiful.in/media/catalog/product/cache/7c9a3bac3226bb16a4e00479967ed6c2/0/0/001955821-6_optimised_1.jpg"
+    ],
+    "description": "Moroccanoil Frizz Control Conditioner a rich, argan oil-infused formula that provides frizz control for up to 72 hours and protects against frizz in up to 90% humidity. With upcycled jackfruit extract, it hydrates hair for increased frizz resistance, while amaranth oil helps protect hair's keratin structure.",
+    "keyIngredients": [
+      "Antioxidant Argan Oil",
+      "Linseed Extract",
+      "Hair Conditioning Botanicals"
+    ],
+    "howToUse": "Work through wet hair and scalp, massage to activate rich lather, then rinse thoroughly with water.",
+    "variants": [
+      {
+        "label": "1000 ml",
+        "price": 6930,
+        "mrp": null
+      }
+    ]
+  },
+  {
+    "id": "bf-2050",
+    "slug": "moroccanoil-color-care-protect-prevent-spray-160-ml",
+    "category": "hair",
+    "subCategory": "Styling",
+    "brand": "Moroccanoil",
+    "name": "Color Care Protect & Prevent Spray (160 ml)",
+    "subtitle": "160 ml · Antioxidant Argan Oil",
+    "price": 2910,
+    "mrp": 3060,
+    "tag": "Weekly Deal",
+    "rating": 4.9,
+    "reviewCount": 65,
+    "inStock": true,
+    "visualForm": "shampoo",
+    "surfaceTone": "#F0FAFC",
+    "accentTone": "#00A9CE",
+    "imageUrl": "https://media.beautiful.in/media/catalog/product/cache/7c9a3bac3226bb16a4e00479967ed6c2/a/7/a7f9cef7290017279077_1711235.avif",
+    "galleryImages": [
+      "https://media.beautiful.in/media/catalog/product/cache/7c9a3bac3226bb16a4e00479967ed6c2/a/7/a7f9cef7290017279077_1711235.avif",
+      "https://media.beautiful.in/media/catalog/product/cache/7c9a3bac3226bb16a4e00479967ed6c2/1/1/112_style-finisher_protect-prevent-spray_160ml_v3_e352889b-0b34-4dee-bc9d-27aff58101bf.jpg",
+      "https://media.beautiful.in/media/catalog/product/cache/7c9a3bac3226bb16a4e00479967ed6c2/a/7/a7f9cef7290017279077_1711234.avif",
+      "https://media.beautiful.in/media/catalog/product/cache/7c9a3bac3226bb16a4e00479967ed6c2/a/7/a7f9cef7290017279077_1711233.avif",
+      "https://media.beautiful.in/media/catalog/product/cache/7c9a3bac3226bb16a4e00479967ed6c2/a/7/a7f9cef7290017279077_1711232.avif",
+      "https://media.beautiful.in/media/catalog/product/cache/7c9a3bac3226bb16a4e00479967ed6c2/a/7/a7f9cef7290017279077_1711231.avif"
+    ],
+    "description": "Salon-grade Moroccanoil Color Care Protect & Prevent Spray (160 ml) infused with antioxidant-rich Moroccan argan oil to nourish, detangle, boost shine, and restore silky manageability.",
+    "keyIngredients": [
+      "ArganID Technology",
+      "Antioxidant Argan Oil",
+      "Pomegranate Extract"
+    ],
+    "howToUse": "Work through damp or dry hair from mid-lengths to ends and style as desired.",
+    "variants": [
+      {
+        "label": "160 ml",
+        "price": 2910,
+        "mrp": 3060
+      }
+    ]
+  },
+  {
+    "id": "bf-2051",
+    "slug": "moroccanoil-dark-tones-dry-shampoo-205-ml",
+    "category": "hair",
+    "subCategory": "Styling",
+    "brand": "Moroccanoil",
+    "name": "Dark Tones Dry Shampoo (205 ml)",
+    "subtitle": "205 ml · Antioxidant Argan Oil",
+    "price": 2536,
+    "mrp": 2680,
+    "tag": "Weekly Deal",
+    "rating": 4.7,
+    "reviewCount": 74,
+    "inStock": true,
+    "visualForm": "shampoo",
+    "surfaceTone": "#F0FAFC",
+    "accentTone": "#00A9CE",
+    "imageUrl": "https://media.beautiful.in/media/catalog/product/cache/7c9a3bac3226bb16a4e00479967ed6c2/m/o/moroccanoil_dark_tone_dry_sha_5937de85-81e2-40f1-86a0-26c45d98e6b8.png",
+    "galleryImages": [
+      "https://media.beautiful.in/media/catalog/product/cache/7c9a3bac3226bb16a4e00479967ed6c2/m/o/moroccanoil_dark_tone_dry_sha_5937de85-81e2-40f1-86a0-26c45d98e6b8.png"
+    ],
+    "description": "Moroccanoil Dark Tones Dry Shampoo. Your hair colour is personal, so your dry shampoo should be too. Introducing our first-ever dry shampoo in two formulas, for Dark Hair Tones and for Light Hair Tones.",
+    "keyIngredients": [
+      "Antioxidant Argan Oil",
+      "Linseed Extract",
+      "Hair Conditioning Botanicals"
+    ],
+    "howToUse": "Work through damp or dry hair from mid-lengths to ends and style as desired.",
+    "variants": [
+      {
+        "label": "205 ml",
+        "price": 2536,
+        "mrp": 2680
+      }
+    ]
+  },
+  {
+    "id": "bf-2052",
+    "slug": "moroccanoil-volume-root-boost-spray-250-ml",
+    "category": "hair",
+    "subCategory": "Styling",
+    "brand": "Moroccanoil",
+    "name": "Volume Root Boost Spray (250 ml)",
+    "subtitle": "250 ml · Antioxidant Argan Oil",
+    "price": 2604,
+    "mrp": 2610,
+    "tag": "Weekly Deal",
+    "rating": 4.8,
+    "reviewCount": 83,
+    "inStock": true,
+    "visualForm": "shampoo",
+    "surfaceTone": "#F0FAFC",
+    "accentTone": "#00A9CE",
+    "imageUrl": "https://media.beautiful.in/media/catalog/product/cache/7c9a3bac3226bb16a4e00479967ed6c2/g/t/gt-2023-01-01t132054.341.png",
+    "galleryImages": [
+      "https://media.beautiful.in/media/catalog/product/cache/7c9a3bac3226bb16a4e00479967ed6c2/g/t/gt-2023-01-01t132054.341.png"
+    ],
+    "description": "A volume-boosting spray that creates texture at the root prior to heat styling. Nourishing formula helps control static and provides a natural, touchable finish.",
+    "keyIngredients": [
+      "Antioxidant Argan Oil",
+      "Linden Bud Extract",
+      "Cocamide Mea"
+    ],
+    "howToUse": "Work through damp or dry hair from mid-lengths to ends and style as desired.",
+    "variants": [
+      {
+        "label": "250 ml",
+        "price": 2604,
+        "mrp": 2610
+      }
+    ]
+  },
+  {
+    "id": "bf-2053",
+    "slug": "moroccanoil-luminous-spray-strong-330-ml",
+    "category": "hair",
+    "subCategory": "Styling",
+    "brand": "Moroccanoil",
+    "name": "Luminous Spray Strong (330 ml)",
+    "subtitle": "330 ml · Antioxidant Argan Oil",
+    "price": 2610,
+    "mrp": null,
+    "tag": "New",
+    "rating": 4.9,
+    "reviewCount": 92,
+    "inStock": true,
+    "visualForm": "shampoo",
+    "surfaceTone": "#F0FAFC",
+    "accentTone": "#00A9CE",
+    "imageUrl": "https://media.beautiful.in/media/catalog/product/cache/7c9a3bac3226bb16a4e00479967ed6c2/5/1/51xx-geor5l._sx466.webp",
+    "galleryImages": [
+      "https://media.beautiful.in/media/catalog/product/cache/7c9a3bac3226bb16a4e00479967ed6c2/5/1/51xx-geor5l._sx466.webp",
+      "https://media.beautiful.in/media/catalog/product/cache/7c9a3bac3226bb16a4e00479967ed6c2/7/1/715784ils5l._sx466.webp"
+    ],
+    "description": "A lightweight, flexible hairspray that provides long-lasting hold while infusing hair with shine and fighting frizz. Brushes out easily and does not leave a flaky or sticky residue. Hold can 10 inches from head and spray on dry, styled hair.",
+    "keyIngredients": [
+      "Antioxidant Argan Oil",
+      "Linseed Extract",
+      "Hair Conditioning Botanicals"
+    ],
+    "howToUse": "Work through damp or dry hair from mid-lengths to ends and style as desired.",
+    "variants": [
+      {
+        "label": "330 ml",
+        "price": 2610,
+        "mrp": null
+      }
+    ]
+  },
+  {
+    "id": "bf-2054",
+    "slug": "moroccanoil-luminous-hair-spray-extra-strong-330-ml",
+    "category": "hair",
+    "subCategory": "Styling",
+    "brand": "Moroccanoil",
+    "name": "Luminous Hair Spray Extra Strong (330 ml)",
+    "subtitle": "330 ml · Antioxidant Argan Oil",
+    "price": 2610,
+    "mrp": null,
+    "tag": "New",
+    "rating": 4.7,
+    "reviewCount": 101,
+    "inStock": true,
+    "visualForm": "shampoo",
+    "surfaceTone": "#F0FAFC",
+    "accentTone": "#00A9CE",
+    "imageUrl": "https://media.beautiful.in/media/catalog/product/cache/7c9a3bac3226bb16a4e00479967ed6c2/6/1/61f-y0qyujl.jpg",
+    "galleryImages": [
+      "https://media.beautiful.in/media/catalog/product/cache/7c9a3bac3226bb16a4e00479967ed6c2/6/1/61f-y0qyujl.jpg",
+      "https://media.beautiful.in/media/catalog/product/cache/7c9a3bac3226bb16a4e00479967ed6c2/6/1/61f-_ejclfl.jpg",
+      "https://media.beautiful.in/media/catalog/product/cache/7c9a3bac3226bb16a4e00479967ed6c2/7/1/715784ils5l.jpg"
+    ],
+    "description": "Our extra strong, finishing hairspray provides long-lasting hold for the most demanding hairstyles. Moroccanoil Luminous Hairspray Extra Strong is the ultimate setting hairspray that secures special-event styles: from sleek ponytails to chignons to red-carpet looks.",
+    "keyIngredients": [
+      "Antioxidant Argan Oil",
+      "Linseed Extract",
+      "Hair Conditioning Botanicals"
+    ],
+    "howToUse": "Work through damp or dry hair from mid-lengths to ends and style as desired.",
+    "variants": [
+      {
+        "label": "330 ml",
+        "price": 2610,
+        "mrp": null
+      }
+    ]
+  },
+  {
+    "id": "bf-2055",
+    "slug": "moroccanoil-luminous-hairspray-medium-235-g",
+    "category": "hair",
+    "subCategory": "Styling",
+    "brand": "Moroccanoil",
+    "name": "Luminous Hairspray Medium (235 g)",
+    "subtitle": "235 g · Antioxidant Argan Oil",
+    "price": 2610,
+    "mrp": null,
+    "tag": "New",
+    "rating": 4.8,
+    "reviewCount": 110,
+    "inStock": true,
+    "visualForm": "shampoo",
+    "surfaceTone": "#F0FAFC",
+    "accentTone": "#00A9CE",
+    "imageUrl": "https://media.beautiful.in/media/catalog/product/cache/7c9a3bac3226bb16a4e00479967ed6c2/s/d/sdxacfpime-7290011521592_1.jpg",
+    "galleryImages": [
+      "https://media.beautiful.in/media/catalog/product/cache/7c9a3bac3226bb16a4e00479967ed6c2/s/d/sdxacfpime-7290011521592_1.jpg",
+      "https://media.beautiful.in/media/catalog/product/cache/7c9a3bac3226bb16a4e00479967ed6c2/a/7/a7f9cef7290011521592_1711235.avif",
+      "https://media.beautiful.in/media/catalog/product/cache/7c9a3bac3226bb16a4e00479967ed6c2/a/7/a7f9cef7290011521592_1711233.jpg",
+      "https://media.beautiful.in/media/catalog/product/cache/7c9a3bac3226bb16a4e00479967ed6c2/6/h/6h8bzy5gcy-7290011521592_3.jpg",
+      "https://media.beautiful.in/media/catalog/product/cache/7c9a3bac3226bb16a4e00479967ed6c2/v/n/vnvgnh2ybq-7290011521592_5.jpg"
+    ],
+    "description": "Lock in your beautiful hairstyles with the Moroccanoil Luminous Hairspray Medium (330ml). This medium-hold hairspray will give your hair a long-lasting, flexible hold while still leaving it light and brushable without flaking.",
+    "keyIngredients": [
+      "Antioxidant Argan Oil",
+      "Linseed Extract",
+      "Hair Conditioning Botanicals"
+    ],
+    "howToUse": "Work through damp or dry hair from mid-lengths to ends and style as desired.",
+    "variants": [
+      {
+        "label": "235 g",
+        "price": 2610,
+        "mrp": null
+      }
+    ]
+  },
+  {
+    "id": "bf-2056",
+    "slug": "moroccanoil-color-care-conditioner-250-ml",
+    "category": "hair",
+    "subCategory": "Shampoo & Bond Care",
+    "brand": "Moroccanoil",
+    "name": "Color Care Conditioner (250 ml)",
+    "subtitle": "250 ml · Antioxidant Argan Oil",
+    "price": 2468,
+    "mrp": 2610,
+    "tag": "Weekly Deal",
+    "rating": 4.9,
+    "reviewCount": 119,
+    "inStock": true,
+    "visualForm": "shampoo",
+    "surfaceTone": "#F0FAFC",
+    "accentTone": "#00A9CE",
+    "imageUrl": "https://media.beautiful.in/media/catalog/product/cache/7c9a3bac3226bb16a4e00479967ed6c2/4/3/43aaf8b7290113145870_1.avif",
+    "galleryImages": [
+      "https://media.beautiful.in/media/catalog/product/cache/7c9a3bac3226bb16a4e00479967ed6c2/4/3/43aaf8b7290113145870_1.avif",
+      "https://media.beautiful.in/media/catalog/product/cache/7c9a3bac3226bb16a4e00479967ed6c2/4/3/43aaf8b7290113145870_11.avif",
+      "https://media.beautiful.in/media/catalog/product/cache/7c9a3bac3226bb16a4e00479967ed6c2/4/3/43aaf8b7290113145870_10.avif",
+      "https://media.beautiful.in/media/catalog/product/cache/7c9a3bac3226bb16a4e00479967ed6c2/4/3/43aaf8b7290113145870_9.avif",
+      "https://media.beautiful.in/media/catalog/product/cache/7c9a3bac3226bb16a4e00479967ed6c2/4/3/43aaf8b7290113145870_8.avif",
+      "https://media.beautiful.in/media/catalog/product/cache/7c9a3bac3226bb16a4e00479967ed6c2/4/3/43aaf8b7290113145870_7.avif"
+    ],
+    "description": "Lock in color and protect hair with this nourishing conditioner. ArganID technology helps repair and seal the cuticle, while an Environmental Protection Blend helps protect against sunlight and environmental aggressors. .",
+    "keyIngredients": [
+      "ArganID Technology",
+      "Antioxidant Argan Oil",
+      "Pomegranate Extract"
+    ],
+    "howToUse": "Work through wet hair and scalp, massage to activate rich lather, then rinse thoroughly with water.",
+    "variants": [
+      {
+        "label": "250 ml",
+        "price": 2468,
+        "mrp": 2610
+      }
+    ]
+  },
+  {
+    "id": "bf-2057",
+    "slug": "moroccanoil-hydration-hydrating-conditioner-1000-ml",
+    "category": "hair",
+    "subCategory": "Shampoo & Bond Care",
+    "brand": "Moroccanoil",
+    "name": "Hydration Hydrating Conditioner (1000 ml)",
+    "subtitle": "1000 ml · Antioxidant Argan Oil",
+    "price": 6300,
+    "mrp": null,
+    "tag": "New",
+    "rating": 4.7,
+    "reviewCount": 128,
+    "inStock": true,
+    "visualForm": "shampoo",
+    "surfaceTone": "#F0FAFC",
+    "accentTone": "#00A9CE",
+    "imageUrl": "https://media.beautiful.in/media/catalog/product/cache/7c9a3bac3226bb16a4e00479967ed6c2/h/y/hydraconditioner1000ml.jpg",
+    "galleryImages": [
+      "https://media.beautiful.in/media/catalog/product/cache/7c9a3bac3226bb16a4e00479967ed6c2/h/y/hydraconditioner1000ml.jpg",
+      "https://media.beautiful.in/media/catalog/product/cache/7c9a3bac3226bb16a4e00479967ed6c2/h/y/hydratingconditioner_0725_1300x1660px.jpg",
+      "https://media.beautiful.in/media/catalog/product/cache/7c9a3bac3226bb16a4e00479967ed6c2/1/0/10_conditioner_hydrating_1l_v2.jpg",
+      "https://media.beautiful.in/media/catalog/product/cache/7c9a3bac3226bb16a4e00479967ed6c2/d/6/d613-secondary-thumbnails_amazon_pro-tips_hydrating_1.jpg"
+    ],
+    "description": "Salon-grade Moroccanoil Hydration Hydrating Conditioner (1000 ml) infused with antioxidant-rich Moroccan argan oil to nourish, detangle, boost shine, and restore silky manageability.",
+    "keyIngredients": [
+      "Antioxidant Argan Oil",
+      "Linseed Extract",
+      "Hair Conditioning Botanicals"
+    ],
+    "howToUse": "Work through wet hair and scalp, massage to activate rich lather, then rinse thoroughly with water.",
+    "variants": [
+      {
+        "label": "1000 ml",
+        "price": 6300,
+        "mrp": null
+      }
+    ]
+  },
+  {
+    "id": "bf-2058",
+    "slug": "moroccanoil-frizz-control-conditioner-250-ml",
+    "category": "hair",
+    "subCategory": "Shampoo & Bond Care",
+    "brand": "Moroccanoil",
+    "name": "Frizz Control Conditioner (250 ml)",
+    "subtitle": "250 ml · Antioxidant Argan Oil",
+    "price": 2610,
+    "mrp": null,
+    "tag": "New",
+    "rating": 4.8,
+    "reviewCount": 137,
+    "inStock": true,
+    "visualForm": "shampoo",
+    "surfaceTone": "#F0FAFC",
+    "accentTone": "#00A9CE",
+    "imageUrl": "https://media.beautiful.in/media/catalog/product/cache/7c9a3bac3226bb16a4e00479967ed6c2/x/0/x0fmqy1vbi-7290116972503_1.jpg",
+    "galleryImages": [
+      "https://media.beautiful.in/media/catalog/product/cache/7c9a3bac3226bb16a4e00479967ed6c2/x/0/x0fmqy1vbi-7290116972503_1.jpg",
+      "https://media.beautiful.in/media/catalog/product/cache/7c9a3bac3226bb16a4e00479967ed6c2/_/e/_elnpvbbuo-7290116972503_6.jpg",
+      "https://media.beautiful.in/media/catalog/product/cache/7c9a3bac3226bb16a4e00479967ed6c2/e/m/embw5jnyec-7290116972503_2.jpg",
+      "https://media.beautiful.in/media/catalog/product/cache/7c9a3bac3226bb16a4e00479967ed6c2/k/f/kfiqffdlkr-7290116972503_5.jpg",
+      "https://media.beautiful.in/media/catalog/product/cache/7c9a3bac3226bb16a4e00479967ed6c2/_/w/_w66fp_q1u-7290116972503_3.jpg"
+    ],
+    "description": "Smoothen rough locks with the Moroccanoil Frizz Control Conditioner (250 ml). This frizz-fighting conditioner has a natural, plant-based formulation to soften hair and reduce static for smooth, sleek tresses.",
+    "keyIngredients": [
+      "Antioxidant Argan Oil",
+      "Linseed Extract",
+      "Hair Conditioning Botanicals"
+    ],
+    "howToUse": "Work through wet hair and scalp, massage to activate rich lather, then rinse thoroughly with water.",
+    "variants": [
+      {
+        "label": "250 ml",
+        "price": 2610,
+        "mrp": null
+      }
+    ]
+  },
+  {
+    "id": "bf-2059",
+    "slug": "moroccanoil-color-care-shampoo-250-ml",
+    "category": "hair",
+    "subCategory": "Shampoo & Bond Care",
+    "brand": "Moroccanoil",
+    "name": "Color Care Shampoo (250 ml)",
+    "subtitle": "250 ml · Antioxidant Argan Oil",
+    "price": 2554,
+    "mrp": 2610,
+    "tag": "Weekly Deal",
+    "rating": 4.9,
+    "reviewCount": 146,
+    "inStock": true,
+    "visualForm": "shampoo",
+    "surfaceTone": "#F0FAFC",
+    "accentTone": "#00A9CE",
+    "imageUrl": "https://media.beautiful.in/media/catalog/product/cache/7c9a3bac3226bb16a4e00479967ed6c2/f/b/fb2b19c9-2510-47dd-8f65-f996eb650cbf1725528408783-moroccanoil-color-care-blonde-perfecting-purple-shampoo---20-2.jpg",
+    "galleryImages": [
+      "https://media.beautiful.in/media/catalog/product/cache/7c9a3bac3226bb16a4e00479967ed6c2/f/b/fb2b19c9-2510-47dd-8f65-f996eb650cbf1725528408783-moroccanoil-color-care-blonde-perfecting-purple-shampoo---20-2.jpg",
+      "https://media.beautiful.in/media/catalog/product/cache/7c9a3bac3226bb16a4e00479967ed6c2/5/9/5970d002-fd82-409a-8026-3a2d7b33e51c1725528408809-moroccanoil-color-care-blonde-perfecting-purple-shampoo---20-1.jpg",
+      "https://media.beautiful.in/media/catalog/product/cache/7c9a3bac3226bb16a4e00479967ed6c2/d/e/decb8ec9-aa55-4fdd-93b8-0d6ffce698f21725528408645-moroccanoil-color-care-blonde-perfecting-purple-shampoo---20-7.jpg",
+      "https://media.beautiful.in/media/catalog/product/cache/7c9a3bac3226bb16a4e00479967ed6c2/b/3/b38c237d-2ab7-4310-8ee4-97b80059d28f1725528408673-moroccanoil-color-care-blonde-perfecting-purple-shampoo---20-6.jpg",
+      "https://media.beautiful.in/media/catalog/product/cache/7c9a3bac3226bb16a4e00479967ed6c2/f/5/f5fd122d-8abc-4477-bb73-9c65f49cc56e1725528408699-moroccanoil-color-care-blonde-perfecting-purple-shampoo---20-5.jpg",
+      "https://media.beautiful.in/media/catalog/product/cache/7c9a3bac3226bb16a4e00479967ed6c2/6/0/60905c36-5fcd-46ae-97c0-8c93a97155ee1725528408727-moroccanoil-color-care-blonde-perfecting-purple-shampoo---20-4.jpg"
+    ],
+    "description": "Nourish and revive your tresses with the Moroccanoil Moisture Repair Shampoo (250ml). This moisturizing shampoo has antioxidant argan oil, fatty acids, and reconstructive keratin to help repair and restore the health of your strands.",
+    "keyIngredients": [
+      "ArganID Technology",
+      "Antioxidant Argan Oil",
+      "Pomegranate Extract"
+    ],
+    "howToUse": "Work through wet hair and scalp, massage to activate rich lather, then rinse thoroughly with water.",
+    "variants": [
+      {
+        "label": "250 ml",
+        "price": 2554,
+        "mrp": 2610
+      }
+    ]
+  },
+  {
+    "id": "bf-2060",
+    "slug": "moroccanoil-frizz-control-shampoo-250-ml",
+    "category": "hair",
+    "subCategory": "Shampoo & Bond Care",
+    "brand": "Moroccanoil",
+    "name": "Frizz Control Shampoo (250 ml)",
+    "subtitle": "250 ml · Antioxidant Argan Oil",
+    "price": 2480,
+    "mrp": 2610,
+    "tag": "Weekly Deal",
+    "rating": 4.7,
+    "reviewCount": 155,
+    "inStock": true,
+    "visualForm": "shampoo",
+    "surfaceTone": "#F0FAFC",
+    "accentTone": "#00A9CE",
+    "imageUrl": "https://media.beautiful.in/media/catalog/product/cache/7c9a3bac3226bb16a4e00479967ed6c2/b/v/bvex48nlwf-7290116972466_7.jpg",
+    "galleryImages": [
+      "https://media.beautiful.in/media/catalog/product/cache/7c9a3bac3226bb16a4e00479967ed6c2/b/v/bvex48nlwf-7290116972466_7.jpg",
+      "https://media.beautiful.in/media/catalog/product/cache/7c9a3bac3226bb16a4e00479967ed6c2/a/a/aavs8yn9x-7290116972466_1.jpg",
+      "https://media.beautiful.in/media/catalog/product/cache/7c9a3bac3226bb16a4e00479967ed6c2/m/a/maa50uiiwn-7290116972466_5.jpg",
+      "https://media.beautiful.in/media/catalog/product/cache/7c9a3bac3226bb16a4e00479967ed6c2/f/e/fezakiix0p-7290116972466_2.jpg",
+      "https://media.beautiful.in/media/catalog/product/cache/7c9a3bac3226bb16a4e00479967ed6c2/t/a/taql5yotn9-7290116972466_3.jpg",
+      "https://media.beautiful.in/media/catalog/product/cache/7c9a3bac3226bb16a4e00479967ed6c2/w/i/wiedhmeqd-7290116972466_4.jpg"
+    ],
+    "description": "Transform your haircare regime with the Moroccanoil Frizz Control Shampoo (250 ml). This frizz-fighting shampoo has a natural, plant-based formulation to cleanse hair and reduce static for smooth, sleek hair.",
+    "keyIngredients": [
+      "Antioxidant Argan Oil",
+      "Linseed Extract",
+      "Hair Conditioning Botanicals"
+    ],
+    "howToUse": "Work through wet hair and scalp, massage to activate rich lather, then rinse thoroughly with water.",
+    "variants": [
+      {
+        "label": "250 ml",
+        "price": 2480,
+        "mrp": 2610
+      }
+    ]
+  },
+  {
+    "id": "bf-2061",
+    "slug": "moroccanoil-treatment-light-100-ml",
+    "category": "hair",
+    "subCategory": "Masks & Treatments",
+    "brand": "Moroccanoil",
+    "name": "Treatment Light (100 ml)",
+    "subtitle": "100 ml · Antioxidant Argan Oil",
+    "price": 4105,
+    "mrp": 4320,
+    "tag": "Weekly Deal",
+    "rating": 4.8,
+    "reviewCount": 164,
+    "inStock": true,
+    "visualForm": "serum",
+    "surfaceTone": "#F0FAFC",
+    "accentTone": "#00A9CE",
+    "imageUrl": "https://media.beautiful.in/media/catalog/product/cache/7c9a3bac3226bb16a4e00479967ed6c2/u/g/ugm1gt8kkn-7290011521677_1.avif",
+    "galleryImages": [
+      "https://media.beautiful.in/media/catalog/product/cache/7c9a3bac3226bb16a4e00479967ed6c2/u/g/ugm1gt8kkn-7290011521677_1.avif",
+      "https://media.beautiful.in/media/catalog/product/cache/7c9a3bac3226bb16a4e00479967ed6c2/b/1/b1cvexbydb-7290011521677_4.jpg",
+      "https://media.beautiful.in/media/catalog/product/cache/7c9a3bac3226bb16a4e00479967ed6c2/5/y/5ymub_5wzk-7290011521677_3.jpg",
+      "https://media.beautiful.in/media/catalog/product/cache/7c9a3bac3226bb16a4e00479967ed6c2/m/n/mnjpwy_nh-7290011521677_5.jpg",
+      "https://media.beautiful.in/media/catalog/product/cache/7c9a3bac3226bb16a4e00479967ed6c2/2/-/2-aczrs0rt-7290011521677_2.jpg"
+    ],
+    "description": "Achieve your dream hair with the Moroccanoil Treatment Light Hair Oil (100ml). This versatile hair oil works as a conditioning, styling, and finishing tool that helps repair strands damaged by heat styling or exposure to environmental factors.",
+    "keyIngredients": [
+      "Antioxidant Argan Oil",
+      "Linseed Extract",
+      "Hair Conditioning Botanicals"
+    ],
+    "howToUse": "Apply to clean towel-dried lengths and ends, leave to absorb or rinse after 5–7 minutes as directed.",
+    "variants": [
+      {
+        "label": "100 ml",
+        "price": 4105,
+        "mrp": 4320
+      }
+    ]
+  },
+  {
+    "id": "bf-2062",
+    "slug": "moroccanoil-color-continue-conditioner-250-ml",
+    "category": "hair",
+    "subCategory": "Shampoo & Bond Care",
+    "brand": "Moroccanoil",
+    "name": "Color Continue Conditioner (250 ml)",
+    "subtitle": "250 ml · Antioxidant Argan Oil",
+    "price": 2223,
+    "mrp": 2340,
+    "tag": "Weekly Deal",
+    "rating": 4.9,
+    "reviewCount": 173,
+    "inStock": true,
+    "visualForm": "shampoo",
+    "surfaceTone": "#F0FAFC",
+    "accentTone": "#00A9CE",
+    "imageUrl": "https://media.beautiful.in/media/catalog/product/cache/7c9a3bac3226bb16a4e00479967ed6c2/m/o/moroccanoil-color-acondicionador-250ml-7290016966954-beths-hair.jpg",
+    "galleryImages": [
+      "https://media.beautiful.in/media/catalog/product/cache/7c9a3bac3226bb16a4e00479967ed6c2/m/o/moroccanoil-color-acondicionador-250ml-7290016966954-beths-hair.jpg"
+    ],
+    "description": "Love your color? Keep it that way. Moroccanoil Color Continue Shampoo helps restore hair health, enabling it to better retain color. This replenishing conditioner contains COLORLINK technology, which continuously repairs hair with each and every use.",
+    "keyIngredients": [
+      "ArganID Technology",
+      "Antioxidant Argan Oil",
+      "Pomegranate Extract"
+    ],
+    "howToUse": "Work through wet hair and scalp, massage to activate rich lather, then rinse thoroughly with water.",
+    "variants": [
+      {
+        "label": "250 ml",
+        "price": 2223,
+        "mrp": 2340
+      }
+    ]
+  },
+  {
+    "id": "bf-2063",
+    "slug": "moroccanoil-repair-restorative-hair-mask-250-ml",
+    "category": "hair",
+    "subCategory": "Masks & Treatments",
+    "brand": "Moroccanoil",
+    "name": "Repair Restorative Hair Mask (250 ml)",
+    "subtitle": "250 ml · Antioxidant Argan Oil",
+    "price": 3895,
+    "mrp": 4320,
+    "tag": "Weekly Deal",
+    "rating": 4.7,
+    "reviewCount": 182,
+    "inStock": true,
+    "visualForm": "shampoo",
+    "surfaceTone": "#F0FAFC",
+    "accentTone": "#00A9CE",
+    "imageUrl": "https://media.beautiful.in/media/catalog/product/cache/7c9a3bac3226bb16a4e00479967ed6c2/7/2/7290011521141-1.jpg",
+    "galleryImages": [
+      "https://media.beautiful.in/media/catalog/product/cache/7c9a3bac3226bb16a4e00479967ed6c2/7/2/7290011521141-1.jpg",
+      "https://media.beautiful.in/media/catalog/product/cache/7c9a3bac3226bb16a4e00479967ed6c2/7/2/7290011521141-5.jpg",
+      "https://media.beautiful.in/media/catalog/product/cache/7c9a3bac3226bb16a4e00479967ed6c2/7/2/7290011521141-4.jpg",
+      "https://media.beautiful.in/media/catalog/product/cache/7c9a3bac3226bb16a4e00479967ed6c2/7/2/7290011521141-2.jpg",
+      "https://media.beautiful.in/media/catalog/product/cache/7c9a3bac3226bb16a4e00479967ed6c2/7/2/7290011521141-3.jpg"
+    ],
+    "description": "Restorative Hair Mask BRING DAMAGED HAIR BACK TO LIFE. Moroccanoil Restorative Hair Mask is a protein-enriched treatment that helps repair damage caused by chemical processing, heat styling and other everyday stressors. It contains argan oil and shea butter to condition each strand. Use: .",
+    "keyIngredients": [
+      "Antioxidant Argan Oil",
+      "Linseed Extract",
+      "Hair Conditioning Botanicals"
+    ],
+    "howToUse": "Apply to clean towel-dried lengths and ends, leave to absorb or rinse after 5–7 minutes as directed.",
+    "variants": [
+      {
+        "label": "250 ml",
+        "price": 3895,
+        "mrp": 4320
+      }
+    ]
+  },
+  {
+    "id": "bf-2064",
+    "slug": "moroccanoil-weightless-hydrating-hair-mask-250-ml",
+    "category": "hair",
+    "subCategory": "Masks & Treatments",
+    "brand": "Moroccanoil",
+    "name": "Weightless Hydrating Hair Mask (250 ml)",
+    "subtitle": "250 ml · Antioxidant Argan Oil",
+    "price": 3698,
+    "mrp": 3780,
+    "tag": "Weekly Deal",
+    "rating": 4.8,
+    "reviewCount": 191,
+    "inStock": true,
+    "visualForm": "shampoo",
+    "surfaceTone": "#F0FAFC",
+    "accentTone": "#00A9CE",
+    "imageUrl": "https://media.beautiful.in/media/catalog/product/cache/7c9a3bac3226bb16a4e00479967ed6c2/7/2/7290013627216-1.jpg",
+    "galleryImages": [
+      "https://media.beautiful.in/media/catalog/product/cache/7c9a3bac3226bb16a4e00479967ed6c2/7/2/7290013627216-1.jpg",
+      "https://media.beautiful.in/media/catalog/product/cache/7c9a3bac3226bb16a4e00479967ed6c2/7/2/7290013627216-5.avif",
+      "https://media.beautiful.in/media/catalog/product/cache/7c9a3bac3226bb16a4e00479967ed6c2/7/2/7290013627216-4.avif",
+      "https://media.beautiful.in/media/catalog/product/cache/7c9a3bac3226bb16a4e00479967ed6c2/7/2/7290013627216-3.jpg",
+      "https://media.beautiful.in/media/catalog/product/cache/7c9a3bac3226bb16a4e00479967ed6c2/7/2/7290013627216-2.jpg"
+    ],
+    "description": "Salon-grade Moroccanoil Weightless Hydrating Hair Mask (250 ml) infused with antioxidant-rich Moroccan argan oil to nourish, detangle, boost shine, and restore silky manageability.",
+    "keyIngredients": [
+      "Antioxidant Argan Oil",
+      "Linseed Extract",
+      "Hair Conditioning Botanicals"
+    ],
+    "howToUse": "Apply to clean towel-dried lengths and ends, leave to absorb or rinse after 5–7 minutes as directed.",
+    "variants": [
+      {
+        "label": "250 ml",
+        "price": 3698,
+        "mrp": 3780
+      }
+    ]
+  },
+  {
+    "id": "bf-2065",
+    "slug": "moroccanoil-volumising-mousse-250-ml",
+    "category": "hair",
+    "subCategory": "Styling",
+    "brand": "Moroccanoil",
+    "name": "Volumising Mousse (250 ml)",
+    "subtitle": "250 ml · Antioxidant Argan Oil",
+    "price": 2610,
+    "mrp": null,
+    "tag": "New",
+    "rating": 4.9,
+    "reviewCount": 60,
+    "inStock": true,
+    "visualForm": "shampoo",
+    "surfaceTone": "#F0FAFC",
+    "accentTone": "#00A9CE",
+    "imageUrl": "https://media.beautiful.in/media/catalog/product/cache/7c9a3bac3226bb16a4e00479967ed6c2/s/n/sn-xgmbe7b-7290014344174_1.jpg",
+    "galleryImages": [
+      "https://media.beautiful.in/media/catalog/product/cache/7c9a3bac3226bb16a4e00479967ed6c2/s/n/sn-xgmbe7b-7290014344174_1.jpg",
+      "https://media.beautiful.in/media/catalog/product/cache/7c9a3bac3226bb16a4e00479967ed6c2/4/d/4d9f6772-6ae1-4c37-937b-882124e2d6d01709124323535-moroccanoil-volume-root-boost-for-fine-to-medium-hair---250--4.jpg",
+      "https://media.beautiful.in/media/catalog/product/cache/7c9a3bac3226bb16a4e00479967ed6c2/0/6/069c880f-9bc1-4ff0-a184-c65bc33bed461709124323545-moroccanoil-volume-root-boost-for-fine-to-medium-hair---250--3.jpg",
+      "https://media.beautiful.in/media/catalog/product/cache/7c9a3bac3226bb16a4e00479967ed6c2/a/f/afcwh5va3i-7290014344174_2.jpg",
+      "https://media.beautiful.in/media/catalog/product/cache/7c9a3bac3226bb16a4e00479967ed6c2/n/o/nowkpk-yz-7290014344174_4.jpg"
+    ],
+    "description": "Keep your hair soft, volumized, and rep-ready with the Moroccanoil Volumizing Mousse (250ml)! It is a weightless styling volumizer that helps create volume and texture while adding shine to your hair.",
+    "keyIngredients": [
+      "Antioxidant Argan Oil",
+      "Linseed Extract",
+      "Hair Conditioning Botanicals"
+    ],
+    "howToUse": "Work through damp or dry hair from mid-lengths to ends and style as desired.",
+    "variants": [
+      {
+        "label": "250 ml",
+        "price": 2610,
+        "mrp": null
+      }
+    ]
+  },
+  {
+    "id": "bf-2066",
+    "slug": "moroccanoil-smoothing-shampoo-250-ml",
+    "category": "hair",
+    "subCategory": "Shampoo & Bond Care",
+    "brand": "Moroccanoil",
+    "name": "Smoothing Shampoo (250 ml)",
+    "subtitle": "250 ml · Antioxidant Argan Oil",
+    "price": 2110,
+    "mrp": 2340,
+    "tag": "Weekly Deal",
+    "rating": 4.7,
+    "reviewCount": 69,
+    "inStock": true,
+    "visualForm": "shampoo",
+    "surfaceTone": "#F0FAFC",
+    "accentTone": "#00A9CE",
+    "imageUrl": "https://media.beautiful.in/media/catalog/product/cache/7c9a3bac3226bb16a4e00479967ed6c2/_/m/_mymppyrq-7290014344921_1.jpg",
+    "galleryImages": [
+      "https://media.beautiful.in/media/catalog/product/cache/7c9a3bac3226bb16a4e00479967ed6c2/_/m/_mymppyrq-7290014344921_1.jpg",
+      "https://media.beautiful.in/media/catalog/product/cache/7c9a3bac3226bb16a4e00479967ed6c2/i/e/ieosw0qikq-7290014344921_3.jpg",
+      "https://media.beautiful.in/media/catalog/product/cache/7c9a3bac3226bb16a4e00479967ed6c2/k/5/k52vghncvs-7290014344921_2.jpg",
+      "https://media.beautiful.in/media/catalog/product/cache/7c9a3bac3226bb16a4e00479967ed6c2/k/f/kfw74bxsgx-7290014344921_4.jpg"
+    ],
+    "description": "A luxurious shampoo that instantly provides smoothness and manageability while gently cleansing and detangling. . What it does:. This lightweight shampoo is enriched with Amino Renew, which restores depleted amino acids to smooth and align hair's keratin structure. . What else you need to know:.",
+    "keyIngredients": [
+      "Antioxidant Argan Oil",
+      "Linseed Extract",
+      "Hair Conditioning Botanicals"
+    ],
+    "howToUse": "Work through wet hair and scalp, massage to activate rich lather, then rinse thoroughly with water.",
+    "variants": [
+      {
+        "label": "250 ml",
+        "price": 2110,
+        "mrp": 2340
+      }
+    ]
+  },
+  {
+    "id": "bf-2067",
+    "slug": "moroccanoil-smoothing-conditioner-250-ml",
+    "category": "hair",
+    "subCategory": "Shampoo & Bond Care",
+    "brand": "Moroccanoil",
+    "name": "Smoothing Conditioner (250 ml)",
+    "subtitle": "250 ml · Antioxidant Argan Oil",
+    "price": 2554,
+    "mrp": 2610,
+    "tag": "Weekly Deal",
+    "rating": 4.8,
+    "reviewCount": 78,
+    "inStock": true,
+    "visualForm": "shampoo",
+    "surfaceTone": "#F0FAFC",
+    "accentTone": "#00A9CE",
+    "imageUrl": "https://media.beautiful.in/media/catalog/product/cache/7c9a3bac3226bb16a4e00479967ed6c2/a/1/a1w9wacit_-1_product_7290014344945-moroccanoil-smoothing-conditioner-250ml_4ce42b679323ab73d96726bd5c5098fbf55885ce_1589871951.avif",
+    "galleryImages": [
+      "https://media.beautiful.in/media/catalog/product/cache/7c9a3bac3226bb16a4e00479967ed6c2/a/1/a1w9wacit_-1_product_7290014344945-moroccanoil-smoothing-conditioner-250ml_4ce42b679323ab73d96726bd5c5098fbf55885ce_1589871951.avif",
+      "https://media.beautiful.in/media/catalog/product/cache/7c9a3bac3226bb16a4e00479967ed6c2/l/k/lktun2u00w-2_product_7290014344945-moroccanoil-smoothing-conditioner-250ml_e472ea6581a9b21ad8cd11f60f8481a60bdc5b06_1637925586.jpg",
+      "https://media.beautiful.in/media/catalog/product/cache/7c9a3bac3226bb16a4e00479967ed6c2/6/p/6pn0uxiegj-3_product_7290014344945-moroccanoil-smoothing-conditioner-250ml_138d8bfccb5d99e86c3f3edca413a13def9ea98c_1637925618.jpg",
+      "https://media.beautiful.in/media/catalog/product/cache/7c9a3bac3226bb16a4e00479967ed6c2/f/u/fuq0ay_vfz-4_product_7290014344945-moroccanoil-smoothing-conditioner-250ml_9d43f65aaefc8cd21de7ac85ed000a7a2f72c178_1637925649.jpg"
+    ],
+    "description": "Salon-grade Moroccanoil Smoothing Conditioner (250 ml) infused with antioxidant-rich Moroccan argan oil to nourish, detangle, boost shine, and restore silky manageability.",
+    "keyIngredients": [
+      "Antioxidant Argan Oil",
+      "Linseed Extract",
+      "Hair Conditioning Botanicals"
+    ],
+    "howToUse": "Work through wet hair and scalp, massage to activate rich lather, then rinse thoroughly with water.",
+    "variants": [
+      {
+        "label": "250 ml",
+        "price": 2554,
+        "mrp": 2610
+      }
+    ]
+  },
+  {
+    "id": "bf-2068",
+    "slug": "moroccanoil-smoothing-hair-mask-250-ml",
+    "category": "hair",
+    "subCategory": "Masks & Treatments",
+    "brand": "Moroccanoil",
+    "name": "Smoothing Hair Mask (250 ml)",
+    "subtitle": "250 ml · Antioxidant Argan Oil",
+    "price": 3680,
+    "mrp": 3870,
+    "tag": "Weekly Deal",
+    "rating": 4.9,
+    "reviewCount": 87,
+    "inStock": true,
+    "visualForm": "shampoo",
+    "surfaceTone": "#F0FAFC",
+    "accentTone": "#00A9CE",
+    "imageUrl": "https://media.beautiful.in/media/catalog/product/cache/7c9a3bac3226bb16a4e00479967ed6c2/j/n/jnkgrea30n-2_product_7290014344969-moroccanoil-smoothing-mask-for-hair-250ml_fea4d9453bfc82f256d55d3d9856a6e0fc55bc80_1637925587.avif",
+    "galleryImages": [
+      "https://media.beautiful.in/media/catalog/product/cache/7c9a3bac3226bb16a4e00479967ed6c2/j/n/jnkgrea30n-2_product_7290014344969-moroccanoil-smoothing-mask-for-hair-250ml_fea4d9453bfc82f256d55d3d9856a6e0fc55bc80_1637925587.avif",
+      "https://media.beautiful.in/media/catalog/product/cache/7c9a3bac3226bb16a4e00479967ed6c2/x/w/xw41bwolsy-3_product_7290014344969-moroccanoil-smoothing-mask-for-hair-250ml_47d597de5a679579af8c05c74e68bd1b16f34bc0_1637925619.avif",
+      "https://media.beautiful.in/media/catalog/product/cache/7c9a3bac3226bb16a4e00479967ed6c2/p/b/pbxbd3t0br-1_product_7290014344969-moroccanoil-smoothing-mask-for-hair-250ml_36f59284eaff3f340f6fe5a71b1b437077f07ce6_1589871952.avif",
+      "https://media.beautiful.in/media/catalog/product/cache/7c9a3bac3226bb16a4e00479967ed6c2/5/k/5kkpqaljuh-2_product_7290014344969-moroccanoil-smoothing-mask-for-hair-250ml_fea4d9453bfc82f256d55d3d9856a6e0fc55bc80_1589871972.avif",
+      "https://media.beautiful.in/media/catalog/product/cache/7c9a3bac3226bb16a4e00479967ed6c2/2/2/221ws_s57j-4_product_7290014344969-moroccanoil-smoothing-mask-for-hair-250ml_2314093c617ce998ceff6c5b3967de4148c58b4f_1637925650.avif"
+    ],
+    "description": "Apply a generous amount of Moroccanoil Smoothing Mask 250 ml to towel-dried hair and comb through. Let hair mask absorb into the hair for 5–10 minutes. Rinse well. Use once a week or as needed. TIP: For deeper conditioning, mix in a few drops of Moroccanoil Treatment when using this hair mask.",
+    "keyIngredients": [
+      "Antioxidant Argan Oil",
+      "Linseed Extract",
+      "Hair Conditioning Botanicals"
+    ],
+    "howToUse": "Apply to clean towel-dried lengths and ends, leave to absorb or rinse after 5–7 minutes as directed.",
+    "variants": [
+      {
+        "label": "250 ml",
+        "price": 3680,
+        "mrp": 3870
+      }
+    ]
+  },
+  {
+    "id": "bf-2069",
+    "slug": "moroccanoil-curl-enhancing-shampoo-250-ml",
+    "category": "hair",
+    "subCategory": "Shampoo & Bond Care",
+    "brand": "Moroccanoil",
+    "name": "Curl Enhancing Shampoo (250 ml)",
+    "subtitle": "250 ml · Antioxidant Argan Oil",
+    "price": 2536,
+    "mrp": 2680,
+    "tag": "Weekly Deal",
+    "rating": 4.7,
+    "reviewCount": 96,
+    "inStock": true,
+    "visualForm": "shampoo",
+    "surfaceTone": "#F0FAFC",
+    "accentTone": "#00A9CE",
+    "imageUrl": "https://media.beautiful.in/media/catalog/product/cache/7c9a3bac3226bb16a4e00479967ed6c2/5/1/51zhafb7yql._sl1200_.jpg",
+    "galleryImages": [
+      "https://media.beautiful.in/media/catalog/product/cache/7c9a3bac3226bb16a4e00479967ed6c2/5/1/51zhafb7yql._sl1200_.jpg",
+      "https://media.beautiful.in/media/catalog/product/cache/7c9a3bac3226bb16a4e00479967ed6c2/4/1/41ifjukcy4l._sl1100_.jpg"
+    ],
+    "description": "Curl Enhancing Shampoo- GENTLE CLEANSING FOR SMOOTHER CURLS Get bouncy, shiny, frizz-free curls with Moroccanoil Curl Enhancing Shampoo. This gentle shampoo is enriched with a blend of vegetable protein and Abyssinian oils to strengthen and protect, as well as argan oil to boost elasticity and manageability.",
+    "keyIngredients": [
+      "Argan Oil",
+      "Hydrolyzed Vegetable Protein",
+      "Abyssinian Oil"
+    ],
+    "howToUse": "Work through wet hair and scalp, massage to activate rich lather, then rinse thoroughly with water.",
+    "variants": [
+      {
+        "label": "250 ml",
+        "price": 2536,
+        "mrp": 2680
+      }
+    ]
+  },
+  {
+    "id": "bf-2070",
+    "slug": "moroccanoil-curl-enhancing-conditioner-250-ml",
+    "category": "hair",
+    "subCategory": "Shampoo & Bond Care",
+    "brand": "Moroccanoil",
+    "name": "Curl Enhancing Conditioner (250 ml)",
+    "subtitle": "250 ml · Antioxidant Argan Oil",
+    "price": 2704,
+    "mrp": 2860,
+    "tag": "Weekly Deal",
+    "rating": 4.8,
+    "reviewCount": 105,
+    "inStock": true,
+    "visualForm": "shampoo",
+    "surfaceTone": "#F0FAFC",
+    "accentTone": "#00A9CE",
+    "imageUrl": "https://media.beautiful.in/media/catalog/product/cache/7c9a3bac3226bb16a4e00479967ed6c2/3/1/31_conditioner_curl-enhancing_250ml_v2.jpg",
+    "galleryImages": [
+      "https://media.beautiful.in/media/catalog/product/cache/7c9a3bac3226bb16a4e00479967ed6c2/3/1/31_conditioner_curl-enhancing_250ml_v2.jpg",
+      "https://media.beautiful.in/media/catalog/product/cache/7c9a3bac3226bb16a4e00479967ed6c2/c/u/curl_enhancing_conditioner_swatch.jpg"
+    ],
+    "description": "Salon-grade Moroccanoil Curl Enhancing Conditioner (250 ml) infused with antioxidant-rich Moroccan argan oil to nourish, detangle, boost shine, and restore silky manageability.",
+    "keyIngredients": [
+      "Argan Oil",
+      "Hydrolyzed Vegetable Protein",
+      "Abyssinian Oil"
+    ],
+    "howToUse": "Work through wet hair and scalp, massage to activate rich lather, then rinse thoroughly with water.",
+    "variants": [
+      {
+        "label": "250 ml",
+        "price": 2704,
+        "mrp": 2860
+      }
+    ]
+  },
+  {
+    "id": "bf-2071",
+    "slug": "moroccanoil-intense-curl-cream-300-ml",
+    "category": "hair",
+    "subCategory": "Styling",
+    "brand": "Moroccanoil",
+    "name": "Intense Curl Cream (300 ml)",
+    "subtitle": "300 ml · Antioxidant Argan Oil",
+    "price": 3175,
+    "mrp": 3340,
+    "tag": "Weekly Deal",
+    "rating": 4.9,
+    "reviewCount": 114,
+    "inStock": true,
+    "visualForm": "shampoo",
+    "surfaceTone": "#F0FAFC",
+    "accentTone": "#00A9CE",
+    "imageUrl": "https://media.beautiful.in/media/catalog/product/cache/7c9a3bac3226bb16a4e00479967ed6c2/9/y/9y-xcl59lb-7290011521042_1.jpg",
+    "galleryImages": [
+      "https://media.beautiful.in/media/catalog/product/cache/7c9a3bac3226bb16a4e00479967ed6c2/9/y/9y-xcl59lb-7290011521042_1.jpg",
+      "https://media.beautiful.in/media/catalog/product/cache/7c9a3bac3226bb16a4e00479967ed6c2/w/y/wylmbesqsi-7290011521042_2.jpg",
+      "https://media.beautiful.in/media/catalog/product/cache/7c9a3bac3226bb16a4e00479967ed6c2/a/2/a2ac6515-67c2-45bf-b7fe-028a86b631661709123543697-moroccanoil-intense-curl-hair-cream-to-deeply-nourish-hair---4.jpg",
+      "https://media.beautiful.in/media/catalog/product/cache/7c9a3bac3226bb16a4e00479967ed6c2/f/d/fd2a9a11-b168-407c-8fbd-51f2e49931a41709123543708-moroccanoil-intense-curl-hair-cream-to-deeply-nourish-hair---3.jpg",
+      "https://media.beautiful.in/media/catalog/product/cache/7c9a3bac3226bb16a4e00479967ed6c2/2/4/241514e8-8fa6-4b5c-b74b-403c70839b161709123543686-moroccanoil-intense-curl-hair-cream-to-deeply-nourish-hair---5.jpg"
+    ],
+    "description": "Transform dull hair into bouncy curls with the Moroccanoil Intense Curl Hair Cream (300ml). This nourishing curl cream keeps your locks looking refreshed and shiny. Also, this anti-frizz hair cream's argan oil and vitamin-rich will keep your hair hydrated and soft while fighting frizz.",
+    "keyIngredients": [
+      "Argan Oil",
+      "Hydrolyzed Vegetable Protein",
+      "Abyssinian Oil"
+    ],
+    "howToUse": "Work through damp or dry hair from mid-lengths to ends and style as desired.",
+    "variants": [
+      {
+        "label": "300 ml",
+        "price": 3175,
+        "mrp": 3340
+      }
+    ]
+  },
+  {
+    "id": "bf-2072",
+    "slug": "moroccanoil-curl-defining-cream-250-ml",
+    "category": "hair",
+    "subCategory": "Styling",
+    "brand": "Moroccanoil",
+    "name": "Curl Defining Cream (250 ml)",
+    "subtitle": "250 ml · Antioxidant Argan Oil",
+    "price": 3175,
+    "mrp": 3340,
+    "tag": "Weekly Deal",
+    "rating": 4.7,
+    "reviewCount": 123,
+    "inStock": true,
+    "visualForm": "shampoo",
+    "surfaceTone": "#F0FAFC",
+    "accentTone": "#00A9CE",
+    "imageUrl": "https://media.beautiful.in/media/catalog/product/cache/7c9a3bac3226bb16a4e00479967ed6c2/b/4/b4f33f3d-c295-43b9-94e6-9554bd858d3a1709123514055-moroccanoil-curl-defining-hair-cream-for-improve-curl-patter-2.jpg",
+    "galleryImages": [
+      "https://media.beautiful.in/media/catalog/product/cache/7c9a3bac3226bb16a4e00479967ed6c2/b/4/b4f33f3d-c295-43b9-94e6-9554bd858d3a1709123514055-moroccanoil-curl-defining-hair-cream-for-improve-curl-patter-2.jpg",
+      "https://media.beautiful.in/media/catalog/product/cache/7c9a3bac3226bb16a4e00479967ed6c2/8/7/87d8d3d8-4f6c-42e5-b5d0-534d6fad273d1709123513966-moroccanoil-curl-defining-hair-cream-for-improve-curl-patter-13.jpg",
+      "https://media.beautiful.in/media/catalog/product/cache/7c9a3bac3226bb16a4e00479967ed6c2/3/2/32554db3-bf37-45f7-80c8-f7d284798fac1709123513977-moroccanoil-curl-defining-hair-cream-for-improve-curl-patter-12.jpg",
+      "https://media.beautiful.in/media/catalog/product/cache/7c9a3bac3226bb16a4e00479967ed6c2/6/4/641c9469-3327-4de1-88e0-f9eb3cc180021709123513988-moroccanoil-curl-defining-hair-cream-for-improve-curl-patter-11.jpg",
+      "https://media.beautiful.in/media/catalog/product/cache/7c9a3bac3226bb16a4e00479967ed6c2/d/f/df300421-333a-47f6-8bcd-7ac98938fc951709123513999-moroccanoil-curl-defining-hair-cream-for-improve-curl-patter-7.jpg",
+      "https://media.beautiful.in/media/catalog/product/cache/7c9a3bac3226bb16a4e00479967ed6c2/3/3/33ecfe87-4c0c-4386-8484-cd3d326997f71709123514032-moroccanoil-curl-defining-hair-cream-for-improve-curl-patter-4.jpg"
+    ],
+    "description": "For curls that steal the show, choose the Moroccanoil Curl Defining Hair Cream (250ml). This moisturizing hair cream for curly hair is an anti-frizz hair cream that provides exceptional curl definition and frizz prevention while protecting the hair.",
+    "keyIngredients": [
+      "Argan Oil",
+      "Hydrolyzed Vegetable Protein",
+      "Abyssinian Oil"
+    ],
+    "howToUse": "Work through damp or dry hair from mid-lengths to ends and style as desired.",
+    "variants": [
+      {
+        "label": "250 ml",
+        "price": 3175,
+        "mrp": 3340
+      }
+    ]
+  },
+  {
+    "id": "bf-2073",
+    "slug": "moroccanoil-curl-control-mousse-150-ml",
+    "category": "hair",
+    "subCategory": "Styling",
+    "brand": "Moroccanoil",
+    "name": "Curl Control Mousse (150 ml)",
+    "subtitle": "150 ml · Antioxidant Argan Oil",
+    "price": 2336,
+    "mrp": 2340,
+    "tag": "Weekly Deal",
+    "rating": 4.8,
+    "reviewCount": 132,
+    "inStock": true,
+    "visualForm": "shampoo",
+    "surfaceTone": "#F0FAFC",
+    "accentTone": "#00A9CE",
+    "imageUrl": "https://media.beautiful.in/media/catalog/product/cache/7c9a3bac3226bb16a4e00479967ed6c2/d/a/daa6e09e-f50e-4a40-930b-ac74afff24a61709124470785-moroccanoil-curl-control-mousse-for-curly-hair-to-seal-in-mo-2.jpg",
+    "galleryImages": [
+      "https://media.beautiful.in/media/catalog/product/cache/7c9a3bac3226bb16a4e00479967ed6c2/d/a/daa6e09e-f50e-4a40-930b-ac74afff24a61709124470785-moroccanoil-curl-control-mousse-for-curly-hair-to-seal-in-mo-2.jpg",
+      "https://media.beautiful.in/media/catalog/product/cache/7c9a3bac3226bb16a4e00479967ed6c2/6/1/61plswoxh7l._sl1500_.jpg",
+      "https://media.beautiful.in/media/catalog/product/cache/7c9a3bac3226bb16a4e00479967ed6c2/e/d/edd23cbe-61d3-4788-92bf-530e5661950f1709124470775-moroccanoil-curl-control-mousse-for-curly-hair-to-seal-in-mo-3.jpg",
+      "https://media.beautiful.in/media/catalog/product/cache/7c9a3bac3226bb16a4e00479967ed6c2/4/9/4924cce8-c7cd-4ae3-9633-b32e07f97a591709124470765-moroccanoil-curl-control-mousse-for-curly-hair-to-seal-in-mo-4.jpg",
+      "https://media.beautiful.in/media/catalog/product/cache/7c9a3bac3226bb16a4e00479967ed6c2/5/5/55322611-e990-43ce-93f8-11b548673fe31709124470754-moroccanoil-curl-control-mousse-for-curly-hair-to-seal-in-mo-5.jpg",
+      "https://media.beautiful.in/media/catalog/product/cache/7c9a3bac3226bb16a4e00479967ed6c2/8/9/89e6916a-16ac-4465-b2ca-f0874f5800db1709124470744-moroccanoil-curl-control-mousse-for-curly-hair-to-seal-in-mo-6.jpg"
+    ],
+    "description": "Moroccanoil Curl Control Mousse tames curls without weighing them down or leaving a sticky a sticky residue. The argan oil-infused formula helps prevent frizz, seal in moisture and encourage shape and separation.",
+    "keyIngredients": [
+      "Argan Oil",
+      "Hydrolyzed Vegetable Protein",
+      "Abyssinian Oil"
+    ],
+    "howToUse": "Work through damp or dry hair from mid-lengths to ends and style as desired.",
+    "variants": [
+      {
+        "label": "150 ml",
+        "price": 2336,
+        "mrp": 2340
+      }
+    ]
+  },
+  {
+    "id": "bf-2074",
+    "slug": "moroccanoil-clarifying-shampoo-250-ml",
+    "category": "hair",
+    "subCategory": "Shampoo & Bond Care",
+    "brand": "Moroccanoil",
+    "name": "Clarifying Shampoo (250 ml)",
+    "subtitle": "250 ml · Antioxidant Argan Oil",
+    "price": 2604,
+    "mrp": 2610,
+    "tag": "Weekly Deal",
+    "rating": 4.9,
+    "reviewCount": 141,
+    "inStock": true,
+    "visualForm": "shampoo",
+    "surfaceTone": "#F0FAFC",
+    "accentTone": "#00A9CE",
+    "imageUrl": "https://media.beautiful.in/media/catalog/product/cache/7c9a3bac3226bb16a4e00479967ed6c2/5/1/51yt86iectl._sl1500_.jpg",
+    "galleryImages": [
+      "https://media.beautiful.in/media/catalog/product/cache/7c9a3bac3226bb16a4e00479967ed6c2/5/1/51yt86iectl._sl1500_.jpg",
+      "https://media.beautiful.in/media/catalog/product/cache/7c9a3bac3226bb16a4e00479967ed6c2/2/3/23_shampoo_clarifying_250ml_v2.jpg",
+      "https://media.beautiful.in/media/catalog/product/cache/7c9a3bac3226bb16a4e00479967ed6c2/c/l/clarifying_shampoo_swatch.jpg",
+      "https://media.beautiful.in/media/catalog/product/cache/7c9a3bac3226bb16a4e00479967ed6c2/d/2/d2885d-amazon_secondary_clarifying-shampoo_final.jpg"
+    ],
+    "description": "MOROCCANOIL CLARIFYING SHAMPOO Moroccanoil Clarifying Shampoo lifts away the everyday buildup that tends to leave hair lifeless, limp, and dull. The high-performance formula is color-safe, keratin-enriched, and infused with lavender, chamomile, and jojoba plant extracts.",
+    "keyIngredients": [
+      "Antioxidant Argan Oil",
+      "Linseed Extract",
+      "Hair Conditioning Botanicals"
+    ],
+    "howToUse": "Work through wet hair and scalp, massage to activate rich lather, then rinse thoroughly with water.",
+    "variants": [
+      {
+        "label": "250 ml",
+        "price": 2604,
+        "mrp": 2610
+      }
+    ]
+  }
+];
+
+export const CANTU_IMPORT_PRODUCTS: Product[] = [
+  {
+    "id": "bf-2075",
+    "slug": "cantu-shea-butter-moisturizing-curl-activator-cream-355-ml",
+    "category": "hair",
+    "subCategory": "Styling",
+    "brand": "Cantu",
+    "name": "Shea Butter Moisturizing Curl Activator Cream (355 ml)",
+    "subtitle": "355 ml · 100% Pure Shea Butter & Coconut Oil",
+    "price": 1194,
+    "mrp": null,
+    "tag": "New",
+    "rating": 4.6,
+    "reviewCount": 41,
+    "inStock": true,
+    "visualForm": "shampoo",
+    "surfaceTone": "#FFF5ED",
+    "accentTone": "#C2410C",
+    "imageUrl": "https://media.beautiful.in/media/catalog/product/cache/7c9a3bac3226bb16a4e00479967ed6c2/2/0/20240517-184344.jpg",
+    "galleryImages": [
+      "https://media.beautiful.in/media/catalog/product/cache/7c9a3bac3226bb16a4e00479967ed6c2/2/0/20240517-184344.jpg",
+      "https://media.beautiful.in/media/catalog/product/cache/7c9a3bac3226bb16a4e00479967ed6c2/2/0/20240517-184302.jpg",
+      "https://media.beautiful.in/media/catalog/product/cache/7c9a3bac3226bb16a4e00479967ed6c2/3/_/3_a1b83a58-ebbf-4e66-8f65-e17203b29b69.jpg"
+    ],
+    "description": "No Sulfates, Silicones, Parabens or Mineral Oil Activates Curls, Delivers Volume & Shine Reveals Frizz-Free, Bouncy Curls Smoothes and enhances natural curl pattern revealing frizz-free volume. Made with pure shea butter, Cantu restores your real, authentic beauty.",
+    "keyIngredients": [
+      "100% Pure Shea Butter",
+      "Coconut Oil",
+      "Honey & Botanical Oils"
+    ],
+    "howToUse": "Apply generously to damp sections and comb or scrunch through to define lasting frizz-free curls and hold.",
+    "variants": [
+      {
+        "label": "355 ml",
+        "price": 1194,
+        "mrp": null
+      }
+    ]
+  },
+  {
+    "id": "bf-2076",
+    "slug": "cantu-avocado-sulfate-free-avocado-oil-shea-butter-shampoo-400-ml",
+    "category": "hair",
+    "subCategory": "Shampoo & Bond Care",
+    "brand": "Cantu",
+    "name": "Avocado Sulfate Free Avocado Oil & Shea Butter Shampoo (400 ml)",
+    "subtitle": "400 ml · Pure Shea Butter & Avocado Oil",
+    "price": 918,
+    "mrp": null,
+    "tag": "New",
+    "rating": 4.7,
+    "reviewCount": 52,
+    "inStock": true,
+    "visualForm": "shampoo",
+    "surfaceTone": "#FFF5ED",
+    "accentTone": "#C2410C",
+    "imageUrl": "https://media.beautiful.in/media/catalog/product/cache/7c9a3bac3226bb16a4e00479967ed6c2/1/2/12590599-1345097068415075.webp",
+    "galleryImages": [
+      "https://media.beautiful.in/media/catalog/product/cache/7c9a3bac3226bb16a4e00479967ed6c2/1/2/12590599-1345097068415075.webp",
+      "https://media.beautiful.in/media/catalog/product/cache/7c9a3bac3226bb16a4e00479967ed6c2/7/1/71ur6gszlul._sl1500_2d02d538-a704-44a3-827f-295f9cff6aec.jpg",
+      "https://media.beautiful.in/media/catalog/product/cache/7c9a3bac3226bb16a4e00479967ed6c2/7/1/71agpi-p8ol._sl1500.jpg",
+      "https://media.beautiful.in/media/catalog/product/cache/7c9a3bac3226bb16a4e00479967ed6c2/7/1/71ybvba0lhl._sl1500_3422c71b-05ae-4bbc-b976-4cb8da6eb061.jpg",
+      "https://media.beautiful.in/media/catalog/product/cache/7c9a3bac3226bb16a4e00479967ed6c2/8/1/81imiqrtq0l._sl1500.jpg"
+    ],
+    "description": "Looking for a sulfate-free shampoo that leaves your hair moisturized and soft? Cantu’s Avocado Hydrating Shampoo uses a unique avocado oil formula to reduce breakage and minimize frizz.",
+    "keyIngredients": [
+      "Pure Shea Butter",
+      "Avocado Oil",
+      "Aloe Vera"
+    ],
+    "howToUse": "Wet hair thoroughly, massage from root to tip to lift buildup without stripping moisture, and rinse clean.",
+    "variants": [
+      {
+        "label": "400 ml",
+        "price": 918,
+        "mrp": null
+      }
+    ]
+  },
+  {
+    "id": "bf-2077",
+    "slug": "cantu-avocado-hydrating-repair-leave-in-340-g",
+    "category": "hair",
+    "subCategory": "Masks & Treatments",
+    "brand": "Cantu",
+    "name": "Avocado Hydrating Repair Leave In (340 g)",
+    "subtitle": "340 g · Pure Shea Butter & Avocado Oil",
+    "price": 1195,
+    "mrp": 1330,
+    "tag": "Weekly Deal",
+    "rating": 4.8,
+    "reviewCount": 63,
+    "inStock": true,
+    "visualForm": "shampoo",
+    "surfaceTone": "#FFF5ED",
+    "accentTone": "#C2410C",
+    "imageUrl": "https://media.beautiful.in/media/catalog/product/cache/7c9a3bac3226bb16a4e00479967ed6c2/6/1/61tjbnyz_-l._sl1000.jpg",
+    "galleryImages": [
+      "https://media.beautiful.in/media/catalog/product/cache/7c9a3bac3226bb16a4e00479967ed6c2/6/1/61tjbnyz_-l._sl1000.jpg",
+      "https://media.beautiful.in/media/catalog/product/cache/7c9a3bac3226bb16a4e00479967ed6c2/7/1/71gnzbi8uhl._ss1500.jpg",
+      "https://media.beautiful.in/media/catalog/product/cache/7c9a3bac3226bb16a4e00479967ed6c2/8/1/817513019890-1.jpg",
+      "https://media.beautiful.in/media/catalog/product/cache/7c9a3bac3226bb16a4e00479967ed6c2/8/1/817513019890-2.jpg",
+      "https://media.beautiful.in/media/catalog/product/cache/7c9a3bac3226bb16a4e00479967ed6c2/8/1/817513019890-6.jpg",
+      "https://media.beautiful.in/media/catalog/product/cache/7c9a3bac3226bb16a4e00479967ed6c2/8/1/817513019890-10.jpg",
+      "https://media.beautiful.in/media/catalog/product/cache/7c9a3bac3226bb16a4e00479967ed6c2/8/1/817513019890-4.jpg",
+      "https://media.beautiful.in/media/catalog/product/cache/7c9a3bac3226bb16a4e00479967ed6c2/8/1/817513019890-5.jpg"
+    ],
+    "description": "Repair damaged hair with Cantu’s Avocado Leave-In Conditioning Repair Cream! Crafted with our award-winning shea butter formula and infused with avocado oil, our newest repair cream penetrates deeply to prevent breakage, repair split ends, and increase your hair’s manageability.",
+    "keyIngredients": [
+      "Pure Shea Butter",
+      "Avocado Oil",
+      "Aloe Vera"
+    ],
+    "howToUse": "Smooth evenly through clean damp sections from root to tip, detangle gently, and style or rinse after 15 minutes.",
+    "variants": [
+      {
+        "label": "340 g",
+        "price": 1195,
+        "mrp": 1330
+      }
+    ]
+  },
+  {
+    "id": "bf-2078",
+    "slug": "cantu-moisture-retention-styling-gel-524-g",
+    "category": "hair",
+    "subCategory": "Styling",
+    "brand": "Cantu",
+    "name": "Moisture Retention Styling Gel (524 g)",
+    "subtitle": "524 g · 100% Pure Shea Butter & Coconut Oil",
+    "price": 820,
+    "mrp": 1200,
+    "tag": "Weekly Deal",
+    "rating": 4.9,
+    "reviewCount": 74,
+    "inStock": true,
+    "visualForm": "shampoo",
+    "surfaceTone": "#FFF5ED",
+    "accentTone": "#C2410C",
+    "imageUrl": "https://media.beautiful.in/media/catalog/product/cache/7c9a3bac3226bb16a4e00479967ed6c2/7/1/711_ruarsil._sl1500_.jpg",
+    "galleryImages": [
+      "https://media.beautiful.in/media/catalog/product/cache/7c9a3bac3226bb16a4e00479967ed6c2/7/1/711_ruarsil._sl1500_.jpg",
+      "https://media.beautiful.in/media/catalog/product/cache/7c9a3bac3226bb16a4e00479967ed6c2/8/1/81y0pjj-vtl._sl1500_.jpg",
+      "https://media.beautiful.in/media/catalog/product/cache/7c9a3bac3226bb16a4e00479967ed6c2/7/1/710taq5jvgl._sl1500_.jpg"
+    ],
+    "description": "Nourishing Cantu Moisture Retention Styling Gel (524 g) crafted with pure unrefined shea butter and conditioning botanical oils to hydrate, define, and soften natural curls, coils, and waves.",
+    "keyIngredients": [
+      "100% Pure Shea Butter",
+      "Coconut Oil",
+      "Honey & Botanical Oils"
+    ],
+    "howToUse": "Apply generously to damp sections and comb or scrunch through to define lasting frizz-free curls and hold.",
+    "variants": [
+      {
+        "label": "524 g",
+        "price": 820,
+        "mrp": 1200
+      }
+    ]
+  },
+  {
+    "id": "bf-2079",
+    "slug": "cantu-avocado-hydrating-styling-gel",
+    "category": "hair",
+    "subCategory": "Styling",
+    "brand": "Cantu",
+    "name": "Avocado Hydrating Styling Gel",
+    "subtitle": "524 g · Pure Shea Butter & Avocado Oil",
+    "price": 820,
+    "mrp": 1200,
+    "tag": "Weekly Deal",
+    "rating": 4.6,
+    "reviewCount": 85,
+    "inStock": true,
+    "visualForm": "shampoo",
+    "surfaceTone": "#FFF5ED",
+    "accentTone": "#C2410C",
+    "imageUrl": "https://media.beautiful.in/media/catalog/product/cache/7c9a3bac3226bb16a4e00479967ed6c2/5/1/51dvvdx2prl._sl1000_.jpg",
+    "galleryImages": [
+      "https://media.beautiful.in/media/catalog/product/cache/7c9a3bac3226bb16a4e00479967ed6c2/5/1/51dvvdx2prl._sl1000_.jpg",
+      "https://media.beautiful.in/media/catalog/product/cache/7c9a3bac3226bb16a4e00479967ed6c2/5/1/51cpee4btkl._sl1000_.jpg",
+      "https://media.beautiful.in/media/catalog/product/cache/7c9a3bac3226bb16a4e00479967ed6c2/5/1/51pllgrt6hl._sl1000_.jpg",
+      "https://media.beautiful.in/media/catalog/product/cache/7c9a3bac3226bb16a4e00479967ed6c2/8/1/81siz1laqal._sl1500_.jpg"
+    ],
+    "description": "Nourishing Cantu Avocado Hydrating Styling Gel crafted with pure unrefined shea butter and conditioning botanical oils to hydrate, define, and soften natural curls, coils, and waves.",
+    "keyIngredients": [
+      "Pure Shea Butter",
+      "Avocado Oil",
+      "Aloe Vera"
+    ],
+    "howToUse": "Apply generously to damp sections and comb or scrunch through to define lasting frizz-free curls and hold.",
+    "variants": [
+      {
+        "label": "524 g",
+        "price": 820,
+        "mrp": 1200
+      }
+    ]
+  },
+  {
+    "id": "bf-2080",
+    "slug": "cantu-shea-butter-sulfate-free-cleansing-cream-conditioner-400-ml",
+    "category": "hair",
+    "subCategory": "Shampoo & Bond Care",
+    "brand": "Cantu",
+    "name": "Shea Butter Sulfate-Free Cleansing Cream Conditioner (400 ml)",
+    "subtitle": "400 ml · 100% Pure Shea Butter & Coconut Oil",
+    "price": 970,
+    "mrp": 1080,
+    "tag": "Weekly Deal",
+    "rating": 4.7,
+    "reviewCount": 96,
+    "inStock": true,
+    "visualForm": "shampoo",
+    "surfaceTone": "#FFF5ED",
+    "accentTone": "#C2410C",
+    "imageUrl": "https://media.beautiful.in/media/catalog/product/cache/7c9a3bac3226bb16a4e00479967ed6c2/7/1/71rfnnb61fl._sl1500_.jpg",
+    "galleryImages": [
+      "https://media.beautiful.in/media/catalog/product/cache/7c9a3bac3226bb16a4e00479967ed6c2/7/1/71rfnnb61fl._sl1500_.jpg",
+      "https://media.beautiful.in/media/catalog/product/cache/7c9a3bac3226bb16a4e00479967ed6c2/7/1/71gsqgndbnl._sl1500_.jpg",
+      "https://media.beautiful.in/media/catalog/product/cache/7c9a3bac3226bb16a4e00479967ed6c2/8/1/81jxxe1f6ul._sl1500_.jpg",
+      "https://media.beautiful.in/media/catalog/product/cache/7c9a3bac3226bb16a4e00479967ed6c2/7/1/71ass3otzbl._sl1500_.jpg",
+      "https://media.beautiful.in/media/catalog/product/cache/7c9a3bac3226bb16a4e00479967ed6c2/8/1/8183iv03p1l._sl1500_.jpg",
+      "https://media.beautiful.in/media/catalog/product/cache/7c9a3bac3226bb16a4e00479967ed6c2/7/1/710vwu1qpal._sl1500_.jpg"
+    ],
+    "description": "GENTLE SAFE - No harsh chemicals—just pure, natural goodness. ETHICALLY MADE - Proudly cruelty-free, because beauty shouldn't hurt. NOURISHING POWER - Shea butter reduces breakage and enhances shine. REFRESH REVITALIZE - Wash away buildup for a clean scalp.",
+    "keyIngredients": [
+      "100% Pure Shea Butter",
+      "Coconut Oil",
+      "Honey & Botanical Oils"
+    ],
+    "howToUse": "Wet hair thoroughly, massage from root to tip to lift buildup without stripping moisture, and rinse clean.",
+    "variants": [
+      {
+        "label": "400 ml",
+        "price": 970,
+        "mrp": 1080
+      }
+    ]
+  },
+  {
+    "id": "bf-2081",
+    "slug": "cantu-shea-butter-sulfate-free-cleansing-cream-shampoo-400-ml",
+    "category": "hair",
+    "subCategory": "Shampoo & Bond Care",
+    "brand": "Cantu",
+    "name": "Shea Butter Sulfate-Free Cleansing Cream Shampoo (400 ml)",
+    "subtitle": "400 ml · 100% Pure Shea Butter & Coconut Oil",
+    "price": 1098,
+    "mrp": 1100,
+    "tag": "Weekly Deal",
+    "rating": 4.8,
+    "reviewCount": 107,
+    "inStock": true,
+    "visualForm": "shampoo",
+    "surfaceTone": "#FFF5ED",
+    "accentTone": "#C2410C",
+    "imageUrl": "https://media.beautiful.in/media/catalog/product/cache/7c9a3bac3226bb16a4e00479967ed6c2/7/1/713_uvh5tel._sl1500_.jpg",
+    "galleryImages": [
+      "https://media.beautiful.in/media/catalog/product/cache/7c9a3bac3226bb16a4e00479967ed6c2/7/1/713_uvh5tel._sl1500_.jpg",
+      "https://media.beautiful.in/media/catalog/product/cache/7c9a3bac3226bb16a4e00479967ed6c2/8/1/81k9rpgx2ml._sl1500_.jpg",
+      "https://media.beautiful.in/media/catalog/product/cache/7c9a3bac3226bb16a4e00479967ed6c2/8/1/81b8cbuvyzl._sl1500_.jpg",
+      "https://media.beautiful.in/media/catalog/product/cache/7c9a3bac3226bb16a4e00479967ed6c2/7/1/719hbuej-nl._sl1500_.jpg",
+      "https://media.beautiful.in/media/catalog/product/cache/7c9a3bac3226bb16a4e00479967ed6c2/8/1/81yfud-ylfl._sl1500_.jpg",
+      "https://media.beautiful.in/media/catalog/product/cache/7c9a3bac3226bb16a4e00479967ed6c2/8/1/81zktv2twdl._sl1500_.jpg"
+    ],
+    "description": "Cantu Shea Butter Cleansing Cream Shampoo: Deeply cleans hair and scalp allowing hair to grow while the unique sulfate-free formula helps reduce breakage. Made with pure shea butter and formulated without harsh , Cantu restores your real, authentic beauty. Embrace your curly, coily or wavy hair with Cantu. .",
+    "keyIngredients": [
+      "100% Pure Shea Butter",
+      "Coconut Oil",
+      "Honey & Botanical Oils"
+    ],
+    "howToUse": "Wet hair thoroughly, massage from root to tip to lift buildup without stripping moisture, and rinse clean.",
+    "variants": [
+      {
+        "label": "400 ml",
+        "price": 1098,
+        "mrp": 1100
+      }
+    ]
+  },
+  {
+    "id": "bf-2082",
+    "slug": "cantu-shea-butter-leave-in-conditioning-cream-340-g",
+    "category": "hair",
+    "subCategory": "Masks & Treatments",
+    "brand": "Cantu",
+    "name": "Shea Butter Leave-In Conditioning Cream (340 g)",
+    "subtitle": "340 g · 100% Pure Shea Butter & Coconut Oil",
+    "price": 1130,
+    "mrp": 1500,
+    "tag": "Weekly Deal",
+    "rating": 4.9,
+    "reviewCount": 118,
+    "inStock": true,
+    "visualForm": "shampoo",
+    "surfaceTone": "#FFF5ED",
+    "accentTone": "#C2410C",
+    "imageUrl": "https://media.beautiful.in/media/catalog/product/cache/7c9a3bac3226bb16a4e00479967ed6c2/8/1/817513010132-1.jpg",
+    "galleryImages": [
+      "https://media.beautiful.in/media/catalog/product/cache/7c9a3bac3226bb16a4e00479967ed6c2/8/1/817513010132-1.jpg",
+      "https://media.beautiful.in/media/catalog/product/cache/7c9a3bac3226bb16a4e00479967ed6c2/8/1/817513010132-4.jpg",
+      "https://media.beautiful.in/media/catalog/product/cache/7c9a3bac3226bb16a4e00479967ed6c2/8/1/817513010132-3.jpg",
+      "https://media.beautiful.in/media/catalog/product/cache/7c9a3bac3226bb16a4e00479967ed6c2/8/1/817513010132-2.jpg"
+    ],
+    "description": "Cantu Shea Butter Cream Conditioner delivers an added layer of moisture after shampooing. Formulated with an award-winning blend of pure shea butter and essential oils, this hydrating cream conditioner helps protect your curls against breakage and split ends, leaving your hair feeling stronger and healthier.",
+    "keyIngredients": [
+      "100% Pure Shea Butter",
+      "Coconut Oil",
+      "Honey & Botanical Oils"
+    ],
+    "howToUse": "Smooth evenly through clean damp sections from root to tip, detangle gently, and style or rinse after 15 minutes.",
+    "variants": [
+      {
+        "label": "340 g",
+        "price": 1130,
+        "mrp": 1500
+      }
+    ]
+  },
+  {
+    "id": "bf-2083",
+    "slug": "cantu-for-kids-styling-custard-holds-nourishes-curls-cream-227-g",
+    "category": "hair",
+    "subCategory": "Styling",
+    "brand": "Cantu",
+    "name": "For Kids Styling Custard Holds & Nourishes Curls Cream (227 g)",
+    "subtitle": "227 g · 100% Pure Shea Butter & Coconut Oil",
+    "price": 895,
+    "mrp": null,
+    "tag": "New",
+    "rating": 4.7,
+    "reviewCount": 140,
+    "inStock": true,
+    "visualForm": "shampoo",
+    "surfaceTone": "#FFF5ED",
+    "accentTone": "#C2410C",
+    "imageUrl": "https://media.beautiful.in/media/catalog/product/cache/7c9a3bac3226bb16a4e00479967ed6c2/2/8/28_1.avif",
+    "galleryImages": [
+      "https://media.beautiful.in/media/catalog/product/cache/7c9a3bac3226bb16a4e00479967ed6c2/2/8/28_1.avif",
+      "https://media.beautiful.in/media/catalog/product/cache/7c9a3bac3226bb16a4e00479967ed6c2/3/2/32_1.avif"
+    ],
+    "description": "Holds & Nourishes. Gentle Care. With Shea Butter, Coconut Oil & Honey. No Sulfates, Parabens, Silicones. Style. No Mineral Oil, Sulfates, Parabens, Silicones, Phthalates, or Paraffin. Cruelty Free. Holds perfect poofs & ponytails. Great for hold and styling curls that are soft to touch.",
+    "keyIngredients": [
+      "100% Pure Shea Butter",
+      "Coconut Oil",
+      "Honey & Botanical Oils"
+    ],
+    "howToUse": "Apply generously to damp sections and comb or scrunch through to define lasting frizz-free curls and hold.",
+    "variants": [
+      {
+        "label": "227 g",
+        "price": 895,
+        "mrp": null
+      }
+    ]
+  },
+  {
+    "id": "bf-2084",
+    "slug": "cantu-protective-styles-conditioning-detangler-hair-treatment-237-ml",
+    "category": "hair",
+    "subCategory": "Masks & Treatments",
+    "brand": "Cantu",
+    "name": "Protective Styles Conditioning Detangler Hair Treatment (237 ml)",
+    "subtitle": "237 ml · 100% Pure Shea Butter & Coconut Oil",
+    "price": 895,
+    "mrp": null,
+    "tag": "New",
+    "rating": 4.8,
+    "reviewCount": 151,
+    "inStock": true,
+    "visualForm": "shampoo",
+    "surfaceTone": "#FFF5ED",
+    "accentTone": "#C2410C",
+    "imageUrl": "https://media.beautiful.in/media/catalog/product/cache/7c9a3bac3226bb16a4e00479967ed6c2/c/a/cantuprotectiveconddetan1_1__1.jpg",
+    "galleryImages": [
+      "https://media.beautiful.in/media/catalog/product/cache/7c9a3bac3226bb16a4e00479967ed6c2/c/a/cantuprotectiveconddetan1_1__1.jpg"
+    ],
+    "description": "Make detangling easier when you use Cantu Protective Styles by Angela Conditioning Detangler with Marula Oil & Aloe Vera, the perfect formula for gently removing knots from your protective styles.",
+    "keyIngredients": [
+      "100% Pure Shea Butter",
+      "Coconut Oil",
+      "Honey & Botanical Oils"
+    ],
+    "howToUse": "Smooth evenly through clean damp sections from root to tip, detangle gently, and style or rinse after 15 minutes.",
+    "variants": [
+      {
+        "label": "237 ml",
+        "price": 895,
+        "mrp": null
+      }
+    ]
+  },
+  {
+    "id": "bf-2085",
+    "slug": "cantu-protective-styles-by-angela-braiding-twisting-gel-with-marula-oil-aloe-vera-227-g",
+    "category": "hair",
+    "subCategory": "Styling",
+    "brand": "Cantu",
+    "name": "Protective Styles by Angela Braiding & Twisting Gel with Marula Oil & Aloe Vera (227 g)",
+    "subtitle": "227 g · Marula Oil & Tea Tree Oil",
+    "price": 895,
+    "mrp": null,
+    "tag": "New",
+    "rating": 4.9,
+    "reviewCount": 162,
+    "inStock": true,
+    "visualForm": "shampoo",
+    "surfaceTone": "#FFF5ED",
+    "accentTone": "#C2410C",
+    "imageUrl": "https://media.beautiful.in/media/catalog/product/cache/7c9a3bac3226bb16a4e00479967ed6c2/7/1/71scgbqnwrl._sx679_.jpg",
+    "galleryImages": [
+      "https://media.beautiful.in/media/catalog/product/cache/7c9a3bac3226bb16a4e00479967ed6c2/7/1/71scgbqnwrl._sx679_.jpg",
+      "https://media.beautiful.in/media/catalog/product/cache/7c9a3bac3226bb16a4e00479967ed6c2/9/1/91zevh3-ijl._sx679_.jpg",
+      "https://media.beautiful.in/media/catalog/product/cache/7c9a3bac3226bb16a4e00479967ed6c2/7/1/71ldrjs56rl._sx679_.jpg",
+      "https://media.beautiful.in/media/catalog/product/cache/7c9a3bac3226bb16a4e00479967ed6c2/7/1/71wxls2iwhl._sx679_.jpg",
+      "https://media.beautiful.in/media/catalog/product/cache/7c9a3bac3226bb16a4e00479967ed6c2/8/1/81jmk0itzhl._sx679_.jpg"
+    ],
+    "description": "STAY FLAWLESS LONGER - Experience a firm hold that resists frizz and flyaways, so your look lasts. SLICK SECURE STYLES - Keep your braids, twists, and locs flawlessly in place all day. NUTRIENT PACKED FORMULA - Infused with marula oil and aloe vera for antioxidant-rich hair care.",
+    "keyIngredients": [
+      "Marula Oil",
+      "Tea Tree Oil",
+      "Aloe Vera & Shea Butter"
+    ],
+    "howToUse": "Apply generously to damp sections and comb or scrunch through to define lasting frizz-free curls and hold.",
+    "variants": [
+      {
+        "label": "227 g",
+        "price": 895,
+        "mrp": null
+      }
+    ]
+  },
+  {
+    "id": "bf-2086",
+    "slug": "cantu-protective-styles-set-refresh-foam-237-ml",
+    "category": "hair",
+    "subCategory": "Styling",
+    "brand": "Cantu",
+    "name": "Protective Styles Set & Refresh Foam (237 ml)",
+    "subtitle": "237 ml · 100% Pure Shea Butter & Coconut Oil",
+    "price": 900,
+    "mrp": null,
+    "tag": "New",
+    "rating": 4.6,
+    "reviewCount": 173,
+    "inStock": true,
+    "visualForm": "shampoo",
+    "surfaceTone": "#FFF5ED",
+    "accentTone": "#C2410C",
+    "imageUrl": "https://media.beautiful.in/media/catalog/product/cache/7c9a3bac3226bb16a4e00479967ed6c2/6/1/61rq1pzpyxl._sl1500_.jpg",
+    "galleryImages": [
+      "https://media.beautiful.in/media/catalog/product/cache/7c9a3bac3226bb16a4e00479967ed6c2/6/1/61rq1pzpyxl._sl1500_.jpg",
+      "https://media.beautiful.in/media/catalog/product/cache/7c9a3bac3226bb16a4e00479967ed6c2/7/1/71bkvfqinrl._sl1500_.jpg",
+      "https://media.beautiful.in/media/catalog/product/cache/7c9a3bac3226bb16a4e00479967ed6c2/8/1/818yv0l2uul._sl1500__2.jpg",
+      "https://media.beautiful.in/media/catalog/product/cache/7c9a3bac3226bb16a4e00479967ed6c2/7/1/71qhaymz3hl._sl1500_.jpg",
+      "https://media.beautiful.in/media/catalog/product/cache/7c9a3bac3226bb16a4e00479967ed6c2/8/1/81vcd_xvcil._sl1500_.jpg",
+      "https://media.beautiful.in/media/catalog/product/cache/7c9a3bac3226bb16a4e00479967ed6c2/7/1/71k7txuik5l._sl1500_.jpg"
+    ],
+    "description": "Love your locks. Caring for your locs is a breeze when you have the right routine and products on your side. The braiding and twisting gel is the perfect combination of moisture and hold for your protective style.",
+    "keyIngredients": [
+      "100% Pure Shea Butter",
+      "Coconut Oil",
+      "Honey & Botanical Oils"
+    ],
+    "howToUse": "Apply generously to damp sections and comb or scrunch through to define lasting frizz-free curls and hold.",
+    "variants": [
+      {
+        "label": "237 ml",
+        "price": 900,
+        "mrp": null
+      }
+    ]
+  },
+  {
+    "id": "bf-2087",
+    "slug": "cantu-protective-styles-hair-freshener-with-deodorizers-118-ml",
+    "category": "hair",
+    "subCategory": "Styling",
+    "brand": "Cantu",
+    "name": "Protective Styles Hair Freshener With Deodorizers (118 ml)",
+    "subtitle": "118 ml · 100% Pure Shea Butter & Coconut Oil",
+    "price": 955,
+    "mrp": null,
+    "tag": "New",
+    "rating": 4.7,
+    "reviewCount": 49,
+    "inStock": true,
+    "visualForm": "shampoo",
+    "surfaceTone": "#FFF5ED",
+    "accentTone": "#C2410C",
+    "imageUrl": "https://media.beautiful.in/media/catalog/product/cache/7c9a3bac3226bb16a4e00479967ed6c2/6/1/61ys_1-c7zl._sl1500_.jpg",
+    "galleryImages": [
+      "https://media.beautiful.in/media/catalog/product/cache/7c9a3bac3226bb16a4e00479967ed6c2/6/1/61ys_1-c7zl._sl1500_.jpg",
+      "https://media.beautiful.in/media/catalog/product/cache/7c9a3bac3226bb16a4e00479967ed6c2/8/1/818yv0l2uul._sl1500__1.jpg",
+      "https://media.beautiful.in/media/catalog/product/cache/7c9a3bac3226bb16a4e00479967ed6c2/7/1/71hxr5ff3gl._sl1500_.jpg",
+      "https://media.beautiful.in/media/catalog/product/cache/7c9a3bac3226bb16a4e00479967ed6c2/7/1/71kqczbiygl._sl1500_.jpg",
+      "https://media.beautiful.in/media/catalog/product/cache/7c9a3bac3226bb16a4e00479967ed6c2/8/1/81pdvfvaltl._sl1500_.jpg",
+      "https://media.beautiful.in/media/catalog/product/cache/7c9a3bac3226bb16a4e00479967ed6c2/7/1/71xiyyti-7l._sl1500_.jpg"
+    ],
+    "description": "Love your locks. Caring for your locs is a breeze when you have the right routine and products on your side. The braiding and twisting gel is the perfect combination of moisture and hold for your protective style.",
+    "keyIngredients": [
+      "100% Pure Shea Butter",
+      "Coconut Oil",
+      "Honey & Botanical Oils"
+    ],
+    "howToUse": "Apply generously to damp sections and comb or scrunch through to define lasting frizz-free curls and hold.",
+    "variants": [
+      {
+        "label": "118 ml",
+        "price": 955,
+        "mrp": null
+      }
+    ]
+  },
+  {
+    "id": "bf-2088",
+    "slug": "cantu-protective-styles-daily-oil-drops-with-tea-tree-oil-hair-oil-59-ml",
+    "category": "hair",
+    "subCategory": "Masks & Treatments",
+    "brand": "Cantu",
+    "name": "Protective Styles Daily Oil Drops With Tea Tree Oil Hair Oil (59 ml)",
+    "subtitle": "59 ml · Marula Oil & Tea Tree Oil",
+    "price": 865,
+    "mrp": null,
+    "tag": "New",
+    "rating": 4.8,
+    "reviewCount": 60,
+    "inStock": true,
+    "visualForm": "shampoo",
+    "surfaceTone": "#FFF5ED",
+    "accentTone": "#C2410C",
+    "imageUrl": "https://media.beautiful.in/media/catalog/product/cache/7c9a3bac3226bb16a4e00479967ed6c2/7/1/713w6tnlqhl._sl1500_.jpg",
+    "galleryImages": [
+      "https://media.beautiful.in/media/catalog/product/cache/7c9a3bac3226bb16a4e00479967ed6c2/7/1/713w6tnlqhl._sl1500_.jpg",
+      "https://media.beautiful.in/media/catalog/product/cache/7c9a3bac3226bb16a4e00479967ed6c2/8/1/818yv0l2uul._sl1500_.jpg",
+      "https://media.beautiful.in/media/catalog/product/cache/7c9a3bac3226bb16a4e00479967ed6c2/7/1/71v1llzzzul._sl1500_.jpg",
+      "https://media.beautiful.in/media/catalog/product/cache/7c9a3bac3226bb16a4e00479967ed6c2/8/1/81qx3kyseal._sl1500_.jpg",
+      "https://media.beautiful.in/media/catalog/product/cache/7c9a3bac3226bb16a4e00479967ed6c2/8/1/81osdlspwvl._sl1500_.jpg",
+      "https://media.beautiful.in/media/catalog/product/cache/7c9a3bac3226bb16a4e00479967ed6c2/7/1/71wq5vay1cl._sl1500_.jpg"
+    ],
+    "description": "Love your locks. Caring for your locs is a breeze when you have the right routine and products on your side. The braiding and twisting gel is the perfect combination of moisture and hold for your protective style.",
+    "keyIngredients": [
+      "Marula Oil",
+      "Tea Tree Oil",
+      "Aloe Vera & Shea Butter"
+    ],
+    "howToUse": "Smooth evenly through clean damp sections from root to tip, detangle gently, and style or rinse after 15 minutes.",
+    "variants": [
+      {
+        "label": "59 ml",
+        "price": 865,
+        "mrp": null
+      }
+    ]
+  },
+  {
+    "id": "bf-2089",
+    "slug": "cantu-shea-butter-coconut-curling-cream-340-g",
+    "category": "hair",
+    "subCategory": "Styling",
+    "brand": "Cantu",
+    "name": "Shea Butter Coconut Curling Cream (340 g)",
+    "subtitle": "340 g · 100% Pure Shea Butter & Coconut Oil",
+    "price": 1395,
+    "mrp": 1500,
+    "tag": "Weekly Deal",
+    "rating": 4.9,
+    "reviewCount": 71,
+    "inStock": true,
+    "visualForm": "shampoo",
+    "surfaceTone": "#FFF5ED",
+    "accentTone": "#C2410C",
+    "imageUrl": "https://media.beautiful.in/media/catalog/product/cache/7c9a3bac3226bb16a4e00479967ed6c2/i/m/images_1_18810465-5c94-4237-b567-cfa753ec41e3.jpg",
+    "galleryImages": [
+      "https://media.beautiful.in/media/catalog/product/cache/7c9a3bac3226bb16a4e00479967ed6c2/i/m/images_1_18810465-5c94-4237-b567-cfa753ec41e3.jpg",
+      "https://media.beautiful.in/media/catalog/product/cache/7c9a3bac3226bb16a4e00479967ed6c2/i/m/images_1_3c3e50f7-ad81-481b-8f7f-0d738e7ce594.jpg"
+    ],
+    "description": "No Sulfates, Silicones, Parabens or Phthalates Defines Curls Without Weighing Down Hair Moisturizes & Strengthens Strands Reduces Frizz Suggested use Smooth onto damp hair, section by section, beginning at the root and work towards ends. Do not rinse. Can be used on dry hair to re-moisturize curls.",
+    "keyIngredients": [
+      "100% Pure Shea Butter",
+      "Coconut Oil",
+      "Honey & Botanical Oils"
+    ],
+    "howToUse": "Apply generously to damp sections and comb or scrunch through to define lasting frizz-free curls and hold.",
+    "variants": [
+      {
+        "label": "340 g",
+        "price": 1395,
+        "mrp": 1500
+      }
+    ]
+  },
+  {
+    "id": "bf-2090",
+    "slug": "cantu-avocado-hydrating-curl-activator-355-ml",
+    "category": "hair",
+    "subCategory": "Styling",
+    "brand": "Cantu",
+    "name": "Avocado Hydrating Curl Activator (355 ml)",
+    "subtitle": "355 ml · Pure Shea Butter & Avocado Oil",
+    "price": 1155,
+    "mrp": 1285,
+    "tag": "Weekly Deal",
+    "rating": 4.6,
+    "reviewCount": 82,
+    "inStock": true,
+    "visualForm": "shampoo",
+    "surfaceTone": "#FFF5ED",
+    "accentTone": "#C2410C",
+    "imageUrl": "https://media.beautiful.in/media/catalog/product/cache/7c9a3bac3226bb16a4e00479967ed6c2/5/1/514pyyoizdl._ss879.jpg",
+    "galleryImages": [
+      "https://media.beautiful.in/media/catalog/product/cache/7c9a3bac3226bb16a4e00479967ed6c2/5/1/514pyyoizdl._ss879.jpg",
+      "https://media.beautiful.in/media/catalog/product/cache/7c9a3bac3226bb16a4e00479967ed6c2/7/1/71scxe_rrql._ss879.jpg"
+    ],
+    "description": "Made with pure shea butter, avocado oil, aloe, mango seed butter, and olive oil, your curls will enjoy ultimate hydration and increased definition. The Cantu Avocado Curl Activator Cream smooths and enhances your natural curl pattern to produce that frizz-free volume you crave.",
+    "keyIngredients": [
+      "Pure Shea Butter",
+      "Avocado Oil",
+      "Aloe Vera"
+    ],
+    "howToUse": "Apply generously to damp sections and comb or scrunch through to define lasting frizz-free curls and hold.",
+    "variants": [
+      {
+        "label": "355 ml",
+        "price": 1155,
+        "mrp": 1285
+      }
+    ]
+  },
+  {
+    "id": "bf-2091",
+    "slug": "cantu-avocado-silicone-free-avocado-oil-shea-butter-conditioner-400-ml",
+    "category": "hair",
+    "subCategory": "Shampoo & Bond Care",
+    "brand": "Cantu",
+    "name": "Avocado Silicone Free Avocado Oil & Shea Butter Conditioner (400 ml)",
+    "subtitle": "400 ml · Pure Shea Butter & Avocado Oil",
+    "price": 1007,
+    "mrp": 1259,
+    "tag": "Weekly Deal",
+    "rating": 4.7,
+    "reviewCount": 93,
+    "inStock": true,
+    "visualForm": "shampoo",
+    "surfaceTone": "#FFF5ED",
+    "accentTone": "#C2410C",
+    "imageUrl": "https://media.beautiful.in/media/catalog/product/cache/7c9a3bac3226bb16a4e00479967ed6c2/3/2/32_1_1.avif",
+    "galleryImages": [
+      "https://media.beautiful.in/media/catalog/product/cache/7c9a3bac3226bb16a4e00479967ed6c2/3/2/32_1_1.avif",
+      "https://media.beautiful.in/media/catalog/product/cache/7c9a3bac3226bb16a4e00479967ed6c2/7/1/71ur6gszlul._sl1500.jpg",
+      "https://media.beautiful.in/media/catalog/product/cache/7c9a3bac3226bb16a4e00479967ed6c2/7/1/71ozmuvl0xl._sl1500.jpg",
+      "https://media.beautiful.in/media/catalog/product/cache/7c9a3bac3226bb16a4e00479967ed6c2/7/1/71ybvba0lhl._sl1500.jpg",
+      "https://media.beautiful.in/media/catalog/product/cache/7c9a3bac3226bb16a4e00479967ed6c2/3/6/36.avif"
+    ],
+    "description": "Cantu’s Avocado Hydrating Conditioner provides all the nourishment and moisture your curls need. Made with our classic, award-winning shea butter formula plus avocado oil and vitamin E, our new remix to the Hydrating Conditioner you know and love hydrates your hair to bring out the best in your curls.",
+    "keyIngredients": [
+      "Pure Shea Butter",
+      "Avocado Oil",
+      "Aloe Vera"
+    ],
+    "howToUse": "Wet hair thoroughly, massage from root to tip to lift buildup without stripping moisture, and rinse clean.",
+    "variants": [
+      {
+        "label": "400 ml",
+        "price": 1007,
+        "mrp": 1259
+      }
+    ]
+  },
+  {
+    "id": "bf-2092",
+    "slug": "cantu-natural-hair-wave-whip-curling-mousse-248-ml",
+    "category": "hair",
+    "subCategory": "Styling",
+    "brand": "Cantu",
+    "name": "Natural Hair Wave Whip Curling Mousse (248 ml)",
+    "subtitle": "248 ml · 100% Pure Shea Butter & Coconut Oil",
+    "price": 1438,
+    "mrp": null,
+    "tag": "New",
+    "rating": 4.8,
+    "reviewCount": 104,
+    "inStock": true,
+    "visualForm": "shampoo",
+    "surfaceTone": "#FFF5ED",
+    "accentTone": "#C2410C",
+    "imageUrl": "https://media.beautiful.in/media/catalog/product/cache/7c9a3bac3226bb16a4e00479967ed6c2/g/t/gt-2022-12-26t150506.060.png",
+    "galleryImages": [
+      "https://media.beautiful.in/media/catalog/product/cache/7c9a3bac3226bb16a4e00479967ed6c2/g/t/gt-2022-12-26t150506.060.png",
+      "https://media.beautiful.in/media/catalog/product/cache/7c9a3bac3226bb16a4e00479967ed6c2/g/t/gt-2022-12-26t150527.389.png"
+    ],
+    "description": "Nourishing Cantu Natural Hair Wave Whip Curling Mousse (248 ml) crafted with pure unrefined shea butter and conditioning botanical oils to hydrate, define, and soften natural curls, coils, and waves.",
+    "keyIngredients": [
+      "100% Pure Shea Butter",
+      "Coconut Oil",
+      "Honey & Botanical Oils"
+    ],
+    "howToUse": "Apply generously to damp sections and comb or scrunch through to define lasting frizz-free curls and hold.",
+    "variants": [
+      {
+        "label": "248 ml",
+        "price": 1438,
+        "mrp": null
+      }
+    ]
+  },
+  {
+    "id": "bf-2093",
+    "slug": "cantu-shea-butter-moisturizing-twist-loc-curl-gel-369-g",
+    "category": "hair",
+    "subCategory": "Styling",
+    "brand": "Cantu",
+    "name": "Shea Butter Moisturizing Twist Loc & Curl Gel (369 g)",
+    "subtitle": "369 g · 100% Pure Shea Butter & Coconut Oil",
+    "price": 955,
+    "mrp": null,
+    "tag": "New",
+    "rating": 4.9,
+    "reviewCount": 115,
+    "inStock": true,
+    "visualForm": "shampoo",
+    "surfaceTone": "#FFF5ED",
+    "accentTone": "#C2410C",
+    "imageUrl": "https://media.beautiful.in/media/catalog/product/cache/7c9a3bac3226bb16a4e00479967ed6c2/c/a/cantu-shea-butter-moisturizing-twist-loc-curl-gel-369g.jpg",
+    "galleryImages": [
+      "https://media.beautiful.in/media/catalog/product/cache/7c9a3bac3226bb16a4e00479967ed6c2/c/a/cantu-shea-butter-moisturizing-twist-loc-curl-gel-369g.jpg"
+    ],
+    "description": "Cantu Shea Butter Moisturizing Twist, Loc & Curl Gel 369g is designed to enhance your natural beauty while providing essential moisture and manageability for your hair. This product is perfect for curly, coily, and wavy hair types, helping you embrace your unique texture. Key include:.",
+    "keyIngredients": [
+      "100% Pure Shea Butter",
+      "Coconut Oil",
+      "Honey & Botanical Oils"
+    ],
+    "howToUse": "Apply generously to damp sections and comb or scrunch through to define lasting frizz-free curls and hold.",
+    "variants": [
+      {
+        "label": "369 g",
+        "price": 955,
+        "mrp": null
+      }
+    ]
+  },
+  {
+    "id": "bf-2094",
+    "slug": "cantu-shea-butter-moisturizing-cream-shampoo-400-ml",
+    "category": "hair",
+    "subCategory": "Shampoo & Bond Care",
+    "brand": "Cantu",
+    "name": "Shea Butter Moisturizing Cream Shampoo (400 ml)",
+    "subtitle": "400 ml · 100% Pure Shea Butter & Coconut Oil",
+    "price": 788,
+    "mrp": null,
+    "tag": "New",
+    "rating": 4.6,
+    "reviewCount": 126,
+    "inStock": true,
+    "visualForm": "shampoo",
+    "surfaceTone": "#FFF5ED",
+    "accentTone": "#C2410C",
+    "imageUrl": "https://media.beautiful.in/media/catalog/product/cache/7c9a3bac3226bb16a4e00479967ed6c2/7/1/71frm_9kgll._sl1500.jpg",
+    "galleryImages": [
+      "https://media.beautiful.in/media/catalog/product/cache/7c9a3bac3226bb16a4e00479967ed6c2/7/1/71frm_9kgll._sl1500.jpg",
+      "https://media.beautiful.in/media/catalog/product/cache/7c9a3bac3226bb16a4e00479967ed6c2/7/1/71xpuvpiixl._sl1500.jpg",
+      "https://media.beautiful.in/media/catalog/product/cache/7c9a3bac3226bb16a4e00479967ed6c2/7/1/71v0pktzgil._sl1500.jpg"
+    ],
+    "description": "Moisturizing Cream Shampoo Cleanses product buildup and moisturizes dry, brittle hair for noticeably softer hair. Gentle enough to use every wash. Made with pure shea butter to replace vital moisture revealing stronger, healthier hair with a natural shine.",
+    "keyIngredients": [
+      "100% Pure Shea Butter",
+      "Coconut Oil",
+      "Honey & Botanical Oils"
+    ],
+    "howToUse": "Wet hair thoroughly, massage from root to tip to lift buildup without stripping moisture, and rinse clean.",
+    "variants": [
+      {
+        "label": "400 ml",
+        "price": 788,
+        "mrp": null
+      }
+    ]
+  },
+  {
+    "id": "bf-2095",
+    "slug": "cantu-strengthening-styling-gel-524-g",
+    "category": "hair",
+    "subCategory": "Styling",
+    "brand": "Cantu",
+    "name": "Strengthening Styling Gel (524 g)",
+    "subtitle": "524 g · 100% Pure Shea Butter & Coconut Oil",
+    "price": 820,
+    "mrp": 1200,
+    "tag": "Weekly Deal",
+    "rating": 4.7,
+    "reviewCount": 137,
+    "inStock": true,
+    "visualForm": "shampoo",
+    "surfaceTone": "#FFF5ED",
+    "accentTone": "#C2410C",
+    "imageUrl": "https://media.beautiful.in/media/catalog/product/cache/7c9a3bac3226bb16a4e00479967ed6c2/8/1/810mgaaamml._sl1500_.jpg",
+    "galleryImages": [
+      "https://media.beautiful.in/media/catalog/product/cache/7c9a3bac3226bb16a4e00479967ed6c2/8/1/810mgaaamml._sl1500_.jpg",
+      "https://media.beautiful.in/media/catalog/product/cache/7c9a3bac3226bb16a4e00479967ed6c2/8/1/81zthckawsl._sl1500_.jpg",
+      "https://media.beautiful.in/media/catalog/product/cache/7c9a3bac3226bb16a4e00479967ed6c2/8/1/81neh2dfuvl._sl1500_.jpg"
+    ],
+    "description": "Nourishing Cantu Strengthening Styling Gel (524 g) crafted with pure unrefined shea butter and conditioning botanical oils to hydrate, define, and soften natural curls, coils, and waves.",
+    "keyIngredients": [
+      "100% Pure Shea Butter",
+      "Coconut Oil",
+      "Honey & Botanical Oils"
+    ],
+    "howToUse": "Apply generously to damp sections and comb or scrunch through to define lasting frizz-free curls and hold.",
+    "variants": [
+      {
+        "label": "524 g",
+        "price": 820,
+        "mrp": 1200
+      }
+    ]
+  },
+  {
+    "id": "bf-2096",
+    "slug": "cantu-anti-shedding-styling-gel-524-g",
+    "category": "hair",
+    "subCategory": "Styling",
+    "brand": "Cantu",
+    "name": "Anti-Shedding Styling Gel (524 g)",
+    "subtitle": "524 g · 100% Pure Shea Butter & Coconut Oil",
+    "price": 820,
+    "mrp": 1200,
+    "tag": "Weekly Deal",
+    "rating": 4.8,
+    "reviewCount": 148,
+    "inStock": true,
+    "visualForm": "shampoo",
+    "surfaceTone": "#FFF5ED",
+    "accentTone": "#C2410C",
+    "imageUrl": "https://media.beautiful.in/media/catalog/product/cache/7c9a3bac3226bb16a4e00479967ed6c2/e/z/ezgif.com-gif-maker_1__1_1.jpg",
+    "galleryImages": [
+      "https://media.beautiful.in/media/catalog/product/cache/7c9a3bac3226bb16a4e00479967ed6c2/e/z/ezgif.com-gif-maker_1__1_1.jpg"
+    ],
+    "description": "Nourishing Cantu Anti-Shedding Styling Gel (524 g) crafted with pure unrefined shea butter and conditioning botanical oils to hydrate, define, and soften natural curls, coils, and waves.",
+    "keyIngredients": [
+      "100% Pure Shea Butter",
+      "Coconut Oil",
+      "Honey & Botanical Oils"
+    ],
+    "howToUse": "Apply generously to damp sections and comb or scrunch through to define lasting frizz-free curls and hold.",
+    "variants": [
+      {
+        "label": "524 g",
+        "price": 820,
+        "mrp": 1200
+      }
+    ]
+  },
+  {
+    "id": "bf-2097",
+    "slug": "cantu-deep-treatment-masque-340-g",
+    "category": "hair",
+    "subCategory": "Masks & Treatments",
+    "brand": "Cantu",
+    "name": "Deep Treatment Masque (340 g)",
+    "subtitle": "340 g · 100% Pure Shea Butter & Coconut Oil",
+    "price": 1195,
+    "mrp": 1330,
+    "tag": "Weekly Deal",
+    "rating": 4.9,
+    "reviewCount": 159,
+    "inStock": true,
+    "visualForm": "shampoo",
+    "surfaceTone": "#FFF5ED",
+    "accentTone": "#C2410C",
+    "imageUrl": "https://media.beautiful.in/media/catalog/product/cache/7c9a3bac3226bb16a4e00479967ed6c2/7/1/71ksmv1d1bl._sl1500_.jpg",
+    "galleryImages": [
+      "https://media.beautiful.in/media/catalog/product/cache/7c9a3bac3226bb16a4e00479967ed6c2/7/1/71ksmv1d1bl._sl1500_.jpg"
+    ],
+    "description": "Nourishing Cantu Deep Treatment Masque (340 g) crafted with pure unrefined shea butter and conditioning botanical oils to hydrate, define, and soften natural curls, coils, and waves.",
+    "keyIngredients": [
+      "100% Pure Shea Butter",
+      "Coconut Oil",
+      "Honey & Botanical Oils"
+    ],
+    "howToUse": "Smooth evenly through clean damp sections from root to tip, detangle gently, and style or rinse after 15 minutes.",
+    "variants": [
+      {
+        "label": "340 g",
+        "price": 1195,
+        "mrp": 1330
+      }
+    ]
+  },
+  {
+    "id": "bf-2098",
+    "slug": "cantu-shea-butter-argan-oil-leave-in-conditioning-repair-cream-453-g",
+    "category": "hair",
+    "subCategory": "Masks & Treatments",
+    "brand": "Cantu",
+    "name": "Shea Butter Argan Oil Leave-In-Conditioning Repair Cream (453 g)",
+    "subtitle": "453 g · 100% Pure Shea Butter & Coconut Oil",
+    "price": 800,
+    "mrp": null,
+    "tag": "New",
+    "rating": 4.6,
+    "reviewCount": 170,
+    "inStock": true,
+    "visualForm": "shampoo",
+    "surfaceTone": "#FFF5ED",
+    "accentTone": "#C2410C",
+    "imageUrl": "https://media.beautiful.in/media/catalog/product/cache/7c9a3bac3226bb16a4e00479967ed6c2/7/1/71xzu62_yql._sl1500_.jpg",
+    "galleryImages": [
+      "https://media.beautiful.in/media/catalog/product/cache/7c9a3bac3226bb16a4e00479967ed6c2/7/1/71xzu62_yql._sl1500_.jpg",
+      "https://media.beautiful.in/media/catalog/product/cache/7c9a3bac3226bb16a4e00479967ed6c2/8/1/815bcrml5wl._sl1500_.jpg",
+      "https://media.beautiful.in/media/catalog/product/cache/7c9a3bac3226bb16a4e00479967ed6c2/8/1/81ulylj-krl._sl1500_.jpg",
+      "https://media.beautiful.in/media/catalog/product/cache/7c9a3bac3226bb16a4e00479967ed6c2/8/1/81i0goe1srl._sl1500_.jpg",
+      "https://media.beautiful.in/media/catalog/product/cache/7c9a3bac3226bb16a4e00479967ed6c2/7/1/71digluehrl._sl1500_.jpg",
+      "https://media.beautiful.in/media/catalog/product/cache/7c9a3bac3226bb16a4e00479967ed6c2/8/1/81h3dcf9_sl._sl1500_.jpg"
+    ],
+    "description": "NO NASTIES - Formulated without drying alcohols or silicones for guilt-free beauty. ECO CONSCIOUS CHOICE - Feel good about your hair care with our cruelty-free promise. STRENGTHEN PROTECT - Enhance elasticity and shield your hair from damage.",
+    "keyIngredients": [
+      "100% Pure Shea Butter",
+      "Coconut Oil",
+      "Honey & Botanical Oils"
+    ],
+    "howToUse": "Smooth evenly through clean damp sections from root to tip, detangle gently, and style or rinse after 15 minutes.",
+    "variants": [
+      {
+        "label": "453 g",
+        "price": 800,
+        "mrp": null
+      }
+    ]
+  },
+  {
+    "id": "bf-2099",
+    "slug": "cantu-shea-butter-for-natural-hair-complete-conditioning-co-wash-283-g",
+    "category": "hair",
+    "subCategory": "Shampoo & Bond Care",
+    "brand": "Cantu",
+    "name": "Shea Butter For Natural Hair Complete Conditioning Co-Wash (283 g)",
+    "subtitle": "283 g · 100% Pure Shea Butter & Coconut Oil",
+    "price": 750,
+    "mrp": null,
+    "tag": "New",
+    "rating": 4.7,
+    "reviewCount": 46,
+    "inStock": true,
+    "visualForm": "shampoo",
+    "surfaceTone": "#FFF5ED",
+    "accentTone": "#C2410C",
+    "imageUrl": "https://media.beautiful.in/media/catalog/product/cache/7c9a3bac3226bb16a4e00479967ed6c2/7/1/71bo8lme60l._sl1500_.jpg",
+    "galleryImages": [
+      "https://media.beautiful.in/media/catalog/product/cache/7c9a3bac3226bb16a4e00479967ed6c2/7/1/71bo8lme60l._sl1500_.jpg",
+      "https://media.beautiful.in/media/catalog/product/cache/7c9a3bac3226bb16a4e00479967ed6c2/6/1/61cgz82nlil._sl1500_.jpg"
+    ],
+    "description": "NATURES BEST - Infused with over 15 natural butters and oils for ultimate hydration. UNISEX APPEAL - Perfect for all hair types, making it a must-have for everyone. SHEA BUTTER POWER - Harness the nourishing properties of pure shea butter for soft, manageable hair.",
+    "keyIngredients": [
+      "100% Pure Shea Butter",
+      "Coconut Oil",
+      "Honey & Botanical Oils"
+    ],
+    "howToUse": "Wet hair thoroughly, massage from root to tip to lift buildup without stripping moisture, and rinse clean.",
+    "variants": [
+      {
+        "label": "283 g",
+        "price": 750,
+        "mrp": null
+      }
+    ]
+  },
+  {
+    "id": "bf-2100",
+    "slug": "cantu-shea-butter-moisturizing-rinse-out-conditioner-400-ml",
+    "category": "hair",
+    "subCategory": "Shampoo & Bond Care",
+    "brand": "Cantu",
+    "name": "Shea Butter Moisturizing Rinse Out Conditioner (400 ml)",
+    "subtitle": "400 ml · 100% Pure Shea Butter & Coconut Oil",
+    "price": 730,
+    "mrp": null,
+    "tag": "New",
+    "rating": 4.8,
+    "reviewCount": 57,
+    "inStock": true,
+    "visualForm": "shampoo",
+    "surfaceTone": "#FFF5ED",
+    "accentTone": "#C2410C",
+    "imageUrl": "https://media.beautiful.in/media/catalog/product/cache/7c9a3bac3226bb16a4e00479967ed6c2/2/0/20.avif",
+    "galleryImages": [
+      "https://media.beautiful.in/media/catalog/product/cache/7c9a3bac3226bb16a4e00479967ed6c2/2/0/20.avif",
+      "https://media.beautiful.in/media/catalog/product/cache/7c9a3bac3226bb16a4e00479967ed6c2/2/4/24.avif"
+    ],
+    "description": "Ultra-Moisturizing Cream Leaves Hair Soft & Smooth. Infused with Pure Shea Butter to Add Moisture. Cruelty Free . Rich cream formulated with pure shea butter infuses hair with deep moisture leaving it stronger and healthier with a natural shine. . Softens, detangles, & adds shine.",
+    "keyIngredients": [
+      "100% Pure Shea Butter",
+      "Coconut Oil",
+      "Honey & Botanical Oils"
+    ],
+    "howToUse": "Wet hair thoroughly, massage from root to tip to lift buildup without stripping moisture, and rinse clean.",
+    "variants": [
+      {
+        "label": "400 ml",
+        "price": 730,
+        "mrp": null
+      }
+    ]
+  },
+  {
+    "id": "bf-2101",
+    "slug": "cantu-shea-butter-conditioning-creamy-hair-lotion-condition-355-ml",
+    "category": "hair",
+    "subCategory": "Styling",
+    "brand": "Cantu",
+    "name": "Shea Butter Conditioning Creamy Hair Lotion Condition (355 ml)",
+    "subtitle": "355 ml · 100% Pure Shea Butter & Coconut Oil",
+    "price": 920,
+    "mrp": null,
+    "tag": "New",
+    "rating": 4.9,
+    "reviewCount": 68,
+    "inStock": true,
+    "visualForm": "shampoo",
+    "surfaceTone": "#FFF5ED",
+    "accentTone": "#C2410C",
+    "imageUrl": "https://media.beautiful.in/media/catalog/product/cache/7c9a3bac3226bb16a4e00479967ed6c2/7/1/71oz7z0qvjl.jpg",
+    "galleryImages": [
+      "https://media.beautiful.in/media/catalog/product/cache/7c9a3bac3226bb16a4e00479967ed6c2/7/1/71oz7z0qvjl.jpg",
+      "https://media.beautiful.in/media/catalog/product/cache/7c9a3bac3226bb16a4e00479967ed6c2/9/1/91-nrp18pal.jpg",
+      "https://media.beautiful.in/media/catalog/product/cache/7c9a3bac3226bb16a4e00479967ed6c2/7/1/71bstnb_9ml.jpg",
+      "https://media.beautiful.in/media/catalog/product/cache/7c9a3bac3226bb16a4e00479967ed6c2/8/1/819ux0zqqpl.jpg",
+      "https://media.beautiful.in/media/catalog/product/cache/7c9a3bac3226bb16a4e00479967ed6c2/7/1/71eyooteq4l.jpg",
+      "https://media.beautiful.in/media/catalog/product/cache/7c9a3bac3226bb16a4e00479967ed6c2/8/1/81luis_udul.jpg"
+    ],
+    "description": "GENTLE SAFE - Free from harsh like sulfates and parabens for peace of mind. ETHICALLY MADE - Proudly cruelty-free, because beauty should never come at a cost. PERFECT FOR CURLS - Tailored for Type 3 curls and Type 4 coils, ensuring every strand shines.",
+    "keyIngredients": [
+      "100% Pure Shea Butter",
+      "Coconut Oil",
+      "Honey & Botanical Oils"
+    ],
+    "howToUse": "Apply generously to damp sections and comb or scrunch through to define lasting frizz-free curls and hold.",
+    "variants": [
+      {
+        "label": "355 ml",
+        "price": 920,
+        "mrp": null
+      }
+    ]
+  },
+  {
+    "id": "bf-2102",
+    "slug": "cantu-shea-butter-coil-cream-detangler-condition-237-ml",
+    "category": "hair",
+    "subCategory": "Masks & Treatments",
+    "brand": "Cantu",
+    "name": "Shea Butter Coil Cream Detangler Condition (237 ml)",
+    "subtitle": "237 ml · 100% Pure Shea Butter & Coconut Oil",
+    "price": 1195,
+    "mrp": null,
+    "tag": "New",
+    "rating": 4.6,
+    "reviewCount": 79,
+    "inStock": true,
+    "visualForm": "shampoo",
+    "surfaceTone": "#FFF5ED",
+    "accentTone": "#C2410C",
+    "imageUrl": "https://media.beautiful.in/media/catalog/product/cache/7c9a3bac3226bb16a4e00479967ed6c2/6/1/61lnaeeqk-l._sl1500_.jpg",
+    "galleryImages": [
+      "https://media.beautiful.in/media/catalog/product/cache/7c9a3bac3226bb16a4e00479967ed6c2/6/1/61lnaeeqk-l._sl1500_.jpg",
+      "https://media.beautiful.in/media/catalog/product/cache/7c9a3bac3226bb16a4e00479967ed6c2/8/1/81_wowarmzl._sl1500_.jpg",
+      "https://media.beautiful.in/media/catalog/product/cache/7c9a3bac3226bb16a4e00479967ed6c2/7/1/71vulceaq6l._sl1500_.jpg",
+      "https://media.beautiful.in/media/catalog/product/cache/7c9a3bac3226bb16a4e00479967ed6c2/8/1/81jshew8agl._sl1500_.jpg",
+      "https://media.beautiful.in/media/catalog/product/cache/7c9a3bac3226bb16a4e00479967ed6c2/7/1/71_e1gwgoal._sl1500_.jpg",
+      "https://media.beautiful.in/media/catalog/product/cache/7c9a3bac3226bb16a4e00479967ed6c2/8/1/81g5lndstcl._sl1500_.jpg"
+    ],
+    "description": "Made with 100% pure Shea butter. Smoothens coils kinks and curls. Soft tangle-free hair. Cantu Shea Butter for Natural hair coil calm Detangler, smoothes coils, kinks, and curls for soft tangle-free hair, Adds shine and moisturizes strands, made with 100% pure shea butter, No mineral oil, Sulfates, Parabens,.",
+    "keyIngredients": [
+      "100% Pure Shea Butter",
+      "Coconut Oil",
+      "Honey & Botanical Oils"
+    ],
+    "howToUse": "Smooth evenly through clean damp sections from root to tip, detangle gently, and style or rinse after 15 minutes.",
+    "variants": [
+      {
+        "label": "237 ml",
+        "price": 1195,
+        "mrp": null
+      }
+    ]
+  },
+  {
+    "id": "bf-2103",
+    "slug": "cantu-shea-butter-extra-hold-edge-stay-gel-64-g",
+    "category": "hair",
+    "subCategory": "Styling",
+    "brand": "Cantu",
+    "name": "Shea Butter Extra Hold Edge Stay Gel (64 g)",
+    "subtitle": "64 g · 100% Pure Shea Butter & Coconut Oil",
+    "price": 714,
+    "mrp": 715,
+    "tag": "Weekly Deal",
+    "rating": 4.7,
+    "reviewCount": 90,
+    "inStock": true,
+    "visualForm": "shampoo",
+    "surfaceTone": "#FFF5ED",
+    "accentTone": "#C2410C",
+    "imageUrl": "https://media.beautiful.in/media/catalog/product/cache/7c9a3bac3226bb16a4e00479967ed6c2/7/1/7145-as0k6l._sl1500_.jpg",
+    "galleryImages": [
+      "https://media.beautiful.in/media/catalog/product/cache/7c9a3bac3226bb16a4e00479967ed6c2/7/1/7145-as0k6l._sl1500_.jpg",
+      "https://media.beautiful.in/media/catalog/product/cache/7c9a3bac3226bb16a4e00479967ed6c2/3/7/37.avif",
+      "https://media.beautiful.in/media/catalog/product/cache/7c9a3bac3226bb16a4e00479967ed6c2/8/1/81vjg1ilnnl._sl1500_.jpg",
+      "https://media.beautiful.in/media/catalog/product/cache/7c9a3bac3226bb16a4e00479967ed6c2/7/1/71rwuwfbcol._sl1500_.jpg",
+      "https://media.beautiful.in/media/catalog/product/cache/7c9a3bac3226bb16a4e00479967ed6c2/7/1/71p1j0b0shl._sl1500_.jpg",
+      "https://media.beautiful.in/media/catalog/product/cache/7c9a3bac3226bb16a4e00479967ed6c2/7/1/71t4lz3z46l._sl1500_.jpg"
+    ],
+    "description": "CANTU EXTRA HOLD EDGE STAY GEL conditions and smoothens frizz and flyaways for shiny, sleek styles that last. The actual product may be different than product image. SMOOTHS: Made with pure Shea butter to condition and add shine to natural hair making it perfect for sleek, smooth styles and ponytails.",
+    "keyIngredients": [
+      "100% Pure Shea Butter",
+      "Coconut Oil",
+      "Honey & Botanical Oils"
+    ],
+    "howToUse": "Apply generously to damp sections and comb or scrunch through to define lasting frizz-free curls and hold.",
+    "variants": [
+      {
+        "label": "64 g",
+        "price": 714,
+        "mrp": 715
+      }
+    ]
+  },
+  {
+    "id": "bf-2104",
+    "slug": "cantu-shea-butter-oil-sheen-deep-conditioning-spray-283-g",
+    "category": "hair",
+    "subCategory": "Styling",
+    "brand": "Cantu",
+    "name": "Shea Butter Oil Sheen Deep Conditioning Spray (283 g)",
+    "subtitle": "283 g · 100% Pure Shea Butter & Coconut Oil",
+    "price": 770,
+    "mrp": null,
+    "tag": "New",
+    "rating": 4.9,
+    "reviewCount": 112,
+    "inStock": true,
+    "visualForm": "shampoo",
+    "surfaceTone": "#FFF5ED",
+    "accentTone": "#C2410C",
+    "imageUrl": "https://media.beautiful.in/media/catalog/product/cache/7c9a3bac3226bb16a4e00479967ed6c2/8/1/817513015014-.jpg",
+    "galleryImages": [
+      "https://media.beautiful.in/media/catalog/product/cache/7c9a3bac3226bb16a4e00479967ed6c2/8/1/817513015014-.jpg",
+      "https://media.beautiful.in/media/catalog/product/cache/7c9a3bac3226bb16a4e00479967ed6c2/8/1/817513015014-2.jpg",
+      "https://media.beautiful.in/media/catalog/product/cache/7c9a3bac3226bb16a4e00479967ed6c2/8/1/817513015014-7.jpg",
+      "https://media.beautiful.in/media/catalog/product/cache/7c9a3bac3226bb16a4e00479967ed6c2/8/1/817513015014-5.jpg",
+      "https://media.beautiful.in/media/catalog/product/cache/7c9a3bac3226bb16a4e00479967ed6c2/8/1/817513015014-3.jpg",
+      "https://media.beautiful.in/media/catalog/product/cache/7c9a3bac3226bb16a4e00479967ed6c2/8/1/817513015014-6.jpg"
+    ],
+    "description": "Moisturizes dry, brittle hair with deep penetrating oils and infuses lustrous shine in every strand. Made with pure shea butter and essential oils to replace vital moisture revealing stronger, healthier hair with a natural shine. Great for: relaxed, texturized, colored & permed hair.",
+    "keyIngredients": [
+      "100% Pure Shea Butter",
+      "Coconut Oil",
+      "Honey & Botanical Oils"
+    ],
+    "howToUse": "Apply generously to damp sections and comb or scrunch through to define lasting frizz-free curls and hold.",
+    "variants": [
+      {
+        "label": "283 g",
+        "price": 770,
+        "mrp": null
+      }
+    ]
+  },
+  {
+    "id": "bf-2105",
+    "slug": "cantu-shea-butter-daily-oil-moisturizer-treatment-384-ml",
+    "category": "hair",
+    "subCategory": "Masks & Treatments",
+    "brand": "Cantu",
+    "name": "Shea Butter Daily Oil Moisturizer Treatment (384 ml)",
+    "subtitle": "384 ml · 100% Pure Shea Butter & Coconut Oil",
+    "price": 920,
+    "mrp": null,
+    "tag": "New",
+    "rating": 4.6,
+    "reviewCount": 123,
+    "inStock": true,
+    "visualForm": "shampoo",
+    "surfaceTone": "#FFF5ED",
+    "accentTone": "#C2410C",
+    "imageUrl": "https://media.beautiful.in/media/catalog/product/cache/7c9a3bac3226bb16a4e00479967ed6c2/8/5/856017000065-1.jpg",
+    "galleryImages": [
+      "https://media.beautiful.in/media/catalog/product/cache/7c9a3bac3226bb16a4e00479967ed6c2/8/5/856017000065-1.jpg",
+      "https://media.beautiful.in/media/catalog/product/cache/7c9a3bac3226bb16a4e00479967ed6c2/8/5/856017000065-2.jpg",
+      "https://media.beautiful.in/media/catalog/product/cache/7c9a3bac3226bb16a4e00479967ed6c2/8/5/856017000065-6.jpg",
+      "https://media.beautiful.in/media/catalog/product/cache/7c9a3bac3226bb16a4e00479967ed6c2/8/5/856017000065-8.jpg",
+      "https://media.beautiful.in/media/catalog/product/cache/7c9a3bac3226bb16a4e00479967ed6c2/8/5/856017000065-4.jpg",
+      "https://media.beautiful.in/media/catalog/product/cache/7c9a3bac3226bb16a4e00479967ed6c2/8/5/856017000065-5.jpg"
+    ],
+    "description": "Made with pure shea butter. Helps prevent breakage, tangling and frizz restores moisture to dry or damaged hair and scalp leaves hair soft and silky smooth with lasting shine.",
+    "keyIngredients": [
+      "100% Pure Shea Butter",
+      "Coconut Oil",
+      "Honey & Botanical Oils"
+    ],
+    "howToUse": "Smooth evenly through clean damp sections from root to tip, detangle gently, and style or rinse after 15 minutes.",
+    "variants": [
+      {
+        "label": "384 ml",
+        "price": 920,
+        "mrp": null
+      }
+    ]
+  },
+  {
+    "id": "bf-2106",
+    "slug": "cantu-shea-butter-coconut-oil-shine-hold-mist-237-ml",
+    "category": "hair",
+    "subCategory": "Styling",
+    "brand": "Cantu",
+    "name": "Shea Butter Coconut Oil Shine & Hold Mist (237 ml)",
+    "subtitle": "237 ml · 100% Pure Shea Butter & Coconut Oil",
+    "price": 999,
+    "mrp": 2195,
+    "tag": "Weekly Deal",
+    "rating": 4.7,
+    "reviewCount": 134,
+    "inStock": true,
+    "visualForm": "shampoo",
+    "surfaceTone": "#FFF5ED",
+    "accentTone": "#C2410C",
+    "imageUrl": "https://media.beautiful.in/media/catalog/product/cache/7c9a3bac3226bb16a4e00479967ed6c2/8/1/817513010064-1.jpg",
+    "galleryImages": [
+      "https://media.beautiful.in/media/catalog/product/cache/7c9a3bac3226bb16a4e00479967ed6c2/8/1/817513010064-1.jpg",
+      "https://media.beautiful.in/media/catalog/product/cache/7c9a3bac3226bb16a4e00479967ed6c2/8/1/817513010064-2.jpg",
+      "https://media.beautiful.in/media/catalog/product/cache/7c9a3bac3226bb16a4e00479967ed6c2/8/1/817513010064-8.jpg",
+      "https://media.beautiful.in/media/catalog/product/cache/7c9a3bac3226bb16a4e00479967ed6c2/8/1/817513010064-6.jpg",
+      "https://media.beautiful.in/media/catalog/product/cache/7c9a3bac3226bb16a4e00479967ed6c2/8/1/817513010064-10.jpg",
+      "https://media.beautiful.in/media/catalog/product/cache/7c9a3bac3226bb16a4e00479967ed6c2/8/1/817513010064-4.jpg"
+    ],
+    "description": "For Natural Curls, Coils & Waves Adds Lasting Moisture & Shine No Parabens, Sulfates & Silicones Style Seals in Moisture & Adds Light Hold Cruelty Free Formulated with shea butter, coconut oil, almond oil, grapeseed oil, and olive oil for softer, smoother curls with just enough hold. Good For:.",
+    "keyIngredients": [
+      "100% Pure Shea Butter",
+      "Coconut Oil",
+      "Honey & Botanical Oils"
+    ],
+    "howToUse": "Apply generously to damp sections and comb or scrunch through to define lasting frizz-free curls and hold.",
+    "variants": [
+      {
+        "label": "237 ml",
+        "price": 999,
+        "mrp": 2195
+      }
+    ]
+  },
+  {
+    "id": "bf-2107",
+    "slug": "cantu-shea-butter-coconut-curling-cream-709-g",
+    "category": "hair",
+    "subCategory": "Styling",
+    "brand": "Cantu",
+    "name": "Shea Butter Coconut Curling Cream (709 g)",
+    "subtitle": "709 g · 100% Pure Shea Butter & Coconut Oil",
+    "price": 1949,
+    "mrp": 2999,
+    "tag": "Weekly Deal",
+    "rating": 4.8,
+    "reviewCount": 145,
+    "inStock": true,
+    "visualForm": "shampoo",
+    "surfaceTone": "#FFF5ED",
+    "accentTone": "#C2410C",
+    "imageUrl": "https://media.beautiful.in/media/catalog/product/cache/7c9a3bac3226bb16a4e00479967ed6c2/8/1/817513019081-1.jpg",
+    "galleryImages": [
+      "https://media.beautiful.in/media/catalog/product/cache/7c9a3bac3226bb16a4e00479967ed6c2/8/1/817513019081-1.jpg",
+      "https://media.beautiful.in/media/catalog/product/cache/7c9a3bac3226bb16a4e00479967ed6c2/8/1/817513019081-3.jpg",
+      "https://media.beautiful.in/media/catalog/product/cache/7c9a3bac3226bb16a4e00479967ed6c2/8/1/817513019081-8.jpg",
+      "https://media.beautiful.in/media/catalog/product/cache/7c9a3bac3226bb16a4e00479967ed6c2/8/1/817513019081-2.jpg",
+      "https://media.beautiful.in/media/catalog/product/cache/7c9a3bac3226bb16a4e00479967ed6c2/8/1/817513019081-4.jpg",
+      "https://media.beautiful.in/media/catalog/product/cache/7c9a3bac3226bb16a4e00479967ed6c2/8/1/817513019081-6.jpg"
+    ],
+    "description": "Embrace your curls, coils and waves with Cantu's Shea Butter for Natural Hair Coconut Curling Cream; a lightweight curl-defining butter that moisturises, nourishes and fortifies the look of dry hair, restoring visible vibrancy, bounciness and shine.",
+    "keyIngredients": [
+      "100% Pure Shea Butter",
+      "Coconut Oil",
+      "Honey & Botanical Oils"
+    ],
+    "howToUse": "Apply generously to damp sections and comb or scrunch through to define lasting frizz-free curls and hold.",
+    "variants": [
+      {
+        "label": "709 g",
+        "price": 1949,
+        "mrp": 2999
+      }
+    ]
+  },
+  {
+    "id": "bf-2108",
+    "slug": "cantu-shea-butter-leave-in-conditioning-repair-cream-453-g",
+    "category": "hair",
+    "subCategory": "Masks & Treatments",
+    "brand": "Cantu",
+    "name": "Shea Butter Leave-In Conditioning Repair Cream (453 g)",
+    "subtitle": "453 g · 100% Pure Shea Butter & Coconut Oil",
+    "price": 999,
+    "mrp": 1999,
+    "tag": "Weekly Deal",
+    "rating": 4.9,
+    "reviewCount": 156,
+    "inStock": true,
+    "visualForm": "shampoo",
+    "surfaceTone": "#FFF5ED",
+    "accentTone": "#C2410C",
+    "imageUrl": "https://media.beautiful.in/media/catalog/product/cache/7c9a3bac3226bb16a4e00479967ed6c2/8/5/856017000126-1.jpg",
+    "galleryImages": [
+      "https://media.beautiful.in/media/catalog/product/cache/7c9a3bac3226bb16a4e00479967ed6c2/8/5/856017000126-1.jpg",
+      "https://media.beautiful.in/media/catalog/product/cache/7c9a3bac3226bb16a4e00479967ed6c2/8/5/856017000126-2.jpg",
+      "https://media.beautiful.in/media/catalog/product/cache/7c9a3bac3226bb16a4e00479967ed6c2/8/5/856017000126-7.jpg",
+      "https://media.beautiful.in/media/catalog/product/cache/7c9a3bac3226bb16a4e00479967ed6c2/8/5/856017000126-11.jpg",
+      "https://media.beautiful.in/media/catalog/product/cache/7c9a3bac3226bb16a4e00479967ed6c2/8/5/856017000126-12.jpg",
+      "https://media.beautiful.in/media/catalog/product/cache/7c9a3bac3226bb16a4e00479967ed6c2/8/5/856017000126-8.jpg"
+    ],
+    "description": "When it comes to your hair, intense hydration is the key to nourishing care, so we've formulated a new & improved deeply conditioning cream that repairs breakage, reduces split ends, and strengthens your hair so it?s ready for styling.",
+    "keyIngredients": [
+      "100% Pure Shea Butter",
+      "Coconut Oil",
+      "Honey & Botanical Oils"
+    ],
+    "howToUse": "Smooth evenly through clean damp sections from root to tip, detangle gently, and style or rinse after 15 minutes.",
+    "variants": [
+      {
+        "label": "453 g",
+        "price": 999,
+        "mrp": 1999
+      }
+    ]
+  }
+];
+export const THE_ORDINARY_IMPORT_PRODUCTS: Product[] = [
+  {
+    "id": "bf-2109",
+    "slug": "the-ordinary-retinol-0-5-in-squalane-face-serum-30-ml",
+    "category": "skin",
+    "subCategory": "Serums & Essence",
+    "brand": "The Ordinary",
+    "name": "Retinol 0.5% In Squalane Face Serum (30 ml)",
+    "subtitle": "30 ml · Stabilized Pure Retinol, Plant-Derived Squalane",
+    "price": 814,
+    "mrp": 875,
+    "tag": "Weekly Deal",
+    "rating": 4.6,
+    "reviewCount": 41,
+    "inStock": true,
+    "visualForm": "serum",
+    "imageUrl": "https://media.beautiful.in/media/catalog/product/cache/7c9a3bac3226bb16a4e00479967ed6c2/8/8/88a48a1theci00000028_8.avif",
+    "galleryImages": [
+      "https://media.beautiful.in/media/catalog/product/cache/7c9a3bac3226bb16a4e00479967ed6c2/8/8/88a48a1theci00000028_8.avif",
+      "https://media.beautiful.in/media/catalog/product/cache/7c9a3bac3226bb16a4e00479967ed6c2/8/8/88a48a1theci00000028_2.avif",
+      "https://media.beautiful.in/media/catalog/product/cache/7c9a3bac3226bb16a4e00479967ed6c2/8/8/88a48a1theci00000028_3.avif",
+      "https://media.beautiful.in/media/catalog/product/cache/7c9a3bac3226bb16a4e00479967ed6c2/8/8/88a48a1theci00000028_4.avif",
+      "https://media.beautiful.in/media/catalog/product/cache/7c9a3bac3226bb16a4e00479967ed6c2/8/8/88a48a1theci00000028_5.avif",
+      "https://media.beautiful.in/media/catalog/product/cache/7c9a3bac3226bb16a4e00479967ed6c2/8/8/88a48a1theci00000028_6.avif",
+      "https://media.beautiful.in/media/catalog/product/cache/7c9a3bac3226bb16a4e00479967ed6c2/8/8/88a48a1theci00000028_7.avif"
+    ],
+    "surfaceTone": "#F2F1EE",
+    "accentTone": "#18181B",
+    "description": "A moderate-strength retinol serum that targets general signs of skin aging. Targets: Signs of aging, dryness, textural irregularities, uneven skin tone Suited to: All skin types Format: Anhydrous Solution Key Ingredients: Retinol, Squalane Retinol 0.5% in Squalane offers a water-free solution containing 0.5% retinol, an ingredient that improves the.",
+    "keyIngredients": [
+      "Stabilized Pure Retinol",
+      "Plant-Derived Squalane",
+      "Antioxidant Botanicals"
+    ],
+    "howToUse": "Apply a few drops to the face in the morning and/or evening after cleansing and before heavier creams.",
+    "variants": [
+      {
+        "label": "30 ml",
+        "price": 814,
+        "mrp": 875
+      }
+    ]
+  },
+  {
+    "id": "bf-2110",
+    "slug": "the-ordinary-lactic-acid-10-ha-30-ml",
+    "category": "skin",
+    "subCategory": "Serums & Essence",
+    "brand": "The Ordinary",
+    "name": "Lactic Acid 10% + HA (30 ml)",
+    "subtitle": "30 ml · Lactic Acid, Hyaluronic Acid Crosspolymer",
+    "price": 855,
+    "mrp": 950,
+    "tag": "Weekly Deal",
+    "rating": 4.7,
+    "reviewCount": 58,
+    "inStock": true,
+    "visualForm": "serum",
+    "imageUrl": "https://media.beautiful.in/media/catalog/product/cache/7c9a3bac3226bb16a4e00479967ed6c2/_/7/_769915190373-main.jpg",
+    "galleryImages": [
+      "https://media.beautiful.in/media/catalog/product/cache/7c9a3bac3226bb16a4e00479967ed6c2/_/7/_769915190373-main.jpg"
+    ],
+    "surfaceTone": "#F2F1EE",
+    "accentTone": "#18181B",
+    "description": "Lactic Acid is an alpha hydroxy acid that exfoliates the skin. This 10% formulation offers mild exfoliation and is supported with a purified Tasmanian pepperberry known to reduce signs of inflammation and sensitivity that is often associated with exfoliation. This formula contains a studied Tasmanian Pepperberry derivative to help reduce irritation.",
+    "keyIngredients": [
+      "Lactic Acid",
+      "Hyaluronic Acid Crosspolymer",
+      "Tasmanian Pepperberry"
+    ],
+    "howToUse": "Apply a few drops to the face in the morning and/or evening after cleansing and before heavier creams.",
+    "variants": [
+      {
+        "label": "30 ml",
+        "price": 855,
+        "mrp": 950
+      }
+    ]
+  },
+  {
+    "id": "bf-2111",
+    "slug": "the-ordinary-sunscreen-uv-filter-spf-45-serum-60-ml",
+    "category": "skin",
+    "subCategory": "Sun Care",
+    "brand": "The Ordinary",
+    "name": "Sunscreen UV Filter SPF 45 Serum (60 ml)",
+    "subtitle": "60 ml · Broad-Spectrum UV Filters (SPF 45), Bio-Fermented Hydration Complex",
+    "price": 1710,
+    "mrp": 1900,
+    "tag": "Weekly Deal",
+    "rating": 4.8,
+    "reviewCount": 75,
+    "inStock": true,
+    "visualForm": "serum",
+    "imageUrl": "https://media.beautiful.in/media/catalog/product/cache/7c9a3bac3226bb16a4e00479967ed6c2/s/2/s2860559-main-zoom.jpg",
+    "galleryImages": [
+      "https://media.beautiful.in/media/catalog/product/cache/7c9a3bac3226bb16a4e00479967ed6c2/s/2/s2860559-main-zoom.jpg",
+      "https://media.beautiful.in/media/catalog/product/cache/7c9a3bac3226bb16a4e00479967ed6c2/s/2/s2860559-av-1202505221733569510700-zoom.jpg",
+      "https://media.beautiful.in/media/catalog/product/cache/7c9a3bac3226bb16a4e00479967ed6c2/s/2/s2860559-av-2202505221733593130700-zoom.jpg",
+      "https://media.beautiful.in/media/catalog/product/cache/7c9a3bac3226bb16a4e00479967ed6c2/s/2/s2860559-av-3202505221734067040700-zoom.jpg",
+      "https://media.beautiful.in/media/catalog/product/cache/7c9a3bac3226bb16a4e00479967ed6c2/s/2/s2860559-av-4202505221733558420700-zoom.jpg",
+      "https://media.beautiful.in/media/catalog/product/cache/7c9a3bac3226bb16a4e00479967ed6c2/s/2/s2860559-av-5202505221734028710700-zoom.jpg",
+      "https://media.beautiful.in/media/catalog/product/cache/7c9a3bac3226bb16a4e00479967ed6c2/s/2/s2860559-av-6202505221734032780700-zoom.jpg"
+    ],
+    "surfaceTone": "#F2F1EE",
+    "accentTone": "#18181B",
+    "description": "The Ordinary''s UV Filters SPF 45 Serum is an innovative sunscreen serum designed to offer effective and lightweight broad-spectrum protection. With a minimalist and scientific approach, this sunscreen integrates modern UV filters into a serum base that blends into the skin without leaving a white residue or an oily feel. In addition to sun protection,.",
+    "keyIngredients": [
+      "Broad-Spectrum UV Filters (SPF 45)",
+      "Bio-Fermented Hydration Complex",
+      "Phospholipids"
+    ],
+    "howToUse": "Apply generously and evenly across face 15 minutes before sun exposure; reapply every 2 hours.",
+    "variants": [
+      {
+        "label": "60 ml",
+        "price": 1710,
+        "mrp": 1900
+      }
+    ]
+  },
+  {
+    "id": "bf-2112",
+    "slug": "the-ordinary-multi-peptide-copper-1-face-serum-30-ml",
+    "category": "skin",
+    "subCategory": "Serums & Essence",
+    "brand": "The Ordinary",
+    "name": "Multi-Peptide Copper 1% Face Serum (30 ml)",
+    "subtitle": "30 ml · 1% Pure Copper Tripeptide-1, Matrixyl 3000 & Synthe-6",
+    "price": 2655,
+    "mrp": 2950,
+    "tag": "Weekly Deal",
+    "rating": 4.9,
+    "reviewCount": 92,
+    "inStock": true,
+    "visualForm": "serum",
+    "imageUrl": "https://media.beautiful.in/media/catalog/product/cache/7c9a3bac3226bb16a4e00479967ed6c2/2/4/244c0f5theci00000084_a1.avif",
+    "galleryImages": [
+      "https://media.beautiful.in/media/catalog/product/cache/7c9a3bac3226bb16a4e00479967ed6c2/2/4/244c0f5theci00000084_a1.avif",
+      "https://media.beautiful.in/media/catalog/product/cache/7c9a3bac3226bb16a4e00479967ed6c2/8/8/88a48a1theci00000084_1.avif",
+      "https://media.beautiful.in/media/catalog/product/cache/7c9a3bac3226bb16a4e00479967ed6c2/8/8/88a48a1theci00000084_3.avif",
+      "https://media.beautiful.in/media/catalog/product/cache/7c9a3bac3226bb16a4e00479967ed6c2/8/8/88a48a1theci00000084_4.avif",
+      "https://media.beautiful.in/media/catalog/product/cache/7c9a3bac3226bb16a4e00479967ed6c2/8/8/88a48a1theci00000084_5.avif",
+      "https://media.beautiful.in/media/catalog/product/cache/7c9a3bac3226bb16a4e00479967ed6c2/8/8/88a48a1theci00000084_6.avif"
+    ],
+    "surfaceTone": "#F2F1EE",
+    "accentTone": "#18181B",
+    "description": "An advanced age-supporting serum with additional antioxidant support. Targets: Signs of ageing, crow's feet Suitable for: All skin types Format: Water-based serum Key Ingredients: Copper Peptides, Peptides, Sodium Hyaluronate Multi-Peptide + Copper Peptides 1% (previously &ldquo;Buffet&rdquo; + Copper Peptides 1%) is a universal formula which utilizes.",
+    "keyIngredients": [
+      "1% Pure Copper Tripeptide-1",
+      "Matrixyl 3000 & Synthe-6",
+      "11 Amino Acids"
+    ],
+    "howToUse": "Apply a few drops to the face in the morning and/or evening after cleansing and before heavier creams.",
+    "variants": [
+      {
+        "label": "30 ml",
+        "price": 2655,
+        "mrp": 2950
+      }
+    ]
+  },
+  {
+    "id": "bf-2113",
+    "slug": "the-ordinary-alpha-arbutin-2-ha-face-serum-30-ml",
+    "category": "skin",
+    "subCategory": "Serums & Essence",
+    "brand": "The Ordinary",
+    "name": "Alpha Arbutin 2% + HA Face Serum (30 ml)",
+    "subtitle": "30 ml · 2% Alpha Arbutin, Hydrolyzed Hyaluronic Acid",
+    "price": 1080,
+    "mrp": 1200,
+    "tag": "Weekly Deal",
+    "rating": 4.5,
+    "reviewCount": 109,
+    "inStock": true,
+    "visualForm": "serum",
+    "imageUrl": "https://media.beautiful.in/media/catalog/product/cache/7c9a3bac3226bb16a4e00479967ed6c2/8/8/88a48a1theci00000112_4.jpg",
+    "galleryImages": [
+      "https://media.beautiful.in/media/catalog/product/cache/7c9a3bac3226bb16a4e00479967ed6c2/8/8/88a48a1theci00000112_4.jpg",
+      "https://media.beautiful.in/media/catalog/product/cache/7c9a3bac3226bb16a4e00479967ed6c2/8/8/88a48a1theci00000112_1.avif",
+      "https://media.beautiful.in/media/catalog/product/cache/7c9a3bac3226bb16a4e00479967ed6c2/8/8/88a48a1theci00000112_2.avif",
+      "https://media.beautiful.in/media/catalog/product/cache/7c9a3bac3226bb16a4e00479967ed6c2/8/8/88a48a1theci00000112_3.avif"
+    ],
+    "surfaceTone": "#F2F1EE",
+    "accentTone": "#18181B",
+    "description": "Alpha Arbutin 2% + HA is a water-based serum specifically designed to target uneven skin tone and visibly improve pigmentation. It combines a high concentration of purified alpha arbutin, a well-known skin-brightening ingredient, with hyaluronic acid. Purified alpha-arbutin works to target dark spots and uneven skin tone. Meanwhile, hyaluronic acid helps.",
+    "keyIngredients": [
+      "2% Alpha Arbutin",
+      "Hydrolyzed Hyaluronic Acid",
+      "N-Acetyl Glucosamine"
+    ],
+    "howToUse": "Apply a few drops to the face in the morning and/or evening after cleansing and before heavier creams.",
+    "variants": [
+      {
+        "label": "30 ml",
+        "price": 1080,
+        "mrp": 1200
+      }
+    ]
+  },
+  {
+    "id": "bf-2114",
+    "slug": "the-ordinary-multi-peptide-serum-for-hair-density-30-ml",
+    "category": "skin",
+    "subCategory": "Serums & Essence",
+    "brand": "The Ordinary",
+    "name": "Multi-Peptide Serum For Hair Density (30 ml)",
+    "subtitle": "30 ml · REDENSYL & Procapil Complexes, Baicapil & Caffeine",
+    "price": 1215,
+    "mrp": 1350,
+    "tag": "Weekly Deal",
+    "rating": 4.6,
+    "reviewCount": 126,
+    "inStock": true,
+    "visualForm": "serum",
+    "imageUrl": "https://media.beautiful.in/media/catalog/product/cache/7c9a3bac3226bb16a4e00479967ed6c2/6/u/6uvahixkj-1154414_2.avif",
+    "galleryImages": [
+      "https://media.beautiful.in/media/catalog/product/cache/7c9a3bac3226bb16a4e00479967ed6c2/6/u/6uvahixkj-1154414_2.avif",
+      "https://media.beautiful.in/media/catalog/product/cache/7c9a3bac3226bb16a4e00479967ed6c2/p/k/pkcxpujrw3-1154414_1.avif",
+      "https://media.beautiful.in/media/catalog/product/cache/7c9a3bac3226bb16a4e00479967ed6c2/s/u/suozcybvkd-1154414_9.avif",
+      "https://media.beautiful.in/media/catalog/product/cache/7c9a3bac3226bb16a4e00479967ed6c2/i/-/i-trdj0qye-1154414_8.avif",
+      "https://media.beautiful.in/media/catalog/product/cache/7c9a3bac3226bb16a4e00479967ed6c2/o/b/ob4mko30bx-1154414_7.avif",
+      "https://media.beautiful.in/media/catalog/product/cache/7c9a3bac3226bb16a4e00479967ed6c2/3/r/3r_lolspq7-1154414_6.avif",
+      "https://media.beautiful.in/media/catalog/product/cache/7c9a3bac3226bb16a4e00479967ed6c2/q/6/q66ayygd--1154414_5.avif",
+      "https://media.beautiful.in/media/catalog/product/cache/7c9a3bac3226bb16a4e00479967ed6c2/v/z/vzurcsi0t--1154414_4.avif",
+      "https://media.beautiful.in/media/catalog/product/cache/7c9a3bac3226bb16a4e00479967ed6c2/u/-/u-fnpgxnhm-1154414_3.avif"
+    ],
+    "surfaceTone": "#F2F1EE",
+    "accentTone": "#18181B",
+    "description": "Give a professional touch to your hair with the The Ordinary Multipeptide Hair Density Serum Mini (30 ml). This leave-in hair serum contains plant-based extracts to offer fuller-looking hair. It is a soothing serum that calms irritated and inflamed scalp. The Ordinary scalp serum is also a lightweight serum that allows fast absorption in the scalp. Key.",
+    "keyIngredients": [
+      "REDENSYL & Procapil Complexes",
+      "Baicapil & Caffeine",
+      "Multi-Peptide Scalp Base"
+    ],
+    "howToUse": "Apply a few drops onto a clean, dry scalp once daily at bedtime and massage in thoroughly without rinsing.",
+    "variants": [
+      {
+        "label": "30 ml",
+        "price": 1215,
+        "mrp": 1350
+      }
+    ]
+  },
+  {
+    "id": "bf-2115",
+    "slug": "the-ordinary-natural-moisturizing-factors-ha-hair-serum-60-ml",
+    "category": "skin",
+    "subCategory": "Serums & Essence",
+    "brand": "The Ordinary",
+    "name": "Natural Moisturizing Factors + HA Hair Serum (60 ml)",
+    "subtitle": "60 ml · REDENSYL & Procapil Complexes, Baicapil & Caffeine",
+    "price": 1485,
+    "mrp": 1650,
+    "tag": "Weekly Deal",
+    "rating": 4.7,
+    "reviewCount": 143,
+    "inStock": true,
+    "visualForm": "serum",
+    "imageUrl": "https://media.beautiful.in/media/catalog/product/cache/7c9a3bac3226bb16a4e00479967ed6c2/x/f/xfz0yd6jkt-1154591_7.avif",
+    "galleryImages": [
+      "https://media.beautiful.in/media/catalog/product/cache/7c9a3bac3226bb16a4e00479967ed6c2/x/f/xfz0yd6jkt-1154591_7.avif",
+      "https://media.beautiful.in/media/catalog/product/cache/7c9a3bac3226bb16a4e00479967ed6c2/0/r/0rtcdketcg-1154591_6.avif",
+      "https://media.beautiful.in/media/catalog/product/cache/7c9a3bac3226bb16a4e00479967ed6c2/g/h/gh4frpkla9-1154591_5.avif",
+      "https://media.beautiful.in/media/catalog/product/cache/7c9a3bac3226bb16a4e00479967ed6c2/1/2/12b-4-6znx-1154591_4.avif",
+      "https://media.beautiful.in/media/catalog/product/cache/7c9a3bac3226bb16a4e00479967ed6c2/l/j/ljgjidzkbe-1154591_3.avif",
+      "https://media.beautiful.in/media/catalog/product/cache/7c9a3bac3226bb16a4e00479967ed6c2/l/d/ldoa9jxosl-1154591_2.avif",
+      "https://media.beautiful.in/media/catalog/product/cache/7c9a3bac3226bb16a4e00479967ed6c2/l/d/ldp7ehdrgh-1154591_1.avif"
+    ],
+    "surfaceTone": "#F2F1EE",
+    "accentTone": "#18181B",
+    "description": "Provide gentle care for your scalp with the The Ordinary Natural Moisturizing Factors + Ha for Scalp (60 ml). This hydrating scalp serum contains hyaluronic acid to moisturize and prevent itchiness. The Ordinary serum has a creamy texture that spreads quickly on the scalp for an instant soothing effect. Plus, this calming scalp serum contains squalene.",
+    "keyIngredients": [
+      "REDENSYL & Procapil Complexes",
+      "Baicapil & Caffeine",
+      "Multi-Peptide Scalp Base"
+    ],
+    "howToUse": "Apply a few drops onto a clean, dry scalp once daily at bedtime and massage in thoroughly without rinsing.",
+    "variants": [
+      {
+        "label": "60 ml",
+        "price": 1485,
+        "mrp": 1650
+      }
+    ]
+  },
+  {
+    "id": "bf-2116",
+    "slug": "the-ordinary-multi-peptide-serum-for-hair-density-60-ml",
+    "category": "skin",
+    "subCategory": "Serums & Essence",
+    "brand": "The Ordinary",
+    "name": "Multi-Peptide Serum For Hair Density (60 ml)",
+    "subtitle": "60 ml · REDENSYL & Procapil Complexes, Baicapil & Caffeine",
+    "price": 2112,
+    "mrp": 2150,
+    "tag": "Weekly Deal",
+    "rating": 4.8,
+    "reviewCount": 160,
+    "inStock": true,
+    "visualForm": "serum",
+    "imageUrl": "https://media.beautiful.in/media/catalog/product/cache/7c9a3bac3226bb16a4e00479967ed6c2/p/j/pjt3evwne-1154590_9.avif",
+    "galleryImages": [
+      "https://media.beautiful.in/media/catalog/product/cache/7c9a3bac3226bb16a4e00479967ed6c2/p/j/pjt3evwne-1154590_9.avif",
+      "https://media.beautiful.in/media/catalog/product/cache/7c9a3bac3226bb16a4e00479967ed6c2/_/w/_wtleoljlx-1154590_1.avif",
+      "https://media.beautiful.in/media/catalog/product/cache/7c9a3bac3226bb16a4e00479967ed6c2/b/v/bvp4ubtc0z-1154590_4.avif",
+      "https://media.beautiful.in/media/catalog/product/cache/7c9a3bac3226bb16a4e00479967ed6c2/c/k/ckk_6snsj5-1154590_6.avif",
+      "https://media.beautiful.in/media/catalog/product/cache/7c9a3bac3226bb16a4e00479967ed6c2/c/s/csptednpkn-1154590_3.avif",
+      "https://media.beautiful.in/media/catalog/product/cache/7c9a3bac3226bb16a4e00479967ed6c2/e/g/eg9izmgref-1154590_7.avif",
+      "https://media.beautiful.in/media/catalog/product/cache/7c9a3bac3226bb16a4e00479967ed6c2/j/a/jaca-doka_-1154590_2.avif",
+      "https://media.beautiful.in/media/catalog/product/cache/7c9a3bac3226bb16a4e00479967ed6c2/k/7/k7zxviysou-1154590_5.avif",
+      "https://media.beautiful.in/media/catalog/product/cache/7c9a3bac3226bb16a4e00479967ed6c2/q/g/qgnzzgmy70-1154590_8.avif"
+    ],
+    "surfaceTone": "#F2F1EE",
+    "accentTone": "#18181B",
+    "description": "Volumize your hair with the The Ordinary Multi-Peptide Serum for Hair Density (60 ml). This hair-thickening serum contains peptide-based actives such as redensyl and procapil to activate hair follicles and improve hair health for thicker locks. The Ordinary hair serum has a non-greasy, leave-in formula suitable for everyday use. Plus, this.",
+    "keyIngredients": [
+      "REDENSYL & Procapil Complexes",
+      "Baicapil & Caffeine",
+      "Multi-Peptide Scalp Base"
+    ],
+    "howToUse": "Apply a few drops onto a clean, dry scalp once daily at bedtime and massage in thoroughly without rinsing.",
+    "variants": [
+      {
+        "label": "60 ml",
+        "price": 2112,
+        "mrp": 2150
+      }
+    ]
+  },
+  {
+    "id": "bf-2117",
+    "slug": "the-ordinary-niacinamide-5-face-and-body-emulsion-100-ml",
+    "category": "skin",
+    "subCategory": "Serums & Essence",
+    "brand": "The Ordinary",
+    "name": "Niacinamide 5% Face And Body Emulsion (100 ml)",
+    "subtitle": "100 ml · Niacinamide (Vitamin B3), Zinc PCA",
+    "price": 1260,
+    "mrp": 1400,
+    "tag": "Weekly Deal",
+    "rating": 4.9,
+    "reviewCount": 37,
+    "inStock": true,
+    "visualForm": "serum",
+    "imageUrl": "https://media.beautiful.in/media/catalog/product/cache/7c9a3bac3226bb16a4e00479967ed6c2/d/a/daea407theci00000115_5.avif",
+    "galleryImages": [
+      "https://media.beautiful.in/media/catalog/product/cache/7c9a3bac3226bb16a4e00479967ed6c2/d/a/daea407theci00000115_5.avif",
+      "https://media.beautiful.in/media/catalog/product/cache/7c9a3bac3226bb16a4e00479967ed6c2/d/a/daea407theci00000115_1.avif",
+      "https://media.beautiful.in/media/catalog/product/cache/7c9a3bac3226bb16a4e00479967ed6c2/d/a/daea407theci00000115_2.avif",
+      "https://media.beautiful.in/media/catalog/product/cache/7c9a3bac3226bb16a4e00479967ed6c2/d/a/daea407theci00000115_3.avif",
+      "https://media.beautiful.in/media/catalog/product/cache/7c9a3bac3226bb16a4e00479967ed6c2/d/a/daea407theci00000115_4.avif",
+      "https://media.beautiful.in/media/catalog/product/cache/7c9a3bac3226bb16a4e00479967ed6c2/d/a/daea407theci00000115_6.avif"
+    ],
+    "surfaceTone": "#F2F1EE",
+    "accentTone": "#18181B",
+    "description": "Niacinamide 5% Face and Body Emulsion is a multi-functional formula that helps fade the look of dark spots on the face and body for a more even-looking skin tone. Tested on all skin tones, it targets the appearance of dark spots across the face, neck, chest, and arms - key areas prone to uneven skin tone for a more uniform tone across face and body. It.",
+    "keyIngredients": [
+      "Niacinamide (Vitamin B3)",
+      "Zinc PCA",
+      "Humectant Base"
+    ],
+    "howToUse": "Apply a few drops to the face in the morning and/or evening after cleansing and before heavier creams.",
+    "variants": [
+      {
+        "label": "100 ml",
+        "price": 1260,
+        "mrp": 1400
+      }
+    ]
+  },
+  {
+    "id": "bf-2118",
+    "slug": "the-ordinary-squalane-amino-acids-lip-balm-15-ml",
+    "category": "skin",
+    "subCategory": "Lip Care",
+    "brand": "The Ordinary",
+    "name": "Squalane + Amino Acids Lip Balm (15 ml)",
+    "subtitle": "15 ml · 100% Plant-Derived Squalane, Amino Acids Blend",
+    "price": 855,
+    "mrp": 950,
+    "tag": "Weekly Deal",
+    "rating": 4.5,
+    "reviewCount": 54,
+    "inStock": true,
+    "visualForm": "lotion",
+    "imageUrl": "https://media.beautiful.in/media/catalog/product/cache/7c9a3bac3226bb16a4e00479967ed6c2/5/1/51sd8gkkiul._sl1500_.jpg",
+    "galleryImages": [
+      "https://media.beautiful.in/media/catalog/product/cache/7c9a3bac3226bb16a4e00479967ed6c2/5/1/51sd8gkkiul._sl1500_.jpg",
+      "https://media.beautiful.in/media/catalog/product/cache/7c9a3bac3226bb16a4e00479967ed6c2/8/1/81v0l5xmtml._sl1500_.jpg",
+      "https://media.beautiful.in/media/catalog/product/cache/7c9a3bac3226bb16a4e00479967ed6c2/6/1/61zmitwppal._sl1500_.jpg",
+      "https://media.beautiful.in/media/catalog/product/cache/7c9a3bac3226bb16a4e00479967ed6c2/7/1/7120symd5gl._sl1500_.jpg"
+    ],
+    "surfaceTone": "#F2F1EE",
+    "accentTone": "#18181B",
+    "description": "The Ordinary Squalane + Amino Acids Lip Balm instantly hydrates and replenishes dry lips. The balm-like formulation leaves lips feeling immediately moisturized, nourished and softened, and offers long-lasting benefits through all-day hydration.",
+    "keyIngredients": [
+      "100% Plant-Derived Squalane",
+      "Amino Acids Blend"
+    ],
+    "howToUse": "Apply evenly to lips as needed throughout the day for barrier hydration.",
+    "variants": [
+      {
+        "label": "15 ml",
+        "price": 855,
+        "mrp": 950
+      }
+    ]
+  },
+  {
+    "id": "bf-2119",
+    "slug": "the-ordinary-ascorbyl-glucoside-solution-12-face-serum-30-ml",
+    "category": "skin",
+    "subCategory": "Serums & Essence",
+    "brand": "The Ordinary",
+    "name": "Ascorbyl Glucoside Solution 12% Face Serum (30 ml)",
+    "subtitle": "30 ml · Vitamin C Derivative, Hyaluronic Acid Spheres",
+    "price": 1595,
+    "mrp": 1775,
+    "tag": "Weekly Deal",
+    "rating": 4.6,
+    "reviewCount": 71,
+    "inStock": true,
+    "visualForm": "serum",
+    "imageUrl": "https://media.beautiful.in/media/catalog/product/cache/7c9a3bac3226bb16a4e00479967ed6c2/6/1/61z0ebklqml._sl1500_.jpg",
+    "galleryImages": [
+      "https://media.beautiful.in/media/catalog/product/cache/7c9a3bac3226bb16a4e00479967ed6c2/6/1/61z0ebklqml._sl1500_.jpg",
+      "https://media.beautiful.in/media/catalog/product/cache/7c9a3bac3226bb16a4e00479967ed6c2/2/f/2f64156769915195668_1.avif",
+      "https://media.beautiful.in/media/catalog/product/cache/7c9a3bac3226bb16a4e00479967ed6c2/2/f/2f64156769915195668_2.avif",
+      "https://media.beautiful.in/media/catalog/product/cache/7c9a3bac3226bb16a4e00479967ed6c2/2/f/2f64156769915195668_3.avif",
+      "https://media.beautiful.in/media/catalog/product/cache/7c9a3bac3226bb16a4e00479967ed6c2/2/f/2f64156769915195668_4.avif",
+      "https://media.beautiful.in/media/catalog/product/cache/7c9a3bac3226bb16a4e00479967ed6c2/2/f/2f64156769915195668_5.avif",
+      "https://media.beautiful.in/media/catalog/product/cache/7c9a3bac3226bb16a4e00479967ed6c2/2/f/2f64156769915195668_6.avif",
+      "https://media.beautiful.in/media/catalog/product/cache/7c9a3bac3226bb16a4e00479967ed6c2/2/f/2f64156769915195668_7.avif"
+    ],
+    "surfaceTone": "#F2F1EE",
+    "accentTone": "#18181B",
+    "description": "A vitamin C serum that brightens. Targets: Dullness, signs of ageing, antioxidant support, uneven skin tone Suitable for: All skin types Format: Water-based serum Key Ingredient: Ascorbyl Glucoside (Vitamin C) Ascorbyl Glucoside Solution 12% offers a lightweight, water-based formula that helps reduce signs of aging by brightening and balancing uneven.",
+    "keyIngredients": [
+      "Vitamin C Derivative",
+      "Hyaluronic Acid Spheres",
+      "Antioxidant Emollients"
+    ],
+    "howToUse": "Apply a few drops to the face in the morning and/or evening after cleansing and before heavier creams.",
+    "variants": [
+      {
+        "label": "30 ml",
+        "price": 1595,
+        "mrp": 1775
+      }
+    ]
+  },
+  {
+    "id": "bf-2120",
+    "slug": "the-ordinary-multi-peptide-ha-face-serum-30-ml",
+    "category": "skin",
+    "subCategory": "Serums & Essence",
+    "brand": "The Ordinary",
+    "name": "Multi-Peptide + HA Face Serum (30 ml)",
+    "subtitle": "30 ml · Matrixyl 3000 & Synthe-6, SYN-AKE & ARGIRELOX Peptides",
+    "price": 1530,
+    "mrp": 1700,
+    "tag": "Weekly Deal",
+    "rating": 4.7,
+    "reviewCount": 88,
+    "inStock": true,
+    "visualForm": "serum",
+    "imageUrl": "https://media.beautiful.in/media/catalog/product/cache/7c9a3bac3226bb16a4e00479967ed6c2/c/t/ct206330-theordinary_multi-peptide_ha_serum_30ml_3.jpg",
+    "galleryImages": [
+      "https://media.beautiful.in/media/catalog/product/cache/7c9a3bac3226bb16a4e00479967ed6c2/c/t/ct206330-theordinary_multi-peptide_ha_serum_30ml_3.jpg",
+      "https://media.beautiful.in/media/catalog/product/cache/7c9a3bac3226bb16a4e00479967ed6c2/t/q/tq5jize_uv-1154589_1.jpg",
+      "https://media.beautiful.in/media/catalog/product/cache/7c9a3bac3226bb16a4e00479967ed6c2/v/w/vwigztl43k-1154589_5.jpg",
+      "https://media.beautiful.in/media/catalog/product/cache/7c9a3bac3226bb16a4e00479967ed6c2/2/l/2litv9ovpk-1154589_3.jpg",
+      "https://media.beautiful.in/media/catalog/product/cache/7c9a3bac3226bb16a4e00479967ed6c2/g/1/g1q7rjpgl-1154589_6.jpg",
+      "https://media.beautiful.in/media/catalog/product/cache/7c9a3bac3226bb16a4e00479967ed6c2/g/e/geyxtqlgho-1154589_2.jpg",
+      "https://media.beautiful.in/media/catalog/product/cache/7c9a3bac3226bb16a4e00479967ed6c2/j/j/jjrkwpatzk-1154589_4.jpg"
+    ],
+    "surfaceTone": "#F2F1EE",
+    "accentTone": "#18181B",
+    "description": "Fights signs of aging on your skin with the The Ordinary Multi Peptide + HA Serum (30 ml). This hydrating serum contains hyaluronic acid to moisturize and prevent over-dryness. The Ordinary serum has a weightless texture that absorbs quickly and is suitable for aging skin. Plus, this plumping serum contains three potent peptide complexes to target lines,.",
+    "keyIngredients": [
+      "Matrixyl 3000 & Synthe-6",
+      "SYN-AKE & ARGIRELOX Peptides",
+      "Hyaluronic Acid"
+    ],
+    "howToUse": "Apply a few drops to the face in the morning and/or evening after cleansing and before heavier creams.",
+    "variants": [
+      {
+        "label": "30 ml",
+        "price": 1530,
+        "mrp": 1700
+      }
+    ]
+  },
+  {
+    "id": "bf-2121",
+    "slug": "the-ordinary-100-organic-cold-pressed-rose-hip-seed-oil-30-ml",
+    "category": "skin",
+    "subCategory": "Serums & Essence",
+    "brand": "The Ordinary",
+    "name": "100% Organic Cold-Pressed Rose Hip Seed Oil (30 ml)",
+    "subtitle": "30 ml · 100% Organic Cold-Pressed Rose Hip Seed Oil, Linoleic & Linolenic Fatty Acids",
+    "price": 1125,
+    "mrp": 1250,
+    "tag": "Weekly Deal",
+    "rating": 4.8,
+    "reviewCount": 105,
+    "inStock": true,
+    "visualForm": "serum",
+    "imageUrl": "https://media.beautiful.in/media/catalog/product/cache/7c9a3bac3226bb16a4e00479967ed6c2/r/d/rdn-100pct-organic-cold-pressed-rose-hip-seed-oil-30ml_1.png",
+    "galleryImages": [
+      "https://media.beautiful.in/media/catalog/product/cache/7c9a3bac3226bb16a4e00479967ed6c2/r/d/rdn-100pct-organic-cold-pressed-rose-hip-seed-oil-30ml_1.png",
+      "https://media.beautiful.in/media/catalog/product/cache/7c9a3bac3226bb16a4e00479967ed6c2/f/y/fy25-d41247-ord-web-pdp-100-rose-hip-oil-1x1-en-4b.jpg",
+      "https://media.beautiful.in/media/catalog/product/cache/7c9a3bac3226bb16a4e00479967ed6c2/f/y/fy25-d41247-ord-web-pdp-100-rose-hip-oil-1x1-en-3a.jpg",
+      "https://media.beautiful.in/media/catalog/product/cache/7c9a3bac3226bb16a4e00479967ed6c2/f/y/fy25-d41247-ord-web-pdp-100-rose-hip-oil-1x1-en-2.jpg",
+      "https://media.beautiful.in/media/catalog/product/cache/7c9a3bac3226bb16a4e00479967ed6c2/f/y/fy25-d41247-ord-web-pdp-100-rose-hip-oil-1x1-en-5.jpg"
+    ],
+    "surfaceTone": "#F2F1EE",
+    "accentTone": "#18181B",
+    "description": "100% Organic Cold-Pressed Rosehip Seed Oil naturally hydrates skin to help address signs of aging by brightening and balancing uneven skin tone, supporting skin elasticity, and promoting supple, more radiant-looking skin. It's made of 100% organic rosehip seed oil that is cold-pressed to retain its potency and is gentle enough for daily use. Our Rose Hip.",
+    "keyIngredients": [
+      "100% Organic Cold-Pressed Rose Hip Seed Oil",
+      "Linoleic & Linolenic Fatty Acids"
+    ],
+    "howToUse": "Apply a few drops to the face in the morning and/or evening after cleansing and before heavier creams.",
+    "variants": [
+      {
+        "label": "30 ml",
+        "price": 1125,
+        "mrp": 1250
+      }
+    ]
+  },
+  {
+    "id": "bf-2122",
+    "slug": "the-ordinary-saccharomyces-ferment-30-milky-face-toner-100-ml",
+    "category": "skin",
+    "subCategory": "Toners",
+    "brand": "The Ordinary",
+    "name": "Saccharomyces Ferment 30% Milky Face Toner (100 ml)",
+    "subtitle": "100 ml · 30% Saccharomyces Ferment, 3% N-Acetylglucosamine",
+    "price": 1350,
+    "mrp": 1500,
+    "tag": "Weekly Deal",
+    "rating": 4.9,
+    "reviewCount": 122,
+    "inStock": true,
+    "visualForm": "mist",
+    "imageUrl": "https://media.beautiful.in/media/catalog/product/cache/7c9a3bac3226bb16a4e00479967ed6c2/8/8/88a48a1theci00000104_2.avif",
+    "galleryImages": [
+      "https://media.beautiful.in/media/catalog/product/cache/7c9a3bac3226bb16a4e00479967ed6c2/8/8/88a48a1theci00000104_2.avif",
+      "https://media.beautiful.in/media/catalog/product/cache/7c9a3bac3226bb16a4e00479967ed6c2/8/8/88a48a1theci00000104_1.avif",
+      "https://media.beautiful.in/media/catalog/product/cache/7c9a3bac3226bb16a4e00479967ed6c2/8/8/88a48a1theci00000104_3.avif",
+      "https://media.beautiful.in/media/catalog/product/cache/7c9a3bac3226bb16a4e00479967ed6c2/8/8/88a48a1theci00000104_4.avif",
+      "https://media.beautiful.in/media/catalog/product/cache/7c9a3bac3226bb16a4e00479967ed6c2/8/8/88a48a1theci00000104_5.avif",
+      "https://media.beautiful.in/media/catalog/product/cache/7c9a3bac3226bb16a4e00479967ed6c2/8/8/88a48a1theci00000104_6.avif",
+      "https://media.beautiful.in/media/catalog/product/cache/7c9a3bac3226bb16a4e00479967ed6c2/8/8/88a48a1theci00000104_7.avif",
+      "https://media.beautiful.in/media/catalog/product/cache/7c9a3bac3226bb16a4e00479967ed6c2/8/8/88a48a1theci00000104_8.avif",
+      "https://media.beautiful.in/media/catalog/product/cache/7c9a3bac3226bb16a4e00479967ed6c2/8/8/88a48a1theci00000104_9.avif",
+      "https://media.beautiful.in/media/catalog/product/cache/7c9a3bac3226bb16a4e00479967ed6c2/8/8/88a48a1theci00000104_10.avif"
+    ],
+    "surfaceTone": "#F2F1EE",
+    "accentTone": "#18181B",
+    "description": "Saccharomyces Ferment 30% Milky Toner gently exfoliates for smoother, more hydrated, and radiant skin. Through this gentle exfoliation, it helps to reduce textural irregularities, smooth skin texture, and the look of dark spots, resulting in brighter, more radiant skin. Saccharomyces Ferment 30% Milky Toner has an exceptionally lightweight texture and is.",
+    "keyIngredients": [
+      "30% Saccharomyces Ferment",
+      "3% N-Acetylglucosamine",
+      "Squalane"
+    ],
+    "howToUse": "Saturate a cotton pad or press gently into clean, dry skin once daily in the evening.",
+    "variants": [
+      {
+        "label": "100 ml",
+        "price": 1350,
+        "mrp": 1500
+      }
+    ]
+  },
+  {
+    "id": "bf-2123",
+    "slug": "the-ordinary-hyaluronic-acid-2-b5-face-serum-30-ml",
+    "category": "skin",
+    "subCategory": "Serums & Essence",
+    "brand": "The Ordinary",
+    "name": "Hyaluronic Acid 2% + B5 Face Serum (30 ml)",
+    "subtitle": "30 ml · Multi-Molecular Hyaluronic Acid, Pro-Vitamin B5 (Panthenol)",
+    "price": 900,
+    "mrp": 1000,
+    "tag": "Weekly Deal",
+    "rating": 4.5,
+    "reviewCount": 139,
+    "inStock": true,
+    "visualForm": "serum",
+    "imageUrl": "https://media.beautiful.in/media/catalog/product/cache/7c9a3bac3226bb16a4e00479967ed6c2/-/z/-zsttylqio-1154417_9.avif",
+    "galleryImages": [
+      "https://media.beautiful.in/media/catalog/product/cache/7c9a3bac3226bb16a4e00479967ed6c2/-/z/-zsttylqio-1154417_9.avif",
+      "https://media.beautiful.in/media/catalog/product/cache/7c9a3bac3226bb16a4e00479967ed6c2/b/k/bkceahhvjd-1154417_8.avif",
+      "https://media.beautiful.in/media/catalog/product/cache/7c9a3bac3226bb16a4e00479967ed6c2/8/8/88a48a1theci00000093_5.avif",
+      "https://media.beautiful.in/media/catalog/product/cache/7c9a3bac3226bb16a4e00479967ed6c2/o/1/o12a4acg-k-1154417_7.avif",
+      "https://media.beautiful.in/media/catalog/product/cache/7c9a3bac3226bb16a4e00479967ed6c2/q/i/qijsgdm6cx-1154417_6.avif",
+      "https://media.beautiful.in/media/catalog/product/cache/7c9a3bac3226bb16a4e00479967ed6c2/8/8/88a48a1theci00000093_4.avif",
+      "https://media.beautiful.in/media/catalog/product/cache/7c9a3bac3226bb16a4e00479967ed6c2/8/8/88a48a1theci00000093_3.avif"
+    ],
+    "surfaceTone": "#F2F1EE",
+    "accentTone": "#18181B",
+    "description": "Embrace the beauty of rejuvenated skin with the The Ordinary Hyaluronic Acid 2% + B5 V2 Next Gen (30 ml). This vitamin B5-infused serum retains moisture in the skin to offer a plumped appearance. It is a nourishing serum that supports the skin barrier and improves elasticity. The Ordinary face serum is also an age-defying serum that reduces fine dry.",
+    "keyIngredients": [
+      "Multi-Molecular Hyaluronic Acid",
+      "Pro-Vitamin B5 (Panthenol)",
+      "Ceramide-Supporting Base"
+    ],
+    "howToUse": "Apply a few drops to the face in the morning and/or evening after cleansing and before heavier creams.",
+    "variants": [
+      {
+        "label": "30 ml",
+        "price": 900,
+        "mrp": 1000
+      }
+    ]
+  },
+  {
+    "id": "bf-2124",
+    "slug": "the-ordinary-high-adherence-silicone-primer-30-ml",
+    "category": "skin",
+    "subCategory": "Serums & Essence",
+    "brand": "The Ordinary",
+    "name": "High-Adherence Silicone Primer (30 ml)",
+    "subtitle": "30 ml · Active Clinical Actives, Dermatologist-Tested Vehicle",
+    "price": 950,
+    "mrp": null,
+    "tag": "New",
+    "rating": 4.6,
+    "reviewCount": 156,
+    "inStock": true,
+    "visualForm": "serum",
+    "imageUrl": "https://media.beautiful.in/media/catalog/product/cache/7c9a3bac3226bb16a4e00479967ed6c2/_/7/_769915190762-main.jpg",
+    "galleryImages": [
+      "https://media.beautiful.in/media/catalog/product/cache/7c9a3bac3226bb16a4e00479967ed6c2/_/7/_769915190762-main.jpg"
+    ],
+    "surfaceTone": "#F2F1EE",
+    "accentTone": "#18181B",
+    "description": "This formula uses advanced adaptive silicones to act as a matte, hydrating, blurring primer for makeup that looks higher in definition and adheres for longer. The formula can also be used alone as a non-greasy hydrator that reduces the looks of pores and of imperfections. Directions Use as the last step in skincare regimen either on its own or as a.",
+    "keyIngredients": [
+      "Active Clinical Actives",
+      "Dermatologist-Tested Vehicle"
+    ],
+    "howToUse": "Apply a few drops to the face in the morning and/or evening after cleansing and before heavier creams.",
+    "variants": [
+      {
+        "label": "30 ml",
+        "price": 950,
+        "mrp": null
+      }
+    ]
+  },
+  {
+    "id": "bf-2125",
+    "slug": "the-ordinary-aha-30-bha-2-peeling-solution-30-ml",
+    "category": "skin",
+    "subCategory": "Serums & Essence",
+    "brand": "The Ordinary",
+    "name": "AHA 30% + BHA 2% Peeling Solution (30 ml)",
+    "subtitle": "30 ml · 30% Alpha Hydroxy Acids, 2% Salicylic Acid (BHA)",
+    "price": 855,
+    "mrp": 950,
+    "tag": "Weekly Deal",
+    "rating": 4.7,
+    "reviewCount": 33,
+    "inStock": true,
+    "visualForm": "serum",
+    "imageUrl": "https://media.beautiful.in/media/catalog/product/cache/7c9a3bac3226bb16a4e00479967ed6c2/_/7/_769915191004-main.jpg",
+    "galleryImages": [
+      "https://media.beautiful.in/media/catalog/product/cache/7c9a3bac3226bb16a4e00479967ed6c2/_/7/_769915191004-main.jpg"
+    ],
+    "surfaceTone": "#F2F1EE",
+    "accentTone": "#18181B",
+    "description": "With 30% Alpha Hydroxy Acids (Glycolic/Lactic/Tartaric/Citric), 2% Beta Hydroxy Acid (Salicylic Acid), Hyaluronic Acid Crosspolymer, Vitamin B5, Black Carrot and Tasmanian Pepperberry Alpha hydroxy acids (AHA) exfoliate the skin's topmost surface for a brighter and more even appearance. Beta hydroxy acids (BHA) also exfoliate the skin with an extended.",
+    "keyIngredients": [
+      "30% Alpha Hydroxy Acids",
+      "2% Salicylic Acid (BHA)",
+      "Tasmanian Pepperberry Extract"
+    ],
+    "howToUse": "Apply evenly to clean, dry skin for no more than 10 minutes, then rinse thoroughly with lukewarm water; use up to twice weekly.",
+    "variants": [
+      {
+        "label": "30 ml",
+        "price": 855,
+        "mrp": 950
+      }
+    ]
+  },
+  {
+    "id": "bf-2126",
+    "slug": "the-ordinary-glycolic-acid-7-toning-solution-240-ml",
+    "category": "skin",
+    "subCategory": "Toners",
+    "brand": "The Ordinary",
+    "name": "Glycolic Acid 7% Toning Solution (240 ml)",
+    "subtitle": "240 ml · 7% Glycolic Acid (AHA), Tasmanian Pepperberry",
+    "price": 2034,
+    "mrp": null,
+    "tag": "New",
+    "rating": 4.8,
+    "reviewCount": 50,
+    "inStock": true,
+    "visualForm": "mist",
+    "imageUrl": "https://media.beautiful.in/media/catalog/product/cache/7c9a3bac3226bb16a4e00479967ed6c2/_/7/_769915190977-main.jpg",
+    "galleryImages": [
+      "https://media.beautiful.in/media/catalog/product/cache/7c9a3bac3226bb16a4e00479967ed6c2/_/7/_769915190977-main.jpg"
+    ],
+    "surfaceTone": "#F2F1EE",
+    "accentTone": "#18181B",
+    "description": "Glycolic Acid is an alpha hydroxy acid that exfoliates the skin. This 7% toning solution offers mild exfoliation for improved skin radiance and visible clarity. The formula also improves the appearance of skin texture with continued use. This formula contains a studied Tasmanian Pepperberry derivative to help reduce irritation associated with acid use..",
+    "keyIngredients": [
+      "7% Glycolic Acid (AHA)",
+      "Tasmanian Pepperberry",
+      "Aloe Barbadensis Leaf Water"
+    ],
+    "howToUse": "Saturate a cotton pad or press gently into clean, dry skin once daily in the evening.",
+    "variants": [
+      {
+        "label": "240 ml",
+        "price": 2034,
+        "mrp": null
+      }
+    ]
+  },
+  {
+    "id": "bf-2127",
+    "slug": "the-ordinary-lactic-acid-5-ha-30-ml",
+    "category": "skin",
+    "subCategory": "Serums & Essence",
+    "brand": "The Ordinary",
+    "name": "Lactic Acid 5% + HA (30 ml)",
+    "subtitle": "30 ml · Lactic Acid, Hyaluronic Acid Crosspolymer",
+    "price": 1250,
+    "mrp": null,
+    "tag": "New",
+    "rating": 4.9,
+    "reviewCount": 67,
+    "inStock": true,
+    "visualForm": "serum",
+    "imageUrl": "https://media.beautiful.in/media/catalog/product/cache/7c9a3bac3226bb16a4e00479967ed6c2/_/7/_769915190281-main.jpg",
+    "galleryImages": [
+      "https://media.beautiful.in/media/catalog/product/cache/7c9a3bac3226bb16a4e00479967ed6c2/_/7/_769915190281-main.jpg"
+    ],
+    "surfaceTone": "#F2F1EE",
+    "accentTone": "#18181B",
+    "description": "Lactic Acid is an alpha hydroxy acid that exfoliates the skin. This 5% formulation offers very mild exfoliation and is supported with a purified Tasmanian pepperberry known to reduce signs of inflammation and sensitivity that is often associated with exfoliation. This formula contains a studied Tasmanian Pepperberry derivative to help reduce irritation.",
+    "keyIngredients": [
+      "Lactic Acid",
+      "Hyaluronic Acid Crosspolymer",
+      "Tasmanian Pepperberry"
+    ],
+    "howToUse": "Apply a few drops to the face in the morning and/or evening after cleansing and before heavier creams.",
+    "variants": [
+      {
+        "label": "30 ml",
+        "price": 1250,
+        "mrp": null
+      }
+    ]
+  },
+  {
+    "id": "bf-2128",
+    "slug": "the-ordinary-natural-moisturizing-factors-ha-30-ml",
+    "category": "skin",
+    "subCategory": "Moisturizers",
+    "brand": "The Ordinary",
+    "name": "Natural Moisturizing Factors + HA (30 ml)",
+    "subtitle": "30 ml · Active Clinical Actives, Dermatologist-Tested Vehicle",
+    "price": 1200,
+    "mrp": null,
+    "tag": "New",
+    "rating": 4.5,
+    "reviewCount": 84,
+    "inStock": true,
+    "visualForm": "lotion",
+    "imageUrl": "https://media.beautiful.in/media/catalog/product/cache/7c9a3bac3226bb16a4e00479967ed6c2/_/7/_769915190731-main.jpg",
+    "galleryImages": [
+      "https://media.beautiful.in/media/catalog/product/cache/7c9a3bac3226bb16a4e00479967ed6c2/_/7/_769915190731-main.jpg"
+    ],
+    "surfaceTone": "#F2F1EE",
+    "accentTone": "#18181B",
+    "description": "This formula offers non-greasy hydration that acts as a direct topical supplement of impaired NMF components. It contains 11 amino acids, phospholipids, alpha/beta/gamma fatty acids, triglycerides, sterols and sterol esters, glycerin, ceramide precursors, urea, saccharides, sodium PCA and hyaluronic acid. It offers immediate hydration and lasting results.",
+    "keyIngredients": [
+      "Active Clinical Actives",
+      "Dermatologist-Tested Vehicle"
+    ],
+    "howToUse": "Apply a few drops to the face in the morning and/or evening after cleansing and before heavier creams.",
+    "variants": [
+      {
+        "label": "30 ml",
+        "price": 1200,
+        "mrp": null
+      }
+    ]
+  },
+  {
+    "id": "bf-2129",
+    "slug": "the-ordinary-argireline-solution-10-30-ml",
+    "category": "skin",
+    "subCategory": "Serums & Essence",
+    "brand": "The Ordinary",
+    "name": "Argireline Solution 10% (30 ml)",
+    "subtitle": "30 ml · 10% Acetyl Hexapeptide-8 (Argireline), Hydrating Propanediol Base",
+    "price": 1250,
+    "mrp": null,
+    "tag": "New",
+    "rating": 4.6,
+    "reviewCount": 101,
+    "inStock": true,
+    "visualForm": "serum",
+    "imageUrl": "https://media.beautiful.in/media/catalog/product/cache/7c9a3bac3226bb16a4e00479967ed6c2/_/7/_769915190946-main.jpg",
+    "galleryImages": [
+      "https://media.beautiful.in/media/catalog/product/cache/7c9a3bac3226bb16a4e00479967ed6c2/_/7/_769915190946-main.jpg"
+    ],
+    "surfaceTone": "#F2F1EE",
+    "accentTone": "#18181B",
+    "description": "ARGIRELINE is a trademark owned by Barcelona-based Lipotec S.A.U. It is a proprietary solution of Acetyl Hexapeptide-8. Controlled studies have shown that ARGIRELINE improves the appearance of facial areas prone to developing dynamic folds, including around the eyes and in the forehead area. Directions Apply a few drops on the forehead and around the.",
+    "keyIngredients": [
+      "10% Acetyl Hexapeptide-8 (Argireline)",
+      "Hydrating Propanediol Base"
+    ],
+    "howToUse": "Apply a few drops to the face in the morning and/or evening after cleansing and before heavier creams.",
+    "variants": [
+      {
+        "label": "30 ml",
+        "price": 1250,
+        "mrp": null
+      }
+    ]
+  },
+  {
+    "id": "bf-2130",
+    "slug": "the-ordinary-retinol-0-2-in-squalane-30-ml",
+    "category": "skin",
+    "subCategory": "Serums & Essence",
+    "brand": "The Ordinary",
+    "name": "Retinol 0.2% in Squalane (30 ml)",
+    "subtitle": "30 ml · Stabilized Pure Retinol, Plant-Derived Squalane",
+    "price": 1080,
+    "mrp": null,
+    "tag": "New",
+    "rating": 4.7,
+    "reviewCount": 118,
+    "inStock": true,
+    "visualForm": "serum",
+    "imageUrl": "https://media.beautiful.in/media/catalog/product/cache/7c9a3bac3226bb16a4e00479967ed6c2/_/7/_769915193985-main.jpg",
+    "galleryImages": [
+      "https://media.beautiful.in/media/catalog/product/cache/7c9a3bac3226bb16a4e00479967ed6c2/_/7/_769915193985-main.jpg"
+    ],
+    "surfaceTone": "#F2F1EE",
+    "accentTone": "#18181B",
+    "description": "This water-free solution contains 0.2% pure Retinol, an ingredient that can reduce the appearances of fine lines, of photo damage and of general skin aging. While Retinol has been studied extensively, it is irritating to the skin and newer technologies exist that mimic the visible effects of Retinol without causing skin irritation. Directions Apply a.",
+    "keyIngredients": [
+      "Stabilized Pure Retinol",
+      "Plant-Derived Squalane",
+      "Antioxidant Botanicals"
+    ],
+    "howToUse": "Apply a few drops to the face in the morning and/or evening after cleansing and before heavier creams.",
+    "variants": [
+      {
+        "label": "30 ml",
+        "price": 1080,
+        "mrp": null
+      }
+    ]
+  },
+  {
+    "id": "bf-2131",
+    "slug": "the-ordinary-suspension-23-ha-spheres-2-30-ml",
+    "category": "skin",
+    "subCategory": "Serums & Essence",
+    "brand": "The Ordinary",
+    "name": "Suspension 23% + HA Spheres 2% (30 ml)",
+    "subtitle": "30 ml · Active Clinical Actives, Dermatologist-Tested Vehicle",
+    "price": 1140,
+    "mrp": null,
+    "tag": "New",
+    "rating": 4.8,
+    "reviewCount": 135,
+    "inStock": true,
+    "visualForm": "serum",
+    "imageUrl": "https://media.beautiful.in/media/catalog/product/cache/7c9a3bac3226bb16a4e00479967ed6c2/_/7/_769915190700-main.jpg",
+    "galleryImages": [
+      "https://media.beautiful.in/media/catalog/product/cache/7c9a3bac3226bb16a4e00479967ed6c2/_/7/_769915190700-main.jpg"
+    ],
+    "surfaceTone": "#F2F1EE",
+    "accentTone": "#18181B",
+    "description": "Vitamin C is an effective antioxidant that brightens the skin tone and reduces the appearance of signs of aging. Note: Based on recommendation from our customers, this formula is now offered in a tube format for easier dispensing. 1) A very strong tingling but non-irritating sensation is expected during the first 1-2 weeks of use until the skin's.",
+    "keyIngredients": [
+      "Active Clinical Actives",
+      "Dermatologist-Tested Vehicle"
+    ],
+    "howToUse": "Apply a few drops to the face in the morning and/or evening after cleansing and before heavier creams.",
+    "variants": [
+      {
+        "label": "30 ml",
+        "price": 1140,
+        "mrp": null
+      }
+    ]
+  },
+  {
+    "id": "bf-2132",
+    "slug": "the-ordinary-niacinamide-10-zinc-1-30-ml",
+    "category": "skin",
+    "subCategory": "Serums & Essence",
+    "brand": "The Ordinary",
+    "name": "Niacinamide 10% + Zinc 1% (30 ml)",
+    "subtitle": "30 ml · Niacinamide (Vitamin B3), Zinc PCA",
+    "price": 540,
+    "mrp": 600,
+    "tag": "Weekly Deal",
+    "rating": 4.5,
+    "reviewCount": 29,
+    "inStock": true,
+    "visualForm": "serum",
+    "imageUrl": "https://media.beautiful.in/media/catalog/product/cache/7c9a3bac3226bb16a4e00479967ed6c2/_/7/_769915190311-main.jpg",
+    "galleryImages": [
+      "https://media.beautiful.in/media/catalog/product/cache/7c9a3bac3226bb16a4e00479967ed6c2/_/7/_769915190311-main.jpg"
+    ],
+    "surfaceTone": "#F2F1EE",
+    "accentTone": "#18181B",
+    "description": "Niacinamide (Vitamin B3) is indicated to reduce the appearance of skin blemishes and congestion. A high 10% concentration of this vitamin is supported in the formula by zinc salt of pyrrolidone carboxylic acid to balance visible aspects of sebum activity. Contraindications: If topical Vitamin C (L-Ascorbic Acid and/or Ethylated L-Ascorbic Acid) is used.",
+    "keyIngredients": [
+      "Niacinamide (Vitamin B3)",
+      "Zinc PCA",
+      "Humectant Base"
+    ],
+    "howToUse": "Apply a few drops to the face in the morning and/or evening after cleansing and before heavier creams.",
+    "variants": [
+      {
+        "label": "30 ml",
+        "price": 540,
+        "mrp": 600
+      }
+    ]
+  },
+  {
+    "id": "bf-2133",
+    "slug": "the-ordinary-squalane-cleanser-50-ml",
+    "category": "skin",
+    "subCategory": "Cleansers",
+    "brand": "The Ordinary",
+    "name": "Squalane Cleanser (50 ml)",
+    "subtitle": "50 ml · 100% Plant-Derived Squalane, Amino Acids Blend",
+    "price": 1140,
+    "mrp": null,
+    "tag": "New",
+    "rating": 4.6,
+    "reviewCount": 46,
+    "inStock": true,
+    "visualForm": "cleanser",
+    "imageUrl": "https://media.beautiful.in/media/catalog/product/cache/7c9a3bac3226bb16a4e00479967ed6c2/_/7/_769915194791-main.jpg",
+    "galleryImages": [
+      "https://media.beautiful.in/media/catalog/product/cache/7c9a3bac3226bb16a4e00479967ed6c2/_/7/_769915194791-main.jpg",
+      "https://media.beautiful.in/media/catalog/product/cache/7c9a3bac3226bb16a4e00479967ed6c2/_/7/_769915194791-2.jpg"
+    ],
+    "surfaceTone": "#F2F1EE",
+    "accentTone": "#18181B",
+    "description": "A gentle cleansing product formulated to target makeup removal whilst leaving the skin feeling smooth and moisturized. The formula incorporates Squalane, alongside other lipophilic esters that are gentle, moisturizing, efficient in dissolving makeup and facial impurities and increasing the spreadability of the product. When rubbed between your palms for.",
+    "keyIngredients": [
+      "100% Plant-Derived Squalane",
+      "Amino Acids Blend"
+    ],
+    "howToUse": "Warm a small amount between dry palms until melted, massage onto dry face, then rinse thoroughly with warm water.",
+    "variants": [
+      {
+        "label": "50 ml",
+        "price": 1140,
+        "mrp": null
+      }
+    ]
+  },
+  {
+    "id": "bf-2134",
+    "slug": "the-ordinary-100-plant-derived-hemi-squalane-30ml",
+    "category": "skin",
+    "subCategory": "Serums & Essence",
+    "brand": "The Ordinary",
+    "name": "100% Plant-Derived Hemi-Squalane (30ml)",
+    "subtitle": "30ml · 100% Plant-Derived Squalane, Amino Acids Blend",
+    "price": 1195,
+    "mrp": null,
+    "tag": "New",
+    "rating": 4.7,
+    "reviewCount": 63,
+    "inStock": true,
+    "visualForm": "serum",
+    "imageUrl": "https://media.beautiful.in/media/catalog/product/cache/7c9a3bac3226bb16a4e00479967ed6c2/_/7/_769915194760-main.jpg",
+    "galleryImages": [
+      "https://media.beautiful.in/media/catalog/product/cache/7c9a3bac3226bb16a4e00479967ed6c2/_/7/_769915194760-main.jpg",
+      "https://media.beautiful.in/media/catalog/product/cache/7c9a3bac3226bb16a4e00479967ed6c2/_/7/_769915194760-2.jpg",
+      "https://media.beautiful.in/media/catalog/product/cache/7c9a3bac3226bb16a4e00479967ed6c2/_/7/_769915194760-3.jpg"
+    ],
+    "surfaceTone": "#F2F1EE",
+    "accentTone": "#18181B",
+    "description": "Squalane is a saturated and stable hydrocarbon that is found naturally in the skin. It has very high emollience, is an exceptional hydrator and can prevent ongoing loss of hydration that impairs dermal suppleness. Squalane is non-comedogenic and is suitable for use on all skin types. It can also be applied to hair to increase heat protection, add shine.",
+    "keyIngredients": [
+      "100% Plant-Derived Squalane",
+      "Amino Acids Blend"
+    ],
+    "howToUse": "Apply a few drops to the face in the morning and/or evening after cleansing and before heavier creams.",
+    "variants": [
+      {
+        "label": "30ml",
+        "price": 1195,
+        "mrp": null
+      }
+    ]
+  },
+  {
+    "id": "bf-2135",
+    "slug": "the-ordinary-euk-134-0-1-30-ml",
+    "category": "skin",
+    "subCategory": "Serums & Essence",
+    "brand": "The Ordinary",
+    "name": "EUK 134 0.1% (30 ml)",
+    "subtitle": "30 ml · 0.1% EUK-134 Self-Regenerating Antioxidant, Water-Free Botanical Base",
+    "price": 1595,
+    "mrp": null,
+    "tag": "New",
+    "rating": 4.9,
+    "reviewCount": 97,
+    "inStock": true,
+    "visualForm": "serum",
+    "imageUrl": "https://media.beautiful.in/media/catalog/product/cache/7c9a3bac3226bb16a4e00479967ed6c2/_/7/_769915194074-main.jpg",
+    "galleryImages": [
+      "https://media.beautiful.in/media/catalog/product/cache/7c9a3bac3226bb16a4e00479967ed6c2/_/7/_769915194074-main.jpg",
+      "https://media.beautiful.in/media/catalog/product/cache/7c9a3bac3226bb16a4e00479967ed6c2/_/7/_769915194074-2.jpg"
+    ],
+    "surfaceTone": "#F2F1EE",
+    "accentTone": "#18181B",
+    "description": "EUK-134 is a mimetic of superoxide dismutase and catalase, forming an exceptionally rare self-regenerating molecule that scavenges superoxide free radicals, eliminates hydrogen peroxide and converts reactive oxygen species into water and oxygen. While it has been around for many years, very few products on the market do use this truly superb antioxidant.",
+    "keyIngredients": [
+      "0.1% EUK-134 Self-Regenerating Antioxidant",
+      "Water-Free Botanical Base"
+    ],
+    "howToUse": "Apply a few drops to the face in the morning and/or evening after cleansing and before heavier creams.",
+    "variants": [
+      {
+        "label": "30 ml",
+        "price": 1595,
+        "mrp": null
+      }
+    ]
+  }
+];
+
+export const NARS_PRODUCTS: Product[] = [
+  {
+    "id": "bf-2136",
+    "slug": "nars-afterglow-blush-behave",
+    "category": "makeup",
+    "subCategory": "Face",
+    "brand": "NARS",
+    "name": "Afterglow Blush - Behave",
+    "subtitle": "Standard · Micro-Fine Mineral Pigments, Sodium Hyaluronate",
+    "price": 3150,
+    "mrp": null,
+    "tag": "Bestseller",
+    "rating": 4.6,
+    "reviewCount": 41,
+    "inStock": true,
+    "visualForm": "jar",
+    "imageUrl": "https://media.beautiful.in/media/catalog/product/cache/7c9a3bac3226bb16a4e00479967ed6c2/0/0/001022760-1_optimised.jpg",
+    "galleryImages": [
+      "https://media.beautiful.in/media/catalog/product/cache/7c9a3bac3226bb16a4e00479967ed6c2/0/0/001022760-1_optimised.jpg",
+      "https://media.beautiful.in/media/catalog/product/cache/7c9a3bac3226bb16a4e00479967ed6c2/0/0/001022760-2_optimised.jpg",
+      "https://media.beautiful.in/media/catalog/product/cache/7c9a3bac3226bb16a4e00479967ed6c2/0/0/001022760-3_optimised.jpg",
+      "https://media.beautiful.in/media/catalog/product/cache/7c9a3bac3226bb16a4e00479967ed6c2/0/0/001022760-4_optimised.jpg",
+      "https://media.beautiful.in/media/catalog/product/cache/7c9a3bac3226bb16a4e00479967ed6c2/0/0/001022760-5_optimised.jpg",
+      "https://media.beautiful.in/media/catalog/product/cache/7c9a3bac3226bb16a4e00479967ed6c2/0/0/001022760-6_optimised.jpg"
+    ],
+    "surfaceTone": "#FAF5F5",
+    "accentTone": "#B91C1C",
+    "description": "This liquid blush is a soft pink \"Behave\" tone that gives your cheeks a healthy flush. It is designed to provide a radiant rush of colour loaded with hydrating skincare benefits, creating a lasting, natural-looking glow. Key benefits Liquid blush in soft pink tone Buildable pigment with silky texture Quick-blend, weightless formula Suitable for all skin.",
+    "keyIngredients": [
+      "Micro-Fine Mineral Pigments",
+      "Sodium Hyaluronate",
+      "Vitamin E"
+    ],
+    "howToUse": "Sweep or tap lightly onto cheekbones, temples, or high points of the face and diffuse seamlessly with a soft brush.",
+    "variants": [
+      {
+        "label": "Standard",
+        "price": 3150,
+        "mrp": null
+      }
+    ]
+  },
+  {
+    "id": "bf-2137",
+    "slug": "nars-afterglow-liquid-blush-orgasm-7ml",
+    "category": "makeup",
+    "subCategory": "Face",
+    "brand": "NARS",
+    "name": "Afterglow Liquid Blush Orgasm - 7ml",
+    "subtitle": "7ml · Micro-Fine Mineral Pigments, Sodium Hyaluronate",
+    "price": 3300,
+    "mrp": null,
+    "tag": "Bestseller",
+    "rating": 4.7,
+    "reviewCount": 58,
+    "inStock": true,
+    "visualForm": "lotion",
+    "imageUrl": "https://media.beautiful.in/media/catalog/product/cache/7c9a3bac3226bb16a4e00479967ed6c2/0/0/001963307-1_optimised.jpg",
+    "galleryImages": [
+      "https://media.beautiful.in/media/catalog/product/cache/7c9a3bac3226bb16a4e00479967ed6c2/0/0/001963307-1_optimised.jpg",
+      "https://media.beautiful.in/media/catalog/product/cache/7c9a3bac3226bb16a4e00479967ed6c2/0/0/001963307-2_optimised.jpg",
+      "https://media.beautiful.in/media/catalog/product/cache/7c9a3bac3226bb16a4e00479967ed6c2/0/0/001963307-3_optimised.jpg",
+      "https://media.beautiful.in/media/catalog/product/cache/7c9a3bac3226bb16a4e00479967ed6c2/0/0/001963307-4_optimised.jpg",
+      "https://media.beautiful.in/media/catalog/product/cache/7c9a3bac3226bb16a4e00479967ed6c2/0/0/001963307-5_optimised.jpg"
+    ],
+    "surfaceTone": "#FAF5F5",
+    "accentTone": "#B91C1C",
+    "description": "The Afterglow Liquid Blush in Orgasm by NARS is a stunning peach-pink shade with golden shimmer that gives your cheeks a radiant glow. This iconic shade is now available in a liquid blush formula that is infused with hydrating ingredients to keep your skin comfortable. The lightweight and buildable coverage makes it perfect for adding luminosity to any.",
+    "keyIngredients": [
+      "Micro-Fine Mineral Pigments",
+      "Sodium Hyaluronate",
+      "Vitamin E"
+    ],
+    "howToUse": "Sweep or tap lightly onto cheekbones, temples, or high points of the face and diffuse seamlessly with a soft brush.",
+    "variants": [
+      {
+        "label": "7ml",
+        "price": 3300,
+        "mrp": null
+      }
+    ]
+  },
+  {
+    "id": "bf-2138",
+    "slug": "nars-stargaze-eyeshadow-palette-12g",
+    "category": "makeup",
+    "subCategory": "Eyes",
+    "brand": "NARS",
+    "name": "Stargaze Eyeshadow Palette 12g",
+    "subtitle": "12g · Micro-Fine Mineral Pigments, Sodium Hyaluronate",
+    "price": 5995,
+    "mrp": null,
+    "tag": "Bestseller",
+    "rating": 4.8,
+    "reviewCount": 75,
+    "inStock": true,
+    "visualForm": "jar",
+    "imageUrl": "https://media.beautiful.in/media/catalog/product/cache/7c9a3bac3226bb16a4e00479967ed6c2/0/0/001002031-1_optimised.jpg",
+    "galleryImages": [
+      "https://media.beautiful.in/media/catalog/product/cache/7c9a3bac3226bb16a4e00479967ed6c2/0/0/001002031-1_optimised.jpg",
+      "https://media.beautiful.in/media/catalog/product/cache/7c9a3bac3226bb16a4e00479967ed6c2/0/0/001002031-2_optimised.jpg"
+    ],
+    "surfaceTone": "#FAF5F5",
+    "accentTone": "#B91C1C",
+    "description": "The NARS Stargaze Eye Shadow Palette is a stunning collection of shades that will help you create a variety of eye makeup looks. With a range of finishes, from high-performance mattes to pearlescent powders and silky satins, this palette is perfect for anyone who loves to experiment with different eye shadow styles. The palette comes with a pack of 19.",
+    "keyIngredients": [
+      "Micro-Fine Mineral Pigments",
+      "Sodium Hyaluronate",
+      "Vitamin E"
+    ],
+    "howToUse": "Press matte shades into the crease with a blending brush and tap metallics or shimmers onto lids using a flat brush or fingertip.",
+    "variants": [
+      {
+        "label": "12g",
+        "price": 5995,
+        "mrp": null
+      }
+    ]
+  },
+  {
+    "id": "bf-2139",
+    "slug": "nars-orgasm-on-the-beach-cheek-palette-3-0g-x6",
+    "category": "makeup",
+    "subCategory": "Face",
+    "brand": "NARS",
+    "name": "ORGASM ON THE BEACH CHEEK PALETTE (3.0G X6)",
+    "subtitle": "3.0G X6 · Micro-Fine Mineral Pigments, Sodium Hyaluronate",
+    "price": 5400,
+    "mrp": null,
+    "tag": "Luxury",
+    "rating": 4.9,
+    "reviewCount": 92,
+    "inStock": true,
+    "visualForm": "jar",
+    "imageUrl": "https://media.beautiful.in/media/catalog/product/cache/7c9a3bac3226bb16a4e00479967ed6c2/u/n/untitled_design_34_.png",
+    "galleryImages": [
+      "https://media.beautiful.in/media/catalog/product/cache/7c9a3bac3226bb16a4e00479967ed6c2/u/n/untitled_design_34_.png",
+      "https://media.beautiful.in/media/catalog/product/cache/7c9a3bac3226bb16a4e00479967ed6c2/u/n/untitled_design_36_.png",
+      "https://media.beautiful.in/media/catalog/product/cache/7c9a3bac3226bb16a4e00479967ed6c2/u/n/untitled_design_35_.png"
+    ],
+    "surfaceTone": "#FAF5F5",
+    "accentTone": "#B91C1C",
+    "description": "Sun down. Shade up. Plunge summer color into new depths with Orgasm on the Beach Cheek Palette, featuring six sunkissed coral and golden shades inspired by the iconic, peachy-pink Orgasm. Translucent micro-spheres suspend pure pigments to form an innovative powder base that achieves maximum color clarity. Lightweight formula builds effortlessly and.",
+    "keyIngredients": [
+      "Micro-Fine Mineral Pigments",
+      "Sodium Hyaluronate",
+      "Vitamin E"
+    ],
+    "howToUse": "Apply a small amount evenly from the center of the face outward using fingertips, brush, or beauty sponge and build coverage as desired.",
+    "variants": [
+      {
+        "label": "3.0G X6",
+        "price": 5400,
+        "mrp": null
+      }
+    ]
+  },
+  {
+    "id": "bf-2140",
+    "slug": "nars-natural-radiant-longwear-foundation-valencia-6059-medium-5-30-ml",
+    "category": "makeup",
+    "subCategory": "Face",
+    "brand": "NARS",
+    "name": "Natural Radiant Longwear Foundation - Valencia 6059 (Medium 5) (30 ml)",
+    "subtitle": "30 ml · Raspberry, Apple & Watermelon Extracts, Sodium Hyaluronate",
+    "price": 4860,
+    "mrp": null,
+    "tag": "Luxury",
+    "rating": 4.5,
+    "reviewCount": 109,
+    "inStock": true,
+    "visualForm": "lotion",
+    "imageUrl": "https://media.beautiful.in/media/catalog/product/cache/7c9a3bac3226bb16a4e00479967ed6c2/7/1/71n0c9cwvvl.jpg",
+    "galleryImages": [
+      "https://media.beautiful.in/media/catalog/product/cache/7c9a3bac3226bb16a4e00479967ed6c2/7/1/71n0c9cwvvl.jpg",
+      "https://media.beautiful.in/media/catalog/product/cache/7c9a3bac3226bb16a4e00479967ed6c2/5/1/513twwoxofl.jpg",
+      "https://media.beautiful.in/media/catalog/product/cache/7c9a3bac3226bb16a4e00479967ed6c2/6/1/61vfvlw0ycl.jpg",
+      "https://media.beautiful.in/media/catalog/product/cache/7c9a3bac3226bb16a4e00479967ed6c2/6/1/61argxa2xsl.jpg"
+    ],
+    "surfaceTone": "#FAF5F5",
+    "accentTone": "#B91C1C",
+    "description": "Longwear to strongwear. A 16-hour foundation that stays turned on by the power of radiance with medium-to-full coverage and a natural finish. Longwear is finally lightweight. High coverage is now super natural-looking. Its breathable, fade-resistant formula is infused with raspberry, apple, and watermelon extracts to help smooth and improve the look of.",
+    "keyIngredients": [
+      "Raspberry, Apple & Watermelon Extracts",
+      "Sodium Hyaluronate",
+      "Luminous Mineral Pigments"
+    ],
+    "howToUse": "Apply a small amount evenly from the center of the face outward using fingertips, brush, or beauty sponge and build coverage as desired.",
+    "variants": [
+      {
+        "label": "30 ml",
+        "price": 4860,
+        "mrp": null
+      }
+    ]
+  },
+  {
+    "id": "bf-2141",
+    "slug": "nars-liquid-blush-dolce-vita-5158-15-ml",
+    "category": "makeup",
+    "subCategory": "Face",
+    "brand": "NARS",
+    "name": "Liquid Blush - Dolce Vita 5158 (15 ml)",
+    "subtitle": "15 ml · Micro-Fine Mineral Pigments, Sodium Hyaluronate",
+    "price": 3600,
+    "mrp": null,
+    "tag": "Luxury",
+    "rating": 4.6,
+    "reviewCount": 126,
+    "inStock": true,
+    "visualForm": "lotion",
+    "imageUrl": "https://media.beautiful.in/media/catalog/product/cache/7c9a3bac3226bb16a4e00479967ed6c2/7/1/71svb58ruql.jpg",
+    "galleryImages": [
+      "https://media.beautiful.in/media/catalog/product/cache/7c9a3bac3226bb16a4e00479967ed6c2/7/1/71svb58ruql.jpg",
+      "https://media.beautiful.in/media/catalog/product/cache/7c9a3bac3226bb16a4e00479967ed6c2/5/1/51grqrlibwl.jpg",
+      "https://media.beautiful.in/media/catalog/product/cache/7c9a3bac3226bb16a4e00479967ed6c2/7/1/71xjssulwwl.jpg",
+      "https://media.beautiful.in/media/catalog/product/cache/7c9a3bac3226bb16a4e00479967ed6c2/7/1/71adleujkal.jpg"
+    ],
+    "surfaceTone": "#FAF5F5",
+    "accentTone": "#B91C1C",
+    "description": "Achieve a lasting flush of color with Nars Liquid Blush. The lightweight formula glides onto the skin seamlessly, creating a natural-looking flush with long-lasting wear. The vibrant pigment delivers a beautiful color payoff, while the buildable application allows you to customize your look for an effortless finish. Try Dolce Vita 5158 for a sheer,.",
+    "keyIngredients": [
+      "Micro-Fine Mineral Pigments",
+      "Sodium Hyaluronate",
+      "Vitamin E"
+    ],
+    "howToUse": "Sweep or tap lightly onto cheekbones, temples, or high points of the face and diffuse seamlessly with a soft brush.",
+    "variants": [
+      {
+        "label": "15 ml",
+        "price": 3600,
+        "mrp": null
+      }
+    ]
+  },
+  {
+    "id": "bf-2142",
+    "slug": "nars-pure-luxury-light-reflecting-cheek-eye-palette-light-to-medium-17-4-g",
+    "category": "makeup",
+    "subCategory": "Face",
+    "brand": "NARS",
+    "name": "Pure Luxury Light Reflecting Cheek & Eye Palette (Light to Medium) (17.4 g)",
+    "subtitle": "17.4 g · Micro-Fine Mineral Pigments, Sodium Hyaluronate",
+    "price": 6620,
+    "mrp": null,
+    "tag": "Luxury",
+    "rating": 4.7,
+    "reviewCount": 143,
+    "inStock": true,
+    "visualForm": "jar",
+    "imageUrl": "https://media.beautiful.in/media/catalog/product/cache/7c9a3bac3226bb16a4e00479967ed6c2/5/1/51ilggn_gwl.jpg",
+    "galleryImages": [
+      "https://media.beautiful.in/media/catalog/product/cache/7c9a3bac3226bb16a4e00479967ed6c2/5/1/51ilggn_gwl.jpg",
+      "https://media.beautiful.in/media/catalog/product/cache/7c9a3bac3226bb16a4e00479967ed6c2/4/1/41e8gvmrrul.jpg",
+      "https://media.beautiful.in/media/catalog/product/cache/7c9a3bac3226bb16a4e00479967ed6c2/5/1/51qijpy93sl.jpg"
+    ],
+    "surfaceTone": "#FAF5F5",
+    "accentTone": "#B91C1C",
+    "description": "Swipe on a stroke of luxe with palettes designed to make you look, and feel, your most luxurious, featuring limited-edition, sculptural gold compacts. Prepare for the party circuit with irresistibly silky Light Reflecting powders, which impart a natural, luminous wash of color across eyes and cheeks. Pearlescent pigments and polymers create a.",
+    "keyIngredients": [
+      "Micro-Fine Mineral Pigments",
+      "Sodium Hyaluronate",
+      "Vitamin E"
+    ],
+    "howToUse": "Apply a small amount evenly from the center of the face outward using fingertips, brush, or beauty sponge and build coverage as desired.",
+    "variants": [
+      {
+        "label": "17.4 g",
+        "price": 6620,
+        "mrp": null
+      }
+    ]
+  },
+  {
+    "id": "bf-2143",
+    "slug": "nars-sheer-glow-foundation-gobi-6056-light-3-30-ml",
+    "category": "makeup",
+    "subCategory": "Face",
+    "brand": "NARS",
+    "name": "Sheer Glow Foundation - Gobi 6056 (Light 3) (30 ml)",
+    "subtitle": "30 ml · Raspberry, Apple & Watermelon Extracts, Sodium Hyaluronate",
+    "price": 4850,
+    "mrp": null,
+    "tag": "Luxury",
+    "rating": 4.8,
+    "reviewCount": 160,
+    "inStock": true,
+    "visualForm": "lotion",
+    "imageUrl": "https://media.beautiful.in/media/catalog/product/cache/7c9a3bac3226bb16a4e00479967ed6c2/4/1/414viqfsccs.jpg",
+    "galleryImages": [
+      "https://media.beautiful.in/media/catalog/product/cache/7c9a3bac3226bb16a4e00479967ed6c2/4/1/414viqfsccs.jpg",
+      "https://media.beautiful.in/media/catalog/product/cache/7c9a3bac3226bb16a4e00479967ed6c2/8/1/81o5web3f5l.jpg",
+      "https://media.beautiful.in/media/catalog/product/cache/7c9a3bac3226bb16a4e00479967ed6c2/3/1/31bhgt1cdkl.jpg"
+    ],
+    "surfaceTone": "#FAF5F5",
+    "accentTone": "#B91C1C",
+    "description": "The iconic glow. A sheer, buildable foundation with a natural-looking finish that immaculately evens skin tone. Complete with skincare benefits and the NARS Complexion Brightening Formula, it leaves skin hydrated, softer, and smoother. An artistry essential for creating a natural finish, Sheer Glow Foundation improves the skin's brightness and texture.",
+    "keyIngredients": [
+      "Raspberry, Apple & Watermelon Extracts",
+      "Sodium Hyaluronate",
+      "Luminous Mineral Pigments"
+    ],
+    "howToUse": "Apply a small amount evenly from the center of the face outward using fingertips, brush, or beauty sponge and build coverage as desired.",
+    "variants": [
+      {
+        "label": "30 ml",
+        "price": 4850,
+        "mrp": null
+      }
+    ]
+  },
+  {
+    "id": "bf-2144",
+    "slug": "nars-radiance-primer",
+    "category": "makeup",
+    "subCategory": "Face",
+    "brand": "NARS",
+    "name": "Radiance Primer",
+    "subtitle": "Standard · Light-Reflecting Mineral Complex, Vitamin E",
+    "price": 3295,
+    "mrp": null,
+    "tag": "Luxury",
+    "rating": 4.9,
+    "reviewCount": 37,
+    "inStock": true,
+    "visualForm": "jar",
+    "imageUrl": "https://media.beautiful.in/media/catalog/product/cache/7c9a3bac3226bb16a4e00479967ed6c2/0/0/001962109-1_optimised.jpg",
+    "galleryImages": [
+      "https://media.beautiful.in/media/catalog/product/cache/7c9a3bac3226bb16a4e00479967ed6c2/0/0/001962109-1_optimised.jpg"
+    ],
+    "surfaceTone": "#FAF5F5",
+    "accentTone": "#B91C1C",
+    "description": "The Radiance Primer SPF 35 by NARS is a translucent primer that helps create a smooth canvas for makeup application, while also providing protection against harmful UV rays. This 1 oz primer is perfect for daily use and is suitable for all skin types. Key benefits Provides a radiant and smooth base for makeup Offers broad-spectrum sun protection with SPF.",
+    "keyIngredients": [
+      "Light-Reflecting Mineral Complex",
+      "Vitamin E"
+    ],
+    "howToUse": "Apply a small amount evenly from the center of the face outward using fingertips, brush, or beauty sponge and build coverage as desired.",
+    "variants": [
+      {
+        "label": "Standard",
+        "price": 3295,
+        "mrp": null
+      }
+    ]
+  },
+  {
+    "id": "bf-2145",
+    "slug": "nars-liquid-blush-torrid-5156-15-ml",
+    "category": "makeup",
+    "subCategory": "Face",
+    "brand": "NARS",
+    "name": "Liquid Blush - Torrid 5156 (15 ml)",
+    "subtitle": "15 ml · Micro-Fine Mineral Pigments, Sodium Hyaluronate",
+    "price": 3650,
+    "mrp": null,
+    "tag": "Luxury",
+    "rating": 4.5,
+    "reviewCount": 54,
+    "inStock": true,
+    "visualForm": "lotion",
+    "imageUrl": "https://media.beautiful.in/media/catalog/product/cache/7c9a3bac3226bb16a4e00479967ed6c2/7/1/71ybgob7egl.jpg",
+    "galleryImages": [
+      "https://media.beautiful.in/media/catalog/product/cache/7c9a3bac3226bb16a4e00479967ed6c2/7/1/71ybgob7egl.jpg",
+      "https://media.beautiful.in/media/catalog/product/cache/7c9a3bac3226bb16a4e00479967ed6c2/5/1/51jpt8rmwhl.jpg",
+      "https://media.beautiful.in/media/catalog/product/cache/7c9a3bac3226bb16a4e00479967ed6c2/7/1/71svszw3d7l.jpg",
+      "https://media.beautiful.in/media/catalog/product/cache/7c9a3bac3226bb16a4e00479967ed6c2/7/1/71f-qeob_jl.jpg"
+    ],
+    "surfaceTone": "#FAF5F5",
+    "accentTone": "#B91C1C",
+    "description": "Achieve a lasting flush of color with Nars Liquid Blush. The lightweight formula glides onto the skin seamlessly, creating a natural-looking flush with long-lasting wear. The vibrant pigment delivers a beautiful color payoff, while the buildable application allows you to customize your look for an effortless finish. Try Dolce Vita 5158 for a sheer,.",
+    "keyIngredients": [
+      "Micro-Fine Mineral Pigments",
+      "Sodium Hyaluronate",
+      "Vitamin E"
+    ],
+    "howToUse": "Sweep or tap lightly onto cheekbones, temples, or high points of the face and diffuse seamlessly with a soft brush.",
+    "variants": [
+      {
+        "label": "15 ml",
+        "price": 3650,
+        "mrp": null
+      }
+    ]
+  },
+  {
+    "id": "bf-2146",
+    "slug": "nars-climax-dramatic-volumizing-mascara-6gm",
+    "category": "makeup",
+    "subCategory": "Eyes",
+    "brand": "NARS",
+    "name": "Climax Dramatic Volumizing Mascara (6gm)",
+    "subtitle": "6gm · Lash Moisture Complex, Whipped Cream Pigments",
+    "price": 3080,
+    "mrp": 3425,
+    "tag": "Weekly Deal",
+    "rating": 4.6,
+    "reviewCount": 71,
+    "inStock": true,
+    "visualForm": "lipstick",
+    "imageUrl": "https://media.beautiful.in/media/catalog/product/cache/7c9a3bac3226bb16a4e00479967ed6c2/n/a/narsclimaxdramaticvolumizingmascara_6gm.jpg",
+    "galleryImages": [
+      "https://media.beautiful.in/media/catalog/product/cache/7c9a3bac3226bb16a4e00479967ed6c2/n/a/narsclimaxdramaticvolumizingmascara_6gm.jpg",
+      "https://media.beautiful.in/media/catalog/product/cache/7c9a3bac3226bb16a4e00479967ed6c2/n/a/narsclimaxdramaticvolumizingmascara_6gm_-2.jpg",
+      "https://media.beautiful.in/media/catalog/product/cache/7c9a3bac3226bb16a4e00479967ed6c2/n/a/narsclimaxdramaticvolumizingmascara_6gm_-1.jpg"
+    ],
+    "surfaceTone": "#FAF5F5",
+    "accentTone": "#B91C1C",
+    "description": "Don’t stop. Keep going. Reach your climax with explosive volume. Exclusive ribbed bristles load up with whipped, blackened pigments for hardcore lift and a softcore feel, all with a featherweight touch. Its Lash Moisture Complex goes all the way—from roots to tips and back again—for buildable intensity without clumping or smudging. Just the way you like.",
+    "keyIngredients": [
+      "Lash Moisture Complex",
+      "Whipped Cream Pigments"
+    ],
+    "howToUse": "Wiggle wand from the root of lashes upward in zig-zag strokes and layer for buildable volume.",
+    "variants": [
+      {
+        "label": "6gm",
+        "price": 3080,
+        "mrp": 3425
+      }
+    ]
+  },
+  {
+    "id": "bf-2147",
+    "slug": "nars-basic-instincts-ii-cheek-quad-4gm-x4",
+    "category": "makeup",
+    "subCategory": "Face",
+    "brand": "NARS",
+    "name": "Basic Instincts II Cheek Quad (4gm x4)",
+    "subtitle": "4gm x4 · Micro-Fine Mineral Pigments, Sodium Hyaluronate",
+    "price": 5106,
+    "mrp": null,
+    "tag": "Luxury",
+    "rating": 4.7,
+    "reviewCount": 88,
+    "inStock": true,
+    "visualForm": "jar",
+    "imageUrl": "https://media.beautiful.in/media/catalog/product/cache/7c9a3bac3226bb16a4e00479967ed6c2/n/a/narsbasicinstinctsiicheekquad_4gmx4.jpg",
+    "galleryImages": [
+      "https://media.beautiful.in/media/catalog/product/cache/7c9a3bac3226bb16a4e00479967ed6c2/n/a/narsbasicinstinctsiicheekquad_4gmx4.jpg",
+      "https://media.beautiful.in/media/catalog/product/cache/7c9a3bac3226bb16a4e00479967ed6c2/n/a/narsbasicinstinctsiicheekquad_4gmx4_-4.jpg",
+      "https://media.beautiful.in/media/catalog/product/cache/7c9a3bac3226bb16a4e00479967ed6c2/n/a/narsbasicinstinctsiicheekquad_4gmx4_-3.jpg",
+      "https://media.beautiful.in/media/catalog/product/cache/7c9a3bac3226bb16a4e00479967ed6c2/n/a/narsbasicinstinctsiicheekquad_4gmx4_-2.jpg",
+      "https://media.beautiful.in/media/catalog/product/cache/7c9a3bac3226bb16a4e00479967ed6c2/n/a/narsbasicinstinctsiicheekquad_4gmx4_-1.jpg"
+    ],
+    "surfaceTone": "#FAF5F5",
+    "accentTone": "#B91C1C",
+    "description": "Blush up with the best in cheek. Build the ultimate blush wardrobe with new Basic Instincts Cheek Quads. Each Cheek Quad contains four bestselling shades of Blush to pair with François Nars’ signature cheek techniques. Award-winning, silky formula features superfine powder pigments that build and blend effortlessly for a natural rush of color. Wear the.",
+    "keyIngredients": [
+      "Micro-Fine Mineral Pigments",
+      "Sodium Hyaluronate",
+      "Vitamin E"
+    ],
+    "howToUse": "Apply a small amount evenly from the center of the face outward using fingertips, brush, or beauty sponge and build coverage as desired.",
+    "variants": [
+      {
+        "label": "4gm x4",
+        "price": 5106,
+        "mrp": null
+      }
+    ]
+  },
+  {
+    "id": "bf-2148",
+    "slug": "nars-punjab-foundation-natural-radiant-longwear-foundation-medium-1-6608-30ml",
+    "category": "makeup",
+    "subCategory": "Face",
+    "brand": "NARS",
+    "name": "Punjab Foundation - Natural Radiant Longwear Foundation Medium 1 6608 (30ml)",
+    "subtitle": "30ml · Raspberry, Apple & Watermelon Extracts, Sodium Hyaluronate",
+    "price": 4489,
+    "mrp": 4800,
+    "tag": "Weekly Deal",
+    "rating": 4.8,
+    "reviewCount": 105,
+    "inStock": true,
+    "visualForm": "lotion",
+    "imageUrl": "https://media.beautiful.in/media/catalog/product/cache/7c9a3bac3226bb16a4e00479967ed6c2/n/a/narspunjabnaturalradiantfoundationmedium16608_30ml.jpg",
+    "galleryImages": [
+      "https://media.beautiful.in/media/catalog/product/cache/7c9a3bac3226bb16a4e00479967ed6c2/n/a/narspunjabnaturalradiantfoundationmedium16608_30ml.jpg",
+      "https://media.beautiful.in/media/catalog/product/cache/7c9a3bac3226bb16a4e00479967ed6c2/n/a/narspunjabnaturalradiantfoundationmedium16608_30ml_-1.jpg",
+      "https://media.beautiful.in/media/catalog/product/cache/7c9a3bac3226bb16a4e00479967ed6c2/n/a/narspunjabnaturalradiantfoundationmedium16608_30ml_-2.jpg",
+      "https://media.beautiful.in/media/catalog/product/cache/7c9a3bac3226bb16a4e00479967ed6c2/n/a/narslongwearfoundation.jpg",
+      "https://media.beautiful.in/media/catalog/product/cache/7c9a3bac3226bb16a4e00479967ed6c2/n/a/narslongwearfoundation-1.jpg"
+    ],
+    "surfaceTone": "#FAF5F5",
+    "accentTone": "#B91C1C",
+    "description": "Title: NARS Punjab Natural Radiant Longwear Foundation Medium 1 6608 (30ml) - Flawless Coverage for a Radiant Complexion Introduction: The NARS Punjab Natural Radiant Longwear Foundation Medium 1 6608 (30ml) is a premium foundation that offers impeccable coverage with a radiant finish. Developed by NARS, a renowned brand in the cosmetics industry, this.",
+    "keyIngredients": [
+      "Raspberry, Apple & Watermelon Extracts",
+      "Sodium Hyaluronate",
+      "Luminous Mineral Pigments"
+    ],
+    "howToUse": "Apply a small amount evenly from the center of the face outward using fingertips, brush, or beauty sponge and build coverage as desired.",
+    "variants": [
+      {
+        "label": "30ml",
+        "price": 4489,
+        "mrp": 4800
+      }
+    ]
+  },
+  {
+    "id": "bf-2149",
+    "slug": "nars-stromboli-natural-radiant-longwear-foundation-medium-3-6613-30ml",
+    "category": "makeup",
+    "subCategory": "Face",
+    "brand": "NARS",
+    "name": "Stromboli Natural Radiant Longwear Foundation Medium 3 6613 (30ml)",
+    "subtitle": "30ml · Raspberry, Apple & Watermelon Extracts, Sodium Hyaluronate",
+    "price": 4284,
+    "mrp": 4800,
+    "tag": "Weekly Deal",
+    "rating": 4.9,
+    "reviewCount": 122,
+    "inStock": true,
+    "visualForm": "lotion",
+    "imageUrl": "https://media.beautiful.in/media/catalog/product/cache/7c9a3bac3226bb16a4e00479967ed6c2/n/a/narsstrombolinaturalradiantlongwearfoundationmedium36613_30ml.jpg",
+    "galleryImages": [
+      "https://media.beautiful.in/media/catalog/product/cache/7c9a3bac3226bb16a4e00479967ed6c2/n/a/narsstrombolinaturalradiantlongwearfoundationmedium36613_30ml.jpg",
+      "https://media.beautiful.in/media/catalog/product/cache/7c9a3bac3226bb16a4e00479967ed6c2/n/a/narsstrombolinaturalradiantlongwearfoundationmedium36613_30ml_-1.jpg",
+      "https://media.beautiful.in/media/catalog/product/cache/7c9a3bac3226bb16a4e00479967ed6c2/n/a/narsstrombolinaturalradiantlongwearfoundationmedium36613_30ml_-2.jpg",
+      "https://media.beautiful.in/media/catalog/product/cache/7c9a3bac3226bb16a4e00479967ed6c2/n/a/narslongwearfoundation-1_a03e6766-eca2-4c3f-a9a0-56e47d535dd4.jpg",
+      "https://media.beautiful.in/media/catalog/product/cache/7c9a3bac3226bb16a4e00479967ed6c2/n/a/narslongwearfoundation_563c0010-c67c-458f-86ed-30f4469387e3.jpg"
+    ],
+    "surfaceTone": "#FAF5F5",
+    "accentTone": "#B91C1C",
+    "description": "There’s longwear. And then there’s strongwear. Introducing NARS’ first 16-hour foundation. Untraceable. Unstoppable. Unlike anything else. Longwear is finally lightweight. High coverage is now super natural. Its breathable, fade-resistant formula is infused with Raspberry, Apple, and Watermelon extracts to help smooth and improve the look of your skin.",
+    "keyIngredients": [
+      "Raspberry, Apple & Watermelon Extracts",
+      "Sodium Hyaluronate",
+      "Luminous Mineral Pigments"
+    ],
+    "howToUse": "Apply a small amount evenly from the center of the face outward using fingertips, brush, or beauty sponge and build coverage as desired.",
+    "variants": [
+      {
+        "label": "30ml",
+        "price": 4284,
+        "mrp": 4800
+      }
+    ]
+  },
+  {
+    "id": "bf-2150",
+    "slug": "nars-barcelona-natural-radiant-longwear-foundation-medium-4-6615-30ml",
+    "category": "makeup",
+    "subCategory": "Face",
+    "brand": "NARS",
+    "name": "Barcelona Natural Radiant Longwear Foundation Medium 4 6615 (30ml)",
+    "subtitle": "30ml · Raspberry, Apple & Watermelon Extracts, Sodium Hyaluronate",
+    "price": 4554,
+    "mrp": null,
+    "tag": "Luxury",
+    "rating": 4.5,
+    "reviewCount": 139,
+    "inStock": true,
+    "visualForm": "lotion",
+    "imageUrl": "https://media.beautiful.in/media/catalog/product/cache/7c9a3bac3226bb16a4e00479967ed6c2/n/a/narsbarcelonanaturalradiantlongwearradiantfoundation_30ml.jpg",
+    "galleryImages": [
+      "https://media.beautiful.in/media/catalog/product/cache/7c9a3bac3226bb16a4e00479967ed6c2/n/a/narsbarcelonanaturalradiantlongwearradiantfoundation_30ml.jpg",
+      "https://media.beautiful.in/media/catalog/product/cache/7c9a3bac3226bb16a4e00479967ed6c2/n/a/narsbarcelonanaturalradiantlongwearradiantfoundation_30ml_-1.jpg",
+      "https://media.beautiful.in/media/catalog/product/cache/7c9a3bac3226bb16a4e00479967ed6c2/n/a/narsbarcelonanaturalradiantlongwearradiantfoundation_30ml_-2.jpg",
+      "https://media.beautiful.in/media/catalog/product/cache/7c9a3bac3226bb16a4e00479967ed6c2/n/a/narslongwearfoundation-1_f92af4d9-fa32-416e-bc1b-fab1dd4f8676.jpg",
+      "https://media.beautiful.in/media/catalog/product/cache/7c9a3bac3226bb16a4e00479967ed6c2/n/a/narslongwearfoundation_40e41557-a07a-4b3f-b040-f62318d41d14.jpg"
+    ],
+    "surfaceTone": "#FAF5F5",
+    "accentTone": "#B91C1C",
+    "description": "There’s longwear. And then there’s strongwear. Introducing NARS’ first 16-hour foundation. Untraceable. Unstoppable. Unlike anything else. Longwear is finally lightweight. High coverage is now super natural. Its breathable, fade-resistant formula is infused with Raspberry, Apple, and Watermelon extracts to help smooth and improve the look of your skin.",
+    "keyIngredients": [
+      "Raspberry, Apple & Watermelon Extracts",
+      "Sodium Hyaluronate",
+      "Luminous Mineral Pigments"
+    ],
+    "howToUse": "Apply a small amount evenly from the center of the face outward using fingertips, brush, or beauty sponge and build coverage as desired.",
+    "variants": [
+      {
+        "label": "30ml",
+        "price": 4554,
+        "mrp": null
+      }
+    ]
+  },
+  {
+    "id": "bf-2151",
+    "slug": "nars-gobi-natural-radiant-longwear-foundation-light-3-6603-30ml",
+    "category": "makeup",
+    "subCategory": "Face",
+    "brand": "NARS",
+    "name": "Gobi Natural Radiant Longwear Foundation Light 3 6603 (30ml)",
+    "subtitle": "30ml · Raspberry, Apple & Watermelon Extracts, Sodium Hyaluronate",
+    "price": 4284,
+    "mrp": 4800,
+    "tag": "Weekly Deal",
+    "rating": 4.6,
+    "reviewCount": 156,
+    "inStock": true,
+    "visualForm": "lotion",
+    "imageUrl": "https://media.beautiful.in/media/catalog/product/cache/7c9a3bac3226bb16a4e00479967ed6c2/n/a/narsgobinaturalradiantlongwearfoundationlight33303_30ml.jpg",
+    "galleryImages": [
+      "https://media.beautiful.in/media/catalog/product/cache/7c9a3bac3226bb16a4e00479967ed6c2/n/a/narsgobinaturalradiantlongwearfoundationlight33303_30ml.jpg",
+      "https://media.beautiful.in/media/catalog/product/cache/7c9a3bac3226bb16a4e00479967ed6c2/n/a/narsgobinaturalradiantlongwearfoundationlight33303_30ml_-1.jpg",
+      "https://media.beautiful.in/media/catalog/product/cache/7c9a3bac3226bb16a4e00479967ed6c2/n/a/narsgobinaturalradiantlongwearfoundationlight33303_30ml_-2.jpg",
+      "https://media.beautiful.in/media/catalog/product/cache/7c9a3bac3226bb16a4e00479967ed6c2/n/a/narslongwearfoundation_80bf0e29-03d0-4256-b688-57ed3d1a96fd.jpg",
+      "https://media.beautiful.in/media/catalog/product/cache/7c9a3bac3226bb16a4e00479967ed6c2/n/a/narslongwearfoundation-1_1d8f9d47-47f1-4cbd-9268-3f45241407e9.jpg"
+    ],
+    "surfaceTone": "#FAF5F5",
+    "accentTone": "#B91C1C",
+    "description": "There’s longwear. And then there’s strongwear. Introducing NARS’ first 16-hour foundation. Untraceable. Unstoppable. Unlike anything else. Longwear is finally lightweight. High coverage is now super natural. Its breathable, fade-resistant formula is infused with Raspberry, Apple, and Watermelon extracts to help smooth and improve the look of your skin.",
+    "keyIngredients": [
+      "Raspberry, Apple & Watermelon Extracts",
+      "Sodium Hyaluronate",
+      "Luminous Mineral Pigments"
+    ],
+    "howToUse": "Apply a small amount evenly from the center of the face outward using fingertips, brush, or beauty sponge and build coverage as desired.",
+    "variants": [
+      {
+        "label": "30ml",
+        "price": 4284,
+        "mrp": 4800
+      }
+    ]
+  },
+  {
+    "id": "bf-2152",
+    "slug": "nars-fiji-natural-radiant-longwear-foundation-light-5-6607-30ml",
+    "category": "makeup",
+    "subCategory": "Face",
+    "brand": "NARS",
+    "name": "Fiji Natural Radiant Longwear Foundation Light 5 6607 (30ml)",
+    "subtitle": "30ml · Raspberry, Apple & Watermelon Extracts, Sodium Hyaluronate",
+    "price": 4410,
+    "mrp": 4800,
+    "tag": "Weekly Deal",
+    "rating": 4.7,
+    "reviewCount": 33,
+    "inStock": true,
+    "visualForm": "lotion",
+    "imageUrl": "https://media.beautiful.in/media/catalog/product/cache/7c9a3bac3226bb16a4e00479967ed6c2/n/a/narsfijinaturalradiantlongwearfoundationlight56607_30ml.jpg",
+    "galleryImages": [
+      "https://media.beautiful.in/media/catalog/product/cache/7c9a3bac3226bb16a4e00479967ed6c2/n/a/narsfijinaturalradiantlongwearfoundationlight56607_30ml.jpg",
+      "https://media.beautiful.in/media/catalog/product/cache/7c9a3bac3226bb16a4e00479967ed6c2/n/a/narsfijinaturalradiantlongwearfoundationlight56607_30ml_-2.jpg",
+      "https://media.beautiful.in/media/catalog/product/cache/7c9a3bac3226bb16a4e00479967ed6c2/n/a/narslongwearfoundation-1_89fb01c3-2d86-4480-b3ed-e70830e4be0b.jpg",
+      "https://media.beautiful.in/media/catalog/product/cache/7c9a3bac3226bb16a4e00479967ed6c2/n/a/narslongwearfoundation_5adcc17b-a0f3-476b-a408-032e18357f54.jpg",
+      "https://media.beautiful.in/media/catalog/product/cache/7c9a3bac3226bb16a4e00479967ed6c2/n/a/narsfijinaturalradiantlongwearfoundationlight56607_30ml_-1.jpg"
+    ],
+    "surfaceTone": "#FAF5F5",
+    "accentTone": "#B91C1C",
+    "description": "There’s longwear. And then there’s strongwear. Introducing NARS’ first 16-hour foundation. Untraceable. Unstoppable. Unlike anything else. Longwear is finally lightweight. High coverage is now super natural. Its breathable, fade-resistant formula is infused with Raspberry, Apple, and Watermelon extracts to help smooth and improve the look of your skin.",
+    "keyIngredients": [
+      "Raspberry, Apple & Watermelon Extracts",
+      "Sodium Hyaluronate",
+      "Luminous Mineral Pigments"
+    ],
+    "howToUse": "Apply a small amount evenly from the center of the face outward using fingertips, brush, or beauty sponge and build coverage as desired.",
+    "variants": [
+      {
+        "label": "30ml",
+        "price": 4410,
+        "mrp": 4800
+      }
+    ]
+  },
+  {
+    "id": "bf-2153",
+    "slug": "nars-ginger-radiant-creamy-concealer-medium-2-6ml",
+    "category": "makeup",
+    "subCategory": "Face",
+    "brand": "NARS",
+    "name": "Ginger Radiant Creamy Concealer Medium 2 (6ml)",
+    "subtitle": "6ml · Mineral Tone-Balancing Powder, Vitamin E & Botanical Extracts",
+    "price": 3400,
+    "mrp": null,
+    "tag": "Luxury",
+    "rating": 4.8,
+    "reviewCount": 50,
+    "inStock": true,
+    "visualForm": "concealer",
+    "imageUrl": "https://media.beautiful.in/media/catalog/product/cache/7c9a3bac3226bb16a4e00479967ed6c2/n/a/narsgingerradiantcreamyconcealermedium2_6ml.jpg",
+    "galleryImages": [
+      "https://media.beautiful.in/media/catalog/product/cache/7c9a3bac3226bb16a4e00479967ed6c2/n/a/narsgingerradiantcreamyconcealermedium2_6ml.jpg",
+      "https://media.beautiful.in/media/catalog/product/cache/7c9a3bac3226bb16a4e00479967ed6c2/n/a/narsgingerradiantcreamyconcealermedium2_6ml_v.jpg",
+      "https://media.beautiful.in/media/catalog/product/cache/7c9a3bac3226bb16a4e00479967ed6c2/n/a/narsgingerradiantcreamyconcealermedium2_6ml_vv.jpg"
+    ],
+    "surfaceTone": "#FAF5F5",
+    "accentTone": "#B91C1C",
+    "description": "Coveted by artists and non-artists alike for its luxurious texture and luminous finish. Radiant Creamy Concealer delivers all-purpose, 16-hour perfection for all skin tones. Enriched with hydrating, multi-action skincare benefits and light diffusing technology, it instantly obscures imperfections and diminishes fine lines and signs of fatigue. This.",
+    "keyIngredients": [
+      "Mineral Tone-Balancing Powder",
+      "Vitamin E & Botanical Extracts",
+      "Light-Diffusing Complexes"
+    ],
+    "howToUse": "Dot beneath eyes or over areas needing coverage and blend outward with a damp sponge, brush, or fingertip.",
+    "variants": [
+      {
+        "label": "6ml",
+        "price": 3400,
+        "mrp": null
+      }
+    ]
+  },
+  {
+    "id": "bf-2154",
+    "slug": "nars-custard-radiant-creamy-concealer-medium-1-6ml",
+    "category": "makeup",
+    "subCategory": "Face",
+    "brand": "NARS",
+    "name": "Custard Radiant Creamy Concealer Medium 1 (6ml)",
+    "subtitle": "6ml · Mineral Tone-Balancing Powder, Vitamin E & Botanical Extracts",
+    "price": 3400,
+    "mrp": null,
+    "tag": "Luxury",
+    "rating": 4.9,
+    "reviewCount": 67,
+    "inStock": true,
+    "visualForm": "concealer",
+    "imageUrl": "https://media.beautiful.in/media/catalog/product/cache/7c9a3bac3226bb16a4e00479967ed6c2/n/a/narscustardradiantcreamyconcealermedium1_6ml.jpg",
+    "galleryImages": [
+      "https://media.beautiful.in/media/catalog/product/cache/7c9a3bac3226bb16a4e00479967ed6c2/n/a/narscustardradiantcreamyconcealermedium1_6ml.jpg",
+      "https://media.beautiful.in/media/catalog/product/cache/7c9a3bac3226bb16a4e00479967ed6c2/n/a/narscustardradiantcreamyconcealermedium1_6ml_v.jpg",
+      "https://media.beautiful.in/media/catalog/product/cache/7c9a3bac3226bb16a4e00479967ed6c2/n/a/narscustardradiantcreamyconcealermedium1_6ml_vv.jpg"
+    ],
+    "surfaceTone": "#FAF5F5",
+    "accentTone": "#B91C1C",
+    "description": "All day long. Coveted by artists and non-artists alike for its luxurious texture and luminous finish. Radiant Creamy Concealer delivers all-purpose, 16-hour perfection for all skin tones. Enriched with hydrating, multi-action skincare benefits and light diffusing technology, it instantly obscures imperfections and diminishes fine lines and signs of.",
+    "keyIngredients": [
+      "Mineral Tone-Balancing Powder",
+      "Vitamin E & Botanical Extracts",
+      "Light-Diffusing Complexes"
+    ],
+    "howToUse": "Dot beneath eyes or over areas needing coverage and blend outward with a damp sponge, brush, or fingertip.",
+    "variants": [
+      {
+        "label": "6ml",
+        "price": 3400,
+        "mrp": null
+      }
+    ]
+  },
+  {
+    "id": "bf-2155",
+    "slug": "nars-caramel-radiant-creamy-concealer-med-dark-2-1237-6ml",
+    "category": "makeup",
+    "subCategory": "Face",
+    "brand": "NARS",
+    "name": "Caramel Radiant Creamy Concealer Med/dark 2 1237 (6ml)",
+    "subtitle": "6ml · Mineral Tone-Balancing Powder, Vitamin E & Botanical Extracts",
+    "price": 3400,
+    "mrp": null,
+    "tag": "Luxury",
+    "rating": 4.5,
+    "reviewCount": 84,
+    "inStock": true,
+    "visualForm": "concealer",
+    "imageUrl": "https://media.beautiful.in/media/catalog/product/cache/7c9a3bac3226bb16a4e00479967ed6c2/n/a/narscaramelradiantcreamyconcealermeddark2_6ml.jpg",
+    "galleryImages": [
+      "https://media.beautiful.in/media/catalog/product/cache/7c9a3bac3226bb16a4e00479967ed6c2/n/a/narscaramelradiantcreamyconcealermeddark2_6ml.jpg",
+      "https://media.beautiful.in/media/catalog/product/cache/7c9a3bac3226bb16a4e00479967ed6c2/n/a/narscaramelradiantcreamyconcealermeddark2_6ml_1.jpg",
+      "https://media.beautiful.in/media/catalog/product/cache/7c9a3bac3226bb16a4e00479967ed6c2/n/a/narscaramelradiantcreamyconcealermeddark2_6ml_2.jpg"
+    ],
+    "surfaceTone": "#FAF5F5",
+    "accentTone": "#B91C1C",
+    "description": "All day long. Coveted by artists and non-artists alike for its luxurious texture and luminous finish. Radiant Creamy Concealer delivers all-purpose, 16-hour perfection for all skin tones. Enriched with hydrating, multi-action skincare benefits and light diffusing technology, it instantly obscures imperfections and diminishes fine lines and signs of.",
+    "keyIngredients": [
+      "Mineral Tone-Balancing Powder",
+      "Vitamin E & Botanical Extracts",
+      "Light-Diffusing Complexes"
+    ],
+    "howToUse": "Dot beneath eyes or over areas needing coverage and blend outward with a damp sponge, brush, or fingertip.",
+    "variants": [
+      {
+        "label": "6ml",
+        "price": 3400,
+        "mrp": null
+      }
+    ]
+  },
+  {
+    "id": "bf-2156",
+    "slug": "nars-biscuit-radiant-creamy-concealer-med-deep-1-6ml",
+    "category": "makeup",
+    "subCategory": "Face",
+    "brand": "NARS",
+    "name": "Biscuit Radiant Creamy Concealer Med/Deep 1 (6ml)",
+    "subtitle": "6ml · Mineral Tone-Balancing Powder, Vitamin E & Botanical Extracts",
+    "price": 3400,
+    "mrp": null,
+    "tag": "Luxury",
+    "rating": 4.6,
+    "reviewCount": 101,
+    "inStock": true,
+    "visualForm": "concealer",
+    "imageUrl": "https://media.beautiful.in/media/catalog/product/cache/7c9a3bac3226bb16a4e00479967ed6c2/n/a/narsbiscuitradiantcreamyconcealermeddeep1_6ml_3.jpg",
+    "galleryImages": [
+      "https://media.beautiful.in/media/catalog/product/cache/7c9a3bac3226bb16a4e00479967ed6c2/n/a/narsbiscuitradiantcreamyconcealermeddeep1_6ml_3.jpg",
+      "https://media.beautiful.in/media/catalog/product/cache/7c9a3bac3226bb16a4e00479967ed6c2/n/a/narsbiscuitradiantcreamyconcealermeddeep1_6ml_2.jpg",
+      "https://media.beautiful.in/media/catalog/product/cache/7c9a3bac3226bb16a4e00479967ed6c2/n/a/narsbiscuitradiantcreamyconcealermeddeep1_6ml.jpg"
+    ],
+    "surfaceTone": "#FAF5F5",
+    "accentTone": "#B91C1C",
+    "description": "All day long. Coveted by artists and non-artists alike for its luxurious texture and luminous finish. Radiant Creamy Concealer delivers all-purpose, 16-hour perfection for all skin tones. Enriched with hydrating, multi-action skincare benefits and light diffusing technology, it instantly obscures imperfections and diminishes fine lines and signs of.",
+    "keyIngredients": [
+      "Mineral Tone-Balancing Powder",
+      "Vitamin E & Botanical Extracts",
+      "Light-Diffusing Complexes"
+    ],
+    "howToUse": "Dot beneath eyes or over areas needing coverage and blend outward with a damp sponge, brush, or fingertip.",
+    "variants": [
+      {
+        "label": "6ml",
+        "price": 3400,
+        "mrp": null
+      }
+    ]
+  },
+  {
+    "id": "bf-2157",
+    "slug": "nars-custard-soft-matte-complete-concealer-medium-1-1280-6-2gm",
+    "category": "makeup",
+    "subCategory": "Face",
+    "brand": "NARS",
+    "name": "Custard Soft Matte Complete Concealer Medium 1 1280 (6.2gm)",
+    "subtitle": "6.2gm · Mineral Tone-Balancing Powder, Vitamin E & Botanical Extracts",
+    "price": 3395,
+    "mrp": null,
+    "tag": "Luxury",
+    "rating": 4.7,
+    "reviewCount": 118,
+    "inStock": true,
+    "visualForm": "concealer",
+    "imageUrl": "https://media.beautiful.in/media/catalog/product/cache/7c9a3bac3226bb16a4e00479967ed6c2/n/a/narscustardsoftmattecompleteconcealermedium11280_6.2gm_1.jpg",
+    "galleryImages": [
+      "https://media.beautiful.in/media/catalog/product/cache/7c9a3bac3226bb16a4e00479967ed6c2/n/a/narscustardsoftmattecompleteconcealermedium11280_6.2gm_1.jpg",
+      "https://media.beautiful.in/media/catalog/product/cache/7c9a3bac3226bb16a4e00479967ed6c2/n/a/narscustardsoftmattecompleteconcealermedium11280_6.2gm_2.jpg",
+      "https://media.beautiful.in/media/catalog/product/cache/7c9a3bac3226bb16a4e00479967ed6c2/n/a/narscustardsoftmattecompleteconcealermedium11280_6.2gm.jpg",
+      "https://media.beautiful.in/media/catalog/product/cache/7c9a3bac3226bb16a4e00479967ed6c2/n/a/narssoftmattecompleteconcealer.jpg",
+      "https://media.beautiful.in/media/catalog/product/cache/7c9a3bac3226bb16a4e00479967ed6c2/n/a/narssoftmattecompleteconcealer-1.jpg"
+    ],
+    "surfaceTone": "#FAF5F5",
+    "accentTone": "#B91C1C",
+    "description": "The perfect retouch. Discover instant gratification with NARS’ best-selling high coverage matte concealer. Get high-performance correction with soft-focus blurring: Soft Matte Complete Concealer instantly blurs and smooths uneven texture while concealing dark spots, under eye circles, redness, and breakouts with a soft-focus matte effect that wears all.",
+    "keyIngredients": [
+      "Mineral Tone-Balancing Powder",
+      "Vitamin E & Botanical Extracts",
+      "Light-Diffusing Complexes"
+    ],
+    "howToUse": "Dot beneath eyes or over areas needing coverage and blend outward with a damp sponge, brush, or fingertip.",
+    "variants": [
+      {
+        "label": "6.2gm",
+        "price": 3395,
+        "mrp": null
+      }
+    ]
+  },
+  {
+    "id": "bf-2158",
+    "slug": "nars-caramel-soft-matte-complete-concealer-med-dark-2-1284-6-2gm",
+    "category": "makeup",
+    "subCategory": "Face",
+    "brand": "NARS",
+    "name": "Caramel Soft Matte Complete Concealer Med/Dark 2 1284 (6.2gm)",
+    "subtitle": "6.2gm · Mineral Tone-Balancing Powder, Vitamin E & Botanical Extracts",
+    "price": 3393,
+    "mrp": null,
+    "tag": "Luxury",
+    "rating": 4.8,
+    "reviewCount": 135,
+    "inStock": true,
+    "visualForm": "concealer",
+    "imageUrl": "https://media.beautiful.in/media/catalog/product/cache/7c9a3bac3226bb16a4e00479967ed6c2/n/a/narscaramelsoftmattecompleteconcealermeddark21284_6.2gm.jpg",
+    "galleryImages": [
+      "https://media.beautiful.in/media/catalog/product/cache/7c9a3bac3226bb16a4e00479967ed6c2/n/a/narscaramelsoftmattecompleteconcealermeddark21284_6.2gm.jpg",
+      "https://media.beautiful.in/media/catalog/product/cache/7c9a3bac3226bb16a4e00479967ed6c2/n/a/narscaramelsoftmattecompleteconcealermeddark21284_6.2gm_3.jpg",
+      "https://media.beautiful.in/media/catalog/product/cache/7c9a3bac3226bb16a4e00479967ed6c2/n/a/narscaramelsoftmattecompleteconcealermeddark21284_6.2gm_1.jpg",
+      "https://media.beautiful.in/media/catalog/product/cache/7c9a3bac3226bb16a4e00479967ed6c2/n/a/narssoftmattecompleteconcealer_d48767fc-655e-4c7c-829b-c4f4aa628fd2.jpg",
+      "https://media.beautiful.in/media/catalog/product/cache/7c9a3bac3226bb16a4e00479967ed6c2/n/a/narssoftmattecompleteconcealer-1_2a6bebe6-7d98-4fa7-a389-f52b8cb41275.jpg"
+    ],
+    "surfaceTone": "#FAF5F5",
+    "accentTone": "#B91C1C",
+    "description": "The perfect retouch. Discover instant gratification with NARS’ best-selling high coverage matte concealer. Get high-performance correction with soft-focus blurring: Soft Matte Complete Concealer instantly blurs and smooths uneven texture while concealing dark spots, under eye circles, redness, and breakouts with a soft-focus matte effect that wears all.",
+    "keyIngredients": [
+      "Mineral Tone-Balancing Powder",
+      "Vitamin E & Botanical Extracts",
+      "Light-Diffusing Complexes"
+    ],
+    "howToUse": "Dot beneath eyes or over areas needing coverage and blend outward with a damp sponge, brush, or fingertip.",
+    "variants": [
+      {
+        "label": "6.2gm",
+        "price": 3393,
+        "mrp": null
+      }
+    ]
+  },
+  {
+    "id": "bf-2159",
+    "slug": "nars-stromboli-sheer-glow-foundation-medium-3-6047-30ml",
+    "category": "makeup",
+    "subCategory": "Face",
+    "brand": "NARS",
+    "name": "Stromboli Sheer Glow Foundation Medium 3 6047 (30ml)",
+    "subtitle": "30ml · Raspberry, Apple & Watermelon Extracts, Sodium Hyaluronate",
+    "price": 4200,
+    "mrp": null,
+    "tag": "Luxury",
+    "rating": 4.9,
+    "reviewCount": 152,
+    "inStock": true,
+    "visualForm": "lotion",
+    "imageUrl": "https://media.beautiful.in/media/catalog/product/cache/7c9a3bac3226bb16a4e00479967ed6c2/n/a/narsstrombolisheerglowfoundation_30ml_1.jpg",
+    "galleryImages": [
+      "https://media.beautiful.in/media/catalog/product/cache/7c9a3bac3226bb16a4e00479967ed6c2/n/a/narsstrombolisheerglowfoundation_30ml_1.jpg",
+      "https://media.beautiful.in/media/catalog/product/cache/7c9a3bac3226bb16a4e00479967ed6c2/n/a/narsstrombolisheerglowfoundation_30ml_2.jpg"
+    ],
+    "surfaceTone": "#FAF5F5",
+    "accentTone": "#B91C1C",
+    "description": "A sheer, buildable glow foundation with a natural-looking finish that immaculately evens skin tone. Complete with skincare benefits and the NARS Complexion Brightening Formula, it leaves skin hydrated, softer, and smoother. An artistry essential for creating a natural finish, when used daily, Sheer Glow Foundation improves the skin's brightness and.",
+    "keyIngredients": [
+      "Raspberry, Apple & Watermelon Extracts",
+      "Sodium Hyaluronate",
+      "Luminous Mineral Pigments"
+    ],
+    "howToUse": "Apply a small amount evenly from the center of the face outward using fingertips, brush, or beauty sponge and build coverage as desired.",
+    "variants": [
+      {
+        "label": "30ml",
+        "price": 4200,
+        "mrp": null
+      }
+    ]
+  },
+  {
+    "id": "bf-2160",
+    "slug": "nars-fiji-sheer-glow-foundation-light-5-6044-30ml",
+    "category": "makeup",
+    "subCategory": "Face",
+    "brand": "NARS",
+    "name": "Fiji Sheer Glow Foundation Light 5 6044 (30ml)",
+    "subtitle": "30ml · Raspberry, Apple & Watermelon Extracts, Sodium Hyaluronate",
+    "price": 4200,
+    "mrp": null,
+    "tag": "Luxury",
+    "rating": 4.5,
+    "reviewCount": 29,
+    "inStock": true,
+    "visualForm": "lotion",
+    "imageUrl": "https://media.beautiful.in/media/catalog/product/cache/7c9a3bac3226bb16a4e00479967ed6c2/n/a/narsfijisheerglowfoundationlight5_30ml.jpg",
+    "galleryImages": [
+      "https://media.beautiful.in/media/catalog/product/cache/7c9a3bac3226bb16a4e00479967ed6c2/n/a/narsfijisheerglowfoundationlight5_30ml.jpg",
+      "https://media.beautiful.in/media/catalog/product/cache/7c9a3bac3226bb16a4e00479967ed6c2/n/a/narsfijisheerglowfoundationlight5_30ml_1.jpg",
+      "https://media.beautiful.in/media/catalog/product/cache/7c9a3bac3226bb16a4e00479967ed6c2/n/a/narsfijisheerglowfoundationlight5_30ml_2.jpg",
+      "https://media.beautiful.in/media/catalog/product/cache/7c9a3bac3226bb16a4e00479967ed6c2/n/a/narsfijisheerglowfoundationlight5_30ml_3333.jpg"
+    ],
+    "surfaceTone": "#FAF5F5",
+    "accentTone": "#B91C1C",
+    "description": "A sheer, buildable glow foundation with a natural-looking finish that immaculately evens skin tone. Complete with skincare benefits and the NARS Complexion Brightening Formula, it leaves skin hydrated, softer, and smoother. An artistry essential for creating a natural finish, when used daily, Sheer Glow Foundation improves the skin's brightness and.",
+    "keyIngredients": [
+      "Raspberry, Apple & Watermelon Extracts",
+      "Sodium Hyaluronate",
+      "Luminous Mineral Pigments"
+    ],
+    "howToUse": "Apply a small amount evenly from the center of the face outward using fingertips, brush, or beauty sponge and build coverage as desired.",
+    "variants": [
+      {
+        "label": "30ml",
+        "price": 4200,
+        "mrp": null
+      }
+    ]
+  },
+  {
+    "id": "bf-2161",
+    "slug": "nars-punjab-sheer-glow-foundation-medium-1-6043-30ml",
+    "category": "makeup",
+    "subCategory": "Face",
+    "brand": "NARS",
+    "name": "Punjab Sheer Glow Foundation Medium 1 6043 (30ml)",
+    "subtitle": "30ml · Raspberry, Apple & Watermelon Extracts, Sodium Hyaluronate",
+    "price": 4200,
+    "mrp": null,
+    "tag": "Luxury",
+    "rating": 4.6,
+    "reviewCount": 46,
+    "inStock": true,
+    "visualForm": "lotion",
+    "imageUrl": "https://media.beautiful.in/media/catalog/product/cache/7c9a3bac3226bb16a4e00479967ed6c2/n/a/narspunjabsheerglowfoundationmedium16043_30ml.jpg",
+    "galleryImages": [
+      "https://media.beautiful.in/media/catalog/product/cache/7c9a3bac3226bb16a4e00479967ed6c2/n/a/narspunjabsheerglowfoundationmedium16043_30ml.jpg",
+      "https://media.beautiful.in/media/catalog/product/cache/7c9a3bac3226bb16a4e00479967ed6c2/n/a/narspunjabsheerglowfoundationmedium16043_30ml_1.jpg",
+      "https://media.beautiful.in/media/catalog/product/cache/7c9a3bac3226bb16a4e00479967ed6c2/n/a/narspunjabsheerglowfoundationmedium16043_30ml_2.jpg",
+      "https://media.beautiful.in/media/catalog/product/cache/7c9a3bac3226bb16a4e00479967ed6c2/n/a/narsfijisheerglowfoundationlight5_30ml_3333_f62e940f-4b2e-4a4d-aedf-5813f5878f80.jpg"
+    ],
+    "surfaceTone": "#FAF5F5",
+    "accentTone": "#B91C1C",
+    "description": "A sheer, buildable glow foundation with a natural-looking finish that immaculately evens skin tone. Complete with skincare benefits and the NARS Complexion Brightening Formula, it leaves skin hydrated, softer, and smoother. An artistry essential for creating a natural finish, when used daily, Sheer Glow Foundation improves the skin's brightness and.",
+    "keyIngredients": [
+      "Raspberry, Apple & Watermelon Extracts",
+      "Sodium Hyaluronate",
+      "Luminous Mineral Pigments"
+    ],
+    "howToUse": "Apply a small amount evenly from the center of the face outward using fingertips, brush, or beauty sponge and build coverage as desired.",
+    "variants": [
+      {
+        "label": "30ml",
+        "price": 4200,
+        "mrp": null
+      }
+    ]
+  },
+  {
+    "id": "bf-2162",
+    "slug": "nars-barcelona-sheer-glow-foundation-medium-4-6046-30ml",
+    "category": "makeup",
+    "subCategory": "Face",
+    "brand": "NARS",
+    "name": "Barcelona Sheer Glow Foundation Medium 4 6046 (30ml)",
+    "subtitle": "30ml · Raspberry, Apple & Watermelon Extracts, Sodium Hyaluronate",
+    "price": 4200,
+    "mrp": null,
+    "tag": "Luxury",
+    "rating": 4.7,
+    "reviewCount": 63,
+    "inStock": true,
+    "visualForm": "lotion",
+    "imageUrl": "https://media.beautiful.in/media/catalog/product/cache/7c9a3bac3226bb16a4e00479967ed6c2/n/a/narsbarcelonasheerglowfoundationmedium46046_30ml_4.jpg",
+    "galleryImages": [
+      "https://media.beautiful.in/media/catalog/product/cache/7c9a3bac3226bb16a4e00479967ed6c2/n/a/narsbarcelonasheerglowfoundationmedium46046_30ml_4.jpg",
+      "https://media.beautiful.in/media/catalog/product/cache/7c9a3bac3226bb16a4e00479967ed6c2/n/a/narsbarcelonasheerglowfoundationmedium46046_30ml_1.jpg",
+      "https://media.beautiful.in/media/catalog/product/cache/7c9a3bac3226bb16a4e00479967ed6c2/n/a/narsbarcelonasheerglowfoundationmedium46046_30ml_3.jpg"
+    ],
+    "surfaceTone": "#FAF5F5",
+    "accentTone": "#B91C1C",
+    "description": "A sheer, buildable glow foundation with a natural-looking finish that immaculately evens skin tone. Complete with skincare benefits and the NARS Complexion Brightening Formula, it leaves skin hydrated, softer, and smoother. An artistry essential for creating a natural finish, when used daily, Sheer Glow Foundation improves the skin's brightness and.",
+    "keyIngredients": [
+      "Raspberry, Apple & Watermelon Extracts",
+      "Sodium Hyaluronate",
+      "Luminous Mineral Pigments"
+    ],
+    "howToUse": "Apply a small amount evenly from the center of the face outward using fingertips, brush, or beauty sponge and build coverage as desired.",
+    "variants": [
+      {
+        "label": "30ml",
+        "price": 4200,
+        "mrp": null
+      }
+    ]
+  },
+  {
+    "id": "bf-2163",
+    "slug": "nars-honey-radiant-creamy-concealer-light-3-1233-6ml",
+    "category": "makeup",
+    "subCategory": "Face",
+    "brand": "NARS",
+    "name": "Honey Radiant Creamy Concealer Light 3 1233 (6ml)",
+    "subtitle": "6ml · Mineral Tone-Balancing Powder, Vitamin E & Botanical Extracts",
+    "price": 3393,
+    "mrp": null,
+    "tag": "Luxury",
+    "rating": 4.8,
+    "reviewCount": 80,
+    "inStock": true,
+    "visualForm": "concealer",
+    "imageUrl": "https://media.beautiful.in/media/catalog/product/cache/7c9a3bac3226bb16a4e00479967ed6c2/n/a/narshoneyradiantcreamyconcealerlight3_6ml.jpg",
+    "galleryImages": [
+      "https://media.beautiful.in/media/catalog/product/cache/7c9a3bac3226bb16a4e00479967ed6c2/n/a/narshoneyradiantcreamyconcealerlight3_6ml.jpg",
+      "https://media.beautiful.in/media/catalog/product/cache/7c9a3bac3226bb16a4e00479967ed6c2/n/a/narshoneyradiantcreamyconcealerlight3_6ml_1.jpg",
+      "https://media.beautiful.in/media/catalog/product/cache/7c9a3bac3226bb16a4e00479967ed6c2/n/a/narshoneyradiantcreamyconcealerlight3_6ml_2.jpg"
+    ],
+    "surfaceTone": "#FAF5F5",
+    "accentTone": "#B91C1C",
+    "description": "All day long. Coveted by artists and non-artists alike for its luxurious texture and luminous finish. Radiant Creamy Concealer delivers all-purpose, 16-hour perfection for all skin tones. Enriched with hydrating, multi-action skincare benefits and light diffusing technology, it instantly obscures imperfections and diminishes fine lines and signs of.",
+    "keyIngredients": [
+      "Mineral Tone-Balancing Powder",
+      "Vitamin E & Botanical Extracts",
+      "Light-Diffusing Complexes"
+    ],
+    "howToUse": "Dot beneath eyes or over areas needing coverage and blend outward with a damp sponge, brush, or fingertip.",
+    "variants": [
+      {
+        "label": "6ml",
+        "price": 3393,
+        "mrp": null
+      }
+    ]
+  },
+  {
+    "id": "bf-2164",
+    "slug": "nars-creme-brulee-radiant-creamy-concealer-light-2-5-6ml",
+    "category": "makeup",
+    "subCategory": "Face",
+    "brand": "NARS",
+    "name": "Creme Brulee Radiant Creamy Concealer Light 2.5 (6ml)",
+    "subtitle": "6ml · Mineral Tone-Balancing Powder, Vitamin E & Botanical Extracts",
+    "price": 3393,
+    "mrp": null,
+    "tag": "Luxury",
+    "rating": 4.9,
+    "reviewCount": 97,
+    "inStock": true,
+    "visualForm": "concealer",
+    "imageUrl": "https://media.beautiful.in/media/catalog/product/cache/7c9a3bac3226bb16a4e00479967ed6c2/n/a/narscremebruleeradiantcreamyconcealerlight2.5_6ml.jpg",
+    "galleryImages": [
+      "https://media.beautiful.in/media/catalog/product/cache/7c9a3bac3226bb16a4e00479967ed6c2/n/a/narscremebruleeradiantcreamyconcealerlight2.5_6ml.jpg",
+      "https://media.beautiful.in/media/catalog/product/cache/7c9a3bac3226bb16a4e00479967ed6c2/n/a/narscremebruleeradiantcreamyconcealerlight2.5_6ml_1.jpg",
+      "https://media.beautiful.in/media/catalog/product/cache/7c9a3bac3226bb16a4e00479967ed6c2/n/a/narscremebruleeradiantcreamyconcealerlight2.5_6ml_3.jpg"
+    ],
+    "surfaceTone": "#FAF5F5",
+    "accentTone": "#B91C1C",
+    "description": "Brightens. Corrects. Perfects. All day long. Coveted by artists and non-artists alike for its luxurious texture and luminous finish. Radiant Creamy Concealer delivers all-purpose, 16-hour perfection for all skin tones. Enriched with hydrating, multi-action skincare benefits and light diffusing technology, it instantly obscures imperfections and.",
+    "keyIngredients": [
+      "Mineral Tone-Balancing Powder",
+      "Vitamin E & Botanical Extracts",
+      "Light-Diffusing Complexes"
+    ],
+    "howToUse": "Dot beneath eyes or over areas needing coverage and blend outward with a damp sponge, brush, or fingertip.",
+    "variants": [
+      {
+        "label": "6ml",
+        "price": 3393,
+        "mrp": null
+      }
+    ]
+  },
+  {
+    "id": "bf-2165",
+    "slug": "nars-vanilla-radiant-creamy-concealer-light-2-6ml",
+    "category": "makeup",
+    "subCategory": "Face",
+    "brand": "NARS",
+    "name": "Vanilla Radiant Creamy Concealer Light 2 (6ml)",
+    "subtitle": "6ml · Mineral Tone-Balancing Powder, Vitamin E & Botanical Extracts",
+    "price": 3393,
+    "mrp": null,
+    "tag": "Luxury",
+    "rating": 4.5,
+    "reviewCount": 114,
+    "inStock": true,
+    "visualForm": "concealer",
+    "imageUrl": "https://media.beautiful.in/media/catalog/product/cache/7c9a3bac3226bb16a4e00479967ed6c2/n/a/narsvanillaradiantcreamyconcealerlight2_6ml_3.jpg",
+    "galleryImages": [
+      "https://media.beautiful.in/media/catalog/product/cache/7c9a3bac3226bb16a4e00479967ed6c2/n/a/narsvanillaradiantcreamyconcealerlight2_6ml_3.jpg",
+      "https://media.beautiful.in/media/catalog/product/cache/7c9a3bac3226bb16a4e00479967ed6c2/n/a/narsvanillaradiantcreamyconcealerlight2_6ml_1.jpg"
+    ],
+    "surfaceTone": "#FAF5F5",
+    "accentTone": "#B91C1C",
+    "description": "Brightens. Corrects. Perfects. All day long. Coveted by artists and non-artists alike for its luxurious texture and luminous finish. Radiant Creamy Concealer delivers all-purpose, 16-hour perfection for all skin tones. Enriched with hydrating, multi-action skincare benefits and light diffusing technology, it instantly obscures imperfections and.",
+    "keyIngredients": [
+      "Mineral Tone-Balancing Powder",
+      "Vitamin E & Botanical Extracts",
+      "Light-Diffusing Complexes"
+    ],
+    "howToUse": "Dot beneath eyes or over areas needing coverage and blend outward with a damp sponge, brush, or fingertip.",
+    "variants": [
+      {
+        "label": "6ml",
+        "price": 3393,
+        "mrp": null
+      }
+    ]
+  },
+  {
+    "id": "bf-2166",
+    "slug": "nars-liquid-blush-orgasm-5155-15ml",
+    "category": "makeup",
+    "subCategory": "Face",
+    "brand": "NARS",
+    "name": "Liquid Blush Orgasm 5155 (15ml)",
+    "subtitle": "15ml · Micro-Fine Mineral Pigments, Sodium Hyaluronate",
+    "price": 3450,
+    "mrp": null,
+    "tag": "Luxury",
+    "rating": 4.6,
+    "reviewCount": 131,
+    "inStock": true,
+    "visualForm": "lotion",
+    "imageUrl": "https://media.beautiful.in/media/catalog/product/cache/7c9a3bac3226bb16a4e00479967ed6c2/6/1/61v9foollzl.jpg",
+    "galleryImages": [
+      "https://media.beautiful.in/media/catalog/product/cache/7c9a3bac3226bb16a4e00479967ed6c2/6/1/61v9foollzl.jpg",
+      "https://media.beautiful.in/media/catalog/product/cache/7c9a3bac3226bb16a4e00479967ed6c2/6/1/61konxcgxdl.jpg",
+      "https://media.beautiful.in/media/catalog/product/cache/7c9a3bac3226bb16a4e00479967ed6c2/6/1/61qaxalgwbl.jpg"
+    ],
+    "surfaceTone": "#FAF5F5",
+    "accentTone": "#B91C1C",
+    "description": "Liquid blush effortlessly glides on skin for a lasting glow. One pump delivers the perfect amount of natural-looking color. Ideal for mixing textures: layer over powder blush for high-impact color, or apply first for a diffused effect. Go with the glow.",
+    "keyIngredients": [
+      "Micro-Fine Mineral Pigments",
+      "Sodium Hyaluronate",
+      "Vitamin E"
+    ],
+    "howToUse": "Sweep or tap lightly onto cheekbones, temples, or high points of the face and diffuse seamlessly with a soft brush.",
+    "variants": [
+      {
+        "label": "15ml",
+        "price": 3450,
+        "mrp": null
+      }
+    ]
+  },
+  {
+    "id": "bf-2167",
+    "slug": "nars-blush-orgasm-4013-4-8gm",
+    "category": "makeup",
+    "subCategory": "Face",
+    "brand": "NARS",
+    "name": "Blush Orgasm 4013 (4.8gm)",
+    "subtitle": "4.8gm · Micro-Fine Mineral Pigments, Sodium Hyaluronate",
+    "price": 3393,
+    "mrp": 3395,
+    "tag": "Weekly Deal",
+    "rating": 4.7,
+    "reviewCount": 148,
+    "inStock": true,
+    "visualForm": "jar",
+    "imageUrl": "https://media.beautiful.in/media/catalog/product/cache/7c9a3bac3226bb16a4e00479967ed6c2/7/1/71xha9fu6rl._ss1500.jpg",
+    "galleryImages": [
+      "https://media.beautiful.in/media/catalog/product/cache/7c9a3bac3226bb16a4e00479967ed6c2/7/1/71xha9fu6rl._ss1500.jpg",
+      "https://media.beautiful.in/media/catalog/product/cache/7c9a3bac3226bb16a4e00479967ed6c2/7/1/71yexqu99al._ss1500.jpg",
+      "https://media.beautiful.in/media/catalog/product/cache/7c9a3bac3226bb16a4e00479967ed6c2/4/1/41tm-z3trwl.jpg",
+      "https://media.beautiful.in/media/catalog/product/cache/7c9a3bac3226bb16a4e00479967ed6c2/7/1/71otwfpf1ql._ss1500.jpg"
+    ],
+    "surfaceTone": "#FAF5F5",
+    "accentTone": "#B91C1C",
+    "description": "Features a weightless texture that blends easily. Developed with transparent pigments for a supple & sheer look. Creates a natural, healthy shine for any skin tone. Provides a translucent, natural hint of color. Can be worn alone or layered together for more depth & intensity. Design house: Nars. Series: Blush. Gender: Ladies. Category: Cosmetics..",
+    "keyIngredients": [
+      "Micro-Fine Mineral Pigments",
+      "Sodium Hyaluronate",
+      "Vitamin E"
+    ],
+    "howToUse": "Sweep or tap lightly onto cheekbones, temples, or high points of the face and diffuse seamlessly with a soft brush.",
+    "variants": [
+      {
+        "label": "4.8gm",
+        "price": 3393,
+        "mrp": 3395
+      }
+    ]
+  },
+  {
+    "id": "bf-2168",
+    "slug": "nars-blush-bronzer-duo-orgasm-laguna-3790-2-5gm-x-2",
+    "category": "makeup",
+    "subCategory": "Face",
+    "brand": "NARS",
+    "name": "Blush/Bronzer Duo Orgasm/Laguna 3790 (2.5gm X 2)",
+    "subtitle": "2.5gm X 2 · Micro-Fine Mineral Pigments, Sodium Hyaluronate",
+    "price": 3393,
+    "mrp": null,
+    "tag": "Luxury",
+    "rating": 4.8,
+    "reviewCount": 25,
+    "inStock": true,
+    "visualForm": "jar",
+    "imageUrl": "https://media.beautiful.in/media/catalog/product/cache/7c9a3bac3226bb16a4e00479967ed6c2/n/a/narsblushbronzerduoorgasmlaguna3790_2.5gmx2.png",
+    "galleryImages": [
+      "https://media.beautiful.in/media/catalog/product/cache/7c9a3bac3226bb16a4e00479967ed6c2/n/a/narsblushbronzerduoorgasmlaguna3790_2.5gmx2.png",
+      "https://media.beautiful.in/media/catalog/product/cache/7c9a3bac3226bb16a4e00479967ed6c2/n/a/narsblushbronzerduoorgasmlaguna3790_2.5gmx2_1.png",
+      "https://media.beautiful.in/media/catalog/product/cache/7c9a3bac3226bb16a4e00479967ed6c2/n/a/narsblushbronzerduoorgasmlaguna3790_2.5gmx2_2.png"
+    ],
+    "surfaceTone": "#FAF5F5",
+    "accentTone": "#B91C1C",
+    "description": "By purchasing directly from the brand and its authorized retailers ( listed on the brand's website) we guarantee the authenticity of products. We recommend customers should research the products well in terms of expiry, packaging seals, skin compatibility, and product performance before making a purchase. Western retailers typically do not print the.",
+    "keyIngredients": [
+      "Micro-Fine Mineral Pigments",
+      "Sodium Hyaluronate",
+      "Vitamin E"
+    ],
+    "howToUse": "Sweep or tap lightly onto cheekbones, temples, or high points of the face and diffuse seamlessly with a soft brush.",
+    "variants": [
+      {
+        "label": "2.5gm X 2",
+        "price": 3393,
+        "mrp": null
+      }
+    ]
+  },
+  {
+    "id": "bf-2169",
+    "slug": "nars-blush-dolce-vita-4031-4-8gm",
+    "category": "makeup",
+    "subCategory": "Face",
+    "brand": "NARS",
+    "name": "Blush Dolce Vita 4031 (4.8gm)",
+    "subtitle": "4.8gm · Micro-Fine Mineral Pigments, Sodium Hyaluronate",
+    "price": 3795,
+    "mrp": null,
+    "tag": "Luxury",
+    "rating": 4.9,
+    "reviewCount": 42,
+    "inStock": true,
+    "visualForm": "jar",
+    "imageUrl": "https://media.beautiful.in/media/catalog/product/cache/7c9a3bac3226bb16a4e00479967ed6c2/n/a/narsblushdolcevita4031_4.8gm.png",
+    "galleryImages": [
+      "https://media.beautiful.in/media/catalog/product/cache/7c9a3bac3226bb16a4e00479967ed6c2/n/a/narsblushdolcevita4031_4.8gm.png",
+      "https://media.beautiful.in/media/catalog/product/cache/7c9a3bac3226bb16a4e00479967ed6c2/n/a/narsblushdolcevita4031_4.8gm_1.png",
+      "https://media.beautiful.in/media/catalog/product/cache/7c9a3bac3226bb16a4e00479967ed6c2/n/a/narsblushdolcevita4031_4.8gm_2.png"
+    ],
+    "surfaceTone": "#FAF5F5",
+    "accentTone": "#B91C1C",
+    "description": "Buildable. Blendable. Indispensible. Uncover the best in glow. Our cult-favorite, bestselling NARS Blush delivers a weightless, natural-looking rush of cheek color in matte, satin, and shimmering finishes. Superfine micronized powder pigments ensure an irresistibly soft, blendable application. Buildable shades from sheer to bold deliver a natural wash of.",
+    "keyIngredients": [
+      "Micro-Fine Mineral Pigments",
+      "Sodium Hyaluronate",
+      "Vitamin E"
+    ],
+    "howToUse": "Sweep or tap lightly onto cheekbones, temples, or high points of the face and diffuse seamlessly with a soft brush.",
+    "variants": [
+      {
+        "label": "4.8gm",
+        "price": 3795,
+        "mrp": null
+      }
+    ]
+  },
+  {
+    "id": "bf-2170",
+    "slug": "nars-ginger-soft-matte-complete-concealer-medium-2-1282-6-2gm",
+    "category": "makeup",
+    "subCategory": "Face",
+    "brand": "NARS",
+    "name": "Ginger Soft Matte Complete Concealer Medium 2 1282 (6.2gm)",
+    "subtitle": "6.2gm · Mineral Tone-Balancing Powder, Vitamin E & Botanical Extracts",
+    "price": 3395,
+    "mrp": null,
+    "tag": "Luxury",
+    "rating": 4.5,
+    "reviewCount": 59,
+    "inStock": true,
+    "visualForm": "concealer",
+    "imageUrl": "https://media.beautiful.in/media/catalog/product/cache/7c9a3bac3226bb16a4e00479967ed6c2/n/a/narsgingersoftmattecompleteconcealermedium21282_6.2gm.png",
+    "galleryImages": [
+      "https://media.beautiful.in/media/catalog/product/cache/7c9a3bac3226bb16a4e00479967ed6c2/n/a/narsgingersoftmattecompleteconcealermedium21282_6.2gm.png",
+      "https://media.beautiful.in/media/catalog/product/cache/7c9a3bac3226bb16a4e00479967ed6c2/n/a/narsgingersoftmattecompleteconcealermedium21282_6.2gm_2.png",
+      "https://media.beautiful.in/media/catalog/product/cache/7c9a3bac3226bb16a4e00479967ed6c2/n/a/narsgingersoftmattecompleteconcealermedium21282_6.2gm_1.png"
+    ],
+    "surfaceTone": "#FAF5F5",
+    "accentTone": "#B91C1C",
+    "description": "The perfect retouch. Discover instant gratification with NARS’ best-selling high coverage matte concealer. Get high-performance correction with soft-focus blurring: Soft Matte Complete Concealer instantly blurs and smooths uneven texture while concealing dark spots, under eye circles, redness, and breakouts with a soft-focus matte effect that wears all.",
+    "keyIngredients": [
+      "Mineral Tone-Balancing Powder",
+      "Vitamin E & Botanical Extracts",
+      "Light-Diffusing Complexes"
+    ],
+    "howToUse": "Dot beneath eyes or over areas needing coverage and blend outward with a damp sponge, brush, or fingertip.",
+    "variants": [
+      {
+        "label": "6.2gm",
+        "price": 3395,
+        "mrp": null
+      }
+    ]
+  },
+  {
+    "id": "bf-2171",
+    "slug": "nars-biscuit-soft-matte-complete-concealer-med-dark-1-1283-6-2gm",
+    "category": "makeup",
+    "subCategory": "Face",
+    "brand": "NARS",
+    "name": "Biscuit Soft Matte Complete Concealer Med/Dark 1 1283 (6.2gm)",
+    "subtitle": "6.2gm · Mineral Tone-Balancing Powder, Vitamin E & Botanical Extracts",
+    "price": 3395,
+    "mrp": null,
+    "tag": "Luxury",
+    "rating": 4.6,
+    "reviewCount": 76,
+    "inStock": true,
+    "visualForm": "concealer",
+    "imageUrl": "https://media.beautiful.in/media/catalog/product/cache/7c9a3bac3226bb16a4e00479967ed6c2/n/a/narsbiscuitsoftmattecompleteconcealermeddark11283_6.2gm.png",
+    "galleryImages": [
+      "https://media.beautiful.in/media/catalog/product/cache/7c9a3bac3226bb16a4e00479967ed6c2/n/a/narsbiscuitsoftmattecompleteconcealermeddark11283_6.2gm.png",
+      "https://media.beautiful.in/media/catalog/product/cache/7c9a3bac3226bb16a4e00479967ed6c2/n/a/narsbiscuitsoftmattecompleteconcealermeddark11283_6.2gm_2.png",
+      "https://media.beautiful.in/media/catalog/product/cache/7c9a3bac3226bb16a4e00479967ed6c2/n/a/narsbiscuitsoftmattecompleteconcealermeddark11283_6.2gm_1.png"
+    ],
+    "surfaceTone": "#FAF5F5",
+    "accentTone": "#B91C1C",
+    "description": "The perfect retouch. Discover instant gratification with NARS’ best-selling high coverage matte concealer. Get high-performance correction with soft-focus blurring: Soft Matte Complete Concealer instantly blurs and smooths uneven texture while concealing dark spots, under eye circles, redness, and breakouts with a soft-focus matte effect that wears all.",
+    "keyIngredients": [
+      "Mineral Tone-Balancing Powder",
+      "Vitamin E & Botanical Extracts",
+      "Light-Diffusing Complexes"
+    ],
+    "howToUse": "Dot beneath eyes or over areas needing coverage and blend outward with a damp sponge, brush, or fingertip.",
+    "variants": [
+      {
+        "label": "6.2gm",
+        "price": 3395,
+        "mrp": null
+      }
+    ]
+  },
+  {
+    "id": "bf-2172",
+    "slug": "nars-natural-radiant-longwear-foundation-medium-2-santa-fe-6611-30ml",
+    "category": "makeup",
+    "subCategory": "Face",
+    "brand": "NARS",
+    "name": "Natural Radiant Longwear Foundation medium 2 Santa Fe 6611 (30ml)",
+    "subtitle": "30ml · Raspberry, Apple & Watermelon Extracts, Sodium Hyaluronate",
+    "price": 4554,
+    "mrp": null,
+    "tag": "Luxury",
+    "rating": 4.7,
+    "reviewCount": 93,
+    "inStock": true,
+    "visualForm": "lotion",
+    "imageUrl": "https://media.beautiful.in/media/catalog/product/cache/7c9a3bac3226bb16a4e00479967ed6c2/5/1/513twwoxofl._sx679.jpg",
+    "galleryImages": [
+      "https://media.beautiful.in/media/catalog/product/cache/7c9a3bac3226bb16a4e00479967ed6c2/5/1/513twwoxofl._sx679.jpg",
+      "https://media.beautiful.in/media/catalog/product/cache/7c9a3bac3226bb16a4e00479967ed6c2/7/1/71n0c9cwvvl._sx679.jpg",
+      "https://media.beautiful.in/media/catalog/product/cache/7c9a3bac3226bb16a4e00479967ed6c2/6/1/61vfvlw0ycl._sx679.jpg",
+      "https://media.beautiful.in/media/catalog/product/cache/7c9a3bac3226bb16a4e00479967ed6c2/6/1/61argxa2xsl._sx679.jpg",
+      "https://media.beautiful.in/media/catalog/product/cache/7c9a3bac3226bb16a4e00479967ed6c2/u/n/untitleddesign_13_9267d7e0-cc32-4099-850f-7aa61d29d703.png"
+    ],
+    "surfaceTone": "#FAF5F5",
+    "accentTone": "#B91C1C",
+    "description": "A buildable, full coverage long wearing foundation that is breathable with a natural finish. Helps Smooth and improves the look of skin texture for an optimal radiance. Formulated with fruit extracts which help boost hydration and cell regeneration to stop skin aging. Resistant to transfer and sweat while maintaining colour-true. Creates a fresh looking,.",
+    "keyIngredients": [
+      "Raspberry, Apple & Watermelon Extracts",
+      "Sodium Hyaluronate",
+      "Luminous Mineral Pigments"
+    ],
+    "howToUse": "Apply a small amount evenly from the center of the face outward using fingertips, brush, or beauty sponge and build coverage as desired.",
+    "variants": [
+      {
+        "label": "30ml",
+        "price": 4554,
+        "mrp": null
+      }
+    ]
+  }
+];
+
+export const TARTE_PRODUCTS: Product[] = [
+  {
+    "id": "bf-2173",
+    "slug": "tarte-shape-tape-contour-concealer-35n-medium-10ml",
+    "category": "makeup",
+    "subCategory": "Face",
+    "brand": "Tarte",
+    "name": "Shape Tape Contour Concealer 35N Medium (10ml)",
+    "subtitle": "10ml · Shea Butter & Mango Seed Butter, Licorice Root Extract",
+    "price": 3080,
+    "mrp": 3425,
+    "tag": "Weekly Deal",
+    "rating": 4.6,
+    "reviewCount": 41,
+    "inStock": true,
+    "visualForm": "concealer",
+    "imageUrl": "https://media.beautiful.in/media/catalog/product/cache/7c9a3bac3226bb16a4e00479967ed6c2/8/3/836-shape-tape-concealer-medium-main.jpg",
+    "galleryImages": [
+      "https://media.beautiful.in/media/catalog/product/cache/7c9a3bac3226bb16a4e00479967ed6c2/8/3/836-shape-tape-concealer-medium-main.jpg",
+      "https://media.beautiful.in/media/catalog/product/cache/7c9a3bac3226bb16a4e00479967ed6c2/8/3/836-shape-tape-contour-concealer-medium-ddb_thumbnailcolor.jpg",
+      "https://media.beautiful.in/media/catalog/product/cache/7c9a3bac3226bb16a4e00479967ed6c2/8/3/836-ddb-shape-tape-concealer-alt-3_4fb88b56-0278-4c67-bb23-a46a8e8f672c.jpg",
+      "https://media.beautiful.in/media/catalog/product/cache/7c9a3bac3226bb16a4e00479967ed6c2/8/3/836-ddb-shape-tape-concealer-alt-4_20_1_a7324218-4179-4377-a636-34d9c0708aff.jpg",
+      "https://media.beautiful.in/media/catalog/product/cache/7c9a3bac3226bb16a4e00479967ed6c2/8/3/836-ddb-shape-tape-concealer-alt-1_40a758b5-954c-4ee3-8891-7feff571b3b8.jpg",
+      "https://media.beautiful.in/media/catalog/product/cache/7c9a3bac3226bb16a4e00479967ed6c2/2/0/2090-shape-tape-ultra-creamy-concealer-alt-5_a8da5ece-869b-4239-9e9e-89fd26c67724.jpg",
+      "https://media.beautiful.in/media/catalog/product/cache/7c9a3bac3226bb16a4e00479967ed6c2/8/3/836-ddb-shape-tape-concealer_alt-lightmedmed_4a4bbe6c-8c7a-4786-8f95-e581aa0ad6be.jpg"
+    ],
+    "surfaceTone": "#F7F3FD",
+    "accentTone": "#6D28D9",
+    "description": "Full coverage formula for 16 HRS of flawless wear. Smooths & brightens to make eyes appear lifted. Crease-proof formula won’t cake or settle. Tape technology helps smooth & blur appearance of fine lines & wrinkles. Applies easily with jumbo speed smoother.",
+    "keyIngredients": [
+      "Shea Butter & Mango Seed Butter",
+      "Licorice Root Extract",
+      "Tape Technology Smoothing Pigments"
+    ],
+    "howToUse": "Dot beneath eyes or over areas needing coverage and blend outward with a damp sponge, brush, or fingertip.",
+    "variants": [
+      {
+        "label": "10ml",
+        "price": 3080,
+        "mrp": 3425
+      }
+    ]
+  },
+  {
+    "id": "bf-2174",
+    "slug": "tarte-shape-tape-contour-concealer-38n-medium-tan-neutral",
+    "category": "makeup",
+    "subCategory": "Face",
+    "brand": "Tarte",
+    "name": "Shape Tape Contour Concealer 38N Medium-Tan-Neutral",
+    "subtitle": "Standard · Shea Butter & Mango Seed Butter, Licorice Root Extract",
+    "price": 3220,
+    "mrp": null,
+    "tag": "Bestseller",
+    "rating": 4.7,
+    "reviewCount": 58,
+    "inStock": true,
+    "visualForm": "concealer",
+    "imageUrl": "https://media.beautiful.in/media/catalog/product/cache/7c9a3bac3226bb16a4e00479967ed6c2/8/3/836-shape-tape-concealer-medium-tan-neutral-main.jpg",
+    "galleryImages": [
+      "https://media.beautiful.in/media/catalog/product/cache/7c9a3bac3226bb16a4e00479967ed6c2/8/3/836-shape-tape-concealer-medium-tan-neutral-main.jpg",
+      "https://media.beautiful.in/media/catalog/product/cache/7c9a3bac3226bb16a4e00479967ed6c2/d/d/ddb_20shape_20tape_20concealer_38n_medium-tan_20neutral_ddb_swatches-2_thumbnailcolor.jpg",
+      "https://media.beautiful.in/media/catalog/product/cache/7c9a3bac3226bb16a4e00479967ed6c2/8/3/836-ddb-shape-tape-concealer-alt-3_22ad3cb6-0455-4fa0-a274-8c3cb444704c.jpg",
+      "https://media.beautiful.in/media/catalog/product/cache/7c9a3bac3226bb16a4e00479967ed6c2/8/3/836-ddb-shape-tape-concealer-alt-4_20_1_5dffd4e4-ccd1-4d03-8fee-9f1ea8bfdfca.jpg",
+      "https://media.beautiful.in/media/catalog/product/cache/7c9a3bac3226bb16a4e00479967ed6c2/8/3/836-ddb-shape-tape-concealer-alt-1_74c8270c-218a-4a5d-8b18-040aec97eadd.jpg",
+      "https://media.beautiful.in/media/catalog/product/cache/7c9a3bac3226bb16a4e00479967ed6c2/2/0/2090-shape-tape-ultra-creamy-concealer-alt-5_b2982892-14fd-4ce0-b41e-d2b1f8dcede9.jpg",
+      "https://media.beautiful.in/media/catalog/product/cache/7c9a3bac3226bb16a4e00479967ed6c2/8/3/836-ddb-shape-tape-concealer_alt-lightmedmed_0ac4d24e-abce-4a06-bffe-8805db2fd450.jpg"
+    ],
+    "surfaceTone": "#F7F3FD",
+    "accentTone": "#6D28D9",
+    "description": "Tarte Shape Tape Contour Concealer 38N Medium-Tan-Neutral What It Is Swipe on the hype with this best-selling concealer! What It Does . full coverage formula for 16 hrs of flawless wear . smooths & brightens to make eyes appear lifted . crease-proof formula won’t cake or settle . tape technology™ helps smooth & blur appearance of fine lines & wrinkles ..",
+    "keyIngredients": [
+      "Shea Butter & Mango Seed Butter",
+      "Licorice Root Extract",
+      "Tape Technology Smoothing Pigments"
+    ],
+    "howToUse": "Dot beneath eyes or over areas needing coverage and blend outward with a damp sponge, brush, or fingertip.",
+    "variants": [
+      {
+        "label": "Standard",
+        "price": 3220,
+        "mrp": null
+      }
+    ]
+  },
+  {
+    "id": "bf-2175",
+    "slug": "tarte-shape-tape-contour-concealer-27h-light-medium-honey",
+    "category": "makeup",
+    "subCategory": "Face",
+    "brand": "Tarte",
+    "name": "Shape Tape Contour Concealer 27H Light-Medium Honey",
+    "subtitle": "Standard · Shea Butter & Mango Seed Butter, Licorice Root Extract",
+    "price": 3220,
+    "mrp": null,
+    "tag": "Bestseller",
+    "rating": 4.8,
+    "reviewCount": 75,
+    "inStock": true,
+    "visualForm": "concealer",
+    "imageUrl": "https://media.beautiful.in/media/catalog/product/cache/7c9a3bac3226bb16a4e00479967ed6c2/8/3/836-shape-tape-concealer-light-medium-honey-main.jpg",
+    "galleryImages": [
+      "https://media.beautiful.in/media/catalog/product/cache/7c9a3bac3226bb16a4e00479967ed6c2/8/3/836-shape-tape-concealer-light-medium-honey-main.jpg",
+      "https://media.beautiful.in/media/catalog/product/cache/7c9a3bac3226bb16a4e00479967ed6c2/d/d/ddb_20shape_20tape_20concealer_27h_light-medium_20honey_ddb_swatches-2_thumbnailcolor.jpg",
+      "https://media.beautiful.in/media/catalog/product/cache/7c9a3bac3226bb16a4e00479967ed6c2/8/3/836-ddb-shape-tape-concealer-alt-3_e67b58c8-6bf9-439c-ade3-317f12b933c4.jpg",
+      "https://media.beautiful.in/media/catalog/product/cache/7c9a3bac3226bb16a4e00479967ed6c2/8/3/836-ddb-shape-tape-concealer-alt-4_20_1_12c44d7a-e8b9-4590-99a3-a5ccc01e443a.jpg",
+      "https://media.beautiful.in/media/catalog/product/cache/7c9a3bac3226bb16a4e00479967ed6c2/8/3/836-ddb-shape-tape-concealer-alt-1_85ef1b91-e5f5-4319-b3ec-5ce0bf67076f.jpg",
+      "https://media.beautiful.in/media/catalog/product/cache/7c9a3bac3226bb16a4e00479967ed6c2/2/0/2090-shape-tape-ultra-creamy-concealer-alt-5_eb35702b-3dd3-4fdf-8531-31979805ebd5.jpg",
+      "https://media.beautiful.in/media/catalog/product/cache/7c9a3bac3226bb16a4e00479967ed6c2/8/3/836-ddb-shape-tape-concealer_alt-lightmedmed_375ebf96-4c8f-4de4-abfc-02af28491fec.jpg"
+    ],
+    "surfaceTone": "#F7F3FD",
+    "accentTone": "#6D28D9",
+    "description": "Tarte Shape Tape Contour Concealer 27H Light-Medium-Honey What It Is Swipe on the hype with this best-selling concealer! What It Does . full coverage formula for 16 hrs of flawless wear . smooths & brightens to make eyes appear lifted . crease-proof formula won’t cake or settle . tape technology™ helps smooth & blur appearance of fine lines & wrinkles ..",
+    "keyIngredients": [
+      "Shea Butter & Mango Seed Butter",
+      "Licorice Root Extract",
+      "Tape Technology Smoothing Pigments"
+    ],
+    "howToUse": "Dot beneath eyes or over areas needing coverage and blend outward with a damp sponge, brush, or fingertip.",
+    "variants": [
+      {
+        "label": "Standard",
+        "price": 3220,
+        "mrp": null
+      }
+    ]
+  },
+  {
+    "id": "bf-2176",
+    "slug": "tarte-mini-42s-tan-sand-shape-tape-contour-concealer-1ml",
+    "category": "makeup",
+    "subCategory": "Face",
+    "brand": "Tarte",
+    "name": "Mini 42S Tan Sand Shape Tape Contour Concealer (1ml)",
+    "subtitle": "1ml · Shea Butter & Mango Seed Butter, Licorice Root Extract",
+    "price": 1438,
+    "mrp": null,
+    "tag": "Luxury",
+    "rating": 4.9,
+    "reviewCount": 92,
+    "inStock": true,
+    "visualForm": "concealer",
+    "imageUrl": "https://media.beautiful.in/media/catalog/product/cache/7c9a3bac3226bb16a4e00479967ed6c2/t/a/tarte42stansandshapetapecontourconcealer_1ml.jpg",
+    "galleryImages": [
+      "https://media.beautiful.in/media/catalog/product/cache/7c9a3bac3226bb16a4e00479967ed6c2/t/a/tarte42stansandshapetapecontourconcealer_1ml.jpg",
+      "https://media.beautiful.in/media/catalog/product/cache/7c9a3bac3226bb16a4e00479967ed6c2/t/a/tarte-1.jpg",
+      "https://media.beautiful.in/media/catalog/product/cache/7c9a3bac3226bb16a4e00479967ed6c2/t/a/tarte-2.jpg",
+      "https://media.beautiful.in/media/catalog/product/cache/7c9a3bac3226bb16a4e00479967ed6c2/t/a/tarte-3.jpg"
+    ],
+    "surfaceTone": "#F7F3FD",
+    "accentTone": "#6D28D9",
+    "description": "full-coverage formula with natural matte finish smooths & brightens to make eyes appear lifted crease-proof formula won’t cake or settle with 16 hrs of flawless wear tape technology™ helps smooth & blur appearance of fine lines & wrinkles",
+    "keyIngredients": [
+      "Shea Butter & Mango Seed Butter",
+      "Licorice Root Extract",
+      "Tape Technology Smoothing Pigments"
+    ],
+    "howToUse": "Dot beneath eyes or over areas needing coverage and blend outward with a damp sponge, brush, or fingertip.",
+    "variants": [
+      {
+        "label": "1ml",
+        "price": 1438,
+        "mrp": null
+      }
+    ]
+  },
+  {
+    "id": "bf-2177",
+    "slug": "tarte-mini-34s-medium-sand-shape-tape-contour-concealer-1ml",
+    "category": "makeup",
+    "subCategory": "Face",
+    "brand": "Tarte",
+    "name": "Mini 34S Medium Sand Shape tape Contour Concealer (1ml)",
+    "subtitle": "1ml · Shea Butter & Mango Seed Butter, Licorice Root Extract",
+    "price": 1438,
+    "mrp": null,
+    "tag": "Luxury",
+    "rating": 4.5,
+    "reviewCount": 109,
+    "inStock": true,
+    "visualForm": "concealer",
+    "imageUrl": "https://media.beautiful.in/media/catalog/product/cache/7c9a3bac3226bb16a4e00479967ed6c2/t/a/tarte34smediumsandshapetapecontourconcealer_1ml.jpg",
+    "galleryImages": [
+      "https://media.beautiful.in/media/catalog/product/cache/7c9a3bac3226bb16a4e00479967ed6c2/t/a/tarte34smediumsandshapetapecontourconcealer_1ml.jpg",
+      "https://media.beautiful.in/media/catalog/product/cache/7c9a3bac3226bb16a4e00479967ed6c2/t/a/tarte-1_16cf51ab-5209-4b91-8d68-225e43664e2b.jpg",
+      "https://media.beautiful.in/media/catalog/product/cache/7c9a3bac3226bb16a4e00479967ed6c2/t/a/tarte-3_6c244770-a35d-4047-9502-56f282159620.jpg",
+      "https://media.beautiful.in/media/catalog/product/cache/7c9a3bac3226bb16a4e00479967ed6c2/t/a/tarte-2_635ebf75-dbc7-466b-ab39-f6b678d0a392.jpg"
+    ],
+    "surfaceTone": "#F7F3FD",
+    "accentTone": "#6D28D9",
+    "description": "Full coverage with flawless matte finish Conceals all imperfections & doubles as a contour/highlight product Creamy, easy-to-blend formula won't flake or crease Nourishes with mango seed & shea butters Helps illuminate skin for a lifted effect Always formulated without: Parabens Mineral Oil Phthalates Triclosan Sodium Lauryl Sulfate Gluten",
+    "keyIngredients": [
+      "Shea Butter & Mango Seed Butter",
+      "Licorice Root Extract",
+      "Tape Technology Smoothing Pigments"
+    ],
+    "howToUse": "Dot beneath eyes or over areas needing coverage and blend outward with a damp sponge, brush, or fingertip.",
+    "variants": [
+      {
+        "label": "1ml",
+        "price": 1438,
+        "mrp": null
+      }
+    ]
+  },
+  {
+    "id": "bf-2178",
+    "slug": "tarte-mini-22n-light-neutral-shape-tape-contour-concealer-1ml",
+    "category": "makeup",
+    "subCategory": "Face",
+    "brand": "Tarte",
+    "name": "Mini 22N Light Neutral Shape Tape Contour Concealer (1ml)",
+    "subtitle": "1ml · Shea Butter & Mango Seed Butter, Licorice Root Extract",
+    "price": 1242,
+    "mrp": null,
+    "tag": "Luxury",
+    "rating": 4.6,
+    "reviewCount": 126,
+    "inStock": true,
+    "visualForm": "concealer",
+    "imageUrl": "https://media.beautiful.in/media/catalog/product/cache/7c9a3bac3226bb16a4e00479967ed6c2/t/a/tarte22nlightneutralshapetapecontourconcealer_1ml.jpg",
+    "galleryImages": [
+      "https://media.beautiful.in/media/catalog/product/cache/7c9a3bac3226bb16a4e00479967ed6c2/t/a/tarte22nlightneutralshapetapecontourconcealer_1ml.jpg",
+      "https://media.beautiful.in/media/catalog/product/cache/7c9a3bac3226bb16a4e00479967ed6c2/t/a/tarte-3_921c78f5-9727-44d9-a81d-9ccf84b49a1f.jpg",
+      "https://media.beautiful.in/media/catalog/product/cache/7c9a3bac3226bb16a4e00479967ed6c2/t/a/tarte-2_082ccdbc-a82a-4ed4-b6cd-d78dc3ce8750.jpg",
+      "https://media.beautiful.in/media/catalog/product/cache/7c9a3bac3226bb16a4e00479967ed6c2/t/a/tarte-1_5a530535-bd39-4704-815c-979646f0c785.jpg"
+    ],
+    "surfaceTone": "#F7F3FD",
+    "accentTone": "#6D28D9",
+    "description": "full-coverage formula with natural matte finish smooths & brightens to make eyes appear lifted crease-proof formula won’t cake or settle with 16 hrs of flawless wear tape technology™ helps smooth & blur appearance of fine lines & wrinkles",
+    "keyIngredients": [
+      "Shea Butter & Mango Seed Butter",
+      "Licorice Root Extract",
+      "Tape Technology Smoothing Pigments"
+    ],
+    "howToUse": "Dot beneath eyes or over areas needing coverage and blend outward with a damp sponge, brush, or fingertip.",
+    "variants": [
+      {
+        "label": "1ml",
+        "price": 1242,
+        "mrp": null
+      }
+    ]
+  },
+  {
+    "id": "bf-2179",
+    "slug": "tarte-mini-29n-light-medium-shape-tape-contour-concealer-1ml",
+    "category": "makeup",
+    "subCategory": "Face",
+    "brand": "Tarte",
+    "name": "Mini 29N Light-Medium Shape Tape Contour Concealer (1ml)",
+    "subtitle": "1ml · Shea Butter & Mango Seed Butter, Licorice Root Extract",
+    "price": 1242,
+    "mrp": null,
+    "tag": "Luxury",
+    "rating": 4.7,
+    "reviewCount": 143,
+    "inStock": true,
+    "visualForm": "concealer",
+    "imageUrl": "https://media.beautiful.in/media/catalog/product/cache/7c9a3bac3226bb16a4e00479967ed6c2/t/a/tarte29nlight-mediumshapetapecontourconcealer_1ml.jpg",
+    "galleryImages": [
+      "https://media.beautiful.in/media/catalog/product/cache/7c9a3bac3226bb16a4e00479967ed6c2/t/a/tarte29nlight-mediumshapetapecontourconcealer_1ml.jpg",
+      "https://media.beautiful.in/media/catalog/product/cache/7c9a3bac3226bb16a4e00479967ed6c2/t/a/tarte-1_20c08c2a-ef5e-48dd-a416-260a4c630d1c.jpg",
+      "https://media.beautiful.in/media/catalog/product/cache/7c9a3bac3226bb16a4e00479967ed6c2/t/a/tarte-3_0e86f138-bccf-4c23-b06b-b49797fb426b.jpg",
+      "https://media.beautiful.in/media/catalog/product/cache/7c9a3bac3226bb16a4e00479967ed6c2/t/a/tarte-2_aa96a086-a9ab-4511-a0e8-49c4ecf41839.jpg"
+    ],
+    "surfaceTone": "#F7F3FD",
+    "accentTone": "#6D28D9",
+    "description": "Full coverage formula for 16 HRS of flawless wear. Smooths & brightens to make eyes appear lifted. Crease-proof formula won’t cake or settle. Tape technology helps smooth & blur appearance of fine lines & wrinkles. Applies easily with jumbo speed smoother.",
+    "keyIngredients": [
+      "Shea Butter & Mango Seed Butter",
+      "Licorice Root Extract",
+      "Tape Technology Smoothing Pigments"
+    ],
+    "howToUse": "Dot beneath eyes or over areas needing coverage and blend outward with a damp sponge, brush, or fingertip.",
+    "variants": [
+      {
+        "label": "1ml",
+        "price": 1242,
+        "mrp": null
+      }
+    ]
+  },
+  {
+    "id": "bf-2180",
+    "slug": "tarte-mini-35n-medium-shape-tape-contour-concealer-1ml",
+    "category": "makeup",
+    "subCategory": "Face",
+    "brand": "Tarte",
+    "name": "Mini 35N Medium Shape Tape Contour Concealer (1ml)",
+    "subtitle": "1ml · Shea Butter & Mango Seed Butter, Licorice Root Extract",
+    "price": 1323,
+    "mrp": null,
+    "tag": "Luxury",
+    "rating": 4.8,
+    "reviewCount": 160,
+    "inStock": true,
+    "visualForm": "concealer",
+    "imageUrl": "https://media.beautiful.in/media/catalog/product/cache/7c9a3bac3226bb16a4e00479967ed6c2/t/a/tarte35nmediumshapetapecontourconcealer_1ml.jpg",
+    "galleryImages": [
+      "https://media.beautiful.in/media/catalog/product/cache/7c9a3bac3226bb16a4e00479967ed6c2/t/a/tarte35nmediumshapetapecontourconcealer_1ml.jpg",
+      "https://media.beautiful.in/media/catalog/product/cache/7c9a3bac3226bb16a4e00479967ed6c2/t/a/tarte-3_63d7d732-fe69-40c0-ab99-53ab057ed015.jpg",
+      "https://media.beautiful.in/media/catalog/product/cache/7c9a3bac3226bb16a4e00479967ed6c2/t/a/tarte-2_06f933d8-f978-45ce-afb5-2e51362cfbde.jpg",
+      "https://media.beautiful.in/media/catalog/product/cache/7c9a3bac3226bb16a4e00479967ed6c2/t/a/tarte-1_8d4a6740-5121-45fa-9311-e0bc099f9e9c.jpg"
+    ],
+    "surfaceTone": "#F7F3FD",
+    "accentTone": "#6D28D9",
+    "description": "Full coverage formula for 16 HRS of flawless wear. Smooths & brightens to make eyes appear lifted. Crease-proof formula won’t cake or settle. Tape technology helps smooth & blur appearance of fine lines & wrinkles. Applies easily with jumbo speed smoother.",
+    "keyIngredients": [
+      "Shea Butter & Mango Seed Butter",
+      "Licorice Root Extract",
+      "Tape Technology Smoothing Pigments"
+    ],
+    "howToUse": "Dot beneath eyes or over areas needing coverage and blend outward with a damp sponge, brush, or fingertip.",
+    "variants": [
+      {
+        "label": "1ml",
+        "price": 1323,
+        "mrp": null
+      }
+    ]
+  },
+  {
+    "id": "bf-2181",
+    "slug": "tarte-shape-tape-contour-concealer-42s-tan-sand-10ml",
+    "category": "makeup",
+    "subCategory": "Face",
+    "brand": "Tarte",
+    "name": "Shape Tape Contour Concealer 42S Tan Sand (10ml)",
+    "subtitle": "10ml · Shea Butter & Mango Seed Butter, Licorice Root Extract",
+    "price": 3080,
+    "mrp": 3425,
+    "tag": "Weekly Deal",
+    "rating": 4.9,
+    "reviewCount": 37,
+    "inStock": true,
+    "visualForm": "concealer",
+    "imageUrl": "https://media.beautiful.in/media/catalog/product/cache/7c9a3bac3226bb16a4e00479967ed6c2/t/a/tarte42stansandshapetapeconcealer_10ml.jpg",
+    "galleryImages": [
+      "https://media.beautiful.in/media/catalog/product/cache/7c9a3bac3226bb16a4e00479967ed6c2/t/a/tarte42stansandshapetapeconcealer_10ml.jpg",
+      "https://media.beautiful.in/media/catalog/product/cache/7c9a3bac3226bb16a4e00479967ed6c2/t/a/tarte-3_b8e4accd-8599-4feb-a788-48d330687889.jpg",
+      "https://media.beautiful.in/media/catalog/product/cache/7c9a3bac3226bb16a4e00479967ed6c2/t/a/tarte-2_e016db4f-0c07-43f7-afe7-7e58992c2a3d.jpg",
+      "https://media.beautiful.in/media/catalog/product/cache/7c9a3bac3226bb16a4e00479967ed6c2/t/a/tarte-1_37922ec3-7949-4dd4-866d-7bf13272e565.jpg"
+    ],
+    "surfaceTone": "#F7F3FD",
+    "accentTone": "#6D28D9",
+    "description": "Full coverage formula for 16 HRS of flawless wear. Smooths & brightens to make eyes appear lifted. Crease-proof formula won’t cake or settle. Tape technology helps smooth & blur appearance of fine lines & wrinkles. Applies easily with jumbo speed smoother.",
+    "keyIngredients": [
+      "Shea Butter & Mango Seed Butter",
+      "Licorice Root Extract",
+      "Tape Technology Smoothing Pigments"
+    ],
+    "howToUse": "Dot beneath eyes or over areas needing coverage and blend outward with a damp sponge, brush, or fingertip.",
+    "variants": [
+      {
+        "label": "10ml",
+        "price": 3080,
+        "mrp": 3425
+      }
+    ]
+  },
+  {
+    "id": "bf-2182",
+    "slug": "tarte-22n-light-neutral-shape-tape-contour-concealer-10ml",
+    "category": "makeup",
+    "subCategory": "Face",
+    "brand": "Tarte",
+    "name": "22N Light Neutral Shape Tape Contour Concealer (10ml)",
+    "subtitle": "10ml · Shea Butter & Mango Seed Butter, Licorice Root Extract",
+    "price": 2795,
+    "mrp": null,
+    "tag": "Luxury",
+    "rating": 4.5,
+    "reviewCount": 54,
+    "inStock": true,
+    "visualForm": "concealer",
+    "imageUrl": "https://media.beautiful.in/media/catalog/product/cache/7c9a3bac3226bb16a4e00479967ed6c2/t/a/tarte22nlightneutralshapetapecontourconcealer_10ml.jpg",
+    "galleryImages": [
+      "https://media.beautiful.in/media/catalog/product/cache/7c9a3bac3226bb16a4e00479967ed6c2/t/a/tarte22nlightneutralshapetapecontourconcealer_10ml.jpg",
+      "https://media.beautiful.in/media/catalog/product/cache/7c9a3bac3226bb16a4e00479967ed6c2/t/a/tarte-3_950c86ce-8ede-42f9-8824-ebce5011e4e4.jpg",
+      "https://media.beautiful.in/media/catalog/product/cache/7c9a3bac3226bb16a4e00479967ed6c2/t/a/tarte-2_a9ec8272-4228-444d-b1a3-02e4492f67d9.jpg",
+      "https://media.beautiful.in/media/catalog/product/cache/7c9a3bac3226bb16a4e00479967ed6c2/t/a/tarte-1_28cc4a7c-cec3-42a7-831a-622c6743d4da.jpg"
+    ],
+    "surfaceTone": "#F7F3FD",
+    "accentTone": "#6D28D9",
+    "description": "Full coverage formula for 16 HRS of flawless wear. Smooths & brightens to make eyes appear lifted. Crease-proof formula won’t cake or settle. Tape technology helps smooth & blur appearance of fine lines & wrinkles. Applies easily with jumbo speed smoother.",
+    "keyIngredients": [
+      "Shea Butter & Mango Seed Butter",
+      "Licorice Root Extract",
+      "Tape Technology Smoothing Pigments"
+    ],
+    "howToUse": "Dot beneath eyes or over areas needing coverage and blend outward with a damp sponge, brush, or fingertip.",
+    "variants": [
+      {
+        "label": "10ml",
+        "price": 2795,
+        "mrp": null
+      }
+    ]
+  },
+  {
+    "id": "bf-2183",
+    "slug": "tarte-20b-light-shape-tape-contour-concealer-10ml",
+    "category": "makeup",
+    "subCategory": "Face",
+    "brand": "Tarte",
+    "name": "20B Light Shape Tape Contour Concealer (10ml)",
+    "subtitle": "10ml · Shea Butter & Mango Seed Butter, Licorice Root Extract",
+    "price": 2990,
+    "mrp": null,
+    "tag": "Luxury",
+    "rating": 4.6,
+    "reviewCount": 71,
+    "inStock": true,
+    "visualForm": "concealer",
+    "imageUrl": "https://media.beautiful.in/media/catalog/product/cache/7c9a3bac3226bb16a4e00479967ed6c2/t/a/tarte20blightshapetapecontourconcealer_10ml.jpg",
+    "galleryImages": [
+      "https://media.beautiful.in/media/catalog/product/cache/7c9a3bac3226bb16a4e00479967ed6c2/t/a/tarte20blightshapetapecontourconcealer_10ml.jpg",
+      "https://media.beautiful.in/media/catalog/product/cache/7c9a3bac3226bb16a4e00479967ed6c2/t/a/tarte-1_6a164a08-3247-44b8-85fb-872fca9be46f.jpg",
+      "https://media.beautiful.in/media/catalog/product/cache/7c9a3bac3226bb16a4e00479967ed6c2/t/a/tarte-3_054f74fc-8879-4a90-9ae1-08cbcc8ba1e9.jpg",
+      "https://media.beautiful.in/media/catalog/product/cache/7c9a3bac3226bb16a4e00479967ed6c2/t/a/tarte-2_57c09a2a-d054-462d-94eb-a59feafc3420.jpg"
+    ],
+    "surfaceTone": "#F7F3FD",
+    "accentTone": "#6D28D9",
+    "description": "Full coverage formula for 16 HRS of flawless wear. Smooths & brightens to make eyes appear lifted. Crease-proof formula won’t cake or settle. Tape technology helps smooth & blur appearance of fine lines & wrinkles. Applies easily with jumbo speed smoother.",
+    "keyIngredients": [
+      "Shea Butter & Mango Seed Butter",
+      "Licorice Root Extract",
+      "Tape Technology Smoothing Pigments"
+    ],
+    "howToUse": "Dot beneath eyes or over areas needing coverage and blend outward with a damp sponge, brush, or fingertip.",
+    "variants": [
+      {
+        "label": "10ml",
+        "price": 2990,
+        "mrp": null
+      }
+    ]
+  },
+  {
+    "id": "bf-2184",
+    "slug": "tarte-47s-tan-deep-sand-double-duty-beauty-shape-tape-contour-concealer-10ml",
+    "category": "makeup",
+    "subCategory": "Face",
+    "brand": "Tarte",
+    "name": "47S Tan-Deep-Sand Double Duty Beauty Shape Tape Contour Concealer (10ml)",
+    "subtitle": "10ml · Shea Butter & Mango Seed Butter, Licorice Root Extract",
+    "price": 3393,
+    "mrp": null,
+    "tag": "Luxury",
+    "rating": 4.7,
+    "reviewCount": 88,
+    "inStock": true,
+    "visualForm": "concealer",
+    "imageUrl": "https://media.beautiful.in/media/catalog/product/cache/7c9a3bac3226bb16a4e00479967ed6c2/4/1/41qbutos1cl._ss1500.jpg",
+    "galleryImages": [
+      "https://media.beautiful.in/media/catalog/product/cache/7c9a3bac3226bb16a4e00479967ed6c2/4/1/41qbutos1cl._ss1500.jpg",
+      "https://media.beautiful.in/media/catalog/product/cache/7c9a3bac3226bb16a4e00479967ed6c2/8/1/81d-tmbg5tl._ss1500.jpg"
+    ],
+    "surfaceTone": "#F7F3FD",
+    "accentTone": "#6D28D9",
+    "description": "Tarte Double Duty Beauty Shape Tape Contour Concealer - Tan Deep Sand",
+    "keyIngredients": [
+      "Shea Butter & Mango Seed Butter",
+      "Licorice Root Extract",
+      "Tape Technology Smoothing Pigments"
+    ],
+    "howToUse": "Dot beneath eyes or over areas needing coverage and blend outward with a damp sponge, brush, or fingertip.",
+    "variants": [
+      {
+        "label": "10ml",
+        "price": 3393,
+        "mrp": null
+      }
+    ]
+  },
+  {
+    "id": "bf-2185",
+    "slug": "tarte-shape-tape-contour-concealer-20s-light-sand-10ml",
+    "category": "makeup",
+    "subCategory": "Face",
+    "brand": "Tarte",
+    "name": "Shape Tape Contour Concealer 20S Light Sand (10ml)",
+    "subtitle": "10ml · Shea Butter & Mango Seed Butter, Licorice Root Extract",
+    "price": 2665,
+    "mrp": null,
+    "tag": "Luxury",
+    "rating": 4.8,
+    "reviewCount": 105,
+    "inStock": true,
+    "visualForm": "concealer",
+    "imageUrl": "https://media.beautiful.in/media/catalog/product/cache/7c9a3bac3226bb16a4e00479967ed6c2/t/a/tarte20slightsandshapetapecontourconcealer_10ml.png",
+    "galleryImages": [
+      "https://media.beautiful.in/media/catalog/product/cache/7c9a3bac3226bb16a4e00479967ed6c2/t/a/tarte20slightsandshapetapecontourconcealer_10ml.png",
+      "https://media.beautiful.in/media/catalog/product/cache/7c9a3bac3226bb16a4e00479967ed6c2/t/a/tarte20slightsandshapetapecontourconcealer_10ml_1.png"
+    ],
+    "surfaceTone": "#F7F3FD",
+    "accentTone": "#6D28D9",
+    "description": "Full coverage formula for 16 HRS of flawless wear. Smooths & brightens to make eyes appear lifted. Crease-proof formula won’t cake or settle. Tape technology helps smooth & blur appearance of fine lines & wrinkles. Applies easily with jumbo speed smoother.",
+    "keyIngredients": [
+      "Shea Butter & Mango Seed Butter",
+      "Licorice Root Extract",
+      "Tape Technology Smoothing Pigments"
+    ],
+    "howToUse": "Dot beneath eyes or over areas needing coverage and blend outward with a damp sponge, brush, or fingertip.",
+    "variants": [
+      {
+        "label": "10ml",
+        "price": 2665,
+        "mrp": null
+      }
+    ]
+  },
+  {
+    "id": "bf-2186",
+    "slug": "tarte-shape-tape-contour-concealer-34s-medium-sand-10ml",
+    "category": "makeup",
+    "subCategory": "Face",
+    "brand": "Tarte",
+    "name": "Shape Tape Contour Concealer 34S Medium Sand (10ml)",
+    "subtitle": "10ml · Shea Butter & Mango Seed Butter, Licorice Root Extract",
+    "price": 3080,
+    "mrp": 3425,
+    "tag": "Weekly Deal",
+    "rating": 4.9,
+    "reviewCount": 122,
+    "inStock": true,
+    "visualForm": "concealer",
+    "imageUrl": "https://media.beautiful.in/media/catalog/product/cache/7c9a3bac3226bb16a4e00479967ed6c2/t/a/tarte34smediumsandshapetapeconcealer_10ml.png",
+    "galleryImages": [
+      "https://media.beautiful.in/media/catalog/product/cache/7c9a3bac3226bb16a4e00479967ed6c2/t/a/tarte34smediumsandshapetapeconcealer_10ml.png",
+      "https://media.beautiful.in/media/catalog/product/cache/7c9a3bac3226bb16a4e00479967ed6c2/t/a/tarte34smediumsandshapetapeconcealer_10ml_1.png"
+    ],
+    "surfaceTone": "#F7F3FD",
+    "accentTone": "#6D28D9",
+    "description": "Full coverage formula for 16 HRS of flawless wear. Smooths & brightens to make eyes appear lifted. Crease-proof formula won’t cake or settle. Tape technology helps smooth & blur appearance of fine lines & wrinkles. Applies easily with jumbo speed smoother.",
+    "keyIngredients": [
+      "Shea Butter & Mango Seed Butter",
+      "Licorice Root Extract",
+      "Tape Technology Smoothing Pigments"
+    ],
+    "howToUse": "Dot beneath eyes or over areas needing coverage and blend outward with a damp sponge, brush, or fingertip.",
+    "variants": [
+      {
+        "label": "10ml",
+        "price": 3080,
+        "mrp": 3425
+      }
+    ]
+  },
+  {
+    "id": "bf-2187",
+    "slug": "tarte-shape-tape-contour-concealer-22b-light-beige-10ml",
+    "category": "makeup",
+    "subCategory": "Face",
+    "brand": "Tarte",
+    "name": "Shape Tape Contour Concealer 22B Light Beige (10ml)",
+    "subtitle": "10ml · Shea Butter & Mango Seed Butter, Licorice Root Extract",
+    "price": 2665,
+    "mrp": null,
+    "tag": "Luxury",
+    "rating": 4.5,
+    "reviewCount": 139,
+    "inStock": true,
+    "visualForm": "concealer",
+    "imageUrl": "https://media.beautiful.in/media/catalog/product/cache/7c9a3bac3226bb16a4e00479967ed6c2/t/a/tarte22blightbeigeshapetapeconcealer_10ml.png",
+    "galleryImages": [
+      "https://media.beautiful.in/media/catalog/product/cache/7c9a3bac3226bb16a4e00479967ed6c2/t/a/tarte22blightbeigeshapetapeconcealer_10ml.png",
+      "https://media.beautiful.in/media/catalog/product/cache/7c9a3bac3226bb16a4e00479967ed6c2/t/a/tarte22blightbeigeshapetapeconcealer_10ml_1.png"
+    ],
+    "surfaceTone": "#F7F3FD",
+    "accentTone": "#6D28D9",
+    "description": "Full coverage formula for 16 HRS of flawless wear. Smooths & brightens to make eyes appear lifted. Crease-proof formula won’t cake or settle. Tape technology helps smooth & blur appearance of fine lines & wrinkles. Applies easily with jumbo speed smoother.",
+    "keyIngredients": [
+      "Shea Butter & Mango Seed Butter",
+      "Licorice Root Extract",
+      "Tape Technology Smoothing Pigments"
+    ],
+    "howToUse": "Dot beneath eyes or over areas needing coverage and blend outward with a damp sponge, brush, or fingertip.",
+    "variants": [
+      {
+        "label": "10ml",
+        "price": 2665,
+        "mrp": null
+      }
+    ]
+  },
+  {
+    "id": "bf-2188",
+    "slug": "tarte-mini-tan-44h-shape-tape-concealer-1ml",
+    "category": "makeup",
+    "subCategory": "Face",
+    "brand": "Tarte",
+    "name": "Mini Tan 44H Shape Tape Concealer (1ml)",
+    "subtitle": "1ml · Shea Butter & Mango Seed Butter, Licorice Root Extract",
+    "price": 1242,
+    "mrp": null,
+    "tag": "Luxury",
+    "rating": 4.6,
+    "reviewCount": 156,
+    "inStock": true,
+    "visualForm": "concealer",
+    "imageUrl": "https://media.beautiful.in/media/catalog/product/cache/7c9a3bac3226bb16a4e00479967ed6c2/g/t/gt-2023-01-13t193525.727.png",
+    "galleryImages": [
+      "https://media.beautiful.in/media/catalog/product/cache/7c9a3bac3226bb16a4e00479967ed6c2/g/t/gt-2023-01-13t193525.727.png",
+      "https://media.beautiful.in/media/catalog/product/cache/7c9a3bac3226bb16a4e00479967ed6c2/g/t/gt-2023-01-13t193542.684.png",
+      "https://media.beautiful.in/media/catalog/product/cache/7c9a3bac3226bb16a4e00479967ed6c2/g/t/gt-2023-01-13t193600.916.png",
+      "https://media.beautiful.in/media/catalog/product/cache/7c9a3bac3226bb16a4e00479967ed6c2/g/t/gt-2023-01-13t193620.759.png"
+    ],
+    "surfaceTone": "#F7F3FD",
+    "accentTone": "#6D28D9",
+    "description": "Full coverage formula for 16 HRS of flawless wear. Smooths & brightens to make eyes appear lifted. Crease-proof formula won’t cake or settle. Tape technology helps smooth & blur appearance of fine lines & wrinkles. Applies easily with jumbo speed smoother. How to Use Apply concealer directly onto imperfections & blend using the larger, domed end of the.",
+    "keyIngredients": [
+      "Shea Butter & Mango Seed Butter",
+      "Licorice Root Extract",
+      "Tape Technology Smoothing Pigments"
+    ],
+    "howToUse": "Dot beneath eyes or over areas needing coverage and blend outward with a damp sponge, brush, or fingertip.",
+    "variants": [
+      {
+        "label": "1ml",
+        "price": 1242,
+        "mrp": null
+      }
+    ]
+  },
+  {
+    "id": "bf-2189",
+    "slug": "tarte-29n-light-medium-shape-tape-ultra-creamy-correcteur-concealer-10ml",
+    "category": "makeup",
+    "subCategory": "Face",
+    "brand": "Tarte",
+    "name": "29n Light Medium Shape Tape Ultra Creamy Correcteur Concealer (10ml)",
+    "subtitle": "10ml · Shea Butter & Mango Seed Butter, Licorice Root Extract",
+    "price": 2990,
+    "mrp": null,
+    "tag": "Luxury",
+    "rating": 4.7,
+    "reviewCount": 33,
+    "inStock": true,
+    "visualForm": "concealer",
+    "imageUrl": "https://media.beautiful.in/media/catalog/product/cache/7c9a3bac3226bb16a4e00479967ed6c2/u/n/untitleddesign_31_a1f13744-80c4-4635-b682-1f97568b0600.png",
+    "galleryImages": [
+      "https://media.beautiful.in/media/catalog/product/cache/7c9a3bac3226bb16a4e00479967ed6c2/u/n/untitleddesign_31_a1f13744-80c4-4635-b682-1f97568b0600.png"
+    ],
+    "surfaceTone": "#F7F3FD",
+    "accentTone": "#6D28D9",
+    "description": "WHAT IT IS Our iconic shape tap concealer, now with a built-in EYE CREAM for 24-hr moisturizing! WHY WE LOVE IT full coverage, natural moisturizing matte finish ultra-nourishing prickly pear for 24-hr moisturizing for all skin types, especially dry or mature skin leaves skin looking moisturized, never dry or flat creamy, cushiony formula won't cake or.",
+    "keyIngredients": [
+      "Shea Butter & Mango Seed Butter",
+      "Licorice Root Extract",
+      "Tape Technology Smoothing Pigments"
+    ],
+    "howToUse": "Dot beneath eyes or over areas needing coverage and blend outward with a damp sponge, brush, or fingertip.",
+    "variants": [
+      {
+        "label": "10ml",
+        "price": 2990,
+        "mrp": null
+      }
+    ]
+  }
+];
+
+export const NATASHA_DENONA_PRODUCTS: Product[] = [
+  {
+    "id": "bf-2190",
+    "slug": "natasha-denona-glam-eyeshadow-palette",
+    "category": "makeup",
+    "subCategory": "Eyes",
+    "brand": "Natasha Denona",
+    "name": "Glam Eyeshadow Palette",
+    "subtitle": "Full Size Palette · Crushed Mineral Chroma Pigments, Hydrating Emollient Esters",
+    "price": 9072,
+    "mrp": null,
+    "tag": "Bestseller",
+    "rating": 4.6,
+    "reviewCount": 41,
+    "inStock": true,
+    "visualForm": "jar",
+    "imageUrl": "https://media.beautiful.in/media/catalog/product/cache/7c9a3bac3226bb16a4e00479967ed6c2/0/0/001971615-1_optimised.jpg",
+    "galleryImages": [
+      "https://media.beautiful.in/media/catalog/product/cache/7c9a3bac3226bb16a4e00479967ed6c2/0/0/001971615-1_optimised.jpg",
+      "https://media.beautiful.in/media/catalog/product/cache/7c9a3bac3226bb16a4e00479967ed6c2/0/0/001971615-2_optimised.jpg",
+      "https://media.beautiful.in/media/catalog/product/cache/7c9a3bac3226bb16a4e00479967ed6c2/0/0/001971615-3_optimised.jpg",
+      "https://media.beautiful.in/media/catalog/product/cache/7c9a3bac3226bb16a4e00479967ed6c2/0/0/001971615-4_optimised.jpg",
+      "https://media.beautiful.in/media/catalog/product/cache/7c9a3bac3226bb16a4e00479967ed6c2/0/0/001971615-5_optimised.jpg",
+      "https://media.beautiful.in/media/catalog/product/cache/7c9a3bac3226bb16a4e00479967ed6c2/0/0/001971615-6_optimised.jpg",
+      "https://media.beautiful.in/media/catalog/product/cache/7c9a3bac3226bb16a4e00479967ed6c2/0/0/001971615-7_optimised.jpg"
+    ],
+    "surfaceTone": "#FAF7F1",
+    "accentTone": "#A67C46",
+    "description": "The Glam Eyeshadow Palette by Natasha Denona is a must-have palette featuring 15 brand new cool and neutral shades, designed to create a variety of looks - from natural everyday to extreme glam and dramatic smokey eyes. This palette includes a range of shades, from dusty light rose to deep cool brown, allowing you to create a multitude of eye makeup.",
+    "keyIngredients": [
+      "Crushed Mineral Chroma Pigments",
+      "Hydrating Emollient Esters",
+      "Paraben-Free Talc-Free Matrix"
+    ],
+    "howToUse": "Press matte shades into the crease with a blending brush and tap metallics or shimmers onto lids using a flat brush or fingertip.",
+    "variants": [
+      {
+        "label": "Full Size Palette",
+        "price": 9072,
+        "mrp": null
+      }
+    ]
+  },
+  {
+    "id": "bf-2191",
+    "slug": "natasha-denona-i-need-a-warm-eyeshadow-palette",
+    "category": "makeup",
+    "subCategory": "Eyes",
+    "brand": "Natasha Denona",
+    "name": "I Need a Warm Eyeshadow Palette",
+    "subtitle": "Full Size Palette · Crushed Mineral Chroma Pigments, Hydrating Emollient Esters",
+    "price": 9071,
+    "mrp": null,
+    "tag": "Bestseller",
+    "rating": 4.7,
+    "reviewCount": 58,
+    "inStock": true,
+    "visualForm": "jar",
+    "imageUrl": "https://media.beautiful.in/media/catalog/product/cache/7c9a3bac3226bb16a4e00479967ed6c2/0/0/001010213-1_optimised.jpg",
+    "galleryImages": [
+      "https://media.beautiful.in/media/catalog/product/cache/7c9a3bac3226bb16a4e00479967ed6c2/0/0/001010213-1_optimised.jpg",
+      "https://media.beautiful.in/media/catalog/product/cache/7c9a3bac3226bb16a4e00479967ed6c2/0/0/001010213-2_optimised.jpg",
+      "https://media.beautiful.in/media/catalog/product/cache/7c9a3bac3226bb16a4e00479967ed6c2/0/0/001010213-3_optimised.jpg",
+      "https://media.beautiful.in/media/catalog/product/cache/7c9a3bac3226bb16a4e00479967ed6c2/0/0/001010213-4_optimised.jpg",
+      "https://media.beautiful.in/media/catalog/product/cache/7c9a3bac3226bb16a4e00479967ed6c2/0/0/001010213-5_optimised.jpg",
+      "https://media.beautiful.in/media/catalog/product/cache/7c9a3bac3226bb16a4e00479967ed6c2/0/0/001010213-6_optimised.jpg"
+    ],
+    "surfaceTone": "#FAF7F1",
+    "accentTone": "#A67C46",
+    "description": "Natasha Denona I Need a Warm Eyeshadow Palette authentic beauty essential.",
+    "keyIngredients": [
+      "Crushed Mineral Chroma Pigments",
+      "Hydrating Emollient Esters",
+      "Paraben-Free Talc-Free Matrix"
+    ],
+    "howToUse": "Press matte shades into the crease with a blending brush and tap metallics or shimmers onto lids using a flat brush or fingertip.",
+    "variants": [
+      {
+        "label": "Full Size Palette",
+        "price": 9071,
+        "mrp": null
+      }
+    ]
+  },
+  {
+    "id": "bf-2192",
+    "slug": "natasha-denona-my-dream-eyeshadow-palette",
+    "category": "makeup",
+    "subCategory": "Eyes",
+    "brand": "Natasha Denona",
+    "name": "My Dream Eyeshadow Palette",
+    "subtitle": "Full Size Palette · Crushed Mineral Chroma Pigments, Hydrating Emollient Esters",
+    "price": 8500,
+    "mrp": null,
+    "tag": "Bestseller",
+    "rating": 4.8,
+    "reviewCount": 75,
+    "inStock": true,
+    "visualForm": "jar",
+    "imageUrl": "https://media.beautiful.in/media/catalog/product/cache/7c9a3bac3226bb16a4e00479967ed6c2/0/0/001972366-1_optimised.jpg",
+    "galleryImages": [
+      "https://media.beautiful.in/media/catalog/product/cache/7c9a3bac3226bb16a4e00479967ed6c2/0/0/001972366-1_optimised.jpg",
+      "https://media.beautiful.in/media/catalog/product/cache/7c9a3bac3226bb16a4e00479967ed6c2/0/0/001972366-2_optimised.jpg",
+      "https://media.beautiful.in/media/catalog/product/cache/7c9a3bac3226bb16a4e00479967ed6c2/0/0/001972366-3_optimised.jpg",
+      "https://media.beautiful.in/media/catalog/product/cache/7c9a3bac3226bb16a4e00479967ed6c2/0/0/001972366-4_optimised.jpg",
+      "https://media.beautiful.in/media/catalog/product/cache/7c9a3bac3226bb16a4e00479967ed6c2/0/0/001972366-5_optimised.jpg",
+      "https://media.beautiful.in/media/catalog/product/cache/7c9a3bac3226bb16a4e00479967ed6c2/0/0/001972366-6_optimised.jpg",
+      "https://media.beautiful.in/media/catalog/product/cache/7c9a3bac3226bb16a4e00479967ed6c2/0/0/001972366-7_optimised.jpg"
+    ],
+    "surfaceTone": "#FAF7F1",
+    "accentTone": "#A67C46",
+    "description": "The midi-sized MY DREAM EYESHADOW PALETTE is a captivating collection of 15 eyeshadows, carefully curated by Natasha Denona to bring together her favourite shades inspired by the elements of life that illuminate and intensify her creative vision. Colour Palette This palette features a constellation of shades in Blackest Black, perfect for creating a.",
+    "keyIngredients": [
+      "Crushed Mineral Chroma Pigments",
+      "Hydrating Emollient Esters",
+      "Paraben-Free Talc-Free Matrix"
+    ],
+    "howToUse": "Press matte shades into the crease with a blending brush and tap metallics or shimmers onto lids using a flat brush or fingertip.",
+    "variants": [
+      {
+        "label": "Full Size Palette",
+        "price": 8500,
+        "mrp": null
+      }
+    ]
+  },
+  {
+    "id": "bf-2193",
+    "slug": "natasha-denona-golden-eyeshadow-palette-18-9g",
+    "category": "makeup",
+    "subCategory": "Eyes",
+    "brand": "Natasha Denona",
+    "name": "Golden Eyeshadow Palette 18.9g",
+    "subtitle": "18.9g · Crushed Mineral Chroma Pigments, Hydrating Emollient Esters",
+    "price": 7995,
+    "mrp": null,
+    "tag": "Luxury",
+    "rating": 4.9,
+    "reviewCount": 92,
+    "inStock": true,
+    "visualForm": "jar",
+    "imageUrl": "https://media.beautiful.in/media/catalog/product/cache/7c9a3bac3226bb16a4e00479967ed6c2/g/o/goldenpalette_packshot_2048x2048.jpg",
+    "galleryImages": [
+      "https://media.beautiful.in/media/catalog/product/cache/7c9a3bac3226bb16a4e00479967ed6c2/g/o/goldenpalette_packshot_2048x2048.jpg",
+      "https://media.beautiful.in/media/catalog/product/cache/7c9a3bac3226bb16a4e00479967ed6c2/e/y/eyes_smears_9024449a-86c2-4ffe-b0b7-2ae0eb5d8546-867551_2048x2048.jpg",
+      "https://media.beautiful.in/media/catalog/product/cache/7c9a3bac3226bb16a4e00479967ed6c2/g/o/golden_palette_swatches_2000x2000px_3a8d3a80-ab65-4a24-97d4-f116fef465a0_2048x2048.jpg"
+    ],
+    "surfaceTone": "#FAF7F1",
+    "accentTone": "#A67C46",
+    "description": "Natasha's pro-level user-friendly eyeshadow formulas are known for their seamless blendability, delivering vibrant, ultra-pigmented results. This midi-sized palette showcases 7 Mattes in Natasha's famous Cream and Pressed Powder finishes, 5 high-shine golden and vivid antique brass Metallics, a nude Sparkling Foiled champagne, a Chroma Crystal topper.",
+    "keyIngredients": [
+      "Crushed Mineral Chroma Pigments",
+      "Hydrating Emollient Esters",
+      "Paraben-Free Talc-Free Matrix"
+    ],
+    "howToUse": "Press matte shades into the crease with a blending brush and tap metallics or shimmers onto lids using a flat brush or fingertip.",
+    "variants": [
+      {
+        "label": "18.9g",
+        "price": 7995,
+        "mrp": null
+      }
+    ]
+  },
+  {
+    "id": "bf-2194",
+    "slug": "natasha-denona-retro-eyeshadow-palette-15-shades-19-25-g",
+    "category": "makeup",
+    "subCategory": "Eyes",
+    "brand": "Natasha Denona",
+    "name": "Retro Eyeshadow Palette 15 Shades (19.25 g)",
+    "subtitle": "19.25 g · Crushed Mineral Chroma Pigments, Hydrating Emollient Esters",
+    "price": 9360,
+    "mrp": null,
+    "tag": "Luxury",
+    "rating": 4.5,
+    "reviewCount": 109,
+    "inStock": true,
+    "visualForm": "jar",
+    "imageUrl": "https://media.beautiful.in/media/catalog/product/cache/7c9a3bac3226bb16a4e00479967ed6c2/7/1/71kr1uxvhrl.jpg",
+    "galleryImages": [
+      "https://media.beautiful.in/media/catalog/product/cache/7c9a3bac3226bb16a4e00479967ed6c2/7/1/71kr1uxvhrl.jpg"
+    ],
+    "surfaceTone": "#FAF7F1",
+    "accentTone": "#A67C46",
+    "description": "A continuation of the best-selling Mini Retro Eyeshadow Palette, now as a midi sized palette. What it does: This eyeshadow palette is the retro version of the cult-favourite Glam Eyeshadow Palette. It features 15 romantic burgundy and mauve shades combined with grey-browns, taupes, dusty roses, and vintage pinks. Perfect to create romantic retro-inspired.",
+    "keyIngredients": [
+      "Crushed Mineral Chroma Pigments",
+      "Hydrating Emollient Esters",
+      "Paraben-Free Talc-Free Matrix"
+    ],
+    "howToUse": "Press matte shades into the crease with a blending brush and tap metallics or shimmers onto lids using a flat brush or fingertip.",
+    "variants": [
+      {
+        "label": "19.25 g",
+        "price": 9360,
+        "mrp": null
+      }
+    ]
+  }
+];
+
+export const FENTY_BEAUTY_PRODUCTS: Product[] = [
+  {
+    "id": "bf-2195",
+    "slug": "fenty-beauty-diamond-bomb-highlighter-pink-ice-04",
+    "category": "makeup",
+    "subCategory": "Face",
+    "brand": "Fenty Beauty",
+    "name": "Diamond Bomb Highlighter - Pink Ice 04",
+    "subtitle": "Standard · 3D Pure Glitter Veil Suspension, Jelly-Powder Bouncy Matrix",
+    "price": 4380,
+    "mrp": null,
+    "tag": "Bestseller",
+    "rating": 4.6,
+    "reviewCount": 41,
+    "inStock": true,
+    "visualForm": "jar",
+    "imageUrl": "https://media.beautiful.in/media/catalog/product/cache/7c9a3bac3226bb16a4e00479967ed6c2/0/0/001971531-1_optimised.jpg",
+    "galleryImages": [
+      "https://media.beautiful.in/media/catalog/product/cache/7c9a3bac3226bb16a4e00479967ed6c2/0/0/001971531-1_optimised.jpg"
+    ],
+    "surfaceTone": "#FCF4F6",
+    "accentTone": "#9F1239",
+    "description": "This product is a fine, glittering veil highlighter that leaves skin sparkling with a diamond-like radiance, brought to you by FENTY BEAUTY. Key benefits Sparkling 3D formula for crystal-like coverage on face and body Distinctive, jelly-like powder with a bouncy texture and cool touch that melts into skin Glittering finish that complements all skin tones.",
+    "keyIngredients": [
+      "3D Pure Glitter Veil Suspension",
+      "Jelly-Powder Bouncy Matrix"
+    ],
+    "howToUse": "Sweep or tap lightly onto cheekbones, temples, or high points of the face and diffuse seamlessly with a soft brush.",
+    "variants": [
+      {
+        "label": "Standard",
+        "price": 4380,
+        "mrp": null
+      }
+    ]
+  },
+  {
+    "id": "bf-2196",
+    "slug": "fenty-beauty-match-stix-matte-contour-skinstick-mocha-03",
+    "category": "makeup",
+    "subCategory": "Face",
+    "brand": "Fenty Beauty",
+    "name": "Match Stix Matte Contour Skinstick - Mocha 03",
+    "subtitle": "Standard · Cream-to-Powder Longwear Pigments, Silky Botanical Esters",
+    "price": 3540,
+    "mrp": null,
+    "tag": "Bestseller",
+    "rating": 4.7,
+    "reviewCount": 58,
+    "inStock": true,
+    "visualForm": "concealer",
+    "imageUrl": "https://media.beautiful.in/media/catalog/product/cache/7c9a3bac3226bb16a4e00479967ed6c2/0/0/001967936-1_optimised.jpg",
+    "galleryImages": [
+      "https://media.beautiful.in/media/catalog/product/cache/7c9a3bac3226bb16a4e00479967ed6c2/0/0/001967936-1_optimised.jpg",
+      "https://media.beautiful.in/media/catalog/product/cache/7c9a3bac3226bb16a4e00479967ed6c2/0/0/001967936-2_optimised.jpg",
+      "https://media.beautiful.in/media/catalog/product/cache/7c9a3bac3226bb16a4e00479967ed6c2/0/0/001967936-3_optimised.jpg",
+      "https://media.beautiful.in/media/catalog/product/cache/7c9a3bac3226bb16a4e00479967ed6c2/0/0/001967936-4_optimised.jpg",
+      "https://media.beautiful.in/media/catalog/product/cache/7c9a3bac3226bb16a4e00479967ed6c2/0/0/001967936-5_optimised.jpg",
+      "https://media.beautiful.in/media/catalog/product/cache/7c9a3bac3226bb16a4e00479967ed6c2/0/0/001967936-6_optimised.jpg",
+      "https://media.beautiful.in/media/catalog/product/cache/7c9a3bac3226bb16a4e00479967ed6c2/0/0/001967936-7_optimised.jpg"
+    ],
+    "surfaceTone": "#FCF4F6",
+    "accentTone": "#9F1239",
+    "description": "This contour stick is designed to provide a long-lasting, light-as-air matte finish in a range of shades suitable for all skin tones, including deeper skin tones. The rich mocha contour shade is obsessively fine-tuned and tested to look good on the full spectrum of skin tones. Key benefits Rich mocha contour shade for deeper skin tones Smooth and creamy.",
+    "keyIngredients": [
+      "Cream-to-Powder Longwear Pigments",
+      "Silky Botanical Esters"
+    ],
+    "howToUse": "Sweep or tap lightly onto cheekbones, temples, or high points of the face and diffuse seamlessly with a soft brush.",
+    "variants": [
+      {
+        "label": "Standard",
+        "price": 3540,
+        "mrp": null
+      }
+    ]
+  },
+  {
+    "id": "bf-2197",
+    "slug": "fenty-beauty-match-stix-matte-contour-skinstick-truffle-04",
+    "category": "makeup",
+    "subCategory": "Face",
+    "brand": "Fenty Beauty",
+    "name": "Match Stix Matte Contour Skinstick - Truffle 04",
+    "subtitle": "Standard · Cream-to-Powder Longwear Pigments, Silky Botanical Esters",
+    "price": 3540,
+    "mrp": null,
+    "tag": "Bestseller",
+    "rating": 4.8,
+    "reviewCount": 75,
+    "inStock": true,
+    "visualForm": "concealer",
+    "imageUrl": "https://media.beautiful.in/media/catalog/product/cache/7c9a3bac3226bb16a4e00479967ed6c2/0/0/001967945-1_optimised.jpg",
+    "galleryImages": [
+      "https://media.beautiful.in/media/catalog/product/cache/7c9a3bac3226bb16a4e00479967ed6c2/0/0/001967945-1_optimised.jpg",
+      "https://media.beautiful.in/media/catalog/product/cache/7c9a3bac3226bb16a4e00479967ed6c2/0/0/001967945-2_optimised.jpg",
+      "https://media.beautiful.in/media/catalog/product/cache/7c9a3bac3226bb16a4e00479967ed6c2/0/0/001967945-3_optimised.jpg",
+      "https://media.beautiful.in/media/catalog/product/cache/7c9a3bac3226bb16a4e00479967ed6c2/0/0/001967945-4_optimised.jpg",
+      "https://media.beautiful.in/media/catalog/product/cache/7c9a3bac3226bb16a4e00479967ed6c2/0/0/001967945-5_optimised.jpg"
+    ],
+    "surfaceTone": "#FCF4F6",
+    "accentTone": "#9F1239",
+    "description": "This contour stick is designed to provide a long-lasting, natural-looking definition to your facial features. It is available in a range of shades to suit all skin tones, ensuring that everyone can achieve a sculpted look. The product is from FENTY BEAUTY, a renowned brand in the beauty industry. Key benefits Creamy matte contour stick for sculpted,.",
+    "keyIngredients": [
+      "Cream-to-Powder Longwear Pigments",
+      "Silky Botanical Esters"
+    ],
+    "howToUse": "Sweep or tap lightly onto cheekbones, temples, or high points of the face and diffuse seamlessly with a soft brush.",
+    "variants": [
+      {
+        "label": "Standard",
+        "price": 3540,
+        "mrp": null
+      }
+    ]
+  },
+  {
+    "id": "bf-2198",
+    "slug": "fenty-beauty-gloss-bomb-universal-lip-luminizer-fuchsia-flex-9-ml",
+    "category": "makeup",
+    "subCategory": "Lips",
+    "brand": "Fenty Beauty",
+    "name": "Gloss Bomb Universal Lip Luminizer - Fuchsia Flex (9 ml)",
+    "subtitle": "9 ml · Conditioning Shea Butter, Vitamin E",
+    "price": 2394,
+    "mrp": 2400,
+    "tag": "Weekly Deal",
+    "rating": 4.9,
+    "reviewCount": 92,
+    "inStock": true,
+    "visualForm": "lipstick",
+    "imageUrl": "https://media.beautiful.in/media/catalog/product/cache/7c9a3bac3226bb16a4e00479967ed6c2/6/1/61b2lxd0qpl.jpg",
+    "galleryImages": [
+      "https://media.beautiful.in/media/catalog/product/cache/7c9a3bac3226bb16a4e00479967ed6c2/6/1/61b2lxd0qpl.jpg",
+      "https://media.beautiful.in/media/catalog/product/cache/7c9a3bac3226bb16a4e00479967ed6c2/6/1/61vhwou2t1l.jpg",
+      "https://media.beautiful.in/media/catalog/product/cache/7c9a3bac3226bb16a4e00479967ed6c2/8/1/81g9s-fjl7l.jpg",
+      "https://media.beautiful.in/media/catalog/product/cache/7c9a3bac3226bb16a4e00479967ed6c2/7/1/71vy6kceufl.jpg",
+      "https://media.beautiful.in/media/catalog/product/cache/7c9a3bac3226bb16a4e00479967ed6c2/7/1/71-mdvqwrtl.jpg",
+      "https://media.beautiful.in/media/catalog/product/cache/7c9a3bac3226bb16a4e00479967ed6c2/7/1/71lmhgg0p_l.jpg",
+      "https://media.beautiful.in/media/catalog/product/cache/7c9a3bac3226bb16a4e00479967ed6c2/8/1/81kosk7llsl.jpg",
+      "https://media.beautiful.in/media/catalog/product/cache/7c9a3bac3226bb16a4e00479967ed6c2/6/1/61ajxibnb2l.jpg",
+      "https://media.beautiful.in/media/catalog/product/cache/7c9a3bac3226bb16a4e00479967ed6c2/7/1/71qf0hnpvhl.jpg"
+    ],
+    "surfaceTone": "#FCF4F6",
+    "accentTone": "#9F1239",
+    "description": "The ultimate gotta-have-it lip gloss with explosive shine that feels as good as it looks–Fenty Beauty Gloss Bomb is the essential finishing touch to your Fenty Face . THE LOWDOWN: The stop-everything, give-it-to-me lip gloss that feels as good as it looks. Fenty Beauty Gloss Bomb Universal Lip Luminizer delivers explosive shine, in eleven universal.",
+    "keyIngredients": [
+      "Conditioning Shea Butter",
+      "Vitamin E",
+      "High-Shine Light-Reflective Pearls"
+    ],
+    "howToUse": "Sweep smoothly across bare lips starting from the cupid’s bow outward, or layer over lip color for high-impact shine and fullness.",
+    "variants": [
+      {
+        "label": "9 ml",
+        "price": 2394,
+        "mrp": 2400
+      }
+    ]
+  },
+  {
+    "id": "bf-2199",
+    "slug": "fenty-beauty-gloss-bomb-universal-lip-luminizer-02-fu-y-9-ml",
+    "category": "makeup",
+    "subCategory": "Lips",
+    "brand": "Fenty Beauty",
+    "name": "Gloss Bomb Universal Lip Luminizer - 02 Fu$Y (9 ml)",
+    "subtitle": "9 ml · Conditioning Shea Butter, Vitamin E",
+    "price": 2350,
+    "mrp": null,
+    "tag": "Luxury",
+    "rating": 4.5,
+    "reviewCount": 109,
+    "inStock": true,
+    "visualForm": "lipstick",
+    "imageUrl": "https://media.beautiful.in/media/catalog/product/cache/7c9a3bac3226bb16a4e00479967ed6c2/4/1/41rbyym_-nl.jpg",
+    "galleryImages": [
+      "https://media.beautiful.in/media/catalog/product/cache/7c9a3bac3226bb16a4e00479967ed6c2/4/1/41rbyym_-nl.jpg",
+      "https://media.beautiful.in/media/catalog/product/cache/7c9a3bac3226bb16a4e00479967ed6c2/5/1/51cmolaimcl.jpg",
+      "https://media.beautiful.in/media/catalog/product/cache/7c9a3bac3226bb16a4e00479967ed6c2/5/1/51w4xcrsgml.jpg",
+      "https://media.beautiful.in/media/catalog/product/cache/7c9a3bac3226bb16a4e00479967ed6c2/a/1/a1pkssgy-ml.jpg",
+      "https://media.beautiful.in/media/catalog/product/cache/7c9a3bac3226bb16a4e00479967ed6c2/5/1/51tqwcbklul.jpg",
+      "https://media.beautiful.in/media/catalog/product/cache/7c9a3bac3226bb16a4e00479967ed6c2/5/1/51978sujcal.jpg",
+      "https://media.beautiful.in/media/catalog/product/cache/7c9a3bac3226bb16a4e00479967ed6c2/5/1/51duwrqspil.jpg"
+    ],
+    "surfaceTone": "#FCF4F6",
+    "accentTone": "#9F1239",
+    "description": "The ultimate gotta-have-it lip gloss with explosive shine that feels as good as it looks–Fenty Beauty Gloss Bomb is the essential finishing touch to your Fenty Face . THE LOWDOWN: The stop-everything, give-it-to-me lip gloss that feels as good as it looks. Fenty Beauty Gloss Bomb Universal Lip Luminizer delivers explosive shine, in eleven universal.",
+    "keyIngredients": [
+      "Conditioning Shea Butter",
+      "Vitamin E",
+      "High-Shine Light-Reflective Pearls"
+    ],
+    "howToUse": "Sweep smoothly across bare lips starting from the cupid’s bow outward, or layer over lip color for high-impact shine and fullness.",
+    "variants": [
+      {
+        "label": "9 ml",
+        "price": 2350,
+        "mrp": null
+      }
+    ]
+  },
+  {
+    "id": "bf-2200",
+    "slug": "fenty-beauty-gloss-bomb-universal-lip-luminizer-01-fenty-glow-9-ml",
+    "category": "makeup",
+    "subCategory": "Lips",
+    "brand": "Fenty Beauty",
+    "name": "Gloss Bomb Universal Lip Luminizer - 01 Fenty Glow (9 ml)",
+    "subtitle": "9 ml · Conditioning Shea Butter, Vitamin E",
+    "price": 2394,
+    "mrp": 2400,
+    "tag": "Weekly Deal",
+    "rating": 4.6,
+    "reviewCount": 126,
+    "inStock": true,
+    "visualForm": "lipstick",
+    "imageUrl": "https://media.beautiful.in/media/catalog/product/cache/7c9a3bac3226bb16a4e00479967ed6c2/4/1/41u-my2vsbl.jpg",
+    "galleryImages": [
+      "https://media.beautiful.in/media/catalog/product/cache/7c9a3bac3226bb16a4e00479967ed6c2/4/1/41u-my2vsbl.jpg",
+      "https://media.beautiful.in/media/catalog/product/cache/7c9a3bac3226bb16a4e00479967ed6c2/5/1/51vo3zp7ltl.jpg",
+      "https://media.beautiful.in/media/catalog/product/cache/7c9a3bac3226bb16a4e00479967ed6c2/5/1/51osv1nnsgl.jpg",
+      "https://media.beautiful.in/media/catalog/product/cache/7c9a3bac3226bb16a4e00479967ed6c2/a/1/a15t0gxtbel.jpg",
+      "https://media.beautiful.in/media/catalog/product/cache/7c9a3bac3226bb16a4e00479967ed6c2/5/1/51ihpnpk02l.jpg",
+      "https://media.beautiful.in/media/catalog/product/cache/7c9a3bac3226bb16a4e00479967ed6c2/5/1/5189c7z5iyl.jpg"
+    ],
+    "surfaceTone": "#FCF4F6",
+    "accentTone": "#9F1239",
+    "description": "The ultimate gotta-have-it lip gloss with explosive shine that feels as good as it looks–Fenty Beauty Gloss Bomb is the essential finishing touch to your Fenty Face . THE LOWDOWN: The stop-everything, give-it-to-me lip gloss that feels as good as it looks. Fenty Beauty Gloss Bomb Universal Lip Luminizer delivers explosive shine, in eleven universal.",
+    "keyIngredients": [
+      "Conditioning Shea Butter",
+      "Vitamin E",
+      "High-Shine Light-Reflective Pearls"
+    ],
+    "howToUse": "Sweep smoothly across bare lips starting from the cupid’s bow outward, or layer over lip color for high-impact shine and fullness.",
+    "variants": [
+      {
+        "label": "9 ml",
+        "price": 2394,
+        "mrp": 2400
+      }
+    ]
+  },
+  {
+    "id": "bf-2201",
+    "slug": "fenty-beauty-gloss-bomb-universal-lip-luminizer-weetmouth-9-ml",
+    "category": "makeup",
+    "subCategory": "Lips",
+    "brand": "Fenty Beauty",
+    "name": "Gloss Bomb Universal Lip Luminizer - $Weetmouth (9 ml)",
+    "subtitle": "9 ml · Conditioning Shea Butter, Vitamin E",
+    "price": 2394,
+    "mrp": 2400,
+    "tag": "Weekly Deal",
+    "rating": 4.7,
+    "reviewCount": 143,
+    "inStock": true,
+    "visualForm": "lipstick",
+    "imageUrl": "https://media.beautiful.in/media/catalog/product/cache/7c9a3bac3226bb16a4e00479967ed6c2/5/1/51ovrqvjswl.jpg",
+    "galleryImages": [
+      "https://media.beautiful.in/media/catalog/product/cache/7c9a3bac3226bb16a4e00479967ed6c2/5/1/51ovrqvjswl.jpg",
+      "https://media.beautiful.in/media/catalog/product/cache/7c9a3bac3226bb16a4e00479967ed6c2/6/1/61ibypj521l.jpg",
+      "https://media.beautiful.in/media/catalog/product/cache/7c9a3bac3226bb16a4e00479967ed6c2/5/1/51cyyrkli5l.jpg",
+      "https://media.beautiful.in/media/catalog/product/cache/7c9a3bac3226bb16a4e00479967ed6c2/9/1/91a7ga9l19l.jpg"
+    ],
+    "surfaceTone": "#FCF4F6",
+    "accentTone": "#9F1239",
+    "description": "The ultimate gotta-have-it lip gloss with explosive shine that feels as good as it looks–Fenty Beauty Gloss Bomb is the essential finishing touch to your Fenty Face . THE LOWDOWN: The stop-everything, give-it-to-me lip gloss that feels as good as it looks. Fenty Beauty Gloss Bomb Universal Lip Luminizer delivers explosive shine, in eleven universal.",
+    "keyIngredients": [
+      "Conditioning Shea Butter",
+      "Vitamin E",
+      "High-Shine Light-Reflective Pearls"
+    ],
+    "howToUse": "Sweep smoothly across bare lips starting from the cupid’s bow outward, or layer over lip color for high-impact shine and fullness.",
+    "variants": [
+      {
+        "label": "9 ml",
+        "price": 2394,
+        "mrp": 2400
+      }
+    ]
+  },
+  {
+    "id": "bf-2202",
+    "slug": "fenty-beauty-gloss-bomb-universal-lip-luminizer-riri-9-ml",
+    "category": "makeup",
+    "subCategory": "Lips",
+    "brand": "Fenty Beauty",
+    "name": "Gloss Bomb Universal Lip Luminizer - Riri (9 ml)",
+    "subtitle": "9 ml · Conditioning Shea Butter, Vitamin E",
+    "price": 2394,
+    "mrp": 2400,
+    "tag": "Weekly Deal",
+    "rating": 4.8,
+    "reviewCount": 160,
+    "inStock": true,
+    "visualForm": "lipstick",
+    "imageUrl": "https://media.beautiful.in/media/catalog/product/cache/7c9a3bac3226bb16a4e00479967ed6c2/5/1/51jmrd0hmkl.jpg",
+    "galleryImages": [
+      "https://media.beautiful.in/media/catalog/product/cache/7c9a3bac3226bb16a4e00479967ed6c2/5/1/51jmrd0hmkl.jpg",
+      "https://media.beautiful.in/media/catalog/product/cache/7c9a3bac3226bb16a4e00479967ed6c2/5/1/51wvhbmuuul.jpg",
+      "https://media.beautiful.in/media/catalog/product/cache/7c9a3bac3226bb16a4e00479967ed6c2/6/1/61s_hq0hmvl.jpg",
+      "https://media.beautiful.in/media/catalog/product/cache/7c9a3bac3226bb16a4e00479967ed6c2/7/1/71hc0er1xol.jpg",
+      "https://media.beautiful.in/media/catalog/product/cache/7c9a3bac3226bb16a4e00479967ed6c2/7/1/71ml6vfm2yl.jpg",
+      "https://media.beautiful.in/media/catalog/product/cache/7c9a3bac3226bb16a4e00479967ed6c2/7/1/71cyawod4gl.jpg",
+      "https://media.beautiful.in/media/catalog/product/cache/7c9a3bac3226bb16a4e00479967ed6c2/7/1/71dftvlxjul.jpg",
+      "https://media.beautiful.in/media/catalog/product/cache/7c9a3bac3226bb16a4e00479967ed6c2/7/1/71iidxs_hdl.jpg",
+      "https://media.beautiful.in/media/catalog/product/cache/7c9a3bac3226bb16a4e00479967ed6c2/7/1/71iqwok4xdl.jpg"
+    ],
+    "surfaceTone": "#FCF4F6",
+    "accentTone": "#9F1239",
+    "description": "The ultimate gotta-have-it lip gloss with explosive shine that feels as good as it looks–Fenty Beauty Gloss Bomb is the essential finishing touch to your Fenty Face . THE LOWDOWN: The stop-everything, give-it-to-me lip gloss that feels as good as it looks. Fenty Beauty Gloss Bomb Universal Lip Luminizer delivers explosive shine, in eleven universal.",
+    "keyIngredients": [
+      "Conditioning Shea Butter",
+      "Vitamin E",
+      "High-Shine Light-Reflective Pearls"
+    ],
+    "howToUse": "Sweep smoothly across bare lips starting from the cupid’s bow outward, or layer over lip color for high-impact shine and fullness.",
+    "variants": [
+      {
+        "label": "9 ml",
+        "price": 2394,
+        "mrp": 2400
+      }
+    ]
+  },
+  {
+    "id": "bf-2203",
+    "slug": "fenty-beauty-gloss-bomb-universal-lip-luminizer-cheeky-9-ml",
+    "category": "makeup",
+    "subCategory": "Lips",
+    "brand": "Fenty Beauty",
+    "name": "Gloss Bomb Universal Lip Luminizer - Cheeky (9 ml)",
+    "subtitle": "9 ml · Conditioning Shea Butter, Vitamin E",
+    "price": 2340,
+    "mrp": null,
+    "tag": "Luxury",
+    "rating": 4.9,
+    "reviewCount": 37,
+    "inStock": true,
+    "visualForm": "lipstick",
+    "imageUrl": "https://media.beautiful.in/media/catalog/product/cache/7c9a3bac3226bb16a4e00479967ed6c2/5/1/514q9us5kal.jpg",
+    "galleryImages": [
+      "https://media.beautiful.in/media/catalog/product/cache/7c9a3bac3226bb16a4e00479967ed6c2/5/1/514q9us5kal.jpg",
+      "https://media.beautiful.in/media/catalog/product/cache/7c9a3bac3226bb16a4e00479967ed6c2/6/1/61dr-r2ktll.jpg",
+      "https://media.beautiful.in/media/catalog/product/cache/7c9a3bac3226bb16a4e00479967ed6c2/5/1/51kyzfmn51l.jpg",
+      "https://media.beautiful.in/media/catalog/product/cache/7c9a3bac3226bb16a4e00479967ed6c2/9/1/914licqciel.jpg"
+    ],
+    "surfaceTone": "#FCF4F6",
+    "accentTone": "#9F1239",
+    "description": "The ultimate gotta-have-it lip gloss with explosive shine that feels as good as it looks–Fenty Beauty Gloss Bomb is the essential finishing touch to your Fenty Face . THE LOWDOWN: The stop-everything, give-it-to-me lip gloss that feels as good as it looks. Fenty Beauty Gloss Bomb Universal Lip Luminizer delivers explosive shine, in eleven universal.",
+    "keyIngredients": [
+      "Conditioning Shea Butter",
+      "Vitamin E",
+      "High-Shine Light-Reflective Pearls"
+    ],
+    "howToUse": "Sweep smoothly across bare lips starting from the cupid’s bow outward, or layer over lip color for high-impact shine and fullness.",
+    "variants": [
+      {
+        "label": "9 ml",
+        "price": 2340,
+        "mrp": null
+      }
+    ]
+  },
+  {
+    "id": "bf-2204",
+    "slug": "fenty-beauty-diamond-bomb-all-over-highlighter-01-how-many-carats-8-g",
+    "category": "makeup",
+    "subCategory": "Face",
+    "brand": "Fenty Beauty",
+    "name": "Diamond Bomb All-Over Highlighter - 01 How Many Carats?! (8 g)",
+    "subtitle": "8 g · 3D Pure Glitter Veil Suspension, Jelly-Powder Bouncy Matrix",
+    "price": 4650,
+    "mrp": null,
+    "tag": "Luxury",
+    "rating": 4.5,
+    "reviewCount": 54,
+    "inStock": true,
+    "visualForm": "jar",
+    "imageUrl": "https://media.beautiful.in/media/catalog/product/cache/7c9a3bac3226bb16a4e00479967ed6c2/5/1/51c90u4rudl.jpg",
+    "galleryImages": [
+      "https://media.beautiful.in/media/catalog/product/cache/7c9a3bac3226bb16a4e00479967ed6c2/5/1/51c90u4rudl.jpg",
+      "https://media.beautiful.in/media/catalog/product/cache/7c9a3bac3226bb16a4e00479967ed6c2/3/1/31baxojqtil.jpg",
+      "https://media.beautiful.in/media/catalog/product/cache/7c9a3bac3226bb16a4e00479967ed6c2/3/1/31aufrq-wzl.jpg"
+    ],
+    "surfaceTone": "#FCF4F6",
+    "accentTone": "#9F1239",
+    "description": "A one-of-a-kind diamond-dusted highlighter that applies like a 3D glittering veil, delivering pure, show-stopping sparkle all over the face and body. What it does: Ice yourself in insane diamond-dusted sparkle. Diamond Bomb takes glitter to a whole new extreme in a shimmering 3D formula that'll leave your face and body crystal-coated, the way only.",
+    "keyIngredients": [
+      "3D Pure Glitter Veil Suspension",
+      "Jelly-Powder Bouncy Matrix"
+    ],
+    "howToUse": "Sweep or tap lightly onto cheekbones, temples, or high points of the face and diffuse seamlessly with a soft brush.",
+    "variants": [
+      {
+        "label": "8 g",
+        "price": 4650,
+        "mrp": null
+      }
+    ]
+  },
+  {
+    "id": "bf-2205",
+    "slug": "fenty-beauty-diamond-bomb-all-over-highlighter-02-rose-rave-8-g",
+    "category": "makeup",
+    "subCategory": "Face",
+    "brand": "Fenty Beauty",
+    "name": "Diamond Bomb All-Over Highlighter - 02 Rose Rave (8 g)",
+    "subtitle": "8 g · 3D Pure Glitter Veil Suspension, Jelly-Powder Bouncy Matrix",
+    "price": 4650,
+    "mrp": null,
+    "tag": "Luxury",
+    "rating": 4.6,
+    "reviewCount": 71,
+    "inStock": true,
+    "visualForm": "jar",
+    "imageUrl": "https://media.beautiful.in/media/catalog/product/cache/7c9a3bac3226bb16a4e00479967ed6c2/6/1/61-b-mzxzkl.jpg",
+    "galleryImages": [
+      "https://media.beautiful.in/media/catalog/product/cache/7c9a3bac3226bb16a4e00479967ed6c2/6/1/61-b-mzxzkl.jpg",
+      "https://media.beautiful.in/media/catalog/product/cache/7c9a3bac3226bb16a4e00479967ed6c2/7/1/71l15ujklbl.jpg",
+      "https://media.beautiful.in/media/catalog/product/cache/7c9a3bac3226bb16a4e00479967ed6c2/5/1/51ytvskovrl.jpg"
+    ],
+    "surfaceTone": "#FCF4F6",
+    "accentTone": "#9F1239",
+    "description": "A one-of-a-kind diamond-dusted highlighter that applies like a 3D glittering veil, delivering pure, show-stopping sparkle all over the face and body. What it does: Ice yourself in insane diamond-dusted sparkle. Diamond Bomb takes glitter to a whole new extreme in a shimmering 3D formula that'll leave your face and body crystal-coated, the way only.",
+    "keyIngredients": [
+      "3D Pure Glitter Veil Suspension",
+      "Jelly-Powder Bouncy Matrix"
+    ],
+    "howToUse": "Sweep or tap lightly onto cheekbones, temples, or high points of the face and diffuse seamlessly with a soft brush.",
+    "variants": [
+      {
+        "label": "8 g",
+        "price": 4650,
+        "mrp": null
+      }
+    ]
+  },
+  {
+    "id": "bf-2206",
+    "slug": "fenty-beauty-soft-matte-long-wear-foundation-260-32ml",
+    "category": "makeup",
+    "subCategory": "Face",
+    "brand": "Fenty Beauty",
+    "name": "Soft Matte Long Wear Foundation 260 (32ml)",
+    "subtitle": "32ml · Climate-Adaptive Pore-Diffusing Technology, Oil-Free Soft Matte Mineral Pigments",
+    "price": 4083,
+    "mrp": null,
+    "tag": "Luxury",
+    "rating": 4.7,
+    "reviewCount": 88,
+    "inStock": true,
+    "visualForm": "lotion",
+    "imageUrl": "https://media.beautiful.in/media/catalog/product/cache/7c9a3bac3226bb16a4e00479967ed6c2/f/b/fb30006_fb0260_alt1.jpg",
+    "galleryImages": [
+      "https://media.beautiful.in/media/catalog/product/cache/7c9a3bac3226bb16a4e00479967ed6c2/f/b/fb30006_fb0260_alt1.jpg",
+      "https://media.beautiful.in/media/catalog/product/cache/7c9a3bac3226bb16a4e00479967ed6c2/f/b/fb30006_fb0260_alt2.png",
+      "https://media.beautiful.in/media/catalog/product/cache/7c9a3bac3226bb16a4e00479967ed6c2/f/b/fb_fall22_t2beauty_profiltr_softmatte_liquid_medium_260_1200x1500_72dpi.jpg",
+      "https://media.beautiful.in/media/catalog/product/cache/7c9a3bac3226bb16a4e00479967ed6c2/f/b/fb_fall22_profiltr-liquid_before_after_280_sanzeda_1200x1500_72dpi_rgb_556be312-eabb-4fb2-a178-76c36386879c.jpg",
+      "https://media.beautiful.in/media/catalog/product/cache/7c9a3bac3226bb16a4e00479967ed6c2/f/b/fb257758-shade-grids-pro-filt_r-soft-matte_1200x1500_medium_84c55319-be10-458c-83d4-cd3ec3398712.jpg",
+      "https://media.beautiful.in/media/catalog/product/cache/7c9a3bac3226bb16a4e00479967ed6c2/f/b/fb_fall22_t2product_armswatch_soft_matte_foundation_1200x1500_2_1_9f889f24-86c9-4833-b512-5d8bbb2ec31e.jpg",
+      "https://media.beautiful.in/media/catalog/product/cache/7c9a3bac3226bb16a4e00479967ed6c2/f/b/fb272900-edu-all-flex-no-stress_2000x2000_fb_1_e04fd8bc-5004-43e0-a790-66c6cb063e07.jpg"
+    ],
+    "surfaceTone": "#FCF4F6",
+    "accentTone": "#9F1239",
+    "description": "GIVE IT TO ME QUICK: A soft matte, longwear foundation that features climate-adaptive technology to fight to heat, sweat + shine. Stay looking fresh morning or night with this buildable, medium to full coverage formula that is available in a range of 50 boundary-breaking shades. TELL ME MORE: Longwear, shine-free, soft matte finish Features Climate.",
+    "keyIngredients": [
+      "Climate-Adaptive Pore-Diffusing Technology",
+      "Oil-Free Soft Matte Mineral Pigments"
+    ],
+    "howToUse": "Apply a small amount evenly from the center of the face outward using fingertips, brush, or beauty sponge and build coverage as desired.",
+    "variants": [
+      {
+        "label": "32ml",
+        "price": 4083,
+        "mrp": null
+      }
+    ]
+  },
+  {
+    "id": "bf-2207",
+    "slug": "fenty-beauty-soft-matte-long-wear-foundation-230-32ml",
+    "category": "makeup",
+    "subCategory": "Face",
+    "brand": "Fenty Beauty",
+    "name": "Soft Matte Long Wear Foundation 230 (32ml)",
+    "subtitle": "32ml · Climate-Adaptive Pore-Diffusing Technology, Oil-Free Soft Matte Mineral Pigments",
+    "price": 4083,
+    "mrp": null,
+    "tag": "Luxury",
+    "rating": 4.8,
+    "reviewCount": 105,
+    "inStock": true,
+    "visualForm": "lotion",
+    "imageUrl": "https://media.beautiful.in/media/catalog/product/cache/7c9a3bac3226bb16a4e00479967ed6c2/f/b/fb30006_fb0230_alt1.jpg",
+    "galleryImages": [
+      "https://media.beautiful.in/media/catalog/product/cache/7c9a3bac3226bb16a4e00479967ed6c2/f/b/fb30006_fb0230_alt1.jpg",
+      "https://media.beautiful.in/media/catalog/product/cache/7c9a3bac3226bb16a4e00479967ed6c2/f/b/fb30006_fb0230_alt2.png",
+      "https://media.beautiful.in/media/catalog/product/cache/7c9a3bac3226bb16a4e00479967ed6c2/f/b/fb_fall22_t2beauty_profiltr_softmatte_liquid_light-medium_230_1200x1500_72dpi_1.jpg",
+      "https://media.beautiful.in/media/catalog/product/cache/7c9a3bac3226bb16a4e00479967ed6c2/f/b/fb_core_soft_matte_foundation_light_medium_before_after_1200x1500_72dpi_91d87b14-273a-401c-ac17-e4c59ebd60a1.jpg",
+      "https://media.beautiful.in/media/catalog/product/cache/7c9a3bac3226bb16a4e00479967ed6c2/f/b/fb257758-shade-grids-pro-filt_r-soft-matte_1200x1500_light_medium_00e76c30-1438-45dc-92ca-a36cd3076f13.jpg",
+      "https://media.beautiful.in/media/catalog/product/cache/7c9a3bac3226bb16a4e00479967ed6c2/f/b/fb_fall22_t2product_armswatch_soft_matte_foundation_1200x1500_2_1_96108bfe-7aca-443e-934c-a28697507984.jpg",
+      "https://media.beautiful.in/media/catalog/product/cache/7c9a3bac3226bb16a4e00479967ed6c2/f/b/fb272900-edu-all-flex-no-stress_2000x2000_fb_1_320b7c61-0c7a-4ea1-bab8-5de3757ff236.jpg",
+      "https://media.beautiful.in/media/catalog/product/cache/7c9a3bac3226bb16a4e00479967ed6c2/f/b/fb22_fall_t2_editorial_profiltr-liquid_full50-refinedhero_1200x1500_72dpi_4b992327-ea56-4d19-9bcd-c18d4c46870b.jpg"
+    ],
+    "surfaceTone": "#FCF4F6",
+    "accentTone": "#9F1239",
+    "description": "GIVE IT TO ME QUICK: A soft matte, longwear foundation that features climate-adaptive technology to fight to heat, sweat + shine. Stay looking fresh morning or night with this buildable, medium to full coverage formula that is available in a range of 50 boundary-breaking shades. TELL ME MORE: Longwear, shine-free, soft matte finish Features Climate.",
+    "keyIngredients": [
+      "Climate-Adaptive Pore-Diffusing Technology",
+      "Oil-Free Soft Matte Mineral Pigments"
+    ],
+    "howToUse": "Apply a small amount evenly from the center of the face outward using fingertips, brush, or beauty sponge and build coverage as desired.",
+    "variants": [
+      {
+        "label": "32ml",
+        "price": 4083,
+        "mrp": null
+      }
+    ]
+  },
+  {
+    "id": "bf-2208",
+    "slug": "fenty-beauty-stunna-lip-paint-uncuffed-4ml",
+    "category": "makeup",
+    "subCategory": "Lips",
+    "brand": "Fenty Beauty",
+    "name": "Stunna Lip paint Uncuffed (4ml)",
+    "subtitle": "4ml · Cream-to-Powder Longwear Pigments, Silky Botanical Esters",
+    "price": 3594,
+    "mrp": null,
+    "tag": "Luxury",
+    "rating": 4.9,
+    "reviewCount": 122,
+    "inStock": true,
+    "visualForm": "lipstick",
+    "imageUrl": "https://media.beautiful.in/media/catalog/product/cache/7c9a3bac3226bb16a4e00479967ed6c2/f/b/fb50002_fb5005.jpg",
+    "galleryImages": [
+      "https://media.beautiful.in/media/catalog/product/cache/7c9a3bac3226bb16a4e00479967ed6c2/f/b/fb50002_fb5005.jpg",
+      "https://media.beautiful.in/media/catalog/product/cache/7c9a3bac3226bb16a4e00479967ed6c2/3/0/30585_smear.png",
+      "https://media.beautiful.in/media/catalog/product/cache/7c9a3bac3226bb16a4e00479967ed6c2/3/0/30585_alt1.jpg"
+    ],
+    "surfaceTone": "#FCF4F6",
+    "accentTone": "#9F1239",
+    "description": "GIVE IT TO ME QUICK: A weightless, longwear liquid lipstick with a soft matte finish—born in a range of head-turning shades that look incredible on all skin tones. TELL ME MORE: Rihanna created a range of 8 head-turning, high-impact shades that look incredible on everyone The long-lasting matte pigment is so weightless, you might even forget you’re.",
+    "keyIngredients": [
+      "Cream-to-Powder Longwear Pigments",
+      "Silky Botanical Esters"
+    ],
+    "howToUse": "Sweep smoothly across bare lips starting from the cupid’s bow outward, or layer over lip color for high-impact shine and fullness.",
+    "variants": [
+      {
+        "label": "4ml",
+        "price": 3594,
+        "mrp": null
+      }
+    ]
+  },
+  {
+    "id": "bf-2209",
+    "slug": "fenty-beauty-soft-matte-long-wear-foundation-190-32ml",
+    "category": "makeup",
+    "subCategory": "Face",
+    "brand": "Fenty Beauty",
+    "name": "Soft Matte Long Wear Foundation 190 (32ml)",
+    "subtitle": "32ml · Climate-Adaptive Pore-Diffusing Technology, Oil-Free Soft Matte Mineral Pigments",
+    "price": 4083,
+    "mrp": null,
+    "tag": "Luxury",
+    "rating": 4.5,
+    "reviewCount": 139,
+    "inStock": true,
+    "visualForm": "lotion",
+    "imageUrl": "https://media.beautiful.in/media/catalog/product/cache/7c9a3bac3226bb16a4e00479967ed6c2/g/t/gt_45_405e79f2-9e83-493d-978e-6c4b77221783.png",
+    "galleryImages": [
+      "https://media.beautiful.in/media/catalog/product/cache/7c9a3bac3226bb16a4e00479967ed6c2/g/t/gt_45_405e79f2-9e83-493d-978e-6c4b77221783.png",
+      "https://media.beautiful.in/media/catalog/product/cache/7c9a3bac3226bb16a4e00479967ed6c2/g/t/gt_46_6bc21722-5205-4d20-85f5-31e640fccb3e.png",
+      "https://media.beautiful.in/media/catalog/product/cache/7c9a3bac3226bb16a4e00479967ed6c2/g/t/gt_47_15f4b839-106e-4ce6-8347-cb7b55868700.png",
+      "https://media.beautiful.in/media/catalog/product/cache/7c9a3bac3226bb16a4e00479967ed6c2/g/t/gt_49_f850ed64-a508-461d-b550-2f8127acb43a.png",
+      "https://media.beautiful.in/media/catalog/product/cache/7c9a3bac3226bb16a4e00479967ed6c2/g/t/gt_48_39e791a5-411b-4c09-8683-0dcc01c9f666.png",
+      "https://media.beautiful.in/media/catalog/product/cache/7c9a3bac3226bb16a4e00479967ed6c2/g/t/gt_51.png",
+      "https://media.beautiful.in/media/catalog/product/cache/7c9a3bac3226bb16a4e00479967ed6c2/g/t/gt_50_b9e15989-af5a-46f2-a1ab-dd3aeed045e7.png"
+    ],
+    "surfaceTone": "#FCF4F6",
+    "accentTone": "#9F1239",
+    "description": "GIVE IT TO ME QUICK: A soft matte, longwear foundation that features climate-adaptive technology to fight heat, sweat + shine. Stay looking fresh morning or night with this buildable, medium to full coverage formula that is available in a range of 50 boundary-breaking shades. TELL ME MORE: Longwear, shine-free, soft matte finish Features Climate Adaptive.",
+    "keyIngredients": [
+      "Climate-Adaptive Pore-Diffusing Technology",
+      "Oil-Free Soft Matte Mineral Pigments"
+    ],
+    "howToUse": "Apply a small amount evenly from the center of the face outward using fingertips, brush, or beauty sponge and build coverage as desired.",
+    "variants": [
+      {
+        "label": "32ml",
+        "price": 4083,
+        "mrp": null
+      }
+    ]
+  },
+  {
+    "id": "bf-2210",
+    "slug": "fenty-beauty-soft-matte-long-wear-foundation-200-32ml",
+    "category": "makeup",
+    "subCategory": "Face",
+    "brand": "Fenty Beauty",
+    "name": "Soft Matte Long Wear Foundation 200 (32ml)",
+    "subtitle": "32ml · Climate-Adaptive Pore-Diffusing Technology, Oil-Free Soft Matte Mineral Pigments",
+    "price": 4083,
+    "mrp": null,
+    "tag": "Luxury",
+    "rating": 4.6,
+    "reviewCount": 156,
+    "inStock": true,
+    "visualForm": "lotion",
+    "imageUrl": "https://media.beautiful.in/media/catalog/product/cache/7c9a3bac3226bb16a4e00479967ed6c2/g/t/gt_52_832f6161-d5bf-415e-b984-255a73ad4b0b.png",
+    "galleryImages": [
+      "https://media.beautiful.in/media/catalog/product/cache/7c9a3bac3226bb16a4e00479967ed6c2/g/t/gt_52_832f6161-d5bf-415e-b984-255a73ad4b0b.png",
+      "https://media.beautiful.in/media/catalog/product/cache/7c9a3bac3226bb16a4e00479967ed6c2/g/t/gt_53_70091111-cd34-4207-9788-e1d1b43c4225.png",
+      "https://media.beautiful.in/media/catalog/product/cache/7c9a3bac3226bb16a4e00479967ed6c2/g/t/gt_54_fe3b74dd-f506-44c5-9be3-a0fa745c0943.png",
+      "https://media.beautiful.in/media/catalog/product/cache/7c9a3bac3226bb16a4e00479967ed6c2/f/e/fentybeautysoftmattelongwearfoundation190_32ml_4.png",
+      "https://media.beautiful.in/media/catalog/product/cache/7c9a3bac3226bb16a4e00479967ed6c2/f/e/fentybeautysoftmattelongwearfoundation190_32ml_2.png",
+      "https://media.beautiful.in/media/catalog/product/cache/7c9a3bac3226bb16a4e00479967ed6c2/f/e/fentybeautysoftmattelongwearfoundation190_32ml_1.png",
+      "https://media.beautiful.in/media/catalog/product/cache/7c9a3bac3226bb16a4e00479967ed6c2/f/e/fentybeautysoftmattelongwearfoundation190_32ml.png"
+    ],
+    "surfaceTone": "#FCF4F6",
+    "accentTone": "#9F1239",
+    "description": "GIVE IT TO ME QUICK: A soft matte, longwear foundation that features climate-adaptive technology to fight heat, sweat + shine. Stay looking fresh morning or night with this buildable, medium to full coverage formula that is available in a range of 50 boundary-breaking shades. TELL ME MORE: Longwear, shine-free, soft matte finish Features Climate Adaptive.",
+    "keyIngredients": [
+      "Climate-Adaptive Pore-Diffusing Technology",
+      "Oil-Free Soft Matte Mineral Pigments"
+    ],
+    "howToUse": "Apply a small amount evenly from the center of the face outward using fingertips, brush, or beauty sponge and build coverage as desired.",
+    "variants": [
+      {
+        "label": "32ml",
+        "price": 4083,
+        "mrp": null
+      }
+    ]
+  },
+  {
+    "id": "bf-2211",
+    "slug": "fenty-beauty-soft-matte-long-wear-foundation-220-32ml",
+    "category": "makeup",
+    "subCategory": "Face",
+    "brand": "Fenty Beauty",
+    "name": "Soft Matte Long Wear Foundation 220 (32ml)",
+    "subtitle": "32ml · Climate-Adaptive Pore-Diffusing Technology, Oil-Free Soft Matte Mineral Pigments",
+    "price": 3853,
+    "mrp": null,
+    "tag": "Luxury",
+    "rating": 4.7,
+    "reviewCount": 33,
+    "inStock": true,
+    "visualForm": "lotion",
+    "imageUrl": "https://media.beautiful.in/media/catalog/product/cache/7c9a3bac3226bb16a4e00479967ed6c2/f/b/fb30006_fb0220_alt1_650x_b5b6ec0d-e4de-4ed2-bd6d-f0c28ae03c26.webp",
+    "galleryImages": [
+      "https://media.beautiful.in/media/catalog/product/cache/7c9a3bac3226bb16a4e00479967ed6c2/f/b/fb30006_fb0220_alt1_650x_b5b6ec0d-e4de-4ed2-bd6d-f0c28ae03c26.webp",
+      "https://media.beautiful.in/media/catalog/product/cache/7c9a3bac3226bb16a4e00479967ed6c2/f/b/fb30006_fb0220_alt2_650x_1225314d-0543-4114-a0fc-dc4aad8a5638.webp",
+      "https://media.beautiful.in/media/catalog/product/cache/7c9a3bac3226bb16a4e00479967ed6c2/f/b/fb_fall22_t2beauty_profiltr_softmatte_liquid_light-medium_220_1200x1500_72dpi_650x_75042875-8fd3-431f-88dc-7b43293a9ce9.webp",
+      "https://media.beautiful.in/media/catalog/product/cache/7c9a3bac3226bb16a4e00479967ed6c2/f/e/fentybeautysoftmattelongwearfoundation190_32ml_4_40bacb4c-3cf9-4f0e-83fa-2d9c27362bb4.png",
+      "https://media.beautiful.in/media/catalog/product/cache/7c9a3bac3226bb16a4e00479967ed6c2/f/e/fentybeautysoftmattelongwearfoundation190_32ml_2_e3fa4b8e-ee34-45d5-8d26-2b8e309ee485.png",
+      "https://media.beautiful.in/media/catalog/product/cache/7c9a3bac3226bb16a4e00479967ed6c2/f/e/fentybeautysoftmattelongwearfoundation190_32ml_1_79c05b0d-265a-4a73-a357-21fb0ad5ebf7.png",
+      "https://media.beautiful.in/media/catalog/product/cache/7c9a3bac3226bb16a4e00479967ed6c2/f/e/fentybeautysoftmattelongwearfoundation190_32ml_227c6c5a-8393-4b00-8b73-ff041c4fd57b.png"
+    ],
+    "surfaceTone": "#FCF4F6",
+    "accentTone": "#9F1239",
+    "description": "GIVE IT TO ME QUICK: A soft matte, longwear foundation that features climate-adaptive technology to fight heat, sweat + shine. Stay looking fresh morning or night with this buildable, medium to full coverage formula that is available in a range of 50 boundary-breaking shades. TELL ME MORE: Longwear, shine-free, soft matte finish Features Climate Adaptive.",
+    "keyIngredients": [
+      "Climate-Adaptive Pore-Diffusing Technology",
+      "Oil-Free Soft Matte Mineral Pigments"
+    ],
+    "howToUse": "Apply a small amount evenly from the center of the face outward using fingertips, brush, or beauty sponge and build coverage as desired.",
+    "variants": [
+      {
+        "label": "32ml",
+        "price": 3853,
+        "mrp": null
+      }
+    ]
+  },
+  {
+    "id": "bf-2212",
+    "slug": "fenty-beauty-soft-matte-long-wear-foundation-240-32ml",
+    "category": "makeup",
+    "subCategory": "Face",
+    "brand": "Fenty Beauty",
+    "name": "Soft Matte Long Wear Foundation 240 (32ml)",
+    "subtitle": "32ml · Climate-Adaptive Pore-Diffusing Technology, Oil-Free Soft Matte Mineral Pigments",
+    "price": 4083,
+    "mrp": null,
+    "tag": "Luxury",
+    "rating": 4.8,
+    "reviewCount": 50,
+    "inStock": true,
+    "visualForm": "lotion",
+    "imageUrl": "https://media.beautiful.in/media/catalog/product/cache/7c9a3bac3226bb16a4e00479967ed6c2/f/b/fb30006_fb0240_alt1_650x_e91ed4fc-ab82-4f38-93e0-25e1107bebcb.webp",
+    "galleryImages": [
+      "https://media.beautiful.in/media/catalog/product/cache/7c9a3bac3226bb16a4e00479967ed6c2/f/b/fb30006_fb0240_alt1_650x_e91ed4fc-ab82-4f38-93e0-25e1107bebcb.webp",
+      "https://media.beautiful.in/media/catalog/product/cache/7c9a3bac3226bb16a4e00479967ed6c2/f/b/fb30006_fb0240_alt2_650x_78f21aa2-dcea-409d-8405-1bb2144b4c88.webp",
+      "https://media.beautiful.in/media/catalog/product/cache/7c9a3bac3226bb16a4e00479967ed6c2/f/b/fb_fall22_t2beauty_profiltr_softmatte_liquid_light-medium_240_1200x1500_72dpi_650x_803a3de5-a037-480d-a7a5-22e278c5d84a.webp",
+      "https://media.beautiful.in/media/catalog/product/cache/7c9a3bac3226bb16a4e00479967ed6c2/f/e/fentybeautysoftmattelongwearfoundation190_32ml_4_27ded118-d869-4294-a0ef-ccd1d6c200d0.png",
+      "https://media.beautiful.in/media/catalog/product/cache/7c9a3bac3226bb16a4e00479967ed6c2/f/e/fentybeautysoftmattelongwearfoundation190_32ml_1_64465232-6220-4018-916c-0b277dab074a.png",
+      "https://media.beautiful.in/media/catalog/product/cache/7c9a3bac3226bb16a4e00479967ed6c2/f/e/fentybeautysoftmattelongwearfoundation190_32ml_89a9c3c7-ebc4-4347-be7e-f272a9804a40.png",
+      "https://media.beautiful.in/media/catalog/product/cache/7c9a3bac3226bb16a4e00479967ed6c2/f/e/fentybeautysoftmattelongwearfoundation190_32ml_2_7b840c10-8429-4a69-8bf8-2abe35491b46.png"
+    ],
+    "surfaceTone": "#FCF4F6",
+    "accentTone": "#9F1239",
+    "description": "GIVE IT TO ME QUICK: A soft matte, longwear foundation that features climate-adaptive technology to fight heat, sweat + shine. Stay looking fresh morning or night with this buildable, medium to full coverage formula that is available in a range of 50 boundary-breaking shades. TELL ME MORE: Longwear, shine-free, soft matte finish Features Climate Adaptive.",
+    "keyIngredients": [
+      "Climate-Adaptive Pore-Diffusing Technology",
+      "Oil-Free Soft Matte Mineral Pigments"
+    ],
+    "howToUse": "Apply a small amount evenly from the center of the face outward using fingertips, brush, or beauty sponge and build coverage as desired.",
+    "variants": [
+      {
+        "label": "32ml",
+        "price": 4083,
+        "mrp": null
+      }
+    ]
+  },
+  {
+    "id": "bf-2213",
+    "slug": "fenty-beauty-soft-matte-long-wear-foundation-280-32ml",
+    "category": "makeup",
+    "subCategory": "Face",
+    "brand": "Fenty Beauty",
+    "name": "Soft Matte Long Wear Foundation 280 (32ml)",
+    "subtitle": "32ml · Climate-Adaptive Pore-Diffusing Technology, Oil-Free Soft Matte Mineral Pigments",
+    "price": 3853,
+    "mrp": null,
+    "tag": "Luxury",
+    "rating": 4.9,
+    "reviewCount": 67,
+    "inStock": true,
+    "visualForm": "lotion",
+    "imageUrl": "https://media.beautiful.in/media/catalog/product/cache/7c9a3bac3226bb16a4e00479967ed6c2/f/b/fb30006_fb0280_alt1_650x_8c09bd52-0305-4882-b671-92cb301b6e58.webp",
+    "galleryImages": [
+      "https://media.beautiful.in/media/catalog/product/cache/7c9a3bac3226bb16a4e00479967ed6c2/f/b/fb30006_fb0280_alt1_650x_8c09bd52-0305-4882-b671-92cb301b6e58.webp",
+      "https://media.beautiful.in/media/catalog/product/cache/7c9a3bac3226bb16a4e00479967ed6c2/f/b/fb30006_fb0280_alt2_650x_846d07aa-2750-4842-ac70-b4fe1a0b9088.webp",
+      "https://media.beautiful.in/media/catalog/product/cache/7c9a3bac3226bb16a4e00479967ed6c2/f/b/fb_fall22_t2beauty_profiltr_softmatte_liquid_medium_280_1200x1500_72dpi_650x_7df3191f-3001-4e24-b0de-22ccc035f09a.webp",
+      "https://media.beautiful.in/media/catalog/product/cache/7c9a3bac3226bb16a4e00479967ed6c2/f/e/fentybeautysoftmattelongwearfoundation190_32ml_0f5562bf-1304-4cab-b2d8-170765e69a62.png",
+      "https://media.beautiful.in/media/catalog/product/cache/7c9a3bac3226bb16a4e00479967ed6c2/f/e/fentybeautysoftmattelongwearfoundation190_32ml_1_d2e419be-aae5-4797-ade9-a5d99f87732b.png",
+      "https://media.beautiful.in/media/catalog/product/cache/7c9a3bac3226bb16a4e00479967ed6c2/f/e/fentybeautysoftmattelongwearfoundation190_32ml_4_1aa621e8-0135-4d3d-a016-aef37de53010.png",
+      "https://media.beautiful.in/media/catalog/product/cache/7c9a3bac3226bb16a4e00479967ed6c2/f/e/fentybeautysoftmattelongwearfoundation190_32ml_2_eb560bdb-14a4-40bc-891d-f1ee8a1bfb8a.png"
+    ],
+    "surfaceTone": "#FCF4F6",
+    "accentTone": "#9F1239",
+    "description": "GIVE IT TO ME QUICK: A soft matte, longwear foundation that features climate-adaptive technology to fight heat, sweat + shine. Stay looking fresh morning or night with this buildable, medium to full coverage formula that is available in a range of 50 boundary-breaking shades. TELL ME MORE: Longwear, shine-free, soft matte finish Features Climate Adaptive.",
+    "keyIngredients": [
+      "Climate-Adaptive Pore-Diffusing Technology",
+      "Oil-Free Soft Matte Mineral Pigments"
+    ],
+    "howToUse": "Apply a small amount evenly from the center of the face outward using fingertips, brush, or beauty sponge and build coverage as desired.",
+    "variants": [
+      {
+        "label": "32ml",
+        "price": 3853,
+        "mrp": null
+      }
+    ]
+  },
+  {
+    "id": "bf-2214",
+    "slug": "fenty-beauty-soft-matte-long-wear-foundation-300-32ml",
+    "category": "makeup",
+    "subCategory": "Face",
+    "brand": "Fenty Beauty",
+    "name": "Soft Matte Long Wear Foundation 300 (32ml)",
+    "subtitle": "32ml · Climate-Adaptive Pore-Diffusing Technology, Oil-Free Soft Matte Mineral Pigments",
+    "price": 4083,
+    "mrp": null,
+    "tag": "Luxury",
+    "rating": 4.5,
+    "reviewCount": 84,
+    "inStock": true,
+    "visualForm": "lotion",
+    "imageUrl": "https://media.beautiful.in/media/catalog/product/cache/7c9a3bac3226bb16a4e00479967ed6c2/f/b/fb30006_fb0300_alt1_650x_85a97109-9cf8-43b0-b3d7-bb9c3cc63dd1.webp",
+    "galleryImages": [
+      "https://media.beautiful.in/media/catalog/product/cache/7c9a3bac3226bb16a4e00479967ed6c2/f/b/fb30006_fb0300_alt1_650x_85a97109-9cf8-43b0-b3d7-bb9c3cc63dd1.webp",
+      "https://media.beautiful.in/media/catalog/product/cache/7c9a3bac3226bb16a4e00479967ed6c2/f/b/fb30006_fb0300_alt2_650x_97583f4e-4bac-4a85-be96-6ee2f7ebe057.webp",
+      "https://media.beautiful.in/media/catalog/product/cache/7c9a3bac3226bb16a4e00479967ed6c2/f/b/fb_fall22_t2beauty_profiltr_softmatte_liquid_medium_300_1200x1500_72dpi_650x_94e330d5-63fa-4c6b-8493-7dc26b22c607.webp",
+      "https://media.beautiful.in/media/catalog/product/cache/7c9a3bac3226bb16a4e00479967ed6c2/f/e/fentybeautysoftmattelongwearfoundation190_32ml_1d474ff3-cc16-4762-a9b0-213942a82d94.png",
+      "https://media.beautiful.in/media/catalog/product/cache/7c9a3bac3226bb16a4e00479967ed6c2/f/e/fentybeautysoftmattelongwearfoundation190_32ml_1_4b0a1955-32e1-4998-b6a3-788815cba426.png",
+      "https://media.beautiful.in/media/catalog/product/cache/7c9a3bac3226bb16a4e00479967ed6c2/f/e/fentybeautysoftmattelongwearfoundation190_32ml_4_a3d88ef3-fb03-418c-a7b0-11c67b6da327.png",
+      "https://media.beautiful.in/media/catalog/product/cache/7c9a3bac3226bb16a4e00479967ed6c2/f/e/fentybeautysoftmattelongwearfoundation190_32ml_2_3a6c4801-f11b-4755-8e59-6b9c0daf1659.png"
+    ],
+    "surfaceTone": "#FCF4F6",
+    "accentTone": "#9F1239",
+    "description": "GIVE IT TO ME QUICK: A soft matte, longwear foundation that features climate-adaptive technology to fight heat, sweat + shine. Stay looking fresh morning or night with this buildable, medium to full coverage formula that is available in a range of 50 boundary-breaking shades. TELL ME MORE: Longwear, shine-free, soft matte finish Features Climate Adaptive.",
+    "keyIngredients": [
+      "Climate-Adaptive Pore-Diffusing Technology",
+      "Oil-Free Soft Matte Mineral Pigments"
+    ],
+    "howToUse": "Apply a small amount evenly from the center of the face outward using fingertips, brush, or beauty sponge and build coverage as desired.",
+    "variants": [
+      {
+        "label": "32ml",
+        "price": 4083,
+        "mrp": null
+      }
+    ]
+  },
+  {
+    "id": "bf-2215",
+    "slug": "fenty-beauty-soft-matte-long-wear-foundation-310-32ml",
+    "category": "makeup",
+    "subCategory": "Face",
+    "brand": "Fenty Beauty",
+    "name": "Soft Matte Long Wear Foundation 310 (32ml)",
+    "subtitle": "32ml · Climate-Adaptive Pore-Diffusing Technology, Oil-Free Soft Matte Mineral Pigments",
+    "price": 3853,
+    "mrp": null,
+    "tag": "Luxury",
+    "rating": 4.6,
+    "reviewCount": 101,
+    "inStock": true,
+    "visualForm": "lotion",
+    "imageUrl": "https://media.beautiful.in/media/catalog/product/cache/7c9a3bac3226bb16a4e00479967ed6c2/f/b/fb31006_fb0310_alt1_650x_c289e28c-a5ef-43ec-b529-14366a7e451c.webp",
+    "galleryImages": [
+      "https://media.beautiful.in/media/catalog/product/cache/7c9a3bac3226bb16a4e00479967ed6c2/f/b/fb31006_fb0310_alt1_650x_c289e28c-a5ef-43ec-b529-14366a7e451c.webp",
+      "https://media.beautiful.in/media/catalog/product/cache/7c9a3bac3226bb16a4e00479967ed6c2/f/b/fb30006_fb0310_alt2_650x_fe931979-e683-442b-a718-53230e1ec1c8.webp",
+      "https://media.beautiful.in/media/catalog/product/cache/7c9a3bac3226bb16a4e00479967ed6c2/f/b/fb_fall22_t2beauty_profiltr_softmatte_liquid_medium_310_1200x1500_72dpi_650x_e91c48c1-8ede-43c4-b2b8-35d2fb7fc223.webp",
+      "https://media.beautiful.in/media/catalog/product/cache/7c9a3bac3226bb16a4e00479967ed6c2/f/e/fentybeautysoftmattelongwearfoundation190_32ml_c363c73a-69d7-49be-ba3f-92b651d5731f.png",
+      "https://media.beautiful.in/media/catalog/product/cache/7c9a3bac3226bb16a4e00479967ed6c2/f/e/fentybeautysoftmattelongwearfoundation190_32ml_1_f03dcdb5-16fc-4824-b005-292909371be0.png",
+      "https://media.beautiful.in/media/catalog/product/cache/7c9a3bac3226bb16a4e00479967ed6c2/f/e/fentybeautysoftmattelongwearfoundation190_32ml_4_c0906e10-823d-4a50-a790-dd888e1204a7.png",
+      "https://media.beautiful.in/media/catalog/product/cache/7c9a3bac3226bb16a4e00479967ed6c2/f/e/fentybeautysoftmattelongwearfoundation190_32ml_2_fd634748-ea1d-4285-95b7-fb3e7c0a3ad5.png"
+    ],
+    "surfaceTone": "#FCF4F6",
+    "accentTone": "#9F1239",
+    "description": "GIVE IT TO ME QUICK: A soft matte, longwear foundation that features climate-adaptive technology to fight heat, sweat + shine. Stay looking fresh morning or night with this buildable, medium to full coverage formula that is available in a range of 50 boundary-breaking shades. TELL ME MORE: Longwear, shine-free, soft matte finish Features Climate Adaptive.",
+    "keyIngredients": [
+      "Climate-Adaptive Pore-Diffusing Technology",
+      "Oil-Free Soft Matte Mineral Pigments"
+    ],
+    "howToUse": "Apply a small amount evenly from the center of the face outward using fingertips, brush, or beauty sponge and build coverage as desired.",
+    "variants": [
+      {
+        "label": "32ml",
+        "price": 3853,
+        "mrp": null
+      }
+    ]
+  },
+  {
+    "id": "bf-2216",
+    "slug": "fenty-beauty-soft-matte-long-wear-foundation-330-32ml",
+    "category": "makeup",
+    "subCategory": "Face",
+    "brand": "Fenty Beauty",
+    "name": "Soft Matte Long Wear Foundation 330 (32ml)",
+    "subtitle": "32ml · Climate-Adaptive Pore-Diffusing Technology, Oil-Free Soft Matte Mineral Pigments",
+    "price": 4083,
+    "mrp": null,
+    "tag": "Luxury",
+    "rating": 4.7,
+    "reviewCount": 118,
+    "inStock": true,
+    "visualForm": "lotion",
+    "imageUrl": "https://media.beautiful.in/media/catalog/product/cache/7c9a3bac3226bb16a4e00479967ed6c2/f/b/fb31006_fb0330_alt1_650x_0a7147c6-38cf-44fc-9b07-808183f0ea9d.webp",
+    "galleryImages": [
+      "https://media.beautiful.in/media/catalog/product/cache/7c9a3bac3226bb16a4e00479967ed6c2/f/b/fb31006_fb0330_alt1_650x_0a7147c6-38cf-44fc-9b07-808183f0ea9d.webp",
+      "https://media.beautiful.in/media/catalog/product/cache/7c9a3bac3226bb16a4e00479967ed6c2/f/b/fb30006_fb0330_alt2_650x_0b714ed7-8fb6-405a-b0d0-76e44a5ad5ec.webp",
+      "https://media.beautiful.in/media/catalog/product/cache/7c9a3bac3226bb16a4e00479967ed6c2/f/b/fb_fall22_t2beauty_profiltr_softmatte_liquid_medium_330_1200x1500_72dpi_650x_0f40467d-6fe1-437c-926b-f7c34dba87f0.webp",
+      "https://media.beautiful.in/media/catalog/product/cache/7c9a3bac3226bb16a4e00479967ed6c2/f/e/fentybeautysoftmattelongwearfoundation190_32ml_4112f7bb-6daf-4647-9445-46deb501f2ee.png",
+      "https://media.beautiful.in/media/catalog/product/cache/7c9a3bac3226bb16a4e00479967ed6c2/f/e/fentybeautysoftmattelongwearfoundation190_32ml_1_9b709c27-14c9-4405-9966-7f18fe3bc48e.png",
+      "https://media.beautiful.in/media/catalog/product/cache/7c9a3bac3226bb16a4e00479967ed6c2/f/e/fentybeautysoftmattelongwearfoundation190_32ml_4_8f38ee79-8bf7-44ce-a954-d45302a10d1b.png",
+      "https://media.beautiful.in/media/catalog/product/cache/7c9a3bac3226bb16a4e00479967ed6c2/f/e/fentybeautysoftmattelongwearfoundation190_32ml_2_628c04bf-0c9b-4686-90cc-e76c2970eab0.png"
+    ],
+    "surfaceTone": "#FCF4F6",
+    "accentTone": "#9F1239",
+    "description": "GIVE IT TO ME QUICK: A soft matte, longwear foundation that features climate-adaptive technology to fight heat, sweat + shine. Stay looking fresh morning or night with this buildable, medium to full coverage formula that is available in a range of 50 boundary-breaking shades. TELL ME MORE: Longwear, shine-free, soft matte finish Features Climate Adaptive.",
+    "keyIngredients": [
+      "Climate-Adaptive Pore-Diffusing Technology",
+      "Oil-Free Soft Matte Mineral Pigments"
+    ],
+    "howToUse": "Apply a small amount evenly from the center of the face outward using fingertips, brush, or beauty sponge and build coverage as desired.",
+    "variants": [
+      {
+        "label": "32ml",
+        "price": 4083,
+        "mrp": null
+      }
+    ]
+  }
+];
+
+export const TOO_FACED_PRODUCTS: Product[] = [
+  {
+    "id": "bf-2217",
+    "slug": "too-faced-lip-injection-power-plumping-lip-gloss-just-friends-6-5-ml",
+    "category": "makeup",
+    "subCategory": "Lips",
+    "brand": "Too Faced",
+    "name": "Lip Injection Power Plumping Lip Gloss - Just Friends (6.5 ml)",
+    "subtitle": "6.5 ml · Atelocollagen & Marine Filling Spheres, Avocado Oil & Jojoba Seed Oil",
+    "price": 2325,
+    "mrp": 2400,
+    "tag": "Weekly Deal",
+    "rating": 4.6,
+    "reviewCount": 41,
+    "inStock": true,
+    "visualForm": "lipstick",
+    "imageUrl": "https://media.beautiful.in/media/catalog/product/cache/7c9a3bac3226bb16a4e00479967ed6c2/6/1/61lddmkoehl.jpg",
+    "galleryImages": [
+      "https://media.beautiful.in/media/catalog/product/cache/7c9a3bac3226bb16a4e00479967ed6c2/6/1/61lddmkoehl.jpg",
+      "https://media.beautiful.in/media/catalog/product/cache/7c9a3bac3226bb16a4e00479967ed6c2/2/1/219dksyja0l.jpg",
+      "https://media.beautiful.in/media/catalog/product/cache/7c9a3bac3226bb16a4e00479967ed6c2/8/1/81etq3dnvhl.jpg",
+      "https://media.beautiful.in/media/catalog/product/cache/7c9a3bac3226bb16a4e00479967ed6c2/7/1/71nbem0xeil.jpg",
+      "https://media.beautiful.in/media/catalog/product/cache/7c9a3bac3226bb16a4e00479967ed6c2/8/1/81wnli0pu_l.jpg",
+      "https://media.beautiful.in/media/catalog/product/cache/7c9a3bac3226bb16a4e00479967ed6c2/8/1/81qlcg3zogl.jpg",
+      "https://media.beautiful.in/media/catalog/product/cache/7c9a3bac3226bb16a4e00479967ed6c2/9/1/91luht8ph9l.jpg",
+      "https://media.beautiful.in/media/catalog/product/cache/7c9a3bac3226bb16a4e00479967ed6c2/8/1/81jvcm8-pml.jpg"
+    ],
+    "surfaceTone": "#FDF3F8",
+    "accentTone": "#DB2777",
+    "description": "Drench lips in a plush, juicy, multidimensional color combined with the scientifically-advanced lip volumizing technology. Achieve immediate proven results with a blend of powerful hydrators that help your pout appear fuller, plumper, and smoother from the very first swipe. Juicy, plush lip gloss shades infused with the iconic Lip Injection plumping.",
+    "keyIngredients": [
+      "Atelocollagen & Marine Filling Spheres",
+      "Avocado Oil & Jojoba Seed Oil",
+      "Vitamin E Plumping Serum"
+    ],
+    "howToUse": "Sweep smoothly across bare lips starting from the cupid’s bow outward, or layer over lip color for high-impact shine and fullness.",
+    "variants": [
+      {
+        "label": "6.5 ml",
+        "price": 2325,
+        "mrp": 2400
+      }
+    ]
+  },
+  {
+    "id": "bf-2218",
+    "slug": "too-faced-lip-injection-plumping-lip-gloss-pink-4-g",
+    "category": "makeup",
+    "subCategory": "Lips",
+    "brand": "Too Faced",
+    "name": "Lip Injection Plumping Lip Gloss - Pink (4 g)",
+    "subtitle": "4 g · Atelocollagen & Marine Filling Spheres, Avocado Oil & Jojoba Seed Oil",
+    "price": 3015,
+    "mrp": null,
+    "tag": "Bestseller",
+    "rating": 4.7,
+    "reviewCount": 58,
+    "inStock": true,
+    "visualForm": "lipstick",
+    "imageUrl": "https://media.beautiful.in/media/catalog/product/cache/7c9a3bac3226bb16a4e00479967ed6c2/6/1/61dt_hcs6wl.jpg",
+    "galleryImages": [
+      "https://media.beautiful.in/media/catalog/product/cache/7c9a3bac3226bb16a4e00479967ed6c2/6/1/61dt_hcs6wl.jpg",
+      "https://media.beautiful.in/media/catalog/product/cache/7c9a3bac3226bb16a4e00479967ed6c2/2/1/21coqxccwal.jpg",
+      "https://media.beautiful.in/media/catalog/product/cache/7c9a3bac3226bb16a4e00479967ed6c2/8/1/81y9vos9u7l.jpg",
+      "https://media.beautiful.in/media/catalog/product/cache/7c9a3bac3226bb16a4e00479967ed6c2/7/1/71usi8lwool.jpg",
+      "https://media.beautiful.in/media/catalog/product/cache/7c9a3bac3226bb16a4e00479967ed6c2/8/1/818sqh-ruml.jpg",
+      "https://media.beautiful.in/media/catalog/product/cache/7c9a3bac3226bb16a4e00479967ed6c2/8/1/81njvqpwtkl.jpg",
+      "https://media.beautiful.in/media/catalog/product/cache/7c9a3bac3226bb16a4e00479967ed6c2/8/1/81vizp489ml.jpg",
+      "https://media.beautiful.in/media/catalog/product/cache/7c9a3bac3226bb16a4e00479967ed6c2/8/1/81tzdzsx78l.jpg"
+    ],
+    "surfaceTone": "#FDF3F8",
+    "accentTone": "#DB2777",
+    "description": "Make your lips appear full and gorgeous with Too Faced Lip Injection Extreme. It is a breakthrough lip gloss that delivers both immediate and long-term plumping with scientifically proven, advanced lip volumizing technologies. The glossy tinted formula naturally and dramatically hydrates, nourishes, and increases lip volume. This cruelty-free lip gloss.",
+    "keyIngredients": [
+      "Atelocollagen & Marine Filling Spheres",
+      "Avocado Oil & Jojoba Seed Oil",
+      "Vitamin E Plumping Serum"
+    ],
+    "howToUse": "Sweep smoothly across bare lips starting from the cupid’s bow outward, or layer over lip color for high-impact shine and fullness.",
+    "variants": [
+      {
+        "label": "4 g",
+        "price": 3015,
+        "mrp": null
+      }
+    ]
+  },
+  {
+    "id": "bf-2219",
+    "slug": "too-faced-lip-injection-longwear-liquid-lipstick-size-queen-3-ml",
+    "category": "makeup",
+    "subCategory": "Lips",
+    "brand": "Too Faced",
+    "name": "Lip Injection Longwear Liquid Lipstick - Size Queen (3 ml)",
+    "subtitle": "3 ml · Atelocollagen & Marine Filling Spheres, Avocado Oil & Jojoba Seed Oil",
+    "price": 2295,
+    "mrp": 2350,
+    "tag": "Weekly Deal",
+    "rating": 4.8,
+    "reviewCount": 75,
+    "inStock": true,
+    "visualForm": "lipstick",
+    "imageUrl": "https://media.beautiful.in/media/catalog/product/cache/7c9a3bac3226bb16a4e00479967ed6c2/6/1/61dyskkqdil.jpg",
+    "galleryImages": [
+      "https://media.beautiful.in/media/catalog/product/cache/7c9a3bac3226bb16a4e00479967ed6c2/6/1/61dyskkqdil.jpg",
+      "https://media.beautiful.in/media/catalog/product/cache/7c9a3bac3226bb16a4e00479967ed6c2/6/1/61uok7sxbdl.jpg",
+      "https://media.beautiful.in/media/catalog/product/cache/7c9a3bac3226bb16a4e00479967ed6c2/7/1/71aaau5bf9l.jpg",
+      "https://media.beautiful.in/media/catalog/product/cache/7c9a3bac3226bb16a4e00479967ed6c2/8/1/81tzdzsx78l.jpg",
+      "https://media.beautiful.in/media/catalog/product/cache/7c9a3bac3226bb16a4e00479967ed6c2/8/1/81_96pudxhl.jpg",
+      "https://media.beautiful.in/media/catalog/product/cache/7c9a3bac3226bb16a4e00479967ed6c2/8/1/81djgaguwfl.jpg",
+      "https://media.beautiful.in/media/catalog/product/cache/7c9a3bac3226bb16a4e00479967ed6c2/8/1/81z6ja4tszl.jpg",
+      "https://media.beautiful.in/media/catalog/product/cache/7c9a3bac3226bb16a4e00479967ed6c2/7/1/71s6azasnql.jpg"
+    ],
+    "surfaceTone": "#FDF3F8",
+    "accentTone": "#DB2777",
+    "description": "Lip Injection Power Plumping Liquid Lipstick gives you maximum coverage in a demi-matte cream formula powered by the instant plumping technology perfected in our iconic Lip Injection. Lips look instantly volumized and drenched in super-saturated, longwearing color backed by a lip-conditioning blend of rose hip oil and pomegranate flower for nourishing.",
+    "keyIngredients": [
+      "Atelocollagen & Marine Filling Spheres",
+      "Avocado Oil & Jojoba Seed Oil",
+      "Vitamin E Plumping Serum"
+    ],
+    "howToUse": "Sweep smoothly across bare lips starting from the cupid’s bow outward, or layer over lip color for high-impact shine and fullness.",
+    "variants": [
+      {
+        "label": "3 ml",
+        "price": 2295,
+        "mrp": 2350
+      }
+    ]
+  },
+  {
+    "id": "bf-2220",
+    "slug": "too-faced-lip-injection-longwear-liquid-lipstick-big-lip-energy-3-ml",
+    "category": "makeup",
+    "subCategory": "Lips",
+    "brand": "Too Faced",
+    "name": "Lip Injection Longwear Liquid Lipstick - Big Lip Energy (3 ml)",
+    "subtitle": "3 ml · Atelocollagen & Marine Filling Spheres, Avocado Oil & Jojoba Seed Oil",
+    "price": 2350,
+    "mrp": null,
+    "tag": "Luxury",
+    "rating": 4.9,
+    "reviewCount": 92,
+    "inStock": true,
+    "visualForm": "lipstick",
+    "imageUrl": "https://media.beautiful.in/media/catalog/product/cache/7c9a3bac3226bb16a4e00479967ed6c2/6/1/61owvwd0afl.jpg",
+    "galleryImages": [
+      "https://media.beautiful.in/media/catalog/product/cache/7c9a3bac3226bb16a4e00479967ed6c2/6/1/61owvwd0afl.jpg",
+      "https://media.beautiful.in/media/catalog/product/cache/7c9a3bac3226bb16a4e00479967ed6c2/6/1/61zeqxkheyl.jpg",
+      "https://media.beautiful.in/media/catalog/product/cache/7c9a3bac3226bb16a4e00479967ed6c2/7/1/71aaau5bf9l.jpg",
+      "https://media.beautiful.in/media/catalog/product/cache/7c9a3bac3226bb16a4e00479967ed6c2/8/1/81tzdzsx78l.jpg",
+      "https://media.beautiful.in/media/catalog/product/cache/7c9a3bac3226bb16a4e00479967ed6c2/8/1/81_96pudxhl.jpg",
+      "https://media.beautiful.in/media/catalog/product/cache/7c9a3bac3226bb16a4e00479967ed6c2/8/1/81djgaguwfl.jpg",
+      "https://media.beautiful.in/media/catalog/product/cache/7c9a3bac3226bb16a4e00479967ed6c2/8/1/81z6ja4tszl.jpg",
+      "https://media.beautiful.in/media/catalog/product/cache/7c9a3bac3226bb16a4e00479967ed6c2/7/1/71s6azasnql.jpg"
+    ],
+    "surfaceTone": "#FDF3F8",
+    "accentTone": "#DB2777",
+    "description": "Lip Injection Power Plumping Liquid Lipstick gives you maximum coverage in a demi-matte cream formula powered by the instant plumping technology perfected in our iconic Lip Injection. Lips look instantly volumized and drenched in super-saturated, longwearing color backed by a lip-conditioning blend of rose hip oil and pomegranate flower for nourishing.",
+    "keyIngredients": [
+      "Atelocollagen & Marine Filling Spheres",
+      "Avocado Oil & Jojoba Seed Oil",
+      "Vitamin E Plumping Serum"
+    ],
+    "howToUse": "Sweep smoothly across bare lips starting from the cupid’s bow outward, or layer over lip color for high-impact shine and fullness.",
+    "variants": [
+      {
+        "label": "3 ml",
+        "price": 2350,
+        "mrp": null
+      }
+    ]
+  },
+  {
+    "id": "bf-2221",
+    "slug": "too-faced-lip-injection-longwear-liquid-lipstick-give-em-up-3-ml",
+    "category": "makeup",
+    "subCategory": "Lips",
+    "brand": "Too Faced",
+    "name": "Lip Injection Longwear Liquid Lipstick - Give 'Em Up (3 ml)",
+    "subtitle": "3 ml · Atelocollagen & Marine Filling Spheres, Avocado Oil & Jojoba Seed Oil",
+    "price": 2325,
+    "mrp": 2350,
+    "tag": "Weekly Deal",
+    "rating": 4.5,
+    "reviewCount": 109,
+    "inStock": true,
+    "visualForm": "lipstick",
+    "imageUrl": "https://media.beautiful.in/media/catalog/product/cache/7c9a3bac3226bb16a4e00479967ed6c2/6/1/610rgdd8hcl.jpg",
+    "galleryImages": [
+      "https://media.beautiful.in/media/catalog/product/cache/7c9a3bac3226bb16a4e00479967ed6c2/6/1/610rgdd8hcl.jpg",
+      "https://media.beautiful.in/media/catalog/product/cache/7c9a3bac3226bb16a4e00479967ed6c2/6/1/610_vq1ansl.jpg",
+      "https://media.beautiful.in/media/catalog/product/cache/7c9a3bac3226bb16a4e00479967ed6c2/7/1/71aaau5bf9l.jpg",
+      "https://media.beautiful.in/media/catalog/product/cache/7c9a3bac3226bb16a4e00479967ed6c2/8/1/81tzdzsx78l.jpg",
+      "https://media.beautiful.in/media/catalog/product/cache/7c9a3bac3226bb16a4e00479967ed6c2/8/1/81_96pudxhl.jpg",
+      "https://media.beautiful.in/media/catalog/product/cache/7c9a3bac3226bb16a4e00479967ed6c2/8/1/81djgaguwfl.jpg",
+      "https://media.beautiful.in/media/catalog/product/cache/7c9a3bac3226bb16a4e00479967ed6c2/8/1/81z6ja4tszl.jpg",
+      "https://media.beautiful.in/media/catalog/product/cache/7c9a3bac3226bb16a4e00479967ed6c2/7/1/71s6azasnql.jpg"
+    ],
+    "surfaceTone": "#FDF3F8",
+    "accentTone": "#DB2777",
+    "description": "Lip Injection Power Plumping Liquid Lipstick gives you maximum coverage in a demi-matte cream formula powered by the instant plumping technology perfected in our iconic Lip Injection. Lips look instantly volumized and drenched in super-saturated, longwearing color backed by a lip-conditioning blend of rose hip oil and pomegranate flower for nourishing.",
+    "keyIngredients": [
+      "Atelocollagen & Marine Filling Spheres",
+      "Avocado Oil & Jojoba Seed Oil",
+      "Vitamin E Plumping Serum"
+    ],
+    "howToUse": "Sweep smoothly across bare lips starting from the cupid’s bow outward, or layer over lip color for high-impact shine and fullness.",
+    "variants": [
+      {
+        "label": "3 ml",
+        "price": 2325,
+        "mrp": 2350
+      }
+    ]
+  },
+  {
+    "id": "bf-2222",
+    "slug": "too-faced-lip-injection-maximum-plump-extra-strength-hydrating-lip-plumper-original-4-g",
+    "category": "makeup",
+    "subCategory": "Lips",
+    "brand": "Too Faced",
+    "name": "Lip Injection Maximum Plump Extra Strength Hydrating Lip Plumper - Original (4 g)",
+    "subtitle": "4 g · Atelocollagen & Marine Filling Spheres, Avocado Oil & Jojoba Seed Oil",
+    "price": 3010,
+    "mrp": null,
+    "tag": "Luxury",
+    "rating": 4.6,
+    "reviewCount": 126,
+    "inStock": true,
+    "visualForm": "lipstick",
+    "imageUrl": "https://media.beautiful.in/media/catalog/product/cache/7c9a3bac3226bb16a4e00479967ed6c2/6/1/61nkdshtujl.jpg",
+    "galleryImages": [
+      "https://media.beautiful.in/media/catalog/product/cache/7c9a3bac3226bb16a4e00479967ed6c2/6/1/61nkdshtujl.jpg",
+      "https://media.beautiful.in/media/catalog/product/cache/7c9a3bac3226bb16a4e00479967ed6c2/1/1/11e3hpcfdol.jpg",
+      "https://media.beautiful.in/media/catalog/product/cache/7c9a3bac3226bb16a4e00479967ed6c2/8/1/81g7w61tp4l.jpg",
+      "https://media.beautiful.in/media/catalog/product/cache/7c9a3bac3226bb16a4e00479967ed6c2/7/1/71xw5aznxkl.jpg",
+      "https://media.beautiful.in/media/catalog/product/cache/7c9a3bac3226bb16a4e00479967ed6c2/7/1/71pmkjuymcl.jpg",
+      "https://media.beautiful.in/media/catalog/product/cache/7c9a3bac3226bb16a4e00479967ed6c2/8/1/81tzdzsx78l.jpg",
+      "https://media.beautiful.in/media/catalog/product/cache/7c9a3bac3226bb16a4e00479967ed6c2/7/1/71c8un6sogl.jpg"
+    ],
+    "surfaceTone": "#FDF3F8",
+    "accentTone": "#DB2777",
+    "description": "We pushed the limits to create a plumping formula that is powerfully effective. You'll see and feel results instantly as the volumizing formula hydrates, nourishes, and visibly plumps lips intensely, immediately, and over time. Features: An extra-strength instant & long-term lip plumper Provides lips with an immediate appearance of plumping and continues.",
+    "keyIngredients": [
+      "Atelocollagen & Marine Filling Spheres",
+      "Avocado Oil & Jojoba Seed Oil",
+      "Vitamin E Plumping Serum"
+    ],
+    "howToUse": "Sweep smoothly across bare lips starting from the cupid’s bow outward, or layer over lip color for high-impact shine and fullness.",
+    "variants": [
+      {
+        "label": "4 g",
+        "price": 3010,
+        "mrp": null
+      }
+    ]
+  },
+  {
+    "id": "bf-2223",
+    "slug": "too-faced-lip-injection-extreme-hydrating-lip-plumper-original-4-g",
+    "category": "makeup",
+    "subCategory": "Lips",
+    "brand": "Too Faced",
+    "name": "Lip Injection Extreme Hydrating Lip Plumper - Original (4 g)",
+    "subtitle": "4 g · Atelocollagen & Marine Filling Spheres, Avocado Oil & Jojoba Seed Oil",
+    "price": 2690,
+    "mrp": null,
+    "tag": "Luxury",
+    "rating": 4.7,
+    "reviewCount": 143,
+    "inStock": true,
+    "visualForm": "lipstick",
+    "imageUrl": "https://media.beautiful.in/media/catalog/product/cache/7c9a3bac3226bb16a4e00479967ed6c2/6/1/61yjxwvfykl.jpg",
+    "galleryImages": [
+      "https://media.beautiful.in/media/catalog/product/cache/7c9a3bac3226bb16a4e00479967ed6c2/6/1/61yjxwvfykl.jpg",
+      "https://media.beautiful.in/media/catalog/product/cache/7c9a3bac3226bb16a4e00479967ed6c2/2/1/21r4vjmckzl.jpg",
+      "https://media.beautiful.in/media/catalog/product/cache/7c9a3bac3226bb16a4e00479967ed6c2/8/1/81xjmc-desl.jpg",
+      "https://media.beautiful.in/media/catalog/product/cache/7c9a3bac3226bb16a4e00479967ed6c2/7/1/71kymyybgzl.jpg",
+      "https://media.beautiful.in/media/catalog/product/cache/7c9a3bac3226bb16a4e00479967ed6c2/7/1/71fmfgn_fvl.jpg",
+      "https://media.beautiful.in/media/catalog/product/cache/7c9a3bac3226bb16a4e00479967ed6c2/8/1/81hguid7frl.jpg",
+      "https://media.beautiful.in/media/catalog/product/cache/7c9a3bac3226bb16a4e00479967ed6c2/8/1/81jspabav3l.jpg",
+      "https://media.beautiful.in/media/catalog/product/cache/7c9a3bac3226bb16a4e00479967ed6c2/8/1/81kujjxsq6l.jpg"
+    ],
+    "surfaceTone": "#FDF3F8",
+    "accentTone": "#DB2777",
+    "description": "A lip plumper for immediate satisfaction and long-term results; this is a day-and-night-use gloss for lips that appear full and pouty from your very first application and plumper over time. What it does: - Instant plumping, lasting fullness, extreme hydration - this breakthrough gloss delivers both immediate and long-term plumping results with.",
+    "keyIngredients": [
+      "Atelocollagen & Marine Filling Spheres",
+      "Avocado Oil & Jojoba Seed Oil",
+      "Vitamin E Plumping Serum"
+    ],
+    "howToUse": "Sweep smoothly across bare lips starting from the cupid’s bow outward, or layer over lip color for high-impact shine and fullness.",
+    "variants": [
+      {
+        "label": "4 g",
+        "price": 2690,
+        "mrp": null
+      }
+    ]
+  },
+  {
+    "id": "bf-2224",
+    "slug": "too-faced-moon-crush-highlighter-summer-moon-7-g",
+    "category": "makeup",
+    "subCategory": "Face",
+    "brand": "Too Faced",
+    "name": "Moon Crush Highlighter - Summer Moon (7 g)",
+    "subtitle": "7 g · Prismatic Mineral Pearls, Conditioning Plant Emollients",
+    "price": 2604,
+    "mrp": 3100,
+    "tag": "Weekly Deal",
+    "rating": 4.8,
+    "reviewCount": 160,
+    "inStock": true,
+    "visualForm": "jar",
+    "imageUrl": "https://media.beautiful.in/media/catalog/product/cache/7c9a3bac3226bb16a4e00479967ed6c2/9/1/91d2v2w5rpl.jpg",
+    "galleryImages": [
+      "https://media.beautiful.in/media/catalog/product/cache/7c9a3bac3226bb16a4e00479967ed6c2/9/1/91d2v2w5rpl.jpg",
+      "https://media.beautiful.in/media/catalog/product/cache/7c9a3bac3226bb16a4e00479967ed6c2/8/1/81baqqaxnll.jpg",
+      "https://media.beautiful.in/media/catalog/product/cache/7c9a3bac3226bb16a4e00479967ed6c2/9/1/913o6zshkhl.jpg",
+      "https://media.beautiful.in/media/catalog/product/cache/7c9a3bac3226bb16a4e00479967ed6c2/9/1/911jllw4qel.jpg",
+      "https://media.beautiful.in/media/catalog/product/cache/7c9a3bac3226bb16a4e00479967ed6c2/9/1/91xcjifka9l.jpg",
+      "https://media.beautiful.in/media/catalog/product/cache/7c9a3bac3226bb16a4e00479967ed6c2/9/1/9108jvu9yal.jpg",
+      "https://media.beautiful.in/media/catalog/product/cache/7c9a3bac3226bb16a4e00479967ed6c2/9/1/91pejadlzgl.jpg",
+      "https://media.beautiful.in/media/catalog/product/cache/7c9a3bac3226bb16a4e00479967ed6c2/6/1/61i3b4pezul.jpg"
+    ],
+    "surfaceTone": "#FDF3F8",
+    "accentTone": "#DB2777",
+    "description": "Get party-ready with the Too Faced Moon Crush Highlighter - Shooting Star (7g). This highlighter has a weightless, polished crystal effect to deliver a stunning glow. Also, this Too Faced powder highlighter has ultra-sheer luminescence that illuminates your features with a radiant glow. Plus, it leaves an enchanting scent of fresh, crisp apples. Key.",
+    "keyIngredients": [
+      "Prismatic Mineral Pearls",
+      "Conditioning Plant Emollients"
+    ],
+    "howToUse": "Sweep or tap lightly onto cheekbones, temples, or high points of the face and diffuse seamlessly with a soft brush.",
+    "variants": [
+      {
+        "label": "7 g",
+        "price": 2604,
+        "mrp": 3100
+      }
+    ]
+  },
+  {
+    "id": "bf-2225",
+    "slug": "too-faced-born-this-way-super-coverage-multi-use-concealer-vanilla-13-5-ml",
+    "category": "makeup",
+    "subCategory": "Face",
+    "brand": "Too Faced",
+    "name": "Born This Way Super Coverage Multi-Use Concealer - Vanilla (13.5 ml)",
+    "subtitle": "13.5 ml · Coconut Water, Alpine Rose Extract",
+    "price": 2410,
+    "mrp": 2800,
+    "tag": "Weekly Deal",
+    "rating": 4.9,
+    "reviewCount": 37,
+    "inStock": true,
+    "visualForm": "concealer",
+    "imageUrl": "https://media.beautiful.in/media/catalog/product/cache/7c9a3bac3226bb16a4e00479967ed6c2/6/1/61tsourfg_l.jpg",
+    "galleryImages": [
+      "https://media.beautiful.in/media/catalog/product/cache/7c9a3bac3226bb16a4e00479967ed6c2/6/1/61tsourfg_l.jpg",
+      "https://media.beautiful.in/media/catalog/product/cache/7c9a3bac3226bb16a4e00479967ed6c2/6/1/61fjwj4_ijl.jpg",
+      "https://media.beautiful.in/media/catalog/product/cache/7c9a3bac3226bb16a4e00479967ed6c2/8/1/81hskfwcehl.jpg",
+      "https://media.beautiful.in/media/catalog/product/cache/7c9a3bac3226bb16a4e00479967ed6c2/8/1/81srtghd2ql.jpg",
+      "https://media.beautiful.in/media/catalog/product/cache/7c9a3bac3226bb16a4e00479967ed6c2/7/1/71io5vlsvpl.jpg",
+      "https://media.beautiful.in/media/catalog/product/cache/7c9a3bac3226bb16a4e00479967ed6c2/5/1/51srgpmighl.jpg",
+      "https://media.beautiful.in/media/catalog/product/cache/7c9a3bac3226bb16a4e00479967ed6c2/8/1/81elgpks2wl.jpg",
+      "https://media.beautiful.in/media/catalog/product/cache/7c9a3bac3226bb16a4e00479967ed6c2/8/1/81j_lqcsxul.jpg"
+    ],
+    "surfaceTone": "#FDF3F8",
+    "accentTone": "#DB2777",
+    "description": "Conceal, contour, highlight, and retouch with this super perfecting, natural finish concealer/makeup hybrid. The ultimate multi-use formula for a modern and hydrated photo-ready complexion. Fully loaded pigments provide maximum coverage with an undetectable finish for a look so flawless they'll think you were BORN THIS WAY. All Ingredients:.",
+    "keyIngredients": [
+      "Coconut Water",
+      "Alpine Rose Extract",
+      "Hyaluronic Acid"
+    ],
+    "howToUse": "Dot beneath eyes or over areas needing coverage and blend outward with a damp sponge, brush, or fingertip.",
+    "variants": [
+      {
+        "label": "13.5 ml",
+        "price": 2410,
+        "mrp": 2800
+      }
+    ]
+  },
+  {
+    "id": "bf-2226",
+    "slug": "too-faced-born-this-way-super-coverage-multi-use-concealer-warm-beige-13-5-ml",
+    "category": "makeup",
+    "subCategory": "Face",
+    "brand": "Too Faced",
+    "name": "Born This Way Super Coverage Multi-Use Concealer - Warm Beige (13.5 ml)",
+    "subtitle": "13.5 ml · Coconut Water, Alpine Rose Extract",
+    "price": 2352,
+    "mrp": 2800,
+    "tag": "Weekly Deal",
+    "rating": 4.5,
+    "reviewCount": 54,
+    "inStock": true,
+    "visualForm": "concealer",
+    "imageUrl": "https://media.beautiful.in/media/catalog/product/cache/7c9a3bac3226bb16a4e00479967ed6c2/6/1/61cu61hbikl.jpg",
+    "galleryImages": [
+      "https://media.beautiful.in/media/catalog/product/cache/7c9a3bac3226bb16a4e00479967ed6c2/6/1/61cu61hbikl.jpg",
+      "https://media.beautiful.in/media/catalog/product/cache/7c9a3bac3226bb16a4e00479967ed6c2/6/1/61upclqhxgl.jpg",
+      "https://media.beautiful.in/media/catalog/product/cache/7c9a3bac3226bb16a4e00479967ed6c2/8/1/81_lw8fsp1l.jpg",
+      "https://media.beautiful.in/media/catalog/product/cache/7c9a3bac3226bb16a4e00479967ed6c2/8/1/8108ajgztpl.jpg",
+      "https://media.beautiful.in/media/catalog/product/cache/7c9a3bac3226bb16a4e00479967ed6c2/7/1/71io5vlsvpl.jpg",
+      "https://media.beautiful.in/media/catalog/product/cache/7c9a3bac3226bb16a4e00479967ed6c2/5/1/51srgpmighl.jpg",
+      "https://media.beautiful.in/media/catalog/product/cache/7c9a3bac3226bb16a4e00479967ed6c2/8/1/81elgpks2wl.jpg",
+      "https://media.beautiful.in/media/catalog/product/cache/7c9a3bac3226bb16a4e00479967ed6c2/8/1/81xzxnf_apl.jpg"
+    ],
+    "surfaceTone": "#FDF3F8",
+    "accentTone": "#DB2777",
+    "description": "Conceal, contour, highlight, and retouch with this super perfecting, natural finish concealer/makeup hybrid. The ultimate multi-use formula for a modern and hydrated photo-ready complexion. Fully loaded pigments provide maximum coverage with an undetectable finish for a look so flawless they'll think you were BORN THIS WAY. All Ingredients:.",
+    "keyIngredients": [
+      "Coconut Water",
+      "Alpine Rose Extract",
+      "Hyaluronic Acid"
+    ],
+    "howToUse": "Dot beneath eyes or over areas needing coverage and blend outward with a damp sponge, brush, or fingertip.",
+    "variants": [
+      {
+        "label": "13.5 ml",
+        "price": 2352,
+        "mrp": 2800
+      }
+    ]
+  },
+  {
+    "id": "bf-2227",
+    "slug": "too-faced-born-this-way-super-coverage-multi-use-concealer-light-beige-13-5-ml",
+    "category": "makeup",
+    "subCategory": "Face",
+    "brand": "Too Faced",
+    "name": "Born This Way Super Coverage Multi-Use Concealer - Light Beige (13.5 ml)",
+    "subtitle": "13.5 ml · Coconut Water, Alpine Rose Extract",
+    "price": 2352,
+    "mrp": 2800,
+    "tag": "Weekly Deal",
+    "rating": 4.6,
+    "reviewCount": 71,
+    "inStock": true,
+    "visualForm": "concealer",
+    "imageUrl": "https://media.beautiful.in/media/catalog/product/cache/7c9a3bac3226bb16a4e00479967ed6c2/6/1/61jscaayghl.jpg",
+    "galleryImages": [
+      "https://media.beautiful.in/media/catalog/product/cache/7c9a3bac3226bb16a4e00479967ed6c2/6/1/61jscaayghl.jpg",
+      "https://media.beautiful.in/media/catalog/product/cache/7c9a3bac3226bb16a4e00479967ed6c2/6/1/612x5e_b8ll.jpg",
+      "https://media.beautiful.in/media/catalog/product/cache/7c9a3bac3226bb16a4e00479967ed6c2/8/1/81vnfzynfil.jpg",
+      "https://media.beautiful.in/media/catalog/product/cache/7c9a3bac3226bb16a4e00479967ed6c2/8/1/814fdf-71al.jpg",
+      "https://media.beautiful.in/media/catalog/product/cache/7c9a3bac3226bb16a4e00479967ed6c2/7/1/71io5vlsvpl.jpg",
+      "https://media.beautiful.in/media/catalog/product/cache/7c9a3bac3226bb16a4e00479967ed6c2/5/1/51srgpmighl.jpg",
+      "https://media.beautiful.in/media/catalog/product/cache/7c9a3bac3226bb16a4e00479967ed6c2/8/1/81elgpks2wl.jpg",
+      "https://media.beautiful.in/media/catalog/product/cache/7c9a3bac3226bb16a4e00479967ed6c2/8/1/81j_lqcsxul.jpg"
+    ],
+    "surfaceTone": "#FDF3F8",
+    "accentTone": "#DB2777",
+    "description": "Conceal, contour, highlight, and retouch with this super perfecting, natural finish concealer/makeup hybrid. The ultimate multi-use formula for a modern and hydrated photo-ready complexion. Fully loaded pigments provide maximum coverage with an undetectable finish for a look so flawless they'll think you were BORN THIS WAY. All Ingredients:.",
+    "keyIngredients": [
+      "Coconut Water",
+      "Alpine Rose Extract",
+      "Hyaluronic Acid"
+    ],
+    "howToUse": "Dot beneath eyes or over areas needing coverage and blend outward with a damp sponge, brush, or fingertip.",
+    "variants": [
+      {
+        "label": "13.5 ml",
+        "price": 2352,
+        "mrp": 2800
+      }
+    ]
+  },
+  {
+    "id": "bf-2228",
+    "slug": "too-faced-born-this-way-super-coverage-multi-use-concealer-sand-13-5-ml",
+    "category": "makeup",
+    "subCategory": "Face",
+    "brand": "Too Faced",
+    "name": "Born This Way Super Coverage Multi-Use Concealer - Sand (13.5 ml)",
+    "subtitle": "13.5 ml · Coconut Water, Alpine Rose Extract",
+    "price": 2352,
+    "mrp": 2800,
+    "tag": "Weekly Deal",
+    "rating": 4.7,
+    "reviewCount": 88,
+    "inStock": true,
+    "visualForm": "concealer",
+    "imageUrl": "https://media.beautiful.in/media/catalog/product/cache/7c9a3bac3226bb16a4e00479967ed6c2/6/1/61vjukrnsil.jpg",
+    "galleryImages": [
+      "https://media.beautiful.in/media/catalog/product/cache/7c9a3bac3226bb16a4e00479967ed6c2/6/1/61vjukrnsil.jpg",
+      "https://media.beautiful.in/media/catalog/product/cache/7c9a3bac3226bb16a4e00479967ed6c2/6/1/61it0phm7xl.jpg",
+      "https://media.beautiful.in/media/catalog/product/cache/7c9a3bac3226bb16a4e00479967ed6c2/8/1/81nauavmoyl.jpg",
+      "https://media.beautiful.in/media/catalog/product/cache/7c9a3bac3226bb16a4e00479967ed6c2/8/1/812v5rnyvpl.jpg",
+      "https://media.beautiful.in/media/catalog/product/cache/7c9a3bac3226bb16a4e00479967ed6c2/7/1/71io5vlsvpl.jpg",
+      "https://media.beautiful.in/media/catalog/product/cache/7c9a3bac3226bb16a4e00479967ed6c2/5/1/51srgpmighl.jpg",
+      "https://media.beautiful.in/media/catalog/product/cache/7c9a3bac3226bb16a4e00479967ed6c2/8/1/81elgpks2wl.jpg",
+      "https://media.beautiful.in/media/catalog/product/cache/7c9a3bac3226bb16a4e00479967ed6c2/8/1/81xzxnf_apl.jpg"
+    ],
+    "surfaceTone": "#FDF3F8",
+    "accentTone": "#DB2777",
+    "description": "Conceal, contour, highlight, and retouch with this super perfecting, natural finish concealer/makeup hybrid. The ultimate multi-use formula for a modern and hydrated photo-ready complexion. Fully loaded pigments provide maximum coverage with an undetectable finish for a look so flawless they'll think you were BORN THIS WAY. All Ingredients:.",
+    "keyIngredients": [
+      "Coconut Water",
+      "Alpine Rose Extract",
+      "Hyaluronic Acid"
+    ],
+    "howToUse": "Dot beneath eyes or over areas needing coverage and blend outward with a damp sponge, brush, or fingertip.",
+    "variants": [
+      {
+        "label": "13.5 ml",
+        "price": 2352,
+        "mrp": 2800
+      }
+    ]
+  },
+  {
+    "id": "bf-2229",
+    "slug": "too-faced-born-this-way-super-coverage-multi-use-concealer-taffy-13-5-ml",
+    "category": "makeup",
+    "subCategory": "Face",
+    "brand": "Too Faced",
+    "name": "Born This Way Super Coverage Multi-Use Concealer - Taffy (13.5 ml)",
+    "subtitle": "13.5 ml · Coconut Water, Alpine Rose Extract",
+    "price": 2350,
+    "mrp": null,
+    "tag": "Luxury",
+    "rating": 4.8,
+    "reviewCount": 105,
+    "inStock": true,
+    "visualForm": "concealer",
+    "imageUrl": "https://media.beautiful.in/media/catalog/product/cache/7c9a3bac3226bb16a4e00479967ed6c2/6/1/61e6lmk_yql.jpg",
+    "galleryImages": [
+      "https://media.beautiful.in/media/catalog/product/cache/7c9a3bac3226bb16a4e00479967ed6c2/6/1/61e6lmk_yql.jpg",
+      "https://media.beautiful.in/media/catalog/product/cache/7c9a3bac3226bb16a4e00479967ed6c2/6/1/61h70yapnil.jpg",
+      "https://media.beautiful.in/media/catalog/product/cache/7c9a3bac3226bb16a4e00479967ed6c2/9/1/91yssdlchcl.jpg",
+      "https://media.beautiful.in/media/catalog/product/cache/7c9a3bac3226bb16a4e00479967ed6c2/9/1/91jovbsezfl.jpg",
+      "https://media.beautiful.in/media/catalog/product/cache/7c9a3bac3226bb16a4e00479967ed6c2/7/1/71io5vlsvpl.jpg",
+      "https://media.beautiful.in/media/catalog/product/cache/7c9a3bac3226bb16a4e00479967ed6c2/5/1/51srgpmighl.jpg",
+      "https://media.beautiful.in/media/catalog/product/cache/7c9a3bac3226bb16a4e00479967ed6c2/8/1/81elgpks2wl.jpg",
+      "https://media.beautiful.in/media/catalog/product/cache/7c9a3bac3226bb16a4e00479967ed6c2/8/1/81xzxnf_apl.jpg"
+    ],
+    "surfaceTone": "#FDF3F8",
+    "accentTone": "#DB2777",
+    "description": "Conceal, contour, highlight, and retouch with this super perfecting, natural finish concealer/makeup hybrid. The ultimate multi-use formula for a modern and hydrated photo-ready complexion. Fully loaded pigments provide maximum coverage with an undetectable finish for a look so flawless they'll think you were BORN THIS WAY. All Ingredients:.",
+    "keyIngredients": [
+      "Coconut Water",
+      "Alpine Rose Extract",
+      "Hyaluronic Acid"
+    ],
+    "howToUse": "Dot beneath eyes or over areas needing coverage and blend outward with a damp sponge, brush, or fingertip.",
+    "variants": [
+      {
+        "label": "13.5 ml",
+        "price": 2350,
+        "mrp": null
+      }
+    ]
+  },
+  {
+    "id": "bf-2230",
+    "slug": "too-faced-born-this-way-super-coverage-multi-use-concealer-natural-beige-13-5-ml",
+    "category": "makeup",
+    "subCategory": "Face",
+    "brand": "Too Faced",
+    "name": "Born This Way Super Coverage Multi-Use Concealer - Natural Beige (13.5 ml)",
+    "subtitle": "13.5 ml · Coconut Water, Alpine Rose Extract",
+    "price": 2352,
+    "mrp": 2800,
+    "tag": "Weekly Deal",
+    "rating": 4.9,
+    "reviewCount": 122,
+    "inStock": true,
+    "visualForm": "concealer",
+    "imageUrl": "https://media.beautiful.in/media/catalog/product/cache/7c9a3bac3226bb16a4e00479967ed6c2/6/1/61twozzjlpl.jpg",
+    "galleryImages": [
+      "https://media.beautiful.in/media/catalog/product/cache/7c9a3bac3226bb16a4e00479967ed6c2/6/1/61twozzjlpl.jpg",
+      "https://media.beautiful.in/media/catalog/product/cache/7c9a3bac3226bb16a4e00479967ed6c2/6/1/61wykzur5ul.jpg",
+      "https://media.beautiful.in/media/catalog/product/cache/7c9a3bac3226bb16a4e00479967ed6c2/8/1/811ms1slq8l.jpg",
+      "https://media.beautiful.in/media/catalog/product/cache/7c9a3bac3226bb16a4e00479967ed6c2/8/1/812vp-kilul.jpg",
+      "https://media.beautiful.in/media/catalog/product/cache/7c9a3bac3226bb16a4e00479967ed6c2/7/1/71io5vlsvpl.jpg",
+      "https://media.beautiful.in/media/catalog/product/cache/7c9a3bac3226bb16a4e00479967ed6c2/5/1/51srgpmighl.jpg",
+      "https://media.beautiful.in/media/catalog/product/cache/7c9a3bac3226bb16a4e00479967ed6c2/8/1/81elgpks2wl.jpg",
+      "https://media.beautiful.in/media/catalog/product/cache/7c9a3bac3226bb16a4e00479967ed6c2/8/1/81xzxnf_apl.jpg"
+    ],
+    "surfaceTone": "#FDF3F8",
+    "accentTone": "#DB2777",
+    "description": "Conceal, contour, highlight, and retouch with this super perfecting, natural finish concealer/makeup hybrid. The ultimate multi-use formula for a modern and hydrated photo-ready complexion. Fully loaded pigments provide maximum coverage with an undetectable finish for a look so flawless they'll think you were BORN THIS WAY. All Ingredients:.",
+    "keyIngredients": [
+      "Coconut Water",
+      "Alpine Rose Extract",
+      "Hyaluronic Acid"
+    ],
+    "howToUse": "Dot beneath eyes or over areas needing coverage and blend outward with a damp sponge, brush, or fingertip.",
+    "variants": [
+      {
+        "label": "13.5 ml",
+        "price": 2352,
+        "mrp": 2800
+      }
+    ]
+  },
+  {
+    "id": "bf-2231",
+    "slug": "too-faced-born-this-way-undetectable-medium-to-full-coverage-foundation-light-beige-30-ml",
+    "category": "makeup",
+    "subCategory": "Face",
+    "brand": "Too Faced",
+    "name": "Born This Way Undetectable Medium-To-Full Coverage Foundation - Light Beige (30 ml)",
+    "subtitle": "30 ml · Coconut Water, Alpine Rose Extract",
+    "price": 3410,
+    "mrp": 3590,
+    "tag": "Weekly Deal",
+    "rating": 4.5,
+    "reviewCount": 139,
+    "inStock": true,
+    "visualForm": "lotion",
+    "imageUrl": "https://media.beautiful.in/media/catalog/product/cache/7c9a3bac3226bb16a4e00479967ed6c2/6/1/61h9n1eiqhl.jpg",
+    "galleryImages": [
+      "https://media.beautiful.in/media/catalog/product/cache/7c9a3bac3226bb16a4e00479967ed6c2/6/1/61h9n1eiqhl.jpg",
+      "https://media.beautiful.in/media/catalog/product/cache/7c9a3bac3226bb16a4e00479967ed6c2/6/1/61okxtts6il.jpg",
+      "https://media.beautiful.in/media/catalog/product/cache/7c9a3bac3226bb16a4e00479967ed6c2/8/1/81yzsfvonol.jpg",
+      "https://media.beautiful.in/media/catalog/product/cache/7c9a3bac3226bb16a4e00479967ed6c2/7/1/71ajn681qkl.jpg",
+      "https://media.beautiful.in/media/catalog/product/cache/7c9a3bac3226bb16a4e00479967ed6c2/8/1/81d_y5y6pil.jpg",
+      "https://media.beautiful.in/media/catalog/product/cache/7c9a3bac3226bb16a4e00479967ed6c2/8/1/81qbz-zacnl.jpg",
+      "https://media.beautiful.in/media/catalog/product/cache/7c9a3bac3226bb16a4e00479967ed6c2/8/1/81alayqvbnl.jpg",
+      "https://media.beautiful.in/media/catalog/product/cache/7c9a3bac3226bb16a4e00479967ed6c2/7/1/71c9sut035l.jpg"
+    ],
+    "surfaceTone": "#FDF3F8",
+    "accentTone": "#DB2777",
+    "description": "This oil-free foundation masterfully diffuses the line between makeup and skin for the perfect naturally flawless finish and coverage so undetectable, they'll think you were Born This Way. All Ingredients: Water/Aqua/Eau, Cyclopentasiloxane, Glycerin, Aluminum Starch Octenylsuccinate, Isododecane, Polyglyceryl-4 Isostearate, Cetyl Peg/Ppg-10/1.",
+    "keyIngredients": [
+      "Coconut Water",
+      "Alpine Rose Extract",
+      "Hyaluronic Acid"
+    ],
+    "howToUse": "Apply a small amount evenly from the center of the face outward using fingertips, brush, or beauty sponge and build coverage as desired.",
+    "variants": [
+      {
+        "label": "30 ml",
+        "price": 3410,
+        "mrp": 3590
+      }
+    ]
+  },
+  {
+    "id": "bf-2232",
+    "slug": "too-faced-born-this-way-undetectable-medium-to-full-coverage-foundation-ivory-30-ml",
+    "category": "makeup",
+    "subCategory": "Face",
+    "brand": "Too Faced",
+    "name": "Born This Way Undetectable Medium-To-Full Coverage Foundation - Ivory (30 ml)",
+    "subtitle": "30 ml · Coconut Water, Alpine Rose Extract",
+    "price": 3234,
+    "mrp": 3850,
+    "tag": "Weekly Deal",
+    "rating": 4.6,
+    "reviewCount": 156,
+    "inStock": true,
+    "visualForm": "lotion",
+    "imageUrl": "https://media.beautiful.in/media/catalog/product/cache/7c9a3bac3226bb16a4e00479967ed6c2/6/1/61uwqoxzypl.jpg",
+    "galleryImages": [
+      "https://media.beautiful.in/media/catalog/product/cache/7c9a3bac3226bb16a4e00479967ed6c2/6/1/61uwqoxzypl.jpg",
+      "https://media.beautiful.in/media/catalog/product/cache/7c9a3bac3226bb16a4e00479967ed6c2/6/1/61yhfswygpl.jpg",
+      "https://media.beautiful.in/media/catalog/product/cache/7c9a3bac3226bb16a4e00479967ed6c2/8/1/81bkkbxpcfl.jpg",
+      "https://media.beautiful.in/media/catalog/product/cache/7c9a3bac3226bb16a4e00479967ed6c2/7/1/71ajn681qkl.jpg",
+      "https://media.beautiful.in/media/catalog/product/cache/7c9a3bac3226bb16a4e00479967ed6c2/8/1/81d_y5y6pil.jpg",
+      "https://media.beautiful.in/media/catalog/product/cache/7c9a3bac3226bb16a4e00479967ed6c2/8/1/81_2ne4lu7l.jpg",
+      "https://media.beautiful.in/media/catalog/product/cache/7c9a3bac3226bb16a4e00479967ed6c2/8/1/81alayqvbnl.jpg",
+      "https://media.beautiful.in/media/catalog/product/cache/7c9a3bac3226bb16a4e00479967ed6c2/7/1/71c9sut035l.jpg"
+    ],
+    "surfaceTone": "#FDF3F8",
+    "accentTone": "#DB2777",
+    "description": "This oil-free foundation masterfully diffuses the line between makeup and skin for the perfect naturally flawless finish and coverage so undetectable, they'll think you were Born This Way. All Ingredients: Water/Aqua/Eau, Cyclopentasiloxane, Glycerin, Aluminum Starch Octenylsuccinate, Isododecane, Polyglyceryl-4 Isostearate, Cetyl Peg/Ppg-10/1.",
+    "keyIngredients": [
+      "Coconut Water",
+      "Alpine Rose Extract",
+      "Hyaluronic Acid"
+    ],
+    "howToUse": "Apply a small amount evenly from the center of the face outward using fingertips, brush, or beauty sponge and build coverage as desired.",
+    "variants": [
+      {
+        "label": "30 ml",
+        "price": 3234,
+        "mrp": 3850
+      }
+    ]
+  },
+  {
+    "id": "bf-2233",
+    "slug": "too-faced-born-this-way-undetectable-medium-to-full-coverage-foundation-praline-30-ml",
+    "category": "makeup",
+    "subCategory": "Face",
+    "brand": "Too Faced",
+    "name": "Born This Way Undetectable Medium-To-Full Coverage Foundation - Praline (30 ml)",
+    "subtitle": "30 ml · Coconut Water, Alpine Rose Extract",
+    "price": 3170,
+    "mrp": null,
+    "tag": "Luxury",
+    "rating": 4.7,
+    "reviewCount": 33,
+    "inStock": true,
+    "visualForm": "lotion",
+    "imageUrl": "https://media.beautiful.in/media/catalog/product/cache/7c9a3bac3226bb16a4e00479967ed6c2/6/1/61cnt7cx0vl.jpg",
+    "galleryImages": [
+      "https://media.beautiful.in/media/catalog/product/cache/7c9a3bac3226bb16a4e00479967ed6c2/6/1/61cnt7cx0vl.jpg",
+      "https://media.beautiful.in/media/catalog/product/cache/7c9a3bac3226bb16a4e00479967ed6c2/6/1/61fcfdfwtul.jpg",
+      "https://media.beautiful.in/media/catalog/product/cache/7c9a3bac3226bb16a4e00479967ed6c2/8/1/81caqlv3vzl.jpg",
+      "https://media.beautiful.in/media/catalog/product/cache/7c9a3bac3226bb16a4e00479967ed6c2/7/1/71ajn681qkl.jpg",
+      "https://media.beautiful.in/media/catalog/product/cache/7c9a3bac3226bb16a4e00479967ed6c2/8/1/81d_y5y6pil.jpg",
+      "https://media.beautiful.in/media/catalog/product/cache/7c9a3bac3226bb16a4e00479967ed6c2/8/1/81kisbfwtzl.jpg",
+      "https://media.beautiful.in/media/catalog/product/cache/7c9a3bac3226bb16a4e00479967ed6c2/8/1/81alayqvbnl.jpg",
+      "https://media.beautiful.in/media/catalog/product/cache/7c9a3bac3226bb16a4e00479967ed6c2/7/1/71c9sut035l.jpg"
+    ],
+    "surfaceTone": "#FDF3F8",
+    "accentTone": "#DB2777",
+    "description": "This oil-free foundation masterfully diffuses the line between makeup and skin for the perfect naturally flawless finish and coverage so undetectable, they'll think you were Born This Way. All Ingredients: Water/Aqua/Eau, Cyclopentasiloxane, Glycerin, Aluminum Starch Octenylsuccinate, Isododecane, Polyglyceryl-4 Isostearate, Cetyl Peg/Ppg-10/1.",
+    "keyIngredients": [
+      "Coconut Water",
+      "Alpine Rose Extract",
+      "Hyaluronic Acid"
+    ],
+    "howToUse": "Apply a small amount evenly from the center of the face outward using fingertips, brush, or beauty sponge and build coverage as desired.",
+    "variants": [
+      {
+        "label": "30 ml",
+        "price": 3170,
+        "mrp": null
+      }
+    ]
+  },
+  {
+    "id": "bf-2234",
+    "slug": "too-faced-born-this-way-undetectable-medium-to-full-coverage-foundation-nude-30-ml",
+    "category": "makeup",
+    "subCategory": "Face",
+    "brand": "Too Faced",
+    "name": "Born This Way Undetectable Medium-To-Full Coverage Foundation - Nude (30 ml)",
+    "subtitle": "30 ml · Coconut Water, Alpine Rose Extract",
+    "price": 3410,
+    "mrp": 3590,
+    "tag": "Weekly Deal",
+    "rating": 4.8,
+    "reviewCount": 50,
+    "inStock": true,
+    "visualForm": "lotion",
+    "imageUrl": "https://media.beautiful.in/media/catalog/product/cache/7c9a3bac3226bb16a4e00479967ed6c2/6/1/61qjc-_yjwl.jpg",
+    "galleryImages": [
+      "https://media.beautiful.in/media/catalog/product/cache/7c9a3bac3226bb16a4e00479967ed6c2/6/1/61qjc-_yjwl.jpg",
+      "https://media.beautiful.in/media/catalog/product/cache/7c9a3bac3226bb16a4e00479967ed6c2/6/1/61on8letyzl.jpg",
+      "https://media.beautiful.in/media/catalog/product/cache/7c9a3bac3226bb16a4e00479967ed6c2/8/1/81ktr2fw-xl.jpg",
+      "https://media.beautiful.in/media/catalog/product/cache/7c9a3bac3226bb16a4e00479967ed6c2/7/1/71ajn681qkl.jpg",
+      "https://media.beautiful.in/media/catalog/product/cache/7c9a3bac3226bb16a4e00479967ed6c2/8/1/81d_y5y6pil.jpg",
+      "https://media.beautiful.in/media/catalog/product/cache/7c9a3bac3226bb16a4e00479967ed6c2/8/1/81qbz-zacnl.jpg",
+      "https://media.beautiful.in/media/catalog/product/cache/7c9a3bac3226bb16a4e00479967ed6c2/8/1/81alayqvbnl.jpg",
+      "https://media.beautiful.in/media/catalog/product/cache/7c9a3bac3226bb16a4e00479967ed6c2/7/1/71c9sut035l.jpg"
+    ],
+    "surfaceTone": "#FDF3F8",
+    "accentTone": "#DB2777",
+    "description": "This oil-free foundation masterfully diffuses the line between makeup and skin for the perfect naturally flawless finish and coverage so undetectable, they'll think you were Born This Way. All Ingredients: Water/Aqua/Eau, Cyclopentasiloxane, Glycerin, Aluminum Starch Octenylsuccinate, Isododecane, Polyglyceryl-4 Isostearate, Cetyl Peg/Ppg-10/1.",
+    "keyIngredients": [
+      "Coconut Water",
+      "Alpine Rose Extract",
+      "Hyaluronic Acid"
+    ],
+    "howToUse": "Apply a small amount evenly from the center of the face outward using fingertips, brush, or beauty sponge and build coverage as desired.",
+    "variants": [
+      {
+        "label": "30 ml",
+        "price": 3410,
+        "mrp": 3590
+      }
+    ]
+  },
+  {
+    "id": "bf-2235",
+    "slug": "too-faced-born-this-way-undetectable-medium-to-full-coverage-foundation-warm-sand-30-ml",
+    "category": "makeup",
+    "subCategory": "Face",
+    "brand": "Too Faced",
+    "name": "Born This Way Undetectable Medium-To-Full Coverage Foundation - Warm Sand (30 ml)",
+    "subtitle": "30 ml · Coconut Water, Alpine Rose Extract",
+    "price": 3360,
+    "mrp": 3590,
+    "tag": "Weekly Deal",
+    "rating": 4.9,
+    "reviewCount": 67,
+    "inStock": true,
+    "visualForm": "lotion",
+    "imageUrl": "https://media.beautiful.in/media/catalog/product/cache/7c9a3bac3226bb16a4e00479967ed6c2/6/1/61symgikhkl.jpg",
+    "galleryImages": [
+      "https://media.beautiful.in/media/catalog/product/cache/7c9a3bac3226bb16a4e00479967ed6c2/6/1/61symgikhkl.jpg",
+      "https://media.beautiful.in/media/catalog/product/cache/7c9a3bac3226bb16a4e00479967ed6c2/7/1/71udir6w8ll.jpg"
+    ],
+    "surfaceTone": "#FDF3F8",
+    "accentTone": "#DB2777",
+    "description": "This oil-free foundation masterfully diffuses the line between makeup and skin for the perfect naturally flawless finish and coverage so undetectable, they'll think you were Born This Way. All Ingredients: Water/Aqua/Eau, Cyclopentasiloxane, Glycerin, Aluminum Starch Octenylsuccinate, Isododecane, Polyglyceryl-4 Isostearate, Cetyl Peg/Ppg-10/1.",
+    "keyIngredients": [
+      "Coconut Water",
+      "Alpine Rose Extract",
+      "Hyaluronic Acid"
+    ],
+    "howToUse": "Apply a small amount evenly from the center of the face outward using fingertips, brush, or beauty sponge and build coverage as desired.",
+    "variants": [
+      {
+        "label": "30 ml",
+        "price": 3360,
+        "mrp": 3590
+      }
+    ]
+  },
+  {
+    "id": "bf-2236",
+    "slug": "too-faced-born-this-way-undetectable-medium-to-full-coverage-foundation-sand-30-ml",
+    "category": "makeup",
+    "subCategory": "Face",
+    "brand": "Too Faced",
+    "name": "Born This Way Undetectable Medium-To-Full Coverage Foundation - Sand (30 ml)",
+    "subtitle": "30 ml · Coconut Water, Alpine Rose Extract",
+    "price": 3234,
+    "mrp": 3850,
+    "tag": "Weekly Deal",
+    "rating": 4.5,
+    "reviewCount": 84,
+    "inStock": true,
+    "visualForm": "lotion",
+    "imageUrl": "https://media.beautiful.in/media/catalog/product/cache/7c9a3bac3226bb16a4e00479967ed6c2/6/1/61it4zir02l.jpg",
+    "galleryImages": [
+      "https://media.beautiful.in/media/catalog/product/cache/7c9a3bac3226bb16a4e00479967ed6c2/6/1/61it4zir02l.jpg",
+      "https://media.beautiful.in/media/catalog/product/cache/7c9a3bac3226bb16a4e00479967ed6c2/6/1/61hmtckhlnl.jpg",
+      "https://media.beautiful.in/media/catalog/product/cache/7c9a3bac3226bb16a4e00479967ed6c2/9/1/91huug59khl.jpg",
+      "https://media.beautiful.in/media/catalog/product/cache/7c9a3bac3226bb16a4e00479967ed6c2/7/1/71ajn681qkl.jpg",
+      "https://media.beautiful.in/media/catalog/product/cache/7c9a3bac3226bb16a4e00479967ed6c2/8/1/81d_y5y6pil.jpg",
+      "https://media.beautiful.in/media/catalog/product/cache/7c9a3bac3226bb16a4e00479967ed6c2/8/1/81kisbfwtzl.jpg",
+      "https://media.beautiful.in/media/catalog/product/cache/7c9a3bac3226bb16a4e00479967ed6c2/8/1/81alayqvbnl.jpg",
+      "https://media.beautiful.in/media/catalog/product/cache/7c9a3bac3226bb16a4e00479967ed6c2/7/1/71c9sut035l.jpg"
+    ],
+    "surfaceTone": "#FDF3F8",
+    "accentTone": "#DB2777",
+    "description": "This oil-free foundation masterfully diffuses the line between makeup and skin for the perfect naturally flawless finish and coverage so undetectable, they'll think you were Born This Way. All Ingredients: Water/Aqua/Eau, Cyclopentasiloxane, Glycerin, Aluminum Starch Octenylsuccinate, Isododecane, Polyglyceryl-4 Isostearate, Cetyl Peg/Ppg-10/1.",
+    "keyIngredients": [
+      "Coconut Water",
+      "Alpine Rose Extract",
+      "Hyaluronic Acid"
+    ],
+    "howToUse": "Apply a small amount evenly from the center of the face outward using fingertips, brush, or beauty sponge and build coverage as desired.",
+    "variants": [
+      {
+        "label": "30 ml",
+        "price": 3234,
+        "mrp": 3850
+      }
+    ]
+  },
+  {
+    "id": "bf-2237",
+    "slug": "too-faced-born-this-way-undetectable-medium-to-full-coverage-foundation-vanilla-30-ml",
+    "category": "makeup",
+    "subCategory": "Face",
+    "brand": "Too Faced",
+    "name": "Born This Way Undetectable Medium-To-Full Coverage Foundation - Vanilla (30 ml)",
+    "subtitle": "30 ml · Coconut Water, Alpine Rose Extract",
+    "price": 3760,
+    "mrp": null,
+    "tag": "Luxury",
+    "rating": 4.6,
+    "reviewCount": 101,
+    "inStock": true,
+    "visualForm": "lotion",
+    "imageUrl": "https://media.beautiful.in/media/catalog/product/cache/7c9a3bac3226bb16a4e00479967ed6c2/6/1/61d8mcj7_hl.jpg",
+    "galleryImages": [
+      "https://media.beautiful.in/media/catalog/product/cache/7c9a3bac3226bb16a4e00479967ed6c2/6/1/61d8mcj7_hl.jpg",
+      "https://media.beautiful.in/media/catalog/product/cache/7c9a3bac3226bb16a4e00479967ed6c2/6/1/61wrcgy_r2l.jpg",
+      "https://media.beautiful.in/media/catalog/product/cache/7c9a3bac3226bb16a4e00479967ed6c2/8/1/81fyx-fmtwl.jpg",
+      "https://media.beautiful.in/media/catalog/product/cache/7c9a3bac3226bb16a4e00479967ed6c2/7/1/71ajn681qkl.jpg",
+      "https://media.beautiful.in/media/catalog/product/cache/7c9a3bac3226bb16a4e00479967ed6c2/8/1/81d_y5y6pil.jpg",
+      "https://media.beautiful.in/media/catalog/product/cache/7c9a3bac3226bb16a4e00479967ed6c2/8/1/81qbz-zacnl.jpg",
+      "https://media.beautiful.in/media/catalog/product/cache/7c9a3bac3226bb16a4e00479967ed6c2/8/1/81alayqvbnl.jpg",
+      "https://media.beautiful.in/media/catalog/product/cache/7c9a3bac3226bb16a4e00479967ed6c2/7/1/71c9sut035l.jpg"
+    ],
+    "surfaceTone": "#FDF3F8",
+    "accentTone": "#DB2777",
+    "description": "This oil-free foundation masterfully diffuses the line between makeup and skin for the perfect naturally flawless finish and coverage so undetectable, they'll think you were Born This Way. All Ingredients: Water/Aqua/Eau, Cyclopentasiloxane, Glycerin, Aluminum Starch Octenylsuccinate, Isododecane, Polyglyceryl-4 Isostearate, Cetyl Peg/Ppg-10/1.",
+    "keyIngredients": [
+      "Coconut Water",
+      "Alpine Rose Extract",
+      "Hyaluronic Acid"
+    ],
+    "howToUse": "Apply a small amount evenly from the center of the face outward using fingertips, brush, or beauty sponge and build coverage as desired.",
+    "variants": [
+      {
+        "label": "30 ml",
+        "price": 3760,
+        "mrp": null
+      }
+    ]
+  },
+  {
+    "id": "bf-2238",
+    "slug": "too-faced-born-this-way-super-coverage-multi-use-sculpting-concealer-golden-beige-13-5-ml",
+    "category": "makeup",
+    "subCategory": "Face",
+    "brand": "Too Faced",
+    "name": "Born This Way Super Coverage Multi Use Sculpting Concealer - Golden Beige (13.5 ml)",
+    "subtitle": "13.5 ml · Coconut Water, Alpine Rose Extract",
+    "price": 2352,
+    "mrp": 2800,
+    "tag": "Weekly Deal",
+    "rating": 4.7,
+    "reviewCount": 118,
+    "inStock": true,
+    "visualForm": "concealer",
+    "imageUrl": "https://media.beautiful.in/media/catalog/product/cache/7c9a3bac3226bb16a4e00479967ed6c2/6/1/61l91fdfwxl.jpg",
+    "galleryImages": [
+      "https://media.beautiful.in/media/catalog/product/cache/7c9a3bac3226bb16a4e00479967ed6c2/6/1/61l91fdfwxl.jpg",
+      "https://media.beautiful.in/media/catalog/product/cache/7c9a3bac3226bb16a4e00479967ed6c2/6/1/61bvrqnasyl.jpg",
+      "https://media.beautiful.in/media/catalog/product/cache/7c9a3bac3226bb16a4e00479967ed6c2/8/1/81jcpekl9el.jpg",
+      "https://media.beautiful.in/media/catalog/product/cache/7c9a3bac3226bb16a4e00479967ed6c2/8/1/81s8phbssol.jpg",
+      "https://media.beautiful.in/media/catalog/product/cache/7c9a3bac3226bb16a4e00479967ed6c2/7/1/71io5vlsvpl.jpg",
+      "https://media.beautiful.in/media/catalog/product/cache/7c9a3bac3226bb16a4e00479967ed6c2/5/1/51srgpmighl.jpg",
+      "https://media.beautiful.in/media/catalog/product/cache/7c9a3bac3226bb16a4e00479967ed6c2/8/1/81elgpks2wl.jpg",
+      "https://media.beautiful.in/media/catalog/product/cache/7c9a3bac3226bb16a4e00479967ed6c2/8/1/81j_lqcsxul.jpg"
+    ],
+    "surfaceTone": "#FDF3F8",
+    "accentTone": "#DB2777",
+    "description": "Conceal, contour, highlight, and retouch with this super perfecting, natural finish concealer/makeup hybrid. The ultimate multi-use formula for a modern and hydrated photo-ready complexion. Fully loaded pigments provide maximum coverage with an undetectable finish for a look so flawless they'll think you were BORN THIS WAY.",
+    "keyIngredients": [
+      "Coconut Water",
+      "Alpine Rose Extract",
+      "Hyaluronic Acid"
+    ],
+    "howToUse": "Dot beneath eyes or over areas needing coverage and blend outward with a damp sponge, brush, or fingertip.",
+    "variants": [
+      {
+        "label": "13.5 ml",
+        "price": 2352,
+        "mrp": 2800
+      }
+    ]
+  },
+  {
+    "id": "bf-2239",
+    "slug": "too-faced-born-this-way-super-coverage-multi-use-sculpting-concealer-nude-13-5-ml",
+    "category": "makeup",
+    "subCategory": "Face",
+    "brand": "Too Faced",
+    "name": "Born This Way Super Coverage Multi Use Sculpting Concealer - Nude (13.5 ml)",
+    "subtitle": "13.5 ml · Coconut Water, Alpine Rose Extract",
+    "price": 2915,
+    "mrp": null,
+    "tag": "Luxury",
+    "rating": 4.8,
+    "reviewCount": 135,
+    "inStock": true,
+    "visualForm": "concealer",
+    "imageUrl": "https://media.beautiful.in/media/catalog/product/cache/7c9a3bac3226bb16a4e00479967ed6c2/6/1/61udtye_f2l.jpg",
+    "galleryImages": [
+      "https://media.beautiful.in/media/catalog/product/cache/7c9a3bac3226bb16a4e00479967ed6c2/6/1/61udtye_f2l.jpg",
+      "https://media.beautiful.in/media/catalog/product/cache/7c9a3bac3226bb16a4e00479967ed6c2/6/1/61aimqw8nnl.jpg",
+      "https://media.beautiful.in/media/catalog/product/cache/7c9a3bac3226bb16a4e00479967ed6c2/8/1/81olvgye9vl.jpg",
+      "https://media.beautiful.in/media/catalog/product/cache/7c9a3bac3226bb16a4e00479967ed6c2/8/1/81ho-fhprql.jpg",
+      "https://media.beautiful.in/media/catalog/product/cache/7c9a3bac3226bb16a4e00479967ed6c2/7/1/71io5vlsvpl.jpg",
+      "https://media.beautiful.in/media/catalog/product/cache/7c9a3bac3226bb16a4e00479967ed6c2/5/1/51srgpmighl.jpg",
+      "https://media.beautiful.in/media/catalog/product/cache/7c9a3bac3226bb16a4e00479967ed6c2/8/1/81elgpks2wl.jpg",
+      "https://media.beautiful.in/media/catalog/product/cache/7c9a3bac3226bb16a4e00479967ed6c2/8/1/81j_lqcsxul.jpg"
+    ],
+    "surfaceTone": "#FDF3F8",
+    "accentTone": "#DB2777",
+    "description": "Conceal, contour, highlight, and retouch with this super perfecting, natural finish concealer/makeup hybrid. The ultimate multi-use formula for a modern and hydrated photo-ready complexion. Fully loaded pigments provide maximum coverage with an undetectable finish for a look so flawless they'll think you were BORN THIS WAY.",
+    "keyIngredients": [
+      "Coconut Water",
+      "Alpine Rose Extract",
+      "Hyaluronic Acid"
+    ],
+    "howToUse": "Dot beneath eyes or over areas needing coverage and blend outward with a damp sponge, brush, or fingertip.",
+    "variants": [
+      {
+        "label": "13.5 ml",
+        "price": 2915,
+        "mrp": null
+      }
+    ]
+  },
+  {
+    "id": "bf-2240",
+    "slug": "too-faced-born-this-way-super-coverage-multi-use-sculpting-concealer-warm-sand-13-5-ml",
+    "category": "makeup",
+    "subCategory": "Face",
+    "brand": "Too Faced",
+    "name": "Born This Way Super Coverage Multi Use Sculpting Concealer - Warm Sand (13.5 ml)",
+    "subtitle": "13.5 ml · Coconut Water, Alpine Rose Extract",
+    "price": 2915,
+    "mrp": null,
+    "tag": "Luxury",
+    "rating": 4.9,
+    "reviewCount": 152,
+    "inStock": true,
+    "visualForm": "concealer",
+    "imageUrl": "https://media.beautiful.in/media/catalog/product/cache/7c9a3bac3226bb16a4e00479967ed6c2/6/1/61pgvo_girl.jpg",
+    "galleryImages": [
+      "https://media.beautiful.in/media/catalog/product/cache/7c9a3bac3226bb16a4e00479967ed6c2/6/1/61pgvo_girl.jpg",
+      "https://media.beautiful.in/media/catalog/product/cache/7c9a3bac3226bb16a4e00479967ed6c2/6/1/61qp0217kel.jpg",
+      "https://media.beautiful.in/media/catalog/product/cache/7c9a3bac3226bb16a4e00479967ed6c2/8/1/81p_szamgll.jpg",
+      "https://media.beautiful.in/media/catalog/product/cache/7c9a3bac3226bb16a4e00479967ed6c2/8/1/81n5ieaydzl.jpg",
+      "https://media.beautiful.in/media/catalog/product/cache/7c9a3bac3226bb16a4e00479967ed6c2/7/1/71io5vlsvpl.jpg",
+      "https://media.beautiful.in/media/catalog/product/cache/7c9a3bac3226bb16a4e00479967ed6c2/5/1/51srgpmighl.jpg",
+      "https://media.beautiful.in/media/catalog/product/cache/7c9a3bac3226bb16a4e00479967ed6c2/8/1/81elgpks2wl.jpg",
+      "https://media.beautiful.in/media/catalog/product/cache/7c9a3bac3226bb16a4e00479967ed6c2/8/1/81jygc_ii0l.jpg"
+    ],
+    "surfaceTone": "#FDF3F8",
+    "accentTone": "#DB2777",
+    "description": "Conceal, contour, highlight, and retouch with this super perfecting, natural finish concealer/makeup hybrid. The ultimate multi-use formula for a modern and hydrated photo-ready complexion. Fully loaded pigments provide maximum coverage with an undetectable finish for a look so flawless they'll think you were BORN THIS WAY. All Ingredients:.",
+    "keyIngredients": [
+      "Coconut Water",
+      "Alpine Rose Extract",
+      "Hyaluronic Acid"
+    ],
+    "howToUse": "Dot beneath eyes or over areas needing coverage and blend outward with a damp sponge, brush, or fingertip.",
+    "variants": [
+      {
+        "label": "13.5 ml",
+        "price": 2915,
+        "mrp": null
+      }
+    ]
+  }
+];
+
+export const PRODUCTS: Product[] = [...CORE_PRODUCTS, ...ALAN_TRUMAN_PRODUCTS, ...LOREAL_PRO_PRODUCTS, ...WELLA_PRO_PRODUCTS, ...MOM_BABY_IMPORT_PRODUCTS, ...TIGI_BED_HEAD_PRODUCTS, ...CERAVE_IMPORT_PRODUCTS, ...SALLY_HANSEN_PRODUCTS, ...BIOTOP_PRODUCTS, ...JIMMY_CHOO_IMPORT_PRODUCTS, ...SUGAR_COSMETICS_PRODUCTS, ...LATTAFA_PRODUCTS, ...FRENCH_AVENUE_PRODUCTS, ...KERASTASE_PRODUCTS, ...WAHL_PRODUCTS, ...SCHWARZKOPF_PRO_IMPORT_PRODUCTS, ...PRADA_IMPORT_PRODUCTS, ...LA_ROCHE_POSAY_IMPORT_PRODUCTS, ...MOROCCANOIL_PRODUCTS, ...CANTU_IMPORT_PRODUCTS, ...THE_ORDINARY_IMPORT_PRODUCTS, ...NARS_PRODUCTS, ...TARTE_PRODUCTS, ...NATASHA_DENONA_PRODUCTS, ...FENTY_BEAUTY_PRODUCTS, ...TOO_FACED_PRODUCTS];
 export const STORES: StoreLocation[] = [
   {
     id: 'store-bandra',
@@ -59598,7 +69553,7 @@ export const SERVICES: BeautyService[] = [
       'In-store hydration and barrier assessment with a trained skin advisor, ending with a tailored morning/evening routine card.',
     includes: [
       'Moisture & oil-balance scan',
-      'Ingredient sensitivity check (CeraVe, Bioderma, COSRX)',
+      'Ingredient sensitivity check (CeraVe, Bioderma, La Roche-Posay)',
       '2 take-home routine sample vials',
     ],
   },
