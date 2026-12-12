@@ -505,8 +505,8 @@ test('all 15 + 50 imported fragrance products from CSV exist in Fragrance depart
     'Gift Sets',
   ]);
   const fragranceProducts = filterProducts(PRODUCTS, { category: 'fragrance' });
-  assert.equal(PRODUCTS.length, 1830);
-  assert.equal(fragranceProducts.length, 734);
+  assert.equal(PRODUCTS.length, 1932);
+  assert.equal(fragranceProducts.length, 744);
 
   for (const handle of [...batch1Handles, ...batch2Handles]) {
     const product = PRODUCTS.find((p) => p.slug === handle);
@@ -1592,7 +1592,9 @@ test('all 103 retained fragrance products from Issey Miyake CSV import cleanly i
 
   let combinedTotal = 0;
   for (const [brandName, expectedCount] of Object.entries(expectedBrandTotals)) {
-    const matches = filterProducts(PRODUCTS, { category: 'all', brand: brandName });
+    const matches = filterProducts(PRODUCTS, { category: 'all', brand: brandName }).filter(
+      (p) => Number(p.id.replace('bf-', '')) <= 890
+    );
     assert.equal(matches.length, expectedCount, `Unexpected count for ${brandName}`);
     assert.ok(
       matches.every((p) => p.category === 'fragrance'),
@@ -3707,4 +3709,139 @@ test('all 11 Wahl Appliances products import cleanly into Appliances and auto-se
   assert.equal(dirMatches[0].name, 'Wahl');
   assert.equal(BRAND_LOGO_REGISTRY['wahl']?.logoUrl, '/assets/brand-logos/wahl.svg');
 });
+
+test('all 92 net-new Schwarzkopf Professional Hair products (144 total) import cleanly and auto-select Hair department', async () => {
+  const { BRANDS, CATEGORIES, PRODUCTS, SCHWARZKOPF_PRO_IMPORT_PRODUCTS } = await import('../data/catalog');
+  const { BRAND_LOGO_REGISTRY } = await import('./brandLogos');
+  const { filterDirectoryBrands, filterProducts, resolveBrandAutoDepartment } = await import('./storeLogic');
+
+  assert.equal(SCHWARZKOPF_PRO_IMPORT_PRODUCTS.length, 92);
+  const allSp = PRODUCTS.filter((p) => p.brand === 'Schwarzkopf Professional');
+  assert.equal(allSp.length, 144); // 52 existing (Flexwax + 51 Igora) + 92 imported
+
+  const hairCat = CATEGORIES.find((c) => c.id === 'hair');
+  assert.ok(hairCat);
+  const allowedSubs = new Set(hairCat.subCategories);
+
+  assert.equal(new Set(PRODUCTS.map((p) => p.id)).size, PRODUCTS.length);
+  assert.equal(new Set(PRODUCTS.map((p) => p.slug)).size, PRODUCTS.length);
+
+  for (const item of SCHWARZKOPF_PRO_IMPORT_PRODUCTS) {
+    assert.equal(item.category, 'hair');
+    assert.ok(allowedSubs.has(item.subCategory), `Invalid Hair subCategory ${item.subCategory} on ${item.slug}`);
+    assert.ok(
+      item.imageUrl?.startsWith('https://media.beautiful.in/') && !item.imageUrl.includes('placeholder'),
+      `Missing valid image on ${item.slug}`
+    );
+    assert.ok(item.price > 0 && (item.mrp === null || item.mrp > item.price), `Invalid price/mrp on ${item.slug}`);
+    assert.ok(item.variants.length >= 1);
+    assert.ok(item.keyIngredients.length >= 3);
+    assert.ok(
+      !/#html-body|<style|<[^>]+>|&nbsp;|&amp;|&gt;|&lt;|Beautiful\.in|Country of|Disclaimer:|About this item|Packed with a host|Scwarzkopf|\+\+|\uFFFD|â€™/i.test(
+        `${item.name} ${item.subtitle} ${item.description} ${item.howToUse}`
+      ),
+      `Unclean copy or HTML detected on ${item.slug}`
+    );
+  }
+
+  // Verify subCategory distribution across imported Schwarzkopf Professional items
+  assert.equal(SCHWARZKOPF_PRO_IMPORT_PRODUCTS.filter((p) => p.subCategory === 'Shampoo & Bond Care').length, 33);
+  assert.equal(SCHWARZKOPF_PRO_IMPORT_PRODUCTS.filter((p) => p.subCategory === 'Styling').length, 25);
+  assert.equal(SCHWARZKOPF_PRO_IMPORT_PRODUCTS.filter((p) => p.subCategory === 'Masks & Treatments').length, 17);
+  assert.equal(SCHWARZKOPF_PRO_IMPORT_PRODUCTS.filter((p) => p.subCategory === 'Colour & Beard').length, 17);
+
+  // Check multi-shade Igora configurable families and key Bonacure/OSiS+ imports
+  const zeroAmm = allSp.find((p) => p.slug === 'schwarzkopf-professional-igora-zero-amm-naturals');
+  assert.ok(zeroAmm);
+  assert.equal(zeroAmm.variants.length, 3);
+
+  const naturalsCore = allSp.find((p) => p.slug === 'schwarzkopf-professional-igora-royal-naturals-core');
+  assert.ok(naturalsCore);
+  assert.equal(naturalsCore.variants.length, 7);
+
+  const goodbyeYellow = allSp.find(
+    (p) => p.slug === 'schwarzkopf-professional-goodbye-yellow-neutralizing-shampoo-ph-4-5-300-ml'
+  );
+  assert.ok(goodbyeYellow);
+  assert.equal(goodbyeYellow.price, 850);
+  assert.equal(goodbyeYellow.mrp, 1000);
+
+  // Auto-select Hair department & directory entry
+  assert.equal(resolveBrandAutoDepartment(PRODUCTS, 'Schwarzkopf Professional'), 'hair');
+  assert.equal(filterProducts(PRODUCTS, { category: 'hair', brand: 'Schwarzkopf Professional' }).length, 144);
+
+  const dirMatches = filterDirectoryBrands(BRANDS, PRODUCTS, { department: 'hair', query: 'schwarzkopf' });
+  assert.equal(dirMatches.length, 1);
+  assert.equal(dirMatches[0].name, 'Schwarzkopf Professional');
+  assert.equal(BRAND_LOGO_REGISTRY['schwarzkopf']?.logoUrl, '/assets/brand-logos/schwarzkopf.png');
+});
+
+test('all 10 net-new Prada Fragrance products (19 total) import cleanly and auto-select Fragrance department', async () => {
+  const { BRANDS, CATEGORIES, PRADA_IMPORT_PRODUCTS, PRODUCTS } = await import('../data/catalog');
+  const { BRAND_LOGO_REGISTRY } = await import('./brandLogos');
+  const { filterDirectoryBrands, filterProducts, resolveBrandAutoDepartment } = await import('./storeLogic');
+
+  assert.equal(PRADA_IMPORT_PRODUCTS.length, 10);
+  const allPrada = PRODUCTS.filter((p) => p.brand === 'Prada');
+  assert.equal(allPrada.length, 19); // 9 existing + 10 net-new Beautiful.in items
+
+  const fragCat = CATEGORIES.find((c) => c.id === 'fragrance');
+  assert.ok(fragCat);
+  const allowedSubs = new Set(fragCat.subCategories);
+
+  for (const item of PRADA_IMPORT_PRODUCTS) {
+    assert.equal(item.category, 'fragrance');
+    assert.ok(allowedSubs.has(item.subCategory), `Invalid Fragrance subCategory ${item.subCategory} on ${item.slug}`);
+    assert.ok(
+      item.imageUrl?.startsWith('https://media.beautiful.in/') && !item.imageUrl.includes('placeholder'),
+      `Missing valid image on ${item.slug}`
+    );
+    assert.ok(item.price > 0 && (item.mrp === null || item.mrp > item.price), `Invalid price/mrp on ${item.slug}`);
+    assert.ok(item.variants.length === 1);
+    assert.ok(item.keyIngredients.length >= 3);
+    assert.ok(
+      !/#html-body|<style|<[^>]+>|&nbsp;|&amp;|&gt;|&lt;|Beautiful\.in|\uFFFD|â€™/i.test(
+        `${item.name} ${item.subtitle} ${item.description} ${item.howToUse}`
+      ),
+      `Unclean copy or HTML detected on ${item.slug}`
+    );
+  }
+
+  const paradoxe = allPrada.find((p) => p.slug === 'prada-paradoxe-eau-de-parfum-90-ml');
+  assert.ok(paradoxe);
+  assert.equal(paradoxe.subCategory, 'Eau de Parfum');
+  assert.equal(paradoxe.price, 12210);
+  assert.equal(paradoxe.mrp, 13800);
+
+  const lhommeIntense = allPrada.find((p) => p.slug === 'prada-l-homme-intense-eau-de-parfum-for-men-100ml');
+  assert.ok(lhommeIntense);
+  assert.equal(lhommeIntense.subCategory, 'Eau de Parfum');
+  assert.equal(lhommeIntense.price, 9500);
+
+  const amberIntense = allPrada.find((p) => p.slug === 'prada-amber-pour-homme-intense-100ml');
+  assert.ok(amberIntense);
+  assert.equal(amberIntense.mrp, 7495);
+  assert.equal(amberIntense.price, Math.round(7495 * 0.9));
+  assert.equal(amberIntense.variants[0]?.mrp, 7495);
+  assert.equal(amberIntense.variants[0]?.price, 6746);
+  assert.equal(amberIntense.tag, 'Weekly Deal');
+
+  const lunaRossa150 = allPrada.find((p) => p.slug === 'prada-luna-rossa-eau-de-toilette-spray-for-men-150ml');
+  assert.ok(lunaRossa150);
+  assert.equal(lunaRossa150.mrp, 9995);
+  assert.equal(lunaRossa150.price, Math.round(9995 * 0.9));
+  assert.equal(lunaRossa150.variants[0]?.mrp, 9995);
+  assert.equal(lunaRossa150.variants[0]?.price, 8996);
+  assert.equal(lunaRossa150.tag, 'Weekly Deal');
+
+  // Auto-select Fragrance department & directory entry
+  assert.equal(resolveBrandAutoDepartment(PRODUCTS, 'Prada'), 'fragrance');
+  assert.equal(filterProducts(PRODUCTS, { category: 'fragrance', brand: 'Prada' }).length, 19);
+
+  const dirMatches = filterDirectoryBrands(BRANDS, PRODUCTS, { department: 'fragrance', query: 'prada' });
+  assert.equal(dirMatches.length, 1);
+  assert.equal(dirMatches[0].name, 'Prada');
+  assert.equal(BRAND_LOGO_REGISTRY['prada']?.logoUrl, '/assets/brand-logos/prada.svg');
+});
+
 

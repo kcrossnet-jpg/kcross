@@ -146,8 +146,8 @@ export const BRANDS: BrandInfo[] = [
     name: 'Schwarzkopf Professional',
     origin: 'Germany',
     tier: 'Salon Pro',
-    specialty: 'Bonacure Repair Rescue & OSiS+ editorial hold styling',
-    highlight: 'OSiS+ Flexwax & Repair Rescue',
+    specialty: 'Bonacure vegan haircare, OSiS+ editorial styling & Igora Royal colour',
+    highlight: 'Bonacure, OSiS+ Styling & Igora Royal',
   },
   {
     id: 'alan-truman',
@@ -210,8 +210,8 @@ export const BRANDS: BrandInfo[] = [
     name: 'Prada',
     origin: 'Milan, Italy',
     tier: 'Luxury',
-    specialty: 'Iconic Italian couture gourmand and floral eau de parfum creations',
-    highlight: 'Prada Candy EDP & Candy Florale EDT',
+    specialty: 'Iconic Italian couture gourmand, floral & Luna Rossa fragrances',
+    highlight: 'Paradoxe EDP, Candy & Luna Rossa Collection',
   },
   {
     id: 'john-varvatos',
@@ -55412,7 +55412,4136 @@ export const WAHL_PRODUCTS: Product[] = [
   },
 ];
 
-export const PRODUCTS: Product[] = [...CORE_PRODUCTS, ...ALAN_TRUMAN_PRODUCTS, ...LOREAL_PRO_PRODUCTS, ...WELLA_PRO_PRODUCTS, ...MOM_BABY_IMPORT_PRODUCTS, ...TIGI_BED_HEAD_PRODUCTS, ...CERAVE_IMPORT_PRODUCTS, ...SALLY_HANSEN_PRODUCTS, ...BIOTOP_PRODUCTS, ...JIMMY_CHOO_IMPORT_PRODUCTS, ...SUGAR_COSMETICS_PRODUCTS, ...LATTAFA_PRODUCTS, ...FRENCH_AVENUE_PRODUCTS, ...KERASTASE_PRODUCTS, ...WAHL_PRODUCTS];
+export const SCHWARZKOPF_PRO_IMPORT_PRODUCTS: Product[] = [
+  {
+    "id": "bf-1880",
+    "slug": "schwarzkopf-professional-session-label-no-3-the-strong-hair-spray-300-ml",
+    "category": "hair",
+    "subCategory": "Styling",
+    "brand": "Schwarzkopf Professional",
+    "name": "Session Label No 3 The Strong Hair Spray (300 ml)",
+    "subtitle": "300 ml · Salon Film-Forming Styling Polymers · Heat & Humidity Shield",
+    "price": 765,
+    "mrp": 850,
+    "tag": "Salon Pro",
+    "rating": 4.7,
+    "reviewCount": 118,
+    "inStock": true,
+    "visualForm": "mist",
+    "surfaceTone": "#F3F2F4",
+    "accentTone": "#27272A",
+    "imageUrl": "https://media.beautiful.in/media/catalog/product/cache/7c9a3bac3226bb16a4e00479967ed6c2/z/e/zemzp_pdr-1149248_1.jpg",
+    "galleryImages": [
+      "https://media.beautiful.in/media/catalog/product/cache/7c9a3bac3226bb16a4e00479967ed6c2/z/e/zemzp_pdr-1149248_1.jpg",
+      "https://media.beautiful.in/media/catalog/product/cache/7c9a3bac3226bb16a4e00479967ed6c2/y/j/yjmrs_rak-1149248_2.avif",
+      "https://media.beautiful.in/media/catalog/product/cache/7c9a3bac3226bb16a4e00479967ed6c2/f/a/fakm-8emgo-1149248_3.jpg",
+      "https://media.beautiful.in/media/catalog/product/cache/7c9a3bac3226bb16a4e00479967ed6c2/l/a/lax2ddtddx-1149248_6.avif",
+      "https://media.beautiful.in/media/catalog/product/cache/7c9a3bac3226bb16a4e00479967ed6c2/c/3/c3sd2uatko-1149248_5.jpg",
+      "https://media.beautiful.in/media/catalog/product/cache/7c9a3bac3226bb16a4e00479967ed6c2/m/q/mq7hbuacrc-1149248_4.jpg"
+    ],
+    "description": "Discover innovative hairdos with the Schwarzkopf Professional OSiS+ The Strong Hair Spray (300 ml). This hair-setting spray is formulated as a firm-hold solution for setting and styling your hair.",
+    "keyIngredients": [
+      "Salon Film-Forming Styling Polymers",
+      "Heat & Humidity Shield",
+      "Lightweight Residue-Free Finish"
+    ],
+    "howToUse": ". Shake the hairspray bottle well. Hold it upright and spray it all over your hair from 10-12 inches away. Repeat the process for an intense hold.",
+    "variants": [
+      {
+        "label": "300 ml",
+        "price": 765,
+        "mrp": 850
+      }
+    ]
+  },
+  {
+    "id": "bf-1881",
+    "slug": "schwarzkopf-professional-bc-bonacure-moisture-kick-spray-conditioner-200-ml",
+    "category": "hair",
+    "subCategory": "Shampoo & Bond Care",
+    "brand": "Schwarzkopf Professional",
+    "name": "BC Bonacure Moisture Kick Spray Conditioner (200 ml)",
+    "subtitle": "200 ml · Hydrating Glycerol Complex · Vegan Keratin Complex",
+    "price": 880,
+    "mrp": 1100,
+    "tag": "Salon Pro",
+    "rating": 4.7,
+    "reviewCount": 118,
+    "inStock": true,
+    "visualForm": "shampoo",
+    "surfaceTone": "#F4F4F6",
+    "accentTone": "#1E293B",
+    "imageUrl": "https://media.beautiful.in/media/catalog/product/cache/7c9a3bac3226bb16a4e00479967ed6c2/4/0/4045787727036-main.avif",
+    "galleryImages": [
+      "https://media.beautiful.in/media/catalog/product/cache/7c9a3bac3226bb16a4e00479967ed6c2/4/0/4045787727036-main.avif",
+      "https://media.beautiful.in/media/catalog/product/cache/7c9a3bac3226bb16a4e00479967ed6c2/4/0/4045787727036-2.avif",
+      "https://media.beautiful.in/media/catalog/product/cache/7c9a3bac3226bb16a4e00479967ed6c2/4/0/4045787727036-3.avif",
+      "https://media.beautiful.in/media/catalog/product/cache/7c9a3bac3226bb16a4e00479967ed6c2/4/0/4045787727036-4.avif",
+      "https://media.beautiful.in/media/catalog/product/cache/7c9a3bac3226bb16a4e00479967ed6c2/4/0/4045787727036-5.avif",
+      "https://media.beautiful.in/media/catalog/product/cache/7c9a3bac3226bb16a4e00479967ed6c2/4/0/4045787727036-6.avif",
+      "https://media.beautiful.in/media/catalog/product/cache/7c9a3bac3226bb16a4e00479967ed6c2/4/0/4045787727036-7.avif",
+      "https://media.beautiful.in/media/catalog/product/cache/7c9a3bac3226bb16a4e00479967ed6c2/4/0/4045787727036-8.avif"
+    ],
+    "description": "Give your hair a brilliant shine with the Schwarzkopf Professional Bonacure Moisture Kick Spray Conditioner With Glycerol For Dry Hair (200ml). Packed with glycerol, this hydrating conditioner maintains optimal hydration and banishes dryness.",
+    "keyIngredients": [
+      "Hydrating Glycerol Complex",
+      "Vegan Keratin Complex",
+      "Cell Equalizer Cuticle Seal"
+    ],
+    "howToUse": "Apply evenly to wet hair, massage gently into scalp and lengths, then rinse thoroughly.",
+    "variants": [
+      {
+        "label": "200 ml",
+        "price": 880,
+        "mrp": 1100
+      }
+    ]
+  },
+  {
+    "id": "bf-1882",
+    "slug": "schwarzkopf-professional-goodbye-yellow-neutralizing-shampoo-ph-4-5-300-ml",
+    "category": "hair",
+    "subCategory": "Shampoo & Bond Care",
+    "brand": "Schwarzkopf Professional",
+    "name": "Goodbye Yellow Neutralizing Shampoo pH 4.5 (300 ml)",
+    "subtitle": "300 ml · pH 4.5 Balancer Technology · Direct Violet Neutralizing Pigments",
+    "price": 850,
+    "mrp": 1000,
+    "tag": "Salon Pro",
+    "rating": 4.7,
+    "reviewCount": 118,
+    "inStock": true,
+    "visualForm": "shampoo",
+    "surfaceTone": "#F4F4F6",
+    "accentTone": "#1E293B",
+    "imageUrl": "https://media.beautiful.in/media/catalog/product/cache/7c9a3bac3226bb16a4e00479967ed6c2/4/0/4045787736410-main.avif",
+    "galleryImages": [
+      "https://media.beautiful.in/media/catalog/product/cache/7c9a3bac3226bb16a4e00479967ed6c2/4/0/4045787736410-main.avif",
+      "https://media.beautiful.in/media/catalog/product/cache/7c9a3bac3226bb16a4e00479967ed6c2/4/0/4045787736410-2.avif",
+      "https://media.beautiful.in/media/catalog/product/cache/7c9a3bac3226bb16a4e00479967ed6c2/4/0/4045787736410-3.avif",
+      "https://media.beautiful.in/media/catalog/product/cache/7c9a3bac3226bb16a4e00479967ed6c2/4/0/4045787736410-4.avif",
+      "https://media.beautiful.in/media/catalog/product/cache/7c9a3bac3226bb16a4e00479967ed6c2/4/0/4045787736410-5.avif",
+      "https://media.beautiful.in/media/catalog/product/cache/7c9a3bac3226bb16a4e00479967ed6c2/4/0/4045787736410-6.avif"
+    ],
+    "description": "The Goodbye Yellow Shampoo is a miracle-worker as it restores the pH balance to 4.5, soothing the scalp and protecting colored or grey hair from frizz, making it manageable and healthy.",
+    "keyIngredients": [
+      "pH 4.5 Balancer Technology",
+      "Direct Violet Neutralizing Pigments",
+      "Vegan Keratin Complex"
+    ],
+    "howToUse": "Apply evenly to wet hair, massage gently into scalp and lengths, then rinse thoroughly.",
+    "variants": [
+      {
+        "label": "300 ml",
+        "price": 850,
+        "mrp": 1000
+      }
+    ]
+  },
+  {
+    "id": "bf-1883",
+    "slug": "schwarzkopf-professional-silhouette-invisible-hold-hairspray-750-ml",
+    "category": "hair",
+    "subCategory": "Styling",
+    "brand": "Schwarzkopf Professional",
+    "name": "Silhouette Invisible Hold Hairspray (750 ml)",
+    "subtitle": "750 ml · Salon Film-Forming Styling Polymers · Heat & Humidity Shield",
+    "price": 2415,
+    "mrp": 3019,
+    "tag": "Salon Pro",
+    "rating": 4.7,
+    "reviewCount": 118,
+    "inStock": true,
+    "visualForm": "mask",
+    "surfaceTone": "#F3F2F4",
+    "accentTone": "#27272A",
+    "imageUrl": "https://media.beautiful.in/media/catalog/product/cache/7c9a3bac3226bb16a4e00479967ed6c2/4/0/4045787300147-1.jpg",
+    "galleryImages": [
+      "https://media.beautiful.in/media/catalog/product/cache/7c9a3bac3226bb16a4e00479967ed6c2/4/0/4045787300147-1.jpg"
+    ],
+    "description": "Schwarzkopf Silhouette Super Hold Hairspray - 750ml. Schwarzkopf Hair Spray can be your go-to styler to achieve an effortless hairstyle with ease, lasting for prolonged duration.",
+    "keyIngredients": [
+      "Salon Film-Forming Styling Polymers",
+      "Heat & Humidity Shield",
+      "Lightweight Residue-Free Finish"
+    ],
+    "howToUse": "Apply evenly onto damp or dry hair from mid-lengths to ends before heat styling or shaping your desired texture.",
+    "variants": [
+      {
+        "label": "750 ml",
+        "price": 2415,
+        "mrp": 3019
+      }
+    ]
+  },
+  {
+    "id": "bf-1884",
+    "slug": "schwarzkopf-professional-bonacure-time-restore-shampoo-q10-250ml",
+    "category": "hair",
+    "subCategory": "Shampoo & Bond Care",
+    "brand": "Schwarzkopf Professional",
+    "name": "Bonacure Time Restore Shampoo Q10+ (250ml)",
+    "subtitle": "250ml · Coenzyme Q10+ & Vegan Keratin · Vegan Keratin Complex",
+    "price": 985,
+    "mrp": 1150,
+    "tag": "Salon Pro",
+    "rating": 4.7,
+    "reviewCount": 118,
+    "inStock": true,
+    "visualForm": "shampoo",
+    "surfaceTone": "#F4F4F6",
+    "accentTone": "#1E293B",
+    "imageUrl": "https://media.beautiful.in/media/catalog/product/cache/7c9a3bac3226bb16a4e00479967ed6c2/4/0/4045787726671-1.png",
+    "galleryImages": [
+      "https://media.beautiful.in/media/catalog/product/cache/7c9a3bac3226bb16a4e00479967ed6c2/4/0/4045787726671-1.png",
+      "https://media.beautiful.in/media/catalog/product/cache/7c9a3bac3226bb16a4e00479967ed6c2/4/0/4045787726671-2.png"
+    ],
+    "description": "A gently cleansing shampoo for mature hair, the Schwarzkopf Bonacure BC Time Restore Q10 Shampoo instantly revives the hair and keeps them silky.The brilliant BC Time Restore Complex combines Q10 with breakthrough Nutrifiller technology to immediately erase visible signs of ageing while.",
+    "keyIngredients": [
+      "Coenzyme Q10+ & Vegan Keratin",
+      "Vegan Keratin Complex",
+      "Cell Equalizer Cuticle Seal"
+    ],
+    "howToUse": "Apply evenly to wet hair, massage gently into scalp and lengths, then rinse thoroughly.",
+    "variants": [
+      {
+        "label": "250ml",
+        "price": 985,
+        "mrp": 1150
+      }
+    ]
+  },
+  {
+    "id": "bf-1885",
+    "slug": "schwarzkopf-professional-spa-essence-hydrating-masque-500ml",
+    "category": "hair",
+    "subCategory": "Masks & Treatments",
+    "brand": "Schwarzkopf Professional",
+    "name": "Spa Essence Hydrating Masque (500ml)",
+    "subtitle": "500ml · Hydro Keratin Complex · Apricot Kernel Oil",
+    "price": 627,
+    "mrp": 660,
+    "tag": "Salon Pro",
+    "rating": 4.7,
+    "reviewCount": 118,
+    "inStock": true,
+    "visualForm": "jar",
+    "surfaceTone": "#F4F4F6",
+    "accentTone": "#1E293B",
+    "imageUrl": "https://media.beautiful.in/media/catalog/product/cache/7c9a3bac3226bb16a4e00479967ed6c2/6/9/6924339210791-1.jpg",
+    "galleryImages": [
+      "https://media.beautiful.in/media/catalog/product/cache/7c9a3bac3226bb16a4e00479967ed6c2/6/9/6924339210791-1.jpg",
+      "https://media.beautiful.in/media/catalog/product/cache/7c9a3bac3226bb16a4e00479967ed6c2/6/9/6924339210791-2.jpg",
+      "https://media.beautiful.in/media/catalog/product/cache/7c9a3bac3226bb16a4e00479967ed6c2/6/9/6924339210791-3.jpg",
+      "https://media.beautiful.in/media/catalog/product/cache/7c9a3bac3226bb16a4e00479967ed6c2/6/9/6924339210791-4.jpg"
+    ],
+    "description": "Contains Hydro Keratin Complex, Softens and Strengthens Hair, Leaves hair moisturized. Hair Volumizing",
+    "keyIngredients": [
+      "Hydro Keratin Complex",
+      "Apricot Kernel Oil",
+      "Vegan Keratin Complex"
+    ],
+    "howToUse": "Work through towel-dried mid-lengths and ends, leave on 5–10 minutes for intensive repair, then rinse cleanly.",
+    "variants": [
+      {
+        "label": "500ml",
+        "price": 627,
+        "mrp": 660
+      }
+    ]
+  },
+  {
+    "id": "bf-1886",
+    "slug": "schwarzkopf-professional-spa-essence-enriching-masque-500ml",
+    "category": "hair",
+    "subCategory": "Masks & Treatments",
+    "brand": "Schwarzkopf Professional",
+    "name": "Spa Essence Enriching Masque (500ml)",
+    "subtitle": "500ml · Hydro Keratin Complex · Apricot Kernel Oil",
+    "price": 627,
+    "mrp": 660,
+    "tag": "Salon Pro",
+    "rating": 4.7,
+    "reviewCount": 118,
+    "inStock": true,
+    "visualForm": "jar",
+    "surfaceTone": "#F4F4F6",
+    "accentTone": "#1E293B",
+    "imageUrl": "https://media.beautiful.in/media/catalog/product/cache/7c9a3bac3226bb16a4e00479967ed6c2/6/9/6924339210784-1.jpg",
+    "galleryImages": [
+      "https://media.beautiful.in/media/catalog/product/cache/7c9a3bac3226bb16a4e00479967ed6c2/6/9/6924339210784-1.jpg",
+      "https://media.beautiful.in/media/catalog/product/cache/7c9a3bac3226bb16a4e00479967ed6c2/6/9/6924339210784-2.jpg",
+      "https://media.beautiful.in/media/catalog/product/cache/7c9a3bac3226bb16a4e00479967ed6c2/6/9/6924339210784-3.jpg",
+      "https://media.beautiful.in/media/catalog/product/cache/7c9a3bac3226bb16a4e00479967ed6c2/6/9/6924339210784-4.jpg"
+    ],
+    "description": "The Schwarzkopf Professional Spa Essence Enriching Masque works wonders for dry and damaged hair with its soothing ingredients that will restore its lost shine.",
+    "keyIngredients": [
+      "Hydro Keratin Complex",
+      "Apricot Kernel Oil",
+      "Vegan Keratin Complex"
+    ],
+    "howToUse": "Work through towel-dried mid-lengths and ends, leave on 5–10 minutes for intensive repair, then rinse cleanly.",
+    "variants": [
+      {
+        "label": "500ml",
+        "price": 627,
+        "mrp": 660
+      }
+    ]
+  },
+  {
+    "id": "bf-1887",
+    "slug": "schwarzkopf-professional-bonacure-repair-rescue-shampoo-250ml",
+    "category": "hair",
+    "subCategory": "Shampoo & Bond Care",
+    "brand": "Schwarzkopf Professional",
+    "name": "Bonacure Repair Rescue Shampoo (250ml)",
+    "subtitle": "250ml · Arginine & Biomimetic Peptides · Vegan Keratin Complex",
+    "price": 948,
+    "mrp": 1150,
+    "tag": "Salon Pro",
+    "rating": 4.7,
+    "reviewCount": 118,
+    "inStock": true,
+    "visualForm": "shampoo",
+    "surfaceTone": "#F4F4F6",
+    "accentTone": "#1E293B",
+    "imageUrl": "https://media.beautiful.in/media/catalog/product/cache/7c9a3bac3226bb16a4e00479967ed6c2/4/1/41rkbbsthgl._sl1000_.jpg",
+    "galleryImages": [
+      "https://media.beautiful.in/media/catalog/product/cache/7c9a3bac3226bb16a4e00479967ed6c2/4/1/41rkbbsthgl._sl1000_.jpg",
+      "https://media.beautiful.in/media/catalog/product/cache/7c9a3bac3226bb16a4e00479967ed6c2/6/1/61zqqftbw-l._sl1000_.jpg",
+      "https://media.beautiful.in/media/catalog/product/cache/7c9a3bac3226bb16a4e00479967ed6c2/6/1/61vi0hip1rl._sl1000_.jpg",
+      "https://media.beautiful.in/media/catalog/product/cache/7c9a3bac3226bb16a4e00479967ed6c2/5/1/51nzljh2dcl._sl1000_.jpg",
+      "https://media.beautiful.in/media/catalog/product/cache/7c9a3bac3226bb16a4e00479967ed6c2/6/1/61xu_1lgfol._sl1000_.jpg",
+      "https://media.beautiful.in/media/catalog/product/cache/7c9a3bac3226bb16a4e00479967ed6c2/5/1/51wijoqymcl._sl1000_.jpg",
+      "https://media.beautiful.in/media/catalog/product/cache/7c9a3bac3226bb16a4e00479967ed6c2/6/1/61-aejhcgvl._sl1000_.jpg",
+      "https://media.beautiful.in/media/catalog/product/cache/7c9a3bac3226bb16a4e00479967ed6c2/7/1/71uejvy1mpl._sl1000_.jpg",
+      "https://media.beautiful.in/media/catalog/product/cache/7c9a3bac3226bb16a4e00479967ed6c2/6/1/611lkpv9gjl._sl1000_.jpg",
+      "https://media.beautiful.in/media/catalog/product/cache/7c9a3bac3226bb16a4e00479967ed6c2/6/1/619ydqjs6vl._sl1000_.jpg",
+      "https://media.beautiful.in/media/catalog/product/cache/7c9a3bac3226bb16a4e00479967ed6c2/6/1/61abxhca6tl._sl1000_.jpg"
+    ],
+    "description": "NEW BC Bonacure range is powered with Vegan Keratin Complex and Cell Equalizer technology. Vegan Keratin Complex helps improve cortex strength and Cell equalizer helps repair the outer cuticle of the hair.",
+    "keyIngredients": [
+      "Arginine & Biomimetic Peptides",
+      "Vegan Keratin Complex",
+      "Cell Equalizer Cuticle Seal"
+    ],
+    "howToUse": "Apply evenly to wet hair, massage gently into scalp and lengths, then rinse thoroughly.",
+    "variants": [
+      {
+        "label": "250ml",
+        "price": 948,
+        "mrp": 1150
+      }
+    ]
+  },
+  {
+    "id": "bf-1888",
+    "slug": "schwarzkopf-professional-bonacure-frizz-away-shampoo-250ml",
+    "category": "hair",
+    "subCategory": "Shampoo & Bond Care",
+    "brand": "Schwarzkopf Professional",
+    "name": "Bonacure Frizz Away Shampoo (250ml)",
+    "subtitle": "250ml · Babassu Oil & Vegan Keratin · Vegan Keratin Complex",
+    "price": 977,
+    "mrp": 1150,
+    "tag": "Salon Pro",
+    "rating": 4.7,
+    "reviewCount": 118,
+    "inStock": true,
+    "visualForm": "shampoo",
+    "surfaceTone": "#F4F4F6",
+    "accentTone": "#1E293B",
+    "imageUrl": "https://media.beautiful.in/media/catalog/product/cache/7c9a3bac3226bb16a4e00479967ed6c2/5/1/51eohozjxdl_1_.jpg",
+    "galleryImages": [
+      "https://media.beautiful.in/media/catalog/product/cache/7c9a3bac3226bb16a4e00479967ed6c2/5/1/51eohozjxdl_1_.jpg"
+    ],
+    "description": "A taming shampoo from Bonacure Frizz Away, specially formulated to gently cleanse unruly, coarse and frizzy hair. Providing all hair types with up to 72 hours of frizz control, for beautifully shiny, smooth hair. Free from SLS/SLES sulphates*, silicones and artificial colourants.",
+    "keyIngredients": [
+      "Babassu Oil & Vegan Keratin",
+      "Vegan Keratin Complex",
+      "Cell Equalizer Cuticle Seal"
+    ],
+    "howToUse": "Apply evenly to wet hair, massage gently into scalp and lengths, then rinse thoroughly.",
+    "variants": [
+      {
+        "label": "250ml",
+        "price": 977,
+        "mrp": 1150
+      }
+    ]
+  },
+  {
+    "id": "bf-1889",
+    "slug": "schwarzkopf-professional-madecassoside-moisturizing-inflammatory",
+    "category": "hair",
+    "subCategory": "Shampoo & Bond Care",
+    "brand": "Schwarzkopf Professional",
+    "name": "BC Bonacure Scalp Soothing Shampoo Dry Sensitive Scalp (250 ml)",
+    "subtitle": "250 ml · Guarana, Carnitine & Biotin · Vegan Keratin Complex",
+    "price": 1040,
+    "mrp": 1300,
+    "rating": 4.5,
+    "reviewCount": 64,
+    "inStock": true,
+    "visualForm": "shampoo",
+    "surfaceTone": "#F4F4F6",
+    "accentTone": "#1E293B",
+    "imageUrl": "https://media.beautiful.in/media/catalog/product/cache/7c9a3bac3226bb16a4e00479967ed6c2/0/0/001967333-1_optimised.jpg",
+    "galleryImages": [
+      "https://media.beautiful.in/media/catalog/product/cache/7c9a3bac3226bb16a4e00479967ed6c2/0/0/001967333-1_optimised.jpg",
+      "https://media.beautiful.in/media/catalog/product/cache/7c9a3bac3226bb16a4e00479967ed6c2/0/0/001967333-2_optimised.jpg",
+      "https://media.beautiful.in/media/catalog/product/cache/7c9a3bac3226bb16a4e00479967ed6c2/0/0/001967333-3_optimised.jpg",
+      "https://media.beautiful.in/media/catalog/product/cache/7c9a3bac3226bb16a4e00479967ed6c2/0/0/001967333-4_optimised.jpg",
+      "https://media.beautiful.in/media/catalog/product/cache/7c9a3bac3226bb16a4e00479967ed6c2/0/0/001967333-5_optimised.jpg",
+      "https://media.beautiful.in/media/catalog/product/cache/7c9a3bac3226bb16a4e00479967ed6c2/0/0/001967333-6_optimised.jpg",
+      "https://media.beautiful.in/media/catalog/product/cache/7c9a3bac3226bb16a4e00479967ed6c2/0/0/001967333-7_optimised.jpg"
+    ],
+    "description": "Highlights. Soothe and protect your dry, sensitive scalp with Bonacure Soothing Shampoo from Schwarzkopf Professional, enriched with kale and madecassoside for ultimate comfort.",
+    "keyIngredients": [
+      "Guarana, Carnitine & Biotin",
+      "Vegan Keratin Complex",
+      "Cell Equalizer Cuticle Seal"
+    ],
+    "howToUse": "Apply evenly to wet hair, massage gently into scalp and lengths, then rinse thoroughly.",
+    "variants": [
+      {
+        "label": "250 ml",
+        "price": 1040,
+        "mrp": 1300
+      }
+    ]
+  },
+  {
+    "id": "bf-1890",
+    "slug": "shampooing-activateur-bc-bonacure-scalp-250ml",
+    "category": "hair",
+    "subCategory": "Shampoo & Bond Care",
+    "brand": "Schwarzkopf Professional",
+    "name": "BC Bonacure Root Activating Shampoo (250 ml)",
+    "subtitle": "250 ml · Guarana, Carnitine & Biotin · Vegan Keratin Complex",
+    "price": 935,
+    "mrp": 1100,
+    "tag": "Salon Pro",
+    "rating": 4.7,
+    "reviewCount": 118,
+    "inStock": true,
+    "visualForm": "shampoo",
+    "surfaceTone": "#F4F4F6",
+    "accentTone": "#1E293B",
+    "imageUrl": "https://media.beautiful.in/media/catalog/product/cache/7c9a3bac3226bb16a4e00479967ed6c2/b/c/bc-bonacure-root-activating-shampoo-250-ml-1.jpg",
+    "galleryImages": [
+      "https://media.beautiful.in/media/catalog/product/cache/7c9a3bac3226bb16a4e00479967ed6c2/b/c/bc-bonacure-root-activating-shampoo-250-ml-1.jpg"
+    ],
+    "description": "Specially formulated for weak and thinning hair, Bonacure root activating shampoo with its gentle cleansing power activates the hair roots* and stimulates the scalp to reduce non-pathological hair loss** and strengthen hair by up to 40%.",
+    "keyIngredients": [
+      "Guarana, Carnitine & Biotin",
+      "Vegan Keratin Complex",
+      "Cell Equalizer Cuticle Seal"
+    ],
+    "howToUse": "Apply evenly to wet hair, massage gently into scalp and lengths, then rinse thoroughly.",
+    "variants": [
+      {
+        "label": "250 ml",
+        "price": 935,
+        "mrp": 1100
+      }
+    ]
+  },
+  {
+    "id": "bf-1891",
+    "slug": "schwarzkopf-professional-osis-freeze-hold-hair-spray-500ml",
+    "category": "hair",
+    "subCategory": "Styling",
+    "brand": "Schwarzkopf Professional",
+    "name": "OSiS+ Freeze Hold Hair Spray (500ml)",
+    "subtitle": "500ml · Salon Film-Forming Styling Polymers · Heat & Humidity Shield",
+    "price": 1980,
+    "mrp": 2200,
+    "tag": "Salon Pro",
+    "rating": 4.7,
+    "reviewCount": 118,
+    "inStock": true,
+    "visualForm": "mist",
+    "surfaceTone": "#F3F2F4",
+    "accentTone": "#27272A",
+    "imageUrl": "https://media.beautiful.in/media/catalog/product/cache/7c9a3bac3226bb16a4e00479967ed6c2/5/1/51wmo806tnl._ac_sl1500_.jpg",
+    "galleryImages": [
+      "https://media.beautiful.in/media/catalog/product/cache/7c9a3bac3226bb16a4e00479967ed6c2/5/1/51wmo806tnl._ac_sl1500_.jpg",
+      "https://media.beautiful.in/media/catalog/product/cache/7c9a3bac3226bb16a4e00479967ed6c2/s/c/schwarzkopf-professional-osis-freeze-hairspray-500ml.jpg",
+      "https://media.beautiful.in/media/catalog/product/cache/7c9a3bac3226bb16a4e00479967ed6c2/7/1/71zli7akkul._ac_sl1500_.jpg"
+    ],
+    "description": "Elevate your styling game with Schwarzkopf Professional Osis+ Freeze Hairspray, a high-performance formula that locks in your style with maximum hold and control. &bull; Provides extreme, long-lasting hold to keep your style in place all day.",
+    "keyIngredients": [
+      "Salon Film-Forming Styling Polymers",
+      "Heat & Humidity Shield",
+      "Lightweight Residue-Free Finish"
+    ],
+    "howToUse": "Apply evenly onto damp or dry hair from mid-lengths to ends before heat styling or shaping your desired texture.",
+    "variants": [
+      {
+        "label": "500ml",
+        "price": 1980,
+        "mrp": 2200
+      }
+    ]
+  },
+  {
+    "id": "bf-1892",
+    "slug": "schwarzkopf-professional-bc-bonacure-anti-dandruff-hair-serum-100-ml",
+    "category": "hair",
+    "subCategory": "Masks & Treatments",
+    "brand": "Schwarzkopf Professional",
+    "name": "BC Bonacure Anti-Dandruff Hair Serum (100 ml)",
+    "subtitle": "100 ml · Superberries Extract & AHA · Vegan Keratin Complex",
+    "price": 1800,
+    "mrp": 2000,
+    "rating": 4.5,
+    "reviewCount": 64,
+    "inStock": true,
+    "visualForm": "serum",
+    "surfaceTone": "#F4F4F6",
+    "accentTone": "#1E293B",
+    "imageUrl": "https://media.beautiful.in/media/catalog/product/cache/7c9a3bac3226bb16a4e00479967ed6c2/3/c/3c8aabcneutr00000147_07_1.avif",
+    "galleryImages": [
+      "https://media.beautiful.in/media/catalog/product/cache/7c9a3bac3226bb16a4e00479967ed6c2/3/c/3c8aabcneutr00000147_07_1.avif",
+      "https://media.beautiful.in/media/catalog/product/cache/7c9a3bac3226bb16a4e00479967ed6c2/4/c/4c175614045787998177_1.avif",
+      "https://media.beautiful.in/media/catalog/product/cache/7c9a3bac3226bb16a4e00479967ed6c2/4/c/4c175614045787998177_2.avif",
+      "https://media.beautiful.in/media/catalog/product/cache/7c9a3bac3226bb16a4e00479967ed6c2/4/c/4c175614045787998177_3.avif",
+      "https://media.beautiful.in/media/catalog/product/cache/7c9a3bac3226bb16a4e00479967ed6c2/4/c/4c175614045787998177_4.avif",
+      "https://media.beautiful.in/media/catalog/product/cache/7c9a3bac3226bb16a4e00479967ed6c2/4/c/4c175614045787998177_5.avif",
+      "https://media.beautiful.in/media/catalog/product/cache/7c9a3bac3226bb16a4e00479967ed6c2/4/c/4c175614045787998177_6.avif",
+      "https://media.beautiful.in/media/catalog/product/cache/7c9a3bac3226bb16a4e00479967ed6c2/4/c/4c175614045787998177_7.avif",
+      "https://media.beautiful.in/media/catalog/product/cache/7c9a3bac3226bb16a4e00479967ed6c2/4/c/4c175614045787998177_8.avif"
+    ],
+    "description": "BC Bonacure Anti-Dandruff Hair Serum (100 ml) by Schwarzkopf Professional — salon-grade masks & treatments formula engineered for consistent, healthy hair performance.",
+    "keyIngredients": [
+      "Superberries Extract & AHA",
+      "Vegan Keratin Complex",
+      "Cell Equalizer Cuticle Seal"
+    ],
+    "howToUse": "Work through towel-dried mid-lengths and ends, leave on 5–10 minutes for intensive repair, then rinse cleanly.",
+    "variants": [
+      {
+        "label": "100 ml",
+        "price": 1800,
+        "mrp": 2000
+      }
+    ]
+  },
+  {
+    "id": "bf-1893",
+    "slug": "schwarzkopf-professional-bonacure-hyaluronic-moisture-kick-hair-mask-200-ml",
+    "category": "hair",
+    "subCategory": "Masks & Treatments",
+    "brand": "Schwarzkopf Professional",
+    "name": "BC Moisture Kick Care-Boost Complex Treatment (200 ml)",
+    "subtitle": "200 ml · Hydrating Glycerol Complex · Vegan Keratin Complex",
+    "price": 975,
+    "mrp": 1150,
+    "tag": "Salon Pro",
+    "rating": 4.7,
+    "reviewCount": 118,
+    "inStock": true,
+    "visualForm": "mask",
+    "surfaceTone": "#F4F4F6",
+    "accentTone": "#1E293B",
+    "imageUrl": "https://media.beautiful.in/media/catalog/product/cache/7c9a3bac3226bb16a4e00479967ed6c2/5/1/51xbprdmrul._sl1000_.jpg",
+    "galleryImages": [
+      "https://media.beautiful.in/media/catalog/product/cache/7c9a3bac3226bb16a4e00479967ed6c2/5/1/51xbprdmrul._sl1000_.jpg",
+      "https://media.beautiful.in/media/catalog/product/cache/7c9a3bac3226bb16a4e00479967ed6c2/5/1/51kphiooysl._sl1000_.jpg",
+      "https://media.beautiful.in/media/catalog/product/cache/7c9a3bac3226bb16a4e00479967ed6c2/6/1/61_qfxt70_l._sl1000_.jpg",
+      "https://media.beautiful.in/media/catalog/product/cache/7c9a3bac3226bb16a4e00479967ed6c2/6/1/61bnf0acbzl._sl1000_.jpg",
+      "https://media.beautiful.in/media/catalog/product/cache/7c9a3bac3226bb16a4e00479967ed6c2/6/1/61c_7r-qlrl._sl1000_.jpg",
+      "https://media.beautiful.in/media/catalog/product/cache/7c9a3bac3226bb16a4e00479967ed6c2/6/1/61cti2wlakl._sl1000_.jpg",
+      "https://media.beautiful.in/media/catalog/product/cache/7c9a3bac3226bb16a4e00479967ed6c2/6/1/61igm0s01il._sl1000_.jpg",
+      "https://media.beautiful.in/media/catalog/product/cache/7c9a3bac3226bb16a4e00479967ed6c2/6/1/61ngmrm2a9l._sl1000_.jpg",
+      "https://media.beautiful.in/media/catalog/product/cache/7c9a3bac3226bb16a4e00479967ed6c2/6/1/61sobrckbml._sl1000_.jpg",
+      "https://media.beautiful.in/media/catalog/product/cache/7c9a3bac3226bb16a4e00479967ed6c2/6/1/61v9obsxefl._sl1000_.jpg",
+      "https://media.beautiful.in/media/catalog/product/cache/7c9a3bac3226bb16a4e00479967ed6c2/6/1/61w43rxklil._sl1000_.jpg"
+    ],
+    "description": "Intensive vegan hydration treatment mask enriched with glycerol to rebalance moisture levels and soften dry, brittle lengths.",
+    "keyIngredients": [
+      "Hydrating Glycerol Complex",
+      "Vegan Keratin Complex",
+      "Cell Equalizer Cuticle Seal"
+    ],
+    "howToUse": "Work through towel-dried mid-lengths and ends, leave on 5–10 minutes for intensive repair, then rinse cleanly.",
+    "variants": [
+      {
+        "label": "200 ml",
+        "price": 975,
+        "mrp": 1150
+      }
+    ]
+  },
+  {
+    "id": "bf-1894",
+    "slug": "schwarzkopf-professional-osis-velvet-lightweight-wax-effect-spray",
+    "category": "hair",
+    "subCategory": "Styling",
+    "brand": "Schwarzkopf Professional",
+    "name": "OSiS+ Velvet Lightweight Wax-Effect Spray (200 ml)",
+    "subtitle": "200 ml · Salon Film-Forming Styling Polymers · Heat & Humidity Shield",
+    "price": 1260,
+    "mrp": 1400,
+    "tag": "Salon Pro",
+    "rating": 4.7,
+    "reviewCount": 118,
+    "inStock": true,
+    "visualForm": "mist",
+    "surfaceTone": "#F3F2F4",
+    "accentTone": "#27272A",
+    "imageUrl": "https://media.beautiful.in/media/catalog/product/cache/7c9a3bac3226bb16a4e00479967ed6c2/4/1/41h4xxchfnl.jpg",
+    "galleryImages": [
+      "https://media.beautiful.in/media/catalog/product/cache/7c9a3bac3226bb16a4e00479967ed6c2/4/1/41h4xxchfnl.jpg",
+      "https://media.beautiful.in/media/catalog/product/cache/7c9a3bac3226bb16a4e00479967ed6c2/3/1/31x_ysgwm0l.jpg",
+      "https://media.beautiful.in/media/catalog/product/cache/7c9a3bac3226bb16a4e00479967ed6c2/5/1/515xg7n7lel.jpg",
+      "https://media.beautiful.in/media/catalog/product/cache/7c9a3bac3226bb16a4e00479967ed6c2/6/1/61s9wrtad8l.jpg",
+      "https://media.beautiful.in/media/catalog/product/cache/7c9a3bac3226bb16a4e00479967ed6c2/5/1/51r4i6xsr-l.jpg",
+      "https://media.beautiful.in/media/catalog/product/cache/7c9a3bac3226bb16a4e00479967ed6c2/6/1/61wnf41bp6l.jpg",
+      "https://media.beautiful.in/media/catalog/product/cache/7c9a3bac3226bb16a4e00479967ed6c2/6/1/61dx3fvsnyl.jpg"
+    ],
+    "description": "Lightweight dry wax-effect spray combining natural shine with pliable, reworked definition and soft velvety touchability.",
+    "keyIngredients": [
+      "Salon Film-Forming Styling Polymers",
+      "Heat & Humidity Shield",
+      "Lightweight Residue-Free Finish"
+    ],
+    "howToUse": "Apply evenly onto damp or dry hair from mid-lengths to ends before heat styling or shaping your desired texture.",
+    "variants": [
+      {
+        "label": "200 ml",
+        "price": 1260,
+        "mrp": 1400
+      }
+    ]
+  },
+  {
+    "id": "bf-1895",
+    "slug": "schwarzkopf-professional-osis-texture-craft-dry-texture-hair-styling-spray-mist-i-non-crispy-hair-with-a-natural-shine-i-vegan-fine-dry-spray-mist-flexible-hold-300-ml",
+    "category": "hair",
+    "subCategory": "Styling",
+    "brand": "Schwarzkopf Professional",
+    "name": "OSiS+ Texture Craft Dry Texture Hair Styling Spray Mist I Non Crispy Hair With a Natural Shine I Vegan (300 ml)",
+    "subtitle": "300 ml · Salon Film-Forming Styling Polymers · Heat & Humidity Shield",
+    "price": 1350,
+    "mrp": 1500,
+    "tag": "Salon Pro",
+    "rating": 4.7,
+    "reviewCount": 118,
+    "inStock": true,
+    "visualForm": "mist",
+    "surfaceTone": "#F3F2F4",
+    "accentTone": "#27272A",
+    "imageUrl": "https://media.beautiful.in/media/catalog/product/cache/7c9a3bac3226bb16a4e00479967ed6c2/4/1/41m3bvcll-l.jpg",
+    "galleryImages": [
+      "https://media.beautiful.in/media/catalog/product/cache/7c9a3bac3226bb16a4e00479967ed6c2/4/1/41m3bvcll-l.jpg",
+      "https://media.beautiful.in/media/catalog/product/cache/7c9a3bac3226bb16a4e00479967ed6c2/5/1/515wylmmvdl.jpg",
+      "https://media.beautiful.in/media/catalog/product/cache/7c9a3bac3226bb16a4e00479967ed6c2/5/1/51x36hmzg0l.jpg",
+      "https://media.beautiful.in/media/catalog/product/cache/7c9a3bac3226bb16a4e00479967ed6c2/6/1/61nbfqgqpll.jpg",
+      "https://media.beautiful.in/media/catalog/product/cache/7c9a3bac3226bb16a4e00479967ed6c2/5/1/51gx9wiwn1l.jpg",
+      "https://media.beautiful.in/media/catalog/product/cache/7c9a3bac3226bb16a4e00479967ed6c2/6/1/61lxxpyh2hl.jpg",
+      "https://media.beautiful.in/media/catalog/product/cache/7c9a3bac3226bb16a4e00479967ed6c2/6/1/61puwiywhnl.jpg"
+    ],
+    "description": "Micro-fine dry texturizing mist adding tousled volume, flexible grip, and natural satin movement with zero stiff or crispy residue.",
+    "keyIngredients": [
+      "Salon Film-Forming Styling Polymers",
+      "Heat & Humidity Shield",
+      "Lightweight Residue-Free Finish"
+    ],
+    "howToUse": "Apply evenly onto damp or dry hair from mid-lengths to ends before heat styling or shaping your desired texture.",
+    "variants": [
+      {
+        "label": "300 ml",
+        "price": 1350,
+        "mrp": 1500
+      }
+    ]
+  },
+  {
+    "id": "bf-1896",
+    "slug": "schwarzkopf-professional-schwarzkopf-osis-elastic-medium-hold-spray-500ml",
+    "category": "hair",
+    "subCategory": "Styling",
+    "brand": "Schwarzkopf Professional",
+    "name": "Osis Elastic Medium Hold Spray 500ml",
+    "subtitle": "500ml · Salon Film-Forming Styling Polymers · Heat & Humidity Shield",
+    "price": 1870,
+    "mrp": 2200,
+    "rating": 4.5,
+    "reviewCount": 64,
+    "inStock": true,
+    "visualForm": "mist",
+    "surfaceTone": "#F3F2F4",
+    "accentTone": "#27272A",
+    "imageUrl": "https://media.beautiful.in/media/catalog/product/cache/7c9a3bac3226bb16a4e00479967ed6c2/4/1/41xta8jh5gl.jpg",
+    "galleryImages": [
+      "https://media.beautiful.in/media/catalog/product/cache/7c9a3bac3226bb16a4e00479967ed6c2/4/1/41xta8jh5gl.jpg",
+      "https://media.beautiful.in/media/catalog/product/cache/7c9a3bac3226bb16a4e00479967ed6c2/3/1/31tat4wotql.jpg",
+      "https://media.beautiful.in/media/catalog/product/cache/7c9a3bac3226bb16a4e00479967ed6c2/5/1/51zlijn-vwl.jpg",
+      "https://media.beautiful.in/media/catalog/product/cache/7c9a3bac3226bb16a4e00479967ed6c2/6/1/61nkwyxcutl.jpg",
+      "https://media.beautiful.in/media/catalog/product/cache/7c9a3bac3226bb16a4e00479967ed6c2/5/1/51su1k9kz3l.jpg",
+      "https://media.beautiful.in/media/catalog/product/cache/7c9a3bac3226bb16a4e00479967ed6c2/6/1/61ukiqndrsl.jpg",
+      "https://media.beautiful.in/media/catalog/product/cache/7c9a3bac3226bb16a4e00479967ed6c2/5/1/5180in8rutl.jpg"
+    ],
+    "description": "Flexible medium-hold working hairspray offering heat protection up to 230°C and soft, brushable style memory.",
+    "keyIngredients": [
+      "Salon Film-Forming Styling Polymers",
+      "Heat & Humidity Shield",
+      "Lightweight Residue-Free Finish"
+    ],
+    "howToUse": "Apply evenly onto damp or dry hair from mid-lengths to ends before heat styling or shaping your desired texture.",
+    "variants": [
+      {
+        "label": "500ml",
+        "price": 1870,
+        "mrp": 2200
+      }
+    ]
+  },
+  {
+    "id": "bf-1897",
+    "slug": "schwarzkopf-professional-bc-ph4-5-color-freeze-conditioner-pink-200-ml",
+    "category": "hair",
+    "subCategory": "Shampoo & Bond Care",
+    "brand": "Schwarzkopf Professional",
+    "name": "BC pH 4.5 Color Freeze Conditioner (200 ml)",
+    "subtitle": "200 ml · pH 4.5 Balancer Technology · Vegan Keratin Complex",
+    "price": 935,
+    "mrp": 1100,
+    "tag": "Salon Pro",
+    "rating": 4.7,
+    "reviewCount": 118,
+    "inStock": true,
+    "visualForm": "shampoo",
+    "surfaceTone": "#F4F4F6",
+    "accentTone": "#1E293B",
+    "imageUrl": "https://media.beautiful.in/media/catalog/product/cache/7c9a3bac3226bb16a4e00479967ed6c2/4/1/41ana_4kyfl._sl1000_.jpg",
+    "galleryImages": [
+      "https://media.beautiful.in/media/catalog/product/cache/7c9a3bac3226bb16a4e00479967ed6c2/4/1/41ana_4kyfl._sl1000_.jpg",
+      "https://media.beautiful.in/media/catalog/product/cache/7c9a3bac3226bb16a4e00479967ed6c2/5/1/51gonzv9y6l._sl1000_.jpg",
+      "https://media.beautiful.in/media/catalog/product/cache/7c9a3bac3226bb16a4e00479967ed6c2/5/1/51jgcgi79fl._sl1000_.jpg",
+      "https://media.beautiful.in/media/catalog/product/cache/7c9a3bac3226bb16a4e00479967ed6c2/5/1/51wfvjchdql._sl1000_.jpg",
+      "https://media.beautiful.in/media/catalog/product/cache/7c9a3bac3226bb16a4e00479967ed6c2/6/1/61bpuxpxfkl._sl1000_.jpg",
+      "https://media.beautiful.in/media/catalog/product/cache/7c9a3bac3226bb16a4e00479967ed6c2/6/1/61czb7jxh9l._sl1000_.jpg",
+      "https://media.beautiful.in/media/catalog/product/cache/7c9a3bac3226bb16a4e00479967ed6c2/6/1/61e3hhrnkhl._sl1000_.jpg",
+      "https://media.beautiful.in/media/catalog/product/cache/7c9a3bac3226bb16a4e00479967ed6c2/6/1/61ftpqvp8dl._sl1000_.jpg",
+      "https://media.beautiful.in/media/catalog/product/cache/7c9a3bac3226bb16a4e00479967ed6c2/6/1/61hnsgkziml._sl1000_.jpg",
+      "https://media.beautiful.in/media/catalog/product/cache/7c9a3bac3226bb16a4e00479967ed6c2/6/1/61qdjpmyjsl._sl1000_.jpg",
+      "https://media.beautiful.in/media/catalog/product/cache/7c9a3bac3226bb16a4e00479967ed6c2/6/1/61vou4cubsl._sl1000_.jpg",
+      "https://media.beautiful.in/media/catalog/product/cache/7c9a3bac3226bb16a4e00479967ed6c2/6/1/6172qlz7o5l._sl1000_.jpg"
+    ],
+    "description": "Color-protecting vegan conditioner buffered to optimal pH 4.5 to lock dye pigments inside the hair matrix and preserve salon vibrancy.",
+    "keyIngredients": [
+      "pH 4.5 Balancer Technology",
+      "Vegan Keratin Complex",
+      "Cell Equalizer Cuticle Seal"
+    ],
+    "howToUse": "Apply evenly to wet hair, massage gently into scalp and lengths, then rinse thoroughly.",
+    "variants": [
+      {
+        "label": "200 ml",
+        "price": 935,
+        "mrp": 1100
+      }
+    ]
+  },
+  {
+    "id": "bf-1898",
+    "slug": "schwarzkopf-professional-bonacure-repair-rescue-conditioner-with-arginine-for-men-women-strengthening-nourishing-formula-for-all-hair-types-200-ml",
+    "category": "hair",
+    "subCategory": "Shampoo & Bond Care",
+    "brand": "Schwarzkopf Professional",
+    "name": "Bonacure Repair Rescue Arginine Conditioner (200 ml)",
+    "subtitle": "200 ml · Arginine & Biomimetic Peptides · Vegan Keratin Complex",
+    "price": 935,
+    "mrp": 1100,
+    "tag": "Salon Pro",
+    "rating": 4.7,
+    "reviewCount": 118,
+    "inStock": true,
+    "visualForm": "shampoo",
+    "surfaceTone": "#F4F4F6",
+    "accentTone": "#1E293B",
+    "imageUrl": "https://media.beautiful.in/media/catalog/product/cache/7c9a3bac3226bb16a4e00479967ed6c2/4/1/41cha3qjs5l.jpg",
+    "galleryImages": [
+      "https://media.beautiful.in/media/catalog/product/cache/7c9a3bac3226bb16a4e00479967ed6c2/4/1/41cha3qjs5l.jpg",
+      "https://media.beautiful.in/media/catalog/product/cache/7c9a3bac3226bb16a4e00479967ed6c2/5/1/51gg33u5nql.jpg",
+      "https://media.beautiful.in/media/catalog/product/cache/7c9a3bac3226bb16a4e00479967ed6c2/6/1/61l25hxspsl.jpg",
+      "https://media.beautiful.in/media/catalog/product/cache/7c9a3bac3226bb16a4e00479967ed6c2/5/1/51jxdplcy0l.jpg",
+      "https://media.beautiful.in/media/catalog/product/cache/7c9a3bac3226bb16a4e00479967ed6c2/6/1/615jqnvdy-l.jpg",
+      "https://media.beautiful.in/media/catalog/product/cache/7c9a3bac3226bb16a4e00479967ed6c2/7/1/71vbhlitdal.jpg",
+      "https://media.beautiful.in/media/catalog/product/cache/7c9a3bac3226bb16a4e00479967ed6c2/5/1/517ul3b5qrl.jpg",
+      "https://media.beautiful.in/media/catalog/product/cache/7c9a3bac3226bb16a4e00479967ed6c2/6/1/61ztsuizqdl.jpg"
+    ],
+    "description": "Strengthening reparative conditioner powered by arginine and vegan keratin to rebuild inner hair elasticity and smooth porous cuticles.",
+    "keyIngredients": [
+      "Arginine & Biomimetic Peptides",
+      "Vegan Keratin Complex",
+      "Cell Equalizer Cuticle Seal"
+    ],
+    "howToUse": "Apply evenly to wet hair, massage gently into scalp and lengths, then rinse thoroughly.",
+    "variants": [
+      {
+        "label": "200 ml",
+        "price": 935,
+        "mrp": 1100
+      }
+    ]
+  },
+  {
+    "id": "bf-1899",
+    "slug": "schwarzkopf-professional-anti-dandruff-shampoo-250ml-for-men-women-cleansing-formula-for-flake-prone-scalp-oil-control",
+    "category": "hair",
+    "subCategory": "Shampoo & Bond Care",
+    "brand": "Schwarzkopf Professional",
+    "name": "Anti-Dandruff Superberries & AHA Shampoo (250 ml)",
+    "subtitle": "250 ml · Superberries Extract & AHA · Vegan Keratin Complex",
+    "price": 1105,
+    "mrp": 1300,
+    "tag": "Salon Pro",
+    "rating": 4.7,
+    "reviewCount": 118,
+    "inStock": true,
+    "visualForm": "shampoo",
+    "surfaceTone": "#F4F4F6",
+    "accentTone": "#1E293B",
+    "imageUrl": "https://media.beautiful.in/media/catalog/product/cache/7c9a3bac3226bb16a4e00479967ed6c2/4/1/41mk8qsi0gl.jpg",
+    "galleryImages": [
+      "https://media.beautiful.in/media/catalog/product/cache/7c9a3bac3226bb16a4e00479967ed6c2/4/1/41mk8qsi0gl.jpg",
+      "https://media.beautiful.in/media/catalog/product/cache/7c9a3bac3226bb16a4e00479967ed6c2/3/1/312lfklmdql.jpg",
+      "https://media.beautiful.in/media/catalog/product/cache/7c9a3bac3226bb16a4e00479967ed6c2/4/1/41mrh5bxzjl.jpg",
+      "https://media.beautiful.in/media/catalog/product/cache/7c9a3bac3226bb16a4e00479967ed6c2/6/1/611hqnwjtil.jpg",
+      "https://media.beautiful.in/media/catalog/product/cache/7c9a3bac3226bb16a4e00479967ed6c2/5/1/51izjgmncsl.jpg",
+      "https://media.beautiful.in/media/catalog/product/cache/7c9a3bac3226bb16a4e00479967ed6c2/5/1/51iq7-3bidl.jpg",
+      "https://media.beautiful.in/media/catalog/product/cache/7c9a3bac3226bb16a4e00479967ed6c2/5/1/51i_6_z8tql.jpg",
+      "https://media.beautiful.in/media/catalog/product/cache/7c9a3bac3226bb16a4e00479967ed6c2/6/1/61s2sd3aial.jpg",
+      "https://media.beautiful.in/media/catalog/product/cache/7c9a3bac3226bb16a4e00479967ed6c2/6/1/61nrr7sc6ol.jpg",
+      "https://media.beautiful.in/media/catalog/product/cache/7c9a3bac3226bb16a4e00479967ed6c2/6/1/61jxjq8ihbl.jpg",
+      "https://media.beautiful.in/media/catalog/product/cache/7c9a3bac3226bb16a4e00479967ed6c2/5/1/519-jetncpl.jpg",
+      "https://media.beautiful.in/media/catalog/product/cache/7c9a3bac3226bb16a4e00479967ed6c2/3/1/31r3xyoivdl.jpg"
+    ],
+    "description": "Purifying scalp shampoo infused with antioxidant superberries extract and exfoliating AHA to clear visible flakes and balance excess oil.",
+    "keyIngredients": [
+      "Superberries Extract & AHA",
+      "Vegan Keratin Complex",
+      "Cell Equalizer Cuticle Seal"
+    ],
+    "howToUse": "Apply evenly to wet hair, massage gently into scalp and lengths, then rinse thoroughly.",
+    "variants": [
+      {
+        "label": "250 ml",
+        "price": 1105,
+        "mrp": 1300
+      }
+    ]
+  },
+  {
+    "id": "bf-1900",
+    "slug": "schwarzkopf-professional-osis-mess-up-matte-paste-hair-styling-pomade-for-men-women-medium-hold-dry-texture-non-greasy-matte-finish-easy-to-apply-mould-wash-vegan-formula-100-ml",
+    "category": "hair",
+    "subCategory": "Styling",
+    "brand": "Schwarzkopf Professional",
+    "name": "OSiS+ Mess Up Matte Paste (100 ML)",
+    "subtitle": "100 ml · Salon Film-Forming Styling Polymers · Heat & Humidity Shield",
+    "price": 935,
+    "mrp": 1100,
+    "tag": "Salon Pro",
+    "rating": 4.7,
+    "reviewCount": 118,
+    "inStock": true,
+    "visualForm": "jar",
+    "surfaceTone": "#F3F2F4",
+    "accentTone": "#27272A",
+    "imageUrl": "https://media.beautiful.in/media/catalog/product/cache/7c9a3bac3226bb16a4e00479967ed6c2/5/1/51ah3s21x_l.jpg",
+    "galleryImages": [
+      "https://media.beautiful.in/media/catalog/product/cache/7c9a3bac3226bb16a4e00479967ed6c2/5/1/51ah3s21x_l.jpg",
+      "https://media.beautiful.in/media/catalog/product/cache/7c9a3bac3226bb16a4e00479967ed6c2/5/1/51hwqyhklal.jpg",
+      "https://media.beautiful.in/media/catalog/product/cache/7c9a3bac3226bb16a4e00479967ed6c2/5/1/51-w0csuj-l.jpg",
+      "https://media.beautiful.in/media/catalog/product/cache/7c9a3bac3226bb16a4e00479967ed6c2/6/1/61py-shosml.jpg",
+      "https://media.beautiful.in/media/catalog/product/cache/7c9a3bac3226bb16a4e00479967ed6c2/6/1/61i-8oilswl.jpg",
+      "https://media.beautiful.in/media/catalog/product/cache/7c9a3bac3226bb16a4e00479967ed6c2/6/1/61_ppb0jqal.jpg",
+      "https://media.beautiful.in/media/catalog/product/cache/7c9a3bac3226bb16a4e00479967ed6c2/6/1/61epalvfkzl.jpg"
+    ],
+    "description": "Remouldable matte styling paste providing medium dry texture, piecey separation, and reworked control in a vegan wash-out formula.",
+    "keyIngredients": [
+      "Salon Film-Forming Styling Polymers",
+      "Heat & Humidity Shield",
+      "Lightweight Residue-Free Finish"
+    ],
+    "howToUse": "Apply evenly onto damp or dry hair from mid-lengths to ends before heat styling or shaping your desired texture.",
+    "variants": [
+      {
+        "label": "100 ml",
+        "price": 935,
+        "mrp": 1100
+      }
+    ]
+  },
+  {
+    "id": "bf-1901",
+    "slug": "schwarzkopf-professional-session-label-no-2-the-flexible-hair-spray-300-ml",
+    "category": "hair",
+    "subCategory": "Styling",
+    "brand": "Schwarzkopf Professional",
+    "name": "Session Label No 2 The Flexible Hair Spray (300 ml)",
+    "subtitle": "300 ml · Salon Film-Forming Styling Polymers · Heat & Humidity Shield",
+    "price": 765,
+    "mrp": 850,
+    "tag": "Salon Pro",
+    "rating": 4.7,
+    "reviewCount": 118,
+    "inStock": true,
+    "visualForm": "mist",
+    "surfaceTone": "#F3F2F4",
+    "accentTone": "#27272A",
+    "imageUrl": "https://media.beautiful.in/media/catalog/product/cache/7c9a3bac3226bb16a4e00479967ed6c2/d/4/d4191fewoh-1149249_1.avif",
+    "galleryImages": [
+      "https://media.beautiful.in/media/catalog/product/cache/7c9a3bac3226bb16a4e00479967ed6c2/d/4/d4191fewoh-1149249_1.avif",
+      "https://media.beautiful.in/media/catalog/product/cache/7c9a3bac3226bb16a4e00479967ed6c2/i/p/ipbqaoushb-1149249_2.avif",
+      "https://media.beautiful.in/media/catalog/product/cache/7c9a3bac3226bb16a4e00479967ed6c2/u/a/uamkvs3f2u-1149249_3.jpg",
+      "https://media.beautiful.in/media/catalog/product/cache/7c9a3bac3226bb16a4e00479967ed6c2/v/k/vku4mgt8h-1149249_6.jpg",
+      "https://media.beautiful.in/media/catalog/product/cache/7c9a3bac3226bb16a4e00479967ed6c2/j/p/jp7dm19bm3-1149249_4.jpg",
+      "https://media.beautiful.in/media/catalog/product/cache/7c9a3bac3226bb16a4e00479967ed6c2/h/b/hbidrmbsq2-1149249_5.jpg"
+    ],
+    "description": "Make your hairstyles last longer with the Schwarzkopf Professional OSiS+ Session Label The Flexible Hair Spray (300 ml). This hair-setting spray is formulated as a light-hold solution for setting and styling your hair.",
+    "keyIngredients": [
+      "Salon Film-Forming Styling Polymers",
+      "Heat & Humidity Shield",
+      "Lightweight Residue-Free Finish"
+    ],
+    "howToUse": ". Shake the hairspray bottle well. Hold it upright and spray it all over your hair from 10-12 inches away. Repeat the process for an intense hold.",
+    "variants": [
+      {
+        "label": "300 ml",
+        "price": 765,
+        "mrp": 850
+      }
+    ]
+  },
+  {
+    "id": "bf-1902",
+    "slug": "schwarzkopf-professional-osis-curl-jam-curl-defining-gel-300-ml",
+    "category": "hair",
+    "subCategory": "Styling",
+    "brand": "Schwarzkopf Professional",
+    "name": "OSiS+ Curl Jam - Curl Defining Gel (300 ml)",
+    "subtitle": "300 ml · Salon Film-Forming Styling Polymers · Heat & Humidity Shield",
+    "price": 1275,
+    "mrp": 1500,
+    "tag": "Salon Pro",
+    "rating": 4.7,
+    "reviewCount": 118,
+    "inStock": true,
+    "visualForm": "jar",
+    "surfaceTone": "#F3F2F4",
+    "accentTone": "#27272A",
+    "imageUrl": "https://media.beautiful.in/media/catalog/product/cache/7c9a3bac3226bb16a4e00479967ed6c2/4/1/41skgy_drll._sl1100_.jpg",
+    "galleryImages": [
+      "https://media.beautiful.in/media/catalog/product/cache/7c9a3bac3226bb16a4e00479967ed6c2/4/1/41skgy_drll._sl1100_.jpg",
+      "https://media.beautiful.in/media/catalog/product/cache/7c9a3bac3226bb16a4e00479967ed6c2/5/1/51lajnec37l._sl1100_.jpg",
+      "https://media.beautiful.in/media/catalog/product/cache/7c9a3bac3226bb16a4e00479967ed6c2/5/1/51mbufzv1nl._sl1100_.jpg",
+      "https://media.beautiful.in/media/catalog/product/cache/7c9a3bac3226bb16a4e00479967ed6c2/6/1/618iszhgqrl._sl1100_.jpg",
+      "https://media.beautiful.in/media/catalog/product/cache/7c9a3bac3226bb16a4e00479967ed6c2/6/1/61znpsaf4fl._sl1100_.jpg",
+      "https://media.beautiful.in/media/catalog/product/cache/7c9a3bac3226bb16a4e00479967ed6c2/6/1/61htumzq6vl._sl1100_.jpg"
+    ],
+    "description": "OSiS+ Curl Jam - Curl Defining Gel (300 ml) by Schwarzkopf Professional — salon-grade styling formula engineered for consistent, healthy hair performance.",
+    "keyIngredients": [
+      "Salon Film-Forming Styling Polymers",
+      "Heat & Humidity Shield",
+      "Lightweight Residue-Free Finish"
+    ],
+    "howToUse": "Apply evenly onto damp or dry hair from mid-lengths to ends before heat styling or shaping your desired texture.",
+    "variants": [
+      {
+        "label": "300 ml",
+        "price": 1275,
+        "mrp": 1500
+      }
+    ]
+  },
+  {
+    "id": "bf-1903",
+    "slug": "schwarzkopf-professional-osis-bounty-balm-rich-curl-cream-150-ml",
+    "category": "hair",
+    "subCategory": "Styling",
+    "brand": "Schwarzkopf Professional",
+    "name": "OSiS+ Bounty Balm Rich Curl Cream (150 ml)",
+    "subtitle": "150 ml · Salon Film-Forming Styling Polymers · Heat & Humidity Shield",
+    "price": 1105,
+    "mrp": 1300,
+    "tag": "Salon Pro",
+    "rating": 4.7,
+    "reviewCount": 118,
+    "inStock": true,
+    "visualForm": "jar",
+    "surfaceTone": "#F3F2F4",
+    "accentTone": "#27272A",
+    "imageUrl": "https://media.beautiful.in/media/catalog/product/cache/7c9a3bac3226bb16a4e00479967ed6c2/4/0/4045787936339-1.jpg",
+    "galleryImages": [
+      "https://media.beautiful.in/media/catalog/product/cache/7c9a3bac3226bb16a4e00479967ed6c2/4/0/4045787936339-1.jpg",
+      "https://media.beautiful.in/media/catalog/product/cache/7c9a3bac3226bb16a4e00479967ed6c2/4/0/4045787936339-2.jpg",
+      "https://media.beautiful.in/media/catalog/product/cache/7c9a3bac3226bb16a4e00479967ed6c2/4/0/4045787936339-3.jpg",
+      "https://media.beautiful.in/media/catalog/product/cache/7c9a3bac3226bb16a4e00479967ed6c2/4/0/4045787936339-4.jpg",
+      "https://media.beautiful.in/media/catalog/product/cache/7c9a3bac3226bb16a4e00479967ed6c2/4/0/4045787936339-5.jpg",
+      "https://media.beautiful.in/media/catalog/product/cache/7c9a3bac3226bb16a4e00479967ed6c2/4/0/4045787936339-6.jpg",
+      "https://media.beautiful.in/media/catalog/product/cache/7c9a3bac3226bb16a4e00479967ed6c2/4/0/4045787936339-7.jpg"
+    ],
+    "description": "Schwarzkopf Professional's OSiS+ Bounty Balm enhances curls and waves by reducing frizz, taming flyaways and adding shine and softness.",
+    "keyIngredients": [
+      "Salon Film-Forming Styling Polymers",
+      "Heat & Humidity Shield",
+      "Lightweight Residue-Free Finish"
+    ],
+    "howToUse": "Apply evenly onto damp or dry hair from mid-lengths to ends before heat styling or shaping your desired texture.",
+    "variants": [
+      {
+        "label": "150 ml",
+        "price": 1105,
+        "mrp": 1300
+      }
+    ]
+  },
+  {
+    "id": "bf-1904",
+    "slug": "schwarzkopf-professional-osis-pump-up-volume-paste-85-ml",
+    "category": "hair",
+    "subCategory": "Styling",
+    "brand": "Schwarzkopf Professional",
+    "name": "OSiS+ Pump Up Volume Paste (85 ml)",
+    "subtitle": "85 ml · Salon Film-Forming Styling Polymers · Heat & Humidity Shield",
+    "price": 1275,
+    "mrp": 1500,
+    "rating": 4.5,
+    "reviewCount": 64,
+    "inStock": true,
+    "visualForm": "jar",
+    "surfaceTone": "#F3F2F4",
+    "accentTone": "#27272A",
+    "imageUrl": "https://media.beautiful.in/media/catalog/product/cache/7c9a3bac3226bb16a4e00479967ed6c2/4/0/4045787936575-1.jpg",
+    "galleryImages": [
+      "https://media.beautiful.in/media/catalog/product/cache/7c9a3bac3226bb16a4e00479967ed6c2/4/0/4045787936575-1.jpg",
+      "https://media.beautiful.in/media/catalog/product/cache/7c9a3bac3226bb16a4e00479967ed6c2/4/0/4045787936575-3.jpg",
+      "https://media.beautiful.in/media/catalog/product/cache/7c9a3bac3226bb16a4e00479967ed6c2/4/0/4045787936575-2.jpg"
+    ],
+    "description": "OSIS+ Pump Up multipurpose volume paste , by Schwarzkopf Professional. OSiS+ Pump Up Styling Paste is formulated with a unique blend of starch, sea salt and naturally derived oils.",
+    "keyIngredients": [
+      "Salon Film-Forming Styling Polymers",
+      "Heat & Humidity Shield",
+      "Lightweight Residue-Free Finish"
+    ],
+    "howToUse": "Apply evenly onto damp or dry hair from mid-lengths to ends before heat styling or shaping your desired texture.",
+    "variants": [
+      {
+        "label": "85 ml",
+        "price": 1275,
+        "mrp": 1500
+      }
+    ]
+  },
+  {
+    "id": "bf-1905",
+    "slug": "schwarzkopf-professional-igora-royal-absolutes-absolutes",
+    "category": "hair",
+    "subCategory": "Colour & Beard",
+    "brand": "Schwarzkopf Professional",
+    "name": "Igora Royal Absolutes Hair Colour (60 ml)",
+    "subtitle": "60 ml · Salon Permanent Cream Colour (4 Shades)",
+    "price": 404,
+    "mrp": 425,
+    "tag": "Salon Pro",
+    "rating": 4.8,
+    "reviewCount": 94,
+    "inStock": true,
+    "visualForm": "cleanser",
+    "surfaceTone": "#F8F2F1",
+    "accentTone": "#6B2D36",
+    "imageUrl": "https://media.beautiful.in/media/catalog/product/cache/7c9a3bac3226bb16a4e00479967ed6c2/s/0/s0001_0002_c-ra.jpg",
+    "galleryImages": [
+      "https://media.beautiful.in/media/catalog/product/cache/7c9a3bac3226bb16a4e00479967ed6c2/s/0/s0001_0002_c-ra.jpg",
+      "https://media.beautiful.in/media/catalog/product/cache/7c9a3bac3226bb16a4e00479967ed6c2/s/w/swk_igora-ci-tech_1.jpg",
+      "https://media.beautiful.in/media/catalog/product/cache/7c9a3bac3226bb16a4e00479967ed6c2/s/w/swk_igora-ci-royala_1.jpg",
+      "https://media.beautiful.in/media/catalog/product/cache/7c9a3bac3226bb16a4e00479967ed6c2/s/w/swk_igora-ci-royala_2.jpg"
+    ],
+    "description": "High-definition salon permanent cream hair colour formulated with lipid-carrier technology for intense pigment penetration, luminous shine, and up to 100% grey coverage.",
+    "keyIngredients": [
+      "High-Definition Lipophilic Pigments",
+      "Conditioning Lipid Carrier",
+      "Moringa Oleifera Proteins"
+    ],
+    "howToUse": "Mix 1:1 with Igora Royal Oil Developer in a non-metallic bowl, apply evenly on dry hair, process 30–45 minutes, and rinse thoroughly.",
+    "variants": [
+      {
+        "label": "6-70 Dark Blonde Copper Natural · 60 ml",
+        "price": 404,
+        "mrp": 425,
+        "swatchHex": "#B8562E"
+      },
+      {
+        "label": "7-60 Medium Blonde Chocolate Natural · 60 ml",
+        "price": 405,
+        "mrp": 449,
+        "swatchHex": "#5B392C"
+      },
+      {
+        "label": "7-450 Medium Blonde Beige Gold Natural · 60 ml",
+        "price": 405,
+        "mrp": 449,
+        "swatchHex": "#B89456"
+      },
+      {
+        "label": "6-50 Dark Blonde Gold Natural · 60 ml",
+        "price": 445,
+        "mrp": 490,
+        "swatchHex": "#B89456"
+      }
+    ]
+  },
+  {
+    "id": "bf-1906",
+    "slug": "schwarzkopf-professional-igora-zero-amm-naturals",
+    "category": "hair",
+    "subCategory": "Colour & Beard",
+    "brand": "Schwarzkopf Professional",
+    "name": "Igora Zero Amm Naturals Hair Colour (60 ml)",
+    "subtitle": "60 ml · Zero-Ammonia Permanent (3 Shades)",
+    "price": 495,
+    "mrp": 550,
+    "tag": "Salon Pro",
+    "rating": 4.8,
+    "reviewCount": 94,
+    "inStock": true,
+    "visualForm": "cleanser",
+    "surfaceTone": "#F8F2F1",
+    "accentTone": "#6B2D36",
+    "imageUrl": "https://media.beautiful.in/media/catalog/product/cache/7c9a3bac3226bb16a4e00479967ed6c2/s/0/s0001_0002_c-zamm.jpeg",
+    "galleryImages": [
+      "https://media.beautiful.in/media/catalog/product/cache/7c9a3bac3226bb16a4e00479967ed6c2/s/0/s0001_0002_c-zamm.jpeg",
+      "https://media.beautiful.in/media/catalog/product/cache/7c9a3bac3226bb16a4e00479967ed6c2/s/w/swk_igora-ci-zamm_1.jpg",
+      "https://media.beautiful.in/media/catalog/product/cache/7c9a3bac3226bb16a4e00479967ed6c2/s/w/swk_igora-ci-zamm_2.jpg"
+    ],
+    "description": "Zero-ammonia permanent hair colour cream enriched with phytolipid technology and micronized pigments for true-to-tuft natural coverage without harsh odour.",
+    "keyIngredients": [
+      "High-Definition Lipophilic Pigments",
+      "Conditioning Lipid Carrier",
+      "Moringa Oleifera Proteins"
+    ],
+    "howToUse": "Mix 1:1 with Igora Royal Oil Developer in a non-metallic bowl, apply evenly on dry hair, process 30–45 minutes, and rinse thoroughly.",
+    "variants": [
+      {
+        "label": "3-0 Dark Brown Natural · 60 ml",
+        "price": 495,
+        "mrp": 550,
+        "swatchHex": "#3D2922"
+      },
+      {
+        "label": "4-0 Medium Brown Natural · 60 ml",
+        "price": 525,
+        "mrp": 550,
+        "swatchHex": "#5B392C"
+      },
+      {
+        "label": "5-0 Light Brown Natural · 60 ml",
+        "price": 495,
+        "mrp": 550,
+        "swatchHex": "#6E4C38"
+      }
+    ]
+  },
+  {
+    "id": "bf-1907",
+    "slug": "schwarzkopf-professional-igora-royal-naturals-chocolates",
+    "category": "hair",
+    "subCategory": "Colour & Beard",
+    "brand": "Schwarzkopf Professional",
+    "name": "Igora Royal Chocolates 6-63 Hair Colour (60 ml)",
+    "subtitle": "60 ml · Salon Permanent Cream Colour (1 Shade)",
+    "price": 385,
+    "mrp": 425,
+    "tag": "Salon Pro",
+    "rating": 4.8,
+    "reviewCount": 94,
+    "inStock": true,
+    "visualForm": "cleanser",
+    "surfaceTone": "#F8F2F1",
+    "accentTone": "#6B2D36",
+    "imageUrl": "https://media.beautiful.in/media/catalog/product/cache/7c9a3bac3226bb16a4e00479967ed6c2/s/0/s0001_0002_c-r.jpg",
+    "galleryImages": [
+      "https://media.beautiful.in/media/catalog/product/cache/7c9a3bac3226bb16a4e00479967ed6c2/s/0/s0001_0002_c-r.jpg",
+      "https://media.beautiful.in/media/catalog/product/cache/7c9a3bac3226bb16a4e00479967ed6c2/s/w/swk_igora-ci-tech_1.jpg",
+      "https://media.beautiful.in/media/catalog/product/cache/7c9a3bac3226bb16a4e00479967ed6c2/s/w/swk_igora-ci-royal_1.jpg",
+      "https://media.beautiful.in/media/catalog/product/cache/7c9a3bac3226bb16a4e00479967ed6c2/s/w/swk_igora-ci-royal_2.jpg"
+    ],
+    "description": "High-definition salon permanent cream hair colour formulated with lipid-carrier technology for intense pigment penetration, luminous shine, and up to 100% grey coverage.",
+    "keyIngredients": [
+      "High-Definition Lipophilic Pigments",
+      "Conditioning Lipid Carrier",
+      "Moringa Oleifera Proteins"
+    ],
+    "howToUse": "Mix 1:1 with Igora Royal Oil Developer in a non-metallic bowl, apply evenly on dry hair, process 30–45 minutes, and rinse thoroughly.",
+    "variants": [
+      {
+        "label": "6-63 Dark Blonde Chocolate Matt · 60 ml",
+        "price": 385,
+        "mrp": 425,
+        "swatchHex": "#5B392C"
+      }
+    ]
+  },
+  {
+    "id": "bf-1908",
+    "slug": "schwarzkopf-professional-igora-royal-naturals-highlifts-and-pastels",
+    "category": "hair",
+    "subCategory": "Colour & Beard",
+    "brand": "Schwarzkopf Professional",
+    "name": "Igora Royal Highlifts & Pastels Hair Colour (60 ml)",
+    "subtitle": "60 ml · Salon Permanent Cream Colour (3 Shades)",
+    "price": 357,
+    "mrp": 425,
+    "tag": "Salon Pro",
+    "rating": 4.8,
+    "reviewCount": 94,
+    "inStock": true,
+    "visualForm": "cleanser",
+    "surfaceTone": "#F8F2F1",
+    "accentTone": "#6B2D36",
+    "imageUrl": "https://media.beautiful.in/media/catalog/product/cache/7c9a3bac3226bb16a4e00479967ed6c2/s/0/s0001_0002_c-r.jpg",
+    "galleryImages": [
+      "https://media.beautiful.in/media/catalog/product/cache/7c9a3bac3226bb16a4e00479967ed6c2/s/0/s0001_0002_c-r.jpg",
+      "https://media.beautiful.in/media/catalog/product/cache/7c9a3bac3226bb16a4e00479967ed6c2/s/w/swk_igora-ci-tech_1.jpg",
+      "https://media.beautiful.in/media/catalog/product/cache/7c9a3bac3226bb16a4e00479967ed6c2/s/w/swk_igora-ci-royal_1.jpg",
+      "https://media.beautiful.in/media/catalog/product/cache/7c9a3bac3226bb16a4e00479967ed6c2/s/w/swk_igora-ci-royal_2.jpg"
+    ],
+    "description": "High-definition salon permanent cream hair colour formulated with lipid-carrier technology for intense pigment penetration, luminous shine, and up to 100% grey coverage.",
+    "keyIngredients": [
+      "High-Definition Lipophilic Pigments",
+      "Conditioning Lipid Carrier",
+      "Moringa Oleifera Proteins"
+    ],
+    "howToUse": "Mix 1:1 with Igora Royal Oil Developer in a non-metallic bowl, apply evenly on dry hair, process 30–45 minutes, and rinse thoroughly.",
+    "variants": [
+      {
+        "label": "9,5-49 Pastel Nude · 60 ml",
+        "price": 357,
+        "mrp": 425,
+        "swatchHex": "#7D5C6F"
+      },
+      {
+        "label": "10-21 Ultra Blonde Ash Cendre · 60 ml",
+        "price": 452,
+        "mrp": 475,
+        "swatchHex": "#D8C5A0"
+      },
+      {
+        "label": "10-49 Ultra Blonde Beige Violet · 60 ml",
+        "price": 425,
+        "mrp": 475,
+        "swatchHex": "#7D5C6F"
+      }
+    ]
+  },
+  {
+    "id": "bf-1909",
+    "slug": "schwarzkopf-professional-igora-royal-naturals-beiges-and-golds",
+    "category": "hair",
+    "subCategory": "Colour & Beard",
+    "brand": "Schwarzkopf Professional",
+    "name": "Igora Royal Beiges & Golds Hair Colour (60 ml)",
+    "subtitle": "60 ml · Salon Permanent Cream Colour (4 Shades)",
+    "price": 380,
+    "mrp": 400,
+    "tag": "Salon Pro",
+    "rating": 4.8,
+    "reviewCount": 94,
+    "inStock": true,
+    "visualForm": "cleanser",
+    "surfaceTone": "#F8F2F1",
+    "accentTone": "#6B2D36",
+    "imageUrl": "https://media.beautiful.in/media/catalog/product/cache/7c9a3bac3226bb16a4e00479967ed6c2/s/0/s0001_0002_c-r.jpg",
+    "galleryImages": [
+      "https://media.beautiful.in/media/catalog/product/cache/7c9a3bac3226bb16a4e00479967ed6c2/s/0/s0001_0002_c-r.jpg",
+      "https://media.beautiful.in/media/catalog/product/cache/7c9a3bac3226bb16a4e00479967ed6c2/s/w/swk_igora-ci-tech_1.jpg",
+      "https://media.beautiful.in/media/catalog/product/cache/7c9a3bac3226bb16a4e00479967ed6c2/s/w/swk_igora-ci-royal_1.jpg",
+      "https://media.beautiful.in/media/catalog/product/cache/7c9a3bac3226bb16a4e00479967ed6c2/s/w/swk_igora-ci-royal_2.jpg"
+    ],
+    "description": "High-definition salon permanent cream hair colour formulated with lipid-carrier technology for intense pigment penetration, luminous shine, and up to 100% grey coverage.",
+    "keyIngredients": [
+      "High-Definition Lipophilic Pigments",
+      "Conditioning Lipid Carrier",
+      "Moringa Oleifera Proteins"
+    ],
+    "howToUse": "Mix 1:1 with Igora Royal Oil Developer in a non-metallic bowl, apply evenly on dry hair, process 30–45 minutes, and rinse thoroughly.",
+    "variants": [
+      {
+        "label": "8-4 Light Blonde Beige · 60 ml",
+        "price": 380,
+        "mrp": 400,
+        "swatchHex": "#B89456"
+      },
+      {
+        "label": "6-46 Dark Blonde Beige Chocolate · 60 ml",
+        "price": 385,
+        "mrp": 425,
+        "swatchHex": "#5B392C"
+      },
+      {
+        "label": "6-5 Dark Blonde Gold · 60 ml",
+        "price": 380,
+        "mrp": 400,
+        "swatchHex": "#B89456"
+      },
+      {
+        "label": "9-55 Extra Light Blonde Gold Extra · 60 ml",
+        "price": 425,
+        "mrp": 475,
+        "swatchHex": "#B89456"
+      }
+    ]
+  },
+  {
+    "id": "bf-1910",
+    "slug": "schwarzkopf-professional-igora-royal-naturals-speacialities-booster",
+    "category": "hair",
+    "subCategory": "Colour & Beard",
+    "brand": "Schwarzkopf Professional",
+    "name": "Igora Royal Copper Concentrate 0-77 (60 ml)",
+    "subtitle": "60 ml · Salon Permanent Cream Colour (1 Shade)",
+    "price": 360,
+    "mrp": 400,
+    "tag": "Salon Pro",
+    "rating": 4.8,
+    "reviewCount": 94,
+    "inStock": true,
+    "visualForm": "cleanser",
+    "surfaceTone": "#F8F2F1",
+    "accentTone": "#6B2D36",
+    "imageUrl": "https://media.beautiful.in/media/catalog/product/cache/7c9a3bac3226bb16a4e00479967ed6c2/s/0/s0001_0002_c-r.jpg",
+    "galleryImages": [
+      "https://media.beautiful.in/media/catalog/product/cache/7c9a3bac3226bb16a4e00479967ed6c2/s/0/s0001_0002_c-r.jpg",
+      "https://media.beautiful.in/media/catalog/product/cache/7c9a3bac3226bb16a4e00479967ed6c2/s/w/swk_igora-ci-tech_1.jpg",
+      "https://media.beautiful.in/media/catalog/product/cache/7c9a3bac3226bb16a4e00479967ed6c2/s/w/swk_igora-ci-royal_1.jpg",
+      "https://media.beautiful.in/media/catalog/product/cache/7c9a3bac3226bb16a4e00479967ed6c2/s/w/swk_igora-ci-royal_2.jpg"
+    ],
+    "description": "High-definition salon permanent cream hair colour formulated with lipid-carrier technology for intense pigment penetration, luminous shine, and up to 100% grey coverage.",
+    "keyIngredients": [
+      "High-Definition Lipophilic Pigments",
+      "Conditioning Lipid Carrier",
+      "Moringa Oleifera Proteins"
+    ],
+    "howToUse": "Mix 1:1 with Igora Royal Oil Developer in a non-metallic bowl, apply evenly on dry hair, process 30–45 minutes, and rinse thoroughly.",
+    "variants": [
+      {
+        "label": "0-77 Copper Concentrate · 60 ml",
+        "price": 360,
+        "mrp": 400,
+        "swatchHex": "#B8562E"
+      }
+    ]
+  },
+  {
+    "id": "bf-1911",
+    "slug": "schwarzkopf-professional-igora-royal-naturals-core",
+    "category": "hair",
+    "subCategory": "Colour & Beard",
+    "brand": "Schwarzkopf Professional",
+    "name": "Igora Royal Naturals Core Hair Colour (60 ml)",
+    "subtitle": "60 ml · Salon Permanent Cream Colour (7 Shades)",
+    "price": 385,
+    "mrp": 425,
+    "tag": "Salon Pro",
+    "rating": 4.8,
+    "reviewCount": 94,
+    "inStock": true,
+    "visualForm": "cleanser",
+    "surfaceTone": "#F8F2F1",
+    "accentTone": "#6B2D36",
+    "imageUrl": "https://media.beautiful.in/media/catalog/product/cache/7c9a3bac3226bb16a4e00479967ed6c2/s/0/s0001_0002_c-r.jpg",
+    "galleryImages": [
+      "https://media.beautiful.in/media/catalog/product/cache/7c9a3bac3226bb16a4e00479967ed6c2/s/0/s0001_0002_c-r.jpg",
+      "https://media.beautiful.in/media/catalog/product/cache/7c9a3bac3226bb16a4e00479967ed6c2/s/w/swk_igora-ci-tech_1.jpg",
+      "https://media.beautiful.in/media/catalog/product/cache/7c9a3bac3226bb16a4e00479967ed6c2/s/w/swk_igora-ci-royal_1.jpg",
+      "https://media.beautiful.in/media/catalog/product/cache/7c9a3bac3226bb16a4e00479967ed6c2/s/w/swk_igora-ci-royal_2.jpg",
+      "https://media.beautiful.in/media/catalog/product/cache/7c9a3bac3226bb16a4e00479967ed6c2/s/w/swk_pro-igora_basic-shades.jpg"
+    ],
+    "description": "High-definition salon permanent cream hair colour formulated with lipid-carrier technology for intense pigment penetration, luminous shine, and up to 100% grey coverage.",
+    "keyIngredients": [
+      "High-Definition Lipophilic Pigments",
+      "Conditioning Lipid Carrier",
+      "Moringa Oleifera Proteins"
+    ],
+    "howToUse": "Mix 1:1 with Igora Royal Oil Developer in a non-metallic bowl, apply evenly on dry hair, process 30–45 minutes, and rinse thoroughly.",
+    "variants": [
+      {
+        "label": "1-0 Black Natural · 60 ml",
+        "price": 385,
+        "mrp": 425,
+        "swatchHex": "#1B1918"
+      },
+      {
+        "label": "6-0 Dark Blonde · 60 ml",
+        "price": 385,
+        "mrp": 425,
+        "swatchHex": "#8C6E4B"
+      },
+      {
+        "label": "9-1 Extra Light Blonde Cendre · 60 ml",
+        "price": 385,
+        "mrp": 425,
+        "swatchHex": "#C7AB7A"
+      },
+      {
+        "label": "6-16 Dark Blonde Cendre Chocolate · 60 ml",
+        "price": 385,
+        "mrp": 425,
+        "swatchHex": "#5B392C"
+      },
+      {
+        "label": "3-0 Dark Brown Natural · 60 ml",
+        "price": 435,
+        "mrp": 475,
+        "swatchHex": "#3D2922"
+      },
+      {
+        "label": "4-0 Medium Brown Natural · 60 ml",
+        "price": 462,
+        "mrp": 490,
+        "swatchHex": "#5B392C"
+      },
+      {
+        "label": "5-0 Light Brown Natural · 60 ml",
+        "price": 452,
+        "mrp": 490,
+        "swatchHex": "#6E4C38"
+      }
+    ]
+  },
+  {
+    "id": "bf-1912",
+    "slug": "schwarzkopf-professional-osis-glow-anti-frizz-shine-hair-serum-50-ml",
+    "category": "hair",
+    "subCategory": "Styling",
+    "brand": "Schwarzkopf Professional",
+    "name": "OSiS+ Glow Anti-Frizz Shine Hair Serum (50 ml)",
+    "subtitle": "50 ml · Babassu Oil & Vegan Keratin · Salon Film-Forming Styling Polymers",
+    "price": 960,
+    "mrp": 1200,
+    "tag": "Salon Pro",
+    "rating": 4.7,
+    "reviewCount": 118,
+    "inStock": true,
+    "visualForm": "serum",
+    "surfaceTone": "#F3F2F4",
+    "accentTone": "#27272A",
+    "imageUrl": "https://media.beautiful.in/media/catalog/product/cache/7c9a3bac3226bb16a4e00479967ed6c2/4/0/4045787999754-main.avif",
+    "galleryImages": [
+      "https://media.beautiful.in/media/catalog/product/cache/7c9a3bac3226bb16a4e00479967ed6c2/4/0/4045787999754-main.avif",
+      "https://media.beautiful.in/media/catalog/product/cache/7c9a3bac3226bb16a4e00479967ed6c2/4/0/4045787999754-2.avif",
+      "https://media.beautiful.in/media/catalog/product/cache/7c9a3bac3226bb16a4e00479967ed6c2/4/0/4045787999754-3.jpg",
+      "https://media.beautiful.in/media/catalog/product/cache/7c9a3bac3226bb16a4e00479967ed6c2/4/0/4045787999754-4.avif",
+      "https://media.beautiful.in/media/catalog/product/cache/7c9a3bac3226bb16a4e00479967ed6c2/4/0/4045787999754-5.avif",
+      "https://media.beautiful.in/media/catalog/product/cache/7c9a3bac3226bb16a4e00479967ed6c2/4/0/4045787999754-6.avif",
+      "https://media.beautiful.in/media/catalog/product/cache/7c9a3bac3226bb16a4e00479967ed6c2/4/0/4045787999754-7.avif"
+    ],
+    "description": "OSiS+ Glow Anti-Frizz Shine Hair Serum (50 ml) by Schwarzkopf Professional — salon-grade styling formula engineered for consistent, healthy hair performance.",
+    "keyIngredients": [
+      "Babassu Oil & Vegan Keratin",
+      "Salon Film-Forming Styling Polymers",
+      "Heat & Humidity Shield"
+    ],
+    "howToUse": "Apply evenly onto damp or dry hair from mid-lengths to ends before heat styling or shaping your desired texture.",
+    "variants": [
+      {
+        "label": "50 ml",
+        "price": 960,
+        "mrp": 1200
+      }
+    ]
+  },
+  {
+    "id": "bf-1913",
+    "slug": "schwarzkopf-professional-osis-flatliner-heat-protection-spray-200-ml",
+    "category": "hair",
+    "subCategory": "Styling",
+    "brand": "Schwarzkopf Professional",
+    "name": "OSiS+ Flatliner Heat Protection Spray (200 ml)",
+    "subtitle": "200 ml · Thermal Shield Up to 220°C · Panthenol Conditioning Mist",
+    "price": 1080,
+    "mrp": 1200,
+    "tag": "Salon Pro",
+    "rating": 4.7,
+    "reviewCount": 118,
+    "inStock": true,
+    "visualForm": "mist",
+    "surfaceTone": "#F3F2F4",
+    "accentTone": "#27272A",
+    "imageUrl": "https://media.beautiful.in/media/catalog/product/cache/7c9a3bac3226bb16a4e00479967ed6c2/4/0/4045787999655-main.avif",
+    "galleryImages": [
+      "https://media.beautiful.in/media/catalog/product/cache/7c9a3bac3226bb16a4e00479967ed6c2/4/0/4045787999655-main.avif",
+      "https://media.beautiful.in/media/catalog/product/cache/7c9a3bac3226bb16a4e00479967ed6c2/4/0/4045787999655-2.avif",
+      "https://media.beautiful.in/media/catalog/product/cache/7c9a3bac3226bb16a4e00479967ed6c2/4/0/4045787999655-3.avif",
+      "https://media.beautiful.in/media/catalog/product/cache/7c9a3bac3226bb16a4e00479967ed6c2/4/0/4045787999655-4.avif",
+      "https://media.beautiful.in/media/catalog/product/cache/7c9a3bac3226bb16a4e00479967ed6c2/4/0/4045787999655-5.avif",
+      "https://media.beautiful.in/media/catalog/product/cache/7c9a3bac3226bb16a4e00479967ed6c2/4/0/4045787999655-6.avif",
+      "https://media.beautiful.in/media/catalog/product/cache/7c9a3bac3226bb16a4e00479967ed6c2/4/0/4045787999655-7.avif"
+    ],
+    "description": "The Schwarzkopf OSiS Flatliner is an effective flattening iron hair serum that is formulated with 200",
+    "keyIngredients": [
+      "Thermal Shield Up to 220°C",
+      "Panthenol Conditioning Mist",
+      "Salon Film-Forming Styling Polymers"
+    ],
+    "howToUse": ". Spray on damp hair, then dry completely with a blow dryer. Section the hair and style with a heated device. For a sleek look on very thick hair types, spray on dry hair section by section and iron.",
+    "variants": [
+      {
+        "label": "200 ml",
+        "price": 1080,
+        "mrp": 1200
+      }
+    ]
+  },
+  {
+    "id": "bf-1914",
+    "slug": "schwarzkopf-professional-osis-volume-and-body-grip-extra-strong-mousse-200-ml",
+    "category": "hair",
+    "subCategory": "Styling",
+    "brand": "Schwarzkopf Professional",
+    "name": "OSiS+ Volume & Body Grip Extra Strong Mousse (200 ml)",
+    "subtitle": "200 ml · Salon Film-Forming Styling Polymers · Heat & Humidity Shield",
+    "price": 1080,
+    "mrp": 1200,
+    "rating": 4.5,
+    "reviewCount": 64,
+    "inStock": true,
+    "visualForm": "mask",
+    "surfaceTone": "#F3F2F4",
+    "accentTone": "#27272A",
+    "imageUrl": "https://media.beautiful.in/media/catalog/product/cache/7c9a3bac3226bb16a4e00479967ed6c2/4/0/4045787999679-main.jpg",
+    "galleryImages": [
+      "https://media.beautiful.in/media/catalog/product/cache/7c9a3bac3226bb16a4e00479967ed6c2/4/0/4045787999679-main.jpg",
+      "https://media.beautiful.in/media/catalog/product/cache/7c9a3bac3226bb16a4e00479967ed6c2/4/0/4045787999679-2.jpg",
+      "https://media.beautiful.in/media/catalog/product/cache/7c9a3bac3226bb16a4e00479967ed6c2/4/0/4045787999679-3.jpg",
+      "https://media.beautiful.in/media/catalog/product/cache/7c9a3bac3226bb16a4e00479967ed6c2/4/0/4045787999679-4.jpg",
+      "https://media.beautiful.in/media/catalog/product/cache/7c9a3bac3226bb16a4e00479967ed6c2/4/0/4045787999679-5.jpg",
+      "https://media.beautiful.in/media/catalog/product/cache/7c9a3bac3226bb16a4e00479967ed6c2/4/0/4045787999679-6.jpg",
+      "https://media.beautiful.in/media/catalog/product/cache/7c9a3bac3226bb16a4e00479967ed6c2/4/0/4045787999679-7.jpg"
+    ],
+    "description": "OSiS Grip is an extra strong hold mousse that keeps even coarse hair in its place and protecting it from blow-drying damage.",
+    "keyIngredients": [
+      "Salon Film-Forming Styling Polymers",
+      "Heat & Humidity Shield",
+      "Lightweight Residue-Free Finish"
+    ],
+    "howToUse": "Apply evenly onto damp or dry hair from mid-lengths to ends before heat styling or shaping your desired texture.",
+    "variants": [
+      {
+        "label": "200 ml",
+        "price": 1080,
+        "mrp": 1200
+      }
+    ]
+  },
+  {
+    "id": "bf-1915",
+    "slug": "schwarzkopf-professional-osis-smooth-and-shine-sparkler-shine-spray-300-ml",
+    "category": "hair",
+    "subCategory": "Styling",
+    "brand": "Schwarzkopf Professional",
+    "name": "OSiS+ Smooth & Shine Sparkler Shine Spray (300 ml)",
+    "subtitle": "300 ml · Salon Film-Forming Styling Polymers · Heat & Humidity Shield",
+    "price": 1120,
+    "mrp": 1250,
+    "tag": "Salon Pro",
+    "rating": 4.7,
+    "reviewCount": 118,
+    "inStock": true,
+    "visualForm": "mist",
+    "surfaceTone": "#F3F2F4",
+    "accentTone": "#27272A",
+    "imageUrl": "https://media.beautiful.in/media/catalog/product/cache/7c9a3bac3226bb16a4e00479967ed6c2/4/0/4045787999716-main.jpg",
+    "galleryImages": [
+      "https://media.beautiful.in/media/catalog/product/cache/7c9a3bac3226bb16a4e00479967ed6c2/4/0/4045787999716-main.jpg",
+      "https://media.beautiful.in/media/catalog/product/cache/7c9a3bac3226bb16a4e00479967ed6c2/4/0/4045787999716-2.jpg",
+      "https://media.beautiful.in/media/catalog/product/cache/7c9a3bac3226bb16a4e00479967ed6c2/4/0/4045787999716-3.jpg",
+      "https://media.beautiful.in/media/catalog/product/cache/7c9a3bac3226bb16a4e00479967ed6c2/4/0/4045787999716-4.jpg",
+      "https://media.beautiful.in/media/catalog/product/cache/7c9a3bac3226bb16a4e00479967ed6c2/4/0/4045787999716-5.jpg",
+      "https://media.beautiful.in/media/catalog/product/cache/7c9a3bac3226bb16a4e00479967ed6c2/4/0/4045787999716-6.jpg"
+    ],
+    "description": "OSiS Sparkler is a silicone-free shine spray that provides light conditioning and instant shine for frizz-free, glamourous hair.",
+    "keyIngredients": [
+      "Salon Film-Forming Styling Polymers",
+      "Heat & Humidity Shield",
+      "Lightweight Residue-Free Finish"
+    ],
+    "howToUse": "Apply evenly onto damp or dry hair from mid-lengths to ends before heat styling or shaping your desired texture.",
+    "variants": [
+      {
+        "label": "300 ml",
+        "price": 1120,
+        "mrp": 1250
+      }
+    ]
+  },
+  {
+    "id": "bf-1916",
+    "slug": "essensity-18-vol-5-5-oil-developer-schwarzkopf-professionals-1000-ml",
+    "category": "hair",
+    "subCategory": "Colour & Beard",
+    "brand": "Schwarzkopf Professional",
+    "name": "Essensity 18 Vol. 5.5% Oil Developers (1000 ml)",
+    "subtitle": "1000 ml · High-Definition Lipophilic Color Pigments · Conditioning Oil-Emulsion Hydrogen Peroxide",
+    "price": 840,
+    "mrp": null,
+    "rating": 4.5,
+    "reviewCount": 64,
+    "inStock": true,
+    "visualForm": "cleanser",
+    "surfaceTone": "#F7F1F0",
+    "accentTone": "#7F1D1D",
+    "imageUrl": "https://media.beautiful.in/media/catalog/product/cache/7c9a3bac3226bb16a4e00479967ed6c2/4/0/4045787598476-3.jpg",
+    "galleryImages": [
+      "https://media.beautiful.in/media/catalog/product/cache/7c9a3bac3226bb16a4e00479967ed6c2/4/0/4045787598476-3.jpg",
+      "https://media.beautiful.in/media/catalog/product/cache/7c9a3bac3226bb16a4e00479967ed6c2/4/0/4045787598476-1.jpg",
+      "https://media.beautiful.in/media/catalog/product/cache/7c9a3bac3226bb16a4e00479967ed6c2/4/0/4045787598476-2.jpg"
+    ],
+    "description": "Ammonia-free caring oil developer balanced at 5.5% (18 Vol.) to deliver luminous lift and gentle conditioning alongside Essensity permanent colour.",
+    "keyIngredients": [
+      "High-Definition Lipophilic Color Pigments",
+      "Conditioning Oil-Emulsion Hydrogen Peroxide",
+      "Protective Caring Oils"
+    ],
+    "howToUse": "Use strictly as directed alongside compatible salon colour or lightening powder, wearing protective gloves throughout.",
+    "variants": [
+      {
+        "label": "1000 ml",
+        "price": 840,
+        "mrp": null
+      }
+    ]
+  },
+  {
+    "id": "bf-1917",
+    "slug": "igora-royal-oil-developer-3-10-vol-schwarzkopf-professional-1000-ml",
+    "category": "hair",
+    "subCategory": "Colour & Beard",
+    "brand": "Schwarzkopf Professional",
+    "name": "Igora Royal Oil Developer 3% / 10 Vol. (1000 ml)",
+    "subtitle": "1000 ml · High-Definition Lipophilic Color Pigments · Conditioning Oil-Emulsion Hydrogen Peroxide",
+    "price": 800,
+    "mrp": 880,
+    "tag": "Salon Pro",
+    "rating": 4.7,
+    "reviewCount": 118,
+    "inStock": true,
+    "visualForm": "cleanser",
+    "surfaceTone": "#F7F1F0",
+    "accentTone": "#7F1D1D",
+    "imageUrl": "https://media.beautiful.in/media/catalog/product/cache/7c9a3bac3226bb16a4e00479967ed6c2/4/0/4045787979817-1.jpg",
+    "galleryImages": [
+      "https://media.beautiful.in/media/catalog/product/cache/7c9a3bac3226bb16a4e00479967ed6c2/4/0/4045787979817-1.jpg",
+      "https://media.beautiful.in/media/catalog/product/cache/7c9a3bac3226bb16a4e00479967ed6c2/4/0/4045787979817-2.jpg",
+      "https://media.beautiful.in/media/catalog/product/cache/7c9a3bac3226bb16a4e00479967ed6c2/4/0/4045787979817-3.jpg"
+    ],
+    "description": "Conditioning Igora Royal Oil Developer (3% / 10 Vol.) formulated for crisp darker colour deposits, pastel toning, and gentle cuticle care.",
+    "keyIngredients": [
+      "High-Definition Lipophilic Color Pigments",
+      "Conditioning Oil-Emulsion Hydrogen Peroxide",
+      "Protective Caring Oils"
+    ],
+    "howToUse": "Use strictly as directed alongside compatible salon colour or lightening powder, wearing protective gloves throughout.",
+    "variants": [
+      {
+        "label": "1000 ml",
+        "price": 800,
+        "mrp": 880
+      }
+    ]
+  },
+  {
+    "id": "bf-1918",
+    "slug": "schwarzkopf-professional-bc-bonacure-collagen-volume-boost-whipped-conditioner-150-ml",
+    "category": "hair",
+    "subCategory": "Shampoo & Bond Care",
+    "brand": "Schwarzkopf Professional",
+    "name": "BC Bonacure Collagen Volume Boost Whipped Conditioner (150 ml)",
+    "subtitle": "150 ml · Vegan Collagen Volumizing Matrix · Vegan Keratin Complex",
+    "price": 675,
+    "mrp": 750,
+    "rating": 4.5,
+    "reviewCount": 64,
+    "inStock": true,
+    "visualForm": "shampoo",
+    "surfaceTone": "#F4F4F6",
+    "accentTone": "#1E293B",
+    "imageUrl": "https://media.beautiful.in/media/catalog/product/cache/7c9a3bac3226bb16a4e00479967ed6c2/4/0/4045787429879-1.jpg",
+    "galleryImages": [
+      "https://media.beautiful.in/media/catalog/product/cache/7c9a3bac3226bb16a4e00479967ed6c2/4/0/4045787429879-1.jpg",
+      "https://media.beautiful.in/media/catalog/product/cache/7c9a3bac3226bb16a4e00479967ed6c2/4/0/4045787429879-2.jpg"
+    ],
+    "description": "Schwarzkopf BC Collagen Volume Boost Whipped Conditioner is an airy foam, which weightlessly conditions and detangles fine hair. Infused with panthenol, it adds essential moisture, while hydrolysed collagen helps to restore the hair's elasticity.",
+    "keyIngredients": [
+      "Vegan Collagen Volumizing Matrix",
+      "Vegan Keratin Complex",
+      "Cell Equalizer Cuticle Seal"
+    ],
+    "howToUse": "Apply evenly to wet hair, massage gently into scalp and lengths, then rinse thoroughly.",
+    "variants": [
+      {
+        "label": "150 ml",
+        "price": 675,
+        "mrp": 750
+      }
+    ]
+  },
+  {
+    "id": "bf-1919",
+    "slug": "schwarzkopf-professional-bc-bonacure-hyaluronic-moisture-kick-treatment-masque-200-ml",
+    "category": "hair",
+    "subCategory": "Masks & Treatments",
+    "brand": "Schwarzkopf Professional",
+    "name": "BC Bonacure Hyaluronic Moisture Kick Treatment, Masque (200 ml)",
+    "subtitle": "200 ml · Hydrating Glycerol Complex · Vegan Keratin Complex",
+    "price": 935,
+    "mrp": 1150,
+    "rating": 4.5,
+    "reviewCount": 64,
+    "inStock": true,
+    "visualForm": "jar",
+    "surfaceTone": "#F4F4F6",
+    "accentTone": "#1E293B",
+    "imageUrl": "https://media.beautiful.in/media/catalog/product/cache/7c9a3bac3226bb16a4e00479967ed6c2/4/0/4045787429534-1.jpg",
+    "galleryImages": [
+      "https://media.beautiful.in/media/catalog/product/cache/7c9a3bac3226bb16a4e00479967ed6c2/4/0/4045787429534-1.jpg",
+      "https://media.beautiful.in/media/catalog/product/cache/7c9a3bac3226bb16a4e00479967ed6c2/4/0/4045787429534-2.jpg",
+      "https://media.beautiful.in/media/catalog/product/cache/7c9a3bac3226bb16a4e00479967ed6c2/4/0/4045787429534-3.jpg"
+    ],
+    "description": "Schwarzkopf BC Bonacure Hyaluronic Moisture Kick Treatment contains a light emulsion base. Due to the light emulsion base, the moisturising agents penetrate the hair very quickly, intensively hydrating the inner structure.",
+    "keyIngredients": [
+      "Hydrating Glycerol Complex",
+      "Vegan Keratin Complex",
+      "Cell Equalizer Cuticle Seal"
+    ],
+    "howToUse": "Work through towel-dried mid-lengths and ends, leave on 5–10 minutes for intensive repair, then rinse cleanly.",
+    "variants": [
+      {
+        "label": "200 ml",
+        "price": 935,
+        "mrp": 1150
+      }
+    ]
+  },
+  {
+    "id": "bf-1920",
+    "slug": "schwarzkopf-professional-bc-bonacure-keratin-smooth-perfect-conditioner-200-ml",
+    "category": "hair",
+    "subCategory": "Shampoo & Bond Care",
+    "brand": "Schwarzkopf Professional",
+    "name": "BC Bonacure Keratin Smooth Perfect Conditioner (200 ml)",
+    "subtitle": "200 ml · Babassu Oil & Vegan Keratin · Vegan Keratin Complex",
+    "price": 935,
+    "mrp": 1100,
+    "rating": 4.5,
+    "reviewCount": 64,
+    "inStock": true,
+    "visualForm": "shampoo",
+    "surfaceTone": "#F4F4F6",
+    "accentTone": "#1E293B",
+    "imageUrl": "https://media.beautiful.in/media/catalog/product/cache/7c9a3bac3226bb16a4e00479967ed6c2/4/0/4045787429572-1.jpg",
+    "galleryImages": [
+      "https://media.beautiful.in/media/catalog/product/cache/7c9a3bac3226bb16a4e00479967ed6c2/4/0/4045787429572-1.jpg",
+      "https://media.beautiful.in/media/catalog/product/cache/7c9a3bac3226bb16a4e00479967ed6c2/4/0/4045787429572-2.jpg",
+      "https://media.beautiful.in/media/catalog/product/cache/7c9a3bac3226bb16a4e00479967ed6c2/4/0/4045787429572-3.jpg"
+    ],
+    "description": "Schwarzkopf BC Bonacure Keratin Smooth Perfect Conditioner is a combination of highly effective cationic QUATS that neutralises the negative charges on the hairs surface for long-lasting control, while silicones help to keep hair tamed and straight.",
+    "keyIngredients": [
+      "Babassu Oil & Vegan Keratin",
+      "Vegan Keratin Complex",
+      "Cell Equalizer Cuticle Seal"
+    ],
+    "howToUse": "Apply evenly to wet hair, massage gently into scalp and lengths, then rinse thoroughly.",
+    "variants": [
+      {
+        "label": "200 ml",
+        "price": 935,
+        "mrp": 1100
+      }
+    ]
+  },
+  {
+    "id": "bf-1921",
+    "slug": "schwarzkopf-professional-bc-bonacure-keratin-smooth-perfect-treatment-masque-200-ml",
+    "category": "hair",
+    "subCategory": "Masks & Treatments",
+    "brand": "Schwarzkopf Professional",
+    "name": "BC Bonacure Keratin Smooth Perfect Treatment, Masque (200 ml)",
+    "subtitle": "200 ml · Babassu Oil & Vegan Keratin · Vegan Keratin Complex",
+    "price": 978,
+    "mrp": 1150,
+    "rating": 4.5,
+    "reviewCount": 64,
+    "inStock": true,
+    "visualForm": "jar",
+    "surfaceTone": "#F4F4F6",
+    "accentTone": "#1E293B",
+    "imageUrl": "https://media.beautiful.in/media/catalog/product/cache/7c9a3bac3226bb16a4e00479967ed6c2/5/1/51_zso0o6al._sl1100_.jpg",
+    "galleryImages": [
+      "https://media.beautiful.in/media/catalog/product/cache/7c9a3bac3226bb16a4e00479967ed6c2/5/1/51_zso0o6al._sl1100_.jpg",
+      "https://media.beautiful.in/media/catalog/product/cache/7c9a3bac3226bb16a4e00479967ed6c2/5/1/51kbibzmaul._sl1100_.jpg",
+      "https://media.beautiful.in/media/catalog/product/cache/7c9a3bac3226bb16a4e00479967ed6c2/6/1/61larymkbkl._sl1100_.jpg",
+      "https://media.beautiful.in/media/catalog/product/cache/7c9a3bac3226bb16a4e00479967ed6c2/6/1/61qnlywdtml._sl1100_.jpg",
+      "https://media.beautiful.in/media/catalog/product/cache/7c9a3bac3226bb16a4e00479967ed6c2/6/1/61jhb-qtbhl._sl1100_.jpg",
+      "https://media.beautiful.in/media/catalog/product/cache/7c9a3bac3226bb16a4e00479967ed6c2/5/1/514g2ftt1cl._sl1100_.jpg",
+      "https://media.beautiful.in/media/catalog/product/cache/7c9a3bac3226bb16a4e00479967ed6c2/6/1/61snrsgwmel._sl1100_.jpg",
+      "https://media.beautiful.in/media/catalog/product/cache/7c9a3bac3226bb16a4e00479967ed6c2/5/1/51xeugixqvl._sl1100_.jpg"
+    ],
+    "description": "Schwarzkopf Professional BC Bonacure Smooth Perfect Treatment intensively repairs the internal hair structure, shielding the hair during the smoothing process, smoothing down unmanageable hair and giving unmanageable hair a soft, smoothing touch for a mirror-like shine.",
+    "keyIngredients": [
+      "Babassu Oil & Vegan Keratin",
+      "Vegan Keratin Complex",
+      "Cell Equalizer Cuticle Seal"
+    ],
+    "howToUse": "Work through towel-dried mid-lengths and ends, leave on 5–10 minutes for intensive repair, then rinse cleanly.",
+    "variants": [
+      {
+        "label": "200 ml",
+        "price": 978,
+        "mrp": 1150
+      }
+    ]
+  },
+  {
+    "id": "bf-1922",
+    "slug": "schwarzkopf-professional-bc-bonacure-peptide-repair-rescue-nutri-sheild-serum-28-ml-28-ml",
+    "category": "hair",
+    "subCategory": "Masks & Treatments",
+    "brand": "Schwarzkopf Professional",
+    "name": "BC Bonacure Peptide Repair Rescue Nutri Shield Serum (28 ml + 28 ml)",
+    "subtitle": "28 ml + 28 ml · Arginine & Biomimetic Peptides · Vegan Keratin Complex",
+    "price": 660,
+    "mrp": 735,
+    "rating": 4.5,
+    "reviewCount": 64,
+    "inStock": true,
+    "visualForm": "serum",
+    "surfaceTone": "#F4F4F6",
+    "accentTone": "#1E293B",
+    "imageUrl": "https://media.beautiful.in/media/catalog/product/cache/7c9a3bac3226bb16a4e00479967ed6c2/4/0/4045787430646-1.jpg",
+    "galleryImages": [
+      "https://media.beautiful.in/media/catalog/product/cache/7c9a3bac3226bb16a4e00479967ed6c2/4/0/4045787430646-1.jpg",
+      "https://media.beautiful.in/media/catalog/product/cache/7c9a3bac3226bb16a4e00479967ed6c2/4/0/4045787430646-2.jpg",
+      "https://media.beautiful.in/media/catalog/product/cache/7c9a3bac3226bb16a4e00479967ed6c2/4/0/4045787430646-3.jpg"
+    ],
+    "description": "Schwarzkopf BC Bonacure Peptide Repair Rescue Nutri-Shield Serum is a double-benefit formula that works for total repair and heat protection. It refills inner hair structure, resurfaces irregularities and protects hair from styling heat of up to 220 C, as well as UV rays.",
+    "keyIngredients": [
+      "Arginine & Biomimetic Peptides",
+      "Vegan Keratin Complex",
+      "Cell Equalizer Cuticle Seal"
+    ],
+    "howToUse": "Work through towel-dried mid-lengths and ends, leave on 5–10 minutes for intensive repair, then rinse cleanly.",
+    "variants": [
+      {
+        "label": "28 ml + 28 ml",
+        "price": 660,
+        "mrp": 735
+      }
+    ]
+  },
+  {
+    "id": "bf-1923",
+    "slug": "schwarzkopf-professional-bc-bonacure-repair-rescue-spray-conditioner-200-ml",
+    "category": "hair",
+    "subCategory": "Shampoo & Bond Care",
+    "brand": "Schwarzkopf Professional",
+    "name": "BC Bonacure Repair Rescue Spray Conditioner (200 ml)",
+    "subtitle": "200 ml · Arginine & Biomimetic Peptides · Vegan Keratin Complex",
+    "price": 880,
+    "mrp": 1100,
+    "tag": "Salon Pro",
+    "rating": 4.7,
+    "reviewCount": 118,
+    "inStock": true,
+    "visualForm": "shampoo",
+    "surfaceTone": "#F4F4F6",
+    "accentTone": "#1E293B",
+    "imageUrl": "https://media.beautiful.in/media/catalog/product/cache/7c9a3bac3226bb16a4e00479967ed6c2/4/0/4045787723052-main.avif",
+    "galleryImages": [
+      "https://media.beautiful.in/media/catalog/product/cache/7c9a3bac3226bb16a4e00479967ed6c2/4/0/4045787723052-main.avif",
+      "https://media.beautiful.in/media/catalog/product/cache/7c9a3bac3226bb16a4e00479967ed6c2/4/0/4045787723052-2.avif",
+      "https://media.beautiful.in/media/catalog/product/cache/7c9a3bac3226bb16a4e00479967ed6c2/4/0/4045787723052-3.avif",
+      "https://media.beautiful.in/media/catalog/product/cache/7c9a3bac3226bb16a4e00479967ed6c2/4/0/4045787723052-4.avif",
+      "https://media.beautiful.in/media/catalog/product/cache/7c9a3bac3226bb16a4e00479967ed6c2/4/0/4045787723052-5.avif",
+      "https://media.beautiful.in/media/catalog/product/cache/7c9a3bac3226bb16a4e00479967ed6c2/4/0/4045787723052-6.avif",
+      "https://media.beautiful.in/media/catalog/product/cache/7c9a3bac3226bb16a4e00479967ed6c2/4/0/4045787723052-7.avif",
+      "https://media.beautiful.in/media/catalog/product/cache/7c9a3bac3226bb16a4e00479967ed6c2/4/0/4045787723052-8.avif"
+    ],
+    "description": "Revive your hair and keep it healthy with the Schwarzkopf Professional Bonacure Repair Rescue Spray Conditioner With Arginine (200ml). Infused with arginine, this hair-strengthening conditioner smoothens your hair, making detangling a breeze.",
+    "keyIngredients": [
+      "Arginine & Biomimetic Peptides",
+      "Vegan Keratin Complex",
+      "Cell Equalizer Cuticle Seal"
+    ],
+    "howToUse": "Apply evenly to wet hair, massage gently into scalp and lengths, then rinse thoroughly.",
+    "variants": [
+      {
+        "label": "200 ml",
+        "price": 880,
+        "mrp": 1100
+      }
+    ]
+  },
+  {
+    "id": "bf-1924",
+    "slug": "schwarzkopf-professional-bonacure-repair-rescue-treatment-with-arginine-200ml",
+    "category": "hair",
+    "subCategory": "Masks & Treatments",
+    "brand": "Schwarzkopf Professional",
+    "name": "Bonacure Repair Rescue Treatment With Arginine (200ml)",
+    "subtitle": "200ml · Arginine & Biomimetic Peptides · Vegan Keratin Complex",
+    "price": 977,
+    "mrp": 1150,
+    "tag": "Salon Pro",
+    "rating": 4.7,
+    "reviewCount": 118,
+    "inStock": true,
+    "visualForm": "mask",
+    "surfaceTone": "#F4F4F6",
+    "accentTone": "#1E293B",
+    "imageUrl": "https://media.beautiful.in/media/catalog/product/cache/7c9a3bac3226bb16a4e00479967ed6c2/f/6/f6ddd694045787429077s_gs.avif",
+    "galleryImages": [
+      "https://media.beautiful.in/media/catalog/product/cache/7c9a3bac3226bb16a4e00479967ed6c2/f/6/f6ddd694045787429077s_gs.avif",
+      "https://media.beautiful.in/media/catalog/product/cache/7c9a3bac3226bb16a4e00479967ed6c2/f/6/f6ddd694045787429077s_12.avif",
+      "https://media.beautiful.in/media/catalog/product/cache/7c9a3bac3226bb16a4e00479967ed6c2/f/6/f6ddd694045787429077s_11.avif",
+      "https://media.beautiful.in/media/catalog/product/cache/7c9a3bac3226bb16a4e00479967ed6c2/f/6/f6ddd694045787429077s_10.avif",
+      "https://media.beautiful.in/media/catalog/product/cache/7c9a3bac3226bb16a4e00479967ed6c2/f/6/f6ddd694045787429077s_9.avif",
+      "https://media.beautiful.in/media/catalog/product/cache/7c9a3bac3226bb16a4e00479967ed6c2/f/6/f6ddd694045787429077s_8.avif",
+      "https://media.beautiful.in/media/catalog/product/cache/7c9a3bac3226bb16a4e00479967ed6c2/f/6/f6ddd694045787429077s_7.avif",
+      "https://media.beautiful.in/media/catalog/product/cache/7c9a3bac3226bb16a4e00479967ed6c2/f/6/f6ddd694045787429077s_6.avif",
+      "https://media.beautiful.in/media/catalog/product/cache/7c9a3bac3226bb16a4e00479967ed6c2/f/6/f6ddd694045787429077s_5.avif",
+      "https://media.beautiful.in/media/catalog/product/cache/7c9a3bac3226bb16a4e00479967ed6c2/f/6/f6ddd694045787429077s_4.avif",
+      "https://media.beautiful.in/media/catalog/product/cache/7c9a3bac3226bb16a4e00479967ed6c2/f/6/f6ddd694045787429077s_3.avif",
+      "https://media.beautiful.in/media/catalog/product/cache/7c9a3bac3226bb16a4e00479967ed6c2/f/6/f6ddd694045787429077s_2.avif",
+      "https://media.beautiful.in/media/catalog/product/cache/7c9a3bac3226bb16a4e00479967ed6c2/f/6/f6ddd694045787429077s_1.avif"
+    ],
+    "description": "BC Bonacure range is powered with Vegan Keratin Complex and Cell Equalizer Technology. Vegan Keratin Complex helps improve cortex strength and Cell Equalizer helps repair the outer cuticle of the hair.",
+    "keyIngredients": [
+      "Arginine & Biomimetic Peptides",
+      "Vegan Keratin Complex",
+      "Cell Equalizer Cuticle Seal"
+    ],
+    "howToUse": "Work through towel-dried mid-lengths and ends, leave on 5–10 minutes for intensive repair, then rinse cleanly.",
+    "variants": [
+      {
+        "label": "200ml",
+        "price": 977,
+        "mrp": 1150
+      }
+    ]
+  },
+  {
+    "id": "bf-1925",
+    "slug": "schwarzkopf-professional-bonacure-color-freeze-shampoo-ph-4-5-250ml",
+    "category": "hair",
+    "subCategory": "Shampoo & Bond Care",
+    "brand": "Schwarzkopf Professional",
+    "name": "Bonacure Color Freeze Shampoo pH 4.5 (250 ml)",
+    "subtitle": "250 ml · pH 4.5 Balancer Technology · Vegan Keratin Complex",
+    "price": 977,
+    "mrp": 1150,
+    "tag": "Salon Pro",
+    "rating": 4.7,
+    "reviewCount": 118,
+    "inStock": true,
+    "visualForm": "shampoo",
+    "surfaceTone": "#F4F4F6",
+    "accentTone": "#1E293B",
+    "imageUrl": "https://media.beautiful.in/media/catalog/product/cache/7c9a3bac3226bb16a4e00479967ed6c2/4/f/4f199a84045787428759_1.avif",
+    "galleryImages": [
+      "https://media.beautiful.in/media/catalog/product/cache/7c9a3bac3226bb16a4e00479967ed6c2/4/f/4f199a84045787428759_1.avif",
+      "https://media.beautiful.in/media/catalog/product/cache/7c9a3bac3226bb16a4e00479967ed6c2/4/f/4f199a84045787428759_2.avif",
+      "https://media.beautiful.in/media/catalog/product/cache/7c9a3bac3226bb16a4e00479967ed6c2/4/f/4f199a84045787428759_3.avif",
+      "https://media.beautiful.in/media/catalog/product/cache/7c9a3bac3226bb16a4e00479967ed6c2/4/f/4f199a84045787428759_4.avif",
+      "https://media.beautiful.in/media/catalog/product/cache/7c9a3bac3226bb16a4e00479967ed6c2/4/f/4f199a84045787428759_5.avif",
+      "https://media.beautiful.in/media/catalog/product/cache/7c9a3bac3226bb16a4e00479967ed6c2/4/f/4f199a84045787428759_6.avif",
+      "https://media.beautiful.in/media/catalog/product/cache/7c9a3bac3226bb16a4e00479967ed6c2/4/f/4f199a84045787428759_7.avif",
+      "https://media.beautiful.in/media/catalog/product/cache/7c9a3bac3226bb16a4e00479967ed6c2/4/f/4f199a84045787428759_8.avif",
+      "https://media.beautiful.in/media/catalog/product/cache/7c9a3bac3226bb16a4e00479967ed6c2/4/f/4f199a84045787428759_9.avif",
+      "https://media.beautiful.in/media/catalog/product/cache/7c9a3bac3226bb16a4e00479967ed6c2/4/f/4f199a84045787428759_10.avif",
+      "https://media.beautiful.in/media/catalog/product/cache/7c9a3bac3226bb16a4e00479967ed6c2/4/f/4f199a84045787428759_11.avif",
+      "https://media.beautiful.in/media/catalog/product/cache/7c9a3bac3226bb16a4e00479967ed6c2/4/f/4f199a84045787428759_12.avif"
+    ],
+    "description": "Schwarzkopf Professional BC Bonacure Color Freeze Sulfate-Free Shampoo is a gentle formula for color-treated hair, that brings hair to its optimal pH 4.5 level to perfectly freeze color pigments. The shampoo lightly cleanses your hair without compromising its colour.",
+    "keyIngredients": [
+      "pH 4.5 Balancer Technology",
+      "Vegan Keratin Complex",
+      "Cell Equalizer Cuticle Seal"
+    ],
+    "howToUse": "Apply evenly to wet hair, massage gently into scalp and lengths, then rinse thoroughly.",
+    "variants": [
+      {
+        "label": "250 ml",
+        "price": 977,
+        "mrp": 1150
+      }
+    ]
+  },
+  {
+    "id": "bf-1926",
+    "slug": "schwarzkopf-professional-bc-bonacure-ph4-5-color-freeze-silver-sulfate-free-micellar-shampoo-250-ml",
+    "category": "hair",
+    "subCategory": "Shampoo & Bond Care",
+    "brand": "Schwarzkopf Professional",
+    "name": "BC Bonacure pH 4.5 Color Freeze Silver Sulfate Free Micellar Shampoo (250 ml)",
+    "subtitle": "250 ml · pH 4.5 Balancer Technology · Direct Violet Neutralizing Pigments",
+    "price": 805,
+    "mrp": 1000,
+    "rating": 4.5,
+    "reviewCount": 64,
+    "inStock": true,
+    "visualForm": "shampoo",
+    "surfaceTone": "#F4F4F6",
+    "accentTone": "#1E293B",
+    "imageUrl": "https://media.beautiful.in/media/catalog/product/cache/7c9a3bac3226bb16a4e00479967ed6c2/4/0/4045787430134-1.jpg",
+    "galleryImages": [
+      "https://media.beautiful.in/media/catalog/product/cache/7c9a3bac3226bb16a4e00479967ed6c2/4/0/4045787430134-1.jpg",
+      "https://media.beautiful.in/media/catalog/product/cache/7c9a3bac3226bb16a4e00479967ed6c2/4/0/4045787430134-2.jpg",
+      "https://media.beautiful.in/media/catalog/product/cache/7c9a3bac3226bb16a4e00479967ed6c2/4/0/4045787430134-3.jpg"
+    ],
+    "description": "Schwarzkopf biomimetic Bonacure colour freeze silver shampoo cleanses and protects lightened or grey hair from yellowing. Its new technology works at a cellular level to restore the inner hair structure and form a sealing matrix on the surface.",
+    "keyIngredients": [
+      "pH 4.5 Balancer Technology",
+      "Direct Violet Neutralizing Pigments",
+      "Vegan Keratin Complex"
+    ],
+    "howToUse": "Apply evenly to wet hair, massage gently into scalp and lengths, then rinse thoroughly.",
+    "variants": [
+      {
+        "label": "250 ml",
+        "price": 805,
+        "mrp": 1000
+      }
+    ]
+  },
+  {
+    "id": "bf-1927",
+    "slug": "osis+-2-curl-honey-curl-cream-schwarzkopf-professional-150-ml",
+    "category": "hair",
+    "subCategory": "Styling",
+    "brand": "Schwarzkopf Professional",
+    "name": "OSiS+ 2 Curl Honey - Curl Cream (150 ml)",
+    "subtitle": "150 ml · Salon Film-Forming Styling Polymers · Heat & Humidity Shield",
+    "price": 748,
+    "mrp": 785,
+    "rating": 4.5,
+    "reviewCount": 64,
+    "inStock": true,
+    "visualForm": "mask",
+    "surfaceTone": "#F3F2F4",
+    "accentTone": "#27272A",
+    "imageUrl": "https://media.beautiful.in/media/catalog/product/cache/7c9a3bac3226bb16a4e00479967ed6c2/s/w/swk_pro-osis-2-curl_honey_00f741fe-9025-4ac7-a4ac-33ffdaf08ffb.jpg",
+    "galleryImages": [
+      "https://media.beautiful.in/media/catalog/product/cache/7c9a3bac3226bb16a4e00479967ed6c2/s/w/swk_pro-osis-2-curl_honey_00f741fe-9025-4ac7-a4ac-33ffdaf08ffb.jpg",
+      "https://media.beautiful.in/media/catalog/product/cache/7c9a3bac3226bb16a4e00479967ed6c2/s/w/swk_pro-osis-common-1.jpg"
+    ],
+    "description": "The Schwarzkopf Professional OSiS+ Curl Honey gives your hair a natural definition and bounce. Perfect for unruly curls, the Osis+ Curl Honey is a medium control curling cream ideal that defines natural coarse, frizzy curls & waves.",
+    "keyIngredients": [
+      "Salon Film-Forming Styling Polymers",
+      "Heat & Humidity Shield",
+      "Lightweight Residue-Free Finish"
+    ],
+    "howToUse": "Apply evenly onto damp or dry hair from mid-lengths to ends before heat styling or shaping your desired texture.",
+    "variants": [
+      {
+        "label": "150 ml",
+        "price": 748,
+        "mrp": 785
+      }
+    ]
+  },
+  {
+    "id": "bf-1928",
+    "slug": "osis-3-g-force-strong-hold-gel-schwarzkopf-professional-150-ml",
+    "category": "hair",
+    "subCategory": "Styling",
+    "brand": "Schwarzkopf Professional",
+    "name": "OSiS+ 3 G.Force - Strong Hold Gel (150 ml)",
+    "subtitle": "150 ml · Salon Film-Forming Styling Polymers · Heat & Humidity Shield",
+    "price": 684,
+    "mrp": 760,
+    "rating": 4.5,
+    "reviewCount": 64,
+    "inStock": true,
+    "visualForm": "jar",
+    "surfaceTone": "#F3F2F4",
+    "accentTone": "#27272A",
+    "imageUrl": "https://media.beautiful.in/media/catalog/product/cache/7c9a3bac3226bb16a4e00479967ed6c2/4/0/4045787314533-1.jpg",
+    "galleryImages": [
+      "https://media.beautiful.in/media/catalog/product/cache/7c9a3bac3226bb16a4e00479967ed6c2/4/0/4045787314533-1.jpg",
+      "https://media.beautiful.in/media/catalog/product/cache/7c9a3bac3226bb16a4e00479967ed6c2/4/0/4045787314533-2.jpg"
+    ],
+    "description": "The Schwarzkopf Professional OSiS+ G.Force is a extreme hold gel that lets you spike it up or gel it down. Do the hip, funky hair or go slick and sophisticated! Guaranteed super strong texture control and extreme lasting definition and hold. Bring out the unique YOU! Features:",
+    "keyIngredients": [
+      "Salon Film-Forming Styling Polymers",
+      "Heat & Humidity Shield",
+      "Lightweight Residue-Free Finish"
+    ],
+    "howToUse": "Apply evenly onto damp or dry hair from mid-lengths to ends before heat styling or shaping your desired texture.",
+    "variants": [
+      {
+        "label": "150 ml",
+        "price": 684,
+        "mrp": 760
+      }
+    ]
+  },
+  {
+    "id": "bf-1929",
+    "slug": "osis-3-thrill-fiber-gum-schwarzkopf-professional-100-ml",
+    "category": "hair",
+    "subCategory": "Styling",
+    "brand": "Schwarzkopf Professional",
+    "name": "OSiS+ 3 Thrill - Fiber Gum (100 ml)",
+    "subtitle": "100 ml · Salon Film-Forming Styling Polymers · Heat & Humidity Shield",
+    "price": 1105,
+    "mrp": 1300,
+    "rating": 4.5,
+    "reviewCount": 64,
+    "inStock": true,
+    "visualForm": "jar",
+    "surfaceTone": "#F3F2F4",
+    "accentTone": "#27272A",
+    "imageUrl": "https://media.beautiful.in/media/catalog/product/cache/7c9a3bac3226bb16a4e00479967ed6c2/8/3/839288cschwa00000041_2511231_1.avif",
+    "galleryImages": [
+      "https://media.beautiful.in/media/catalog/product/cache/7c9a3bac3226bb16a4e00479967ed6c2/8/3/839288cschwa00000041_2511231_1.avif",
+      "https://media.beautiful.in/media/catalog/product/cache/7c9a3bac3226bb16a4e00479967ed6c2/8/3/839288cschwa00000041_2511237_1.avif",
+      "https://media.beautiful.in/media/catalog/product/cache/7c9a3bac3226bb16a4e00479967ed6c2/8/3/839288cschwa00000041_2511236_1.avif",
+      "https://media.beautiful.in/media/catalog/product/cache/7c9a3bac3226bb16a4e00479967ed6c2/8/3/839288cschwa00000041_2511235_1.avif",
+      "https://media.beautiful.in/media/catalog/product/cache/7c9a3bac3226bb16a4e00479967ed6c2/8/3/839288cschwa00000041_2511234_1.avif",
+      "https://media.beautiful.in/media/catalog/product/cache/7c9a3bac3226bb16a4e00479967ed6c2/8/3/839288cschwa00000041_2511233_1.avif",
+      "https://media.beautiful.in/media/catalog/product/cache/7c9a3bac3226bb16a4e00479967ed6c2/8/3/839288cschwa00000041_2511232_1.avif"
+    ],
+    "description": "The Schwarzkopf Professional OSiS+ Thrill is a fibre gum for daily styling which assists in calming frizz and makes your hair looks glossy with a mirror-like shine. Features: · Mega elastic fibers with amazing fibre consistency. · Strong texture control. · Shine and separation.",
+    "keyIngredients": [
+      "Salon Film-Forming Styling Polymers",
+      "Heat & Humidity Shield",
+      "Lightweight Residue-Free Finish"
+    ],
+    "howToUse": "Apply evenly onto damp or dry hair from mid-lengths to ends before heat styling or shaping your desired texture.",
+    "variants": [
+      {
+        "label": "100 ml",
+        "price": 1105,
+        "mrp": 1300
+      }
+    ]
+  },
+  {
+    "id": "bf-1930",
+    "slug": "igora-royal-oil-developer-6-20-vol-schwarzkopf-professional-1000-ml",
+    "category": "hair",
+    "subCategory": "Colour & Beard",
+    "brand": "Schwarzkopf Professional",
+    "name": "Igora Royal Oil Developer 6% / 20 Vol. (1000 ml)",
+    "subtitle": "1000 ml · High-Definition Lipophilic Color Pigments · Conditioning Oil-Emulsion Hydrogen Peroxide",
+    "price": 887,
+    "mrp": 940,
+    "tag": "Salon Pro",
+    "rating": 4.7,
+    "reviewCount": 118,
+    "inStock": true,
+    "visualForm": "cleanser",
+    "surfaceTone": "#F7F1F0",
+    "accentTone": "#7F1D1D",
+    "imageUrl": "https://media.beautiful.in/media/catalog/product/cache/7c9a3bac3226bb16a4e00479967ed6c2/4/0/4045787979855-1.jpg",
+    "galleryImages": [
+      "https://media.beautiful.in/media/catalog/product/cache/7c9a3bac3226bb16a4e00479967ed6c2/4/0/4045787979855-1.jpg",
+      "https://media.beautiful.in/media/catalog/product/cache/7c9a3bac3226bb16a4e00479967ed6c2/4/0/4045787979855-2.jpg",
+      "https://media.beautiful.in/media/catalog/product/cache/7c9a3bac3226bb16a4e00479967ed6c2/4/0/4045787979855-3.jpg",
+      "https://media.beautiful.in/media/catalog/product/cache/7c9a3bac3226bb16a4e00479967ed6c2/4/0/4045787979855-4.jpg"
+    ],
+    "description": "Classic salon Igora Royal Oil Developer (6% / 20 Vol.) designed for 100% white hair coverage and 1–2 levels of uniform lift.",
+    "keyIngredients": [
+      "High-Definition Lipophilic Color Pigments",
+      "Conditioning Oil-Emulsion Hydrogen Peroxide",
+      "Protective Caring Oils"
+    ],
+    "howToUse": "Use strictly as directed alongside compatible salon colour or lightening powder, wearing protective gloves throughout.",
+    "variants": [
+      {
+        "label": "1000 ml",
+        "price": 887,
+        "mrp": 940
+      }
+    ]
+  },
+  {
+    "id": "bf-1931",
+    "slug": "schwarzkopf-pro-styling-heat-protection-spray-250-ml",
+    "category": "hair",
+    "subCategory": "Styling",
+    "brand": "Schwarzkopf Professional",
+    "name": "Pro Styling Heat Protection Spray (250 ml)",
+    "subtitle": "250 ml · Thermal Shield Up to 220°C · Panthenol Conditioning Mist",
+    "price": 685,
+    "mrp": null,
+    "rating": 4.5,
+    "reviewCount": 64,
+    "inStock": true,
+    "visualForm": "mist",
+    "surfaceTone": "#F3F2F4",
+    "accentTone": "#27272A",
+    "imageUrl": "https://media.beautiful.in/media/catalog/product/cache/7c9a3bac3226bb16a4e00479967ed6c2/5/0/5012583204558-1.jpg",
+    "galleryImages": [
+      "https://media.beautiful.in/media/catalog/product/cache/7c9a3bac3226bb16a4e00479967ed6c2/5/0/5012583204558-1.jpg"
+    ],
+    "description": "Taft Heat Protection Spray shields hair from thermal styling temperatures up to 220°C while delivering lightweight frizz control and natural shine.",
+    "keyIngredients": [
+      "Thermal Shield Up to 220°C",
+      "Panthenol Conditioning Mist",
+      "Heat & Humidity Shield"
+    ],
+    "howToUse": "Apply evenly onto damp or dry hair from mid-lengths to ends before heat styling or shaping your desired texture.",
+    "variants": [
+      {
+        "label": "250 ml",
+        "price": 685,
+        "mrp": null
+      }
+    ]
+  },
+  {
+    "id": "bf-1932",
+    "slug": "schwarzkopf-professional-p-spray-laque-super-strong-hold-spray-500ml",
+    "category": "hair",
+    "subCategory": "Styling",
+    "brand": "Schwarzkopf Professional",
+    "name": "OSiS+ Session Extra Strong Hold Hair Spray (500 ml)",
+    "subtitle": "500 ml · Salon Film-Forming Styling Polymers · Heat & Humidity Shield",
+    "price": 2185,
+    "mrp": null,
+    "rating": 4.5,
+    "reviewCount": 64,
+    "inStock": true,
+    "visualForm": "mist",
+    "surfaceTone": "#F3F2F4",
+    "accentTone": "#27272A",
+    "imageUrl": "https://media.beautiful.in/media/catalog/product/cache/7c9a3bac3226bb16a4e00479967ed6c2/4/0/4045787669886-1.jpg",
+    "galleryImages": [
+      "https://media.beautiful.in/media/catalog/product/cache/7c9a3bac3226bb16a4e00479967ed6c2/4/0/4045787669886-1.jpg"
+    ],
+    "description": "Extra-strong micro-fine salon finishing spray delivering long-lasting architectural hold, humidity defense, and easy brush-out without flaking.",
+    "keyIngredients": [
+      "Salon Film-Forming Styling Polymers",
+      "Heat & Humidity Shield",
+      "Lightweight Residue-Free Finish"
+    ],
+    "howToUse": "Apply evenly onto damp or dry hair from mid-lengths to ends before heat styling or shaping your desired texture.",
+    "variants": [
+      {
+        "label": "500 ml",
+        "price": 2185,
+        "mrp": null
+      }
+    ]
+  },
+  {
+    "id": "bf-1933",
+    "slug": "schwarzkopf-professional-bonacure-bc-keratin-smooth-perfect-micellar-shampoo-1000-ml",
+    "category": "hair",
+    "subCategory": "Shampoo & Bond Care",
+    "brand": "Schwarzkopf Professional",
+    "name": "Bonacure BC Keratin Smooth Perfect Micellar Shampoo (1000 ml)",
+    "subtitle": "1000 ml · Babassu Oil & Vegan Keratin · Vegan Keratin Complex",
+    "price": 1750,
+    "mrp": null,
+    "rating": 4.5,
+    "reviewCount": 64,
+    "inStock": true,
+    "visualForm": "shampoo",
+    "surfaceTone": "#F4F4F6",
+    "accentTone": "#1E293B",
+    "imageUrl": "https://media.beautiful.in/media/catalog/product/cache/7c9a3bac3226bb16a4e00479967ed6c2/4/0/4045787426786-1.jpg",
+    "galleryImages": [
+      "https://media.beautiful.in/media/catalog/product/cache/7c9a3bac3226bb16a4e00479967ed6c2/4/0/4045787426786-1.jpg",
+      "https://media.beautiful.in/media/catalog/product/cache/7c9a3bac3226bb16a4e00479967ed6c2/4/0/4045787426786-2.jpg",
+      "https://media.beautiful.in/media/catalog/product/cache/7c9a3bac3226bb16a4e00479967ed6c2/4/0/4045787426786-3.jpg"
+    ],
+    "description": "Schwarzkopf Professional Bonacure keratin smooth perfect micellar shampoo 1000ml int. BENEFITS. Gently cleanses hair, smooths hair, improves manageability. Ensures a perfect base for long-lasting smoothness.",
+    "keyIngredients": [
+      "Babassu Oil & Vegan Keratin",
+      "Vegan Keratin Complex",
+      "Cell Equalizer Cuticle Seal"
+    ],
+    "howToUse": "Apply evenly to wet hair, massage gently into scalp and lengths, then rinse thoroughly.",
+    "variants": [
+      {
+        "label": "1000 ml",
+        "price": 1750,
+        "mrp": null
+      }
+    ]
+  },
+  {
+    "id": "bf-1934",
+    "slug": "schwarzkopf-bc-prr-tratamiento-750ml",
+    "category": "hair",
+    "subCategory": "Masks & Treatments",
+    "brand": "Schwarzkopf Professional",
+    "name": "BC Peptide Repair Rescue Deep Treatment (750 ml)",
+    "subtitle": "750 ml · Arginine & Biomimetic Peptides · Vegan Keratin Complex",
+    "price": 1900,
+    "mrp": null,
+    "rating": 4.5,
+    "reviewCount": 64,
+    "inStock": true,
+    "visualForm": "mask",
+    "surfaceTone": "#F4F4F6",
+    "accentTone": "#1E293B",
+    "imageUrl": "https://media.beautiful.in/media/catalog/product/cache/7c9a3bac3226bb16a4e00479967ed6c2/4/0/4045787426762-1.jpg",
+    "galleryImages": [
+      "https://media.beautiful.in/media/catalog/product/cache/7c9a3bac3226bb16a4e00479967ed6c2/4/0/4045787426762-1.jpg",
+      "https://media.beautiful.in/media/catalog/product/cache/7c9a3bac3226bb16a4e00479967ed6c2/4/0/4045787426762-2.jpg",
+      "https://media.beautiful.in/media/catalog/product/cache/7c9a3bac3226bb16a4e00479967ed6c2/4/0/4045787426762-3.jpg"
+    ],
+    "description": "Schwarzkopf BC peptide repair Rescue treatment is a balanced concentration of ingredients that targets damaged and weak areas in the outer hair structure, at the same time while repairing the inner structure of the hair to immediately add support and elasticity for a long-lasting effect.",
+    "keyIngredients": [
+      "Arginine & Biomimetic Peptides",
+      "Vegan Keratin Complex",
+      "Cell Equalizer Cuticle Seal"
+    ],
+    "howToUse": "Work through towel-dried mid-lengths and ends, leave on 5–10 minutes for intensive repair, then rinse cleanly.",
+    "variants": [
+      {
+        "label": "750 ml",
+        "price": 1900,
+        "mrp": null
+      }
+    ]
+  },
+  {
+    "id": "bf-1935",
+    "slug": "schwarzkopf-professional-bonacure-peptide-rescue-conditioner-1-l",
+    "category": "hair",
+    "subCategory": "Shampoo & Bond Care",
+    "brand": "Schwarzkopf Professional",
+    "name": "Bonacure Peptide Rescue Conditioner (1 L)",
+    "subtitle": "1 L · Arginine & Biomimetic Peptides · Vegan Keratin Complex",
+    "price": 1876,
+    "mrp": 1975,
+    "rating": 4.5,
+    "reviewCount": 64,
+    "inStock": true,
+    "visualForm": "shampoo",
+    "surfaceTone": "#F4F4F6",
+    "accentTone": "#1E293B",
+    "imageUrl": "https://media.beautiful.in/media/catalog/product/cache/7c9a3bac3226bb16a4e00479967ed6c2/7/b/7bc0a8a4045787723915_1.jpg",
+    "galleryImages": [
+      "https://media.beautiful.in/media/catalog/product/cache/7c9a3bac3226bb16a4e00479967ed6c2/7/b/7bc0a8a4045787723915_1.jpg",
+      "https://media.beautiful.in/media/catalog/product/cache/7c9a3bac3226bb16a4e00479967ed6c2/7/b/7bc0a8a4045787723915_7.jpg",
+      "https://media.beautiful.in/media/catalog/product/cache/7c9a3bac3226bb16a4e00479967ed6c2/7/b/7bc0a8a4045787723915_15.jpg",
+      "https://media.beautiful.in/media/catalog/product/cache/7c9a3bac3226bb16a4e00479967ed6c2/7/b/7bc0a8a4045787723915_6.jpg",
+      "https://media.beautiful.in/media/catalog/product/cache/7c9a3bac3226bb16a4e00479967ed6c2/7/b/7bc0a8a4045787723915_5.jpg",
+      "https://media.beautiful.in/media/catalog/product/cache/7c9a3bac3226bb16a4e00479967ed6c2/7/b/7bc0a8a4045787723915_4.jpg",
+      "https://media.beautiful.in/media/catalog/product/cache/7c9a3bac3226bb16a4e00479967ed6c2/7/b/7bc0a8a4045787723915_3.jpg",
+      "https://media.beautiful.in/media/catalog/product/cache/7c9a3bac3226bb16a4e00479967ed6c2/7/b/7bc0a8a4045787723915_2.jpg"
+    ],
+    "description": "Rich repairing salon conditioner formulated with vegan arginine and Care Complex to detangle, seal cuticles, and restore elasticity to damaged hair.",
+    "keyIngredients": [
+      "Arginine & Biomimetic Peptides",
+      "Vegan Keratin Complex",
+      "Cell Equalizer Cuticle Seal"
+    ],
+    "howToUse": "Apply evenly to wet hair, massage gently into scalp and lengths, then rinse thoroughly.",
+    "variants": [
+      {
+        "label": "1 L",
+        "price": 1876,
+        "mrp": 1975
+      }
+    ]
+  },
+  {
+    "id": "bf-1936",
+    "slug": "schwarzkopf-professional-bonacure-repair-rescue-shampoo-with-arginine-1000ml",
+    "category": "hair",
+    "subCategory": "Shampoo & Bond Care",
+    "brand": "Schwarzkopf Professional",
+    "name": "Bonacure Repair Rescue Shampoo With Arginine (1000ml)",
+    "subtitle": "1000ml · Arginine & Biomimetic Peptides · Vegan Keratin Complex",
+    "price": 1876,
+    "mrp": 1975,
+    "tag": "Salon Pro",
+    "rating": 4.7,
+    "reviewCount": 118,
+    "inStock": true,
+    "visualForm": "shampoo",
+    "surfaceTone": "#F4F4F6",
+    "accentTone": "#1E293B",
+    "imageUrl": "https://media.beautiful.in/media/catalog/product/cache/7c9a3bac3226bb16a4e00479967ed6c2/4/1/41dqa8u-eil._sl1000_.jpg",
+    "galleryImages": [
+      "https://media.beautiful.in/media/catalog/product/cache/7c9a3bac3226bb16a4e00479967ed6c2/4/1/41dqa8u-eil._sl1000_.jpg",
+      "https://media.beautiful.in/media/catalog/product/cache/7c9a3bac3226bb16a4e00479967ed6c2/4/f/4f199a84045787429312_4_1.avif",
+      "https://media.beautiful.in/media/catalog/product/cache/7c9a3bac3226bb16a4e00479967ed6c2/4/f/4f199a84045787429312_5_1.avif",
+      "https://media.beautiful.in/media/catalog/product/cache/7c9a3bac3226bb16a4e00479967ed6c2/4/f/4f199a84045787429312_6_1.avif",
+      "https://media.beautiful.in/media/catalog/product/cache/7c9a3bac3226bb16a4e00479967ed6c2/4/f/4f199a84045787429312_9_1.avif",
+      "https://media.beautiful.in/media/catalog/product/cache/7c9a3bac3226bb16a4e00479967ed6c2/5/1/51d-oxcs3nl._sl1000_.jpg",
+      "https://media.beautiful.in/media/catalog/product/cache/7c9a3bac3226bb16a4e00479967ed6c2/5/1/51uwndrm1jl._sl1000_.jpg",
+      "https://media.beautiful.in/media/catalog/product/cache/7c9a3bac3226bb16a4e00479967ed6c2/6/1/61d_5ms3fbl._sl1000_.jpg",
+      "https://media.beautiful.in/media/catalog/product/cache/7c9a3bac3226bb16a4e00479967ed6c2/6/1/61yb0w6hn6l._sl1000_.jpg",
+      "https://media.beautiful.in/media/catalog/product/cache/7c9a3bac3226bb16a4e00479967ed6c2/6/1/61yj6thztil._sl1000_.jpg",
+      "https://media.beautiful.in/media/catalog/product/cache/7c9a3bac3226bb16a4e00479967ed6c2/6/1/614it4mbkpl._sl1000_.jpg"
+    ],
+    "description": "Bonacure Repair Rescue Shampoo With Arginine (1000ml) by Schwarzkopf Professional — salon-grade shampoo & bond care formula engineered for consistent, healthy hair performance.",
+    "keyIngredients": [
+      "Arginine & Biomimetic Peptides",
+      "Vegan Keratin Complex",
+      "Cell Equalizer Cuticle Seal"
+    ],
+    "howToUse": "Apply evenly to wet hair, massage gently into scalp and lengths, then rinse thoroughly.",
+    "variants": [
+      {
+        "label": "1000ml",
+        "price": 1876,
+        "mrp": 1975
+      }
+    ]
+  },
+  {
+    "id": "bf-1937",
+    "slug": "schwarzkopf-goodbye-yellow-neutralizing-bonding-wash-1000-ml",
+    "category": "hair",
+    "subCategory": "Shampoo & Bond Care",
+    "brand": "Schwarzkopf Professional",
+    "name": "GoodBye Yellow Neutralizing Bonding Wash (1000 ml)",
+    "subtitle": "1000 ml · Direct Violet Neutralizing Pigments · Vegan Keratin Complex",
+    "price": 1662,
+    "mrp": 1750,
+    "tag": "Salon Pro",
+    "rating": 4.7,
+    "reviewCount": 118,
+    "inStock": true,
+    "visualForm": "shampoo",
+    "surfaceTone": "#F4F4F6",
+    "accentTone": "#1E293B",
+    "imageUrl": "https://media.beautiful.in/media/catalog/product/cache/7c9a3bac3226bb16a4e00479967ed6c2/4/0/4045787736373-1.jpg",
+    "galleryImages": [
+      "https://media.beautiful.in/media/catalog/product/cache/7c9a3bac3226bb16a4e00479967ed6c2/4/0/4045787736373-1.jpg",
+      "https://media.beautiful.in/media/catalog/product/cache/7c9a3bac3226bb16a4e00479967ed6c2/4/0/4045787736373-2.png"
+    ],
+    "description": "Pigmented sulfate-free neutralizing bonding wash infused with cold violet and blue direct dyes to banish brassy yellow undertones on blonde and grey hair.",
+    "keyIngredients": [
+      "Direct Violet Neutralizing Pigments",
+      "Vegan Keratin Complex",
+      "Cell Equalizer Cuticle Seal"
+    ],
+    "howToUse": "Apply evenly to wet hair, massage gently into scalp and lengths, then rinse thoroughly.",
+    "variants": [
+      {
+        "label": "1000 ml",
+        "price": 1662,
+        "mrp": 1750
+      }
+    ]
+  },
+  {
+    "id": "bf-1938",
+    "slug": "schwarzkopf-bc-bonacure-ph-4-5-color-freeze-conditioner-1000-ml",
+    "category": "hair",
+    "subCategory": "Shampoo & Bond Care",
+    "brand": "Schwarzkopf Professional",
+    "name": "BC Bonacure pH 4.5 Color Freeze Conditioner (1000 ml)",
+    "subtitle": "1000 ml · pH 4.5 Balancer Technology · Vegan Keratin Complex",
+    "price": 1876,
+    "mrp": 1975,
+    "tag": "Salon Pro",
+    "rating": 4.7,
+    "reviewCount": 118,
+    "inStock": true,
+    "visualForm": "shampoo",
+    "surfaceTone": "#F4F4F6",
+    "accentTone": "#1E293B",
+    "imageUrl": "https://media.beautiful.in/media/catalog/product/cache/7c9a3bac3226bb16a4e00479967ed6c2/4/0/4045787724158-1.jpg",
+    "galleryImages": [
+      "https://media.beautiful.in/media/catalog/product/cache/7c9a3bac3226bb16a4e00479967ed6c2/4/0/4045787724158-1.jpg",
+      "https://media.beautiful.in/media/catalog/product/cache/7c9a3bac3226bb16a4e00479967ed6c2/4/0/4045787724158-2.jpg",
+      "https://media.beautiful.in/media/catalog/product/cache/7c9a3bac3226bb16a4e00479967ed6c2/4/0/4045787724158-3.jpg",
+      "https://media.beautiful.in/media/catalog/product/cache/7c9a3bac3226bb16a4e00479967ed6c2/4/0/4045787724158-4.jpg",
+      "https://media.beautiful.in/media/catalog/product/cache/7c9a3bac3226bb16a4e00479967ed6c2/4/0/4045787724158-5.jpg",
+      "https://media.beautiful.in/media/catalog/product/cache/7c9a3bac3226bb16a4e00479967ed6c2/4/0/4045787724158-6.jpg",
+      "https://media.beautiful.in/media/catalog/product/cache/7c9a3bac3226bb16a4e00479967ed6c2/4/0/4045787724158-7.jpg"
+    ],
+    "description": "BC Bonacure range is powered with Vegan Keratin Complex and Cell Equalizer technology. Vegan Keratin Complex helps improve cortex strength and Cell Equalizer helps repair the outer cuticle of the hair.",
+    "keyIngredients": [
+      "pH 4.5 Balancer Technology",
+      "Vegan Keratin Complex",
+      "Cell Equalizer Cuticle Seal"
+    ],
+    "howToUse": "Apply evenly to wet hair, massage gently into scalp and lengths, then rinse thoroughly.",
+    "variants": [
+      {
+        "label": "1000 ml",
+        "price": 1876,
+        "mrp": 1975
+      }
+    ]
+  },
+  {
+    "id": "bf-1939",
+    "slug": "schwarzkopf-professional-bonacure-collagen-volume-boost-micellar-shampoo-1000-ml",
+    "category": "hair",
+    "subCategory": "Shampoo & Bond Care",
+    "brand": "Schwarzkopf Professional",
+    "name": "Bonacure Collagen Volume Boost Micellar Shampoo (1000 ml)",
+    "subtitle": "1000 ml · Vegan Collagen Volumizing Matrix · Vegan Keratin Complex",
+    "price": 1876,
+    "mrp": 1975,
+    "tag": "Salon Pro",
+    "rating": 4.7,
+    "reviewCount": 118,
+    "inStock": true,
+    "visualForm": "shampoo",
+    "surfaceTone": "#F4F4F6",
+    "accentTone": "#1E293B",
+    "imageUrl": "https://media.beautiful.in/media/catalog/product/cache/7c9a3bac3226bb16a4e00479967ed6c2/4/0/4045787724851-1.jpg",
+    "galleryImages": [
+      "https://media.beautiful.in/media/catalog/product/cache/7c9a3bac3226bb16a4e00479967ed6c2/4/0/4045787724851-1.jpg",
+      "https://media.beautiful.in/media/catalog/product/cache/7c9a3bac3226bb16a4e00479967ed6c2/4/0/4045787724851-2.jpg",
+      "https://media.beautiful.in/media/catalog/product/cache/7c9a3bac3226bb16a4e00479967ed6c2/4/0/4045787724851-3.jpg",
+      "https://media.beautiful.in/media/catalog/product/cache/7c9a3bac3226bb16a4e00479967ed6c2/4/0/4045787724851-4.jpg",
+      "https://media.beautiful.in/media/catalog/product/cache/7c9a3bac3226bb16a4e00479967ed6c2/4/0/4045787724851-5.jpg",
+      "https://media.beautiful.in/media/catalog/product/cache/7c9a3bac3226bb16a4e00479967ed6c2/4/0/4045787724851-6.jpg",
+      "https://media.beautiful.in/media/catalog/product/cache/7c9a3bac3226bb16a4e00479967ed6c2/4/0/4045787724851-7.jpg",
+      "https://media.beautiful.in/media/catalog/product/cache/7c9a3bac3226bb16a4e00479967ed6c2/4/0/4045787724851-8.jpg"
+    ],
+    "description": "Schwarzkopf Professional Bonacure Collagen Volume Boost Micellar Shampoo. BC Collagen Volume Boost Micellar Shampoo is a purifying shampoo for fine and weak hair.",
+    "keyIngredients": [
+      "Vegan Collagen Volumizing Matrix",
+      "Vegan Keratin Complex",
+      "Cell Equalizer Cuticle Seal"
+    ],
+    "howToUse": "Apply evenly to wet hair, massage gently into scalp and lengths, then rinse thoroughly.",
+    "variants": [
+      {
+        "label": "1000 ml",
+        "price": 1876,
+        "mrp": 1975
+      }
+    ]
+  },
+  {
+    "id": "bf-1940",
+    "slug": "schwarzkopf-professional-blonder-premium-developer-6-20-vol-1000ml",
+    "category": "hair",
+    "subCategory": "Colour & Beard",
+    "brand": "Schwarzkopf Professional",
+    "name": "Blonder Premium Developer 6%/20 Vol. (1000ml)",
+    "subtitle": "1000ml · Conditioning Oil-Emulsion Hydrogen Peroxide · Protective Caring Oils",
+    "price": 800,
+    "mrp": null,
+    "rating": 4.5,
+    "reviewCount": 64,
+    "inStock": true,
+    "visualForm": "cleanser",
+    "surfaceTone": "#F7F1F0",
+    "accentTone": "#7F1D1D",
+    "imageUrl": "https://media.beautiful.in/media/catalog/product/cache/7c9a3bac3226bb16a4e00479967ed6c2/4/0/4045787367492-1.jpg",
+    "galleryImages": [
+      "https://media.beautiful.in/media/catalog/product/cache/7c9a3bac3226bb16a4e00479967ed6c2/4/0/4045787367492-1.jpg"
+    ],
+    "description": "Oil-rich BlondMe caring cream developer (6% / 20 Vol.) engineered for seamless tone-on-tone lightening, grey blending, and high bond shine.",
+    "keyIngredients": [
+      "Conditioning Oil-Emulsion Hydrogen Peroxide",
+      "Protective Caring Oils",
+      "Ammonia-Balanced Salon Matrix"
+    ],
+    "howToUse": "Use strictly as directed alongside compatible salon colour or lightening powder, wearing protective gloves throughout.",
+    "variants": [
+      {
+        "label": "1000ml",
+        "price": 800,
+        "mrp": null
+      }
+    ]
+  },
+  {
+    "id": "bf-1941",
+    "slug": "schwarzkopf-professional-blondme-bond-enforcing-premium-lightener-9-dust-free-powder-450gm",
+    "category": "hair",
+    "subCategory": "Colour & Beard",
+    "brand": "Schwarzkopf Professional",
+    "name": "Blondme Bond Enforcing Premium Lightener 9+ (450gm)",
+    "subtitle": "450gm · Integrated Bond-Enforcing Complex · Protective Caring Oils",
+    "price": 1748,
+    "mrp": 1850,
+    "rating": 4.5,
+    "reviewCount": 64,
+    "inStock": true,
+    "visualForm": "cleanser",
+    "surfaceTone": "#F7F1F0",
+    "accentTone": "#7F1D1D",
+    "imageUrl": "https://media.beautiful.in/media/catalog/product/cache/7c9a3bac3226bb16a4e00479967ed6c2/s/c/schwarzkopf-professional-blondme-bond-enforcing-premium-lightener-9-450g_efeabb61-34fd-4f1b-aebe-280a3bbc0392.jpg",
+    "galleryImages": [
+      "https://media.beautiful.in/media/catalog/product/cache/7c9a3bac3226bb16a4e00479967ed6c2/s/c/schwarzkopf-professional-blondme-bond-enforcing-premium-lightener-9-450g_efeabb61-34fd-4f1b-aebe-280a3bbc0392.jpg",
+      "https://media.beautiful.in/media/catalog/product/cache/7c9a3bac3226bb16a4e00479967ed6c2/4/0/4045787931563-1.jpg"
+    ],
+    "description": "Schwarzkopf Blondme Premium Lightener 9+ Dust Free Powder Bleach 450 grams. It is a high performance powder lightener for up to 9 levels of lift - Integrated bonding technology. Up to 9 levels of lift. Helps to protect the hair fiber during development for minimized hair breakage.",
+    "keyIngredients": [
+      "Integrated Bond-Enforcing Complex",
+      "Protective Caring Oils",
+      "Ammonia-Balanced Salon Matrix"
+    ],
+    "howToUse": "Use strictly as directed alongside compatible salon colour or lightening powder, wearing protective gloves throughout.",
+    "variants": [
+      {
+        "label": "450gm",
+        "price": 1748,
+        "mrp": 1850
+      }
+    ]
+  },
+  {
+    "id": "bf-1942",
+    "slug": "schwarzkopf-professional-stain-remover-skin-cleansing-fluid-250-ml",
+    "category": "hair",
+    "subCategory": "Colour & Beard",
+    "brand": "Schwarzkopf Professional",
+    "name": "Igora Color Stain Remover Skin Cleansing Fluid (250 ml)",
+    "subtitle": "250 ml · High-Definition Lipophilic Color Pigments · Protective Caring Oils",
+    "price": 445,
+    "mrp": 495,
+    "tag": "Salon Pro",
+    "rating": 4.7,
+    "reviewCount": 118,
+    "inStock": true,
+    "visualForm": "cleanser",
+    "surfaceTone": "#F7F1F0",
+    "accentTone": "#7F1D1D",
+    "imageUrl": "https://media.beautiful.in/media/catalog/product/cache/7c9a3bac3226bb16a4e00479967ed6c2/4/0/4045787688962-main.jpg",
+    "galleryImages": [
+      "https://media.beautiful.in/media/catalog/product/cache/7c9a3bac3226bb16a4e00479967ed6c2/4/0/4045787688962-main.jpg"
+    ],
+    "description": "Gentle dermatologically tested skin cleansing fluid that effortlessly lifts salon hair colour stains around the hairline without irritating skin.",
+    "keyIngredients": [
+      "High-Definition Lipophilic Color Pigments",
+      "Protective Caring Oils",
+      "Ammonia-Balanced Salon Matrix"
+    ],
+    "howToUse": "Use strictly as directed alongside compatible salon colour or lightening powder, wearing protective gloves throughout.",
+    "variants": [
+      {
+        "label": "250 ml",
+        "price": 445,
+        "mrp": 495
+      }
+    ]
+  },
+  {
+    "id": "bf-1943",
+    "slug": "schwarzkopf-professional-igora-vario-blond-super-plus-450gm",
+    "category": "hair",
+    "subCategory": "Colour & Beard",
+    "brand": "Schwarzkopf Professional",
+    "name": "Igora Vario Blond Super Plus (450gm)",
+    "subtitle": "450gm · High-Definition Lipophilic Color Pigments · Integrated Bond-Enforcing Complex",
+    "price": 1215,
+    "mrp": 1350,
+    "rating": 4.5,
+    "reviewCount": 64,
+    "inStock": true,
+    "visualForm": "jar",
+    "surfaceTone": "#F7F1F0",
+    "accentTone": "#7F1D1D",
+    "imageUrl": "https://media.beautiful.in/media/catalog/product/cache/7c9a3bac3226bb16a4e00479967ed6c2/s/c/sch-blond.jpg",
+    "galleryImages": [
+      "https://media.beautiful.in/media/catalog/product/cache/7c9a3bac3226bb16a4e00479967ed6c2/s/c/sch-blond.jpg"
+    ],
+    "description": "Schwarzkopf Igora Vario Blond Super Plus Lightening Powder 450g is a lightening solution that offers up to eight levels of lift, while eliminating unwanted yellow tones.",
+    "keyIngredients": [
+      "High-Definition Lipophilic Color Pigments",
+      "Integrated Bond-Enforcing Complex",
+      "Protective Caring Oils"
+    ],
+    "howToUse": "Use strictly as directed alongside compatible salon colour or lightening powder, wearing protective gloves throughout.",
+    "variants": [
+      {
+        "label": "450gm",
+        "price": 1215,
+        "mrp": 1350
+      }
+    ]
+  },
+  {
+    "id": "bf-1944",
+    "slug": "schwarzkopf-professional-bonacure-time-restore-clay-treatment-mask-with-q10-for-mature-hair-200ml",
+    "category": "hair",
+    "subCategory": "Masks & Treatments",
+    "brand": "Schwarzkopf Professional",
+    "name": "Bonacure Time Restore Clay Treatment Mask With Q10+ - For Mature Hair (200ml)",
+    "subtitle": "200ml · Coenzyme Q10+ & Vegan Keratin · Vegan Keratin Complex",
+    "price": 1020,
+    "mrp": 1200,
+    "rating": 4.5,
+    "reviewCount": 64,
+    "inStock": true,
+    "visualForm": "jar",
+    "surfaceTone": "#F4F4F6",
+    "accentTone": "#1E293B",
+    "imageUrl": "https://media.beautiful.in/media/catalog/product/cache/7c9a3bac3226bb16a4e00479967ed6c2/4/0/4045787726510-1.jpg",
+    "galleryImages": [
+      "https://media.beautiful.in/media/catalog/product/cache/7c9a3bac3226bb16a4e00479967ed6c2/4/0/4045787726510-1.jpg",
+      "https://media.beautiful.in/media/catalog/product/cache/7c9a3bac3226bb16a4e00479967ed6c2/4/0/4045787726510-2.jpg",
+      "https://media.beautiful.in/media/catalog/product/cache/7c9a3bac3226bb16a4e00479967ed6c2/4/0/4045787726510-3.jpg",
+      "https://media.beautiful.in/media/catalog/product/cache/7c9a3bac3226bb16a4e00479967ed6c2/4/0/4045787726510-4.jpg",
+      "https://media.beautiful.in/media/catalog/product/cache/7c9a3bac3226bb16a4e00479967ed6c2/4/0/4045787726510-5.jpg",
+      "https://media.beautiful.in/media/catalog/product/cache/7c9a3bac3226bb16a4e00479967ed6c2/4/0/4045787726510-6.jpg",
+      "https://media.beautiful.in/media/catalog/product/cache/7c9a3bac3226bb16a4e00479967ed6c2/4/0/4045787726510-7.jpg",
+      "https://media.beautiful.in/media/catalog/product/cache/7c9a3bac3226bb16a4e00479967ed6c2/4/0/4045787726510-8.jpg",
+      "https://media.beautiful.in/media/catalog/product/cache/7c9a3bac3226bb16a4e00479967ed6c2/4/0/4045787726510-9.jpg"
+    ],
+    "description": "BC Bonacure range is powered with Vegan Keratin Complex and Cell Equalizer Technology. Vegan Keratin Complex helps improve cortex strength and Cell Equalizer helps repair the outer cuticle of the hair.",
+    "keyIngredients": [
+      "Coenzyme Q10+ & Vegan Keratin",
+      "Vegan Keratin Complex",
+      "Cell Equalizer Cuticle Seal"
+    ],
+    "howToUse": "Work through towel-dried mid-lengths and ends, leave on 5–10 minutes for intensive repair, then rinse cleanly.",
+    "variants": [
+      {
+        "label": "200ml",
+        "price": 1020,
+        "mrp": 1200
+      }
+    ]
+  },
+  {
+    "id": "bf-1945",
+    "slug": "schwarzkopf-strait-glatt-hair-straightener-cream-2x200ml",
+    "category": "hair",
+    "subCategory": "Styling",
+    "brand": "Schwarzkopf Professional",
+    "name": "Strait Glatt Hair Straightener Cream Set (2 × 200 ml)",
+    "subtitle": "2 × 200 ml · Care-Complex Smoothing Thioglycolate · Heat & Humidity Shield",
+    "price": 650,
+    "mrp": null,
+    "tag": "Salon Pro",
+    "rating": 4.7,
+    "reviewCount": 118,
+    "inStock": true,
+    "visualForm": "mask",
+    "surfaceTone": "#F3F2F4",
+    "accentTone": "#27272A",
+    "imageUrl": "https://media.beautiful.in/media/catalog/product/cache/7c9a3bac3226bb16a4e00479967ed6c2/6/9/6924339210661-1.jpg",
+    "galleryImages": [
+      "https://media.beautiful.in/media/catalog/product/cache/7c9a3bac3226bb16a4e00479967ed6c2/6/9/6924339210661-1.jpg",
+      "https://media.beautiful.in/media/catalog/product/cache/7c9a3bac3226bb16a4e00479967ed6c2/6/9/6924339210661-2.jpg",
+      "https://media.beautiful.in/media/catalog/product/cache/7c9a3bac3226bb16a4e00479967ed6c2/6/9/6924339210661-3.jpg"
+    ],
+    "description": "Schwarzkopf Strait Glatt Hair Straightener Cream (2x200ml). Creates a permanent straight, smooth and shiny hair. Pleasant salon experience. Long-lasting straight hair with premium care. 2 different strengths suitable for different hair types.",
+    "keyIngredients": [
+      "Care-Complex Smoothing Thioglycolate",
+      "Heat & Humidity Shield",
+      "Lightweight Residue-Free Finish"
+    ],
+    "howToUse": "Apply evenly onto damp or dry hair from mid-lengths to ends before heat styling or shaping your desired texture.",
+    "variants": [
+      {
+        "label": "2 × 200 ml",
+        "price": 650,
+        "mrp": null
+      }
+    ]
+  },
+  {
+    "id": "bf-1946",
+    "slug": "schwarzkopf-professional-bonacure-moisture-kick-shampoo-with-glycerol-for-dry-hair-250ml",
+    "category": "hair",
+    "subCategory": "Shampoo & Bond Care",
+    "brand": "Schwarzkopf Professional",
+    "name": "Bonacure Moisture Kick Shampoo With Glycerol - For Dry Hair (250ml)",
+    "subtitle": "250ml · Hydrating Glycerol Complex · Vegan Keratin Complex",
+    "price": 1029,
+    "mrp": 1150,
+    "rating": 4.5,
+    "reviewCount": 64,
+    "inStock": true,
+    "visualForm": "shampoo",
+    "surfaceTone": "#F4F4F6",
+    "accentTone": "#1E293B",
+    "imageUrl": "https://media.beautiful.in/media/catalog/product/cache/7c9a3bac3226bb16a4e00479967ed6c2/4/0/4045787723090-1.jpg",
+    "galleryImages": [
+      "https://media.beautiful.in/media/catalog/product/cache/7c9a3bac3226bb16a4e00479967ed6c2/4/0/4045787723090-1.jpg",
+      "https://media.beautiful.in/media/catalog/product/cache/7c9a3bac3226bb16a4e00479967ed6c2/4/0/4045787723090-2.jpg",
+      "https://media.beautiful.in/media/catalog/product/cache/7c9a3bac3226bb16a4e00479967ed6c2/4/0/4045787723090-3.jpg",
+      "https://media.beautiful.in/media/catalog/product/cache/7c9a3bac3226bb16a4e00479967ed6c2/4/0/4045787723090-4.jpg"
+    ],
+    "description": "The new BC Bonacure range is powered by vegan keratin complex and cell equaliser technology. The vegan keratin complex helps improve cortex strength and cell equaliser helps repair the outer cuticle of the hair.",
+    "keyIngredients": [
+      "Hydrating Glycerol Complex",
+      "Vegan Keratin Complex",
+      "Cell Equalizer Cuticle Seal"
+    ],
+    "howToUse": "Apply evenly to wet hair, massage gently into scalp and lengths, then rinse thoroughly.",
+    "variants": [
+      {
+        "label": "250ml",
+        "price": 1029,
+        "mrp": 1150
+      }
+    ]
+  },
+  {
+    "id": "bf-1947",
+    "slug": "schwarzkopf-professional-spa-essence-nourishing-shampoo-1000ml",
+    "category": "hair",
+    "subCategory": "Shampoo & Bond Care",
+    "brand": "Schwarzkopf Professional",
+    "name": "SPA Essence Nourishing Shampoo (1000ml)",
+    "subtitle": "1000ml · Hydro Keratin Complex · Apricot Kernel Oil",
+    "price": 1045,
+    "mrp": 1100,
+    "rating": 4.5,
+    "reviewCount": 64,
+    "inStock": true,
+    "visualForm": "shampoo",
+    "surfaceTone": "#F4F4F6",
+    "accentTone": "#1E293B",
+    "imageUrl": "https://media.beautiful.in/media/catalog/product/cache/7c9a3bac3226bb16a4e00479967ed6c2/6/9/6924339210760-1.png",
+    "galleryImages": [
+      "https://media.beautiful.in/media/catalog/product/cache/7c9a3bac3226bb16a4e00479967ed6c2/6/9/6924339210760-1.png"
+    ],
+    "description": "Pollution, stress, excessive styling and unheal thy lifestyle takes a toll on your hair. Rejuvenate your tresses with Schwarzkopf Professional Spa Essence range.",
+    "keyIngredients": [
+      "Hydro Keratin Complex",
+      "Apricot Kernel Oil",
+      "Vegan Keratin Complex"
+    ],
+    "howToUse": ". Apply to wet hair, work in and rinse thoroughly. Repeat if necessary.",
+    "variants": [
+      {
+        "label": "1000ml",
+        "price": 1045,
+        "mrp": 1100
+      }
+    ]
+  },
+  {
+    "id": "bf-1948",
+    "slug": "schwarzkopf-professional-spa-essence-nourishing-conditioner-1000ml",
+    "category": "hair",
+    "subCategory": "Shampoo & Bond Care",
+    "brand": "Schwarzkopf Professional",
+    "name": "SPA Essence Nourishing Conditioner (1000ml)",
+    "subtitle": "1000ml · Hydro Keratin Complex · Apricot Kernel Oil",
+    "price": 1045,
+    "mrp": 1100,
+    "rating": 4.5,
+    "reviewCount": 64,
+    "inStock": true,
+    "visualForm": "shampoo",
+    "surfaceTone": "#F4F4F6",
+    "accentTone": "#1E293B",
+    "imageUrl": "https://media.beautiful.in/media/catalog/product/cache/7c9a3bac3226bb16a4e00479967ed6c2/6/9/6924339210777-1.jpg",
+    "galleryImages": [
+      "https://media.beautiful.in/media/catalog/product/cache/7c9a3bac3226bb16a4e00479967ed6c2/6/9/6924339210777-1.jpg",
+      "https://media.beautiful.in/media/catalog/product/cache/7c9a3bac3226bb16a4e00479967ed6c2/6/9/6924339210777-2.jpg"
+    ],
+    "description": "This conditioner is an intense conditioner for damaged hair that improves strength, elasticity and shine. The highly effective conditioning agents cocoon each strand and seal the hair surface, helping to detangle the hair, improve combability and ensuring a smooth and healthy feel.",
+    "keyIngredients": [
+      "Hydro Keratin Complex",
+      "Apricot Kernel Oil",
+      "Vegan Keratin Complex"
+    ],
+    "howToUse": "Apply evenly to wet hair, massage gently into scalp and lengths, then rinse thoroughly.",
+    "variants": [
+      {
+        "label": "1000ml",
+        "price": 1045,
+        "mrp": 1100
+      }
+    ]
+  },
+  {
+    "id": "bf-1949",
+    "slug": "schwarzkopf-professional-boncaure-scalp-genesis-root-activating-shampoo-200ml",
+    "category": "hair",
+    "subCategory": "Shampoo & Bond Care",
+    "brand": "Schwarzkopf Professional",
+    "name": "Bonacure Scalp Genesis Root Activating Shampoo (200ml)",
+    "subtitle": "200ml · Guarana, Carnitine & Biotin · Vegan Keratin Complex",
+    "price": 850,
+    "mrp": 1000,
+    "rating": 4.5,
+    "reviewCount": 64,
+    "inStock": true,
+    "visualForm": "shampoo",
+    "surfaceTone": "#F4F4F6",
+    "accentTone": "#1E293B",
+    "imageUrl": "https://media.beautiful.in/media/catalog/product/cache/7c9a3bac3226bb16a4e00479967ed6c2/4/0/4045787430011-1.jpg",
+    "galleryImages": [
+      "https://media.beautiful.in/media/catalog/product/cache/7c9a3bac3226bb16a4e00479967ed6c2/4/0/4045787430011-1.jpg"
+    ],
+    "description": "Schwarzkopf BC Scalp Genesis Root Activating Shampoo is an activating shampoo for thinning hair. With carnitine tartrate, taurine and echinacea, it is the first step of the BC Scalp Genesis Root Activating regime. The mild shampoo formula gently cleanses and activates the hair roots.",
+    "keyIngredients": [
+      "Guarana, Carnitine & Biotin",
+      "Vegan Keratin Complex",
+      "Cell Equalizer Cuticle Seal"
+    ],
+    "howToUse": "Apply evenly to wet hair, massage gently into scalp and lengths, then rinse thoroughly.",
+    "variants": [
+      {
+        "label": "200ml",
+        "price": 850,
+        "mrp": 1000
+      }
+    ]
+  },
+  {
+    "id": "bf-1950",
+    "slug": "schwarzkopf-professional-boncaure-scalp-genesis-anti-dandruff-shampoo-200ml",
+    "category": "hair",
+    "subCategory": "Shampoo & Bond Care",
+    "brand": "Schwarzkopf Professional",
+    "name": "Bonacure Scalp Genesis Anti Dandruff Shampoo (200ml)",
+    "subtitle": "200ml · Superberries Extract & AHA · Guarana, Carnitine & Biotin",
+    "price": 850,
+    "mrp": 1000,
+    "rating": 4.5,
+    "reviewCount": 64,
+    "inStock": true,
+    "visualForm": "shampoo",
+    "surfaceTone": "#F4F4F6",
+    "accentTone": "#1E293B",
+    "imageUrl": "https://media.beautiful.in/media/catalog/product/cache/7c9a3bac3226bb16a4e00479967ed6c2/4/0/4045787429930-1.jpg",
+    "galleryImages": [
+      "https://media.beautiful.in/media/catalog/product/cache/7c9a3bac3226bb16a4e00479967ed6c2/4/0/4045787429930-1.jpg",
+      "https://media.beautiful.in/media/catalog/product/cache/7c9a3bac3226bb16a4e00479967ed6c2/4/0/4045787429930-2.jpg",
+      "https://media.beautiful.in/media/catalog/product/cache/7c9a3bac3226bb16a4e00479967ed6c2/4/0/4045787429930-3.jpg",
+      "https://media.beautiful.in/media/catalog/product/cache/7c9a3bac3226bb16a4e00479967ed6c2/4/0/4045787429930-4.jpg",
+      "https://media.beautiful.in/media/catalog/product/cache/7c9a3bac3226bb16a4e00479967ed6c2/4/0/4045787429930-5.jpg"
+    ],
+    "description": "Schwarzkopf BC Scalp Genesis Anti Dandruff Shampoo is a gentle shampoo for scalp prone to dandruff, flakiness and itchiness. It is enriched with Stem Code Complex and Vitamin B5 that gently, yet efficiently cleanses and secures the future condition of the hair.",
+    "keyIngredients": [
+      "Superberries Extract & AHA",
+      "Guarana, Carnitine & Biotin",
+      "Vegan Keratin Complex"
+    ],
+    "howToUse": "Apply evenly to wet hair, massage gently into scalp and lengths, then rinse thoroughly.",
+    "variants": [
+      {
+        "label": "200ml",
+        "price": 850,
+        "mrp": 1000
+      }
+    ]
+  },
+  {
+    "id": "bf-1951",
+    "slug": "schwarzkopf-professional-blondme-premium-developer-2-1000ml",
+    "category": "hair",
+    "subCategory": "Colour & Beard",
+    "brand": "Schwarzkopf Professional",
+    "name": "BlondMe Premium Developer 2% (1000ml)",
+    "subtitle": "1000ml · Conditioning Oil-Emulsion Hydrogen Peroxide · Integrated Bond-Enforcing Complex",
+    "price": 760,
+    "mrp": 800,
+    "rating": 4.5,
+    "reviewCount": 64,
+    "inStock": true,
+    "visualForm": "cleanser",
+    "surfaceTone": "#F7F1F0",
+    "accentTone": "#7F1D1D",
+    "imageUrl": "https://media.beautiful.in/media/catalog/product/cache/7c9a3bac3226bb16a4e00479967ed6c2/4/0/4045787367515-1.png",
+    "galleryImages": [
+      "https://media.beautiful.in/media/catalog/product/cache/7c9a3bac3226bb16a4e00479967ed6c2/4/0/4045787367515-1.png"
+    ],
+    "description": "Creamy caring oil-developer calibrated at 2% (7 Vol.) for gentle BlondMe pastel toning, glossing, and safe scalp-friendly pigment deposit.",
+    "keyIngredients": [
+      "Conditioning Oil-Emulsion Hydrogen Peroxide",
+      "Integrated Bond-Enforcing Complex",
+      "Protective Caring Oils"
+    ],
+    "howToUse": "Use strictly as directed alongside compatible salon colour or lightening powder, wearing protective gloves throughout.",
+    "variants": [
+      {
+        "label": "1000ml",
+        "price": 760,
+        "mrp": 800
+      }
+    ]
+  },
+  {
+    "id": "bf-1952",
+    "slug": "schwarzkopf-bonacure-frizz-away-shampoo-with-babassu-oil-1000ml",
+    "category": "hair",
+    "subCategory": "Shampoo & Bond Care",
+    "brand": "Schwarzkopf Professional",
+    "name": "Bonacure Frizz Away Shampoo With Babassu Oil (1000ml)",
+    "subtitle": "1000ml · Babassu Oil & Vegan Keratin · Vegan Keratin Complex",
+    "price": 1876,
+    "mrp": 1975,
+    "tag": "Salon Pro",
+    "rating": 4.7,
+    "reviewCount": 118,
+    "inStock": true,
+    "visualForm": "shampoo",
+    "surfaceTone": "#F4F4F6",
+    "accentTone": "#1E293B",
+    "imageUrl": "https://media.beautiful.in/media/catalog/product/cache/7c9a3bac3226bb16a4e00479967ed6c2/7/b/7bc0a8a4045787725438_15.avif",
+    "galleryImages": [
+      "https://media.beautiful.in/media/catalog/product/cache/7c9a3bac3226bb16a4e00479967ed6c2/7/b/7bc0a8a4045787725438_15.avif",
+      "https://media.beautiful.in/media/catalog/product/cache/7c9a3bac3226bb16a4e00479967ed6c2/7/b/7bc0a8a4045787725438_5.avif",
+      "https://media.beautiful.in/media/catalog/product/cache/7c9a3bac3226bb16a4e00479967ed6c2/7/b/7bc0a8a4045787725438_4.avif",
+      "https://media.beautiful.in/media/catalog/product/cache/7c9a3bac3226bb16a4e00479967ed6c2/7/b/7bc0a8a4045787725438_3.avif",
+      "https://media.beautiful.in/media/catalog/product/cache/7c9a3bac3226bb16a4e00479967ed6c2/7/b/7bc0a8a4045787725438_2.avif",
+      "https://media.beautiful.in/media/catalog/product/cache/7c9a3bac3226bb16a4e00479967ed6c2/7/b/7bc0a8a4045787725438_1.avif"
+    ],
+    "description": "New BC Bonacure range is powered with Vegan Keratin Complex and Cell Equalizer technology. Vegan Keratin Complex helps improve cortex strength and Cell Equalizer helps repair the outer cuticle of the hair. BC Bonacure Frizz Away shampoo is a taming shampoo for unruly, coarse hair.",
+    "keyIngredients": [
+      "Babassu Oil & Vegan Keratin",
+      "Vegan Keratin Complex",
+      "Cell Equalizer Cuticle Seal"
+    ],
+    "howToUse": ". Apply to wet hair (7g). Work in and rinse thoroughly (1-2 min).",
+    "variants": [
+      {
+        "label": "1000ml",
+        "price": 1876,
+        "mrp": 1975
+      }
+    ]
+  },
+  {
+    "id": "bf-1953",
+    "slug": "schwarzkopf-bc-bonacure-frizz-away-conditioner-with-babassu-oil-1000ml",
+    "category": "hair",
+    "subCategory": "Shampoo & Bond Care",
+    "brand": "Schwarzkopf Professional",
+    "name": "BC Bonacure Frizz Away Conditioner With Babassu Oil (1000ml)",
+    "subtitle": "1000ml · Babassu Oil & Vegan Keratin · Vegan Keratin Complex",
+    "price": 1876,
+    "mrp": 1975,
+    "rating": 4.5,
+    "reviewCount": 64,
+    "inStock": true,
+    "visualForm": "shampoo",
+    "surfaceTone": "#F4F4F6",
+    "accentTone": "#1E293B",
+    "imageUrl": "https://media.beautiful.in/media/catalog/product/cache/7c9a3bac3226bb16a4e00479967ed6c2/4/0/4045787725711-1.jpg",
+    "galleryImages": [
+      "https://media.beautiful.in/media/catalog/product/cache/7c9a3bac3226bb16a4e00479967ed6c2/4/0/4045787725711-1.jpg"
+    ],
+    "description": "The SCHWARZKOPF BC BONACURE FRIZZ AWAY CONDITIONER is free of silicones or artificial colors and has been specially formulated to gently detangle and tame frizzy, unruly and brittle hair. Up to 72 hours anti-frizz effect for all hair types for smooth hair with shine. Vegan* hair product.",
+    "keyIngredients": [
+      "Babassu Oil & Vegan Keratin",
+      "Vegan Keratin Complex",
+      "Cell Equalizer Cuticle Seal"
+    ],
+    "howToUse": "Apply evenly to wet hair, massage gently into scalp and lengths, then rinse thoroughly.",
+    "variants": [
+      {
+        "label": "1000ml",
+        "price": 1876,
+        "mrp": 1975
+      }
+    ]
+  },
+  {
+    "id": "bf-1954",
+    "slug": "schwarzkopf-professional-bonacure-repair-rescue-sealed-ends-with-arginine-100-ml",
+    "category": "hair",
+    "subCategory": "Masks & Treatments",
+    "brand": "Schwarzkopf Professional",
+    "name": "Bonacure Repair Rescue Sealed Ends+ With Arginine (100 ml)",
+    "subtitle": "100 ml · Arginine & Biomimetic Peptides · Vegan Keratin Complex",
+    "price": 680,
+    "mrp": 850,
+    "rating": 4.5,
+    "reviewCount": 64,
+    "inStock": true,
+    "visualForm": "mask",
+    "surfaceTone": "#F4F4F6",
+    "accentTone": "#1E293B",
+    "imageUrl": "https://media.beautiful.in/media/catalog/product/cache/7c9a3bac3226bb16a4e00479967ed6c2/4/0/4045787723175-main.avif",
+    "galleryImages": [
+      "https://media.beautiful.in/media/catalog/product/cache/7c9a3bac3226bb16a4e00479967ed6c2/4/0/4045787723175-main.avif",
+      "https://media.beautiful.in/media/catalog/product/cache/7c9a3bac3226bb16a4e00479967ed6c2/4/0/4045787723175-2.avif",
+      "https://media.beautiful.in/media/catalog/product/cache/7c9a3bac3226bb16a4e00479967ed6c2/4/0/4045787723175-3.avif",
+      "https://media.beautiful.in/media/catalog/product/cache/7c9a3bac3226bb16a4e00479967ed6c2/4/0/4045787723175-4.avif",
+      "https://media.beautiful.in/media/catalog/product/cache/7c9a3bac3226bb16a4e00479967ed6c2/4/0/4045787723175-5.avif",
+      "https://media.beautiful.in/media/catalog/product/cache/7c9a3bac3226bb16a4e00479967ed6c2/4/0/4045787723175-6.avif",
+      "https://media.beautiful.in/media/catalog/product/cache/7c9a3bac3226bb16a4e00479967ed6c2/4/0/4045787723175-7.avif",
+      "https://media.beautiful.in/media/catalog/product/cache/7c9a3bac3226bb16a4e00479967ed6c2/4/0/4045787723175-8.avif"
+    ],
+    "description": "BC Peptide Repair Rescue Sealed Ends is an intensive cream-serum for hair ends that seals and prevents splitting. The formula nourishes porous ends and prevents breakage, tames frizz and helps to control unruly hair. The lightweight care balm leaves the ends smooth and soft.",
+    "keyIngredients": [
+      "Arginine & Biomimetic Peptides",
+      "Vegan Keratin Complex",
+      "Cell Equalizer Cuticle Seal"
+    ],
+    "howToUse": "Work through towel-dried mid-lengths and ends, leave on 5–10 minutes for intensive repair, then rinse cleanly.",
+    "variants": [
+      {
+        "label": "100 ml",
+        "price": 680,
+        "mrp": 850
+      }
+    ]
+  },
+  {
+    "id": "bf-1955",
+    "slug": "schwarzkopf-professional-bc-bonacure-color-freeze-spray-conditioner-200-ml",
+    "category": "hair",
+    "subCategory": "Shampoo & Bond Care",
+    "brand": "Schwarzkopf Professional",
+    "name": "BC Bonacure Color Freeze Spray Conditioner (200 ml)",
+    "subtitle": "200 ml · pH 4.5 Balancer Technology · Vegan Keratin Complex",
+    "price": 880,
+    "mrp": 1100,
+    "tag": "Salon Pro",
+    "rating": 4.7,
+    "reviewCount": 118,
+    "inStock": true,
+    "visualForm": "shampoo",
+    "surfaceTone": "#F4F4F6",
+    "accentTone": "#1E293B",
+    "imageUrl": "https://media.beautiful.in/media/catalog/product/cache/7c9a3bac3226bb16a4e00479967ed6c2/4/0/4045787724271-main.avif",
+    "galleryImages": [
+      "https://media.beautiful.in/media/catalog/product/cache/7c9a3bac3226bb16a4e00479967ed6c2/4/0/4045787724271-main.avif",
+      "https://media.beautiful.in/media/catalog/product/cache/7c9a3bac3226bb16a4e00479967ed6c2/4/0/4045787724271-2.avif",
+      "https://media.beautiful.in/media/catalog/product/cache/7c9a3bac3226bb16a4e00479967ed6c2/4/0/4045787724271-3.avif",
+      "https://media.beautiful.in/media/catalog/product/cache/7c9a3bac3226bb16a4e00479967ed6c2/4/0/4045787724271-4.avif",
+      "https://media.beautiful.in/media/catalog/product/cache/7c9a3bac3226bb16a4e00479967ed6c2/4/0/4045787724271-5.avif",
+      "https://media.beautiful.in/media/catalog/product/cache/7c9a3bac3226bb16a4e00479967ed6c2/4/0/4045787724271-6.avif",
+      "https://media.beautiful.in/media/catalog/product/cache/7c9a3bac3226bb16a4e00479967ed6c2/4/0/4045787724271-7.avif",
+      "https://media.beautiful.in/media/catalog/product/cache/7c9a3bac3226bb16a4e00479967ed6c2/4/0/4045787724271-8.avif"
+    ],
+    "description": "Manage your colored hair with the Schwarzkopf Professional Bonacure Color Freeze Spray Conditioner pH 4.5 (200ml). Powered by pH 4.5 balancer technology, this balancing conditioner maintains the optimal pH level for vibrant, long-lasting color.",
+    "keyIngredients": [
+      "pH 4.5 Balancer Technology",
+      "Vegan Keratin Complex",
+      "Cell Equalizer Cuticle Seal"
+    ],
+    "howToUse": "Apply evenly to wet hair, massage gently into scalp and lengths, then rinse thoroughly.",
+    "variants": [
+      {
+        "label": "200 ml",
+        "price": 880,
+        "mrp": 1100
+      }
+    ]
+  },
+  {
+    "id": "bf-1956",
+    "slug": "schwarzkopf-professional-bc-bonacure-repair-rescue-treatment-arginine-500-ml",
+    "category": "hair",
+    "subCategory": "Masks & Treatments",
+    "brand": "Schwarzkopf Professional",
+    "name": "BC Bonacure Repair Rescue Treatment With Arginine (500 ml)",
+    "subtitle": "500 ml · Arginine & Biomimetic Peptides · Vegan Keratin Complex",
+    "price": 1567,
+    "mrp": 1650,
+    "tag": "Salon Pro",
+    "rating": 4.7,
+    "reviewCount": 118,
+    "inStock": true,
+    "visualForm": "mask",
+    "surfaceTone": "#F4F4F6",
+    "accentTone": "#1E293B",
+    "imageUrl": "https://media.beautiful.in/media/catalog/product/cache/7c9a3bac3226bb16a4e00479967ed6c2/4/0/4045787723830-1.png",
+    "galleryImages": [
+      "https://media.beautiful.in/media/catalog/product/cache/7c9a3bac3226bb16a4e00479967ed6c2/4/0/4045787723830-1.png",
+      "https://media.beautiful.in/media/catalog/product/cache/7c9a3bac3226bb16a4e00479967ed6c2/1/8/189_9665e426-e42c-4419-8d4a-c4c01b09e62e.jpg",
+      "https://media.beautiful.in/media/catalog/product/cache/7c9a3bac3226bb16a4e00479967ed6c2/1/9/190_de8246ac-96db-45f5-aa92-4f28996da1df.jpg",
+      "https://media.beautiful.in/media/catalog/product/cache/7c9a3bac3226bb16a4e00479967ed6c2/1/9/191_47d4a534-fa70-4a05-96d3-0dd2ae8c5998.jpg",
+      "https://media.beautiful.in/media/catalog/product/cache/7c9a3bac3226bb16a4e00479967ed6c2/1/9/192_20122636-9310-40b1-ae60-91a2445cc7ab.jpg"
+    ],
+    "description": "A reconstructing hair treatment from Bonacure Repair Rescue, that intensively repairs and nourishes damaged hair. The formula, with no silicones or artificial colourants, restores inner hair strength and hair elasticity without overburdening. Vegan* hair product.",
+    "keyIngredients": [
+      "Arginine & Biomimetic Peptides",
+      "Vegan Keratin Complex",
+      "Cell Equalizer Cuticle Seal"
+    ],
+    "howToUse": "Work through towel-dried mid-lengths and ends, leave on 5–10 minutes for intensive repair, then rinse cleanly.",
+    "variants": [
+      {
+        "label": "500 ml",
+        "price": 1567,
+        "mrp": 1650
+      }
+    ]
+  },
+  {
+    "id": "bf-1957",
+    "slug": "schwarzkopf-professional-bc-bonacure-color-freeze-treatment-ph-4-5-500-ml",
+    "category": "hair",
+    "subCategory": "Masks & Treatments",
+    "brand": "Schwarzkopf Professional",
+    "name": "BC Bonacure Color Freeze Treatment pH 4.5 (500 ml)",
+    "subtitle": "500 ml · pH 4.5 Balancer Technology · Vegan Keratin Complex",
+    "price": 1550,
+    "mrp": null,
+    "tag": "Salon Pro",
+    "rating": 4.7,
+    "reviewCount": 118,
+    "inStock": true,
+    "visualForm": "mask",
+    "surfaceTone": "#F4F4F6",
+    "accentTone": "#1E293B",
+    "imageUrl": "https://media.beautiful.in/media/catalog/product/cache/7c9a3bac3226bb16a4e00479967ed6c2/4/0/4045787724233-1.png",
+    "galleryImages": [
+      "https://media.beautiful.in/media/catalog/product/cache/7c9a3bac3226bb16a4e00479967ed6c2/4/0/4045787724233-1.png",
+      "https://media.beautiful.in/media/catalog/product/cache/7c9a3bac3226bb16a4e00479967ed6c2/5/1/516lxsjtesl._sl1080_.jpg",
+      "https://media.beautiful.in/media/catalog/product/cache/7c9a3bac3226bb16a4e00479967ed6c2/5/1/51lpojcfzhl.jpg",
+      "https://media.beautiful.in/media/catalog/product/cache/7c9a3bac3226bb16a4e00479967ed6c2/6/1/61kvljmykil.jpg",
+      "https://media.beautiful.in/media/catalog/product/cache/7c9a3bac3226bb16a4e00479967ed6c2/6/1/61-psusbwtl._sl1080_.jpg",
+      "https://media.beautiful.in/media/catalog/product/cache/7c9a3bac3226bb16a4e00479967ed6c2/6/1/61wdwsl_hfl.jpg",
+      "https://media.beautiful.in/media/catalog/product/cache/7c9a3bac3226bb16a4e00479967ed6c2/6/1/61z5c5pmjbl._sl1080_.jpg"
+    ],
+    "description": "A restoring, creamy hair treatment, specially formulated for colour-treated hair. With no silicones or artificial colourants, the treatment provides in-depth care to intensively repair coloured hair.",
+    "keyIngredients": [
+      "pH 4.5 Balancer Technology",
+      "Vegan Keratin Complex",
+      "Cell Equalizer Cuticle Seal"
+    ],
+    "howToUse": "Work through towel-dried mid-lengths and ends, leave on 5–10 minutes for intensive repair, then rinse cleanly.",
+    "variants": [
+      {
+        "label": "500 ml",
+        "price": 1550,
+        "mrp": null
+      }
+    ]
+  },
+  {
+    "id": "bf-1958",
+    "slug": "schwarzkopf-professional-bonacure-frizz-away-conditioner-with-babassu-oil-200ml",
+    "category": "hair",
+    "subCategory": "Shampoo & Bond Care",
+    "brand": "Schwarzkopf Professional",
+    "name": "Bonacure Frizz Away Conditioner With Babassu Oil (200ml)",
+    "subtitle": "200ml · Babassu Oil & Vegan Keratin · Vegan Keratin Complex",
+    "price": 935,
+    "mrp": 1100,
+    "tag": "Salon Pro",
+    "rating": 4.7,
+    "reviewCount": 118,
+    "inStock": true,
+    "visualForm": "shampoo",
+    "surfaceTone": "#F4F4F6",
+    "accentTone": "#1E293B",
+    "imageUrl": "https://media.beautiful.in/media/catalog/product/cache/7c9a3bac3226bb16a4e00479967ed6c2/4/0/4045787725575-1.jpg",
+    "galleryImages": [
+      "https://media.beautiful.in/media/catalog/product/cache/7c9a3bac3226bb16a4e00479967ed6c2/4/0/4045787725575-1.jpg",
+      "https://media.beautiful.in/media/catalog/product/cache/7c9a3bac3226bb16a4e00479967ed6c2/4/0/4045787725575-2.jpg",
+      "https://media.beautiful.in/media/catalog/product/cache/7c9a3bac3226bb16a4e00479967ed6c2/4/0/4045787725575-3.jpg",
+      "https://media.beautiful.in/media/catalog/product/cache/7c9a3bac3226bb16a4e00479967ed6c2/4/0/4045787725575-4.jpg",
+      "https://media.beautiful.in/media/catalog/product/cache/7c9a3bac3226bb16a4e00479967ed6c2/4/0/4045787725575-5.jpg",
+      "https://media.beautiful.in/media/catalog/product/cache/7c9a3bac3226bb16a4e00479967ed6c2/4/0/4045787725575-6.jpg",
+      "https://media.beautiful.in/media/catalog/product/cache/7c9a3bac3226bb16a4e00479967ed6c2/4/0/4045787725575-7.jpg"
+    ],
+    "description": "BC Bonacure range is powered with Vegan Keratin Complex and Cell Equalizer Technology. Vegan Keratin Complex helps improve cortex strength and Cell Equalizer helps repair the outer cuticle of the hair.",
+    "keyIngredients": [
+      "Babassu Oil & Vegan Keratin",
+      "Vegan Keratin Complex",
+      "Cell Equalizer Cuticle Seal"
+    ],
+    "howToUse": "Apply evenly to wet hair, massage gently into scalp and lengths, then rinse thoroughly.",
+    "variants": [
+      {
+        "label": "200ml",
+        "price": 935,
+        "mrp": 1100
+      }
+    ]
+  },
+  {
+    "id": "bf-1959",
+    "slug": "schwarzkopf-professional-bonacure-frizz-away-treatment-with-babassu-oil-200ml",
+    "category": "hair",
+    "subCategory": "Masks & Treatments",
+    "brand": "Schwarzkopf Professional",
+    "name": "Bonacure Frizz Away Treatment With Babassu Oil (200ml)",
+    "subtitle": "200ml · Babassu Oil & Vegan Keratin · Vegan Keratin Complex",
+    "price": 1009,
+    "mrp": 1150,
+    "tag": "Salon Pro",
+    "rating": 4.7,
+    "reviewCount": 118,
+    "inStock": true,
+    "visualForm": "serum",
+    "surfaceTone": "#F4F4F6",
+    "accentTone": "#1E293B",
+    "imageUrl": "https://media.beautiful.in/media/catalog/product/cache/7c9a3bac3226bb16a4e00479967ed6c2/4/1/41sr3uirexl._sl1000_.jpg",
+    "galleryImages": [
+      "https://media.beautiful.in/media/catalog/product/cache/7c9a3bac3226bb16a4e00479967ed6c2/4/1/41sr3uirexl._sl1000_.jpg",
+      "https://media.beautiful.in/media/catalog/product/cache/7c9a3bac3226bb16a4e00479967ed6c2/7/7/774b9054045787429695_1.avif",
+      "https://media.beautiful.in/media/catalog/product/cache/7c9a3bac3226bb16a4e00479967ed6c2/7/7/774b9054045787429695_2.avif",
+      "https://media.beautiful.in/media/catalog/product/cache/7c9a3bac3226bb16a4e00479967ed6c2/7/7/774b9054045787429695_3.avif",
+      "https://media.beautiful.in/media/catalog/product/cache/7c9a3bac3226bb16a4e00479967ed6c2/7/7/774b9054045787429695_4.avif",
+      "https://media.beautiful.in/media/catalog/product/cache/7c9a3bac3226bb16a4e00479967ed6c2/7/7/774b9054045787429695_5.avif",
+      "https://media.beautiful.in/media/catalog/product/cache/7c9a3bac3226bb16a4e00479967ed6c2/7/7/774b9054045787429695_6.avif",
+      "https://media.beautiful.in/media/catalog/product/cache/7c9a3bac3226bb16a4e00479967ed6c2/7/7/774b9054045787429695_7.avif",
+      "https://media.beautiful.in/media/catalog/product/cache/7c9a3bac3226bb16a4e00479967ed6c2/7/7/774b9054045787429695_8.avif",
+      "https://media.beautiful.in/media/catalog/product/cache/7c9a3bac3226bb16a4e00479967ed6c2/7/7/774b9054045787429695_9.avif",
+      "https://media.beautiful.in/media/catalog/product/cache/7c9a3bac3226bb16a4e00479967ed6c2/7/7/774b9054045787429695_10.avif",
+      "https://media.beautiful.in/media/catalog/product/cache/7c9a3bac3226bb16a4e00479967ed6c2/7/7/774b9054045787429695_11.avif",
+      "https://media.beautiful.in/media/catalog/product/cache/7c9a3bac3226bb16a4e00479967ed6c2/7/7/774b9054045787429695_12.avif"
+    ],
+    "description": "Schwarzkopf Professional BC Bonacure Smooth Perfect Treatment intensively repairs the internal hair structure, shielding the hair during the smoothing process, smoothing down unmanageable hair and giving unmanageable hair a soft, smoothing touch for a mirror-like shine.",
+    "keyIngredients": [
+      "Babassu Oil & Vegan Keratin",
+      "Vegan Keratin Complex",
+      "Cell Equalizer Cuticle Seal"
+    ],
+    "howToUse": "Work through towel-dried mid-lengths and ends, leave on 5–10 minutes for intensive repair, then rinse cleanly.",
+    "variants": [
+      {
+        "label": "200ml",
+        "price": 1009,
+        "mrp": 1150
+      }
+    ]
+  },
+  {
+    "id": "bf-1960",
+    "slug": "schwarzkopf-professional-glatt-no-0-pouch-400-400ml",
+    "category": "hair",
+    "subCategory": "Styling",
+    "brand": "Schwarzkopf Professional",
+    "name": "Strait Glatt No. 0 Extra Strong Straightening Kit (400 ml + 400 ml)",
+    "subtitle": "400 ml + 400 ml · Care-Complex Smoothing Thioglycolate · Heat & Humidity Shield",
+    "price": 1395,
+    "mrp": 1549,
+    "rating": 4.5,
+    "reviewCount": 64,
+    "inStock": true,
+    "visualForm": "mask",
+    "surfaceTone": "#F3F2F4",
+    "accentTone": "#27272A",
+    "imageUrl": "https://media.beautiful.in/media/catalog/product/cache/7c9a3bac3226bb16a4e00479967ed6c2/6/9/6924339210586-1.jpg",
+    "galleryImages": [
+      "https://media.beautiful.in/media/catalog/product/cache/7c9a3bac3226bb16a4e00479967ed6c2/6/9/6924339210586-1.jpg"
+    ],
+    "description": "Strait Glatt No. 0 Extra Strong Straightening Kit (400 ml + 400 ml) by Schwarzkopf Professional — salon-grade styling formula engineered for consistent, healthy hair performance.",
+    "keyIngredients": [
+      "Care-Complex Smoothing Thioglycolate",
+      "Heat & Humidity Shield",
+      "Lightweight Residue-Free Finish"
+    ],
+    "howToUse": "Apply evenly onto damp or dry hair from mid-lengths to ends before heat styling or shaping your desired texture.",
+    "variants": [
+      {
+        "label": "400 ml + 400 ml",
+        "price": 1395,
+        "mrp": 1549
+      }
+    ]
+  },
+  {
+    "id": "bf-1961",
+    "slug": "schwarzkopf-professional-bonacure-frizz-away-smoothing-oil-with-babassu-oil-50-ml",
+    "category": "hair",
+    "subCategory": "Masks & Treatments",
+    "brand": "Schwarzkopf Professional",
+    "name": "Bonacure Frizz Away Smoothing Oil with Babassu Oil (50 ml)",
+    "subtitle": "50 ml · Babassu Oil & Vegan Keratin · Vegan Keratin Complex",
+    "price": 1275,
+    "mrp": 1500,
+    "tag": "Salon Pro",
+    "rating": 4.7,
+    "reviewCount": 118,
+    "inStock": true,
+    "visualForm": "serum",
+    "surfaceTone": "#F4F4F6",
+    "accentTone": "#1E293B",
+    "imageUrl": "https://media.beautiful.in/media/catalog/product/cache/7c9a3bac3226bb16a4e00479967ed6c2/4/0/4045787726718-1.jpg",
+    "galleryImages": [
+      "https://media.beautiful.in/media/catalog/product/cache/7c9a3bac3226bb16a4e00479967ed6c2/4/0/4045787726718-1.jpg",
+      "https://media.beautiful.in/media/catalog/product/cache/7c9a3bac3226bb16a4e00479967ed6c2/4/0/4045787726718-2.jpg",
+      "https://media.beautiful.in/media/catalog/product/cache/7c9a3bac3226bb16a4e00479967ed6c2/4/0/4045787726718-3.jpg"
+    ],
+    "description": "New BC Bonacure range is powered with vegan keratin complex and cell equalizer technology. Vegan keratin complex helps improve cortex strength and cell equalizer helps repair the outer cuticle of the hair. BC Bonacure Frizz Away Smoothing Oil is an intense oil for coarse and unruly hair.",
+    "keyIngredients": [
+      "Babassu Oil & Vegan Keratin",
+      "Vegan Keratin Complex",
+      "Cell Equalizer Cuticle Seal"
+    ],
+    "howToUse": "Work through towel-dried mid-lengths and ends, leave on 5–10 minutes for intensive repair, then rinse cleanly.",
+    "variants": [
+      {
+        "label": "50 ml",
+        "price": 1275,
+        "mrp": 1500
+      }
+    ]
+  },
+  {
+    "id": "bf-1962",
+    "slug": "schwarzkopf-root-retoucher-black-70-g",
+    "category": "hair",
+    "subCategory": "Colour & Beard",
+    "brand": "Schwarzkopf Professional",
+    "name": "Root Retoucher Black (70 g)",
+    "subtitle": "70 g · Cosmetic Mineral Pigments · Quick-Dry Micro-Spray",
+    "price": 424,
+    "mrp": 499,
+    "tag": "Salon Pro",
+    "rating": 4.7,
+    "reviewCount": 118,
+    "inStock": true,
+    "visualForm": "cleanser",
+    "surfaceTone": "#F7F1F0",
+    "accentTone": "#7F1D1D",
+    "imageUrl": "https://media.beautiful.in/media/catalog/product/cache/7c9a3bac3226bb16a4e00479967ed6c2/9/3/9310714221594-1.jpg",
+    "galleryImages": [
+      "https://media.beautiful.in/media/catalog/product/cache/7c9a3bac3226bb16a4e00479967ed6c2/9/3/9310714221594-1.jpg"
+    ],
+    "description": "Precision temporary root concealer spray with mineral black micro-pigments that seamlessly blends regrowth and greys in seconds until your next wash.",
+    "keyIngredients": [
+      "Cosmetic Mineral Pigments",
+      "Quick-Dry Micro-Spray",
+      "Wash-Out Natural Finish"
+    ],
+    "howToUse": "Use strictly as directed alongside compatible salon colour or lightening powder, wearing protective gloves throughout.",
+    "variants": [
+      {
+        "label": "70 g",
+        "price": 424,
+        "mrp": 499
+      }
+    ]
+  },
+  {
+    "id": "bf-1963",
+    "slug": "schwarzkopf-professional-bonacure-moisture-kick-treatment-500-ml",
+    "category": "hair",
+    "subCategory": "Masks & Treatments",
+    "brand": "Schwarzkopf Professional",
+    "name": "Bonacure Moisture Kick Treatment (500 ml)",
+    "subtitle": "500 ml · Hydrating Glycerol Complex · Vegan Keratin Complex",
+    "price": 1472,
+    "mrp": 1550,
+    "rating": 4.5,
+    "reviewCount": 64,
+    "inStock": true,
+    "visualForm": "mask",
+    "surfaceTone": "#F4F4F6",
+    "accentTone": "#1E293B",
+    "imageUrl": "https://media.beautiful.in/media/catalog/product/cache/7c9a3bac3226bb16a4e00479967ed6c2/4/0/4045787725834-1.jpg",
+    "galleryImages": [
+      "https://media.beautiful.in/media/catalog/product/cache/7c9a3bac3226bb16a4e00479967ed6c2/4/0/4045787725834-1.jpg",
+      "https://media.beautiful.in/media/catalog/product/cache/7c9a3bac3226bb16a4e00479967ed6c2/4/0/4045787725834-2.jpg",
+      "https://media.beautiful.in/media/catalog/product/cache/7c9a3bac3226bb16a4e00479967ed6c2/4/0/4045787725834-3.jpg",
+      "https://media.beautiful.in/media/catalog/product/cache/7c9a3bac3226bb16a4e00479967ed6c2/4/0/4045787725834-4.jpg",
+      "https://media.beautiful.in/media/catalog/product/cache/7c9a3bac3226bb16a4e00479967ed6c2/4/0/4045787725834-5.jpg",
+      "https://media.beautiful.in/media/catalog/product/cache/7c9a3bac3226bb16a4e00479967ed6c2/4/0/4045787725834-6.jpg"
+    ],
+    "description": "A deeply hydrating hair treatment from Bonacure Moisture Kick, specially formulated for normal to dry, textured, curly or brittle hair. In-depth care moisturises and enriches the hair with added suppleness.",
+    "keyIngredients": [
+      "Hydrating Glycerol Complex",
+      "Vegan Keratin Complex",
+      "Cell Equalizer Cuticle Seal"
+    ],
+    "howToUse": "Work through towel-dried mid-lengths and ends, leave on 5–10 minutes for intensive repair, then rinse cleanly.",
+    "variants": [
+      {
+        "label": "500 ml",
+        "price": 1472,
+        "mrp": 1550
+      }
+    ]
+  },
+  {
+    "id": "bf-1964",
+    "slug": "schwarzkopf-professional-bonacure-frizz-away-treatment-with-babassu-oil-500-ml",
+    "category": "hair",
+    "subCategory": "Masks & Treatments",
+    "brand": "Schwarzkopf Professional",
+    "name": "Bonacure Frizz Away Treatment with Babassu Oil (500 ml)",
+    "subtitle": "500 ml · Babassu Oil & Vegan Keratin · Vegan Keratin Complex",
+    "price": 1473,
+    "mrp": 1550,
+    "tag": "Salon Pro",
+    "rating": 4.7,
+    "reviewCount": 118,
+    "inStock": true,
+    "visualForm": "serum",
+    "surfaceTone": "#F4F4F6",
+    "accentTone": "#1E293B",
+    "imageUrl": "https://media.beautiful.in/media/catalog/product/cache/7c9a3bac3226bb16a4e00479967ed6c2/1/1/114e6494045787426847a_10.avif",
+    "galleryImages": [
+      "https://media.beautiful.in/media/catalog/product/cache/7c9a3bac3226bb16a4e00479967ed6c2/1/1/114e6494045787426847a_10.avif",
+      "https://media.beautiful.in/media/catalog/product/cache/7c9a3bac3226bb16a4e00479967ed6c2/1/1/114e6494045787426847a_9.avif",
+      "https://media.beautiful.in/media/catalog/product/cache/7c9a3bac3226bb16a4e00479967ed6c2/1/1/114e6494045787426847a_7.avif",
+      "https://media.beautiful.in/media/catalog/product/cache/7c9a3bac3226bb16a4e00479967ed6c2/1/1/114e6494045787426847a_6.avif",
+      "https://media.beautiful.in/media/catalog/product/cache/7c9a3bac3226bb16a4e00479967ed6c2/1/1/114e6494045787426847a_5.avif",
+      "https://media.beautiful.in/media/catalog/product/cache/7c9a3bac3226bb16a4e00479967ed6c2/1/1/114e6494045787426847a_4.avif",
+      "https://media.beautiful.in/media/catalog/product/cache/7c9a3bac3226bb16a4e00479967ed6c2/1/1/114e6494045787426847a_3.avif",
+      "https://media.beautiful.in/media/catalog/product/cache/7c9a3bac3226bb16a4e00479967ed6c2/1/1/114e6494045787426847a_2.avif",
+      "https://media.beautiful.in/media/catalog/product/cache/7c9a3bac3226bb16a4e00479967ed6c2/1/1/114e6494045787426847a_1.avif"
+    ],
+    "description": "Schwarzkopf Professional's Keratin Smooth Perfect Treatment intensively nourishes the hair, improves combability and smooths the hair surface. The Keratin treatment protects each hair cell and helps to provide the nourishment needed for a healthy and protective outer layer of your hair.",
+    "keyIngredients": [
+      "Babassu Oil & Vegan Keratin",
+      "Vegan Keratin Complex",
+      "Cell Equalizer Cuticle Seal"
+    ],
+    "howToUse": ". Apply to the mid-lengths and ends of towel-dried hair and work through. - Comb through. - Leave for 5-10 minutes. - Rinse thoroughly. - Follow with the next steps of the appropriate BC care regime.",
+    "variants": [
+      {
+        "label": "500 ml",
+        "price": 1473,
+        "mrp": 1550
+      }
+    ]
+  },
+  {
+    "id": "bf-1965",
+    "slug": "schwarzkopf-igora-royal-oil-developer-12-40-vol-1l",
+    "category": "hair",
+    "subCategory": "Colour & Beard",
+    "brand": "Schwarzkopf Professional",
+    "name": "Igora Royal Oil Developer 12% 40 Vol (1L)",
+    "subtitle": "1L · High-Definition Lipophilic Color Pigments · Conditioning Oil-Emulsion Hydrogen Peroxide",
+    "price": 759,
+    "mrp": 799,
+    "rating": 4.5,
+    "reviewCount": 64,
+    "inStock": true,
+    "visualForm": "cleanser",
+    "surfaceTone": "#F7F1F0",
+    "accentTone": "#7F1D1D",
+    "imageUrl": "https://media.beautiful.in/media/catalog/product/cache/7c9a3bac3226bb16a4e00479967ed6c2/4/0/4045787183108-1.png",
+    "galleryImages": [
+      "https://media.beautiful.in/media/catalog/product/cache/7c9a3bac3226bb16a4e00479967ed6c2/4/0/4045787183108-1.png"
+    ],
+    "description": "Schwarzkopf Igora Royal Oil Developer 12% 40 Vol. 1L is an oil-based activating formula that promises to deliver optimal results, each time. Specially developed to use in combination with the dying solutions of the Schwarzkopf Igora collection, this product ensures professional and.",
+    "keyIngredients": [
+      "High-Definition Lipophilic Color Pigments",
+      "Conditioning Oil-Emulsion Hydrogen Peroxide",
+      "Protective Caring Oils"
+    ],
+    "howToUse": "Use strictly as directed alongside compatible salon colour or lightening powder, wearing protective gloves throughout.",
+    "variants": [
+      {
+        "label": "1L",
+        "price": 759,
+        "mrp": 799
+      }
+    ]
+  },
+  {
+    "id": "bf-1966",
+    "slug": "schwarzkopf-bc-color-freeze-shampoo-1000-ml",
+    "category": "hair",
+    "subCategory": "Shampoo & Bond Care",
+    "brand": "Schwarzkopf Professional",
+    "name": "BC Color Freeze Shampoo (1000 ml)",
+    "subtitle": "1000 ml · pH 4.5 Balancer Technology · Vegan Keratin Complex",
+    "price": 1876,
+    "mrp": 1975,
+    "tag": "Salon Pro",
+    "rating": 4.7,
+    "reviewCount": 118,
+    "inStock": true,
+    "visualForm": "shampoo",
+    "surfaceTone": "#F4F4F6",
+    "accentTone": "#1E293B",
+    "imageUrl": "https://media.beautiful.in/media/catalog/product/cache/7c9a3bac3226bb16a4e00479967ed6c2/p/o/pomelli-image_4_550x.jpg",
+    "galleryImages": [
+      "https://media.beautiful.in/media/catalog/product/cache/7c9a3bac3226bb16a4e00479967ed6c2/p/o/pomelli-image_4_550x.jpg",
+      "https://media.beautiful.in/media/catalog/product/cache/7c9a3bac3226bb16a4e00479967ed6c2/w/x/wx38gmwoe-1130935_6_550x.jpg",
+      "https://media.beautiful.in/media/catalog/product/cache/7c9a3bac3226bb16a4e00479967ed6c2/5/f/5f176a0ixc-1130935_7_550x.jpg",
+      "https://media.beautiful.in/media/catalog/product/cache/7c9a3bac3226bb16a4e00479967ed6c2/n/6/n6jxiqyplp-1130935_5_550x.jpg",
+      "https://media.beautiful.in/media/catalog/product/cache/7c9a3bac3226bb16a4e00479967ed6c2/p/o/pomelli-image_6_550x.jpg"
+    ],
+    "description": "A gentle shampoo from Bonacure Color Freeze, specially formulated for colour-treated hair. Hair is restored to its optimal pH level to perfectly freeze colour pigments inside the hair matrix, preventing fading for long-lasting hair colour.",
+    "keyIngredients": [
+      "pH 4.5 Balancer Technology",
+      "Vegan Keratin Complex",
+      "Cell Equalizer Cuticle Seal"
+    ],
+    "howToUse": "Apply evenly to wet hair, massage gently into scalp and lengths, then rinse thoroughly.",
+    "variants": [
+      {
+        "label": "1000 ml",
+        "price": 1876,
+        "mrp": 1975
+      }
+    ]
+  },
+  {
+    "id": "bf-1967",
+    "slug": "schwarzkopf-bc-moisture-kick-shampoo-1000-ml",
+    "category": "hair",
+    "subCategory": "Shampoo & Bond Care",
+    "brand": "Schwarzkopf Professional",
+    "name": "BC Moisture Kick Shampoo (1000 ml)",
+    "subtitle": "1000 ml · Hydrating Glycerol Complex · Vegan Keratin Complex",
+    "price": 1876,
+    "mrp": 1975,
+    "tag": "Salon Pro",
+    "rating": 4.7,
+    "reviewCount": 118,
+    "inStock": true,
+    "visualForm": "shampoo",
+    "surfaceTone": "#F4F4F6",
+    "accentTone": "#1E293B",
+    "imageUrl": "https://media.beautiful.in/media/catalog/product/cache/7c9a3bac3226bb16a4e00479967ed6c2/4/0/4045787723137-1.jpg",
+    "galleryImages": [
+      "https://media.beautiful.in/media/catalog/product/cache/7c9a3bac3226bb16a4e00479967ed6c2/4/0/4045787723137-1.jpg",
+      "https://media.beautiful.in/media/catalog/product/cache/7c9a3bac3226bb16a4e00479967ed6c2/4/0/4045787723137-2.jpg",
+      "https://media.beautiful.in/media/catalog/product/cache/7c9a3bac3226bb16a4e00479967ed6c2/4/0/4045787723137-3.jpg"
+    ],
+    "description": "A hydrating shampoo for normal to dry hair. Formulated with innovative Hyaluronic Acid Derivate. Helps recharge hair with essential moisture without weighing it down. Leaves hair soft, elastic, lustrous & healthy looking. Design house: Schwarzkopf. Series: BC Moisture Kick Shampoo.",
+    "keyIngredients": [
+      "Hydrating Glycerol Complex",
+      "Vegan Keratin Complex",
+      "Cell Equalizer Cuticle Seal"
+    ],
+    "howToUse": "Apply evenly to wet hair, massage gently into scalp and lengths, then rinse thoroughly.",
+    "variants": [
+      {
+        "label": "1000 ml",
+        "price": 1876,
+        "mrp": 1975
+      }
+    ]
+  },
+  {
+    "id": "bf-1968",
+    "slug": "schwarzkopf-silhouette-flexible-hold-mousse-500-ml",
+    "category": "hair",
+    "subCategory": "Styling",
+    "brand": "Schwarzkopf Professional",
+    "name": "Silhouette Flexible Hold Mousse (500 ml)",
+    "subtitle": "500 ml · Salon Film-Forming Styling Polymers · Heat & Humidity Shield",
+    "price": 1620,
+    "mrp": 1800,
+    "rating": 4.5,
+    "reviewCount": 64,
+    "inStock": true,
+    "visualForm": "mask",
+    "surfaceTone": "#F3F2F4",
+    "accentTone": "#27272A",
+    "imageUrl": "https://media.beautiful.in/media/catalog/product/cache/7c9a3bac3226bb16a4e00479967ed6c2/4/0/4045787292497-1.jpg",
+    "galleryImages": [
+      "https://media.beautiful.in/media/catalog/product/cache/7c9a3bac3226bb16a4e00479967ed6c2/4/0/4045787292497-1.jpg",
+      "https://media.beautiful.in/media/catalog/product/cache/7c9a3bac3226bb16a4e00479967ed6c2/4/0/4045787292497-2.jpg",
+      "https://media.beautiful.in/media/catalog/product/cache/7c9a3bac3226bb16a4e00479967ed6c2/4/0/4045787292497-3.jpg"
+    ],
+    "description": "SILHOUETTE Pure Formula, Invisible Hold High quality, purified, active ingredients and fine, micro-sized film-forming agents ensure: · Even and light coverage · The hair is not overburdened · The hair maintains natural texture and great shine The result: long-lasting, yet invisible hold.",
+    "keyIngredients": [
+      "Salon Film-Forming Styling Polymers",
+      "Heat & Humidity Shield",
+      "Lightweight Residue-Free Finish"
+    ],
+    "howToUse": "Apply evenly onto damp or dry hair from mid-lengths to ends before heat styling or shaping your desired texture.",
+    "variants": [
+      {
+        "label": "500 ml",
+        "price": 1620,
+        "mrp": 1800
+      }
+    ]
+  },
+  {
+    "id": "bf-1969",
+    "slug": "schwarzkopf-professional-bonacure-repair-rescue-arginine-shampoo-conditioner-masque-serum-250ml-200ml-200ml-100ml-200ml",
+    "category": "hair",
+    "subCategory": "Shampoo & Bond Care",
+    "brand": "Schwarzkopf Professional",
+    "name": "Bonacure Repair Rescue Arginine Shampoo + Conditioner + Masque +Serum (250ml+200ml+200ml+100ml)",
+    "subtitle": "250ml+200ml+200ml+100ml · Arginine & Biomimetic Peptides · Vegan Keratin Complex",
+    "price": 3612,
+    "mrp": 4250,
+    "rating": 4.5,
+    "reviewCount": 64,
+    "inStock": true,
+    "visualForm": "shampoo",
+    "surfaceTone": "#F4F4F6",
+    "accentTone": "#1E293B",
+    "imageUrl": "https://media.beautiful.in/media/catalog/product/cache/7c9a3bac3226bb16a4e00479967ed6c2/s/c/schwarzkopf-professional-bonacure-repair-rescue-3pcs-combo-1.png",
+    "galleryImages": [
+      "https://media.beautiful.in/media/catalog/product/cache/7c9a3bac3226bb16a4e00479967ed6c2/s/c/schwarzkopf-professional-bonacure-repair-rescue-3pcs-combo-1.png"
+    ],
+    "description": "The Schwarzkopf Professional Bonacure Repair Rescue Arginine Shampoo + Conditioner + Masque + Serum is the ultimate comprehensive hair care solution for rescuing and rejuvenating damaged, stressed, and weakened hair.",
+    "keyIngredients": [
+      "Arginine & Biomimetic Peptides",
+      "Vegan Keratin Complex",
+      "Cell Equalizer Cuticle Seal"
+    ],
+    "howToUse": "Apply evenly to wet hair, massage gently into scalp and lengths, then rinse thoroughly.",
+    "variants": [
+      {
+        "label": "250ml+200ml+200ml+100ml",
+        "price": 3612,
+        "mrp": 4250
+      }
+    ]
+  },
+  {
+    "id": "bf-1970",
+    "slug": "schwarzkopf-taft-full-on-super-glued-150-ml",
+    "category": "hair",
+    "subCategory": "Styling",
+    "brand": "Schwarzkopf Professional",
+    "name": "Taft Full On Super Glued (150 ml)",
+    "subtitle": "150 ml · Salon Film-Forming Styling Polymers · Heat & Humidity Shield",
+    "price": 495,
+    "mrp": null,
+    "rating": 4.5,
+    "reviewCount": 64,
+    "inStock": true,
+    "visualForm": "mask",
+    "surfaceTone": "#F3F2F4",
+    "accentTone": "#27272A",
+    "imageUrl": "https://media.beautiful.in/media/catalog/product/cache/7c9a3bac3226bb16a4e00479967ed6c2/9/3/9310714219676-1.jpg",
+    "galleryImages": [
+      "https://media.beautiful.in/media/catalog/product/cache/7c9a3bac3226bb16a4e00479967ed6c2/9/3/9310714219676-1.jpg"
+    ],
+    "description": "Super-strong salon styling gel engineered for structured, spiky, or sculptural styles with high-gloss finish and non-sticky rinse-out.",
+    "keyIngredients": [
+      "Salon Film-Forming Styling Polymers",
+      "Heat & Humidity Shield",
+      "Lightweight Residue-Free Finish"
+    ],
+    "howToUse": "Apply evenly onto damp or dry hair from mid-lengths to ends before heat styling or shaping your desired texture.",
+    "variants": [
+      {
+        "label": "150 ml",
+        "price": 495,
+        "mrp": null
+      }
+    ]
+  },
+  {
+    "id": "bf-1971",
+    "slug": "schwarzkopf-professional-osis-dust-it-mattifying-volume-powder-10g",
+    "category": "hair",
+    "subCategory": "Styling",
+    "brand": "Schwarzkopf Professional",
+    "name": "OSiS+ Dust It - Mattifying Volume Powder (10g)",
+    "subtitle": "10g · Salon Film-Forming Styling Polymers · Heat & Humidity Shield",
+    "price": 800,
+    "mrp": 1000,
+    "tag": "Salon Pro",
+    "rating": 4.7,
+    "reviewCount": 118,
+    "inStock": true,
+    "visualForm": "jar",
+    "surfaceTone": "#F3F2F4",
+    "accentTone": "#27272A",
+    "imageUrl": "https://media.beautiful.in/media/catalog/product/cache/7c9a3bac3226bb16a4e00479967ed6c2/4/0/4045787936094-1.png",
+    "galleryImages": [
+      "https://media.beautiful.in/media/catalog/product/cache/7c9a3bac3226bb16a4e00479967ed6c2/4/0/4045787936094-1.png",
+      "https://media.beautiful.in/media/catalog/product/cache/7c9a3bac3226bb16a4e00479967ed6c2/4/0/4045787936094-2.jpg",
+      "https://media.beautiful.in/media/catalog/product/cache/7c9a3bac3226bb16a4e00479967ed6c2/4/0/4045787936094-3.jpg"
+    ],
+    "description": "Schwarzkopf Professional Osis+ Texture Dust It Mattifying Powder that will enhance the texture of your hair along with adding more volume to it. It will give the matt effect to your hair giving you more hold and control over your hair. It is non sticky and easy to apply and remove.",
+    "keyIngredients": [
+      "Salon Film-Forming Styling Polymers",
+      "Heat & Humidity Shield",
+      "Lightweight Residue-Free Finish"
+    ],
+    "howToUse": ". After FIBERSTRONG Shampoo, massage into wet hair and apply the conditioner from mid-length to ends. Leave on 1-3 minutes. Rinse. How to use? . Rub the powder in your hands and it turns into a paste.",
+    "variants": [
+      {
+        "label": "10g",
+        "price": 800,
+        "mrp": 1000
+      }
+    ]
+  }
+];
+
+export const PRADA_IMPORT_PRODUCTS: Product[] = [
+  {
+    "id": "bf-1972",
+    "slug": "prada-paradoxe-eau-de-parfum-90-ml",
+    "category": "fragrance",
+    "subCategory": "Eau de Parfum",
+    "brand": "Prada",
+    "name": "Prada Paradoxe Eau De Parfum (90 ml)",
+    "subtitle": "90 ml EDP · Neroli Bud, Ambrofix, White Musk & Serenolide",
+    "price": 12210,
+    "mrp": 13800,
+    "tag": "Luxury",
+    "rating": 4.8,
+    "reviewCount": 142,
+    "inStock": true,
+    "visualForm": "perfume",
+    "surfaceTone": "#F6F3F5",
+    "accentTone": "#1F1D24",
+    "imageUrl": "https://media.beautiful.in/media/catalog/product/cache/7c9a3bac3226bb16a4e00479967ed6c2/b/4/b4a2395prada00000036_2.avif",
+    "galleryImages": [
+      "https://media.beautiful.in/media/catalog/product/cache/7c9a3bac3226bb16a4e00479967ed6c2/b/4/b4a2395prada00000036_2.avif",
+      "https://media.beautiful.in/media/catalog/product/cache/7c9a3bac3226bb16a4e00479967ed6c2/b/4/b4a2395prada00000036_1.avif",
+      "https://media.beautiful.in/media/catalog/product/cache/7c9a3bac3226bb16a4e00479967ed6c2/b/4/b4a2395prada00000036_3.avif",
+      "https://media.beautiful.in/media/catalog/product/cache/7c9a3bac3226bb16a4e00479967ed6c2/b/4/b4a2395prada00000036_4.avif",
+      "https://media.beautiful.in/media/catalog/product/cache/7c9a3bac3226bb16a4e00479967ed6c2/b/4/b4a2395prada00000036_5.avif"
+    ],
+    "description": "Avant-garde floral-amber eau de parfum balancing radiant neroli bud freshness with warm bio-converted ambrofix and a luminous white musk trail.",
+    "keyIngredients": [
+      "Neroli Bud",
+      "Ambrofix",
+      "White Musk & Serenolide",
+      "Bourbon Vanilla"
+    ],
+    "howToUse": "Mist 2–3 sprays onto warm pulse points at wrists, neck, and collarbones without rubbing.",
+    "variants": [
+      {
+        "label": "90 ml EDP",
+        "price": 12210,
+        "mrp": 13800
+      }
+    ]
+  },
+  {
+    "id": "bf-1973",
+    "slug": "prada-luna-rossa-eau-sport-eau-de-toilette-for-men-125-ml",
+    "category": "fragrance",
+    "subCategory": "Eau de Toilette",
+    "brand": "Prada",
+    "name": "Prada Luna Rossa Eau Sport EDT for Men (125 ml)",
+    "subtitle": "125 ml EDT · Crisp Ginger, Juniper Berries, Highland Lavender",
+    "price": 6480,
+    "mrp": 6700,
+    "tag": "New",
+    "rating": 4.8,
+    "reviewCount": 142,
+    "inStock": true,
+    "visualForm": "perfume",
+    "surfaceTone": "#F6F3F5",
+    "accentTone": "#1F1D24",
+    "imageUrl": "https://media.beautiful.in/media/catalog/product/cache/7c9a3bac3226bb16a4e00479967ed6c2/4/1/41c5oorhnyl.jpg",
+    "galleryImages": [
+      "https://media.beautiful.in/media/catalog/product/cache/7c9a3bac3226bb16a4e00479967ed6c2/4/1/41c5oorhnyl.jpg"
+    ],
+    "description": "Dynamic spicy-amber eau de toilette opening with electric ginger and juniper berries over invigorating lavender and warm tobacco-vanilla undertones.",
+    "keyIngredients": [
+      "Crisp Ginger",
+      "Juniper Berries",
+      "Highland Lavender",
+      "Tonka Bean & Vanilla"
+    ],
+    "howToUse": "Mist 2–3 sprays onto warm pulse points at wrists, neck, and collarbones without rubbing.",
+    "variants": [
+      {
+        "label": "125 ml EDT",
+        "price": 6480,
+        "mrp": 6700
+      }
+    ]
+  },
+  {
+    "id": "bf-1974",
+    "slug": "prada-ocean-luna-rossa-edp-100ml",
+    "category": "fragrance",
+    "subCategory": "Eau de Parfum",
+    "brand": "Prada",
+    "name": "Prada Luna Rossa Ocean Eau De Parfum (100 ml)",
+    "subtitle": "100 ml EDP · Grapefruit Zest, Smoky Incense, Warm Vanilla Bean",
+    "price": 8100,
+    "mrp": 10550,
+    "tag": "Luxury",
+    "rating": 4.8,
+    "reviewCount": 142,
+    "inStock": true,
+    "visualForm": "perfume",
+    "surfaceTone": "#F6F3F5",
+    "accentTone": "#1F1D24",
+    "imageUrl": "https://media.beautiful.in/media/catalog/product/cache/7c9a3bac3226bb16a4e00479967ed6c2/3/6/3614273768832-1.jpg",
+    "galleryImages": [
+      "https://media.beautiful.in/media/catalog/product/cache/7c9a3bac3226bb16a4e00479967ed6c2/3/6/3614273768832-1.jpg",
+      "https://media.beautiful.in/media/catalog/product/cache/7c9a3bac3226bb16a4e00479967ed6c2/3/6/3614273768832-5.jpg",
+      "https://media.beautiful.in/media/catalog/product/cache/7c9a3bac3226bb16a4e00479967ed6c2/3/6/3614273768832-2.jpg",
+      "https://media.beautiful.in/media/catalog/product/cache/7c9a3bac3226bb16a4e00479967ed6c2/3/6/3614273768832-3.jpg",
+      "https://media.beautiful.in/media/catalog/product/cache/7c9a3bac3226bb16a4e00479967ed6c2/3/6/3614273768832-4.jpg"
+    ],
+    "description": "Magnetic fougere woody-amber eau de parfum driven by luminous grapefruit essence, smoky frankincense heart, and rich vanilla bean intensity.",
+    "keyIngredients": [
+      "Grapefruit Zest",
+      "Smoky Incense",
+      "Warm Vanilla Bean",
+      "AmberXtreme"
+    ],
+    "howToUse": "Mist 2–3 sprays onto warm pulse points at wrists, neck, and collarbones without rubbing.",
+    "variants": [
+      {
+        "label": "100 ml EDP",
+        "price": 8100,
+        "mrp": 10550
+      }
+    ]
+  },
+  {
+    "id": "bf-1975",
+    "slug": "prada-la-femme-milano-l-eau-edt-100-ml",
+    "category": "fragrance",
+    "subCategory": "Eau de Toilette",
+    "brand": "Prada",
+    "name": "Prada La Femme Milano L'Eau Eau De Toilette (100 ml)",
+    "subtitle": "100 ml EDT · Mandarin Leaf, Frangipani Blossom, Ylang-Ylang",
+    "price": 9055,
+    "mrp": 11250,
+    "rating": 4.8,
+    "reviewCount": 142,
+    "inStock": true,
+    "visualForm": "perfume",
+    "surfaceTone": "#F6F3F5",
+    "accentTone": "#1F1D24",
+    "imageUrl": "https://media.beautiful.in/media/catalog/product/cache/7c9a3bac3226bb16a4e00479967ed6c2/8/4/8435137765065-1.jpg",
+    "galleryImages": [
+      "https://media.beautiful.in/media/catalog/product/cache/7c9a3bac3226bb16a4e00479967ed6c2/8/4/8435137765065-1.jpg",
+      "https://media.beautiful.in/media/catalog/product/cache/7c9a3bac3226bb16a4e00479967ed6c2/8/4/8435137765065-2.jpg",
+      "https://media.beautiful.in/media/catalog/product/cache/7c9a3bac3226bb16a4e00479967ed6c2/8/4/8435137765065-3.jpg",
+      "https://media.beautiful.in/media/catalog/product/cache/7c9a3bac3226bb16a4e00479967ed6c2/8/4/8435137765065-4.jpg"
+    ],
+    "description": "Crisp, radiant green-floral eau de toilette infusing zesty mandarin oil with solar frangipani, tuberose petal lightness, and clean cedarwood.",
+    "keyIngredients": [
+      "Mandarin Leaf",
+      "Frangipani Blossom",
+      "Ylang-Ylang",
+      "Cedarwood & Musk"
+    ],
+    "howToUse": "Mist 2–3 sprays onto warm pulse points at wrists, neck, and collarbones without rubbing.",
+    "variants": [
+      {
+        "label": "100 ml EDT",
+        "price": 9055,
+        "mrp": 11250
+      }
+    ]
+  },
+  {
+    "id": "bf-1976",
+    "slug": "prada-la-femme-milano-eau-de-parfum-100ml",
+    "category": "fragrance",
+    "subCategory": "Eau de Parfum",
+    "brand": "Prada",
+    "name": "Prada La Femme Milano Eau De Parfum (100 ml)",
+    "subtitle": "100 ml EDP · Solar Frangipani, Iris Concrete, Beeswax & Vanilla",
+    "price": 9818,
+    "mrp": 14250,
+    "tag": "Luxury",
+    "rating": 4.8,
+    "reviewCount": 142,
+    "inStock": true,
+    "visualForm": "perfume",
+    "surfaceTone": "#F6F3F5",
+    "accentTone": "#1F1D24",
+    "imageUrl": "https://media.beautiful.in/media/catalog/product/cache/7c9a3bac3226bb16a4e00479967ed6c2/8/4/8435137749287-1.jpg",
+    "galleryImages": [
+      "https://media.beautiful.in/media/catalog/product/cache/7c9a3bac3226bb16a4e00479967ed6c2/8/4/8435137749287-1.jpg"
+    ],
+    "description": "Hypnotic solar-floral signature eau de parfum weaving luminous frangipani blossom, iris, and warm beeswax spiced with ylang-ylang and tuberose.",
+    "keyIngredients": [
+      "Solar Frangipani",
+      "Iris Concrete",
+      "Beeswax & Vanilla",
+      "Spicy Ylang-Ylang"
+    ],
+    "howToUse": "Mist 2–3 sprays onto warm pulse points at wrists, neck, and collarbones without rubbing.",
+    "variants": [
+      {
+        "label": "100 ml EDP",
+        "price": 9818,
+        "mrp": 14250
+      }
+    ]
+  },
+  {
+    "id": "bf-1977",
+    "slug": "prada-amber-pour-homme-intense-100ml",
+    "category": "fragrance",
+    "subCategory": "Eau de Parfum",
+    "brand": "Prada",
+    "name": "Prada Amber Pour Homme Intense EDP (100 ml)",
+    "subtitle": "100 ml EDP · Italian Bergamot, Somalian Myrrh, Indonesian Patchouli",
+    "price": 6746,
+    "mrp": 7495,
+    "tag": "Weekly Deal",
+    "rating": 4.8,
+    "reviewCount": 142,
+    "inStock": true,
+    "visualForm": "perfume",
+    "surfaceTone": "#F6F3F5",
+    "accentTone": "#1F1D24",
+    "imageUrl": "https://media.beautiful.in/media/catalog/product/cache/7c9a3bac3226bb16a4e00479967ed6c2/8/4/8435137725915-1.jpg",
+    "galleryImages": [
+      "https://media.beautiful.in/media/catalog/product/cache/7c9a3bac3226bb16a4e00479967ed6c2/8/4/8435137725915-1.jpg"
+    ],
+    "description": "Richer nocturnal interpretation of Prada Amber pairing dark myrrh, patchouli leaf, and saffron with deep suede-amber warmth.",
+    "keyIngredients": [
+      "Italian Bergamot",
+      "Somalian Myrrh",
+      "Indonesian Patchouli",
+      "Leather & Amber"
+    ],
+    "howToUse": "Mist 2–3 sprays onto warm pulse points at wrists, neck, and collarbones without rubbing.",
+    "variants": [
+      {
+        "label": "100 ml EDP",
+        "price": 6746,
+        "mrp": 7495
+      }
+    ]
+  },
+  {
+    "id": "bf-1978",
+    "slug": "prada-luna-rossa-eau-de-toilette-spray-for-men-150ml",
+    "category": "fragrance",
+    "subCategory": "Eau de Toilette",
+    "brand": "Prada",
+    "name": "Prada Luna Rossa Eau De Toilette (150 ml)",
+    "subtitle": "150 ml EDT · Bitter Orange, Lavender Essence, Clary Sage & Spearmint",
+    "price": 8996,
+    "mrp": 9995,
+    "tag": "Weekly Deal",
+    "rating": 4.8,
+    "reviewCount": 142,
+    "inStock": true,
+    "visualForm": "perfume",
+    "surfaceTone": "#F6F3F5",
+    "accentTone": "#1F1D24",
+    "imageUrl": "https://media.beautiful.in/media/catalog/product/cache/7c9a3bac3226bb16a4e00479967ed6c2/8/4/8435137729173-1.png",
+    "galleryImages": [
+      "https://media.beautiful.in/media/catalog/product/cache/7c9a3bac3226bb16a4e00479967ed6c2/8/4/8435137729173-1.png"
+    ],
+    "description": "Generous 150 ml decanter of the crisp aromatic fougere classic uniting bitter orange zest, crushed spearmint, clary sage, and clean ambroxan.",
+    "keyIngredients": [
+      "Bitter Orange",
+      "Lavender Essence",
+      "Clary Sage & Spearmint",
+      "Ambroxan"
+    ],
+    "howToUse": "Mist 2–3 sprays onto warm pulse points at wrists, neck, and collarbones without rubbing.",
+    "variants": [
+      {
+        "label": "150 ml EDT",
+        "price": 8996,
+        "mrp": 9995
+      }
+    ]
+  },
+  {
+    "id": "bf-1979",
+    "slug": "prada-l-homme-eau-de-toilette-for-men-100ml",
+    "category": "fragrance",
+    "subCategory": "Eau de Toilette",
+    "brand": "Prada",
+    "name": "Prada L'Homme Eau De Toilette for Men (100 ml)",
+    "subtitle": "100 ml EDT · Florentine Iris, Crisp Neroli, Black Pepper & Geranium",
+    "price": 8652,
+    "mrp": 9000,
+    "tag": "Bestseller",
+    "rating": 4.8,
+    "reviewCount": 142,
+    "inStock": true,
+    "visualForm": "perfume",
+    "surfaceTone": "#F6F3F5",
+    "accentTone": "#1F1D24",
+    "imageUrl": "https://media.beautiful.in/media/catalog/product/cache/7c9a3bac3226bb16a4e00479967ed6c2/8/4/8435137749607-1.png",
+    "galleryImages": [
+      "https://media.beautiful.in/media/catalog/product/cache/7c9a3bac3226bb16a4e00479967ed6c2/8/4/8435137749607-1.png",
+      "https://media.beautiful.in/media/catalog/product/cache/7c9a3bac3226bb16a4e00479967ed6c2/8/4/8435137749607-2.png",
+      "https://media.beautiful.in/media/catalog/product/cache/7c9a3bac3226bb16a4e00479967ed6c2/8/4/8435137749607-3.png"
+    ],
+    "description": "Refined powdery woody-chypre classic contrasting cool iris and amber with fresh neroli, geranium, and aromatic patchouli.",
+    "keyIngredients": [
+      "Florentine Iris",
+      "Crisp Neroli",
+      "Black Pepper & Geranium",
+      "Amber & Cedar"
+    ],
+    "howToUse": "Mist 2–3 sprays onto warm pulse points at wrists, neck, and collarbones without rubbing.",
+    "variants": [
+      {
+        "label": "100 ml EDT",
+        "price": 8652,
+        "mrp": 9000
+      }
+    ]
+  },
+  {
+    "id": "bf-1980",
+    "slug": "prada-l-homme-intense-eau-de-parfum-for-men-100ml",
+    "category": "fragrance",
+    "subCategory": "Eau de Parfum",
+    "brand": "Prada",
+    "name": "Prada L'Homme Intense Eau De Parfum for Men (100 ml)",
+    "subtitle": "100 ml EDP · Concentrated Iris, Roasted Tonka Bean, Supple Leather",
+    "price": 9500,
+    "mrp": 10550,
+    "tag": "Luxury",
+    "rating": 4.8,
+    "reviewCount": 142,
+    "inStock": true,
+    "visualForm": "perfume",
+    "surfaceTone": "#F6F3F5",
+    "accentTone": "#1F1D24",
+    "imageUrl": "https://media.beautiful.in/media/catalog/product/cache/7c9a3bac3226bb16a4e00479967ed6c2/8/4/8435137764730-1.png",
+    "galleryImages": [
+      "https://media.beautiful.in/media/catalog/product/cache/7c9a3bac3226bb16a4e00479967ed6c2/8/4/8435137764730-1.png",
+      "https://media.beautiful.in/media/catalog/product/cache/7c9a3bac3226bb16a4e00479967ed6c2/8/4/8435137764730-2.png",
+      "https://media.beautiful.in/media/catalog/product/cache/7c9a3bac3226bb16a4e00479967ed6c2/8/4/8435137764730-3.png"
+    ],
+    "description": "Deep amber-woody eau de parfum amplifying signature Prada iris with velvety tonka bean, rich leather accord, and dark patchouli.",
+    "keyIngredients": [
+      "Concentrated Iris",
+      "Roasted Tonka Bean",
+      "Supple Leather",
+      "Sandalwood"
+    ],
+    "howToUse": "Mist 2–3 sprays onto warm pulse points at wrists, neck, and collarbones without rubbing.",
+    "variants": [
+      {
+        "label": "100 ml EDP",
+        "price": 9500,
+        "mrp": 10550
+      }
+    ]
+  },
+  {
+    "id": "bf-1981",
+    "slug": "prada-luna-rossa-black-eau-de-parfum-100ml",
+    "category": "fragrance",
+    "subCategory": "Eau de Parfum",
+    "brand": "Prada",
+    "name": "Prada Luna Rossa Black Eau De Parfum (100 ml)",
+    "subtitle": "100 ml EDP · Bergamot & Angelica, Coumarin, Amber Wood",
+    "price": 9775,
+    "mrp": 10550,
+    "tag": "Bestseller",
+    "rating": 4.8,
+    "reviewCount": 142,
+    "inStock": true,
+    "visualForm": "perfume",
+    "surfaceTone": "#F6F3F5",
+    "accentTone": "#1F1D24",
+    "imageUrl": "https://media.beautiful.in/media/catalog/product/cache/7c9a3bac3226bb16a4e00479967ed6c2/8/4/8435137782949-1.png",
+    "galleryImages": [
+      "https://media.beautiful.in/media/catalog/product/cache/7c9a3bac3226bb16a4e00479967ed6c2/8/4/8435137782949-1.png",
+      "https://media.beautiful.in/media/catalog/product/cache/7c9a3bac3226bb16a4e00479967ed6c2/8/4/8435137782949-2.png"
+    ],
+    "description": "Sleek urban amber-woody eau de parfum transitioning from bright bergamot and angelica into smoky coumarin, amberwood, and dark musk.",
+    "keyIngredients": [
+      "Bergamot & Angelica",
+      "Coumarin",
+      "Amber Wood",
+      "Indonesian Patchouli"
+    ],
+    "howToUse": "Mist 2–3 sprays onto warm pulse points at wrists, neck, and collarbones without rubbing.",
+    "variants": [
+      {
+        "label": "100 ml EDP",
+        "price": 9775,
+        "mrp": 10550
+      }
+    ]
+  }
+];
+export const PRODUCTS: Product[] = [...CORE_PRODUCTS, ...ALAN_TRUMAN_PRODUCTS, ...LOREAL_PRO_PRODUCTS, ...WELLA_PRO_PRODUCTS, ...MOM_BABY_IMPORT_PRODUCTS, ...TIGI_BED_HEAD_PRODUCTS, ...CERAVE_IMPORT_PRODUCTS, ...SALLY_HANSEN_PRODUCTS, ...BIOTOP_PRODUCTS, ...JIMMY_CHOO_IMPORT_PRODUCTS, ...SUGAR_COSMETICS_PRODUCTS, ...LATTAFA_PRODUCTS, ...FRENCH_AVENUE_PRODUCTS, ...KERASTASE_PRODUCTS, ...WAHL_PRODUCTS, ...SCHWARZKOPF_PRO_IMPORT_PRODUCTS, ...PRADA_IMPORT_PRODUCTS];
 
 export const STORES: StoreLocation[] = [
   {
