@@ -12,13 +12,9 @@ interface ProductArtProps {
 }
 
 const BRAND_LABEL_MAP: Record<string, string> = {
-  'Charlotte Tilbury': 'TILBURY',
   'Schwarzkopf Professional': 'SCHWARZKOPF',
-  'Bath & Body Works': 'B&BW',
   "L'Oréal Professionnel": "L'ORÉAL PRO",
   'Giorgio Armani': 'ARMANI',
-  'PAC Cosmetics': 'PAC',
-  'Faces Canada': 'FACES',
   'Sugar Cosmetics': 'SUGAR',
   'Alan Truman': 'TRUMAN',
   'John Varvatos': 'VARVATOS',

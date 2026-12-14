@@ -23,7 +23,7 @@ test('filterProducts filters by category, brand, query, and sorts', () => {
   assert.ok(hairItems.every((p) => p.category === 'hair'));
 
   const olaplex = filterProducts(PRODUCTS, { category: 'all', brand: 'OLAPLEX' });
-  assert.equal(olaplex.length, 6);
+  assert.equal(olaplex.length, 5);
 
   const search = filterProducts(PRODUCTS, { category: 'all', query: 'mela b3 anti-spot' });
   assert.equal(search.length, 1);
@@ -36,11 +36,11 @@ test('filterProducts filters by category, brand, query, and sorts', () => {
 test('calculateCartTotals computes subtotal, coupons, and free shipping threshold', () => {
   const sampleItems: CartItem[] = [
     {
-      key: 'bf-5::Sand Beige 02',
-      productId: 'bf-5',
-      brand: 'Faces Canada',
-      name: 'High Cover Concealer',
-      variantLabel: 'Sand Beige 02',
+      key: 'bf-347::01 Classic Crimson',
+      productId: 'bf-347',
+      brand: 'Colorbar',
+      name: 'Kiss Proof Lipstick (3 g)',
+      variantLabel: '01 Classic Crimson',
       price: 349,
       mrp: 499,
       quantity: 2,
@@ -400,7 +400,7 @@ test('every brand on Brands page and every product brand has a registered logo s
   const { BRANDS, PRODUCTS } = await import('../data/catalog');
   const { BRAND_LOGO_REGISTRY, getBrandLogoMeta } = await import('./brandLogos');
 
-  assert.equal(BRANDS.length, 116);
+  assert.equal(BRANDS.length, 111);
   for (const brand of BRANDS) {
     assert.ok(
       BRAND_LOGO_REGISTRY[brand.id],
@@ -505,8 +505,8 @@ test('all 15 + 50 imported fragrance products from CSV exist in Fragrance depart
     'Gift Sets',
   ]);
   const fragranceProducts = filterProducts(PRODUCTS, { category: 'fragrance' });
-  assert.equal(PRODUCTS.length, 2175);
-  assert.equal(fragranceProducts.length, 744);
+  assert.equal(PRODUCTS.length, 2308);
+  assert.equal(fragranceProducts.length, 740);
 
   for (const handle of [...batch1Handles, ...batch2Handles]) {
     const product = PRODUCTS.find((p) => p.slug === handle);
@@ -532,13 +532,12 @@ test('all 171 multi-department products from 4products_export map cleanly withou
     { slug: 'c0009-01-01', category: 'skin', brand: 'Carmex' },
     { slug: 'a0007_0001_0001', category: 'skin', brand: 'Avene' },
     { slug: 'b0003-02-02-01-250', category: 'skin', brand: 'Bioderma' },
-    { slug: 'bblunt-born_again-sha-200ml', category: 'hair', brand: 'BBlunt' },
     { slug: 'bigen-mens-beard_color-b101', category: 'hair', brand: 'Bigen' },
     { slug: 'wella_pro-multi_blonde', category: 'hair', brand: 'Wella Professionals' },
     { slug: 'bioderma_node_ds_sha', category: 'hair', brand: 'Bioderma' },
-    { slug: 'a0004-01-01-200ml', category: 'bath-body', brand: 'Aveeno' },
+    { slug: 'a0004-01-01-200ml', category: 'skin', brand: 'Aveeno' },
     { slug: 'b0006-02-01', category: 'bath-body', brand: 'Brut' },
-    { slug: 'a0006-03-01-532ml', category: 'mom-baby', brand: 'Aveeno Baby' },
+    { slug: 'a0006-04-01-236ml', category: 'mom-baby', brand: 'Aveeno Baby' },
     { slug: 'd0004-01-200ml', category: 'mom-baby', brand: 'Dove Baby' },
     { slug: 'c0005-02-05-edp-80ml', category: 'fragrance', brand: 'Carolina Herrera' },
     { slug: 'wanted-by-night-edp', category: 'fragrance', brand: 'Azzaro' },
@@ -575,7 +574,7 @@ test('all 79 new multi-department entries from 6products_export map cleanly with
     { slug: 'colorbar-24hrs-weightless-liquid-foundation-25ml', category: 'makeup', brand: 'Colorbar' },
     { slug: 'chanel-coco-eau-de-parfum-100ml', category: 'fragrance', brand: 'Chanel' },
     { slug: 'chopard-oud-malaki-eau-de-parfum-for-men', category: 'fragrance', brand: 'Chopard' },
-    { slug: 'c0008-04-01', category: 'bath-body', brand: 'Cetaphil' },
+    { slug: 'c0008-04-01', category: 'skin', brand: 'Cetaphil' },
     { slug: 'cetaphil-bright-healthy-radiance-brightness-refresh-toner-150ml', category: 'skin', brand: 'Cetaphil' },
     { slug: 'c0004-06-340g', category: 'skin', brand: 'CeraVe' },
     { slug: 'c0006-01-01', category: 'mom-baby', brand: 'Cetaphil Baby' },
@@ -599,7 +598,7 @@ test('all 79 new multi-department entries from 6products_export map cleanly with
 
 test('all 14 new Colorbar lines and merged 30-shade foundation from 9products_export import cleanly', () => {
   const colorbarProducts = filterProducts(PRODUCTS, { category: 'makeup', brand: 'Colorbar' });
-  assert.equal(colorbarProducts.length, 15);
+  assert.equal(colorbarProducts.length, 113);
 
   const expectedLines = [
     { slug: 'colorbar-flawless-finish-primer-30ml', subCategory: 'Face', variants: 1, hasLiveImg: true },
@@ -661,18 +660,8 @@ test('all 14 new Colorbar lines and merged 30-shade foundation from 9products_ex
   }
 });
 
-test('all 18 Hair products across BBlunt, Loreal Professionnel, Loreal Paris, and John Frieda import cleanly', () => {
+test('all 8 retained Hair products across Loreal Professionnel, Loreal Paris, and John Frieda import cleanly', () => {
   const hairBatch = [
-    { slug: 'bblunt-blown_away-volumizing-leave_in_spray-150ml', brand: 'BBlunt', subCategory: 'Styling', hasImg: true },
-    { slug: 'bblunt-climate_control-anti_frizz-leave_in_cream-150g', brand: 'BBlunt', subCategory: 'Styling', hasImg: true },
-    { slug: 'bblunt-climate_control-anti_frizz-leave_in_cream-75g', brand: 'BBlunt', subCategory: 'Styling', hasImg: true },
-    { slug: 'bblunt-high_definition_curl-curl_defining-leave_in_cream-150ml', brand: 'BBlunt', subCategory: 'Styling', hasImg: true },
-    { slug: 'bblunt-hot_shot-heat_protection-hair_mist-150ml', brand: 'BBlunt', subCategory: 'Styling', hasImg: true },
-    { slug: 'bblunt-intense_moisture-hair_serum-75ml', brand: 'BBlunt', subCategory: 'Styling', hasImg: true },
-    { slug: 'bblunt-repair_remedy-leave_in_cream-150ml', brand: 'BBlunt', subCategory: 'Styling', hasImg: true },
-    { slug: 'bblunt-repair_remedy-leave_in_cream-75g', brand: 'BBlunt', subCategory: 'Styling', hasImg: true },
-    { slug: 'bblunt-spotlight-hair_polish-for_instant_shine-150ml', brand: 'BBlunt', subCategory: 'Styling', hasImg: true },
-    { slug: 'bblunt-spotlight-hair_polish-for_instant_shine-30ml', brand: 'BBlunt', subCategory: 'Styling', hasImg: true },
     { slug: 'lor_pro-inoa-dev-20vol-1000ml', brand: "L'Oréal Professionnel", subCategory: 'Colour & Beard', hasImg: false },
     { slug: 'lor_pro-inoa-dev-30vol-1000ml', brand: "L'Oréal Professionnel", subCategory: 'Colour & Beard', hasImg: false },
     { slug: 'loreal_paris-casting_creme_gloss-hair_color', brand: "L'Oréal Paris", subCategory: 'Colour & Beard', hasImg: false, variants: 11 },
@@ -700,7 +689,7 @@ test('all 18 Hair products across BBlunt, Loreal Professionnel, Loreal Paris, an
     }
   }
 
-  for (const singleDeptBrand of ['BBlunt', "L'Oréal Professionnel", "L'Oréal Paris", 'John Frieda']) {
+  for (const singleDeptBrand of ["L'Oréal Professionnel", "L'Oréal Paris", 'John Frieda']) {
     const matches = filterProducts(PRODUCTS, { category: 'all', brand: singleDeptBrand });
     assert.ok(matches.length >= 1);
     assert.ok(matches.every((p) => p.category === 'hair'), `${singleDeptBrand} should map exclusively to Hair`);
@@ -837,7 +826,7 @@ test('all 65 new products + Aveeno enrichments across OGX, Aveeno, 4711, Revlon,
     const item = PRODUCTS.find((p) => p.slug === slug);
     assert.ok(item, `Missing Aveeno CSV item ${slug}`);
     assert.equal(item.brand, 'Aveeno');
-    assert.equal(item.category, 'bath-body');
+    assert.equal(item.category, 'skin');
     assert.ok(item.imageUrl?.startsWith('https://'), `Missing live imageUrl on ${slug}`);
   }
 
@@ -1178,9 +1167,9 @@ test('19-digit card formatting, Amex/RuPay detection, UPI handle suggestions, me
   );
 });
 
-test('all 33 Davidoff fragrance products from CSV import cleanly into Fragrance with auto-department selection', () => {
+test('all 32 retained Davidoff fragrance products from CSV import cleanly into Fragrance with auto-department selection', () => {
   const davidoffAll = filterProducts(PRODUCTS, { category: 'all', brand: 'Davidoff' });
-  assert.equal(davidoffAll.length, 33); // 1 existing signature (bf-1) + 32 retained CSV products
+  assert.equal(davidoffAll.length, 32); // Amber Blend EDP (bf-600) removed; 32 retained
   assert.ok(davidoffAll.every((p) => p.category === 'fragrance'));
   assert.ok(davidoffAll.every((p) => p.brand === 'Davidoff'));
   assert.ok(davidoffAll.every((p) => Boolean(p.imageUrl?.startsWith('https://cdn.shopify.com/'))));
@@ -1210,7 +1199,7 @@ test('all 33 Davidoff fragrance products from CSV import cleanly into Fragrance 
     subCategory: 'Eau de Parfum',
     brand: 'Davidoff',
   });
-  assert.equal(davidoffEdp.length, 10);
+  assert.equal(davidoffEdp.length, 9);
 
   const davidoffEdt = filterProducts(PRODUCTS, {
     category: 'fragrance',
@@ -1783,7 +1772,7 @@ test('all 88 luxury fragrance products from Azzaro CSV import cleanly into Fragr
 
   const expectedBrandTotals: Record<string, number> = {
     Azzaro: 21, // 4 pre-existing + 17 CSV (5 duplicates & 4 vials removed)
-    'Calvin Klein': 54, // 3 pre-existing + 51 CSV (4 duplicates removed)
+    'Calvin Klein': 52, // bf-121 (CK Be 200 ml) & bf-123 (CK One 200 ml) removed
     Cartier: 13, // 15 minus 2 requested miniature/vial
     Chloe: 1,
   };
@@ -1833,7 +1822,7 @@ test('all 88 luxury fragrance products from Azzaro CSV import cleanly into Fragr
     combinedTotal += matches.length;
   }
 
-  assert.equal(combinedTotal, 89); // 21 Azzaro + 54 Calvin Klein + 13 Cartier + 1 Chloe
+  assert.equal(combinedTotal, 87); // 21 Azzaro + 52 Calvin Klein + 13 Cartier + 1 Chloe
 
   // Explicitly removed products & deduplicated entries must not exist
   for (const removedSlug of [
@@ -2497,7 +2486,7 @@ test('all 100 net-new Mom & Baby products import cleanly without HTML boilerplat
 
   const autoDeptBrands: Record<string, number> = {
     'SebaMed Baby': 25,
-    'Suave Kids': 12,
+    'Suave Kids': 22,
     "Johnson's Baby": 7,
     Mamaearth: 7,
     Mustela: 3,
@@ -2508,9 +2497,9 @@ test('all 100 net-new Mom & Baby products import cleanly without HTML boilerplat
     Desitin: 1,
     Nivea: 1,
     Vaseline: 1,
-    'Aveeno Baby': 29,
-    'Cetaphil Baby': 12,
-    Chicco: 28,
+    'Aveeno Baby': 26,
+    'Cetaphil Baby': 14,
+    Chicco: 29,
     'Dove Baby': 9,
     Mothercare: 9,
   };
@@ -3706,14 +3695,14 @@ test('all 11 Wahl Appliances products import cleanly into Appliances and auto-se
   assert.equal(BRAND_LOGO_REGISTRY['wahl']?.logoUrl, '/assets/brand-logos/wahl.svg');
 });
 
-test('all 92 net-new Schwarzkopf Professional Hair products (144 total) import cleanly and auto-select Hair department', async () => {
+test('all 92 net-new Schwarzkopf Professional Hair products (143 total without removed Flexwax) import cleanly and auto-select Hair department', async () => {
   const { BRANDS, CATEGORIES, PRODUCTS, SCHWARZKOPF_PRO_IMPORT_PRODUCTS } = await import('../data/catalog');
   const { BRAND_LOGO_REGISTRY } = await import('./brandLogos');
   const { filterDirectoryBrands, filterProducts, resolveBrandAutoDepartment } = await import('./storeLogic');
 
   assert.equal(SCHWARZKOPF_PRO_IMPORT_PRODUCTS.length, 92);
   const allSp = PRODUCTS.filter((p) => p.brand === 'Schwarzkopf Professional');
-  assert.equal(allSp.length, 144); // 52 existing (Flexwax + 51 Igora) + 92 imported
+  assert.equal(allSp.length, 143); // 51 Igora + 92 imported (Flexwax bf-14 removed)
 
   const hairCat = CATEGORIES.find((c) => c.id === 'hair');
   assert.ok(hairCat);
@@ -3764,7 +3753,7 @@ test('all 92 net-new Schwarzkopf Professional Hair products (144 total) import c
 
   // Auto-select Hair department & directory entry
   assert.equal(resolveBrandAutoDepartment(PRODUCTS, 'Schwarzkopf Professional'), 'hair');
-  assert.equal(filterProducts(PRODUCTS, { category: 'hair', brand: 'Schwarzkopf Professional' }).length, 144);
+  assert.equal(filterProducts(PRODUCTS, { category: 'hair', brand: 'Schwarzkopf Professional' }).length, 143);
 
   const dirMatches = filterDirectoryBrands(BRANDS, PRODUCTS, { department: 'hair', query: 'schwarzkopf' });
   assert.equal(dirMatches.length, 1);
@@ -3994,6 +3983,242 @@ test('The Ordinary imports cleanly under Skin and NARS, Tarte, Natasha Denona, F
   }
 });
 
+test('BBlunt & 9 named products are completely removed while Colorbar, Bigen, Cetaphil, Aveeno, Cetaphil Baby, Suave Kids, Dove Baby, and Chicco import and auto-select cleanly', async () => {
+  const fs = await import('node:fs');
+  const path = await import('node:path');
+  const {
+    AVEENO_IMPORT_PRODUCTS,
+    BIGEN_IMPORT_PRODUCTS,
+    BRANDS,
+    CATEGORIES,
+    CETAPHIL_BABY_IMPORT_PRODUCTS,
+    CETAPHIL_IMPORT_PRODUCTS,
+    CHICCO_IMPORT_PRODUCTS,
+    COLORBAR_IMPORT_PRODUCTS,
+    PRODUCTS,
+    SEEDED_ORDERS,
+    SUAVE_KIDS_IMPORT_PRODUCTS,
+  } = await import('../data/catalog');
+  const { BRAND_LOGO_REGISTRY } = await import('./brandLogos');
+  const { filterDirectoryBrands, filterProducts, resolveBrandAutoDepartment } = await import('./storeLogic');
 
+  assert.equal(COLORBAR_IMPORT_PRODUCTS.length, 98);
+  assert.equal(BIGEN_IMPORT_PRODUCTS.length, 12);
+  assert.equal(CETAPHIL_IMPORT_PRODUCTS.length, 26);
+  assert.equal(AVEENO_IMPORT_PRODUCTS.length, 34);
+  assert.equal(CETAPHIL_BABY_IMPORT_PRODUCTS.length, 1);
+  assert.equal(SUAVE_KIDS_IMPORT_PRODUCTS.length, 10);
+  assert.equal(CHICCO_IMPORT_PRODUCTS.length, 1);
 
+  // 1. BBlunt & Bath & Body Works brand removals + asset file cleanup
+  assert.equal(BRANDS.some((b) => b.id === 'bblunt' || b.name === 'BBlunt'), false);
+  assert.equal(BRANDS.some((b) => b.id === 'bath-body-works' || b.name === 'Bath & Body Works'), false);
+  assert.equal('bblunt' in BRAND_LOGO_REGISTRY, false);
+  assert.equal('bath-body-works' in BRAND_LOGO_REGISTRY, false);
+  assert.equal(fs.existsSync(path.join(process.cwd(), 'public', 'assets', 'brand-logos', 'bblunt.png')), false);
+  assert.equal(PRODUCTS.some((p) => p.brand === 'BBlunt' || p.brand === 'Bath & Body Works'), false);
 
+  // 2. All 9 named product removals
+  for (const removedId of ['bf-14', 'bf-20', 'bf-98', 'bf-121', 'bf-123', 'bf-160', 'bf-162', 'bf-169', 'bf-600']) {
+    assert.equal(PRODUCTS.some((p) => p.id === removedId), false, `Removed product ID still present: ${removedId}`);
+  }
+  for (const removedPhrase of [
+    'OSiS+ Flexwax Ultra Strong Cream Wax',
+    '212 Men NYC Eau De Toilette for Him (100 ml)',
+    'Calming Comfort Bath (532 ml)',
+    'Soothing Relief Creamy Wash (236 ml)',
+    'Wash & Shampoo (354 ml)',
+    'CK Be Eau De Toilette for Men (200 ml)',
+    'CK One for Men & Women Eau De Toilette (200 ml)',
+    'Amber Blend EDP (100 ml)',
+    'Japanese Cherry Blossom Fine Fragrance Mist',
+  ]) {
+    assert.equal(
+      PRODUCTS.some((p) => p.name.toLowerCase() === removedPhrase.toLowerCase()),
+      false,
+      `Removed product title still present: ${removedPhrase}`
+    );
+  }
+
+  // 3. Department alignment, counts, copy quality, and directory auto-selection
+  const specs = [
+    { name: 'Colorbar', id: 'colorbar', dept: 'makeup' as const, count: 113 },
+    { name: 'Bigen', id: 'bigen', dept: 'hair' as const, count: 18 },
+    { name: 'Cetaphil', id: 'cetaphil', dept: 'skin' as const, count: 58 },
+    { name: 'Aveeno', id: 'aveeno', dept: 'skin' as const, count: 47 },
+    { name: 'Cetaphil Baby', id: 'cetaphil-baby', dept: 'mom-baby' as const, count: 14 },
+    { name: 'Suave Kids', id: 'suave-kids', dept: 'mom-baby' as const, count: 22 },
+    { name: 'Dove Baby', id: 'dove-baby', dept: 'mom-baby' as const, count: 9 },
+    { name: 'Chicco', id: 'chicco', dept: 'mom-baby' as const, count: 29 },
+  ];
+
+  const catSubMap = new Map(CATEGORIES.map((c) => [c.id, new Set(c.subCategories)]));
+  for (const spec of specs) {
+    assert.ok(BRANDS.some((b) => b.id === spec.id && b.name === spec.name), `Missing BRANDS entry for ${spec.name}`);
+    assert.ok(BRAND_LOGO_REGISTRY[spec.id], `Missing BRAND_LOGO_REGISTRY entry for ${spec.id}`);
+    const items = PRODUCTS.filter((p) => p.brand === spec.name);
+    assert.equal(items.length, spec.count, `Unexpected count for ${spec.name}`);
+    assert.equal(resolveBrandAutoDepartment(PRODUCTS, spec.name), spec.dept, `${spec.name} must auto-select ${spec.dept}`);
+    assert.equal(filterProducts(PRODUCTS, { category: spec.dept, brand: spec.name }).length, spec.count);
+
+    for (const item of items) {
+      assert.equal(item.category, spec.dept, `${item.slug} has wrong category ${item.category}`);
+      assert.ok(catSubMap.get(spec.dept)?.has(item.subCategory), `Invalid subCategory "${item.subCategory}" on ${item.slug}`);
+      assert.ok(item.price > 0 && (item.mrp === null || item.mrp > item.price), `Invalid price/mrp on ${item.slug}`);
+      assert.ok(
+        !/#html-body|<style|<[^>]+>|&nbsp;|&amp;|&gt;|&lt;|Beautiful\.in|New look pack|\bProffesional\b|\bNurishes\b|\blntensely\b|\bBalanaced\b|\bFirmin\b|\bDisnep\b|\bStraw Berry\b|\bMettalics\b|\uFFFD/i.test(
+          `${item.name} ${item.subtitle} ${item.description} ${item.howToUse}`
+        ),
+        `Unclean copy/typo on ${item.slug}`
+      );
+    }
+
+    const dirMatches = filterDirectoryBrands(BRANDS, PRODUCTS, { department: spec.dept, query: spec.name });
+    assert.ok(dirMatches.some((b) => b.name === spec.name), `${spec.name} not found under ${spec.dept} directory`);
+  }
+
+  // Newly imported arrays must all carry valid HTTPS beautiful.in packshots
+  for (const imp of [
+    ...COLORBAR_IMPORT_PRODUCTS,
+    ...BIGEN_IMPORT_PRODUCTS,
+    ...CETAPHIL_IMPORT_PRODUCTS,
+    ...AVEENO_IMPORT_PRODUCTS,
+    ...CETAPHIL_BABY_IMPORT_PRODUCTS,
+    ...SUAVE_KIDS_IMPORT_PRODUCTS,
+    ...CHICCO_IMPORT_PRODUCTS,
+  ]) {
+    assert.ok(imp.imageUrl?.startsWith('https://media.beautiful.in/') && !imp.imageUrl.includes('placeholder'), `Bad image on ${imp.slug}`);
+  }
+
+  // Verify seeded order references remain intact
+  const idSet = new Set(PRODUCTS.map((p) => p.id));
+  assert.equal(idSet.size, PRODUCTS.length);
+  assert.equal(new Set(PRODUCTS.map((p) => p.slug)).size, PRODUCTS.length);
+  for (const order of SEEDED_ORDERS) {
+    for (const line of order.items) {
+      assert.ok(idSet.has(line.productId), `Seeded order references removed product: ${line.productId}`);
+    }
+  }
+});
+
+test('Charlotte Tilbury brand and Lashbond Building Serum, Spotlight Liquid Concealer, and High Cover Concealer are completely removed', async () => {
+  const fs = await import('node:fs');
+  const path = await import('node:path');
+  const { BRANDS, PRODUCTS, SERVICES } = await import('../data/catalog');
+  const { BRAND_LOGO_REGISTRY } = await import('./brandLogos');
+  const { resolveBrandAutoDepartment } = await import('./storeLogic');
+
+  for (const removedBrandId of ['charlotte-tilbury', 'pac-cosmetics', 'faces-canada']) {
+    assert.equal(BRANDS.some((b) => b.id === removedBrandId), false, `Removed brand still in BRANDS: ${removedBrandId}`);
+    assert.equal(removedBrandId in BRAND_LOGO_REGISTRY, false, `Removed brand still in logo registry: ${removedBrandId}`);
+  }
+  for (const removedBrandName of ['Charlotte Tilbury', 'PAC Cosmetics', 'Faces Canada']) {
+    assert.equal(
+      PRODUCTS.some((p) => p.brand.toLowerCase() === removedBrandName.toLowerCase()),
+      false,
+      `Removed brand product still in PRODUCTS: ${removedBrandName}`
+    );
+  }
+  assert.equal(
+    fs.existsSync(path.join(process.cwd(), 'public', 'assets', 'brand-logos', 'charlotte-tilbury.svg')),
+    false
+  );
+
+  for (const removedId of ['bf-3', 'bf-4', 'bf-5', 'bf-18']) {
+    assert.equal(PRODUCTS.some((p) => p.id === removedId), false, `Removed product ID still present: ${removedId}`);
+  }
+  for (const removedName of [
+    'Lashbond Building Serum',
+    'Spotlight Liquid Concealer',
+    'High Cover Concealer',
+    'Matte Revolution Pillow Talk',
+  ]) {
+    assert.equal(
+      PRODUCTS.some((p) => p.name.toLowerCase() === removedName.toLowerCase()),
+      false,
+      `Removed product name still present: ${removedName}`
+    );
+  }
+
+  // Every registered brand must retain at least 1 active product (no dead 0-product cards)
+  assert.equal(
+    BRANDS.filter((b) => !PRODUCTS.some((p) => p.brand.toLowerCase() === b.name.toLowerCase())).length,
+    0
+  );
+
+  // Removing Lashbond Building Serum makes OLAPLEX exclusively Hair
+  assert.equal(resolveBrandAutoDepartment(PRODUCTS, 'OLAPLEX'), 'hair');
+  assert.equal(
+    SERVICES.some((s) => /Charlotte Tilbury|PAC Cosmetics|Faces Canada/i.test(s.summary)),
+    false
+  );
+});
+
+test('buildOrderDeliverySchedule and buildOrderGmailTemplate include complete order summary and IST delivery schedule across stages', async () => {
+  const {
+    buildOrderDeliverySchedule,
+    buildOrderGmailTemplate,
+    buildRawGmailMimeMessage,
+  } = await import('./gmailMime');
+
+  const sampleOrder = {
+    ...SEEDED_ORDERS[0],
+    placedAt: '2026-12-10T06:30:00.000Z',
+    status: 'Confirmed' as const,
+  };
+
+  const placedSchedule = buildOrderDeliverySchedule(sampleOrder, 'Confirmed');
+  assert.equal(placedSchedule.milestones.length, 4);
+  assert.equal(placedSchedule.milestones[0].stage, 'Placed');
+  assert.equal(placedSchedule.milestones[0].state, 'current');
+  assert.equal(placedSchedule.milestones[1].state, 'upcoming');
+  assert.equal(placedSchedule.milestones[3].state, 'upcoming');
+  assert.ok(placedSchedule.dispatchCutoffLabel.includes('3:00 PM IST'));
+  assert.ok(placedSchedule.estimatedDeliveryWindow.includes('10:00 AM'));
+
+  const shippedSchedule = buildOrderDeliverySchedule(sampleOrder, 'In Transit');
+  assert.equal(shippedSchedule.milestones[0].state, 'completed');
+  assert.equal(shippedSchedule.milestones[1].state, 'completed');
+  assert.equal(shippedSchedule.milestones[2].stage, 'Shipped');
+  assert.equal(shippedSchedule.milestones[2].state, 'current');
+  assert.equal(shippedSchedule.milestones[3].state, 'upcoming');
+
+  const deliveredOrder = {
+    ...sampleOrder,
+    status: 'Delivered' as const,
+    statusHistory: [
+      {
+        status: 'Delivered' as const,
+        stage: 'Delivered' as const,
+        timestamp: '2026-12-13T11:15:00.000Z',
+        title: 'Delivered',
+        description: 'Handed over at reception',
+      },
+    ],
+  };
+  const deliveredSchedule = buildOrderDeliverySchedule(deliveredOrder, 'Delivered');
+  assert.equal(deliveredSchedule.milestones[3].state, 'completed');
+  assert.ok(deliveredSchedule.estimatedDeliveryWindow.startsWith('Delivered on '));
+
+  const tpl = buildOrderGmailTemplate(sampleOrder, {
+    fromEmail: 'kcross.net@gmail.com',
+    targetStatus: 'Confirmed',
+    catalog: PRODUCTS,
+  });
+  assert.ok(tpl.subject.includes('Delivery Schedule'));
+  assert.ok(tpl.bodyText.includes('Order Summary:'));
+  assert.ok(tpl.bodyText.includes('Delivery Schedule:'));
+  assert.ok(tpl.bodyText.includes('Estimated Delivery Window:'));
+  assert.ok(tpl.bodyText.includes('Dispatch Schedule:'));
+  assert.ok(tpl.bodyText.includes('[ACTIVE] Placed:'));
+  assert.ok(tpl.bodyText.includes('[SCHEDULED] Delivered:'));
+  assert.equal(tpl.schedule.milestones.length, 4);
+
+  const mime = buildRawGmailMimeMessage(tpl);
+  const decoded = Buffer.from(
+    mime.rawBase64Url.replace(/-/g, '+').replace(/_/g, '/'),
+    'base64'
+  ).toString('utf8');
+  assert.ok(decoded.includes('From: kcross.net@gmail.com\r\n'));
+  assert.ok(decoded.includes(`To: ${sampleOrder.email}\r\n`));
+});

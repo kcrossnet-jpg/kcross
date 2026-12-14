@@ -47,6 +47,8 @@ import {
   openLiveRazorpayCheckout,
   verifyRazorpayPaymentOnServer,
 } from '../services/razorpayService';
+import { buildOrderDeliverySchedule } from '../utils/gmailMime';
+import { GoogleSignInButton } from './GoogleSignInButton';
 import { ProductArt } from './ProductArt';
 import { UpiQuickPayButtons } from './UpiAppLogos';
 
@@ -58,6 +60,11 @@ interface PaymentGatewayViewProps {
   isAuthenticated: boolean;
   authUserUid?: string | null;
   latestNotification?: OrderEmailNotification | null;
+  hasGmailToken?: boolean;
+  gmailSenderEmail?: string | null;
+  isConnectingGmail?: boolean;
+  onConnectGmail?: () => Promise<boolean>;
+  onOpenGmailConfirm?: (order: OrderRecord) => void;
   onEditDelivery: () => void;
   onRequireLogin: () => void;
   onPlaceOrder: (order: OrderRecord) => boolean;
@@ -73,6 +80,11 @@ export const PaymentGatewayView: React.FC<PaymentGatewayViewProps> = ({
   isAuthenticated,
   authUserUid = null,
   latestNotification,
+  hasGmailToken = false,
+  gmailSenderEmail = null,
+  isConnectingGmail = false,
+  onConnectGmail,
+  onOpenGmailConfirm,
   onEditDelivery,
   onRequireLogin,
   onPlaceOrder,
@@ -280,6 +292,7 @@ export const PaymentGatewayView: React.FC<PaymentGatewayViewProps> = ({
         ? latestNotification
         : confirmedOrder.emailNotifications?.[0] ?? null;
 
+    const confirmedSchedule = buildOrderDeliverySchedule(confirmedOrder, confirmedOrder.status);
     return (
       <section className="py-8 sm:py-12 max-w-3xl mx-auto space-y-6">
         {/* Progress Stepper */}
@@ -311,13 +324,34 @@ export const PaymentGatewayView: React.FC<PaymentGatewayViewProps> = ({
               '.'
             )}
           </p>
-          <div className="inline-flex items-center gap-2 rounded-lg border border-[#C6DFCB] bg-white px-3.5 py-2 text-xs text-[#1E462A]">
-            <Mail className="h-3.5 w-3.5 shrink-0" aria-hidden="true" />
-            <span>
-              {activeNotif
-                ? `Automated status email dispatched to ${activeNotif.recipientEmail} (${activeNotif.stage})`
-                : `Automated order confirmation email triggered for ${confirmedOrder.email}`}
-            </span>
+          <p className="text-xs text-[#2D5A3B]">
+            <strong>Delivery Schedule:</strong> {confirmedSchedule.estimatedDeliveryWindow} ·{' '}
+            {confirmedSchedule.dispatchCutoffLabel}
+          </p>
+          <div className="flex flex-wrap items-center justify-between gap-2.5 rounded-lg border border-[#C6DFCB] bg-white px-3.5 py-2.5 text-xs text-[#1E462A]">
+            <div className="inline-flex items-center gap-2">
+              <Mail className="h-3.5 w-3.5 shrink-0" aria-hidden="true" />
+              <span>
+                {activeNotif?.deliveryChannel === 'gmail-api'
+                  ? `Gmail order & delivery schedule sent to ${activeNotif.recipientEmail}${
+                      activeNotif.gmailMessageId ? ` (ID: ${activeNotif.gmailMessageId})` : ''
+                    }`
+                  : activeNotif
+                    ? `Order status notification queued for ${activeNotif.recipientEmail} (${activeNotif.stage})`
+                    : `Gmail order & delivery schedule ready for ${confirmedOrder.email}`}
+              </span>
+            </div>
+            {onOpenGmailConfirm && (
+              <button
+                type="button"
+                onClick={() => onOpenGmailConfirm(confirmedOrder)}
+                className="rounded-md border border-[#1E462A] bg-[#F3FAF5] px-2.5 py-1 text-[11px] font-semibold text-[#1E462A] hover:bg-[#1E462A] hover:text-white transition-colors"
+              >
+                {activeNotif?.deliveryChannel === 'gmail-api'
+                  ? 'Resend Gmail Receipt'
+                  : 'Send Order & Schedule via Gmail'}
+              </button>
+            )}
           </div>
         </div>
 
@@ -1129,6 +1163,34 @@ export const PaymentGatewayView: React.FC<PaymentGatewayViewProps> = ({
               <span>Total Payable</span>
               <span>{formatINR(totals.total)}</span>
             </div>
+          </div>
+
+          <div className="rounded-xl border border-[#EFE3E3] bg-[#FDFBF9] p-3.5 space-y-2.5 text-xs">
+            <div className="flex items-center gap-2 font-semibold text-[#241115]">
+              <Mail className="h-3.5 w-3.5 text-[#B91C1C] shrink-0" aria-hidden="true" />
+              <span>Gmail Order &amp; Delivery Schedule</span>
+            </div>
+            {hasGmailToken ? (
+              <p className="text-[#1E462A] leading-relaxed">
+                Gmail connected ({gmailSenderEmail || 'Google Account'}). Confirming payment opens the
+                Gmail dispatch confirmation for <strong className="text-[#241115]">{draft.email}</strong>.
+              </p>
+            ) : (
+              <div className="space-y-2.5">
+                <p className="text-[#593E43] leading-relaxed">
+                  Sign in with Google now (or right after placing your order) to send the order &amp;
+                  delivery schedule via Gmail to <strong className="text-[#241115]">{draft.email}</strong>.
+                </p>
+                {onConnectGmail && (
+                  <GoogleSignInButton
+                    onClick={() => void onConnectGmail()}
+                    disabled={isConnectingGmail}
+                    label={isConnectingGmail ? 'Connecting Google...' : 'Sign in with Google'}
+                    className="w-full"
+                  />
+                )}
+              </div>
+            )}
           </div>
         </aside>
       </div>

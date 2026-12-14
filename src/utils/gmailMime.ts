@@ -1,15 +1,32 @@
-import { OrderRecord, Product } from '../types/store';
+import { OrderRecord, OrderTimelineStage, Product } from '../types/store';
 import { getOrderPdfFilename } from './orderPdf';
 import {
   formatINR,
   formatOrderDate,
   getOrderStageLabel,
+  ORDER_TIMELINE_STEPS,
   resolveOrderItemsWithCatalog,
   validateEmail,
 } from './storeLogic';
 
 export const DEFAULT_STORE_FROM_EMAIL = 'orders@kcrossindia.store';
 export const DEFAULT_STORE_REPLY_TO_EMAIL = 'kcross.net@gmail.com';
+
+export interface OrderDeliveryMilestone {
+  stage: OrderTimelineStage;
+  status: OrderRecord['status'];
+  state: 'completed' | 'current' | 'upcoming';
+  scheduleWindow: string;
+  detail: string;
+}
+
+export interface OrderDeliveryScheduleSummary {
+  orderDateLabel: string;
+  dispatchCutoffLabel: string;
+  estimatedDeliveryWindow: string;
+  shippingHub: string;
+  milestones: OrderDeliveryMilestone[];
+}
 
 export interface OrderGmailTemplate {
   fromEmail: string;
@@ -18,6 +35,123 @@ export interface OrderGmailTemplate {
   subject: string;
   bodyText: string;
   suggestedFilename: string;
+  schedule: OrderDeliveryScheduleSummary;
+}
+
+const IST_DAY_FORMATTER = new Intl.DateTimeFormat('en-IN', {
+  timeZone: 'Asia/Kolkata',
+  weekday: 'short',
+  day: '2-digit',
+  month: 'short',
+  year: 'numeric',
+});
+
+const IST_SHORT_DAY_FORMATTER = new Intl.DateTimeFormat('en-IN', {
+  timeZone: 'Asia/Kolkata',
+  weekday: 'short',
+  day: '2-digit',
+  month: 'short',
+});
+
+const IST_TIME_FORMATTER = new Intl.DateTimeFormat('en-IN', {
+  timeZone: 'Asia/Kolkata',
+  hour: '2-digit',
+  minute: '2-digit',
+  hour12: true,
+});
+
+function formatIstDateTime(ms: number): string {
+  const date = new Date(ms);
+  return `${IST_DAY_FORMATTER.format(date)} · ${IST_TIME_FORMATTER.format(date)} IST`;
+}
+
+export function buildOrderDeliverySchedule(
+  order: OrderRecord,
+  targetStatus: OrderRecord['status'] = order.status
+): OrderDeliveryScheduleSummary {
+  const parsedPlacedMs = new Date(order.placedAt).getTime();
+  const hasValidPlaced = Number.isFinite(parsedPlacedMs);
+  const currentIdx = Math.max(
+    0,
+    ORDER_TIMELINE_STEPS.findIndex((s) => s.status === targetStatus)
+  );
+  const destinationLabel =
+    [order.city, order.pinCode].filter(Boolean).join(' — ') || 'your delivery address';
+
+  const orderDateLabel = hasValidPlaced
+    ? formatIstDateTime(parsedPlacedMs)
+    : formatOrderDate(order.placedAt);
+
+  const dayMs = 24 * 3600 * 1000;
+  const dispatchMs = hasValidPlaced ? parsedPlacedMs + dayMs : null;
+  const earliestDeliveryMs = hasValidPlaced ? parsedPlacedMs + 2 * dayMs : null;
+  const latestDeliveryMs = hasValidPlaced ? parsedPlacedMs + 4 * dayMs : null;
+
+  const dispatchCutoffLabel = dispatchMs
+    ? `By ${IST_SHORT_DAY_FORMATTER.format(new Date(dispatchMs))} (3:00 PM IST hub cutoff)`
+    : 'Within 24 hours (3:00 PM IST hub cutoff)';
+
+  const deliveredEvent = order.statusHistory?.find((ev) => ev.status === 'Delivered');
+  const deliveredMs = deliveredEvent ? new Date(deliveredEvent.timestamp).getTime() : NaN;
+
+  let estimatedDeliveryWindow = order.estimatedDelivery?.trim() || '2–4 working days';
+  if (targetStatus === 'Delivered' && Number.isFinite(deliveredMs)) {
+    estimatedDeliveryWindow = `Delivered on ${formatIstDateTime(deliveredMs)}`;
+  } else if (earliestDeliveryMs && latestDeliveryMs) {
+    estimatedDeliveryWindow = `${IST_SHORT_DAY_FORMATTER.format(
+      new Date(earliestDeliveryMs)
+    )} – ${IST_DAY_FORMATTER.format(new Date(latestDeliveryMs))} (10:00 AM – 7:00 PM IST)`;
+  }
+
+  const milestones: OrderDeliveryMilestone[] = ORDER_TIMELINE_STEPS.map((step, idx) => {
+    const recorded = order.statusHistory?.find((ev) => ev.status === step.status);
+    const recordedMs = recorded ? new Date(recorded.timestamp).getTime() : NaN;
+
+    let state: 'completed' | 'current' | 'upcoming' = 'upcoming';
+    if (idx < currentIdx || (idx === currentIdx && step.status === 'Delivered')) {
+      state = 'completed';
+    } else if (idx === currentIdx) {
+      state = 'current';
+    }
+
+    let scheduleWindow = '';
+    if (Number.isFinite(recordedMs) && idx <= currentIdx) {
+      scheduleWindow = formatIstDateTime(recordedMs);
+    } else if (idx === 0) {
+      scheduleWindow = orderDateLabel;
+    } else if (idx === 1) {
+      scheduleWindow = hasValidPlaced
+        ? `Expected ${formatIstDateTime(parsedPlacedMs + 4 * 3600 * 1000)}`
+        : 'Within 4–12 hours of order';
+    } else if (idx === 2) {
+      scheduleWindow = dispatchCutoffLabel;
+    } else {
+      scheduleWindow = estimatedDeliveryWindow;
+    }
+
+    let detail = step.description;
+    if (step.status === 'Delivered') {
+      detail = `Doorstep delivery to ${destinationLabel}`;
+    } else if (step.status === 'In Transit') {
+      detail = `Insured courier dispatch to ${order.city || 'destination city'}`;
+    }
+
+    return {
+      stage: step.stage,
+      status: step.status,
+      state,
+      scheduleWindow,
+      detail,
+    };
+  });
+
+  return {
+    orderDateLabel,
+    dispatchCutoffLabel,
+    estimatedDeliveryWindow,
+    shippingHub: 'Mumbai & Delhi Fulfillment Hubs (Pan-India Insured)',
+    milestones,
+  };
 }
 
 export interface GmailComposeInput {
@@ -134,6 +268,7 @@ export function buildOrderGmailTemplate(
   const status = options?.targetStatus ?? order.status;
   const stage = getOrderStageLabel(status);
   const resolvedItems = resolveOrderItemsWithCatalog(order.items, options?.catalog ?? []);
+  const schedule = buildOrderDeliverySchedule(order, status);
   const customerName = sanitizeEmailHeaderValue(order.customerName || 'Customer') || 'Customer';
   const toEmail = sanitizeEmailHeaderValue(order.email || '');
   const fromEmail = sanitizeEmailHeaderValue(
@@ -143,13 +278,18 @@ export function buildOrderGmailTemplate(
     options?.replyToEmail ?? DEFAULT_STORE_REPLY_TO_EMAIL
   );
 
-  const subject = `kcross india store · Order #${order.orderNumber} (${stage}) — ${formatINR(order.total)}`;
+  const subject = `kcross india store · Order #${order.orderNumber} (${stage}) & Delivery Schedule — ${formatINR(order.total)}`;
 
   const itemLines = resolvedItems.map((item, index) => {
     const qty = Math.max(1, Number(item.quantity) || 1);
     const lineAmount = (Number(item.price) || 0) * qty;
     const pricePart = lineAmount > 0 ? ` — ${formatINR(lineAmount)}` : '';
     return `${index + 1}. ${item.brand} ${item.name} (${item.variantLabel}) x ${qty}${pricePart}`;
+  });
+
+  const scheduleLines = schedule.milestones.map((m, idx) => {
+    const marker = m.state === 'completed' ? '[DONE]' : m.state === 'current' ? '[ACTIVE]' : '[SCHEDULED]';
+    return `${idx + 1}. ${marker} ${m.stage}: ${m.scheduleWindow} — ${m.detail}`;
   });
 
   const addressParts = [
@@ -162,8 +302,9 @@ export function buildOrderGmailTemplate(
   const lines: string[] = [
     `Hello ${customerName},`,
     '',
-    `Thank you for shopping with kcross india store (kcrossindia.store). Here are the details for your website order #${order.orderNumber}:`,
+    `Thank you for shopping with kcross india store (kcrossindia.store). Here is your website order #${order.orderNumber} summary and delivery schedule:`,
     '',
+    'Order Summary:',
     `Order Number: ${order.orderNumber}`,
     `Order Date: ${formatOrderDate(order.placedAt)}`,
     `Order Stage: ${stage} (${status})`,
@@ -172,7 +313,12 @@ export function buildOrderGmailTemplate(
         ? ` · Ref: ${order.razorpayPaymentId || order.paymentRef}`
         : ''
     }`,
-    `Estimated Delivery: ${order.estimatedDelivery || '2–4 working days'}`,
+    '',
+    'Delivery Schedule:',
+    `Estimated Delivery Window: ${schedule.estimatedDeliveryWindow}`,
+    `Dispatch Schedule: ${schedule.dispatchCutoffLabel}`,
+    `Fulfillment Hub: ${schedule.shippingHub}`,
+    ...scheduleLines,
     '',
     'Items Ordered:',
     ...(itemLines.length > 0 ? itemLines : ['1. Website Order Items']),
@@ -192,7 +338,7 @@ export function buildOrderGmailTemplate(
     '',
     `Delivery Address: ${addressParts || 'Saved on account'}`,
     '',
-    'If you have any questions about your order, simply reply to this email or write to kcross.net@gmail.com.',
+    'If you have any questions about your order or delivery schedule, simply reply to this email or write to kcross.net@gmail.com.',
     '',
     'Warm regards,',
     'kcross india store',
@@ -206,6 +352,7 @@ export function buildOrderGmailTemplate(
     subject,
     bodyText: lines.join('\n'),
     suggestedFilename: getOrderPdfFilename(order.orderNumber),
+    schedule,
   };
 }
 

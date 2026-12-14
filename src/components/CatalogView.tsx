@@ -319,7 +319,7 @@ export const CatalogView: React.FC<CatalogViewProps> = ({
             No matching products found
           </h2>
           <p className="mt-2 text-sm text-[#755A60]">
-            Try clearing a filter or searching for brands like CeraVe, Avene, Carolina Herrera, BBlunt, or OLAPLEX.
+            Try clearing a filter or searching for brands like CeraVe, Avene, Carolina Herrera, Colorbar, or OLAPLEX.
           </p>
           <button
             type="button"

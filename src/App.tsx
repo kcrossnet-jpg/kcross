@@ -3,6 +3,7 @@ import {
   AuthProvider,
   ConfirmationResult,
   createUserWithEmailAndPassword,
+  GoogleAuthProvider,
   onAuthStateChanged,
   RecaptchaVerifier,
   reload,
@@ -16,7 +17,19 @@ import {
   User,
 } from 'firebase/auth';
 import { Heart, Menu, Search, ShoppingBag, User as UserIcon, X } from 'lucide-react';
-import { auth, googleProvider, missingFirebaseEnvVars } from './firebase';
+import {
+  auth,
+  captureGoogleCredentialToken,
+  clearGmailAccessToken,
+  connectGmailWithGooglePopup,
+  getGmailAccessToken,
+  getGmailAuthState,
+  GmailAuthState,
+  googleProvider,
+  missingFirebaseEnvVars,
+  setGmailAuthInFlight,
+  subscribeGmailAuthState,
+} from './firebase';
 import { CATEGORIES, PRODUCTS } from './data/catalog';
 import {
   ActiveView,
@@ -57,11 +70,13 @@ import {
   subscribeCustomerData,
   syncWishlistToCloud,
 } from './services/customerAccountService';
+import { sendOrderEmailViaGmailApi } from './services/gmailService';
 import { dispatchOrderStatusEmail } from './services/orderNotificationService';
 import { BagDrawer } from './components/BagDrawer';
 import { BrandsView } from './components/BrandsView';
 import { CatalogView } from './components/CatalogView';
 import { CustomerAuthView } from './components/CustomerAuthView';
+import { GmailConfirmSendModal } from './components/GmailConfirmSendModal';
 import {
   ContactView,
   EditorialPolicyView,
@@ -135,6 +150,15 @@ export default function App() {
   const [orderOverrides, setOrderOverrides] = useState<Record<string, OrderMetadataOverride>>({});
   const [latestPaymentNotification, setLatestPaymentNotification] =
     useState<OrderEmailNotification | null>(null);
+  const [gmailAuthState, setGmailAuthState] = useState<GmailAuthState>(() => getGmailAuthState());
+  const [isConnectingGmail, setIsConnectingGmail] = useState(false);
+  const [autoPromptGmailOnOrder, setAutoPromptGmailOnOrder] = useState<boolean>(() =>
+    loadStored('bf_gmail_autoprompt', true)
+  );
+  const [pendingGmailDispatch, setPendingGmailDispatch] = useState<{
+    order: OrderRecord;
+    targetStatus: OrderRecord['status'];
+  } | null>(null);
   const [isMobileMenuOpen, setIsMobileMenuOpen] = useState(false);
   const [selectedProduct, setSelectedProduct] = useState<Product | null>(null);
   const [trackOrderSeed, setTrackOrderSeed] = useState<string>('');
@@ -158,6 +182,18 @@ export default function App() {
       // Ignore storage access errors
     }
   }, []);
+
+  useEffect(() => {
+    return subscribeGmailAuthState(setGmailAuthState);
+  }, []);
+
+  useEffect(() => {
+    try {
+      localStorage.setItem('bf_gmail_autoprompt', JSON.stringify(autoPromptGmailOnOrder));
+    } catch {
+      // Ignore storage preference errors
+    }
+  }, [autoPromptGmailOnOrder]);
 
   useEffect(() => {
     try {
@@ -555,9 +591,20 @@ export default function App() {
     })();
 
     void dispatchOrderStatusEmail(scopedOrder, scopedOrder.status).then((notif) => {
-      setLatestPaymentNotification(notif);
+      setLatestPaymentNotification((prev) =>
+        prev?.orderNumber === scopedOrder.orderNumber && prev.deliveryChannel === 'gmail-api'
+          ? prev
+          : notif
+      );
       appendOrderNotificationMeta(scopedOrder.orderNumber, notif);
     });
+
+    if (autoPromptGmailOnOrder) {
+      setPendingGmailDispatch({
+        order: scopedOrder,
+        targetStatus: scopedOrder.status,
+      });
+    }
     return true;
   };
 
@@ -587,16 +634,77 @@ export default function App() {
 
     const notif = await dispatchOrderStatusEmail(updatedOrder, nextStatus);
     appendOrderNotificationMeta(order.orderNumber, notif, nextStatus, newEvent);
-    notify(`Order ${order.orderNumber} → ${getOrderStageLabel(nextStatus)} · Email sent`);
+    if (autoPromptGmailOnOrder) {
+      setPendingGmailDispatch({ order: updatedOrder, targetStatus: nextStatus });
+      notify(`Order ${order.orderNumber} → ${getOrderStageLabel(nextStatus)} · Confirm Gmail send`);
+    } else {
+      notify(`Order ${order.orderNumber} → ${getOrderStageLabel(nextStatus)}`);
+    }
     return notif;
   };
 
   const handleTriggerStatusEmail = async (
     order: OrderRecord
   ): Promise<OrderEmailNotification | null> => {
-    const notif = await dispatchOrderStatusEmail(order, order.status);
-    appendOrderNotificationMeta(order.orderNumber, notif);
-    notify(`Status email sent to ${notif.recipientEmail}`);
+    setPendingGmailDispatch({ order, targetStatus: order.status });
+    return order.emailNotifications?.[0] ?? null;
+  };
+
+  const handleConnectGmail = async (): Promise<boolean> => {
+    setAuthError(null);
+    setIsConnectingGmail(true);
+    try {
+      const res = await connectGmailWithGooglePopup();
+      if (res.user) {
+        await ensureCustomerDocs(res.user, wishlistRef.current).catch(() => {});
+      }
+      notify(`Gmail connected${res.senderEmail ? ` (${res.senderEmail})` : ''}`);
+      return true;
+    } catch (err) {
+      const code = (err as { code?: string })?.code ?? '';
+      if (code) {
+        const host = typeof window !== 'undefined' ? window.location.hostname : '';
+        notify(mapFirebaseAuthError(code, host));
+      } else if (err instanceof Error && err.message) {
+        notify(err.message);
+      } else {
+        notify('Unable to connect Gmail right now.');
+      }
+      return false;
+    } finally {
+      setIsConnectingGmail(false);
+    }
+  };
+
+  const handleConfirmGmailSend = async (payload: {
+    order: OrderRecord;
+    targetStatus: OrderRecord['status'];
+    toEmail: string;
+    subject: string;
+    bodyText: string;
+    attachInvoicePdf: boolean;
+  }): Promise<OrderEmailNotification> => {
+    const accessToken = await getGmailAccessToken();
+    if (!accessToken) {
+      throw new Error('Please sign in with Google to authorize Gmail sending.');
+    }
+
+    const notif = await sendOrderEmailViaGmailApi({
+      accessToken,
+      order: payload.order,
+      targetStatus: payload.targetStatus,
+      fromEmail: gmailAuthState.senderEmail || undefined,
+      toEmail: payload.toEmail,
+      subject: payload.subject,
+      bodyText: payload.bodyText,
+      attachInvoicePdf: payload.attachInvoicePdf,
+      catalog: PRODUCTS,
+    });
+
+    setLatestPaymentNotification(notif);
+    appendOrderNotificationMeta(payload.order.orderNumber, notif);
+    setPendingGmailDispatch(null);
+    notify(`Order & delivery schedule sent via Gmail to ${notif.recipientEmail}`);
     return notif;
   };
 
@@ -671,8 +779,11 @@ export default function App() {
     }
     setAuthError(null);
     setIsSigningIn(true);
+    setGmailAuthInFlight(true);
     try {
       const cred = await signInWithPopup(auth, provider);
+      const oauthCred = GoogleAuthProvider.credentialFromResult(cred);
+      captureGoogleCredentialToken(oauthCred, cred.user?.email);
       if (cred.user) {
         await ensureCustomerDocs(cred.user, wishlistRef.current).catch(() => {});
       }
@@ -682,6 +793,7 @@ export default function App() {
       const host = typeof window !== 'undefined' ? window.location.hostname : '';
       setAuthError(mapFirebaseAuthError(code, host));
     } finally {
+      setGmailAuthInFlight(false);
       setIsSigningIn(false);
     }
   };
@@ -896,6 +1008,7 @@ export default function App() {
     }
     setPendingPhoneLabel(null);
     clearRecaptchaVerifier();
+    clearGmailAccessToken();
     await signOut(auth);
     notify('Signed out');
   };
@@ -1266,6 +1379,13 @@ export default function App() {
             isAuthenticated={Boolean(authUser)}
             authUserUid={authUser?.uid ?? null}
             latestNotification={latestPaymentNotification}
+            hasGmailToken={gmailAuthState.hasToken}
+            gmailSenderEmail={gmailAuthState.senderEmail}
+            isConnectingGmail={isConnectingGmail}
+            onConnectGmail={handleConnectGmail}
+            onOpenGmailConfirm={(ord) =>
+              setPendingGmailDispatch({ order: ord, targetStatus: ord.status })
+            }
             onEditDelivery={() => {
               setBagInitialStep('checkout');
               setIsBagOpen(true);
@@ -1287,6 +1407,12 @@ export default function App() {
             authReady={authReady}
             isAuthenticated={Boolean(authUser)}
             authUserUid={authUser?.uid ?? null}
+            hasGmailToken={gmailAuthState.hasToken}
+            gmailSenderEmail={gmailAuthState.senderEmail}
+            isConnectingGmail={isConnectingGmail}
+            autoPromptGmailOnOrder={autoPromptGmailOnOrder}
+            onToggleAutoPromptGmail={setAutoPromptGmailOnOrder}
+            onConnectGmail={handleConnectGmail}
             onRequireLogin={handleRequireLoginForOrder}
             onAdvanceOrderStatus={handleAdvanceOrderStatus}
             onTriggerStatusEmail={handleTriggerStatusEmail}
@@ -1486,6 +1612,17 @@ export default function App() {
         onApplyCoupon={setAppliedCoupon}
         onRequireLogin={handleRequireLoginForOrder}
         onProceedToPayment={handleProceedToPayment}
+      />
+
+      <GmailConfirmSendModal
+        order={pendingGmailDispatch?.order ?? null}
+        targetStatus={pendingGmailDispatch?.targetStatus}
+        hasGmailToken={gmailAuthState.hasToken}
+        gmailSenderEmail={gmailAuthState.senderEmail}
+        isConnectingGmail={isConnectingGmail}
+        onConnectGmail={handleConnectGmail}
+        onConfirmSend={handleConfirmGmailSend}
+        onClose={() => setPendingGmailDispatch(null)}
       />
 
       <OfflineIndicator />

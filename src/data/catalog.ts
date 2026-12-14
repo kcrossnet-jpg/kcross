@@ -106,8 +106,8 @@ export const BRANDS: BrandInfo[] = [
     name: 'Cetaphil',
     origin: 'Dermatologist Recommended',
     tier: 'Derm Skincare',
-    specialty: 'Gentle, soap-free barrier cleansers for sensitive and baby skin',
-    highlight: 'Gentle Foaming Cleanser & Baby Wash',
+    specialty: 'Gentle, soap-free barrier cleansers, moisturizers & sun care for sensitive skin',
+    highlight: 'Gentle Skin Cleanser, Moisturising Cream & SPF 50+',
   },
   {
     id: 'cerave',
@@ -150,44 +150,12 @@ export const BRANDS: BrandInfo[] = [
     highlight: 'Blow Brush Ceramic, Curlers & No More Split Ends Trimmer',
   },
   {
-    id: 'pac-cosmetics',
-    name: 'PAC Cosmetics',
-    origin: 'India',
-    tier: 'Everyday Beauty',
-    specialty: 'Pro-artist concealers, high-pigment bases & hand-crafted brushes',
-    highlight: 'Spotlight Liquid Concealer',
-  },
-  {
     id: 'sugar-cosmetics',
     name: 'Sugar Cosmetics',
     origin: 'India',
     tier: 'Everyday Beauty',
     specialty: 'Transfer-proof matte lipsticks, crayons & climate-ready complexion',
     highlight: 'Matte As Hell Crayon, Smudge Me Not & Rage For Coverage',
-  },
-  {
-    id: 'charlotte-tilbury',
-    name: 'Charlotte Tilbury',
-    origin: 'London, UK',
-    tier: 'Luxury',
-    specialty: 'Red-carpet soft-focus lipsticks, glow primers & setting sprays',
-    highlight: 'Matte Revolution Pillow Talk',
-  },
-  {
-    id: 'faces-canada',
-    name: 'Faces Canada',
-    origin: 'Canada & India',
-    tier: 'Everyday Beauty',
-    specialty: 'Lightweight, buildable concealers, kajals & daily wear makeup',
-    highlight: 'High Cover Concealer',
-  },
-  {
-    id: 'bath-body-works',
-    name: 'Bath & Body Works',
-    origin: 'USA',
-    tier: 'Everyday Beauty',
-    specialty: 'Fine fragrance mists, shea body creams & aromatic bath rituals',
-    highlight: 'Japanese Cherry Blossom Mist',
   },
   {
     id: 'aveeno',
@@ -315,7 +283,7 @@ export const BRANDS: BrandInfo[] = [
     origin: 'USA · Pediatrician Recommended',
     tier: 'Derm Skincare',
     specialty: 'Tear-free natural oat washes and daily moisture lotions for delicate baby skin',
-    highlight: 'Calming Comfort Bath & Daily Lotion',
+    highlight: 'Daily Moisture Lotion, Bath & Shampoo',
   },
   {
     id: 'dove-baby',
@@ -340,14 +308,6 @@ export const BRANDS: BrandInfo[] = [
     tier: 'Luxury',
     specialty: 'Clean unisex, citrus aquatic, and timeless modern eau de toilette icons',
     highlight: 'CK One, CK Be, Euphoria & Eternity',
-  },
-  {
-    id: 'bblunt',
-    name: 'BBlunt',
-    origin: 'Mumbai · Salon Pro India',
-    tier: 'Salon Pro',
-    specialty: 'Climate-ready Indian haircare, volume & moisture lines plus Salon Secret colour',
-    highlight: 'Born Again, Intense Moisture & Salon Secret',
   },
   {
     id: 'bigen',
@@ -1049,82 +1009,6 @@ const CORE_PRODUCTS: Product[] = [
     ],
   },
   {
-    id: 'bf-3',
-    slug: 'olaplex-eyelash-bond-building-serum',
-    category: 'makeup',
-    subCategory: 'Eyes',
-    brand: 'OLAPLEX',
-    name: 'Lashbond Building Serum',
-    subtitle: '4.5 ml · Peptide & Bond Complex',
-    price: 5600,
-    mrp: 6200,
-    tag: 'Luxury',
-    rating: 4.7,
-    reviewCount: 146,
-    inStock: true,
-    visualForm: 'serum',
-    surfaceTone: '#EFECE6',
-    accentTone: '#524943',
-    description:
-      'Clear, weightless lash serum formulated with OLAPLEX Peptide Complex Technology to support longer, thicker, healthier-looking lashes.',
-    keyIngredients: ['OLAPLEX Bond Building Technology', 'Hyaluronic Acid', 'Biotin Peptide Complex'],
-    howToUse: 'Dip once and sweep along the upper lash line morning and evening on clean, dry skin.',
-    variants: [{ label: '4.5 ml (12-Week Supply)', price: 5600, mrp: 6200 }],
-  },
-  {
-    id: 'bf-4',
-    slug: 'pac-spotlight-liquid-concealer',
-    category: 'makeup',
-    subCategory: 'Face',
-    brand: 'PAC Cosmetics',
-    name: 'Spotlight Liquid Concealer',
-    subtitle: '15 gm · Full-Coverage Crease-Resistant',
-    price: 695,
-    mrp: 795,
-    tag: 'Weekly Deal',
-    rating: 4.7,
-    reviewCount: 389,
-    inStock: true,
-    visualForm: 'concealer',
-    surfaceTone: '#F4EAE4',
-    accentTone: '#8C5843',
-    description:
-      'Soft-matte, high-pigment liquid concealer engineered to brighten under-eyes and blur blemishes without settling into fine lines.',
-    keyIngredients: ['Vitamin E', 'Squalane', 'Micro-Spherical Silica'],
-    howToUse: 'Dot onto under-eyes or imperfections and tap out with a damp sponge or concealer brush.',
-    variants: [
-      { label: '01 Porcelain Ivory', price: 695, mrp: 795, swatchHex: '#F0D6C3' },
-      { label: '06 Warm Honey', price: 695, mrp: 795, swatchHex: '#D8A684' },
-      { label: '11 Golden Caramel', price: 695, mrp: 795, swatchHex: '#B67B56' },
-    ],
-  },
-  {
-    id: 'bf-5',
-    slug: 'faces-high-cover-concealer',
-    category: 'makeup',
-    subCategory: 'Face',
-    brand: 'Faces Canada',
-    name: 'High Cover Concealer',
-    subtitle: '4 ml · Shea Butter Enriched',
-    price: 349,
-    mrp: 499,
-    tag: 'Weekly Deal',
-    rating: 4.5,
-    reviewCount: 274,
-    inStock: true,
-    visualForm: 'concealer',
-    surfaceTone: '#F6ECE9',
-    accentTone: '#9C4B5C',
-    description:
-      'Lightweight everyday concealer enriched with shea butter and vitamin E for natural, breathable coverage that stays fresh for 10 hours.',
-    keyIngredients: ['Shea Butter', 'Vitamin E', 'Mineral Pigments'],
-    howToUse: 'Apply directly with the doe-foot wand and blend seamlessly outward.',
-    variants: [
-      { label: 'Sand Beige 02', price: 349, mrp: 499, swatchHex: '#DFB695' },
-      { label: 'Honey Spice 04', price: 349, mrp: 499, swatchHex: '#C28B67' },
-    ],
-  },
-  {
     id: 'bf-8',
     slug: 'cetaphil-gentle-foaming-cleanser-236',
     category: 'skin',
@@ -1138,7 +1022,7 @@ const CORE_PRODUCTS: Product[] = [
     rating: 4.9,
     reviewCount: 890,
     inStock: true,
-    visualForm: 'cleanser',
+    visualForm: 'cleanser', imageUrl: "https://media.beautiful.in/media/catalog/product/cache/7c9a3bac3226bb16a4e00479967ed6c2/3/4/3499320010092-1.jpg", galleryImages: ["https://media.beautiful.in/media/catalog/product/cache/7c9a3bac3226bb16a4e00479967ed6c2/3/4/3499320010092-1.jpg","https://media.beautiful.in/media/catalog/product/cache/7c9a3bac3226bb16a4e00479967ed6c2/3/4/3499320010092-2.jpg","https://media.beautiful.in/media/catalog/product/cache/7c9a3bac3226bb16a4e00479967ed6c2/3/4/3499320010092-3.jpg"],
     surfaceTone: '#EBF2F4',
     accentTone: '#2B6E8C',
     description:
@@ -1239,55 +1123,6 @@ const CORE_PRODUCTS: Product[] = [
     ],
   },
   {
-    id: 'bf-14',
-    slug: 'schwarzkopf-osis-flexwax',
-    category: 'hair',
-    subCategory: 'Styling',
-    brand: 'Schwarzkopf Professional',
-    name: 'OSiS+ Flexwax Ultra Strong Cream Wax',
-    subtitle: '85 ml · Remoldable Matte Texture',
-    price: 880,
-    mrp: 990,
-    tag: 'Salon Pro',
-    rating: 4.6,
-    reviewCount: 215,
-    inStock: true,
-    visualForm: 'jar',
-    surfaceTone: '#F6EAE8',
-    accentTone: '#B0343B',
-    description:
-      'Non-greasy cream wax delivering strong, reworkable definition and natural satin sheen that washes out effortlessly with water.',
-    keyIngredients: ['Beeswax', 'Carnauba Wax', 'Emollient Conditioning Esters'],
-    howToUse: 'Warm a pea-sized amount between palms and sculpt through dry hair.',
-    variants: [{ label: '85 ml Jar', price: 880, mrp: 990 }],
-  },
-  {
-    id: 'bf-18',
-    slug: 'charlotte-tilbury-pillow-talk-lipstick',
-    category: 'makeup',
-    subCategory: 'Lips',
-    brand: 'Charlotte Tilbury',
-    name: 'Matte Revolution Pillow Talk',
-    subtitle: '3.5 gm · Cashmere-Soft Nude Pink',
-    price: 3150,
-    mrp: 3450,
-    tag: 'Luxury',
-    rating: 4.9,
-    reviewCount: 512,
-    inStock: true,
-    visualForm: 'lipstick',
-    surfaceTone: '#F5EAE8',
-    accentTone: '#A65D66',
-    description:
-      'Universally flattering nude-pink matte lipstick infused with antioxidant lipstick tree extract and soothing orchid for cushiony full lips.',
-    keyIngredients: ['Lipstick Tree Extract', 'Orchid Extract', '3D Glowing Pigments'],
-    howToUse: 'Glide straight from the square-angled bullet following your natural lip contour.',
-    variants: [
-      { label: 'Pillow Talk Original', price: 3150, mrp: 3450, swatchHex: '#C27E7B' },
-      { label: 'Pillow Talk Medium', price: 3150, mrp: 3450, swatchHex: '#9C5155' },
-    ],
-  },
-  {
     id: 'bf-19',
     slug: 'sugar-matte-as-hell-lip-crayon',
     category: 'makeup',
@@ -1336,33 +1171,10 @@ const CORE_PRODUCTS: Product[] = [
     ],
   },
   {
-    id: 'bf-20',
-    slug: 'bath-body-works-cherry-blossom-mist',
-    category: 'bath-body',
-    subCategory: 'Fragrance Mists',
-    brand: 'Bath & Body Works',
-    name: 'Japanese Cherry Blossom Fine Fragrance Mist',
-    subtitle: '236 ml · Pear, Cherry Blossom & Sandalwood',
-    price: 1299,
-    mrp: 1899,
-    tag: 'Weekly Deal',
-    rating: 4.8,
-    reviewCount: 450,
-    inStock: true,
-    visualForm: 'mist',
-    surfaceTone: '#F7EAEE',
-    accentTone: '#B53F63',
-    description:
-      'Conditioning aloe-infused body mist capturing Kyoto cherry blossoms, crisp Asian pear, mimosa petals, and creamy sandalwood.',
-    keyIngredients: ['Aloe Vera Leaf Juice', 'Japanese Cherry Blossom Accord', 'White Mimosa'],
-    howToUse: 'Spritz generously over skin and pulse points right after bathing.',
-    variants: [{ label: '236 ml Full Size', price: 1299, mrp: 1899 }],
-  },
-  {
     id: 'bf-21',
     slug: 'aveeno-daily-moisturizing-lotion',
-    category: 'bath-body',
-    subCategory: 'Body Lotions',
+    category: 'skin',
+    subCategory: 'Moisturizers',
     brand: 'Aveeno',
     name: 'Daily Moisturizing Body Lotion',
     subtitle: '354 ml · Prebiotic Colloidal Oatmeal',
@@ -1388,7 +1200,7 @@ const CORE_PRODUCTS: Product[] = [
     slug: 'cetaphil-baby-gentle-wash-shampoo',
     category: 'mom-baby',
     subCategory: 'Baby Wash',
-    brand: 'Cetaphil',
+    brand: 'Cetaphil Baby',
     name: 'Baby Gentle Wash & Shampoo',
     subtitle: '400 ml · Organic Calendula & Tear-Free',
     price: 895,
@@ -1397,7 +1209,7 @@ const CORE_PRODUCTS: Product[] = [
     rating: 4.9,
     reviewCount: 520,
     inStock: true,
-    visualForm: 'baby',
+    visualForm: 'baby', imageUrl: "https://media.beautiful.in/media/catalog/product/cache/7c9a3bac3226bb16a4e00479967ed6c2/5/1/51fka5akanl._sl1200_.jpg", galleryImages: ["https://media.beautiful.in/media/catalog/product/cache/7c9a3bac3226bb16a4e00479967ed6c2/5/1/51fka5akanl._sl1200_.jpg","https://media.beautiful.in/media/catalog/product/cache/7c9a3bac3226bb16a4e00479967ed6c2/6/1/617nskkzqdl._sl1200_.jpg","https://media.beautiful.in/media/catalog/product/cache/7c9a3bac3226bb16a4e00479967ed6c2/5/1/51uunwtm-sl._sl1200_.jpg","https://media.beautiful.in/media/catalog/product/cache/7c9a3bac3226bb16a4e00479967ed6c2/6/1/61fvunvdcal._sl1200_.jpg","https://media.beautiful.in/media/catalog/product/cache/7c9a3bac3226bb16a4e00479967ed6c2/6/1/61qnrtfyydl._sl1200_.jpg","https://media.beautiful.in/media/catalog/product/cache/7c9a3bac3226bb16a4e00479967ed6c2/5/1/5185pwmuqkl._sl1200_.jpg"],
     surfaceTone: '#EEF4F6',
     accentTone: '#3F7D96',
     description:
@@ -3006,28 +2818,6 @@ const CORE_PRODUCTS: Product[] = [
     variants: [{"label":"150 ml","price":1190,"mrp":1600}],
   },
   {
-    id: "bf-98",
-    slug: "c0005-01-01-edt-100ml",
-    category: "fragrance",
-    subCategory: "Eau de Toilette",
-    brand: "Carolina Herrera",
-    name: "212 Men NYC Eau De Toilette for Him (100 ml)",
-    subtitle: "100 ml · Bergamot & Citrus Zest & Spiced Floral Heart",
-    price: 4575,
-    mrp: 6100,
-    tag: "Weekly Deal",
-    rating: 4.8,
-    reviewCount: 174,
-    inStock: true,
-    visualForm: "perfume",
-    surfaceTone: "#F9ECEE",
-    accentTone: "#A81C34",
-    description: "212 NYC MEN combines fresh notes of energetic green with a heart of sensual, peppery spices resulting in a strikingly bright fragrance for every day. Warm sandalwood and gaiac wood accentuate its masculine base bringing hints of vibrant modernity to a timeless scent.",
-    keyIngredients: ["Bergamot & Citrus Zest","Spiced Floral Heart","Amberwood & Musk"],
-    howToUse: "Spray onto pulse points—wrists, neck, and behind the ears—from 15 cm away.",
-    variants: [{"label":"100 ml","price":4575,"mrp":6100}],
-  },
-  {
     id: "bf-99",
     slug: "c0005-01-02-edt-100ml",
     category: "fragrance",
@@ -3505,50 +3295,6 @@ const CORE_PRODUCTS: Product[] = [
     keyIngredients: ["Crisp Citrus & Bergamot","Aromatic Lavender","Warm Woods & Clean Musk"],
     howToUse: "Spray onto pulse points—wrists, neck, and behind the ears—from 15 cm away.",
     variants: [{"label":"100 ml","price":2925,"mrp":4500}],
-  },
-  {
-    id: "bf-121",
-    slug: "calvin-klein-ck-be-eau-de-toilette-for-men-200-ml",
-    category: "fragrance",
-    subCategory: "Eau de Toilette",
-    brand: "Calvin Klein",
-    name: "CK Be Eau De Toilette for Men (200 ml)",
-    subtitle: "200 ml · Bergamot & Juniper Berry & White Peach & Magnolia",
-    price: 2925,
-    mrp: 4500,
-    tag: "Weekly Deal",
-    rating: 4.6,
-    reviewCount: 185,
-    inStock: true,
-    visualForm: "perfume",
-    surfaceTone: "#EFF2F5",
-    accentTone: "#3B4D5E",
-    description: "A strong fragrance for the quintessential masculine man, Calvin Klein CK Be for Men Eau De Toilette spells individuality. It contains Bergamot, mandarin, juniper, lavender and peppermint top notes;",
-    keyIngredients: ["Bergamot & Juniper Berry","White Peach & Magnolia","Sandalwood & White Musk"],
-    howToUse: "Spray onto pulse points—wrists, neck, and behind the ears—from 15 cm away.",
-    variants: [{"label":"200 ml","price":2925,"mrp":4500}],
-  },
-  {
-    id: "bf-123",
-    slug: "calvin-klein-ck-one-for-men-women-eau-de-toilette-200-ml",
-    category: "fragrance",
-    subCategory: "Eau de Toilette",
-    brand: "Calvin Klein",
-    name: "CK One for Men & Women Eau De Toilette (200 ml)",
-    subtitle: "200 ml · Bergamot & Green Tea & Violet & Jasmine",
-    price: 2800,
-    mrp: 3500,
-    tag: "New",
-    rating: 4.8,
-    reviewCount: 29,
-    inStock: true,
-    visualForm: "perfume",
-    surfaceTone: "#EFF2F5",
-    accentTone: "#3B4D5E",
-    description: "This unique Calvin Klein unisex fragrance is for all those who devout a clean and contemporary scent. Lovers of green tea will treasure this timely creation that comes undulated with notes of mandarin orange, bergamot, cardamom, violet and the Orris root.",
-    keyIngredients: ["Bergamot & Green Tea","Violet & Jasmine","Amber & Clean Musk"],
-    howToUse: "Spray onto pulse points—wrists, neck, and behind the ears—from 15 cm away.",
-    variants: [{"label":"200 ml","price":2800,"mrp":3500}],
   },
   {
     id: "bf-125",
@@ -4199,8 +3945,8 @@ const CORE_PRODUCTS: Product[] = [
   {
     id: "bf-152",
     slug: "a0004-01-01-200ml",
-    category: "bath-body",
-    subCategory: "Body Lotions",
+    category: 'skin',
+    subCategory: 'Moisturizers',
     brand: "Aveeno",
     name: "Dermexa Emollient Cream (200 ml)",
     subtitle: "200 ml · Prebiotic Colloidal Oatmeal & Glycerin",
@@ -4228,8 +3974,8 @@ const CORE_PRODUCTS: Product[] = [
   {
     id: "bf-153",
     slug: "a0004-02-01-354ml",
-    category: "bath-body",
-    subCategory: "Body Wash",
+    category: 'skin',
+    subCategory: 'Cleansers',
     brand: "Aveeno",
     name: "Skin Relief Body Wash (354 ml)",
     subtitle: "354 ml · Prebiotic Colloidal Oatmeal & Glycerin",
@@ -4252,8 +3998,8 @@ const CORE_PRODUCTS: Product[] = [
   {
     id: "bf-154",
     slug: "a0004-02-02-71ml",
-    category: "bath-body",
-    subCategory: "Body Lotions",
+    category: 'skin',
+    subCategory: 'Moisturizers',
     brand: "Aveeno",
     name: "Skin Relief Lotion for Sensitive Skin (71 ml)",
     subtitle: "71 ml · Prebiotic Colloidal Oatmeal & Glycerin",
@@ -4275,8 +4021,8 @@ const CORE_PRODUCTS: Product[] = [
   {
     id: "bf-155",
     slug: "a0004-02-02-354ml",
-    category: "bath-body",
-    subCategory: "Body Lotions",
+    category: 'skin',
+    subCategory: 'Moisturizers',
     brand: "Aveeno",
     name: "Skin Relief Moisturizing Lotion For Sensitive Skin (354 ml)",
     subtitle: "354 ml · Prebiotic Colloidal Oatmeal & Glycerin",
@@ -4298,8 +4044,8 @@ const CORE_PRODUCTS: Product[] = [
   {
     id: "bf-156",
     slug: "a0004-03-01-354ml",
-    category: "bath-body",
-    subCategory: "Body Wash",
+    category: 'skin',
+    subCategory: 'Cleansers',
     brand: "Aveeno",
     name: "Daily Moisturizing Body Wash (354 ml)",
     subtitle: "354 ml · Prebiotic Colloidal Oatmeal & Glycerin",
@@ -4322,8 +4068,8 @@ const CORE_PRODUCTS: Product[] = [
   {
     id: "bf-157",
     slug: "a0004-03-02-71ml",
-    category: "bath-body",
-    subCategory: "Body Lotions",
+    category: 'skin',
+    subCategory: 'Moisturizers',
     brand: "Aveeno",
     name: "Daily Moisturizing Lotion For Dry Skin (71 ml)",
     subtitle: "71 ml · Prebiotic Colloidal Oatmeal & Glycerin",
@@ -4346,8 +4092,8 @@ const CORE_PRODUCTS: Product[] = [
   {
     id: "bf-158",
     slug: "a0004-04-01-354ml",
-    category: "bath-body",
-    subCategory: "Body Wash",
+    category: 'skin',
+    subCategory: 'Cleansers',
     brand: "Aveeno",
     name: "Soothing and Calming Body Wash (354 ml)",
     subtitle: "354 ml · Colloidal Oatmeal & Chamomile Scent",
@@ -4377,8 +4123,8 @@ const CORE_PRODUCTS: Product[] = [
   {
     id: "bf-159",
     slug: "a0004-04-02-354ml",
-    category: "bath-body",
-    subCategory: "Body Lotions",
+    category: 'skin',
+    subCategory: 'Moisturizers',
     brand: "Aveeno",
     name: "Soothing & Calming Moisturizing Lotion (354 ml)",
     subtitle: "354 ml · Colloidal Oatmeal & Chamomile Scent",
@@ -4406,30 +4152,6 @@ const CORE_PRODUCTS: Product[] = [
     variants: [{"label":"354 ml","price":997,"mrp":1050}],
   },
   {
-    id: "bf-160",
-    slug: "a0006-03-01-532ml",
-    category: "mom-baby",
-    subCategory: "Baby Wash",
-    brand: "Aveeno Baby",
-    name: "Calming Comfort Bath (532 ml)",
-    subtitle: "532 ml · Natural Oat Extract & Lavender & Vanilla Scent",
-    price: 1752,
-    mrp: null,
-    tag: "Bestseller",
-    rating: 4.5,
-    reviewCount: 88,
-    inStock: true,
-    visualForm: "baby",
-    imageUrl: "https://cdn.shopify.com/s/files/1/0285/1763/0090/products/71QqsL0hq6L._AC_SS1200_26831c44-9d26-4e7e-9a91-f383c49cea64.jpg?v=1619243322",
-    galleryImages: ["https://cdn.shopify.com/s/files/1/0285/1763/0090/products/71QqsL0hq6L._AC_SS1200_26831c44-9d26-4e7e-9a91-f383c49cea64.jpg?v=1619243322","https://cdn.shopify.com/s/files/1/0285/1763/0090/products/71hL82Kmk6L._AC_SS1200_a71dd7fe-94d4-4e8f-ba8a-ebf5b227b934.jpg?v=1619243322","https://cdn.shopify.com/s/files/1/0285/1763/0090/products/71mW7hfRZNL._AC_SS1200_c70d1626-5730-4148-988a-c1a8c9ca76a4.jpg?v=1619243322"],
-    surfaceTone: "#EFF6F3",
-    accentTone: "#4B7F6E",
-    description: "This calming baby bath & wash is shown to calm & comfort your baby when combined with a warm bath. Includes scents of lavender and vanilla and is hypoallergenic to comfort your baby's sensitive skin.",
-    keyIngredients: ["Natural Oat Extract","Lavender & Vanilla Scent","Tear-Free Gentle Surfactants"],
-    howToUse: "Dispense into warm bath water or wet hands, gently cleanse baby’s hair and body, and rinse with lukewarm water.",
-    variants: [{"label":"532 ml","price":1752,"mrp":null}],
-  },
-  {
     id: "bf-161",
     slug: "a0006-04-01-236ml",
     category: "mom-baby",
@@ -4452,28 +4174,6 @@ const CORE_PRODUCTS: Product[] = [
     keyIngredients: ["Natural Colloidal Oatmeal","Glycerin","Pediatrician-Tested pH Neutral Base"],
     howToUse: "Dispense into warm bath water or wet hands, gently cleanse baby’s hair and body, and rinse with lukewarm water.",
     variants: [{"label":"236 ml","price":1050,"mrp":null}],
-  },
-  {
-    id: "bf-162",
-    slug: "a0006-02-01-236ml",
-    category: "mom-baby",
-    subCategory: "Baby Wash",
-    brand: "Aveeno Baby",
-    name: "Soothing Relief Creamy Wash (236 ml)",
-    subtitle: "236 ml · Natural Colloidal Oatmeal & Glycerin",
-    price: 936,
-    mrp: null,
-    tag: "New",
-    rating: 4.7,
-    reviewCount: 122,
-    inStock: true,
-    visualForm: "baby",
-    surfaceTone: "#EFF6F3",
-    accentTone: "#4B7F6E",
-    description: "Aveeno Baby Soothing Relief Creamy Wash (236 ml) formulated for reliable daily performance with dermatologist and salon-tested ingredients.",
-    keyIngredients: ["Natural Colloidal Oatmeal","Glycerin","Pediatrician-Tested pH Neutral Base"],
-    howToUse: "Dispense into warm bath water or wet hands, gently cleanse baby’s hair and body, and rinse with lukewarm water.",
-    variants: [{"label":"236 ml","price":936,"mrp":null}],
   },
   {
     id: "bf-163",
@@ -4618,28 +4318,6 @@ const CORE_PRODUCTS: Product[] = [
     variants: [{"label":"236 ml","price":936,"mrp":null}],
   },
   {
-    id: "bf-169",
-    slug: "a0006-01-04-354ml-o",
-    category: "mom-baby",
-    subCategory: "Baby Wash",
-    brand: "Aveeno Baby",
-    name: "Wash & Shampoo (354 ml)",
-    subtitle: "354 ml · Natural Colloidal Oatmeal & Glycerin",
-    price: 1296,
-    mrp: null,
-    tag: "Bestseller",
-    rating: 4.9,
-    reviewCount: 51,
-    inStock: true,
-    visualForm: "baby",
-    surfaceTone: "#EFF6F3",
-    accentTone: "#4B7F6E",
-    description: "Fresh from head to tiny toes All the clean your baby needs in one gentle formula. Made for babies with sensitive skin, this baby wash and shampoo cleanses without drying. AVEENO® Baby Wash & Shampoo contains natural Oat Extract, known for its soothing and nourishing properties.",
-    keyIngredients: ["Natural Colloidal Oatmeal","Glycerin","Pediatrician-Tested pH Neutral Base"],
-    howToUse: "Dispense into warm bath water or wet hands, gently cleanse baby’s hair and body, and rinse with lukewarm water.",
-    variants: [{"label":"354 ml","price":1296,"mrp":null}],
-  },
-  {
     id: "bf-170",
     slug: "a0006-01-04-532ml-o",
     category: "mom-baby",
@@ -4665,8 +4343,8 @@ const CORE_PRODUCTS: Product[] = [
   {
     id: "bf-171",
     slug: "a0008-01-01",
-    category: "bath-body",
-    subCategory: "Body Wash",
+    category: 'skin',
+    subCategory: 'Cleansers',
     brand: "Aveeno",
     name: "Skin Relief Body Wash (532 ml)",
     subtitle: "532 ml · Prebiotic Colloidal Oatmeal & Glycerin",
@@ -4689,8 +4367,8 @@ const CORE_PRODUCTS: Product[] = [
   {
     id: "bf-172",
     slug: "a0008-01-02",
-    category: "bath-body",
-    subCategory: "Body Wash",
+    category: 'skin',
+    subCategory: 'Cleansers',
     brand: "Aveeno",
     name: "Daily Moisturizing Body Wash (532 ml)",
     subtitle: "532 ml · Prebiotic Colloidal Oatmeal & Glycerin",
@@ -4713,8 +4391,8 @@ const CORE_PRODUCTS: Product[] = [
   {
     id: "bf-173",
     slug: "a0008-01-03",
-    category: "bath-body",
-    subCategory: "Body Wash",
+    category: 'skin',
+    subCategory: 'Cleansers',
     brand: "Aveeno",
     name: "Stress Relief Body Wash (532 ml)",
     subtitle: "532 ml · Colloidal Oatmeal & Lavender Extract",
@@ -4733,614 +4411,6 @@ const CORE_PRODUCTS: Product[] = [
     keyIngredients: ["Colloidal Oatmeal","Lavender Extract","Chamomile & Ylang-Ylang"],
     howToUse: "Pour onto a damp loofah or palms, work into a rich lather across wet skin, and rinse clean.",
     variants: [{"label":"532 ml","price":1770,"mrp":null}],
-  },
-  {
-    id: "bf-174",
-    slug: "bblunt-born_again-con-100g",
-    category: "hair",
-    subCategory: "Shampoo & Bond Care",
-    brand: "BBlunt",
-    name: "Born Again Conditioner (100 g)",
-    subtitle: "100 g · Hydrolyzed Quinoa & Hydrolyzed Keratin",
-    price: 216,
-    mrp: 240,
-    tag: "New",
-    rating: 4.9,
-    reviewCount: 136,
-    inStock: true,
-    visualForm: "shampoo",
-    surfaceTone: "#F7EEF2",
-    accentTone: "#9F1D48",
-    description: "For hair weakened by chemical treatments, pollutants & adverse weather, we have the solution. This conditioner revitalizes, reinforces & strengthens hair to help prevent breakage. Damage, meet damage control.",
-    keyIngredients: ["Hydrolyzed Quinoa","Hydrolyzed Keratin","Provitamin B5"],
-    howToUse: "After shampooing, glide through damp mid-lengths to ends, wait 2–3 minutes, and rinse thoroughly.",
-    variants: [{"label":"100 g","price":216,"mrp":240}],
-  },
-  {
-    id: "bf-175",
-    slug: "bblunt-born_again-con-200g",
-    category: "hair",
-    subCategory: "Shampoo & Bond Care",
-    brand: "BBlunt",
-    name: "Born Again Conditioner (200 g)",
-    subtitle: "200 g · Hydrolyzed Quinoa & Hydrolyzed Keratin",
-    price: 405,
-    mrp: 450,
-    tag: "New",
-    rating: 4.5,
-    reviewCount: 153,
-    inStock: true,
-    visualForm: "shampoo",
-    surfaceTone: "#F7EEF2",
-    accentTone: "#9F1D48",
-    description: "For hair weakened by chemical treatments, pollutants & adverse weather, we have the solution. This conditioner revitalizes, reinforces & strengthens hair to help prevent breakage. Damage, meet damage control.",
-    keyIngredients: ["Hydrolyzed Quinoa","Hydrolyzed Keratin","Provitamin B5"],
-    howToUse: "After shampooing, glide through damp mid-lengths to ends, wait 2–3 minutes, and rinse thoroughly.",
-    variants: [{"label":"200 g","price":405,"mrp":450}],
-  },
-  {
-    id: "bf-176",
-    slug: "bblunt-born_again-sha-200ml",
-    category: "hair",
-    subCategory: "Shampoo & Bond Care",
-    brand: "BBlunt",
-    name: "Born Again Shampoo (200 ml)",
-    subtitle: "200 ml · Hydrolyzed Quinoa & Hydrolyzed Keratin",
-    price: 315,
-    mrp: 350,
-    tag: "New",
-    rating: 4.6,
-    reviewCount: 170,
-    inStock: true,
-    visualForm: "shampoo",
-    surfaceTone: "#F7EEF2",
-    accentTone: "#9F1D48",
-    description: "When hair is weakened by chemical treatments, pollutants & adverse weather, this shampoo comes to your rescue. It revitalizes, reinforces & strengthens hair to help prevent breakage. Damage, meet damage control.",
-    keyIngredients: ["Hydrolyzed Quinoa","Hydrolyzed Keratin","Provitamin B5"],
-    howToUse: "Massage into wet scalp and hair to build a gentle lather, then rinse clean with lukewarm water.",
-    variants: [{"label":"200 ml","price":315,"mrp":350}],
-  },
-  {
-    id: "bf-177",
-    slug: "bblunt-born_again-sha-400ml",
-    category: "hair",
-    subCategory: "Shampoo & Bond Care",
-    brand: "BBlunt",
-    name: "Born Again Shampoo (400 ml)",
-    subtitle: "400 ml · Hydrolyzed Quinoa & Hydrolyzed Keratin",
-    price: 610,
-    mrp: 675,
-    tag: "New",
-    rating: 4.7,
-    reviewCount: 187,
-    inStock: true,
-    visualForm: "shampoo",
-    surfaceTone: "#F7EEF2",
-    accentTone: "#9F1D48",
-    description: "When hair is weakened by chemical treatments, pollutants & adverse weather, this shampoo comes to your rescue. It revitalizes, reinforces & strengthens hair to help prevent breakage. Damage, meet damage control.",
-    keyIngredients: ["Hydrolyzed Quinoa","Hydrolyzed Keratin","Provitamin B5"],
-    howToUse: "Massage into wet scalp and hair to build a gentle lather, then rinse clean with lukewarm water.",
-    variants: [{"label":"400 ml","price":610,"mrp":675}],
-  },
-  {
-    id: "bf-178",
-    slug: "bblunt-full_on_volume-con-100g",
-    category: "hair",
-    subCategory: "Shampoo & Bond Care",
-    brand: "BBlunt",
-    name: "Full On Volume Conditioner (100 g)",
-    subtitle: "100 g · Argan Protein & Peptide Body Complex",
-    price: 216,
-    mrp: 240,
-    tag: "New",
-    rating: 4.8,
-    reviewCount: 204,
-    inStock: true,
-    visualForm: "shampoo",
-    surfaceTone: "#F7EEF2",
-    accentTone: "#9F1D48",
-    description: "Specially designed for fine hair, this conditioner moisturizes without weighing your hair down. Enjoy big & bouncy hair that feels alive. Specially created for Indian hair with a unique colour protect formula.",
-    keyIngredients: ["Argan Protein","Peptide Body Complex","Provitamin B5"],
-    howToUse: "After shampooing, glide through damp mid-lengths to ends, wait 2–3 minutes, and rinse thoroughly.",
-    variants: [{"label":"100 g","price":216,"mrp":240}],
-  },
-  {
-    id: "bf-179",
-    slug: "bblunt-full_on_volume-con-200g",
-    category: "hair",
-    subCategory: "Shampoo & Bond Care",
-    brand: "BBlunt",
-    name: "Full On Volume Conditioner (200 g)",
-    subtitle: "200 g · Argan Protein & Peptide Body Complex",
-    price: 405,
-    mrp: 450,
-    tag: "New",
-    rating: 4.9,
-    reviewCount: 31,
-    inStock: true,
-    visualForm: "shampoo",
-    surfaceTone: "#F7EEF2",
-    accentTone: "#9F1D48",
-    description: "Specially designed for fine hair, this conditioner moisturizes without weighing your hair down. Enjoy big & bouncy hair that feels alive. Specially created for Indian hair with a unique colour protect formula.",
-    keyIngredients: ["Argan Protein","Peptide Body Complex","Provitamin B5"],
-    howToUse: "After shampooing, glide through damp mid-lengths to ends, wait 2–3 minutes, and rinse thoroughly.",
-    variants: [{"label":"200 g","price":405,"mrp":450}],
-  },
-  {
-    id: "bf-180",
-    slug: "bblunt-full_on_volume-sha-200ml",
-    category: "hair",
-    subCategory: "Shampoo & Bond Care",
-    brand: "BBlunt",
-    name: "Full On Volume Shampoo (200 ml)",
-    subtitle: "200 ml · Argan Protein & Peptide Body Complex",
-    price: 315,
-    mrp: 350,
-    tag: "New",
-    rating: 4.5,
-    reviewCount: 48,
-    inStock: true,
-    visualForm: "shampoo",
-    surfaceTone: "#F7EEF2",
-    accentTone: "#9F1D48",
-    description: "Fine hair just got its life back. This shampoo gives you incredible volume & lift, while also retaining essential moisture. Enjoy big & bouncy hair that feels alive. Specially created for Indian hair with a unique colour protect formula.",
-    keyIngredients: ["Argan Protein","Peptide Body Complex","Provitamin B5"],
-    howToUse: "Massage into wet scalp and hair to build a gentle lather, then rinse clean with lukewarm water.",
-    variants: [{"label":"200 ml","price":315,"mrp":350}],
-  },
-  {
-    id: "bf-181",
-    slug: "bblunt-full_on_volume-sha-400ml",
-    category: "hair",
-    subCategory: "Shampoo & Bond Care",
-    brand: "BBlunt",
-    name: "Full On Volume Shampoo (400 ml)",
-    subtitle: "400 ml · Argan Protein & Peptide Body Complex",
-    price: 610,
-    mrp: 675,
-    tag: "New",
-    rating: 4.6,
-    reviewCount: 65,
-    inStock: true,
-    visualForm: "shampoo",
-    surfaceTone: "#F7EEF2",
-    accentTone: "#9F1D48",
-    description: "Fine hair just got its life back. This shampoo gives you incredible volume & lift, while also retaining essential moisture. Enjoy big & bouncy hair that feels alive. Specially created for Indian hair with a unique colour protect formula.",
-    keyIngredients: ["Argan Protein","Peptide Body Complex","Provitamin B5"],
-    howToUse: "Massage into wet scalp and hair to build a gentle lather, then rinse clean with lukewarm water.",
-    variants: [{"label":"400 ml","price":610,"mrp":675}],
-  },
-  {
-    id: "bf-182",
-    slug: "bblunt-intense_moisture-con-100g",
-    category: "hair",
-    subCategory: "Shampoo & Bond Care",
-    brand: "BBlunt",
-    name: "Intense Moisture Conditioner (100 g)",
-    subtitle: "100 g · Jojoba Oil & Vitamin E",
-    price: 216,
-    mrp: 240,
-    tag: "New",
-    rating: 4.7,
-    reviewCount: 82,
-    inStock: true,
-    visualForm: "shampoo",
-    imageUrl: "https://cdn.shopify.com/s/files/1/0285/1763/0090/products/bblunt-intense_moisture-con-100g-1_0230567f-7c3a-4b10-9923-82d2a2d91475.png?v=1598984450",
-    galleryImages: ["https://cdn.shopify.com/s/files/1/0285/1763/0090/products/bblunt-intense_moisture-con-100g-1_0230567f-7c3a-4b10-9923-82d2a2d91475.png?v=1598984450","https://cdn.shopify.com/s/files/1/0285/1763/0090/products/bblunt-intense_moisture-con-100g-2_eeda7a26-b544-4685-b092-75be1e6194f8.png?v=1598984455","https://cdn.shopify.com/s/files/1/0285/1763/0090/products/bblunt-intense_moisture-common-small_1393f66d-fbe7-4cbd-b963-e314a9c53e77.png?v=1598984459","https://cdn.shopify.com/s/files/1/0285/1763/0090/products/bblunt-sha-common-1_4d2af8b5-b28e-4cb8-af4b-1cf63bd557ce.png?v=1598984464"],
-    surfaceTone: "#F7EEF2",
-    accentTone: "#9F1D48",
-    description: "A moisture-rich conditioner for seriously dry and rebellious hair that Nourishes hair to make it smoother, more hydrated and manageable Packed with jojoba, vitamin E, hydrolyzed keratin & wheat germ Oil Nourishes hair to make it smoother, more hydrated and manageable Comes in an easy-to-use, convenient.",
-    keyIngredients: ["Jojoba Oil","Vitamin E","Hydrolyzed Keratin"],
-    howToUse: "After shampooing, glide through damp mid-lengths to ends, wait 2–3 minutes, and rinse thoroughly.",
-    variants: [{"label":"100 g","price":216,"mrp":240}],
-  },
-  {
-    id: "bf-183",
-    slug: "bblunt-intense_moisture-sha-200ml",
-    category: "hair",
-    subCategory: "Shampoo & Bond Care",
-    brand: "BBlunt",
-    name: "Intense Moisture Shampoo (200 ml)",
-    subtitle: "200 ml · Jojoba Oil & Vitamin E",
-    price: 315,
-    mrp: 350,
-    tag: "New",
-    rating: 4.8,
-    reviewCount: 99,
-    inStock: true,
-    visualForm: "shampoo",
-    imageUrl: "https://cdn.shopify.com/s/files/1/0285/1763/0090/products/bblunt-intense_moisture-sha-200ml-1_9b1b3a2d-0b2e-4f99-871a-98db0c30208c.png?v=1598984450",
-    galleryImages: ["https://cdn.shopify.com/s/files/1/0285/1763/0090/products/bblunt-intense_moisture-sha-200ml-1_9b1b3a2d-0b2e-4f99-871a-98db0c30208c.png?v=1598984450","https://cdn.shopify.com/s/files/1/0285/1763/0090/products/bblunt-intense_moisture-sha-200ml-2_7d074b2d-f05e-4d92-89c0-a05221ce7ea0.png?v=1598984454","https://cdn.shopify.com/s/files/1/0285/1763/0090/products/bblunt-intense_moisture-common-small.png?v=1598984459","https://cdn.shopify.com/s/files/1/0285/1763/0090/products/bblunt-sha-common-1_f6a12676-7886-4b0d-aebb-bfa1e41ec47b.png?v=1598984463"],
-    surfaceTone: "#F7EEF2",
-    accentTone: "#9F1D48",
-    description: "Dry, rebellious hair needs love and this moisture-rich shampoo provides lots of it. Say hello to smooth, manageable & well-nourished hair. Specially created for Indian hair with a unique colour protect formula.",
-    keyIngredients: ["Jojoba Oil","Vitamin E","Hydrolyzed Keratin"],
-    howToUse: "Massage into wet scalp and hair to build a gentle lather, then rinse clean with lukewarm water.",
-    variants: [{"label":"200 ml","price":315,"mrp":350}],
-  },
-  {
-    id: "bf-184",
-    slug: "bblunt-intense_moisture-sha-400ml",
-    category: "hair",
-    subCategory: "Shampoo & Bond Care",
-    brand: "BBlunt",
-    name: "Intense Moisture Shampoo (400 ml)",
-    subtitle: "400 ml · Jojoba Oil & Vitamin E",
-    price: 610,
-    mrp: 675,
-    tag: "New",
-    rating: 4.9,
-    reviewCount: 116,
-    inStock: true,
-    visualForm: "shampoo",
-    imageUrl: "https://cdn.shopify.com/s/files/1/0285/1763/0090/products/bblunt-intense_moisture-sha-400ml-1_95396353-f48c-4e16-87c2-2da831a1b0cf.png?v=1598984450",
-    galleryImages: ["https://cdn.shopify.com/s/files/1/0285/1763/0090/products/bblunt-intense_moisture-sha-400ml-1_95396353-f48c-4e16-87c2-2da831a1b0cf.png?v=1598984450","https://cdn.shopify.com/s/files/1/0285/1763/0090/products/bblunt-intense_moisture-sha-400ml-2_c6d94dfc-c875-42fc-92b8-ee1231410bd3.png?v=1598984454","https://cdn.shopify.com/s/files/1/0285/1763/0090/products/bblunt-intense_moisture-common-big_2f0d6f01-fed9-4e08-9738-46a685632d07.png?v=1598984460","https://cdn.shopify.com/s/files/1/0285/1763/0090/products/bblunt-sha-common-1_a0b33333-09cd-43c2-8c31-56b89972163d.png?v=1598984464"],
-    surfaceTone: "#F7EEF2",
-    accentTone: "#9F1D48",
-    description: "Dry, rebellious hair needs love and this moisture-rich shampoo provides lots of it. Say hello to smooth, manageable & well-nourished hair. Specially created for Indian hair with a unique colour protect formula.",
-    keyIngredients: ["Jojoba Oil","Vitamin E","Hydrolyzed Keratin"],
-    howToUse: "Massage into wet scalp and hair to build a gentle lather, then rinse clean with lukewarm water.",
-    variants: [{"label":"400 ml","price":610,"mrp":675}],
-  },
-  {
-    id: "bf-185",
-    slug: "bblunt-perfect_balance-con-100g",
-    category: "hair",
-    subCategory: "Shampoo & Bond Care",
-    brand: "BBlunt",
-    name: "Perfect Balance Conditioner (100 g)",
-    subtitle: "100 g · Provitamin B5 & Antioxidant Colour-Protect Blend",
-    price: 216,
-    mrp: 240,
-    tag: "New",
-    rating: 4.5,
-    reviewCount: 133,
-    inStock: true,
-    visualForm: "shampoo",
-    imageUrl: "https://cdn.shopify.com/s/files/1/0285/1763/0090/products/bblunt-perfect_balance-con-100g-1_4dfc4f56-a7b4-4aea-8895-0d297642116d.png?v=1598984449",
-    galleryImages: ["https://cdn.shopify.com/s/files/1/0285/1763/0090/products/bblunt-perfect_balance-con-100g-1_4dfc4f56-a7b4-4aea-8895-0d297642116d.png?v=1598984449","https://cdn.shopify.com/s/files/1/0285/1763/0090/products/bblunt-perfect_balance-con-100g-2_33263557-08a4-4be7-8a00-1ee283cf3512.png?v=1598984454","https://cdn.shopify.com/s/files/1/0285/1763/0090/products/bblunt-perfect_balance-common-small_1ef6ca6c-93cb-41f4-a006-71c2e377c724.png?v=1598984459","https://cdn.shopify.com/s/files/1/0285/1763/0090/products/bblunt-sha-common-1_4e882f04-b0ad-49c3-b3e1-caa7ca738fb4.png?v=1598984463"],
-    surfaceTone: "#F7EEF2",
-    accentTone: "#9F1D48",
-    description: "3 minutes. That’s all it takes for tired, lifeless hair to get its groove back. This conditioner re-energises & restores moisture balance. Say goodbye to bad hair days.",
-    keyIngredients: ["Provitamin B5","Antioxidant Colour-Protect Blend","Keratin Amino Acids"],
-    howToUse: "After shampooing, glide through damp mid-lengths to ends, wait 2–3 minutes, and rinse thoroughly.",
-    variants: [{"label":"100 g","price":216,"mrp":240}],
-  },
-  {
-    id: "bf-186",
-    slug: "bblunt-perfect_balance-con-200g",
-    category: "hair",
-    subCategory: "Shampoo & Bond Care",
-    brand: "BBlunt",
-    name: "Perfect Balance Conditioner (200 g)",
-    subtitle: "200 g · Provitamin B5 & Antioxidant Colour-Protect Blend",
-    price: 405,
-    mrp: 450,
-    tag: "New",
-    rating: 4.6,
-    reviewCount: 150,
-    inStock: true,
-    visualForm: "shampoo",
-    imageUrl: "https://cdn.shopify.com/s/files/1/0285/1763/0090/products/bblunt-perfect_balance-con-200g-1_f8ee8ecd-3450-40ee-8382-08986f4b1d08.png?v=1598984450",
-    galleryImages: ["https://cdn.shopify.com/s/files/1/0285/1763/0090/products/bblunt-perfect_balance-con-200g-1_f8ee8ecd-3450-40ee-8382-08986f4b1d08.png?v=1598984450","https://cdn.shopify.com/s/files/1/0285/1763/0090/products/bblunt-perfect_balance-con-200g-2_017c00f0-f015-454d-b906-9f2233560f62.png?v=1598984455","https://cdn.shopify.com/s/files/1/0285/1763/0090/products/bblunt-perfect_balance-common-big_3d288eb3-c2d4-44a9-a268-ef29ad417603.png?v=1598984459","https://cdn.shopify.com/s/files/1/0285/1763/0090/products/bblunt-sha-common-1_52ddc74f-65c7-4815-b16f-93a3b8178ef6.png?v=1598984463"],
-    surfaceTone: "#F7EEF2",
-    accentTone: "#9F1D48",
-    description: "3 minutes. That’s all it takes for tired, lifeless hair to get its groove back. This conditioner re-energises & restores moisture balance. Say goodbye to bad hair days.",
-    keyIngredients: ["Provitamin B5","Antioxidant Colour-Protect Blend","Keratin Amino Acids"],
-    howToUse: "After shampooing, glide through damp mid-lengths to ends, wait 2–3 minutes, and rinse thoroughly.",
-    variants: [{"label":"200 g","price":405,"mrp":450}],
-  },
-  {
-    id: "bf-187",
-    slug: "bblunt-perfect_balance-sha-200ml",
-    category: "hair",
-    subCategory: "Shampoo & Bond Care",
-    brand: "BBlunt",
-    name: "Perfect Balance Shampoo (200 ml)",
-    subtitle: "200 ml · Provitamin B5 & Antioxidant Colour-Protect Blend",
-    price: 315,
-    mrp: 350,
-    tag: "New",
-    rating: 4.7,
-    reviewCount: 167,
-    inStock: true,
-    visualForm: "shampoo",
-    imageUrl: "https://cdn.shopify.com/s/files/1/0285/1763/0090/products/bblunt-perfect_balance-sha-200ml-1_2358f6c2-a4b2-4c21-8af3-bcbd20583c54.png?v=1598984450",
-    galleryImages: ["https://cdn.shopify.com/s/files/1/0285/1763/0090/products/bblunt-perfect_balance-sha-200ml-1_2358f6c2-a4b2-4c21-8af3-bcbd20583c54.png?v=1598984450","https://cdn.shopify.com/s/files/1/0285/1763/0090/products/BBLUNTC1004k8009_00009-min_1024x1024_513614a1-9b9e-4e18-bfcf-e523cce3d8c3.jpg?v=1640941299","https://cdn.shopify.com/s/files/1/0285/1763/0090/products/bblunt-perfect_balance-sha-200ml-2_936f6926-f04f-43e7-848e-d95d5a1cf2c2.png?v=1640941299","https://cdn.shopify.com/s/files/1/0285/1763/0090/products/bblunt-perfect_balance-common-small.png?v=1640941299"],
-    surfaceTone: "#F7EEF2",
-    accentTone: "#9F1D48",
-    description: "This pick-me-up for your hair gives it great moisture balance. Its unique formula gives you perfectly cleansed, healthy hair. An everyday fix made simple. Specially created for Indian hair with a unique colour protect formula.",
-    keyIngredients: ["Provitamin B5","Antioxidant Colour-Protect Blend","Keratin Amino Acids"],
-    howToUse: "Massage into wet scalp and hair to build a gentle lather, then rinse clean with lukewarm water.",
-    variants: [{"label":"200 ml","price":315,"mrp":350}],
-  },
-  {
-    id: "bf-188",
-    slug: "bblunt-perfect_balance-sha-400ml",
-    category: "hair",
-    subCategory: "Shampoo & Bond Care",
-    brand: "BBlunt",
-    name: "Perfect Balance Shampoo (400 ml)",
-    subtitle: "400 ml · Provitamin B5 & Antioxidant Colour-Protect Blend",
-    price: 610,
-    mrp: 675,
-    tag: "New",
-    rating: 4.8,
-    reviewCount: 184,
-    inStock: true,
-    visualForm: "shampoo",
-    imageUrl: "https://cdn.shopify.com/s/files/1/0285/1763/0090/products/bblunt-perfect_balance-sha-400ml-1_fa6ff1c0-4efc-46a7-a318-156055c735da.png?v=1598984450",
-    galleryImages: ["https://cdn.shopify.com/s/files/1/0285/1763/0090/products/bblunt-perfect_balance-sha-400ml-1_fa6ff1c0-4efc-46a7-a318-156055c735da.png?v=1598984450","https://cdn.shopify.com/s/files/1/0285/1763/0090/products/bblunt-perfect_balance-sha-400ml-2_6d55cbf3-b057-4cd6-aa57-f72a1c15ae6d.png?v=1598984455","https://cdn.shopify.com/s/files/1/0285/1763/0090/products/bblunt-perfect_balance-common-big.png?v=1598984459","https://cdn.shopify.com/s/files/1/0285/1763/0090/products/bblunt-sha-common-1_e486dc57-1dcc-406a-aeb7-556e5eebc6f6.png?v=1598984463"],
-    surfaceTone: "#F7EEF2",
-    accentTone: "#9F1D48",
-    description: "This pick-me-up for your hair gives it great moisture balance. Its unique formula gives you perfectly cleansed, healthy hair. An everyday fix made simple. Specially created for Indian hair with a unique colour protect formula.",
-    keyIngredients: ["Provitamin B5","Antioxidant Colour-Protect Blend","Keratin Amino Acids"],
-    howToUse: "Massage into wet scalp and hair to build a gentle lather, then rinse clean with lukewarm water.",
-    variants: [{"label":"400 ml","price":610,"mrp":675}],
-  },
-  {
-    id: "bf-189",
-    slug: "bblunt-repair_remedy-con-100g",
-    category: "hair",
-    subCategory: "Shampoo & Bond Care",
-    brand: "BBlunt",
-    name: "Repair Remedy Conditioner (100 g)",
-    subtitle: "100 g · Provitamin B5 & Antioxidant Colour-Protect Blend",
-    price: 216,
-    mrp: 240,
-    tag: "New",
-    rating: 4.9,
-    reviewCount: 201,
-    inStock: true,
-    visualForm: "shampoo",
-    imageUrl: "https://cdn.shopify.com/s/files/1/0285/1763/0090/products/bblunt-repair_remedy-con-100g-1_60ba11e1-c2a4-4455-96b1-bd841f63c501.png?v=1598984450",
-    galleryImages: ["https://cdn.shopify.com/s/files/1/0285/1763/0090/products/bblunt-repair_remedy-con-100g-1_60ba11e1-c2a4-4455-96b1-bd841f63c501.png?v=1598984450","https://cdn.shopify.com/s/files/1/0285/1763/0090/products/bblunt-repair_remedy-con-100g-2_7f4fe666-c466-4164-bb66-0ffc6587aa51.png?v=1598984455","https://cdn.shopify.com/s/files/1/0285/1763/0090/products/bblunt-repair_remedy-common-small_1d882c94-32b1-4aa1-b226-f3920e75b05b.png?v=1598984461","https://cdn.shopify.com/s/files/1/0285/1763/0090/products/bblunt-sha-common-1_f43faf13-6a8d-415f-951e-d86492c52ba7.png?v=1598984465"],
-    surfaceTone: "#F7EEF2",
-    accentTone: "#9F1D48",
-    description: "Severe damage to hair caused by pollution, chemical treatments and heat styling results in the need for extreme repair. Made with a special blend of Keratin and Argan Oil, this conditioner is perfect for coarse, brittle and damaged hair that needs a bit of love.",
-    keyIngredients: ["Provitamin B5","Antioxidant Colour-Protect Blend","Keratin Amino Acids"],
-    howToUse: "After shampooing, glide through damp mid-lengths to ends, wait 2–3 minutes, and rinse thoroughly.",
-    variants: [{"label":"100 g","price":216,"mrp":240}],
-  },
-  {
-    id: "bf-190",
-    slug: "bblunt-repair_remedy-con-200g",
-    category: "hair",
-    subCategory: "Shampoo & Bond Care",
-    brand: "BBlunt",
-    name: "Repair Remedy Conditioner (200 g)",
-    subtitle: "200 g · Provitamin B5 & Antioxidant Colour-Protect Blend",
-    price: 405,
-    mrp: 450,
-    tag: "New",
-    rating: 4.5,
-    reviewCount: 28,
-    inStock: true,
-    visualForm: "shampoo",
-    imageUrl: "https://cdn.shopify.com/s/files/1/0285/1763/0090/products/bblunt-repair_remedy-con-200g-1_9789eafa-a86a-4297-bb00-999c017a50a7.png?v=1598984481",
-    galleryImages: ["https://cdn.shopify.com/s/files/1/0285/1763/0090/products/bblunt-repair_remedy-con-200g-1_9789eafa-a86a-4297-bb00-999c017a50a7.png?v=1598984481","https://cdn.shopify.com/s/files/1/0285/1763/0090/products/BBLUNTC2004k80011_00011-min_1024x1024_82fbc12d-4d70-47f4-8d7f-16b0c352f922.jpg?v=1613716244","https://cdn.shopify.com/s/files/1/0285/1763/0090/products/bblunt-repair_remedy-con-200g-2_9c87a433-004c-40ba-b763-b3e3ad9741e3.png?v=1613716244","https://cdn.shopify.com/s/files/1/0285/1763/0090/products/bblunt-repair_remedy-common-big_d66402b1-fa7d-4c49-81e7-c9af6489a3f4.png?v=1613716244"],
-    surfaceTone: "#F7EEF2",
-    accentTone: "#9F1D48",
-    description: "Severe damage to hair caused by pollution, chemical treatments and heat styling results in the need for extreme repair. Made with a special blend of Keratin and Argan Oil, this conditioner is perfect for coarse, brittle and damaged hair that needs a bit of love.",
-    keyIngredients: ["Provitamin B5","Antioxidant Colour-Protect Blend","Keratin Amino Acids"],
-    howToUse: "After shampooing, glide through damp mid-lengths to ends, wait 2–3 minutes, and rinse thoroughly.",
-    variants: [{"label":"200 g","price":405,"mrp":450}],
-  },
-  {
-    id: "bf-191",
-    slug: "bblunt-repair_remedy-sha-200ml",
-    category: "hair",
-    subCategory: "Shampoo & Bond Care",
-    brand: "BBlunt",
-    name: "Repair Remedy Shampoo (200 ml)",
-    subtitle: "200 ml · Provitamin B5 & Antioxidant Colour-Protect Blend",
-    price: 315,
-    mrp: 350,
-    tag: "New",
-    rating: 4.6,
-    reviewCount: 45,
-    inStock: true,
-    visualForm: "shampoo",
-    imageUrl: "https://cdn.shopify.com/s/files/1/0285/1763/0090/products/bblunt-repair_remedy-sha-200ml-1_62d3e203-7010-4e11-b06f-32c0af652f2c.png?v=1598984482",
-    galleryImages: ["https://cdn.shopify.com/s/files/1/0285/1763/0090/products/bblunt-repair_remedy-sha-200ml-1_62d3e203-7010-4e11-b06f-32c0af652f2c.png?v=1598984482","https://cdn.shopify.com/s/files/1/0285/1763/0090/products/bblunt-repair_remedy-sha-200ml-2_95265a56-2c03-4f06-9cb2-956aff33ebe5.png?v=1598984488","https://cdn.shopify.com/s/files/1/0285/1763/0090/products/bblunt-repair_remedy-common-small.png?v=1598984493","https://cdn.shopify.com/s/files/1/0285/1763/0090/products/bblunt-sha-common-1_21cd5126-4c41-44f6-b230-a05375138de2.png?v=1598984496"],
-    surfaceTone: "#F7EEF2",
-    accentTone: "#9F1D48",
-    description: "Severe damage to hair caused by pollution, chemical treatments and heat styling results in the need for extreme repair. Made with a special blend of Keratin and Argan Oil, this shampoo is perfect for coarse, brittle and damaged hair that needs a bit of love.",
-    keyIngredients: ["Provitamin B5","Antioxidant Colour-Protect Blend","Keratin Amino Acids"],
-    howToUse: "Massage into wet scalp and hair to build a gentle lather, then rinse clean with lukewarm water.",
-    variants: [{"label":"200 ml","price":315,"mrp":350}],
-  },
-  {
-    id: "bf-192",
-    slug: "bblunt-repair_remedy-sha-400ml",
-    category: "hair",
-    subCategory: "Shampoo & Bond Care",
-    brand: "BBlunt",
-    name: "Repair Remedy Shampoo (400 ml)",
-    subtitle: "400 ml · Provitamin B5 & Antioxidant Colour-Protect Blend",
-    price: 610,
-    mrp: 675,
-    tag: "New",
-    rating: 4.7,
-    reviewCount: 62,
-    inStock: true,
-    visualForm: "shampoo",
-    imageUrl: "https://cdn.shopify.com/s/files/1/0285/1763/0090/products/bblunt-repair_remedy-sha-400ml-1_748f4e23-9d02-4347-b664-eeb2d6c84e43.png?v=1598984481",
-    galleryImages: ["https://cdn.shopify.com/s/files/1/0285/1763/0090/products/bblunt-repair_remedy-sha-400ml-1_748f4e23-9d02-4347-b664-eeb2d6c84e43.png?v=1598984481","https://cdn.shopify.com/s/files/1/0285/1763/0090/products/repair-remedy-400ml-plain_1024x1024_09742fc7-d708-4072-87c0-ae5ae5fc5bde.jpg?v=1613716181","https://cdn.shopify.com/s/files/1/0285/1763/0090/products/bblunt-repair_remedy-sha-400ml-2_7d29b939-e5a6-4d48-88fe-c93d8a7563cc.png?v=1613716181","https://cdn.shopify.com/s/files/1/0285/1763/0090/products/bblunt-repair_remedy-common-big.png?v=1613716181"],
-    surfaceTone: "#F7EEF2",
-    accentTone: "#9F1D48",
-    description: "Severe damage to hair caused by pollution, chemical treatments and heat styling results in the need for extreme repair. Made with a special blend of Keratin and Argan Oil, this shampoo is perfect for coarse, brittle and damaged hair that needs a bit of love.",
-    keyIngredients: ["Provitamin B5","Antioxidant Colour-Protect Blend","Keratin Amino Acids"],
-    howToUse: "Massage into wet scalp and hair to build a gentle lather, then rinse clean with lukewarm water.",
-    variants: [{"label":"400 ml","price":610,"mrp":675}],
-  },
-  {
-    id: "bf-193",
-    slug: "bblunt-salon-secret-hair_color_1",
-    category: "hair",
-    subCategory: "Colour & Beard",
-    brand: "BBlunt",
-    name: "Salon Secret High Shine Crème Hair Colour Black, Natural Black 1 (100g + 8ml)",
-    subtitle: "100g + 8ml · Silk Proteins & Shine Tonic",
-    price: 180,
-    mrp: 199,
-    tag: "New",
-    rating: 4.8,
-    reviewCount: 79,
-    inStock: true,
-    visualForm: "mask",
-    imageUrl: "https://cdn.shopify.com/s/files/1/0285/1763/0090/products/BBlunt-Salon-secret-hair_color_1_8c79d00d-f817-4b42-8893-2f770c7045c9.png?v=1598984480",
-    galleryImages: ["https://cdn.shopify.com/s/files/1/0285/1763/0090/products/BBlunt-Salon-secret-hair_color_1_8c79d00d-f817-4b42-8893-2f770c7045c9.png?v=1598984480","https://cdn.shopify.com/s/files/1/0285/1763/0090/products/BBlunt-Salon-secret-hair_color_in_pack_13f8b192-5c7a-47c8-a767-21f2d477c25c.png?v=1598984484","https://cdn.shopify.com/s/files/1/0285/1763/0090/products/BBlunt-Salon-secret-hair_color_steps_ac174974-4805-4ade-8d62-330d972e6f4e.png?v=1598984488","https://cdn.shopify.com/s/files/1/0285/1763/0090/products/BBlunt-Salon-secret-hair_color_shadecard_ebc229ef-ff16-4b0d-96f8-7c5e6b64c686.png?v=1598984493"],
-    surfaceTone: "#F7EEF2",
-    accentTone: "#9F1D48",
-    description: "A revolutionary at home hair colour, that gives you salon like gorgeous hair in 30 minutes. Specially created for Indian hair, this hair colour gives 100% grey coverage, lasts up to 8 weeks and is ammonia free. This 3-part hair colour comes with a unique Shine Tonic that gives you soft, shiny hair.",
-    keyIngredients: ["Silk Proteins","Shine Tonic","No-Ammonia Crème Base"],
-    howToUse: "Follow the enclosed leaflet to mix cream colorant and developer, apply evenly with the comb/brush, wait as directed, and rinse well.",
-    variants: [{"label":"100 g + 8 ml","price":180,"mrp":199}],
-  },
-  {
-    id: "bf-194",
-    slug: "bblunt-salon-secret-hair_color_3",
-    category: "hair",
-    subCategory: "Colour & Beard",
-    brand: "BBlunt",
-    name: "Salon Secret High Shine Crème Hair Colour Chocolate, Dark Brown 3 (100g + 8ml)",
-    subtitle: "100g + 8ml · Silk Proteins & Shine Tonic",
-    price: 180,
-    mrp: 199,
-    tag: "New",
-    rating: 4.9,
-    reviewCount: 96,
-    inStock: true,
-    visualForm: "mask",
-    imageUrl: "https://cdn.shopify.com/s/files/1/0285/1763/0090/products/BBlunt-Salon-secret-hair_color_3_3e89969b-36bd-4807-9fbb-10bee38281db.png?v=1598984480",
-    galleryImages: ["https://cdn.shopify.com/s/files/1/0285/1763/0090/products/BBlunt-Salon-secret-hair_color_3_3e89969b-36bd-4807-9fbb-10bee38281db.png?v=1598984480","https://cdn.shopify.com/s/files/1/0285/1763/0090/products/BBlunt-Salon-secret-hair_color_in_pack_edce2d82-6a22-4887-bf22-c8ac5aa93cb2.png?v=1598984484","https://cdn.shopify.com/s/files/1/0285/1763/0090/products/BBlunt-Salon-secret-hair_color_steps_53487db2-dfeb-42d8-934e-70fd6134dc22.png?v=1598984488","https://cdn.shopify.com/s/files/1/0285/1763/0090/products/BBlunt-Salon-secret-hair_color_shadecard_4773b119-cd6d-4b98-9228-19b316a327ba.png?v=1598984493"],
-    surfaceTone: "#F7EEF2",
-    accentTone: "#9F1D48",
-    description: "A revolutionary at home hair colour, that gives you salon like gorgeous hair in 30 minutes. Specially created for Indian hair, this hair colour gives 100% grey coverage, lasts up to 8 weeks and is ammonia free. This 3-part hair colour comes with a unique Shine Tonic that gives you soft, shiny hair.",
-    keyIngredients: ["Silk Proteins","Shine Tonic","No-Ammonia Crème Base"],
-    howToUse: "Follow the enclosed leaflet to mix cream colorant and developer, apply evenly with the comb/brush, wait as directed, and rinse well.",
-    variants: [{"label":"100 g + 8 ml","price":180,"mrp":199}],
-  },
-  {
-    id: "bf-195",
-    slug: "bblunt-salon-secret-hair_color_4-20",
-    category: "hair",
-    subCategory: "Colour & Beard",
-    brand: "BBlunt",
-    name: "Salon Secret High Shine Crème Hair Colour Wine, Deep Burgundy 4.20 (100g + 8ml)",
-    subtitle: "100g + 8ml · Silk Proteins & Shine Tonic",
-    price: 180,
-    mrp: 199,
-    tag: "New",
-    rating: 4.5,
-    reviewCount: 113,
-    inStock: true,
-    visualForm: "mask",
-    imageUrl: "https://cdn.shopify.com/s/files/1/0285/1763/0090/products/BBlunt-Salon-secret-hair_color_4.20_c7989a17-e345-495c-a905-c00e7cba7b35.png?v=1598984480",
-    galleryImages: ["https://cdn.shopify.com/s/files/1/0285/1763/0090/products/BBlunt-Salon-secret-hair_color_4.20_c7989a17-e345-495c-a905-c00e7cba7b35.png?v=1598984480","https://cdn.shopify.com/s/files/1/0285/1763/0090/products/BBlunt-Salon-secret-hair_color_in_pack_63f9761f-3b36-46c2-94c0-efe6c91b2562.png?v=1598984485","https://cdn.shopify.com/s/files/1/0285/1763/0090/products/BBlunt-Salon-secret-hair_color_steps_b541c97f-6e4c-4f75-b173-11ba344048dd.png?v=1598984488","https://cdn.shopify.com/s/files/1/0285/1763/0090/products/BBlunt-Salon-secret-hair_color_shadecard_ee9c8214-b910-41a1-8f6f-9b783600ccec.png?v=1598984492"],
-    surfaceTone: "#F7EEF2",
-    accentTone: "#9F1D48",
-    description: "A revolutionary at home hair colour, that gives you salon like gorgeous hair in 30 minutes. Specially created for Indian hair, this hair colour gives 100% grey coverage, lasts up to 8 weeks and is ammonia free. This 3-part hair colour comes with a unique Shine Tonic that gives you soft, shiny hair.",
-    keyIngredients: ["Silk Proteins","Shine Tonic","No-Ammonia Crème Base"],
-    howToUse: "Follow the enclosed leaflet to mix cream colorant and developer, apply evenly with the comb/brush, wait as directed, and rinse well.",
-    variants: [{"label":"100 g + 8 ml","price":180,"mrp":199}],
-  },
-  {
-    id: "bf-196",
-    slug: "bblunt-salon-secret-hair_color_4-31",
-    category: "hair",
-    subCategory: "Colour & Beard",
-    brand: "BBlunt",
-    name: "Salon Secret High Shine Crème Hair Colour Coffee, Natural Brown 4.31 (100g + 8ml)",
-    subtitle: "100g + 8ml · Silk Proteins & Shine Tonic",
-    price: 180,
-    mrp: 199,
-    tag: "New",
-    rating: 4.6,
-    reviewCount: 130,
-    inStock: true,
-    visualForm: "mask",
-    imageUrl: "https://cdn.shopify.com/s/files/1/0285/1763/0090/products/BBlunt-Salon-secret-hair_color_4.31_d555d660-9ba0-4444-b90b-80cfb70f6031.png?v=1598984480",
-    galleryImages: ["https://cdn.shopify.com/s/files/1/0285/1763/0090/products/BBlunt-Salon-secret-hair_color_4.31_d555d660-9ba0-4444-b90b-80cfb70f6031.png?v=1598984480","https://cdn.shopify.com/s/files/1/0285/1763/0090/products/BBlunt-Salon-secret-hair_color_in_pack.png?v=1598984484","https://cdn.shopify.com/s/files/1/0285/1763/0090/products/BBlunt-Salon-secret-hair_color_steps.png?v=1598984488","https://cdn.shopify.com/s/files/1/0285/1763/0090/products/BBlunt-Salon-secret-hair_color_shadecard.png?v=1598984492"],
-    surfaceTone: "#F7EEF2",
-    accentTone: "#9F1D48",
-    description: "A revolutionary at home hair colour, that gives you salon like gorgeous hair in 30 minutes. Specially created for Indian hair, this hair colour gives 100% grey coverage, lasts up to 8 weeks and is ammonia free. This 3-part hair colour comes with a unique Shine Tonic that gives you soft, shiny hair.",
-    keyIngredients: ["Silk Proteins","Shine Tonic","No-Ammonia Crème Base"],
-    howToUse: "Follow the enclosed leaflet to mix cream colorant and developer, apply evenly with the comb/brush, wait as directed, and rinse well.",
-    variants: [{"label":"100 g + 8 ml","price":180,"mrp":199}],
-  },
-  {
-    id: "bf-197",
-    slug: "bblunt-salon-secret-hair_color_4-56",
-    category: "hair",
-    subCategory: "Colour & Beard",
-    brand: "BBlunt",
-    name: "Salon Secret High Shine Crème Hair Colour Mahogany, Reddish Brown 4.56 (100g + 8ml)",
-    subtitle: "100g + 8ml · Silk Proteins & Shine Tonic",
-    price: 180,
-    mrp: 199,
-    tag: "New",
-    rating: 4.7,
-    reviewCount: 147,
-    inStock: true,
-    visualForm: "mask",
-    imageUrl: "https://cdn.shopify.com/s/files/1/0285/1763/0090/products/BBlunt-Salon-secret-hair_color_4.56_ba0a1668-91b8-4822-94d7-06b0f03164cf.png?v=1598984480",
-    galleryImages: ["https://cdn.shopify.com/s/files/1/0285/1763/0090/products/BBlunt-Salon-secret-hair_color_4.56_ba0a1668-91b8-4822-94d7-06b0f03164cf.png?v=1598984480","https://cdn.shopify.com/s/files/1/0285/1763/0090/products/BBlunt-Salon-secret-hair_color_in_pack_7d7da125-2bee-4c59-8ac8-770877cd9662.png?v=1598984484","https://cdn.shopify.com/s/files/1/0285/1763/0090/products/BBlunt-Salon-secret-hair_color_steps_35b84bf7-d995-4c7d-a310-1ad8df443c4a.png?v=1598984488","https://cdn.shopify.com/s/files/1/0285/1763/0090/products/BBlunt-Salon-secret-hair_color_shadecard_b25d56c9-5971-46a0-a61b-1e56af5183a1.png?v=1598984492"],
-    surfaceTone: "#F7EEF2",
-    accentTone: "#9F1D48",
-    description: "A revolutionary at home hair colour, that gives you salon like gorgeous hair in 30 minutes. Specially created for Indian hair, this hair colour gives 100% grey coverage, lasts up to 8 weeks and is ammonia free. This 3-part hair colour comes with a unique Shine Tonic that gives you soft, shiny hair.",
-    keyIngredients: ["Silk Proteins","Shine Tonic","No-Ammonia Crème Base"],
-    howToUse: "Follow the enclosed leaflet to mix cream colorant and developer, apply evenly with the comb/brush, wait as directed, and rinse well.",
-    variants: [{"label":"100 g + 8 ml","price":180,"mrp":199}],
-  },
-  {
-    id: "bf-198",
-    slug: "bblunt-salon-secret-hair_color_5-32",
-    category: "hair",
-    subCategory: "Colour & Beard",
-    brand: "BBlunt",
-    name: "Salon Secret High Shine Crème Hair Colour Honey, Light Golden Brown 5.32 (100g + 8ml)",
-    subtitle: "100g + 8ml · Silk Proteins & Shine Tonic",
-    price: 180,
-    mrp: 199,
-    tag: "New",
-    rating: 4.8,
-    reviewCount: 164,
-    inStock: true,
-    visualForm: "mask",
-    imageUrl: "https://cdn.shopify.com/s/files/1/0285/1763/0090/products/BBlunt-Salon-secret-hair_color_5.32_86ca6100-07d9-4adc-a7da-91f345379da5.png?v=1598984481",
-    galleryImages: ["https://cdn.shopify.com/s/files/1/0285/1763/0090/products/BBlunt-Salon-secret-hair_color_5.32_86ca6100-07d9-4adc-a7da-91f345379da5.png?v=1598984481","https://cdn.shopify.com/s/files/1/0285/1763/0090/products/25.SalonSecretHoney100g_8ml.png?v=1613716397","https://cdn.shopify.com/s/files/1/0285/1763/0090/products/BBlunt-Salon-secret-hair_color_in_pack_a2cfaa65-0f78-4433-9274-98916e485b84.png?v=1613716397","https://cdn.shopify.com/s/files/1/0285/1763/0090/products/BBlunt-Salon-secret-hair_color_steps_d49614e0-71ed-452c-be7b-609a56dc6f34.png?v=1613716397"],
-    surfaceTone: "#F7EEF2",
-    accentTone: "#9F1D48",
-    description: "A revolutionary at home hair colour, that gives you salon like gorgeous hair in 30 minutes. Specially created for Indian hair, this hair colour gives 100% grey coverage, lasts up to 8 weeks and is ammonia free. This 3-part hair colour comes with a unique Shine Tonic that gives you soft, shiny hair.",
-    keyIngredients: ["Silk Proteins","Shine Tonic","No-Ammonia Crème Base"],
-    howToUse: "Follow the enclosed leaflet to mix cream colorant and developer, apply evenly with the comb/brush, wait as directed, and rinse well.",
-    variants: [{"label":"100 g + 8 ml","price":180,"mrp":199}],
-  },
-  {
-    id: "bf-199",
-    slug: "bblunt-intense_moisture-con-200g",
-    category: "hair",
-    subCategory: "Shampoo & Bond Care",
-    brand: "BBlunt",
-    name: "Intense Moisture Conditioner (200 g)",
-    subtitle: "200 g · Jojoba Oil & Vitamin E",
-    price: 405,
-    mrp: 450,
-    tag: "New",
-    rating: 4.9,
-    reviewCount: 181,
-    inStock: true,
-    visualForm: "shampoo",
-    imageUrl: "https://cdn.shopify.com/s/files/1/0285/1763/0090/products/bblunt-intense_moisture-con-200g-1_4c253e36-aa63-4a82-b509-d1815e9166bd.png?v=1598984449",
-    galleryImages: ["https://cdn.shopify.com/s/files/1/0285/1763/0090/products/bblunt-intense_moisture-con-200g-1_4c253e36-aa63-4a82-b509-d1815e9166bd.png?v=1598984449","https://cdn.shopify.com/s/files/1/0285/1763/0090/products/bblunt-intense_moisture-con-200g-2_9aaa2042-8fe2-4eb2-aa02-5d88e805dac9.png?v=1598984454","https://cdn.shopify.com/s/files/1/0285/1763/0090/products/bblunt-intense_moisture-common-big_08fce360-5e5f-44f3-a070-dbdac10db406.png?v=1598984459","https://cdn.shopify.com/s/files/1/0285/1763/0090/products/bblunt-sha-common-1_4d6f9812-a776-4a6c-9fbe-5f0674be2ed7.png?v=1598984463"],
-    surfaceTone: "#F7EEF2",
-    accentTone: "#9F1D48",
-    description: "A moisture-rich conditioner for seriously dry and rebellious hair that Nourishes hair to make it smoother, more hydrated and manageable Packed with jojoba, vitamin E, hydrolyzed keratin & wheat germ Oil Nourishes hair to make it smoother, more hydrated and manageable Comes in an easy-to-use, convenient.",
-    keyIngredients: ["Jojoba Oil","Vitamin E","Hydrolyzed Keratin"],
-    howToUse: "After shampooing, glide through damp mid-lengths to ends, wait 2–3 minutes, and rinse thoroughly.",
-    variants: [{"label":"200 g","price":405,"mrp":450}],
   },
   {
     id: "bf-202",
@@ -5786,7 +4856,7 @@ const CORE_PRODUCTS: Product[] = [
     rating: 4.9,
     reviewCount: 36,
     inStock: true,
-    visualForm: "mask",
+    visualForm: "mask", imageUrl: "https://media.beautiful.in/media/catalog/product/cache/7c9a3bac3226bb16a4e00479967ed6c2/8/8/8858838100018-1.png", galleryImages: ["https://media.beautiful.in/media/catalog/product/cache/7c9a3bac3226bb16a4e00479967ed6c2/8/8/8858838100018-1.png","https://media.beautiful.in/media/catalog/product/cache/7c9a3bac3226bb16a4e00479967ed6c2/8/8/8858838100018-2.png","https://media.beautiful.in/media/catalog/product/cache/7c9a3bac3226bb16a4e00479967ed6c2/8/8/8858838100018-3.png"],
     surfaceTone: "#EFEFEA",
     accentTone: "#2F2E2C",
     description: "Bigen Men’s Beard color perfectly covers gray without the staining the skin. The high viscosity cream covers your beard and does not drip.",
@@ -5808,7 +4878,7 @@ const CORE_PRODUCTS: Product[] = [
     rating: 4.5,
     reviewCount: 53,
     inStock: true,
-    visualForm: "mask",
+    visualForm: "mask", imageUrl: "https://media.beautiful.in/media/catalog/product/cache/7c9a3bac3226bb16a4e00479967ed6c2/8/8/8858838100025-1.jpg",
     surfaceTone: "#EFEFEA",
     accentTone: "#2F2E2C",
     description: "Bigen Men’s Beard color perfectly covers gray without the staining the skin. The high viscosity cream covers your beard and does not drip.",
@@ -5878,7 +4948,7 @@ const CORE_PRODUCTS: Product[] = [
     rating: 4.8,
     reviewCount: 104,
     inStock: true,
-    visualForm: "mask",
+    visualForm: "mask", imageUrl: "https://media.beautiful.in/media/catalog/product/cache/7c9a3bac3226bb16a4e00479967ed6c2/4/9/4987205934582-1.jpg", galleryImages: ["https://media.beautiful.in/media/catalog/product/cache/7c9a3bac3226bb16a4e00479967ed6c2/4/9/4987205934582-1.jpg","https://media.beautiful.in/media/catalog/product/cache/7c9a3bac3226bb16a4e00479967ed6c2/4/9/4987205934582-2.jpg","https://media.beautiful.in/media/catalog/product/cache/7c9a3bac3226bb16a4e00479967ed6c2/4/9/4987205934582-3.jpg","https://media.beautiful.in/media/catalog/product/cache/7c9a3bac3226bb16a4e00479967ed6c2/4/9/4987205934582-4.jpg"],
     surfaceTone: "#EFEFEA",
     accentTone: "#2F2E2C",
     description: "Bigen Men’s Speedy Hair Color is the solution for men’s gray to carry out a stylish look in just 10 minutes. The 3 conditioning ingredients present moisturizes your hair and gives natural gloss.",
@@ -5900,7 +4970,7 @@ const CORE_PRODUCTS: Product[] = [
     rating: 4.9,
     reviewCount: 121,
     inStock: true,
-    visualForm: "mask",
+    visualForm: "mask", imageUrl: "https://media.beautiful.in/media/catalog/product/cache/7c9a3bac3226bb16a4e00479967ed6c2/4/9/4987205934599-1.jpg",
     surfaceTone: "#EFEFEA",
     accentTone: "#2F2E2C",
     description: "Bigen Men’s Speedy Hair Color is the solution for men’s gray to carry out a stylish look in just 10 minutes. The 3 conditioning ingredients present moisturizes your hair and gives natural gloss.",
@@ -6564,7 +5634,7 @@ const CORE_PRODUCTS: Product[] = [
     rating: 4.7,
     reviewCount: 214,
     inStock: true,
-    visualForm: "baby",
+    visualForm: "baby", imageUrl: "https://media.beautiful.in/media/catalog/product/cache/7c9a3bac3226bb16a4e00479967ed6c2/8/0/8058664152599-1.jpeg",
     surfaceTone: "#EFF6FB",
     accentTone: "#1D5E96",
     description: "The new baby toiletries line baby moments is born! A complete range of products for everyday care of baby's sensitive and delicate skin. Every day, from the first day. Gently cleanses the fine delicate baby's hair without irritating its eyes.",
@@ -6586,7 +5656,7 @@ const CORE_PRODUCTS: Product[] = [
     rating: 4.8,
     reviewCount: 231,
     inStock: true,
-    visualForm: "baby",
+    visualForm: "baby", imageUrl: "https://media.beautiful.in/media/catalog/product/cache/7c9a3bac3226bb16a4e00479967ed6c2/8/0/8058664152254-1.jpg", galleryImages: ["https://media.beautiful.in/media/catalog/product/cache/7c9a3bac3226bb16a4e00479967ed6c2/8/0/8058664152254-1.jpg","https://media.beautiful.in/media/catalog/product/cache/7c9a3bac3226bb16a4e00479967ed6c2/8/0/8058664152254-2.jpg","https://media.beautiful.in/media/catalog/product/cache/7c9a3bac3226bb16a4e00479967ed6c2/8/0/8058664152254-3.jpg","https://media.beautiful.in/media/catalog/product/cache/7c9a3bac3226bb16a4e00479967ed6c2/8/0/8058664152254-4.jpg","https://media.beautiful.in/media/catalog/product/cache/7c9a3bac3226bb16a4e00479967ed6c2/8/0/8058664152254-5.jpg","https://media.beautiful.in/media/catalog/product/cache/7c9a3bac3226bb16a4e00479967ed6c2/8/0/8058664152254-6.jpg"],
     surfaceTone: "#EFF6FB",
     accentTone: "#1D5E96",
     description: "The new baby toiletries line baby moments is born! A complete range of products for everyday care of baby's sensitive and delicate skin. Every day, from the first day. Gentle Body Wash and Shampoo formula gently cleanses delicate baby's skin, since the first baths. With soothing and softening oat properties.",
@@ -6608,7 +5678,7 @@ const CORE_PRODUCTS: Product[] = [
     rating: 4.9,
     reviewCount: 58,
     inStock: true,
-    visualForm: "baby",
+    visualForm: "baby", imageUrl: "https://media.beautiful.in/media/catalog/product/cache/7c9a3bac3226bb16a4e00479967ed6c2/8/0/8058664152247-1.jpg", galleryImages: ["https://media.beautiful.in/media/catalog/product/cache/7c9a3bac3226bb16a4e00479967ed6c2/8/0/8058664152247-1.jpg","https://media.beautiful.in/media/catalog/product/cache/7c9a3bac3226bb16a4e00479967ed6c2/8/0/8058664152247-2.jpg","https://media.beautiful.in/media/catalog/product/cache/7c9a3bac3226bb16a4e00479967ed6c2/8/0/8058664152247-3.jpg","https://media.beautiful.in/media/catalog/product/cache/7c9a3bac3226bb16a4e00479967ed6c2/8/0/8058664152247-4.jpg","https://media.beautiful.in/media/catalog/product/cache/7c9a3bac3226bb16a4e00479967ed6c2/8/0/8058664152247-5.jpg","https://media.beautiful.in/media/catalog/product/cache/7c9a3bac3226bb16a4e00479967ed6c2/8/0/8058664152247-6.jpg"],
     surfaceTone: "#EFF6FB",
     accentTone: "#1D5E96",
     description: "The new baby toiletries line baby moments is born! A complete range of products for everyday care of baby's sensitive and delicate skin. Every day, from the first day. Gentle Body Wash and Shampoo formula gently cleanses delicate baby's skin, since the first baths. With soothing and softening oat properties.",
@@ -6773,7 +5843,7 @@ const CORE_PRODUCTS: Product[] = [
     rating: 4.6,
     reviewCount: 177,
     inStock: true,
-    visualForm: "lotion",
+    visualForm: "lotion", imageUrl: "https://media.beautiful.in/media/catalog/product/cache/7c9a3bac3226bb16a4e00479967ed6c2/8/0/8058664152384-1.jpg", galleryImages: ["https://media.beautiful.in/media/catalog/product/cache/7c9a3bac3226bb16a4e00479967ed6c2/8/0/8058664152384-1.jpg","https://media.beautiful.in/media/catalog/product/cache/7c9a3bac3226bb16a4e00479967ed6c2/8/0/8058664152384-2.jpg","https://media.beautiful.in/media/catalog/product/cache/7c9a3bac3226bb16a4e00479967ed6c2/8/0/8058664152384-3.jpg","https://media.beautiful.in/media/catalog/product/cache/7c9a3bac3226bb16a4e00479967ed6c2/8/0/8058664152384-4.jpg","https://media.beautiful.in/media/catalog/product/cache/7c9a3bac3226bb16a4e00479967ed6c2/8/0/8058664152384-5.jpg","https://media.beautiful.in/media/catalog/product/cache/7c9a3bac3226bb16a4e00479967ed6c2/8/0/8058664152384-6.jpg"],
     surfaceTone: "#EFF6FB",
     accentTone: "#1D5E96",
     description: "The new baby toiletries line baby moments is born! A complete range of products for everyday care of baby's sensitive and delicate skin. Every day, from the first day. Body lotion moisturises baby's skin, making it wonderfully smooth and soft. It contains sweet almond milk, with softening and nourishing properties.",
@@ -6795,7 +5865,7 @@ const CORE_PRODUCTS: Product[] = [
     rating: 4.7,
     reviewCount: 194,
     inStock: true,
-    visualForm: "lotion",
+    visualForm: "lotion", imageUrl: "https://media.beautiful.in/media/catalog/product/cache/7c9a3bac3226bb16a4e00479967ed6c2/8/0/8058664152391-1.jpg", galleryImages: ["https://media.beautiful.in/media/catalog/product/cache/7c9a3bac3226bb16a4e00479967ed6c2/8/0/8058664152391-1.jpg","https://media.beautiful.in/media/catalog/product/cache/7c9a3bac3226bb16a4e00479967ed6c2/8/0/8058664152391-2.jpg","https://media.beautiful.in/media/catalog/product/cache/7c9a3bac3226bb16a4e00479967ed6c2/8/0/8058664152391-3.jpg","https://media.beautiful.in/media/catalog/product/cache/7c9a3bac3226bb16a4e00479967ed6c2/8/0/8058664152391-4.jpg","https://media.beautiful.in/media/catalog/product/cache/7c9a3bac3226bb16a4e00479967ed6c2/8/0/8058664152391-5.jpg","https://media.beautiful.in/media/catalog/product/cache/7c9a3bac3226bb16a4e00479967ed6c2/8/0/8058664152391-6.jpg"],
     surfaceTone: "#EFF6FB",
     accentTone: "#1D5E96",
     description: "The new baby toiletries line baby moments is born! A complete range of products for everyday care of baby's sensitive and delicate skin. Every day, from the first day. Body lotion moisturises baby's skin, making it wonderfully smooth and soft. It contains sweet almond milk, with softening and nourishing properties.",
@@ -6841,7 +5911,7 @@ const CORE_PRODUCTS: Product[] = [
     rating: 4.9,
     reviewCount: 228,
     inStock: true,
-    visualForm: "baby",
+    visualForm: "baby", imageUrl: "https://media.beautiful.in/media/catalog/product/cache/7c9a3bac3226bb16a4e00479967ed6c2/8/0/8058664153176-1.jpg", galleryImages: ["https://media.beautiful.in/media/catalog/product/cache/7c9a3bac3226bb16a4e00479967ed6c2/8/0/8058664153176-1.jpg","https://media.beautiful.in/media/catalog/product/cache/7c9a3bac3226bb16a4e00479967ed6c2/8/0/8058664153176-2.jpg","https://media.beautiful.in/media/catalog/product/cache/7c9a3bac3226bb16a4e00479967ed6c2/8/0/8058664153176-3.jpg","https://media.beautiful.in/media/catalog/product/cache/7c9a3bac3226bb16a4e00479967ed6c2/8/0/8058664153176-4.jpg","https://media.beautiful.in/media/catalog/product/cache/7c9a3bac3226bb16a4e00479967ed6c2/8/0/8058664153176-5.jpg","https://media.beautiful.in/media/catalog/product/cache/7c9a3bac3226bb16a4e00479967ed6c2/8/0/8058664153176-6.jpg"],
     surfaceTone: "#EFF6FB",
     accentTone: "#1D5E96",
     description: "The new baby toiletries line baby moments is born! A complete range of products for everyday care of baby's sensitive and delicate skin. Every day, from the first day. Thanks to the absorbing effect of the rice starch, this powder refreshes and protects baby's skin, leaving it dry and velvety soft.",
@@ -7007,7 +6077,7 @@ const CORE_PRODUCTS: Product[] = [
     rating: 4.6,
     reviewCount: 157,
     inStock: true,
-    visualForm: "baby",
+    visualForm: "baby", imageUrl: "https://media.beautiful.in/media/catalog/product/cache/7c9a3bac3226bb16a4e00479967ed6c2/8/0/8058664132553-1.jpg", galleryImages: ["https://media.beautiful.in/media/catalog/product/cache/7c9a3bac3226bb16a4e00479967ed6c2/8/0/8058664132553-1.jpg","https://media.beautiful.in/media/catalog/product/cache/7c9a3bac3226bb16a4e00479967ed6c2/8/0/8058664132553-2.jpg","https://media.beautiful.in/media/catalog/product/cache/7c9a3bac3226bb16a4e00479967ed6c2/8/0/8058664132553-3.jpg","https://media.beautiful.in/media/catalog/product/cache/7c9a3bac3226bb16a4e00479967ed6c2/8/0/8058664132553-4.jpg","https://media.beautiful.in/media/catalog/product/cache/7c9a3bac3226bb16a4e00479967ed6c2/8/0/8058664132553-5.jpg"],
     surfaceTone: "#EFF6FB",
     accentTone: "#1D5E96",
     description: "Contains Xylitol which helps to prevent dental decay. Low abrasion formula which does not damage milk teeth. As it does not contains fluoride, it is ideal for all children under 3 years of age. Contains bioavailable calcium. Preservative free formula.",
@@ -7029,7 +6099,7 @@ const CORE_PRODUCTS: Product[] = [
     rating: 4.7,
     reviewCount: 174,
     inStock: true,
-    visualForm: "baby",
+    visualForm: "baby", imageUrl: "https://media.beautiful.in/media/catalog/product/cache/7c9a3bac3226bb16a4e00479967ed6c2/8/0/8058664132539-1.jpg", galleryImages: ["https://media.beautiful.in/media/catalog/product/cache/7c9a3bac3226bb16a4e00479967ed6c2/8/0/8058664132539-1.jpg","https://media.beautiful.in/media/catalog/product/cache/7c9a3bac3226bb16a4e00479967ed6c2/8/0/8058664132539-2.jpg","https://media.beautiful.in/media/catalog/product/cache/7c9a3bac3226bb16a4e00479967ed6c2/8/0/8058664132539-3.jpg"],
     surfaceTone: "#EFF6FB",
     accentTone: "#1D5E96",
     description: "Apple and banana toothpaste contains Xylitol which helps to prevent dental decay. Low abrasion formula which does not damage milk teeth. As it does not contain fluoride it is ideal for all children under 3 years of age. The Apple-Banana flavour is ideal for younger children during the weaning phase. Preservative free formula.",
@@ -7098,7 +6168,7 @@ const CORE_PRODUCTS: Product[] = [
     rating: 4.7,
     reviewCount: 248,
     inStock: true,
-    visualForm: "concealer",
+    visualForm: "concealer", imageUrl: "https://media.beautiful.in/media/catalog/product/cache/7c9a3bac3226bb16a4e00479967ed6c2/8/9/8904052434009-1.jpeg",
     surfaceTone: "#F8EDF2",
     accentTone: "#B8336A",
     description: "Hydrating 24-hour liquid foundation engineered in Italy with climate-adaptive pigments for comfortable medium-to-full buildable coverage, pore-diffused smoothness, and a weightless natural satin finish.",
@@ -7180,8 +6250,8 @@ const CORE_PRODUCTS: Product[] = [
   {
     id: "bf-293",
     slug: "c0002-0001-0001",
-    category: "bath-body",
-    subCategory: "Body Wash",
+    category: 'skin',
+    subCategory: 'Cleansers',
     brand: "Cetaphil",
     name: "Cleansing & Moisturising Syndet Bar (75 g)",
     subtitle: "75 g · Sodium Potassium Sulfosuccinate · Sodium Lauryl Sulfate · Maize Starch",
@@ -7191,7 +6261,7 @@ const CORE_PRODUCTS: Product[] = [
     rating: 4.9,
     reviewCount: 103,
     inStock: true,
-    visualForm: "cleanser",
+    visualForm: "cleanser", imageUrl: "https://media.beautiful.in/media/catalog/product/cache/7c9a3bac3226bb16a4e00479967ed6c2/8/9/8904027303422-1.jpg",
     surfaceTone: "#EFF6FA",
     accentTone: "#005DAA",
     description: "Cetaphil Cleansing & Moisturising Syndet Bar Gentle, non-soap Syndet Bar with a skin friendly pH. The Shea blend provides moisturising benefits to the skin and is recommended for daily use. Benefits: Contains Shea Blend which helps to cleanse and moisturise even the most dry skin types.",
@@ -7235,7 +6305,7 @@ const CORE_PRODUCTS: Product[] = [
     rating: 4.6,
     reviewCount: 137,
     inStock: true,
-    visualForm: "lotion",
+    visualForm: "lotion", imageUrl: "https://media.beautiful.in/media/catalog/product/cache/7c9a3bac3226bb16a4e00479967ed6c2/8/9/8906005274168-1.jpg", galleryImages: ["https://media.beautiful.in/media/catalog/product/cache/7c9a3bac3226bb16a4e00479967ed6c2/8/9/8906005274168-1.jpg","https://media.beautiful.in/media/catalog/product/cache/7c9a3bac3226bb16a4e00479967ed6c2/8/9/8906005274168-2.jpg","https://media.beautiful.in/media/catalog/product/cache/7c9a3bac3226bb16a4e00479967ed6c2/8/9/8906005274168-3.jpg"],
     surfaceTone: "#EFF6FA",
     accentTone: "#005DAA",
     description: "Cetaphil Daily Advance Ultra Hydrating Lotion",
@@ -7246,8 +6316,8 @@ const CORE_PRODUCTS: Product[] = [
   {
     id: "bf-296",
     slug: "c0002-0001-0005",
-    category: "bath-body",
-    subCategory: "Body Lotions",
+    category: 'skin',
+    subCategory: 'Moisturizers',
     brand: "Cetaphil",
     name: "RestoraDerm Skin Restoring Body Moisturizer (295 ml)",
     subtitle: "295 ml · Glycerin · Caprylic/Capric Triglyceride · Behenyl Alcohol Glyceryl Stearate",
@@ -7281,7 +6351,7 @@ const CORE_PRODUCTS: Product[] = [
     rating: 4.8,
     reviewCount: 171,
     inStock: true,
-    visualForm: "cleanser",
+    visualForm: "cleanser", imageUrl: "https://media.beautiful.in/media/catalog/product/cache/7c9a3bac3226bb16a4e00479967ed6c2/8/9/8906005274090-1.jpg", galleryImages: ["https://media.beautiful.in/media/catalog/product/cache/7c9a3bac3226bb16a4e00479967ed6c2/8/9/8906005274090-1.jpg","https://media.beautiful.in/media/catalog/product/cache/7c9a3bac3226bb16a4e00479967ed6c2/8/9/8906005274090-2.jpg"],
     surfaceTone: "#EFF6FA",
     accentTone: "#005DAA",
     description: "The gentle foaming, non-irritating formula is specially formulated for pimple-prone, oily and combination skin. It remove oil, dirt, and makeup without making skin tight or overly dry. Benefits: Deep pore cleansing action which reduces blackheads. Maintains Skin pH balance. Non-Comodogenic - doesn't clog pores.",
@@ -7303,7 +6373,7 @@ const CORE_PRODUCTS: Product[] = [
     rating: 4.9,
     reviewCount: 188,
     inStock: true,
-    visualForm: "lotion",
+    visualForm: "lotion", imageUrl: "https://media.beautiful.in/media/catalog/product/cache/7c9a3bac3226bb16a4e00479967ed6c2/5/1/51vexcscajl._sl1000_.jpg", galleryImages: ["https://media.beautiful.in/media/catalog/product/cache/7c9a3bac3226bb16a4e00479967ed6c2/5/1/51vexcscajl._sl1000_.jpg","https://media.beautiful.in/media/catalog/product/cache/7c9a3bac3226bb16a4e00479967ed6c2/5/1/51qekfg1k7l._sl1000_.jpg"],
     surfaceTone: "#EFF6FA",
     accentTone: "#005DAA",
     description: "A non-greasy lotion for long lasting moisturisation. Use this fast-acting formulation daily for smooth and soft skin!. Benefits: Formula designed to retain skin’s natural moisture barrier. Powerful natural ingredients such as macadamia nut oil and glycerin locks in skin moisture and protects the skin.",
@@ -7348,7 +6418,7 @@ const CORE_PRODUCTS: Product[] = [
     rating: 4.6,
     reviewCount: 222,
     inStock: true,
-    visualForm: "lotion",
+    visualForm: "lotion", imageUrl: "https://media.beautiful.in/media/catalog/product/cache/7c9a3bac3226bb16a4e00479967ed6c2/8/9/8906005274137-1.jpg", galleryImages: ["https://media.beautiful.in/media/catalog/product/cache/7c9a3bac3226bb16a4e00479967ed6c2/8/9/8906005274137-1.jpg","https://media.beautiful.in/media/catalog/product/cache/7c9a3bac3226bb16a4e00479967ed6c2/8/9/8906005274137-2.jpg"],
     surfaceTone: "#EFF6FA",
     accentTone: "#005DAA",
     description: "A non-greasy lotion for long lasting moisturisation. Use this fast-acting formulation daily for smooth and soft skin!. Benefits: Formula designed to retain skin’s natural moisture barrier. Powerful natural ingredients such as macadamia nut oil and glycerin locks in skin moisture and protects the skin.",
@@ -7370,7 +6440,7 @@ const CORE_PRODUCTS: Product[] = [
     rating: 4.7,
     reviewCount: 49,
     inStock: true,
-    visualForm: "jar",
+    visualForm: "jar", imageUrl: "https://media.beautiful.in/media/catalog/product/cache/7c9a3bac3226bb16a4e00479967ed6c2/8/9/8906005274083-1.jpg", galleryImages: ["https://media.beautiful.in/media/catalog/product/cache/7c9a3bac3226bb16a4e00479967ed6c2/8/9/8906005274083-1.jpg","https://media.beautiful.in/media/catalog/product/cache/7c9a3bac3226bb16a4e00479967ed6c2/8/9/8906005274083-2.jpg"],
     surfaceTone: "#EFF6FA",
     accentTone: "#005DAA",
     description: "Cetaphil Moisturising Cream A rich, fragrance-free moisturiser that delivers intense hydration and replenishes even the driest skin into soft, smooth and healthy skin. Benefits: A unique formula with HELO SYSTEM that binds water to the skin, preventing moisture loss. (H- Humectant; E- Emollients; L- Lipids; O- Occlusive).",
@@ -7392,7 +6462,7 @@ const CORE_PRODUCTS: Product[] = [
     rating: 4.8,
     reviewCount: 66,
     inStock: true,
-    visualForm: "jar",
+    visualForm: "jar", imageUrl: "https://media.beautiful.in/media/catalog/product/cache/7c9a3bac3226bb16a4e00479967ed6c2/8/9/8906005274151-1.jpg", galleryImages: ["https://media.beautiful.in/media/catalog/product/cache/7c9a3bac3226bb16a4e00479967ed6c2/8/9/8906005274151-1.jpg","https://media.beautiful.in/media/catalog/product/cache/7c9a3bac3226bb16a4e00479967ed6c2/8/9/8906005274151-2.jpg","https://media.beautiful.in/media/catalog/product/cache/7c9a3bac3226bb16a4e00479967ed6c2/8/9/8906005274151-3.jpg"],
     surfaceTone: "#EFF6FA",
     accentTone: "#005DAA",
     description: "Cetaphil Moisturising Cream A rich, fragrance-free moisturiser that delivers intense hydration and replenishes even the driest skin into soft, smooth and healthy skin. Benefits: A unique formula with HELO SYSTEM that binds water to the skin, preventing moisture loss. (H- Humectant; E- Emollients; L- Lipids; O- Occlusive).",
@@ -7414,7 +6484,7 @@ const CORE_PRODUCTS: Product[] = [
     rating: 4.9,
     reviewCount: 83,
     inStock: true,
-    visualForm: "cleanser",
+    visualForm: "cleanser", imageUrl: "https://media.beautiful.in/media/catalog/product/cache/7c9a3bac3226bb16a4e00479967ed6c2/8/9/8906005274113-1.jpg", galleryImages: ["https://media.beautiful.in/media/catalog/product/cache/7c9a3bac3226bb16a4e00479967ed6c2/8/9/8906005274113-1.jpg","https://media.beautiful.in/media/catalog/product/cache/7c9a3bac3226bb16a4e00479967ed6c2/8/9/8906005274113-2.jpg"],
     surfaceTone: "#EFF6FA",
     accentTone: "#005DAA",
     description: "A mild soap-free formulation that cleanses without irritation to leave your skin soft and smooth. Gentle and effective care for all type of skins. Benefits: Dual Action of effective moisturisation while cleansing gently. Maintains Skin pH balance. Non-Comodogenic - doesn't clog pores. Soap-free, non-irritating formula.",
@@ -7436,7 +6506,7 @@ const CORE_PRODUCTS: Product[] = [
     rating: 4.5,
     reviewCount: 100,
     inStock: true,
-    visualForm: "cleanser",
+    visualForm: "cleanser", imageUrl: "https://media.beautiful.in/media/catalog/product/cache/7c9a3bac3226bb16a4e00479967ed6c2/8/9/8906005274069-1.jpg", galleryImages: ["https://media.beautiful.in/media/catalog/product/cache/7c9a3bac3226bb16a4e00479967ed6c2/8/9/8906005274069-1.jpg","https://media.beautiful.in/media/catalog/product/cache/7c9a3bac3226bb16a4e00479967ed6c2/8/9/8906005274069-2.jpg"],
     surfaceTone: "#EFF6FA",
     accentTone: "#005DAA",
     description: "A mild soap-free formulation that cleanses without irritation to leave your skin soft and smooth. Gentle and effective care for all type of skins. Benefits: Dual Action of effective moisturisation while cleansing gently. Maintains Skin pH balance. Non-Comodogenic - doesn't clog pores. Soap-free, non-irritating formula.",
@@ -7458,7 +6528,7 @@ const CORE_PRODUCTS: Product[] = [
     rating: 4.6,
     reviewCount: 117,
     inStock: true,
-    visualForm: "cleanser",
+    visualForm: "cleanser", imageUrl: "https://media.beautiful.in/media/catalog/product/cache/7c9a3bac3226bb16a4e00479967ed6c2/8/9/8906005274106-1.jpg", galleryImages: ["https://media.beautiful.in/media/catalog/product/cache/7c9a3bac3226bb16a4e00479967ed6c2/8/9/8906005274106-1.jpg","https://media.beautiful.in/media/catalog/product/cache/7c9a3bac3226bb16a4e00479967ed6c2/8/9/8906005274106-2.jpg","https://media.beautiful.in/media/catalog/product/cache/7c9a3bac3226bb16a4e00479967ed6c2/8/9/8906005274106-3.jpg","https://media.beautiful.in/media/catalog/product/cache/7c9a3bac3226bb16a4e00479967ed6c2/8/9/8906005274106-4.jpg"],
     surfaceTone: "#EFF6FA",
     accentTone: "#005DAA",
     description: "A mild soap-free formulation that cleanses without irritation to leave your skin soft and smooth. Gentle and effective care for all type of skins. Benefits: Dual Action of effective moisturisation while cleansing gently. Maintains Skin pH balance. Non-Comodogenic - doesn't clog pores. Soap-free, non-irritating formula.",
@@ -7480,7 +6550,7 @@ const CORE_PRODUCTS: Product[] = [
     rating: 4.7,
     reviewCount: 134,
     inStock: true,
-    visualForm: "cleanser",
+    visualForm: "cleanser", imageUrl: "https://media.beautiful.in/media/catalog/product/cache/7c9a3bac3226bb16a4e00479967ed6c2/8/9/8906005274120-1.jpg", galleryImages: ["https://media.beautiful.in/media/catalog/product/cache/7c9a3bac3226bb16a4e00479967ed6c2/8/9/8906005274120-1.jpg","https://media.beautiful.in/media/catalog/product/cache/7c9a3bac3226bb16a4e00479967ed6c2/8/9/8906005274120-2.jpg"],
     surfaceTone: "#EFF6FA",
     accentTone: "#005DAA",
     description: "A mild soap-free formulation that cleanses without irritation to leave your skin soft and smooth. Gentle and effective care for all type of skins. Benefits: Dual Action of effective moisturisation while cleansing gently. Maintains Skin pH balance. Non-Comodogenic - doesn't clog pores. Soap-free, non-irritating formula.",
@@ -7502,7 +6572,7 @@ const CORE_PRODUCTS: Product[] = [
     rating: 4.8,
     reviewCount: 151,
     inStock: true,
-    visualForm: "lotion",
+    visualForm: "lotion", imageUrl: "https://media.beautiful.in/media/catalog/product/cache/7c9a3bac3226bb16a4e00479967ed6c2/1/_/1._fop_1_.png", galleryImages: ["https://media.beautiful.in/media/catalog/product/cache/7c9a3bac3226bb16a4e00479967ed6c2/1/_/1._fop_1_.png","https://media.beautiful.in/media/catalog/product/cache/7c9a3bac3226bb16a4e00479967ed6c2/0/_/0._new_look.jpg","https://media.beautiful.in/media/catalog/product/cache/7c9a3bac3226bb16a4e00479967ed6c2/3/_/3._usps.jpg","https://media.beautiful.in/media/catalog/product/cache/7c9a3bac3226bb16a4e00479967ed6c2/4/_/4._5_signs.jpg","https://media.beautiful.in/media/catalog/product/cache/7c9a3bac3226bb16a4e00479967ed6c2/2/_/2._bop.jpg"],
     surfaceTone: "#EFF6FA",
     accentTone: "#005DAA",
     description: "Cetaphil SUN Spf 50+ Benefits: Very high protection with SPF 50+ against UVB, UVA & IR both indoors and outdoors. Gel based, absorbs quickly and non sticky. Nourishing with vitamin E. Water and sweat resistant. Free from parabens, fragrance, and emulsifiers. Hypoallergenic. Non-comedogenic. Dermatologically tested",
@@ -7513,8 +6583,8 @@ const CORE_PRODUCTS: Product[] = [
   {
     id: "bf-308",
     slug: "c0002-0001-0017",
-    category: "bath-body",
-    subCategory: "Body Wash",
+    category: 'skin',
+    subCategory: 'Cleansers',
     brand: "Cetaphil",
     name: "RestoraDerm Skin Restoring Body Wash (295 ml)",
     subtitle: "295 ml · Sodium Trideceth Sulfate · Sodium Lauroamphoacetate · Cocamide MEA",
@@ -7548,7 +6618,7 @@ const CORE_PRODUCTS: Product[] = [
     rating: 4.5,
     reviewCount: 185,
     inStock: true,
-    visualForm: "lotion",
+    visualForm: "lotion", imageUrl: "https://media.beautiful.in/media/catalog/product/cache/7c9a3bac3226bb16a4e00479967ed6c2/3/4/3499320010993-1.png", galleryImages: ["https://media.beautiful.in/media/catalog/product/cache/7c9a3bac3226bb16a4e00479967ed6c2/3/4/3499320010993-1.png","https://media.beautiful.in/media/catalog/product/cache/7c9a3bac3226bb16a4e00479967ed6c2/3/4/3499320010993-2.png"],
     surfaceTone: "#EFF6FA",
     accentTone: "#005DAA",
     description: "Cetaphil SUN Spf 30 Description: Cetaphil Sun SPF 30+ Light Gel offers high broad spectrum sun protection against UVA and UVB rays for both, face and body. Infused with photostable UV filters, it helps prevent skin pigmentation and premature skin aging.",
@@ -7570,7 +6640,7 @@ const CORE_PRODUCTS: Product[] = [
     rating: 4.6,
     reviewCount: 202,
     inStock: true,
-    visualForm: "lotion",
+    visualForm: "lotion", imageUrl: "https://media.beautiful.in/media/catalog/product/cache/7c9a3bac3226bb16a4e00479967ed6c2/8/9/8906005274052-1.jpg", galleryImages: ["https://media.beautiful.in/media/catalog/product/cache/7c9a3bac3226bb16a4e00479967ed6c2/8/9/8906005274052-1.jpg","https://media.beautiful.in/media/catalog/product/cache/7c9a3bac3226bb16a4e00479967ed6c2/8/9/8906005274052-2.jpg"],
     surfaceTone: "#EFF6FA",
     accentTone: "#005DAA",
     description: "Cetaphil Daily Advance Ultra Hydrating Lotion",
@@ -7710,7 +6780,7 @@ const CORE_PRODUCTS: Product[] = [
     rating: 4.7,
     reviewCount: 114,
     inStock: true,
-    visualForm: "baby",
+    visualForm: "baby", imageUrl: "https://media.beautiful.in/media/catalog/product/cache/7c9a3bac3226bb16a4e00479967ed6c2/5/1/51fka5akanl._sl1200_.jpg", galleryImages: ["https://media.beautiful.in/media/catalog/product/cache/7c9a3bac3226bb16a4e00479967ed6c2/5/1/51fka5akanl._sl1200_.jpg","https://media.beautiful.in/media/catalog/product/cache/7c9a3bac3226bb16a4e00479967ed6c2/6/1/617nskkzqdl._sl1200_.jpg","https://media.beautiful.in/media/catalog/product/cache/7c9a3bac3226bb16a4e00479967ed6c2/5/1/51uunwtm-sl._sl1200_.jpg","https://media.beautiful.in/media/catalog/product/cache/7c9a3bac3226bb16a4e00479967ed6c2/6/1/61fvunvdcal._sl1200_.jpg","https://media.beautiful.in/media/catalog/product/cache/7c9a3bac3226bb16a4e00479967ed6c2/6/1/61qnrtfyydl._sl1200_.jpg","https://media.beautiful.in/media/catalog/product/cache/7c9a3bac3226bb16a4e00479967ed6c2/5/1/5185pwmuqkl._sl1200_.jpg"],
     surfaceTone: "#EDF7FA",
     accentTone: "#006B9E",
     description: "This gentle, tear-free formula leaves baby’s skin and hair soft and smooth with a light, fresh fragrance. Benefits. Gently cleanses hair and scalp without drying. Gentle caring formula suitable for baby’s sensitive skin from Day 1. Tear-free formula specifically designed to be used daily, head-to-toe. Hypoallergenic/allergy-tested.",
@@ -7756,7 +6826,7 @@ const CORE_PRODUCTS: Product[] = [
     rating: 4.9,
     reviewCount: 148,
     inStock: true,
-    visualForm: "baby",
+    visualForm: "baby", imageUrl: "https://media.beautiful.in/media/catalog/product/cache/7c9a3bac3226bb16a4e00479967ed6c2/8/9/8904027305815-1.png", galleryImages: ["https://media.beautiful.in/media/catalog/product/cache/7c9a3bac3226bb16a4e00479967ed6c2/8/9/8904027305815-1.png","https://media.beautiful.in/media/catalog/product/cache/7c9a3bac3226bb16a4e00479967ed6c2/8/9/8904027305815-2.png"],
     surfaceTone: "#EDF7FA",
     accentTone: "#006B9E",
     description: "Cetaphil Baby Mild Bar enriched with Shea Butter, Olive Oil & Avocado Oil, gently cleanse your baby's skin without drying it.The Soap free formulation blends into rich lather, gently cleansing as well as moisturising your baby's skin!. Benefits. Moisturizes as it cleanses. Skin friendly pH. Hypoallergenic, Non-irritating.",
@@ -7791,8 +6861,8 @@ const CORE_PRODUCTS: Product[] = [
   {
     id: "bf-320",
     slug: "c0008-01-01",
-    category: "bath-body",
-    subCategory: "Body Lotions",
+    category: 'skin',
+    subCategory: 'Moisturizers',
     brand: "Cetaphil",
     name: "Moisturizing Cream for Body (566 g)",
     subtitle: "566 g · Glycerin · Petrolatum · Dicaprylyl Ether",
@@ -7839,8 +6909,8 @@ const CORE_PRODUCTS: Product[] = [
   {
     id: "bf-322",
     slug: "c0008-02-02",
-    category: "bath-body",
-    subCategory: "Body Lotions",
+    category: 'skin',
+    subCategory: 'Moisturizers',
     brand: "Cetaphil",
     name: "DailyAdvance Lotion with Shea Butter for Body (591 ml)",
     subtitle: "591 ml · Niacinamide · Panthenol (Vitamin B5) · Glycerin",
@@ -7897,7 +6967,7 @@ const CORE_PRODUCTS: Product[] = [
     rating: 4.5,
     reviewCount: 60,
     inStock: true,
-    visualForm: "cleanser",
+    visualForm: "cleanser", imageUrl: "https://media.beautiful.in/media/catalog/product/cache/7c9a3bac3226bb16a4e00479967ed6c2/0/0/0010466320149500-1.png",
     surfaceTone: "#EFF6FA",
     accentTone: "#005DAA",
     description: "A gentle yet effective face wash that removes excess surface oils, dirt and makeup to leave skin feeling refreshed and healthy. This non-stripping and non-irritating formula rinses clean and will never leave skin feeling dry or tight. BENEFITS. Clinically proven to deep clean skin.",
@@ -7908,8 +6978,8 @@ const CORE_PRODUCTS: Product[] = [
   {
     id: "bf-325",
     slug: "c0008-04-01",
-    category: "bath-body",
-    subCategory: "Body Wash",
+    category: 'skin',
+    subCategory: 'Cleansers',
     brand: "Cetaphil",
     name: "Ultra Gentle Fragrance Free Body Wash (500 ml)",
     subtitle: "500 ml · Niacinamide · Panthenol (Vitamin B5) · Glycerin",
@@ -7932,8 +7002,8 @@ const CORE_PRODUCTS: Product[] = [
   {
     id: "bf-326",
     slug: "c0008-04-02",
-    category: "bath-body",
-    subCategory: "Body Wash",
+    category: 'skin',
+    subCategory: 'Cleansers',
     brand: "Cetaphil",
     name: "Ultra Gentle Soothing Body Wash (500 ml)",
     subtitle: "500 ml · Niacinamide · Panthenol (Vitamin B5) · Glycerin",
@@ -7956,8 +7026,8 @@ const CORE_PRODUCTS: Product[] = [
   {
     id: "bf-327",
     slug: "c0008-04-03",
-    category: "bath-body",
-    subCategory: "Body Wash",
+    category: 'skin',
+    subCategory: 'Cleansers',
     brand: "Cetaphil",
     name: "Ultra Gentle Refreshing Body Wash (500 ml)",
     subtitle: "500 ml · Niacinamide · Panthenol (Vitamin B5) · Glycerin",
@@ -8075,8 +7145,8 @@ const CORE_PRODUCTS: Product[] = [
   {
     id: "bf-332",
     slug: "cetaphil-bright-healthy-radiance-brightening-body-lotion-245ml",
-    category: "bath-body",
-    subCategory: "Body Lotions",
+    category: 'skin',
+    subCategory: 'Moisturizers',
     brand: "Cetaphil",
     name: "Bright Healthy Radiance Brightening Body Lotion (245 ml)",
     subtitle: "245 ml · Glycerin · Hydrogenated Polydecene · Niacinamide",
@@ -8591,246 +7661,6 @@ const CORE_PRODUCTS: Product[] = [
     keyIngredients: ["24K-Tone Reflective Micro-Foil Pigments","Quick-Dry Lacquer Matrix","Cruelty-Free Formula"],
     howToUse: "Dab over bare nails or an opaque crème polish for festive metallic dimension, then seal with top coat.",
     variants: [{"label":"A Million Bucks 1277","price":179,"mrp":199,"swatchHex":"#D4AF37"}],
-  },
-  {
-    id: "bf-355",
-    slug: "bblunt-blown_away-volumizing-leave_in_spray-150ml",
-    category: "hair",
-    subCategory: "Styling",
-    brand: "BBlunt",
-    name: "Blown Away Volumizing Leave-In Spray (150 ml)",
-    subtitle: "150 ml · Featherlight Lift, Bounce & Humidity Shield",
-    price: 495,
-    mrp: 550,
-    tag: "Bestseller",
-    rating: 4.6,
-    reviewCount: 142,
-    inStock: true,
-    visualForm: "shampoo",
-    surfaceTone: "#F7EEF2",
-    accentTone: "#9F1D48",
-    imageUrl: "https://cdn.shopify.com/s/files/1/0285/1763/0090/files/bblunt-blown_away-volumizing-leave_in_spray-150ml-1.png?v=1589549077",
-    galleryImages: ["https://cdn.shopify.com/s/files/1/0285/1763/0090/files/bblunt-blown_away-volumizing-leave_in_spray-150ml-1.png?v=1589549077","https://cdn.shopify.com/s/files/1/0285/1763/0090/files/bblunt-blown_away-volumizing-leave_in_spray-150ml-2.png?v=1589549077","https://cdn.shopify.com/s/files/1/0285/1763/0090/files/bblunt-full_on_volume-common-big.png?v=1589110138"],
-    description: "Weightless root-boosting leave-in spray created for fine and flat Indian hair to build lasting salon blowout volume, natural movement, and frizz protection without sticky buildup.",
-    keyIngredients: ["Hydrolyzed Rice Protein","Provitamin B5","Colour Protect Formula"],
-    howToUse: "Mist evenly onto towel-dried roots and mid-lengths before blow-drying with a round brush for instant root lift.",
-    variants: [{"label":"150 ml","price":495,"mrp":550}],
-  },
-  {
-    id: "bf-356",
-    slug: "bblunt-climate_control-anti_frizz-leave_in_cream-150g",
-    category: "hair",
-    subCategory: "Styling",
-    brand: "BBlunt",
-    name: "Climate Control Anti-Frizz Leave-In Cream (150 g)",
-    subtitle: "150 g · Monsoon-Ready Flyaway & Humidity Control",
-    price: 495,
-    mrp: 550,
-    tag: "Bestseller",
-    rating: 4.7,
-    reviewCount: 218,
-    inStock: true,
-    visualForm: "shampoo",
-    surfaceTone: "#F7EEF2",
-    accentTone: "#9F1D48",
-    imageUrl: "https://cdn.shopify.com/s/files/1/0285/1763/0090/files/bblunt-climate_control-anti_frizz-leave_in_cream-150g-1.png?v=1589549077",
-    galleryImages: ["https://cdn.shopify.com/s/files/1/0285/1763/0090/files/bblunt-climate_control-anti_frizz-leave_in_cream-150g-1.png?v=1589549077","https://cdn.shopify.com/s/files/1/0285/1763/0090/files/bblunt-climate_control-anti_frizz-leave_in_cream-150g-2.png?v=1589549077","https://cdn.shopify.com/s/files/1/0285/1763/0090/files/bblunt-born_again-common-big.png?v=1589110136"],
-    description: "Smoothing leave-in styling cream calibrated for humid climates to tame static, shield against moisture swell, and leave coarse or frizz-prone hair polished and soft.",
-    keyIngredients: ["Quinoa Protein","Hydrolyzed Keratin","Provitamin B5"],
-    howToUse: "Smooth a coin-sized dab through damp hair from mid-lengths to ends prior to air-drying or heat styling.",
-    variants: [{"label":"150 g","price":495,"mrp":550}],
-  },
-  {
-    id: "bf-357",
-    slug: "bblunt-climate_control-anti_frizz-leave_in_cream-75g",
-    category: "hair",
-    subCategory: "Styling",
-    brand: "BBlunt",
-    name: "Climate Control Anti-Frizz Leave-In Cream (75 g)",
-    subtitle: "75 g · Compact Travel Anti-Frizz Leave-In",
-    price: 359,
-    mrp: 399,
-    tag: "New",
-    rating: 4.7,
-    reviewCount: 114,
-    inStock: true,
-    visualForm: "shampoo",
-    surfaceTone: "#F7EEF2",
-    accentTone: "#9F1D48",
-    imageUrl: "https://cdn.shopify.com/s/files/1/0285/1763/0090/files/bblunt-climate_control-anti_frizz-leave_in_cream-75g-1.png?v=1589549076",
-    galleryImages: ["https://cdn.shopify.com/s/files/1/0285/1763/0090/files/bblunt-climate_control-anti_frizz-leave_in_cream-75g-1.png?v=1589549076","https://cdn.shopify.com/s/files/1/0285/1763/0090/files/bblunt-climate_control-anti_frizz-leave_in_cream-75g-2.png?v=1589549077","https://cdn.shopify.com/s/files/1/0285/1763/0090/files/bblunt-born_again-common-small.png?v=1589110138"],
-    description: "Travel-friendly 75 g tube of BBlunt's humidity-defense leave-in cream that blocks tropical frizz, softens unruly textures, and maintains colour vibrancy.",
-    keyIngredients: ["Quinoa Protein","Hydrolyzed Keratin","Provitamin B5"],
-    howToUse: "Emulsify a small pea-sized amount between palms and rake through damp lengths before styling.",
-    variants: [{"label":"75 g","price":359,"mrp":399}],
-  },
-  {
-    id: "bf-358",
-    slug: "bblunt-high_definition_curl-curl_defining-leave_in_cream-150ml",
-    category: "hair",
-    subCategory: "Styling",
-    brand: "BBlunt",
-    name: "High Definition Curl Defining Leave-In Cream (150 ml)",
-    subtitle: "150 ml · Springy, Crunch-Free Curl Clumping",
-    price: 495,
-    mrp: 550,
-    tag: "New",
-    rating: 4.6,
-    reviewCount: 158,
-    inStock: true,
-    visualForm: "shampoo",
-    surfaceTone: "#F7EEF2",
-    accentTone: "#9F1D48",
-    imageUrl: "https://cdn.shopify.com/s/files/1/0285/1763/0090/files/bblunt-high_definition_curl-curl_defining-leave_in_cream-150ml-1.png?v=1589549077",
-    galleryImages: ["https://cdn.shopify.com/s/files/1/0285/1763/0090/files/bblunt-high_definition_curl-curl_defining-leave_in_cream-150ml-1.png?v=1589549077","https://cdn.shopify.com/s/files/1/0285/1763/0090/files/bblunt-high_definition_curl-curl_defining-leave_in_cream-150ml-2.png?v=1589549077"],
-    description: "Moisture-rich curl-defining leave-in cream engineered to shape waves, curls, and coils with buoyant bounce and zero stiff residue.",
-    keyIngredients: ["Coconut Water Extract","Shea Lipid Esters","Colour Protect Formula"],
-    howToUse: "Scrunch evenly into soaking-wet or damp curls using praying-hands motion and diffuse or air-dry.",
-    variants: [{"label":"150 ml","price":495,"mrp":550}],
-  },
-  {
-    id: "bf-359",
-    slug: "bblunt-hot_shot-heat_protection-hair_mist-150ml",
-    category: "hair",
-    subCategory: "Styling",
-    brand: "BBlunt",
-    name: "Hot Shot Heat Protection Hair Mist (150 ml)",
-    subtitle: "150 ml · Thermal Shield Up to 230°C",
-    price: 495,
-    mrp: 550,
-    tag: "Bestseller",
-    rating: 4.8,
-    reviewCount: 289,
-    inStock: true,
-    visualForm: "shampoo",
-    surfaceTone: "#F7EEF2",
-    accentTone: "#9F1D48",
-    imageUrl: "https://cdn.shopify.com/s/files/1/0285/1763/0090/files/bblunt-hot_shot-heat_protection-hair_mist-150ml-1.png?v=1589549077",
-    galleryImages: ["https://cdn.shopify.com/s/files/1/0285/1763/0090/files/bblunt-hot_shot-heat_protection-hair_mist-150ml-1.png?v=1589549077","https://cdn.shopify.com/s/files/1/0285/1763/0090/files/bblunt-hot_shot-heat_protection-hair_mist-150ml-2.png?v=1589549077"],
-    description: "Micro-fine thermal protection mist fortified with grapeseed oil and provitamin B5 to buffer hair cuticles against flat irons, curling tongs, and blow dryers.",
-    keyIngredients: ["Grapeseed Oil","Provitamin B5","Thermal Polymer Shield"],
-    howToUse: "Spritz across sections of dry or damp hair before using any heated styling tool.",
-    variants: [{"label":"150 ml","price":495,"mrp":550}],
-  },
-  {
-    id: "bf-360",
-    slug: "bblunt-intense_moisture-hair_serum-75ml",
-    category: "hair",
-    subCategory: "Styling",
-    brand: "BBlunt",
-    name: "Intense Moisture Hair Serum (75 ml)",
-    subtitle: "75 ml · Jojoba & Vitamin E Gloss Serum",
-    price: 450,
-    mrp: 500,
-    tag: "New",
-    rating: 4.6,
-    reviewCount: 164,
-    inStock: true,
-    visualForm: "serum",
-    surfaceTone: "#F7EEF2",
-    accentTone: "#9F1D48",
-    imageUrl: "https://cdn.shopify.com/s/files/1/0285/1763/0090/files/bblunt-intense_moisture-hair_serum-75ml-1.png?v=1589549077",
-    galleryImages: ["https://cdn.shopify.com/s/files/1/0285/1763/0090/files/bblunt-intense_moisture-hair_serum-75ml-1.png?v=1589549077","https://cdn.shopify.com/s/files/1/0285/1763/0090/files/bblunt-intense_moisture-hair_serum-75ml-2.png?v=1589549077","https://cdn.shopify.com/s/files/1/0285/1763/0090/files/bblunt-intense_moisture-common-big.png?v=1589110138"],
-    description: "Silky nourishing finishing serum enriched with jojoba, avocado, and vitamin E to revive dry, rebellious strands with effortless detangling and mirror shine.",
-    keyIngredients: ["Jojoba Oil","Avocado Oil","Vitamin E"],
-    howToUse: "Warm 2–3 drops between palms and glide gently over mid-lengths and dry ends.",
-    variants: [{"label":"75 ml","price":450,"mrp":500}],
-  },
-  {
-    id: "bf-361",
-    slug: "bblunt-repair_remedy-leave_in_cream-150ml",
-    category: "hair",
-    subCategory: "Styling",
-    brand: "BBlunt",
-    name: "Repair Remedy Leave-In Cream (150 ml)",
-    subtitle: "150 ml · Keratin & Argan Split-End Care",
-    price: 495,
-    mrp: 550,
-    tag: "New",
-    rating: 4.7,
-    reviewCount: 132,
-    inStock: true,
-    visualForm: "shampoo",
-    surfaceTone: "#F7EEF2",
-    accentTone: "#9F1D48",
-    imageUrl: "https://cdn.shopify.com/s/files/1/0285/1763/0090/files/bblunt-repair_remedy-leave_in_cream-150ml-1.png?v=1589549078",
-    galleryImages: ["https://cdn.shopify.com/s/files/1/0285/1763/0090/files/bblunt-repair_remedy-leave_in_cream-150ml-1.png?v=1589549078","https://cdn.shopify.com/s/files/1/0285/1763/0090/files/bblunt-repair_remedy-leave_in_cream-150ml-2.png?v=1589549077"],
-    description: "Restorative leave-in treatment formulated with keratin and argan oil to mend dry, chemically stressed ends, smooth cuticles, and reduce styling breakage.",
-    keyIngredients: ["Hydrolyzed Keratin","Argan Oil","Colour Protect Complex"],
-    howToUse: "Work evenly through towel-dried lengths and focus on parched ends before blow-drying or air-drying.",
-    variants: [{"label":"150 ml","price":495,"mrp":550}],
-  },
-  {
-    id: "bf-362",
-    slug: "bblunt-repair_remedy-leave_in_cream-75g",
-    category: "hair",
-    subCategory: "Styling",
-    brand: "BBlunt",
-    name: "Repair Remedy Leave-In Cream (75 g)",
-    subtitle: "75 g · Travel Keratin Leave-In Treatment",
-    price: 359,
-    mrp: 399,
-    tag: "New",
-    rating: 4.6,
-    reviewCount: 84,
-    inStock: true,
-    visualForm: "shampoo",
-    surfaceTone: "#F7EEF2",
-    accentTone: "#9F1D48",
-    imageUrl: "https://cdn.shopify.com/s/files/1/0285/1763/0090/files/bblunt-repair_remedy-leave_in_cream-75g-1.png?v=1589549077",
-    galleryImages: ["https://cdn.shopify.com/s/files/1/0285/1763/0090/files/bblunt-repair_remedy-leave_in_cream-75g-1.png?v=1589549077","https://cdn.shopify.com/s/files/1/0285/1763/0090/files/bblunt-repair_remedy-leave_in_cream-75g-2.png?v=1589549078"],
-    description: "Handbag-sized keratin and argan leave-in cream that nourishes damaged strands and leaves colour-treated hair supple on the go.",
-    keyIngredients: ["Hydrolyzed Keratin","Argan Oil","Provitamin B5"],
-    howToUse: "Apply a small amount through damp or dry tips whenever ends need instant softness.",
-    variants: [{"label":"75 g","price":359,"mrp":399}],
-  },
-  {
-    id: "bf-363",
-    slug: "bblunt-spotlight-hair_polish-for_instant_shine-150ml",
-    category: "hair",
-    subCategory: "Styling",
-    brand: "BBlunt",
-    name: "Spotlight Hair Polish for Instant Shine (150 ml)",
-    subtitle: "150 ml · Editorial Glass-Hair Finisher",
-    price: 495,
-    mrp: 550,
-    tag: "Bestseller",
-    rating: 4.8,
-    reviewCount: 235,
-    inStock: true,
-    visualForm: "shampoo",
-    surfaceTone: "#F7EEF2",
-    accentTone: "#9F1D48",
-    imageUrl: "https://cdn.shopify.com/s/files/1/0285/1763/0090/files/bblunt-spotlight-hair_polish-for_instant_shine-150ml-1.png?v=1589549077",
-    galleryImages: ["https://cdn.shopify.com/s/files/1/0285/1763/0090/files/bblunt-spotlight-hair_polish-for_instant_shine-150ml-1.png?v=1589549077","https://cdn.shopify.com/s/files/1/0285/1763/0090/files/bblunt-spotlight-hair_polish-for_instant_shine-150ml-2.png?v=1589549076"],
-    description: "Ultra-lightweight illuminating shine spray that banishes dullness, lays down flyaways, and leaves finished styles glossy without greasy heaviness.",
-    keyIngredients: ["Silk Amino Conditioning Esters","Micro-Reflective Emollients","UV Filter"],
-    howToUse: "Mist lightly 20 cm away over styled dry hair as your final red-carpet finishing step.",
-    variants: [{"label":"150 ml","price":495,"mrp":550}],
-  },
-  {
-    id: "bf-364",
-    slug: "bblunt-spotlight-hair_polish-for_instant_shine-30ml",
-    category: "hair",
-    subCategory: "Styling",
-    brand: "BBlunt",
-    name: "Spotlight Hair Polish for Instant Shine (30 ml)",
-    subtitle: "30 ml · Pocket-Size Instant Gloss Spray",
-    price: 270,
-    mrp: 300,
-    tag: "New",
-    rating: 4.7,
-    reviewCount: 96,
-    inStock: true,
-    visualForm: "shampoo",
-    surfaceTone: "#F7EEF2",
-    accentTone: "#9F1D48",
-    imageUrl: "https://cdn.shopify.com/s/files/1/0285/1763/0090/files/bblunt-spotlight-hair_polish-for_instant_shine-30ml-1.png?v=1589549077",
-    galleryImages: ["https://cdn.shopify.com/s/files/1/0285/1763/0090/files/bblunt-spotlight-hair_polish-for_instant_shine-30ml-1.png?v=1589549077","https://cdn.shopify.com/s/files/1/0285/1763/0090/files/bblunt-spotlight-hair_polish-for_instant_shine-30ml-2.png?v=1589549078"],
-    description: "Clutch-friendly 30 ml shine mist for touch-ups anytime, delivering mirror gloss and tame flyaways tailored for Indian hair textures.",
-    keyIngredients: ["Silk Amino Conditioning Esters","Micro-Reflective Emollients","UV Filter"],
-    howToUse: "Hold 20 cm away and spritz once or twice across finished hair for instant luminosity.",
-    variants: [{"label":"30 ml","price":270,"mrp":300}],
   },
   {
     id: "bf-365",
@@ -10341,8 +9171,8 @@ const CORE_PRODUCTS: Product[] = [
   {
     id: "bf-429",
     slug: "a0004-03-02-354ml",
-    category: "bath-body",
-    subCategory: "Body Lotions",
+    category: 'skin',
+    subCategory: 'Moisturizers',
     brand: "Aveeno",
     name: "Daily Moisturizing Lotion For Dry Skin (354 ml)",
     subtitle: "354 ml · Prebiotic Colloidal Oatmeal & Glycerin",
@@ -14298,30 +13128,6 @@ const CORE_PRODUCTS: Product[] = [
     galleryImages: ["https://cdn.shopify.com/s/files/1/0494/5353/1290/products/leather_blend_man_EDP_100_ml_single.jpg?v=1698914333"],
     description: "Leather Blend by Davidoff is a Leather fragrance for women and men. Top notes are Saffron and Pepper. middle notes are Amber and Rose, base notes are Leather and Papyrus. It is an EDP Concentrated Perfume. This spicy oriental fragrance is based on a rich alchemy of complementary scents.",
     keyIngredients: ["Saffron & Black Pepper","Amber & Rose Narguile","Smoky Leather & Papyrus"],
-    howToUse: "Mist lightly onto warm pulse points—wrists, collarbone, and behind the ears—from 15 cm away.",
-    variants: [{"label":"100 ml","price":5199,"mrp":6950}],
-  },
-  {
-    id: "bf-600",
-    slug: "amber-blend-edp",
-    category: "fragrance",
-    subCategory: "Eau de Parfum",
-    brand: "Davidoff",
-    name: "Amber Blend EDP (100 ml)",
-    subtitle: "100 ml · Cinnamon & Nutmeg, Amber & Rum Accord",
-    price: 5199,
-    mrp: 6950,
-    tag: "Luxury",
-    rating: 4.8,
-    reviewCount: 227,
-    inStock: true,
-    visualForm: "perfume",
-    surfaceTone: "#F2ECF5",
-    accentTone: "#4C1D95",
-    imageUrl: "https://cdn.shopify.com/s/files/1/0494/5353/1290/products/amber_blend_man_EDP_100_ml_single-transformed.png?v=1698913586",
-    galleryImages: ["https://cdn.shopify.com/s/files/1/0494/5353/1290/products/amber_blend_man_EDP_100_ml_single-transformed.png?v=1698913586"],
-    description: "Amber Blend by Davidoff is an amber spicy Eau de Parfum featuring warm cinnamon and nutmeg opening over radiant amber and rum, grounded by Peru balsam and creamy sandalwood.",
-    keyIngredients: ["Cinnamon & Nutmeg","Amber & Rum Accord","Peru Balsam & Sandalwood"],
     howToUse: "Mist lightly onto warm pulse points—wrists, collarbone, and behind the ears—from 15 cm away.",
     variants: [{"label":"100 ml","price":5199,"mrp":6950}],
   },
@@ -69497,7 +68303,7577 @@ export const TOO_FACED_PRODUCTS: Product[] = [
   }
 ];
 
-export const PRODUCTS: Product[] = [...CORE_PRODUCTS, ...ALAN_TRUMAN_PRODUCTS, ...LOREAL_PRO_PRODUCTS, ...WELLA_PRO_PRODUCTS, ...MOM_BABY_IMPORT_PRODUCTS, ...TIGI_BED_HEAD_PRODUCTS, ...CERAVE_IMPORT_PRODUCTS, ...SALLY_HANSEN_PRODUCTS, ...BIOTOP_PRODUCTS, ...JIMMY_CHOO_IMPORT_PRODUCTS, ...SUGAR_COSMETICS_PRODUCTS, ...LATTAFA_PRODUCTS, ...FRENCH_AVENUE_PRODUCTS, ...KERASTASE_PRODUCTS, ...WAHL_PRODUCTS, ...SCHWARZKOPF_PRO_IMPORT_PRODUCTS, ...PRADA_IMPORT_PRODUCTS, ...LA_ROCHE_POSAY_IMPORT_PRODUCTS, ...MOROCCANOIL_PRODUCTS, ...CANTU_IMPORT_PRODUCTS, ...THE_ORDINARY_IMPORT_PRODUCTS, ...NARS_PRODUCTS, ...TARTE_PRODUCTS, ...NATASHA_DENONA_PRODUCTS, ...FENTY_BEAUTY_PRODUCTS, ...TOO_FACED_PRODUCTS];
+export const COLORBAR_IMPORT_PRODUCTS: Product[] = [
+  {
+    "id": "bf-2241",
+    "slug": "colorbar-timeless-lift-miracle-night-restoring-creme",
+    "brand": "Colorbar",
+    "name": "Timeless Lift Miracle Night Restoring Creme",
+    "subtitle": "Standard · Botanical Collagen, Hyaluronic Acid",
+    "category": "makeup",
+    "subCategory": "Face",
+    "price": 1153,
+    "mrp": 1350,
+    "rating": 4.6,
+    "reviewCount": 64,
+    "inStock": true,
+    "tag": "Weekly Deal",
+    "visualForm": "jar",
+    "imageUrl": "https://media.beautiful.in/media/catalog/product/cache/7c9a3bac3226bb16a4e00479967ed6c2/8/9/8904052430803-1.jpg",
+    "galleryImages": [
+      "https://media.beautiful.in/media/catalog/product/cache/7c9a3bac3226bb16a4e00479967ed6c2/8/9/8904052430803-1.jpg",
+      "https://media.beautiful.in/media/catalog/product/cache/7c9a3bac3226bb16a4e00479967ed6c2/8/9/8904052430803-2.jpg",
+      "https://media.beautiful.in/media/catalog/product/cache/7c9a3bac3226bb16a4e00479967ed6c2/8/9/8904052430803-3.jpg"
+    ],
+    "surfaceTone": "#FDF3F7",
+    "accentTone": "#DB2777",
+    "description": "Wake up every morning with a smile, a bounce, and a youthful glow with Timeless Lift Miracle Night Restoring Creme. Let your skin experience the power of VitaLift - a patented complex containing nutrients that increase collagen levels and prevent premature signs of aging. Our luxurious, anti-aging night creme works while you sleep to repair and renew your skin's natural barrier.",
+    "howToUse": "Apply an even layer to clean skin or blend over makeup with fingertips, brush, or damp sponge.",
+    "keyIngredients": [
+      "Botanical Collagen",
+      "Hyaluronic Acid",
+      "Vitamin E"
+    ],
+    "variants": [
+      {
+        "label": "Standard",
+        "price": 1153,
+        "mrp": 1350
+      }
+    ]
+  },
+  {
+    "id": "bf-2242",
+    "slug": "colorbar-hydra-white-night-creme",
+    "brand": "Colorbar",
+    "name": "Hydra White Night Creme",
+    "subtitle": "Standard · Illuminating Peptide Complex, Vitamin C",
+    "category": "makeup",
+    "subCategory": "Face",
+    "price": 932,
+    "mrp": 1090,
+    "rating": 4.6,
+    "reviewCount": 77,
+    "inStock": true,
+    "tag": "Bestseller",
+    "visualForm": "jar",
+    "imageUrl": "https://media.beautiful.in/media/catalog/product/cache/7c9a3bac3226bb16a4e00479967ed6c2/8/9/8904052407492-1.jpg",
+    "galleryImages": [
+      "https://media.beautiful.in/media/catalog/product/cache/7c9a3bac3226bb16a4e00479967ed6c2/8/9/8904052407492-1.jpg",
+      "https://media.beautiful.in/media/catalog/product/cache/7c9a3bac3226bb16a4e00479967ed6c2/8/9/8904052407492-2.jpg"
+    ],
+    "surfaceTone": "#FDF3F7",
+    "accentTone": "#DB2777",
+    "description": "Hey Moonchild, counter the effects of sun damage and pollution with this brilliant night moisturiser. Born in the Hydra Whiteâ„¢ Range, the moisturising cream blends the patented Illumeskin Whiteningâ„¢ Complex to repair and restore the skin's strength and brightness.",
+    "howToUse": "Apply an even layer to clean skin or blend over makeup with fingertips, brush, or damp sponge.",
+    "keyIngredients": [
+      "Illuminating Peptide Complex",
+      "Vitamin C",
+      "Niacinamide"
+    ],
+    "variants": [
+      {
+        "label": "Standard",
+        "price": 932,
+        "mrp": 1090
+      }
+    ]
+  },
+  {
+    "id": "bf-2243",
+    "slug": "colorbar-mettalics-body-shimmer-mettalics",
+    "brand": "Colorbar",
+    "name": "Metallics Body Shimmer - Metallics",
+    "subtitle": "Standard · Micro-Milled Pigments, Vitamin E",
+    "category": "makeup",
+    "subCategory": "Face",
+    "price": 520,
+    "mrp": 595,
+    "rating": 4.6,
+    "reviewCount": 90,
+    "inStock": true,
+    "tag": "Bestseller",
+    "visualForm": "jar",
+    "imageUrl": "https://media.beautiful.in/media/catalog/product/cache/7c9a3bac3226bb16a4e00479967ed6c2/8/9/8904052401414-4.jpg",
+    "galleryImages": [
+      "https://media.beautiful.in/media/catalog/product/cache/7c9a3bac3226bb16a4e00479967ed6c2/8/9/8904052401414-4.jpg",
+      "https://media.beautiful.in/media/catalog/product/cache/7c9a3bac3226bb16a4e00479967ed6c2/8/9/8904052401414-1.png",
+      "https://media.beautiful.in/media/catalog/product/cache/7c9a3bac3226bb16a4e00479967ed6c2/8/9/8904052401414-2.jpg",
+      "https://media.beautiful.in/media/catalog/product/cache/7c9a3bac3226bb16a4e00479967ed6c2/8/9/8904052401414-3.png",
+      "https://media.beautiful.in/media/catalog/product/cache/7c9a3bac3226bb16a4e00479967ed6c2/8/9/8904052401414-5.jpg",
+      "https://media.beautiful.in/media/catalog/product/cache/7c9a3bac3226bb16a4e00479967ed6c2/8/9/8904052401414-6.jpg"
+    ],
+    "surfaceTone": "#FDF3F7",
+    "accentTone": "#DB2777",
+    "description": "You deserve to glow, at every instance! Glow your way to glory with Colorbar's Metallics Body Shimmer. Presenting before you the very best of glowing radiance with Colorbar's new Metallics Body Shimmer, curated for your skin. This body shimmer powder comes with a special formula that blends with your skin well and illuminates your look.",
+    "howToUse": "Apply an even layer to clean skin or blend over makeup with fingertips, brush, or damp sponge.",
+    "keyIngredients": [
+      "Micro-Milled Pigments",
+      "Vitamin E",
+      "Skin-Conditioning Esters"
+    ],
+    "variants": [
+      {
+        "label": "Standard",
+        "price": 520,
+        "mrp": 595
+      }
+    ]
+  },
+  {
+    "id": "bf-2244",
+    "slug": "colorbar-on-the-go-makeup-remover-wipes",
+    "brand": "Colorbar",
+    "name": "On The Go Makeup Remover Wipes",
+    "subtitle": "Standard · Micro-Milled Pigments, Vitamin E",
+    "category": "makeup",
+    "subCategory": "Tools & Brushes",
+    "price": 218,
+    "mrp": 250,
+    "rating": 4.6,
+    "reviewCount": 103,
+    "inStock": true,
+    "tag": "Bestseller",
+    "visualForm": "concealer",
+    "imageUrl": "https://media.beautiful.in/media/catalog/product/cache/7c9a3bac3226bb16a4e00479967ed6c2/8/9/8904052431671-1.jpeg",
+    "galleryImages": [
+      "https://media.beautiful.in/media/catalog/product/cache/7c9a3bac3226bb16a4e00479967ed6c2/8/9/8904052431671-1.jpeg",
+      "https://media.beautiful.in/media/catalog/product/cache/7c9a3bac3226bb16a4e00479967ed6c2/8/9/8904052431671-2.jpg",
+      "https://media.beautiful.in/media/catalog/product/cache/7c9a3bac3226bb16a4e00479967ed6c2/8/9/8904052431671-3.jpg",
+      "https://media.beautiful.in/media/catalog/product/cache/7c9a3bac3226bb16a4e00479967ed6c2/8/9/8904052431671-4.jpg",
+      "https://media.beautiful.in/media/catalog/product/cache/7c9a3bac3226bb16a4e00479967ed6c2/8/9/8904052431671-5.jpg",
+      "https://media.beautiful.in/media/catalog/product/cache/7c9a3bac3226bb16a4e00479967ed6c2/8/9/8904052431671-6.jpg"
+    ],
+    "surfaceTone": "#FDF3F7",
+    "accentTone": "#DB2777",
+    "description": "Magic is just a wipe away with this not-so-typical makeup remover. The hot pink pack of face wipes removes every trace of dirt, grime and makeup. Even the stubborn kind, the smudge-proof, waterproof kind we all love so dearly. Infused with Aloe Vera, Chamomile and Glycerin this one not only polishes the face off of makeup but hydrates and nourishes too!",
+    "howToUse": "Swipe gently over face or eye contours to lift away makeup, then seal pack tightly.",
+    "keyIngredients": [
+      "Micro-Milled Pigments",
+      "Vitamin E",
+      "Skin-Conditioning Esters"
+    ],
+    "variants": [
+      {
+        "label": "Standard",
+        "price": 218,
+        "mrp": 250
+      }
+    ]
+  },
+  {
+    "id": "bf-2245",
+    "slug": "colorbar-on-the-go-mini-makeup-remover-wipes",
+    "brand": "Colorbar",
+    "name": "On The Go Mini Makeup Remover Wipes",
+    "subtitle": "Standard · Micro-Milled Pigments, Vitamin E",
+    "category": "makeup",
+    "subCategory": "Tools & Brushes",
+    "price": 86,
+    "mrp": 95,
+    "rating": 4.6,
+    "reviewCount": 116,
+    "inStock": true,
+    "tag": "Bestseller",
+    "visualForm": "concealer",
+    "imageUrl": "https://media.beautiful.in/media/catalog/product/cache/7c9a3bac3226bb16a4e00479967ed6c2/8/9/8904052426080-1.jpg",
+    "surfaceTone": "#FDF3F7",
+    "accentTone": "#DB2777",
+    "description": "You travel in style, so why should your makeup essentials fall behind? Infused with aloe vera, chamomile, and glycerin, our on the go makeup wipes hydrate and nourish your skin while removing all traces of dirt, grime, and makeup â€“ even the extra-stubborn, smudge proof, and waterproof kind. Formulated as hypoallergenic and suitable for all skin types.",
+    "howToUse": "Swipe gently over face or eye contours to lift away makeup, then seal pack tightly.",
+    "keyIngredients": [
+      "Micro-Milled Pigments",
+      "Vitamin E",
+      "Skin-Conditioning Esters"
+    ],
+    "variants": [
+      {
+        "label": "Standard",
+        "price": 86,
+        "mrp": 95
+      }
+    ]
+  },
+  {
+    "id": "bf-2246",
+    "slug": "colorbar-intensify-liquid-gel-eyeliner-2-g",
+    "brand": "Colorbar",
+    "name": "Intensify Liquid Gel Eyeliner (2 g)",
+    "subtitle": "2 g · Micro-Milled Pigments, Vitamin E",
+    "category": "makeup",
+    "subCategory": "Eyes",
+    "price": 656,
+    "mrp": 750,
+    "rating": 4.6,
+    "reviewCount": 129,
+    "inStock": true,
+    "tag": "Bestseller",
+    "visualForm": "concealer",
+    "imageUrl": "https://media.beautiful.in/media/catalog/product/cache/7c9a3bac3226bb16a4e00479967ed6c2/i/l/ilg001_1_092e0be9-4e1b-4cfc-bbed-b3e00db61792.jpg",
+    "galleryImages": [
+      "https://media.beautiful.in/media/catalog/product/cache/7c9a3bac3226bb16a4e00479967ed6c2/i/l/ilg001_1_092e0be9-4e1b-4cfc-bbed-b3e00db61792.jpg",
+      "https://media.beautiful.in/media/catalog/product/cache/7c9a3bac3226bb16a4e00479967ed6c2/i/l/ilg001_1__2.jpg",
+      "https://media.beautiful.in/media/catalog/product/cache/7c9a3bac3226bb16a4e00479967ed6c2/i/l/ilg001_3__1.jpg",
+      "https://media.beautiful.in/media/catalog/product/cache/7c9a3bac3226bb16a4e00479967ed6c2/i/l/ilg001_4__1.jpg",
+      "https://media.beautiful.in/media/catalog/product/cache/7c9a3bac3226bb16a4e00479967ed6c2/i/l/ilg001_5__1.jpg",
+      "https://media.beautiful.in/media/catalog/product/cache/7c9a3bac3226bb16a4e00479967ed6c2/i/l/ilg001_6__1.jpg"
+    ],
+    "surfaceTone": "#FDF3F7",
+    "accentTone": "#DB2777",
+    "description": "Liquid Eyeliner- but in a gel form! The product is one of its kind with the gel liner in a bottle, and yes we take a bow for it! Say good-bye to the fuss that comes with liquid liners and say hello to smudge-proof 24 hour stay of gel that is most definitely a breakthrough for that eye game! Intensify liquid gel liner has a solid opaque finish that stays on for 24 hours.",
+    "howToUse": "Glide smoothly along the lash line or lid and blend cleanly before setting.",
+    "keyIngredients": [
+      "Micro-Milled Pigments",
+      "Vitamin E",
+      "Skin-Conditioning Esters"
+    ],
+    "variants": [
+      {
+        "label": "2 g",
+        "price": 656,
+        "mrp": 750
+      }
+    ]
+  },
+  {
+    "id": "bf-2247",
+    "slug": "colorbar-wink-with-love-14hrs-stay-eyeliner",
+    "brand": "Colorbar",
+    "name": "Wink With Love 14Hrs Stay Eyeliner",
+    "subtitle": "4 Shades · Micro-Milled Pigments, Vitamin E",
+    "category": "makeup",
+    "subCategory": "Eyes",
+    "price": 675,
+    "mrp": 795,
+    "rating": 4.6,
+    "reviewCount": 142,
+    "inStock": true,
+    "tag": "Weekly Deal",
+    "visualForm": "concealer",
+    "imageUrl": "https://media.beautiful.in/media/catalog/product/cache/7c9a3bac3226bb16a4e00479967ed6c2/8/9/8904052441021-1.jpg",
+    "surfaceTone": "#FDF3F7",
+    "accentTone": "#DB2777",
+    "description": "Instagrammable winged eyeliner in seconds with our Wink with Love 14 Hrs Stay Eyeliner. What else do we need than our eyeliner to be equal on both eyes? Therefore, our eyeliner needs to be smooth, quick, and waterproof! We have it all - in our Colorbar Wink with Love Eyeliner that has high shine & intense matte finish.",
+    "howToUse": "Glide smoothly along the lash line or lid and blend cleanly before setting.",
+    "keyIngredients": [
+      "Micro-Milled Pigments",
+      "Vitamin E",
+      "Skin-Conditioning Esters"
+    ],
+    "variants": [
+      {
+        "label": "Black Charm",
+        "price": 850,
+        "mrp": 999,
+        "swatchHex": "#D8D7D7"
+      },
+      {
+        "label": "Blue Pleasure",
+        "price": 850,
+        "mrp": 999,
+        "swatchHex": "#3B669E"
+      },
+      {
+        "label": "Navy Night",
+        "price": 675,
+        "mrp": 795,
+        "swatchHex": "#3E4A66"
+      },
+      {
+        "label": "Erotic Grey",
+        "price": 675,
+        "mrp": 795,
+        "swatchHex": "#2D2D31"
+      }
+    ]
+  },
+  {
+    "id": "bf-2248",
+    "slug": "colorbar-sindoor",
+    "brand": "Colorbar",
+    "name": "Sindoor",
+    "subtitle": "2 Shades · Micro-Milled Pigments, Vitamin E",
+    "category": "makeup",
+    "subCategory": "Lips",
+    "price": 170,
+    "mrp": 199,
+    "rating": 4.6,
+    "reviewCount": 155,
+    "inStock": true,
+    "tag": "Weekly Deal",
+    "visualForm": "lipstick",
+    "imageUrl": "https://media.beautiful.in/media/catalog/product/cache/7c9a3bac3226bb16a4e00479967ed6c2/8/9/8904052426042-1.jpg",
+    "surfaceTone": "#FDF3F7",
+    "accentTone": "#DB2777",
+    "description": "Tradition meets a modern twist in Colorbar's Liquid Sindoor! Carry this symbolic tradition with a dose of panache. Colorbar Sindoor adorns you with a rich pigment that lasts long and does not smudge or crease. With our sindoor, you need not worry about messy application or color spills as it comes with an applicator that allows easy application. The long sponge tip lets you draw a perfect shape on the hairline.",
+    "howToUse": "Swipe evenly from the center of the lips outward; blot and layer for fuller pigment.",
+    "keyIngredients": [
+      "Micro-Milled Pigments",
+      "Vitamin E",
+      "Skin-Conditioning Esters"
+    ],
+    "variants": [
+      {
+        "label": "My Red",
+        "price": 170,
+        "mrp": 199,
+        "swatchHex": "#E15960"
+      },
+      {
+        "label": "My Maroon",
+        "price": 170,
+        "mrp": 199,
+        "swatchHex": "#88030A"
+      }
+    ]
+  },
+  {
+    "id": "bf-2249",
+    "slug": "colorbar-starry-flip-lipcolor",
+    "brand": "Colorbar",
+    "name": "Starry Flip Lipcolor",
+    "subtitle": "5 Shades · Jojoba Seed Oil, Shea Butter",
+    "category": "makeup",
+    "subCategory": "Lips",
+    "price": 1105,
+    "mrp": 1299,
+    "rating": 4.6,
+    "reviewCount": 168,
+    "inStock": true,
+    "tag": "Weekly Deal",
+    "visualForm": "lipstick",
+    "imageUrl": "https://media.beautiful.in/media/catalog/product/cache/7c9a3bac3226bb16a4e00479967ed6c2/8/9/8904052431053-1.jpg",
+    "surfaceTone": "#FDF3F7",
+    "accentTone": "#DB2777",
+    "description": "India's first, Starry Flip liquid lipstick creates magic once applied. Upon application, you get a matte look that magically transforms your lips into a dazzling glitter. This is achieved by pressing one's lips. The more you press the more the sparkle intensifies into multi dimensional shades. Weightless, moisturising and comfortable formula that lasts all night without any touch ups.",
+    "howToUse": "Swipe evenly from the center of the lips outward; blot and layer for fuller pigment.",
+    "keyIngredients": [
+      "Jojoba Seed Oil",
+      "Shea Butter",
+      "Vitamin E"
+    ],
+    "variants": [
+      {
+        "label": "Hot As Hell",
+        "price": 1105,
+        "mrp": 1299,
+        "swatchHex": "#8C1414"
+      },
+      {
+        "label": "Peek-A-Boo",
+        "price": 1105,
+        "mrp": 1299,
+        "swatchHex": "#C26570"
+      },
+      {
+        "label": "Like A Star",
+        "price": 1105,
+        "mrp": 1299,
+        "swatchHex": "#92574C"
+      },
+      {
+        "label": "Pout Perfect",
+        "price": 1105,
+        "mrp": 1299,
+        "swatchHex": "#9F6B76"
+      },
+      {
+        "label": "Out And About",
+        "price": 1105,
+        "mrp": 1299,
+        "swatchHex": "#915D4D"
+      }
+    ]
+  },
+  {
+    "id": "bf-2250",
+    "slug": "colorbar-starlit-lip-gloss",
+    "brand": "Colorbar",
+    "name": "Starlit Lip Gloss",
+    "subtitle": "5 Shades · Jojoba Seed Oil, Shea Butter",
+    "category": "makeup",
+    "subCategory": "Lips",
+    "price": 595,
+    "mrp": 699,
+    "rating": 4.6,
+    "reviewCount": 181,
+    "inStock": true,
+    "tag": "Weekly Deal",
+    "visualForm": "lipstick",
+    "imageUrl": "https://media.beautiful.in/media/catalog/product/cache/7c9a3bac3226bb16a4e00479967ed6c2/8/9/8904052433323-1.jpg",
+    "surfaceTone": "#FDF3F7",
+    "accentTone": "#DB2777",
+    "description": "Experience a super sexy, seductive, pumped-up supermodel pout with Starlit Lip Gloss. This Colorbar Lip Gloss leaves you with perfect-looking, soft, and fabulously kissable lips. All our six lip gloss shades come with a dreamy light-reflecting formula that gives your lips a velvety luster that is multi-dimensional.",
+    "howToUse": "Swipe evenly from the center of the lips outward; blot and layer for fuller pigment.",
+    "keyIngredients": [
+      "Jojoba Seed Oil",
+      "Shea Butter",
+      "Vitamin E"
+    ],
+    "variants": [
+      {
+        "label": "Glare",
+        "price": 595,
+        "mrp": 699,
+        "swatchHex": "#874B4D"
+      },
+      {
+        "label": "Lustre",
+        "price": 595,
+        "mrp": 699,
+        "swatchHex": "#F1F0EF"
+      },
+      {
+        "label": "Glitzy",
+        "price": 595,
+        "mrp": 699,
+        "swatchHex": "#8A4468"
+      },
+      {
+        "label": "Ray",
+        "price": 595,
+        "mrp": 699,
+        "swatchHex": "#E25D6F"
+      },
+      {
+        "label": "Burst",
+        "price": 595,
+        "mrp": 699,
+        "swatchHex": "#E04136"
+      }
+    ]
+  },
+  {
+    "id": "bf-2251",
+    "slug": "colorbar-perfect-match-compact",
+    "brand": "Colorbar",
+    "name": "Perfect Match Compact",
+    "subtitle": "3 Shades · Micro-Milled Pigments, Vitamin E",
+    "category": "makeup",
+    "subCategory": "Face",
+    "price": 810,
+    "mrp": 950,
+    "rating": 4.6,
+    "reviewCount": 194,
+    "inStock": true,
+    "tag": "Weekly Deal",
+    "visualForm": "jar",
+    "imageUrl": "https://media.beautiful.in/media/catalog/product/cache/7c9a3bac3226bb16a4e00479967ed6c2/8/9/8904052440536-1.jpeg",
+    "surfaceTone": "#FDF3F7",
+    "accentTone": "#DB2777",
+    "description": "With a coverage so smooth and glow so natural, this compact powder is literally made for you! Find your perfect match with Colorbar's Perfect Match Compact. Make your face makeup look flawless and last for longer with Perfect Match Compact. This face compact from Colorbar comes with pigments that adapt to the natural complexion of your face and give every skin tone the same luminous matte finish.",
+    "howToUse": "Apply an even layer to clean skin or blend over makeup with fingertips, brush, or damp sponge.",
+    "keyIngredients": [
+      "Micro-Milled Pigments",
+      "Vitamin E",
+      "Skin-Conditioning Esters"
+    ],
+    "variants": [
+      {
+        "label": "Classic Ivory",
+        "price": 810,
+        "mrp": 950,
+        "swatchHex": "#F1D3B8"
+      },
+      {
+        "label": "Nude Beige",
+        "price": 810,
+        "mrp": 950,
+        "swatchHex": "#F5C8A7"
+      },
+      {
+        "label": "WARM BEIGE",
+        "price": 810,
+        "mrp": 950,
+        "swatchHex": "#DDAF84"
+      }
+    ]
+  },
+  {
+    "id": "bf-2252",
+    "slug": "colorbar-perfect-match-beauty-balm",
+    "brand": "Colorbar",
+    "name": "Perfect Match Beauty Balm",
+    "subtitle": "3 Shades · Micro-Milled Pigments, Vitamin E",
+    "category": "makeup",
+    "subCategory": "Face",
+    "price": 558,
+    "mrp": 650,
+    "rating": 4.6,
+    "reviewCount": 67,
+    "inStock": true,
+    "tag": "Bestseller",
+    "visualForm": "jar",
+    "imageUrl": "https://media.beautiful.in/media/catalog/product/cache/7c9a3bac3226bb16a4e00479967ed6c2/8/9/8904052432203-1.jpg",
+    "surfaceTone": "#FDF3F7",
+    "accentTone": "#DB2777",
+    "description": "No matter how you feel, Perfect Match Beauty Balm helps you show up looking your absolute best. A spot-on pick for daily use, this Perfect Match BB cream from Colorbar corrects your skin tone and smoothens your fines while offering sheer coverage. Giving your skin an appealing matte finish, this Colorbar BB cream is the best product for daily use.",
+    "howToUse": "Apply an even layer to clean skin or blend over makeup with fingertips, brush, or damp sponge.",
+    "keyIngredients": [
+      "Micro-Milled Pigments",
+      "Vitamin E",
+      "Skin-Conditioning Esters"
+    ],
+    "variants": [
+      {
+        "label": "Vanilla Creme",
+        "price": 558,
+        "mrp": 650,
+        "swatchHex": "#D59F70"
+      },
+      {
+        "label": "Honey Glaze",
+        "price": 558,
+        "mrp": 650,
+        "swatchHex": "#D0A167"
+      },
+      {
+        "label": "White Light",
+        "price": 558,
+        "mrp": 650,
+        "swatchHex": "#F1D3AB"
+      }
+    ]
+  },
+  {
+    "id": "bf-2253",
+    "slug": "colorbar-24hrs-wear-weightless-powder-foundation",
+    "brand": "Colorbar",
+    "name": "24Hrs Wear Weightless Powder Foundation",
+    "subtitle": "9 Shades · Micro-Milled Pigments, Vitamin E",
+    "category": "makeup",
+    "subCategory": "Face",
+    "price": 845,
+    "mrp": 995,
+    "rating": 4.6,
+    "reviewCount": 80,
+    "inStock": true,
+    "tag": "Weekly Deal",
+    "visualForm": "serum",
+    "imageUrl": "https://media.beautiful.in/media/catalog/product/cache/7c9a3bac3226bb16a4e00479967ed6c2/8/9/8904052434320-1.png",
+    "surfaceTone": "#FDF3F7",
+    "accentTone": "#DB2777",
+    "description": "Flawlessness knows no limits with this compact powder! Get a seamless, matte & natural finish with 24 Hrs Wear Weightless Powder Foundation. 24hrs Wear Weightless Powder Foundation is an all-inclusive foundation that comes in Super '16' shades that match all the 30 shades of our 24 Hrs Weightless Liquid Foundation.",
+    "howToUse": "Apply an even layer to clean skin or blend over makeup with fingertips, brush, or damp sponge.",
+    "keyIngredients": [
+      "Micro-Milled Pigments",
+      "Vitamin E",
+      "Skin-Conditioning Esters"
+    ],
+    "variants": [
+      {
+        "label": "PF 1",
+        "price": 1275,
+        "mrp": 1499,
+        "swatchHex": "#FDE9D7"
+      },
+      {
+        "label": "PF 2",
+        "price": 1275,
+        "mrp": 1499,
+        "swatchHex": "#FEF2E7"
+      },
+      {
+        "label": "PF 3",
+        "price": 1275,
+        "mrp": 1499,
+        "swatchHex": "#F5BD97"
+      },
+      {
+        "label": "PF 4",
+        "price": 1275,
+        "mrp": 1499,
+        "swatchHex": "#E7AE89"
+      },
+      {
+        "label": "PF 5",
+        "price": 1275,
+        "mrp": 1499,
+        "swatchHex": "#F1BE92"
+      },
+      {
+        "label": "PF 7.",
+        "price": 1275,
+        "mrp": 1499,
+        "swatchHex": "#E5AC7B"
+      },
+      {
+        "label": "PF 10",
+        "price": 1015,
+        "mrp": 1195,
+        "swatchHex": "#EAC09E"
+      },
+      {
+        "label": "PF 11",
+        "price": 1275,
+        "mrp": 1499,
+        "swatchHex": "#D8A06F"
+      },
+      {
+        "label": "PF 13",
+        "price": 845,
+        "mrp": 995,
+        "swatchHex": "#E7AC74"
+      }
+    ]
+  },
+  {
+    "id": "bf-2254",
+    "slug": "colorbar-timeless-filling-and-lifting-compact",
+    "brand": "Colorbar",
+    "name": "Timeless Filling And Lifting Compact",
+    "subtitle": "6 Shades · Micro-Milled Pigments, Vitamin E",
+    "category": "makeup",
+    "subCategory": "Face",
+    "price": 1019,
+    "mrp": 1199,
+    "rating": 4.6,
+    "reviewCount": 93,
+    "inStock": true,
+    "tag": "Weekly Deal",
+    "visualForm": "jar",
+    "imageUrl": "https://media.beautiful.in/media/catalog/product/cache/7c9a3bac3226bb16a4e00479967ed6c2/8/9/8904052457237-1.png",
+    "surfaceTone": "#FDF3F7",
+    "accentTone": "#DB2777",
+    "description": "Stay timeless with our Timeless Filling and Lifting Compact. Youthfulness and perfection are packed in a compact powder. How awesome is that? Enriched with Hyaluronic acid and Vitamin E, this silky compact gives you a boost of anti-aging and antioxidant properties while hydrating your skin and filling in your fine lines.",
+    "howToUse": "Apply an even layer to clean skin or blend over makeup with fingertips, brush, or damp sponge.",
+    "keyIngredients": [
+      "Micro-Milled Pigments",
+      "Vitamin E",
+      "Skin-Conditioning Esters"
+    ],
+    "variants": [
+      {
+        "label": "Light Linen 01",
+        "price": 1019,
+        "mrp": 1199,
+        "swatchHex": "#E0C6A1"
+      },
+      {
+        "label": "Soft Opal 02",
+        "price": 1019,
+        "mrp": 1199,
+        "swatchHex": "#D2B69D"
+      },
+      {
+        "label": "Sweet Shell 03",
+        "price": 1019,
+        "mrp": 1199,
+        "swatchHex": "#D1A785"
+      },
+      {
+        "label": "Light Linen",
+        "price": 1020,
+        "mrp": 1199,
+        "swatchHex": "#F5E4CC"
+      },
+      {
+        "label": "Soft Opal",
+        "price": 1020,
+        "mrp": 1199,
+        "swatchHex": "#DCA870"
+      },
+      {
+        "label": "Sweet Shell",
+        "price": 1020,
+        "mrp": 1199,
+        "swatchHex": "#B6865F"
+      }
+    ]
+  },
+  {
+    "id": "bf-2255",
+    "slug": "colorbar-moon-lava-eyeshadow",
+    "brand": "Colorbar",
+    "name": "Moon Lava Eyeshadow",
+    "subtitle": "3 Shades · Micro-Milled Pigments, Vitamin E",
+    "category": "makeup",
+    "subCategory": "Eyes",
+    "price": 722,
+    "mrp": 850,
+    "rating": 4.6,
+    "reviewCount": 106,
+    "inStock": true,
+    "tag": "Weekly Deal",
+    "visualForm": "mask",
+    "imageUrl": "https://media.beautiful.in/media/catalog/product/cache/7c9a3bac3226bb16a4e00479967ed6c2/8/9/8904052431190-1.png",
+    "surfaceTone": "#FDF3F7",
+    "accentTone": "#DB2777",
+    "description": "Make your eyes shine like the moon with this liquid glitter eyeshadow! It's time to turn heads with our magical liquid glow eyeshadow that bursts with glitter. Delivering a rich pigment and intense shimmer, this glitter eyeshadow will make your eyes the center of attention at a party. This Colorbar liquid eyeshadow is a lightweight water-infused formula that sets smoothly on your lids and locks in all the sparkles.",
+    "howToUse": "Glide smoothly along the lash line or lid and blend cleanly before setting.",
+    "keyIngredients": [
+      "Micro-Milled Pigments",
+      "Vitamin E",
+      "Skin-Conditioning Esters"
+    ],
+    "variants": [
+      {
+        "label": "Starry",
+        "price": 722,
+        "mrp": 850,
+        "swatchHex": "#EDD6C4"
+      },
+      {
+        "label": "Orion",
+        "price": 722,
+        "mrp": 850,
+        "swatchHex": "#DEC8A9"
+      },
+      {
+        "label": "Galaxy",
+        "price": 722,
+        "mrp": 850,
+        "swatchHex": "#D46982"
+      }
+    ]
+  },
+  {
+    "id": "bf-2256",
+    "slug": "colorbar-powerkiss-vegan-matte-lipcolor",
+    "brand": "Colorbar",
+    "name": "PowerKiss Vegan Matte Lipcolor",
+    "subtitle": "26 Shades · Jojoba Seed Oil, Shea Butter",
+    "category": "makeup",
+    "subCategory": "Lips",
+    "price": 429,
+    "mrp": 499,
+    "rating": 4.6,
+    "reviewCount": 119,
+    "inStock": true,
+    "tag": "Bestseller",
+    "visualForm": "lipstick",
+    "imageUrl": "https://media.beautiful.in/media/catalog/product/cache/7c9a3bac3226bb16a4e00479967ed6c2/8/9/8904052451327-1.jpg",
+    "surfaceTone": "#FDF3F7",
+    "accentTone": "#DB2777",
+    "description": "Taking 'don't kiss and tell' to the next level altogether is our Power Kiss Matte Transferproof Lip Color. These matte lipsticks from Colorbar Cosmetics are your new superpower! An exquisite vegan transfer-proof lip color that delivers an intense matte finish in just a single stroke.",
+    "howToUse": "Swipe evenly from the center of the lips outward; blot and layer for fuller pigment.",
+    "keyIngredients": [
+      "Jojoba Seed Oil",
+      "Shea Butter",
+      "Vitamin E"
+    ],
+    "variants": [
+      {
+        "label": "Show Down",
+        "price": 509,
+        "mrp": 599,
+        "swatchHex": "#7E5B5E"
+      },
+      {
+        "label": "Tempted",
+        "price": 509,
+        "mrp": 599,
+        "swatchHex": "#820A0C"
+      },
+      {
+        "label": "Hot Fire",
+        "price": 509,
+        "mrp": 599,
+        "swatchHex": "#C60331"
+      },
+      {
+        "label": "Hush On",
+        "price": 536,
+        "mrp": 599,
+        "swatchHex": "#D78B9E"
+      },
+      {
+        "label": "sizzle",
+        "price": 509,
+        "mrp": 599,
+        "swatchHex": "#4B1814"
+      },
+      {
+        "label": "Handcuff",
+        "price": 509,
+        "mrp": 599,
+        "swatchHex": "#A95D3C"
+      },
+      {
+        "label": "Sweet 16",
+        "price": 509,
+        "mrp": 599,
+        "swatchHex": "#893003"
+      },
+      {
+        "label": "Bitch Kiss",
+        "price": 429,
+        "mrp": 499,
+        "swatchHex": "#AB563C"
+      },
+      {
+        "label": "Kissiness",
+        "price": 429,
+        "mrp": 499,
+        "swatchHex": "#BC503A"
+      },
+      {
+        "label": "Glamping",
+        "price": 509,
+        "mrp": 599,
+        "swatchHex": "#A63E35"
+      },
+      {
+        "label": "Trapp",
+        "price": 509,
+        "mrp": 599,
+        "swatchHex": "#CC5C3D"
+      },
+      {
+        "label": "Lust Magic",
+        "price": 509,
+        "mrp": 599,
+        "swatchHex": "#CB6559"
+      },
+      {
+        "label": "Owe Me",
+        "price": 509,
+        "mrp": 599,
+        "swatchHex": "#AB553D"
+      },
+      {
+        "label": "Lover Boy",
+        "price": 509,
+        "mrp": 599,
+        "swatchHex": "#B74646"
+      },
+      {
+        "label": "Catsuit",
+        "price": 509,
+        "mrp": 599,
+        "swatchHex": "#E55C8E"
+      },
+      {
+        "label": "Charmer",
+        "price": 429,
+        "mrp": 499,
+        "swatchHex": "#C6545B"
+      },
+      {
+        "label": "Mon Cheri",
+        "price": 429,
+        "mrp": 499,
+        "swatchHex": "#8D2E46"
+      },
+      {
+        "label": "Sassy Ride",
+        "price": 509,
+        "mrp": 599,
+        "swatchHex": "#A92943"
+      },
+      {
+        "label": "Majestic",
+        "price": 509,
+        "mrp": 599,
+        "swatchHex": "#922F4E"
+      },
+      {
+        "label": "Sweet Marsala",
+        "price": 509,
+        "mrp": 599,
+        "swatchHex": "#C21B63"
+      },
+      {
+        "label": "Bomb Shell",
+        "price": 429,
+        "mrp": 499,
+        "swatchHex": "#5E3033"
+      },
+      {
+        "label": "Wannas Be",
+        "price": 509,
+        "mrp": 599,
+        "swatchHex": "#A75233"
+      },
+      {
+        "label": "Vampire",
+        "price": 509,
+        "mrp": 599,
+        "swatchHex": "#9F6687"
+      },
+      {
+        "label": "Raunchy",
+        "price": 509,
+        "mrp": 599,
+        "swatchHex": "#B95C52"
+      },
+      {
+        "label": "Gossip Gul",
+        "price": 429,
+        "mrp": 499,
+        "swatchHex": "#A05696"
+      },
+      {
+        "label": "Chique",
+        "price": 429,
+        "mrp": 499,
+        "swatchHex": "#DB85AA"
+      }
+    ]
+  },
+  {
+    "id": "bf-2257",
+    "slug": "colorbar-infinite-24hrs-eyeliner",
+    "brand": "Colorbar",
+    "name": "Infinite 24Hrs Eyeliner",
+    "subtitle": "4 Shades · Micro-Milled Pigments, Vitamin E",
+    "category": "makeup",
+    "subCategory": "Eyes",
+    "price": 637,
+    "mrp": 750,
+    "rating": 4.6,
+    "reviewCount": 132,
+    "inStock": true,
+    "tag": "Weekly Deal",
+    "visualForm": "concealer",
+    "imageUrl": "https://media.beautiful.in/media/catalog/product/cache/7c9a3bac3226bb16a4e00479967ed6c2/8/9/8904052409748-1.jpg",
+    "surfaceTone": "#FDF3F7",
+    "accentTone": "#DB2777",
+    "description": "Infinitely phenomenal eyes guaranteed with Infinite 24 Hrs Eyeliner. A formula with an intense color that lasts up to 24 hours! Yes, all this with just one stroke! Infinite 24hrs Eyeliner is a revolutionary liquid eyeliner offering a long and smudge-proof stay in a single application. While it is water resistant, the eyeliner can be easily removed with a makeup remover or some warm water.",
+    "howToUse": "Glide smoothly along the lash line or lid and blend cleanly before setting.",
+    "keyIngredients": [
+      "Micro-Milled Pigments",
+      "Vitamin E",
+      "Skin-Conditioning Esters"
+    ],
+    "variants": [
+      {
+        "label": "Infinite Black",
+        "price": 637,
+        "mrp": 750,
+        "swatchHex": "#A6A6A6"
+      },
+      {
+        "label": "Infinite Brown",
+        "price": 637,
+        "mrp": 750,
+        "swatchHex": "#3D1C0B"
+      },
+      {
+        "label": "Infinite Blue",
+        "price": 637,
+        "mrp": 750,
+        "swatchHex": "#182141"
+      },
+      {
+        "label": "Infinite Green",
+        "price": 637,
+        "mrp": 750,
+        "swatchHex": "#273B3E"
+      }
+    ]
+  },
+  {
+    "id": "bf-2258",
+    "slug": "colorbar-glow-with-love-highlighter",
+    "brand": "Colorbar",
+    "name": "Glow With Love Highlighter",
+    "subtitle": "2 Shades · Micro-Milled Pigments, Vitamin E",
+    "category": "makeup",
+    "subCategory": "Face",
+    "price": 2125,
+    "mrp": 2500,
+    "rating": 4.6,
+    "reviewCount": 145,
+    "inStock": true,
+    "tag": "Weekly Deal",
+    "visualForm": "jar",
+    "imageUrl": "https://media.beautiful.in/media/catalog/product/cache/7c9a3bac3226bb16a4e00479967ed6c2/8/9/8904052434924-1.jpg",
+    "surfaceTone": "#FDF3F7",
+    "accentTone": "#DB2777",
+    "description": "Dazzle everyone with a 'lit-from-within' radiance offered by Colorbar's Glow with Love Highlighter. Glow with Love is a high-impact, light-reflective highlighter with a smooth finish and wet shine effect. This refined highlighter comes with a patented Prisma Shine® Technology that delivers a fresh dewy and blinding glow for an ethereal shine in any light.",
+    "howToUse": "Apply an even layer to clean skin or blend over makeup with fingertips, brush, or damp sponge.",
+    "keyIngredients": [
+      "Micro-Milled Pigments",
+      "Vitamin E",
+      "Skin-Conditioning Esters"
+    ],
+    "variants": [
+      {
+        "label": "Prismatic Romance",
+        "price": 2125,
+        "mrp": 2500,
+        "swatchHex": "#C98B7B"
+      },
+      {
+        "label": "Prismatic Spell",
+        "price": 2125,
+        "mrp": 2500,
+        "swatchHex": "#F5E4D0"
+      }
+    ]
+  },
+  {
+    "id": "bf-2259",
+    "slug": "colorbar-flawless-full-cover-concealer",
+    "brand": "Colorbar",
+    "name": "Flawless Full cover concealer",
+    "subtitle": "5 Shades · Micro-Milled Pigments, Vitamin E",
+    "category": "makeup",
+    "subCategory": "Face",
+    "price": 760,
+    "mrp": 895,
+    "rating": 4.6,
+    "reviewCount": 158,
+    "inStock": true,
+    "tag": "Weekly Deal",
+    "visualForm": "serum",
+    "imageUrl": "https://media.beautiful.in/media/catalog/product/cache/7c9a3bac3226bb16a4e00479967ed6c2/8/9/8904052440581-1.png",
+    "surfaceTone": "#FDF3F7",
+    "accentTone": "#DB2777",
+    "description": "Hide the remains of your crazy Saturday night with Flawless Full Cover Concealer! This Colorbar Concealer's liquid-to-powder formula brightens your eyes and masks your acne scars, delivering a soft matte finish. This face concealer is a weightless and oil-free formulation that offers medium-high coverage.",
+    "howToUse": "Apply an even layer to clean skin or blend over makeup with fingertips, brush, or damp sponge.",
+    "keyIngredients": [
+      "Micro-Milled Pigments",
+      "Vitamin E",
+      "Skin-Conditioning Esters"
+    ],
+    "variants": [
+      {
+        "label": "Velvet",
+        "price": 760,
+        "mrp": 895,
+        "swatchHex": "#E1D3BC"
+      },
+      {
+        "label": "Chiffon",
+        "price": 760,
+        "mrp": 895,
+        "swatchHex": "#C69979"
+      },
+      {
+        "label": "Satin",
+        "price": 760,
+        "mrp": 895,
+        "swatchHex": "#B78C70"
+      },
+      {
+        "label": "Silk",
+        "price": 760,
+        "mrp": 895,
+        "swatchHex": "#B28E6F"
+      },
+      {
+        "label": "Lacy",
+        "price": 760,
+        "mrp": 895,
+        "swatchHex": "#946C4A"
+      }
+    ]
+  },
+  {
+    "id": "bf-2260",
+    "slug": "colorbar-kiss-proof",
+    "brand": "Colorbar",
+    "name": "Kiss Proof",
+    "subtitle": "13 Shades · Jojoba Seed Oil, Shea Butter",
+    "category": "makeup",
+    "subCategory": "Lips",
+    "price": 722,
+    "mrp": 850,
+    "rating": 4.6,
+    "reviewCount": 171,
+    "inStock": true,
+    "tag": "Weekly Deal",
+    "visualForm": "lipstick",
+    "imageUrl": "https://media.beautiful.in/media/catalog/product/cache/7c9a3bac3226bb16a4e00479967ed6c2/8/9/8904052404309-1.jpg",
+    "surfaceTone": "#FDF3F7",
+    "accentTone": "#DB2777",
+    "description": "What if we told you that you could have an all-day lip color that always looked fresh and felt as if you were wearing nothing? If this sounds too good to be true, our Kiss Proof Lip Stain will make you a believer. This liquid-based lip stain from Colorbar Cosmetics will endure anything from the messiest meal to the most passionate kiss.",
+    "howToUse": "Swipe evenly from the center of the lips outward; blot and layer for fuller pigment.",
+    "keyIngredients": [
+      "Jojoba Seed Oil",
+      "Shea Butter",
+      "Vitamin E"
+    ],
+    "variants": [
+      {
+        "label": "Hollywood",
+        "price": 850,
+        "mrp": 999,
+        "swatchHex": "#9A1616"
+      },
+      {
+        "label": "Steamy",
+        "price": 722,
+        "mrp": 850,
+        "swatchHex": "#E7342E"
+      },
+      {
+        "label": "Saucy",
+        "price": 722,
+        "mrp": 850,
+        "swatchHex": "#DE2923"
+      },
+      {
+        "label": "Slinky",
+        "price": 722,
+        "mrp": 850,
+        "swatchHex": "#D6482F"
+      },
+      {
+        "label": "Spicy",
+        "price": 722,
+        "mrp": 850,
+        "swatchHex": "#F15761"
+      },
+      {
+        "label": "Hotty",
+        "price": 722,
+        "mrp": 850,
+        "swatchHex": "#F0164C"
+      },
+      {
+        "label": "Raunchy",
+        "price": 722,
+        "mrp": 850,
+        "swatchHex": "#86362D"
+      },
+      {
+        "label": "Sassy",
+        "price": 722,
+        "mrp": 850,
+        "swatchHex": "#CB696C"
+      },
+      {
+        "label": "Classy",
+        "price": 722,
+        "mrp": 850,
+        "swatchHex": "#CF4369"
+      },
+      {
+        "label": "Cheeky",
+        "price": 722,
+        "mrp": 850,
+        "swatchHex": "#A6617F"
+      },
+      {
+        "label": "Smarty",
+        "price": 722,
+        "mrp": 850,
+        "swatchHex": "#F93025"
+      },
+      {
+        "label": "Racy",
+        "price": 722,
+        "mrp": 850,
+        "swatchHex": "#9C3A35"
+      },
+      {
+        "label": "Spunky",
+        "price": 722,
+        "mrp": 850,
+        "swatchHex": "#60341C"
+      }
+    ]
+  },
+  {
+    "id": "bf-2261",
+    "slug": "colorbar-radiant-white-uv-fairness-compact-powder",
+    "brand": "Colorbar",
+    "name": "Radiant White UV Fairness Compact Powder",
+    "subtitle": "4 Shades · Micro-Milled Pigments, Vitamin E",
+    "category": "makeup",
+    "subCategory": "Face",
+    "price": 725,
+    "mrp": 845,
+    "rating": 4.6,
+    "reviewCount": 184,
+    "inStock": true,
+    "tag": "Bestseller",
+    "visualForm": "jar",
+    "imageUrl": "https://media.beautiful.in/media/catalog/product/cache/7c9a3bac3226bb16a4e00479967ed6c2/8/9/8904052402503-1.jpg",
+    "surfaceTone": "#FDF3F7",
+    "accentTone": "#DB2777",
+    "description": "Seal your skin's radiance and natural glow with Radiant White UV Fairness Compact Powder. Get your hands on this compact powder from Colorbar to impart a long-lasting glow to your skin. Radiant White UV Fairness Compact Powder's ultra-fine and lightweight powder locks your foundation and concealer in place and prolongs the stay of your makeup.",
+    "howToUse": "Apply an even layer to clean skin or blend over makeup with fingertips, brush, or damp sponge.",
+    "keyIngredients": [
+      "Micro-Milled Pigments",
+      "Vitamin E",
+      "Skin-Conditioning Esters"
+    ],
+    "variants": [
+      {
+        "label": "Shell",
+        "price": 725,
+        "mrp": 845,
+        "swatchHex": "#DDB893"
+      },
+      {
+        "label": "Sandy Nude",
+        "price": 725,
+        "mrp": 845,
+        "swatchHex": "#ECD0B7"
+      },
+      {
+        "label": "Just Beige",
+        "price": 725,
+        "mrp": 845,
+        "swatchHex": "#D4AF92"
+      },
+      {
+        "label": "Tan",
+        "price": 725,
+        "mrp": 845,
+        "swatchHex": "#ECBE8F"
+      }
+    ]
+  },
+  {
+    "id": "bf-2262",
+    "slug": "colorbar-creme-me-as-i-am-lipcolor",
+    "brand": "Colorbar",
+    "name": "Creme Me As I Am LipColor",
+    "subtitle": "10 Shades · Jojoba Seed Oil, Shea Butter",
+    "category": "makeup",
+    "subCategory": "Lips",
+    "price": 590,
+    "mrp": 695,
+    "rating": 4.6,
+    "reviewCount": 197,
+    "inStock": true,
+    "tag": "Weekly Deal",
+    "visualForm": "lipstick",
+    "imageUrl": "https://media.beautiful.in/media/catalog/product/cache/7c9a3bac3226bb16a4e00479967ed6c2/8/9/8904052434849-1.jpg",
+    "surfaceTone": "#FDF3F7",
+    "accentTone": "#DB2777",
+    "description": "So rich, so creamy, so shiny! That's our Creme Me As I am Lip Color. This Colorbar Lipstick is a sculpting elixir of primer and pure cream. Along with color and shine, this cream lipstick comforts and smoothens your lips too! These next-generation lip colors have a built-in primer that preps up your lips for long-lasting color & glides on lips for a smooth, rich, liquid cream on contact.",
+    "howToUse": "Swipe evenly from the center of the lips outward; blot and layer for fuller pigment.",
+    "keyIngredients": [
+      "Jojoba Seed Oil",
+      "Shea Butter",
+      "Vitamin E"
+    ],
+    "variants": [
+      {
+        "label": "Quicky",
+        "price": 590,
+        "mrp": 695,
+        "swatchHex": "#D3172D"
+      },
+      {
+        "label": "Fan Girl",
+        "price": 590,
+        "mrp": 695,
+        "swatchHex": "#9C2F33"
+      },
+      {
+        "label": "FIR",
+        "price": 590,
+        "mrp": 695,
+        "swatchHex": "#E05B6D"
+      },
+      {
+        "label": "After Work",
+        "price": 590,
+        "mrp": 695,
+        "swatchHex": "#98324D"
+      },
+      {
+        "label": "Delicacy",
+        "price": 590,
+        "mrp": 695,
+        "swatchHex": "#B34F5E"
+      },
+      {
+        "label": "Bella",
+        "price": 590,
+        "mrp": 695,
+        "swatchHex": "#6E1622"
+      },
+      {
+        "label": "Donna",
+        "price": 590,
+        "mrp": 695,
+        "swatchHex": "#671C1C"
+      },
+      {
+        "label": "Admiral",
+        "price": 590,
+        "mrp": 695,
+        "swatchHex": "#9E4A47"
+      },
+      {
+        "label": "SHERRY",
+        "price": 590,
+        "mrp": 695,
+        "swatchHex": "#CB535D"
+      },
+      {
+        "label": "Tenderly",
+        "price": 590,
+        "mrp": 695,
+        "swatchHex": "#D6564B"
+      }
+    ]
+  },
+  {
+    "id": "bf-2263",
+    "slug": "colorbar-browful-sculpt-pencil",
+    "brand": "Colorbar",
+    "name": "Browful Sculpt Pencil",
+    "subtitle": "2 Shades · Micro-Milled Pigments, Vitamin E",
+    "category": "makeup",
+    "subCategory": "Eyes",
+    "price": 728,
+    "mrp": 850,
+    "rating": 4.6,
+    "reviewCount": 70,
+    "inStock": true,
+    "tag": "Bestseller",
+    "visualForm": "concealer",
+    "imageUrl": "https://media.beautiful.in/media/catalog/product/cache/7c9a3bac3226bb16a4e00479967ed6c2/8/9/8904052453390-1.jpg",
+    "surfaceTone": "#FDF3F7",
+    "accentTone": "#DB2777",
+    "description": "What's your one-way ticket to sculpted, beautiful, and immaculate brows? It's this Colorbar Eyebrow Pencil! Introducing our iconic triangular-tipped retractable eyebrow pencil with a built-in oval paddle brush. The unique shape of the lead precisely defines the brows. The Browful Sculpt Pencil comes with a creamy texture that blends in quickly to fill the slanted areas, thus giving you a flawless arch.",
+    "howToUse": "Glide smoothly along the lash line or lid and blend cleanly before setting.",
+    "keyIngredients": [
+      "Micro-Milled Pigments",
+      "Vitamin E",
+      "Skin-Conditioning Esters"
+    ],
+    "variants": [
+      {
+        "label": "Grey Brunette",
+        "price": 728,
+        "mrp": 850,
+        "swatchHex": "#B0B0B0"
+      },
+      {
+        "label": "Cool Brunette",
+        "price": 728,
+        "mrp": 850,
+        "swatchHex": "#503739"
+      }
+    ]
+  },
+  {
+    "id": "bf-2264",
+    "slug": "colorbar-bewitching-eyeshadow-palette",
+    "brand": "Colorbar",
+    "name": "Bewitching Eyeshadow Palette",
+    "subtitle": "3 Shades · Micro-Milled Pigments, Vitamin E",
+    "category": "makeup",
+    "subCategory": "Eyes",
+    "price": 675,
+    "mrp": 795,
+    "rating": 4.6,
+    "reviewCount": 83,
+    "inStock": true,
+    "tag": "Weekly Deal",
+    "visualForm": "mask",
+    "imageUrl": "https://media.beautiful.in/media/catalog/product/cache/7c9a3bac3226bb16a4e00479967ed6c2/8/9/8904052440321-1.jpg",
+    "surfaceTone": "#FDF3F7",
+    "accentTone": "#DB2777",
+    "description": "Luxury eyeshadow palette with a quartet of highly pigmented, long lasting colors for mesmerising eyes. Non-creasing and perfect for all kinds of looks covering day wear, evening out, lunch date and party. They are made to help you create your very own magical and mesmerising eyes.",
+    "howToUse": "Glide smoothly along the lash line or lid and blend cleanly before setting.",
+    "keyIngredients": [
+      "Micro-Milled Pigments",
+      "Vitamin E",
+      "Skin-Conditioning Esters"
+    ],
+    "variants": [
+      {
+        "label": "Eternal Sunshine",
+        "price": 675,
+        "mrp": 795
+      },
+      {
+        "label": "Midsummer Breeze",
+        "price": 675,
+        "mrp": 795
+      },
+      {
+        "label": "Midnight Kiss",
+        "price": 675,
+        "mrp": 795
+      }
+    ]
+  },
+  {
+    "id": "bf-2265",
+    "slug": "colorbar-all-rounder-pencil",
+    "brand": "Colorbar",
+    "name": "All-Rounder Pencil",
+    "subtitle": "5 Shades · Micro-Milled Pigments, Vitamin E",
+    "category": "makeup",
+    "subCategory": "Face",
+    "price": 382,
+    "mrp": 450,
+    "rating": 4.6,
+    "reviewCount": 96,
+    "inStock": true,
+    "tag": "Weekly Deal",
+    "visualForm": "jar",
+    "imageUrl": "https://media.beautiful.in/media/catalog/product/cache/7c9a3bac3226bb16a4e00479967ed6c2/8/9/8904052430148-1.png",
+    "surfaceTone": "#FDF3F7",
+    "accentTone": "#DB2777",
+    "description": "It's time to be unapologetically You with this eye pencil that's an all-rounder! Go rogue any way you like with All Rounder Pencil! The all-in-one kajal, eyeliner, and lip liner with waterproof formula are all you need to pull off your desired makeup looks.",
+    "howToUse": "Apply an even layer to clean skin or blend over makeup with fingertips, brush, or damp sponge.",
+    "keyIngredients": [
+      "Micro-Milled Pigments",
+      "Vitamin E",
+      "Skin-Conditioning Esters"
+    ],
+    "variants": [
+      {
+        "label": "Blingy Bronze",
+        "price": 382,
+        "mrp": 450,
+        "swatchHex": "#000000"
+      },
+      {
+        "label": "Rich Ruby",
+        "price": 388,
+        "mrp": 450,
+        "swatchHex": "#551015"
+      },
+      {
+        "label": "Innocent white",
+        "price": 382,
+        "mrp": 450,
+        "swatchHex": "#FEFEFE"
+      },
+      {
+        "label": "Sexy Silhouette",
+        "price": 382,
+        "mrp": 450,
+        "swatchHex": "#A91146"
+      },
+      {
+        "label": "Pitch Black",
+        "price": 382,
+        "mrp": 450,
+        "swatchHex": "#1F1F1F"
+      }
+    ]
+  },
+  {
+    "id": "bf-2266",
+    "slug": "colorbar-all-matte-eyeliner",
+    "brand": "Colorbar",
+    "name": "All-Matte Eyeliner",
+    "subtitle": "2 Shades · Micro-Milled Pigments, Vitamin E",
+    "category": "makeup",
+    "subCategory": "Eyes",
+    "price": 640,
+    "mrp": 750,
+    "rating": 4.6,
+    "reviewCount": 109,
+    "inStock": true,
+    "tag": "Weekly Deal",
+    "visualForm": "concealer",
+    "imageUrl": "https://media.beautiful.in/media/catalog/product/cache/7c9a3bac3226bb16a4e00479967ed6c2/8/9/8904052409625-1.png",
+    "surfaceTone": "#FDF3F7",
+    "accentTone": "#DB2777",
+    "description": "Our All Matte Eyeliner delivers a bold matte look that lasts up to 16 hours without flaking. Every stroke of the eyeliner is sharp, precise, deeply pigmented and pure magic. The quick-drying, smudge-proof and waterproof eyeliner fights humidity with ease. It is lightweight and smooth and glides on like butter. Kiss goodbye to all your eyeliner woes! And when in doubt just wing it.",
+    "howToUse": "Glide smoothly along the lash line or lid and blend cleanly before setting.",
+    "keyIngredients": [
+      "Micro-Milled Pigments",
+      "Vitamin E",
+      "Skin-Conditioning Esters"
+    ],
+    "variants": [
+      {
+        "label": "Matte Black",
+        "price": 640,
+        "mrp": 750,
+        "swatchHex": "#35363F"
+      },
+      {
+        "label": "Matte Blue",
+        "price": 640,
+        "mrp": 750,
+        "swatchHex": "#0032B0"
+      }
+    ]
+  },
+  {
+    "id": "bf-2267",
+    "slug": "colorbar-24hrs-wear-concealer-palette-medium-dark",
+    "brand": "Colorbar",
+    "name": "24Hrs Wear Concealer Palette- Medium Dark",
+    "subtitle": "Standard · Micro-Milled Pigments, Vitamin E",
+    "category": "makeup",
+    "subCategory": "Face",
+    "price": 1020,
+    "mrp": 1199,
+    "rating": 4.6,
+    "reviewCount": 122,
+    "inStock": true,
+    "tag": "Weekly Deal",
+    "visualForm": "serum",
+    "imageUrl": "https://media.beautiful.in/media/catalog/product/cache/7c9a3bac3226bb16a4e00479967ed6c2/8/9/8904052453635-2.jpg",
+    "galleryImages": [
+      "https://media.beautiful.in/media/catalog/product/cache/7c9a3bac3226bb16a4e00479967ed6c2/8/9/8904052453635-2.jpg",
+      "https://media.beautiful.in/media/catalog/product/cache/7c9a3bac3226bb16a4e00479967ed6c2/8/9/8904052453635-1.png",
+      "https://media.beautiful.in/media/catalog/product/cache/7c9a3bac3226bb16a4e00479967ed6c2/8/9/8904052453635-3.png",
+      "https://media.beautiful.in/media/catalog/product/cache/7c9a3bac3226bb16a4e00479967ed6c2/8/9/8904052453635-4.png",
+      "https://media.beautiful.in/media/catalog/product/cache/7c9a3bac3226bb16a4e00479967ed6c2/8/9/8904052453635-5.png",
+      "https://media.beautiful.in/media/catalog/product/cache/7c9a3bac3226bb16a4e00479967ed6c2/8/9/8904052453635-6.png"
+    ],
+    "surfaceTone": "#FDF3F7",
+    "accentTone": "#DB2777",
+    "description": "Discover the secret to a flawless complexion with our 3-in-1 concealer, color corrector and contour palette. The creamy formula blurs, conceals and smoothens out imperfections, giving the skin an airbrush effect. Enriched with Squalane and Jojoba Oil the formula reduces wrinkles and pores while hydrating and nourishing your skin. It also neutralizes the damage caused by UV light.",
+    "howToUse": "Apply an even layer to clean skin or blend over makeup with fingertips, brush, or damp sponge.",
+    "keyIngredients": [
+      "Micro-Milled Pigments",
+      "Vitamin E",
+      "Skin-Conditioning Esters"
+    ],
+    "variants": [
+      {
+        "label": "Standard",
+        "price": 1020,
+        "mrp": 1199
+      }
+    ]
+  },
+  {
+    "id": "bf-2268",
+    "slug": "colorbar-24hrs-wear-concealer-palette-light-medium",
+    "brand": "Colorbar",
+    "name": "24Hrs Wear Concealer Palette-Light Medium",
+    "subtitle": "Standard · Micro-Milled Pigments, Vitamin E",
+    "category": "makeup",
+    "subCategory": "Face",
+    "price": 1020,
+    "mrp": 1199,
+    "rating": 4.6,
+    "reviewCount": 135,
+    "inStock": true,
+    "tag": "Weekly Deal",
+    "visualForm": "serum",
+    "imageUrl": "https://media.beautiful.in/media/catalog/product/cache/7c9a3bac3226bb16a4e00479967ed6c2/8/9/8904052453628-2.jpg",
+    "galleryImages": [
+      "https://media.beautiful.in/media/catalog/product/cache/7c9a3bac3226bb16a4e00479967ed6c2/8/9/8904052453628-2.jpg",
+      "https://media.beautiful.in/media/catalog/product/cache/7c9a3bac3226bb16a4e00479967ed6c2/8/9/8904052453628-1.png",
+      "https://media.beautiful.in/media/catalog/product/cache/7c9a3bac3226bb16a4e00479967ed6c2/8/9/8904052453628-3.png",
+      "https://media.beautiful.in/media/catalog/product/cache/7c9a3bac3226bb16a4e00479967ed6c2/8/9/8904052453628-4.png",
+      "https://media.beautiful.in/media/catalog/product/cache/7c9a3bac3226bb16a4e00479967ed6c2/8/9/8904052453628-5.png",
+      "https://media.beautiful.in/media/catalog/product/cache/7c9a3bac3226bb16a4e00479967ed6c2/8/9/8904052453628-6.png"
+    ],
+    "surfaceTone": "#FDF3F7",
+    "accentTone": "#DB2777",
+    "description": "Discover the secret to a flawless complexion with our 3-in-1 concealer, color corrector and contour palette. The creamy formula blurs, conceals and smoothens out imperfections, giving the skin an airbrush effect. Enriched with Squalane and Jojoba Oil the formula reduces wrinkles and pores while hydrating and nourishing your skin. It also neutralizes the damage caused by UV light.",
+    "howToUse": "Apply an even layer to clean skin or blend over makeup with fingertips, brush, or damp sponge.",
+    "keyIngredients": [
+      "Micro-Milled Pigments",
+      "Vitamin E",
+      "Skin-Conditioning Esters"
+    ],
+    "variants": [
+      {
+        "label": "Standard",
+        "price": 1020,
+        "mrp": 1199
+      }
+    ]
+  },
+  {
+    "id": "bf-2269",
+    "slug": "colorbar-magic-water-primer",
+    "brand": "Colorbar",
+    "name": "Magic Water Primer",
+    "subtitle": "Standard · Hyaluronic Acid, Glacial Water",
+    "category": "makeup",
+    "subCategory": "Face",
+    "price": 728,
+    "mrp": 850,
+    "rating": 4.6,
+    "reviewCount": 148,
+    "inStock": true,
+    "tag": "Bestseller",
+    "visualForm": "serum",
+    "imageUrl": "https://media.beautiful.in/media/catalog/product/cache/7c9a3bac3226bb16a4e00479967ed6c2/8/9/8904052434528-1.jpeg",
+    "galleryImages": [
+      "https://media.beautiful.in/media/catalog/product/cache/7c9a3bac3226bb16a4e00479967ed6c2/8/9/8904052434528-1.jpeg",
+      "https://media.beautiful.in/media/catalog/product/cache/7c9a3bac3226bb16a4e00479967ed6c2/8/9/8904052434528-2.jpg",
+      "https://media.beautiful.in/media/catalog/product/cache/7c9a3bac3226bb16a4e00479967ed6c2/8/9/8904052434528-3.jpg",
+      "https://media.beautiful.in/media/catalog/product/cache/7c9a3bac3226bb16a4e00479967ed6c2/8/9/8904052434528-4.jpg",
+      "https://media.beautiful.in/media/catalog/product/cache/7c9a3bac3226bb16a4e00479967ed6c2/8/9/8904052434528-5.jpg",
+      "https://media.beautiful.in/media/catalog/product/cache/7c9a3bac3226bb16a4e00479967ed6c2/8/9/8904052434528-6.jpg"
+    ],
+    "surfaceTone": "#FDF3F7",
+    "accentTone": "#DB2777",
+    "description": "WATER BOMB Magic Water Primer is a silky, feather-light glow primer that delivers instant hydration and protection from pollutants. This innovative soft-pink gel bursts into water droplets and transforms your skin into a smooth canvas ideal for long-lasting makeup application.",
+    "howToUse": "Apply an even layer to clean skin or blend over makeup with fingertips, brush, or damp sponge.",
+    "keyIngredients": [
+      "Hyaluronic Acid",
+      "Glacial Water",
+      "Glycerin"
+    ],
+    "variants": [
+      {
+        "label": "Standard",
+        "price": 728,
+        "mrp": 850
+      }
+    ]
+  },
+  {
+    "id": "bf-2270",
+    "slug": "colorbar-thirst-quenching-masque",
+    "brand": "Colorbar",
+    "name": "Thirst Quenching Masque",
+    "subtitle": "Standard · Micro-Milled Pigments, Vitamin E",
+    "category": "makeup",
+    "subCategory": "Face",
+    "price": 807,
+    "mrp": 950,
+    "rating": 4.6,
+    "reviewCount": 161,
+    "inStock": true,
+    "tag": "Weekly Deal",
+    "visualForm": "jar",
+    "imageUrl": "https://media.beautiful.in/media/catalog/product/cache/7c9a3bac3226bb16a4e00479967ed6c2/8/9/8904052434511-1.png",
+    "galleryImages": [
+      "https://media.beautiful.in/media/catalog/product/cache/7c9a3bac3226bb16a4e00479967ed6c2/8/9/8904052434511-1.png",
+      "https://media.beautiful.in/media/catalog/product/cache/7c9a3bac3226bb16a4e00479967ed6c2/8/9/8904052434511-2.jpg",
+      "https://media.beautiful.in/media/catalog/product/cache/7c9a3bac3226bb16a4e00479967ed6c2/8/9/8904052434511-3.jpg",
+      "https://media.beautiful.in/media/catalog/product/cache/7c9a3bac3226bb16a4e00479967ed6c2/8/9/8904052434511-4.jpg",
+      "https://media.beautiful.in/media/catalog/product/cache/7c9a3bac3226bb16a4e00479967ed6c2/8/9/8904052434511-5.jpg",
+      "https://media.beautiful.in/media/catalog/product/cache/7c9a3bac3226bb16a4e00479967ed6c2/8/9/8904052434511-6.jpg"
+    ],
+    "surfaceTone": "#FDF3F7",
+    "accentTone": "#DB2777",
+    "description": "Thirst Quenching Masque is an overnight sleeping masque for dull, thirsty skin. This advanced, hydrating masque protects skin's own moisture barrier to enhance and revive its radiance. It is fully loaded with super-quenching actives in our exclusive 'H20 Vita Complex', that strengthens your skin's internal structure, transports water from the formula into your skin, and ' Resurrection plant ' that repairs skin.",
+    "howToUse": "Apply an even layer to clean skin or blend over makeup with fingertips, brush, or damp sponge.",
+    "keyIngredients": [
+      "Micro-Milled Pigments",
+      "Vitamin E",
+      "Skin-Conditioning Esters"
+    ],
+    "variants": [
+      {
+        "label": "Standard",
+        "price": 807,
+        "mrp": 950
+      }
+    ]
+  },
+  {
+    "id": "bf-2271",
+    "slug": "colorbar-magic-water-creme",
+    "brand": "Colorbar",
+    "name": "Magic Water Creme",
+    "subtitle": "Standard · Hyaluronic Acid, Glacial Water",
+    "category": "makeup",
+    "subCategory": "Face",
+    "price": 728,
+    "mrp": 850,
+    "rating": 4.6,
+    "reviewCount": 174,
+    "inStock": true,
+    "tag": "Bestseller",
+    "visualForm": "jar",
+    "imageUrl": "https://media.beautiful.in/media/catalog/product/cache/7c9a3bac3226bb16a4e00479967ed6c2/8/9/8904052434504-1.png",
+    "galleryImages": [
+      "https://media.beautiful.in/media/catalog/product/cache/7c9a3bac3226bb16a4e00479967ed6c2/8/9/8904052434504-1.png",
+      "https://media.beautiful.in/media/catalog/product/cache/7c9a3bac3226bb16a4e00479967ed6c2/8/9/8904052434504-2.jpg",
+      "https://media.beautiful.in/media/catalog/product/cache/7c9a3bac3226bb16a4e00479967ed6c2/8/9/8904052434504-3.jpg",
+      "https://media.beautiful.in/media/catalog/product/cache/7c9a3bac3226bb16a4e00479967ed6c2/8/9/8904052434504-4.jpg",
+      "https://media.beautiful.in/media/catalog/product/cache/7c9a3bac3226bb16a4e00479967ed6c2/8/9/8904052434504-5.jpg",
+      "https://media.beautiful.in/media/catalog/product/cache/7c9a3bac3226bb16a4e00479967ed6c2/8/9/8904052434504-6.jpg"
+    ],
+    "surfaceTone": "#FDF3F7",
+    "accentTone": "#DB2777",
+    "description": "Magic Water Creme is a weightless glow moisturiser that delivers instant and continuous hydration that lasts up to 72 Hrs*. With our exclusive 'H20 Vita Complex' that contains special actives and water from the Swiss Glaciers, this magic creme targets dry, dull lack-lustre skin to leave it moisture-locked and ready to glow! It is developed with technology that delivers 72 hours* of instant and continuous hydration de.",
+    "howToUse": "Apply an even layer to clean skin or blend over makeup with fingertips, brush, or damp sponge.",
+    "keyIngredients": [
+      "Hyaluronic Acid",
+      "Glacial Water",
+      "Glycerin"
+    ],
+    "variants": [
+      {
+        "label": "Standard",
+        "price": 728,
+        "mrp": 850
+      }
+    ]
+  },
+  {
+    "id": "bf-2272",
+    "slug": "colorbar-vita-hemp-restoring-balancing-body-milk-with-spf",
+    "brand": "Colorbar",
+    "name": "Vita Hemp Restoring & Balancing Body Milk With SPF",
+    "subtitle": "Standard · Hemp Seed Oil, Vitamin C",
+    "category": "makeup",
+    "subCategory": "Face",
+    "price": 344,
+    "mrp": 399,
+    "rating": 4.6,
+    "reviewCount": 187,
+    "inStock": true,
+    "tag": "Bestseller",
+    "visualForm": "jar",
+    "imageUrl": "https://media.beautiful.in/media/catalog/product/cache/7c9a3bac3226bb16a4e00479967ed6c2/8/9/8904052457435-1.png",
+    "galleryImages": [
+      "https://media.beautiful.in/media/catalog/product/cache/7c9a3bac3226bb16a4e00479967ed6c2/8/9/8904052457435-1.png",
+      "https://media.beautiful.in/media/catalog/product/cache/7c9a3bac3226bb16a4e00479967ed6c2/8/9/8904052457435-2.png",
+      "https://media.beautiful.in/media/catalog/product/cache/7c9a3bac3226bb16a4e00479967ed6c2/8/9/8904052457435-3.png",
+      "https://media.beautiful.in/media/catalog/product/cache/7c9a3bac3226bb16a4e00479967ed6c2/8/9/8904052457435-4.png",
+      "https://media.beautiful.in/media/catalog/product/cache/7c9a3bac3226bb16a4e00479967ed6c2/8/9/8904052457435-5.png"
+    ],
+    "surfaceTone": "#FDF3F7",
+    "accentTone": "#DB2777",
+    "description": "This body milk from heaven uses its superlight formula for magical suppleness, protection from Sun damage and to restore natural moisture. The cold pressed Hemp Seed Oil seeps deep into the skin to reduce dryness layer by layer and stimulate natural moisture production. Boosted with Vitamin E & SPF this miraculous body moisturiser protects from harmful UVA-UVB rays.",
+    "howToUse": "Apply an even layer to clean skin or blend over makeup with fingertips, brush, or damp sponge.",
+    "keyIngredients": [
+      "Hemp Seed Oil",
+      "Vitamin C",
+      "Niacinamide"
+    ],
+    "variants": [
+      {
+        "label": "Standard",
+        "price": 344,
+        "mrp": 399
+      }
+    ]
+  },
+  {
+    "id": "bf-2273",
+    "slug": "colorbar-vita-hemp-restoring-balancing-clay-mask",
+    "brand": "Colorbar",
+    "name": "Vita Hemp Restoring & Balancing Clay Mask",
+    "subtitle": "Standard · Hemp Seed Oil, Vitamin C",
+    "category": "makeup",
+    "subCategory": "Face",
+    "price": 594,
+    "mrp": 699,
+    "rating": 4.6,
+    "reviewCount": 200,
+    "inStock": true,
+    "tag": "Weekly Deal",
+    "visualForm": "jar",
+    "imageUrl": "https://media.beautiful.in/media/catalog/product/cache/7c9a3bac3226bb16a4e00479967ed6c2/8/9/8904052457213-1.jpg",
+    "galleryImages": [
+      "https://media.beautiful.in/media/catalog/product/cache/7c9a3bac3226bb16a4e00479967ed6c2/8/9/8904052457213-1.jpg",
+      "https://media.beautiful.in/media/catalog/product/cache/7c9a3bac3226bb16a4e00479967ed6c2/8/9/8904052457213-2.jpg",
+      "https://media.beautiful.in/media/catalog/product/cache/7c9a3bac3226bb16a4e00479967ed6c2/8/9/8904052457213-3.jpg",
+      "https://media.beautiful.in/media/catalog/product/cache/7c9a3bac3226bb16a4e00479967ed6c2/8/9/8904052457213-4.jpg",
+      "https://media.beautiful.in/media/catalog/product/cache/7c9a3bac3226bb16a4e00479967ed6c2/8/9/8904052457213-5.jpg",
+      "https://media.beautiful.in/media/catalog/product/cache/7c9a3bac3226bb16a4e00479967ed6c2/8/9/8904052457213-6.jpg"
+    ],
+    "surfaceTone": "#FDF3F7",
+    "accentTone": "#DB2777",
+    "description": "Created out of the magical powers of Brazilian Green Clay, this face mask detoxifies the skin by exfoliating dead skin, extracting oil and dirt from pores, and leaving the skin fresh and and 100% rejuvenated. Enriched with Cold Pressed Hemp Seed Oil, Moroccan Argan Oil, Almond Oil, Pentavitin & Hyaluronic Acid, this one maintains optimum skin hydration.",
+    "howToUse": "Apply an even layer to clean skin or blend over makeup with fingertips, brush, or damp sponge.",
+    "keyIngredients": [
+      "Hemp Seed Oil",
+      "Vitamin C",
+      "Niacinamide"
+    ],
+    "variants": [
+      {
+        "label": "Standard",
+        "price": 594,
+        "mrp": 699
+      }
+    ]
+  },
+  {
+    "id": "bf-2274",
+    "slug": "colorbar-vita-hemp-restoring-balancing-sleeping-mask",
+    "brand": "Colorbar",
+    "name": "Vita Hemp Restoring & Balancing Sleeping Mask",
+    "subtitle": "Standard · Hemp Seed Oil, Vitamin C",
+    "category": "makeup",
+    "subCategory": "Face",
+    "price": 594,
+    "mrp": 699,
+    "rating": 4.6,
+    "reviewCount": 73,
+    "inStock": true,
+    "tag": "Weekly Deal",
+    "visualForm": "jar",
+    "imageUrl": "https://media.beautiful.in/media/catalog/product/cache/7c9a3bac3226bb16a4e00479967ed6c2/8/9/8904052457206-1.png",
+    "galleryImages": [
+      "https://media.beautiful.in/media/catalog/product/cache/7c9a3bac3226bb16a4e00479967ed6c2/8/9/8904052457206-1.png",
+      "https://media.beautiful.in/media/catalog/product/cache/7c9a3bac3226bb16a4e00479967ed6c2/8/9/8904052457206-2.png",
+      "https://media.beautiful.in/media/catalog/product/cache/7c9a3bac3226bb16a4e00479967ed6c2/8/9/8904052457206-3.png",
+      "https://media.beautiful.in/media/catalog/product/cache/7c9a3bac3226bb16a4e00479967ed6c2/8/9/8904052457206-4.png",
+      "https://media.beautiful.in/media/catalog/product/cache/7c9a3bac3226bb16a4e00479967ed6c2/8/9/8904052457206-5.png",
+      "https://media.beautiful.in/media/catalog/product/cache/7c9a3bac3226bb16a4e00479967ed6c2/8/9/8904052457206-6.png"
+    ],
+    "surfaceTone": "#FDF3F7",
+    "accentTone": "#DB2777",
+    "description": "See and feel a magical transformation overnight with our sleeping mask. This multitasker fights signs of ageing, hydrates & moisturises the skin while making the skin firmer, brighter & plumper. This magic spell uses the powers of Vitamin A or Retinol to boost collagen, Vitamin C to brighten skin, and Vitamin B3 or Niacinamide to reduce appearance of enlarged pores, blemishes & pigmentation.",
+    "howToUse": "Apply an even layer to clean skin or blend over makeup with fingertips, brush, or damp sponge.",
+    "keyIngredients": [
+      "Hemp Seed Oil",
+      "Vitamin C",
+      "Niacinamide"
+    ],
+    "variants": [
+      {
+        "label": "Standard",
+        "price": 594,
+        "mrp": 699
+      }
+    ]
+  },
+  {
+    "id": "bf-2275",
+    "slug": "colorbar-restoring-balancing-face-scrub",
+    "brand": "Colorbar",
+    "name": "Restoring & Balancing Face Scrub",
+    "subtitle": "Standard · Micro-Milled Pigments, Vitamin E",
+    "category": "makeup",
+    "subCategory": "Face",
+    "price": 420,
+    "mrp": 495,
+    "rating": 4.6,
+    "reviewCount": 86,
+    "inStock": true,
+    "tag": "Weekly Deal",
+    "visualForm": "jar",
+    "imageUrl": "https://media.beautiful.in/media/catalog/product/cache/7c9a3bac3226bb16a4e00479967ed6c2/8/9/8904052451648-1.jpg",
+    "galleryImages": [
+      "https://media.beautiful.in/media/catalog/product/cache/7c9a3bac3226bb16a4e00479967ed6c2/8/9/8904052451648-1.jpg",
+      "https://media.beautiful.in/media/catalog/product/cache/7c9a3bac3226bb16a4e00479967ed6c2/8/9/8904052451648-2.jpg",
+      "https://media.beautiful.in/media/catalog/product/cache/7c9a3bac3226bb16a4e00479967ed6c2/8/9/8904052451648-3.png",
+      "https://media.beautiful.in/media/catalog/product/cache/7c9a3bac3226bb16a4e00479967ed6c2/8/9/8904052451648-4.png",
+      "https://media.beautiful.in/media/catalog/product/cache/7c9a3bac3226bb16a4e00479967ed6c2/8/9/8904052451648-5.png",
+      "https://media.beautiful.in/media/catalog/product/cache/7c9a3bac3226bb16a4e00479967ed6c2/8/9/8904052451648-6.png"
+    ],
+    "surfaceTone": "#FDF3F7",
+    "accentTone": "#DB2777",
+    "description": "A gentle spell of a face scrub, this one efficiently exfoliates all dead skin and makes unwanted impurities vanish from the top layer of the skin! With its magical blend of cold pressed Hemp Seed oil, Vitamin C and Hyaluronic Acid, the potion restores the skin's natural glow while leaving it supple and soft.",
+    "howToUse": "Apply an even layer to clean skin or blend over makeup with fingertips, brush, or damp sponge.",
+    "keyIngredients": [
+      "Micro-Milled Pigments",
+      "Vitamin E",
+      "Skin-Conditioning Esters"
+    ],
+    "variants": [
+      {
+        "label": "Standard",
+        "price": 420,
+        "mrp": 495
+      }
+    ]
+  },
+  {
+    "id": "bf-2276",
+    "slug": "colorbar-hemp-vitamin-c-restoring-balancing-foaming-face-wash",
+    "brand": "Colorbar",
+    "name": "HEMP + VITAMIN C Restoring & Balancing Foaming Face Wash",
+    "subtitle": "Standard · Hemp Seed Oil, Vitamin C",
+    "category": "makeup",
+    "subCategory": "Face",
+    "price": 470,
+    "mrp": 550,
+    "rating": 4.6,
+    "reviewCount": 99,
+    "inStock": true,
+    "tag": "Weekly Deal",
+    "visualForm": "jar",
+    "imageUrl": "https://media.beautiful.in/media/catalog/product/cache/7c9a3bac3226bb16a4e00479967ed6c2/8/9/8904052451631-1.png",
+    "galleryImages": [
+      "https://media.beautiful.in/media/catalog/product/cache/7c9a3bac3226bb16a4e00479967ed6c2/8/9/8904052451631-1.png",
+      "https://media.beautiful.in/media/catalog/product/cache/7c9a3bac3226bb16a4e00479967ed6c2/8/9/8904052451631-2.png",
+      "https://media.beautiful.in/media/catalog/product/cache/7c9a3bac3226bb16a4e00479967ed6c2/8/9/8904052451631-3.png",
+      "https://media.beautiful.in/media/catalog/product/cache/7c9a3bac3226bb16a4e00479967ed6c2/8/9/8904052451631-4.png",
+      "https://media.beautiful.in/media/catalog/product/cache/7c9a3bac3226bb16a4e00479967ed6c2/8/9/8904052451631-5.png",
+      "https://media.beautiful.in/media/catalog/product/cache/7c9a3bac3226bb16a4e00479967ed6c2/8/9/8904052451631-6.png"
+    ],
+    "surfaceTone": "#FDF3F7",
+    "accentTone": "#DB2777",
+    "description": "Start your day and end it on a high note, magicians! Enriched with the magical goodness of cold pressed Hemp Seed oil and Vitamin C, our gentle foaming face effortlessly reaches deep into the pores with the help of its soft built-in brush to make excess oil, remove impurities and dirt disappear. Poof! All without disturbing your skin's natural moisture barrier.",
+    "howToUse": "Apply an even layer to clean skin or blend over makeup with fingertips, brush, or damp sponge.",
+    "keyIngredients": [
+      "Hemp Seed Oil",
+      "Vitamin C",
+      "Niacinamide"
+    ],
+    "variants": [
+      {
+        "label": "Standard",
+        "price": 470,
+        "mrp": 550
+      }
+    ]
+  },
+  {
+    "id": "bf-2277",
+    "slug": "colorbar-restoring-balancing-night-oil",
+    "brand": "Colorbar",
+    "name": "Restoring & Balancing Night Oil",
+    "subtitle": "Standard · Micro-Milled Pigments, Vitamin E",
+    "category": "makeup",
+    "subCategory": "Face",
+    "price": 595,
+    "mrp": 699,
+    "rating": 4.6,
+    "reviewCount": 112,
+    "inStock": true,
+    "tag": "Weekly Deal",
+    "visualForm": "serum",
+    "imageUrl": "https://media.beautiful.in/media/catalog/product/cache/7c9a3bac3226bb16a4e00479967ed6c2/8/9/8904052447924-1.jpg",
+    "surfaceTone": "#FDF3F7",
+    "accentTone": "#DB2777",
+    "description": "This face oil is set to take your Beauty Sleep to the next level! The Colorbar Hemp Seed Facial Oil is a blessing for your skin owing to its exceptionally lightweight texture. It quickly absorbs into your skin, keeping it non-sticky and ensuring a radiant and natural glow when you wake up. The lightweight composition of this face oil makes it the perfect solution for all seasons and skin types.",
+    "howToUse": "Apply an even layer to clean skin or blend over makeup with fingertips, brush, or damp sponge.",
+    "keyIngredients": [
+      "Micro-Milled Pigments",
+      "Vitamin E",
+      "Skin-Conditioning Esters"
+    ],
+    "variants": [
+      {
+        "label": "Standard",
+        "price": 595,
+        "mrp": 699
+      }
+    ]
+  },
+  {
+    "id": "bf-2278",
+    "slug": "colorbar-restoring-balancing-milk-serum",
+    "brand": "Colorbar",
+    "name": "Restoring & Balancing Milk Serum",
+    "subtitle": "Standard · Micro-Milled Pigments, Vitamin E",
+    "category": "makeup",
+    "subCategory": "Face",
+    "price": 596,
+    "mrp": 695,
+    "rating": 4.6,
+    "reviewCount": 125,
+    "inStock": true,
+    "tag": "Bestseller",
+    "visualForm": "serum",
+    "imageUrl": "https://media.beautiful.in/media/catalog/product/cache/7c9a3bac3226bb16a4e00479967ed6c2/8/9/8904052447900-1.jpg",
+    "surfaceTone": "#FDF3F7",
+    "accentTone": "#DB2777",
+    "description": "Give your skin the right kinda high with Vita Hemp Milk Serum! A lightweight milky face serum designed for quick absorption, our Restoring & Balancing Milk Serum is perfect for all skin types and seasons. Let your skin experience the perfect blend of deeply nourishing, moisturizing, and anti-aging benefits. This face serum initiates a skin-repairing process and leaves it looking rejuvenated, healthier, and livelier.",
+    "howToUse": "Apply an even layer to clean skin or blend over makeup with fingertips, brush, or damp sponge.",
+    "keyIngredients": [
+      "Micro-Milled Pigments",
+      "Vitamin E",
+      "Skin-Conditioning Esters"
+    ],
+    "variants": [
+      {
+        "label": "Standard",
+        "price": 596,
+        "mrp": 695
+      }
+    ]
+  },
+  {
+    "id": "bf-2279",
+    "slug": "colorbar-ultimate-micellar-cleansing-water",
+    "brand": "Colorbar",
+    "name": "Ultimate Micellar Cleansing Water",
+    "subtitle": "Standard · Micro-Milled Pigments, Vitamin E",
+    "category": "makeup",
+    "subCategory": "Face",
+    "price": 259,
+    "mrp": 299,
+    "rating": 4.6,
+    "reviewCount": 138,
+    "inStock": true,
+    "tag": "Bestseller",
+    "visualForm": "jar",
+    "imageUrl": "https://media.beautiful.in/media/catalog/product/cache/7c9a3bac3226bb16a4e00479967ed6c2/8/9/8904052457459-1.png",
+    "galleryImages": [
+      "https://media.beautiful.in/media/catalog/product/cache/7c9a3bac3226bb16a4e00479967ed6c2/8/9/8904052457459-1.png",
+      "https://media.beautiful.in/media/catalog/product/cache/7c9a3bac3226bb16a4e00479967ed6c2/8/9/8904052457459-2.png",
+      "https://media.beautiful.in/media/catalog/product/cache/7c9a3bac3226bb16a4e00479967ed6c2/8/9/8904052457459-3.png",
+      "https://media.beautiful.in/media/catalog/product/cache/7c9a3bac3226bb16a4e00479967ed6c2/8/9/8904052457459-4.png",
+      "https://media.beautiful.in/media/catalog/product/cache/7c9a3bac3226bb16a4e00479967ed6c2/8/9/8904052457459-5.png"
+    ],
+    "surfaceTone": "#FDF3F7",
+    "accentTone": "#DB2777",
+    "description": "A makeup remover that works like magic. Erase your makeup with just a flick of a wipe. Poof! And it's all gone! The Ultimate Micellar Cleansing Water comes with a cutting-edge combination of purified water and cleansing molecule that leaves your face clean without water.",
+    "howToUse": "Apply an even layer to clean skin or blend over makeup with fingertips, brush, or damp sponge.",
+    "keyIngredients": [
+      "Micro-Milled Pigments",
+      "Vitamin E",
+      "Skin-Conditioning Esters"
+    ],
+    "variants": [
+      {
+        "label": "Standard",
+        "price": 259,
+        "mrp": 299
+      }
+    ]
+  },
+  {
+    "id": "bf-2280",
+    "slug": "colorbar-ultimate-eye-liner-black",
+    "brand": "Colorbar",
+    "name": "Ultimate Eye Liner - Black",
+    "subtitle": "Standard · Micro-Milled Pigments, Vitamin E",
+    "category": "makeup",
+    "subCategory": "Eyes",
+    "price": 640,
+    "mrp": 750,
+    "rating": 4.6,
+    "reviewCount": 151,
+    "inStock": true,
+    "tag": "Weekly Deal",
+    "visualForm": "concealer",
+    "imageUrl": "https://media.beautiful.in/media/catalog/product/cache/7c9a3bac3226bb16a4e00479967ed6c2/8/9/8904052447160-1.png",
+    "galleryImages": [
+      "https://media.beautiful.in/media/catalog/product/cache/7c9a3bac3226bb16a4e00479967ed6c2/8/9/8904052447160-1.png",
+      "https://media.beautiful.in/media/catalog/product/cache/7c9a3bac3226bb16a4e00479967ed6c2/8/9/8904052447160-2.png",
+      "https://media.beautiful.in/media/catalog/product/cache/7c9a3bac3226bb16a4e00479967ed6c2/8/9/8904052447160-3.png",
+      "https://media.beautiful.in/media/catalog/product/cache/7c9a3bac3226bb16a4e00479967ed6c2/8/9/8904052447160-4.png",
+      "https://media.beautiful.in/media/catalog/product/cache/7c9a3bac3226bb16a4e00479967ed6c2/8/9/8904052447160-5.png",
+      "https://media.beautiful.in/media/catalog/product/cache/7c9a3bac3226bb16a4e00479967ed6c2/8/9/8904052447160-6.png"
+    ],
+    "surfaceTone": "#FDF3F7",
+    "accentTone": "#DB2777",
+    "description": "Intensely pigmented high precision felt-tip eyeliner that lasts up to 16 hours. Define all eyeliner styles from a simple swipe to a show-stopping wing with its deep and precise black strokes. Lightweight, quick-drying formula with a glossy finish, both waterproof and smudgeproof.",
+    "howToUse": "Glide smoothly along the lash line or lid and blend cleanly before setting.",
+    "keyIngredients": [
+      "Micro-Milled Pigments",
+      "Vitamin E",
+      "Skin-Conditioning Esters"
+    ],
+    "variants": [
+      {
+        "label": "Standard",
+        "price": 640,
+        "mrp": 750
+      }
+    ]
+  },
+  {
+    "id": "bf-2281",
+    "slug": "colorbar-ultimate-cutie-nail-enamel-remover-red",
+    "brand": "Colorbar",
+    "name": "Ultimate Cutie Nail Enamel Remover - Red",
+    "subtitle": "Standard · Resin Polymer, Vitamin E",
+    "category": "makeup",
+    "subCategory": "Nails",
+    "price": 154,
+    "mrp": 175,
+    "rating": 4.6,
+    "reviewCount": 164,
+    "inStock": true,
+    "tag": "Bestseller",
+    "visualForm": "concealer",
+    "imageUrl": "https://media.beautiful.in/media/catalog/product/cache/7c9a3bac3226bb16a4e00479967ed6c2/8/9/8904052450856-1.jpg",
+    "surfaceTone": "#FDF3F7",
+    "accentTone": "#DB2777",
+    "description": "Colorbar was the first to introduce sponge based dip nail enamel remover in India which was loved & appreciated by all. After its huge success, we are excited to bring to you a mini version of the Ultimate Nail Enamel Remover. You now have the easiest, fastest, no-mess way to erase old polish in cute mini size. Takes off the darkest shade effortlessly in just one dip. Available in 2 variants, Classic and Bloom.",
+    "howToUse": "Apply two thin coats over clean dry nails or use remover wipes gently across each nail.",
+    "keyIngredients": [
+      "Resin Polymer",
+      "Vitamin E",
+      "Sweet Almond Oil"
+    ],
+    "variants": [
+      {
+        "label": "Standard",
+        "price": 154,
+        "mrp": 175
+      }
+    ]
+  },
+  {
+    "id": "bf-2282",
+    "slug": "colorbar-timeless-lift-miracle-lifting-serum",
+    "brand": "Colorbar",
+    "name": "Timeless Lift Miracle Lifting Serum",
+    "subtitle": "Standard · Botanical Collagen, Hyaluronic Acid",
+    "category": "makeup",
+    "subCategory": "Face",
+    "price": 1020,
+    "mrp": 1200,
+    "rating": 4.6,
+    "reviewCount": 177,
+    "inStock": true,
+    "tag": "Weekly Deal",
+    "visualForm": "serum",
+    "imageUrl": "https://media.beautiful.in/media/catalog/product/cache/7c9a3bac3226bb16a4e00479967ed6c2/8/9/8904052430759-1.png",
+    "galleryImages": [
+      "https://media.beautiful.in/media/catalog/product/cache/7c9a3bac3226bb16a4e00479967ed6c2/8/9/8904052430759-1.png",
+      "https://media.beautiful.in/media/catalog/product/cache/7c9a3bac3226bb16a4e00479967ed6c2/8/9/8904052430759-2.jpg",
+      "https://media.beautiful.in/media/catalog/product/cache/7c9a3bac3226bb16a4e00479967ed6c2/8/9/8904052430759-3.jpg"
+    ],
+    "surfaceTone": "#FDF3F7",
+    "accentTone": "#DB2777",
+    "description": "It's not just a serum, it's the ultimate secret to youthful and glowing skin. Feel the power of VitaLift - a patented complex rich in skin-loving nutrients that boost collagen production and prevent visible signs of aging. Our specialist face serum contains highly concentrated actives that penetrate deeply to promote cell regeneration and repair your skin from within.",
+    "howToUse": "Apply an even layer to clean skin or blend over makeup with fingertips, brush, or damp sponge.",
+    "keyIngredients": [
+      "Botanical Collagen",
+      "Hyaluronic Acid",
+      "Vitamin E"
+    ],
+    "variants": [
+      {
+        "label": "Standard",
+        "price": 1020,
+        "mrp": 1200
+      }
+    ]
+  },
+  {
+    "id": "bf-2283",
+    "slug": "colorbar-timeless-lift-miracle-pore-minimizing-mist",
+    "brand": "Colorbar",
+    "name": "Timeless Lift Miracle Pore Minimizing Mist",
+    "subtitle": "Standard · Botanical Collagen, Hyaluronic Acid",
+    "category": "makeup",
+    "subCategory": "Face",
+    "price": 841,
+    "mrp": 990,
+    "rating": 4.6,
+    "reviewCount": 190,
+    "inStock": true,
+    "tag": "Weekly Deal",
+    "visualForm": "jar",
+    "imageUrl": "https://media.beautiful.in/media/catalog/product/cache/7c9a3bac3226bb16a4e00479967ed6c2/8/9/8904052432876-1.jpg",
+    "galleryImages": [
+      "https://media.beautiful.in/media/catalog/product/cache/7c9a3bac3226bb16a4e00479967ed6c2/8/9/8904052432876-1.jpg",
+      "https://media.beautiful.in/media/catalog/product/cache/7c9a3bac3226bb16a4e00479967ed6c2/8/9/8904052432876-2.jpg"
+    ],
+    "surfaceTone": "#FDF3F7",
+    "accentTone": "#DB2777",
+    "description": "Feel the power of VitaLift - a patented complex rich in skin-loving nutrients that boost collagen production and prevent visible signs of ageing. Our anti-ageing mist has a feather-light formula that hydrates your skin to minimize the appearance of fine lines and pores. Its unique blend of vitamins prepares your skin for the rapid action of our highly concentrated anti-ageing serum. No parabens.",
+    "howToUse": "Apply an even layer to clean skin or blend over makeup with fingertips, brush, or damp sponge.",
+    "keyIngredients": [
+      "Botanical Collagen",
+      "Hyaluronic Acid",
+      "Vitamin E"
+    ],
+    "variants": [
+      {
+        "label": "Standard",
+        "price": 841,
+        "mrp": 990
+      }
+    ]
+  },
+  {
+    "id": "bf-2284",
+    "slug": "colorbar-timeless-lift-miracle-cleanser",
+    "brand": "Colorbar",
+    "name": "Timeless Lift Miracle Cleanser",
+    "subtitle": "Standard · Botanical Collagen, Hyaluronic Acid",
+    "category": "makeup",
+    "subCategory": "Face",
+    "price": 841,
+    "mrp": 990,
+    "rating": 4.6,
+    "reviewCount": 203,
+    "inStock": true,
+    "tag": "Weekly Deal",
+    "visualForm": "jar",
+    "imageUrl": "https://media.beautiful.in/media/catalog/product/cache/7c9a3bac3226bb16a4e00479967ed6c2/8/9/8904052430766-1.png",
+    "galleryImages": [
+      "https://media.beautiful.in/media/catalog/product/cache/7c9a3bac3226bb16a4e00479967ed6c2/8/9/8904052430766-1.png",
+      "https://media.beautiful.in/media/catalog/product/cache/7c9a3bac3226bb16a4e00479967ed6c2/8/9/8904052430766-2.png",
+      "https://media.beautiful.in/media/catalog/product/cache/7c9a3bac3226bb16a4e00479967ed6c2/8/9/8904052430766-3.jpg",
+      "https://media.beautiful.in/media/catalog/product/cache/7c9a3bac3226bb16a4e00479967ed6c2/8/9/8904052430766-4.jpg"
+    ],
+    "surfaceTone": "#FDF3F7",
+    "accentTone": "#DB2777",
+    "description": "A splash of youthfulness to kickstart your day. Only with this gentle foam cleanser! Treat your skin to this refreshing foam cleanser every day. Our gentle yet rich foaming face cleanser eliminates dirt, grime, and extra surface cells from your skin that accelerate the signs of aging like wrinkles and fine lines.",
+    "howToUse": "Apply an even layer to clean skin or blend over makeup with fingertips, brush, or damp sponge.",
+    "keyIngredients": [
+      "Botanical Collagen",
+      "Hyaluronic Acid",
+      "Vitamin E"
+    ],
+    "variants": [
+      {
+        "label": "Standard",
+        "price": 841,
+        "mrp": 990
+      }
+    ]
+  },
+  {
+    "id": "bf-2285",
+    "slug": "colorbar-timeless-lift-miracle-under-eye-recovery-concentrate",
+    "brand": "Colorbar",
+    "name": "Timeless Lift Miracle Under-Eye Recovery Concentrate",
+    "subtitle": "Standard · Botanical Collagen, Hyaluronic Acid",
+    "category": "makeup",
+    "subCategory": "Eyes",
+    "price": 841,
+    "mrp": 990,
+    "rating": 4.6,
+    "reviewCount": 76,
+    "inStock": true,
+    "tag": "Weekly Deal",
+    "visualForm": "concealer",
+    "imageUrl": "https://media.beautiful.in/media/catalog/product/cache/7c9a3bac3226bb16a4e00479967ed6c2/8/9/8904052430780-1.jpg",
+    "surfaceTone": "#FDF3F7",
+    "accentTone": "#DB2777",
+    "description": "Feel the power of VitaLift - a patented complex rich in skin-loving nutrients that boost collagen production and prevent visible signs of ageing. Our delicate under-eye concentrate is loaded with vitamins that stimulate microcirculation to nourish the delicate under-eye area from within. Bye bye bags, shadows, and wrinkles! No parabens. No artificial fragrances. Only miracles. Formulated in Italy.",
+    "howToUse": "Glide smoothly along the lash line or lid and blend cleanly before setting.",
+    "keyIngredients": [
+      "Botanical Collagen",
+      "Hyaluronic Acid",
+      "Vitamin E"
+    ],
+    "variants": [
+      {
+        "label": "Standard",
+        "price": 841,
+        "mrp": 990
+      }
+    ]
+  },
+  {
+    "id": "bf-2286",
+    "slug": "colorbar-timeless-lift-miracle-lifting-day-creme",
+    "brand": "Colorbar",
+    "name": "Timeless Lift Miracle Lifting Day Creme",
+    "subtitle": "Standard · Botanical Collagen, Hyaluronic Acid",
+    "category": "makeup",
+    "subCategory": "Face",
+    "price": 1153,
+    "mrp": 1350,
+    "rating": 4.6,
+    "reviewCount": 89,
+    "inStock": true,
+    "tag": "Weekly Deal",
+    "visualForm": "jar",
+    "imageUrl": "https://media.beautiful.in/media/catalog/product/cache/7c9a3bac3226bb16a4e00479967ed6c2/8/9/8904052430797-1.jpg",
+    "galleryImages": [
+      "https://media.beautiful.in/media/catalog/product/cache/7c9a3bac3226bb16a4e00479967ed6c2/8/9/8904052430797-1.jpg",
+      "https://media.beautiful.in/media/catalog/product/cache/7c9a3bac3226bb16a4e00479967ed6c2/8/9/8904052430797-2.jpg",
+      "https://media.beautiful.in/media/catalog/product/cache/7c9a3bac3226bb16a4e00479967ed6c2/8/9/8904052430797-3.jpg",
+      "https://media.beautiful.in/media/catalog/product/cache/7c9a3bac3226bb16a4e00479967ed6c2/8/9/8904052430797-4.jpg"
+    ],
+    "surfaceTone": "#FDF3F7",
+    "accentTone": "#DB2777",
+    "description": "Daytime skincare routine sorted with Timeless Lift Miracle Lifting Day Creme! Our miracle of a day cream is armored with VitaLift - a patented complex enriched with highly beneficial ingredients for the skin. Since this complex gives a major boost to collagen synthesis, this moisturizing day cream also prevents premature signs of aging from appearing on your skin.",
+    "howToUse": "Apply an even layer to clean skin or blend over makeup with fingertips, brush, or damp sponge.",
+    "keyIngredients": [
+      "Botanical Collagen",
+      "Hyaluronic Acid",
+      "Vitamin E"
+    ],
+    "variants": [
+      {
+        "label": "Standard",
+        "price": 1153,
+        "mrp": 1350
+      }
+    ]
+  },
+  {
+    "id": "bf-2287",
+    "slug": "colorbar-sheer-touch-mattifying-loose-powder",
+    "brand": "Colorbar",
+    "name": "Sheer Touch Mattifying Loose Powder",
+    "subtitle": "Standard · Micro-Milled Pigments, Vitamin E",
+    "category": "makeup",
+    "subCategory": "Face",
+    "price": 749,
+    "mrp": 875,
+    "rating": 4.6,
+    "reviewCount": 102,
+    "inStock": true,
+    "tag": "Bestseller",
+    "visualForm": "jar",
+    "imageUrl": "https://media.beautiful.in/media/catalog/product/cache/7c9a3bac3226bb16a4e00479967ed6c2/8/9/8904052411093-1.png",
+    "galleryImages": [
+      "https://media.beautiful.in/media/catalog/product/cache/7c9a3bac3226bb16a4e00479967ed6c2/8/9/8904052411093-1.png",
+      "https://media.beautiful.in/media/catalog/product/cache/7c9a3bac3226bb16a4e00479967ed6c2/8/9/8904052411093-2.png",
+      "https://media.beautiful.in/media/catalog/product/cache/7c9a3bac3226bb16a4e00479967ed6c2/8/9/8904052411093-3.png"
+    ],
+    "surfaceTone": "#FDF3F7",
+    "accentTone": "#DB2777",
+    "description": "Hot summer days, humid rainy days, warm clubbing nights â€“ meet your matte. A dreamy finish is no longer a dream with our Sheer Touch Mattifying Loose Powder. Prolong the stay of your makeup and look photo-perfect all day long with this loose powder from Colorbar. Our Sheer Touch Mattifying Loose Powder leaves behind an intense matte finish that banishes oily and shiny spots from your face.",
+    "howToUse": "Apply an even layer to clean skin or blend over makeup with fingertips, brush, or damp sponge.",
+    "keyIngredients": [
+      "Micro-Milled Pigments",
+      "Vitamin E",
+      "Skin-Conditioning Esters"
+    ],
+    "variants": [
+      {
+        "label": "Standard",
+        "price": 749,
+        "mrp": 875
+      }
+    ]
+  },
+  {
+    "id": "bf-2288",
+    "slug": "colorbar-sexy-twosome-highlighter",
+    "brand": "Colorbar",
+    "name": "Sexy Twosome Highlighter",
+    "subtitle": "Standard · Micro-Milled Pigments, Vitamin E",
+    "category": "makeup",
+    "subCategory": "Face",
+    "price": 640,
+    "mrp": 750,
+    "rating": 4.6,
+    "reviewCount": 115,
+    "inStock": true,
+    "tag": "Weekly Deal",
+    "visualForm": "jar",
+    "imageUrl": "https://media.beautiful.in/media/catalog/product/cache/7c9a3bac3226bb16a4e00479967ed6c2/8/9/8904052453611-1.png",
+    "galleryImages": [
+      "https://media.beautiful.in/media/catalog/product/cache/7c9a3bac3226bb16a4e00479967ed6c2/8/9/8904052453611-1.png",
+      "https://media.beautiful.in/media/catalog/product/cache/7c9a3bac3226bb16a4e00479967ed6c2/8/9/8904052453611-2.png",
+      "https://media.beautiful.in/media/catalog/product/cache/7c9a3bac3226bb16a4e00479967ed6c2/8/9/8904052453611-3.jpg",
+      "https://media.beautiful.in/media/catalog/product/cache/7c9a3bac3226bb16a4e00479967ed6c2/8/9/8904052453611-4.png",
+      "https://media.beautiful.in/media/catalog/product/cache/7c9a3bac3226bb16a4e00479967ed6c2/8/9/8904052453611-5.jpg",
+      "https://media.beautiful.in/media/catalog/product/cache/7c9a3bac3226bb16a4e00479967ed6c2/8/9/8904052453611-6.jpg"
+    ],
+    "surfaceTone": "#FDF3F7",
+    "accentTone": "#DB2777",
+    "description": "A multi-dimensional highlighter duo that enhances the look of skin with reflective finishes ranging from a soft, luminous glow to amped-up shine. Its ultra-fine, light-diffusing particles deliver buildable intensity and melts seamlessly with every skin tone. Like a veil of light, it illuminates your face with a weightless feel.A gorgeous glow is just a sweep away!",
+    "howToUse": "Apply an even layer to clean skin or blend over makeup with fingertips, brush, or damp sponge.",
+    "keyIngredients": [
+      "Micro-Milled Pigments",
+      "Vitamin E",
+      "Skin-Conditioning Esters"
+    ],
+    "variants": [
+      {
+        "label": "Standard",
+        "price": 640,
+        "mrp": 750
+      }
+    ]
+  },
+  {
+    "id": "bf-2289",
+    "slug": "colorbar-pro-hydration-booster-serum",
+    "brand": "Colorbar",
+    "name": "Pro Hydration Booster Serum",
+    "subtitle": "Standard · Micro-Milled Pigments, Vitamin E",
+    "category": "makeup",
+    "subCategory": "Face",
+    "price": 594,
+    "mrp": 699,
+    "rating": 4.6,
+    "reviewCount": 128,
+    "inStock": true,
+    "tag": "Weekly Deal",
+    "visualForm": "serum",
+    "imageUrl": "https://media.beautiful.in/media/catalog/product/cache/7c9a3bac3226bb16a4e00479967ed6c2/8/9/8904052451044-1.jpg",
+    "galleryImages": [
+      "https://media.beautiful.in/media/catalog/product/cache/7c9a3bac3226bb16a4e00479967ed6c2/8/9/8904052451044-1.jpg",
+      "https://media.beautiful.in/media/catalog/product/cache/7c9a3bac3226bb16a4e00479967ed6c2/8/9/8904052451044-2.png",
+      "https://media.beautiful.in/media/catalog/product/cache/7c9a3bac3226bb16a4e00479967ed6c2/8/9/8904052451044-3.jpg",
+      "https://media.beautiful.in/media/catalog/product/cache/7c9a3bac3226bb16a4e00479967ed6c2/8/9/8904052451044-4.png",
+      "https://media.beautiful.in/media/catalog/product/cache/7c9a3bac3226bb16a4e00479967ed6c2/8/9/8904052451044-5.jpg",
+      "https://media.beautiful.in/media/catalog/product/cache/7c9a3bac3226bb16a4e00479967ed6c2/8/9/8904052451044-6.jpg"
+    ],
+    "surfaceTone": "#FDF3F7",
+    "accentTone": "#DB2777",
+    "description": "Stay happily hydrated with Pro Hydration Booster Serum! To quench your skin's hydration needs, we are here with our pro hydrating serum. The non-sticky and lightweight face serum is enriched with Hyaluronic Acid and Vitamin B5 and provides superlight oil-free intense hydration. It ensures deep as well as long-lasting hydration for supple, soft, and healthy skin.",
+    "howToUse": "Apply an even layer to clean skin or blend over makeup with fingertips, brush, or damp sponge.",
+    "keyIngredients": [
+      "Micro-Milled Pigments",
+      "Vitamin E",
+      "Skin-Conditioning Esters"
+    ],
+    "variants": [
+      {
+        "label": "Standard",
+        "price": 594,
+        "mrp": 699
+      }
+    ]
+  },
+  {
+    "id": "bf-2290",
+    "slug": "colorbar-luminous-glowing-brightening-serum",
+    "brand": "Colorbar",
+    "name": "Luminous Glowing & Brightening Serum",
+    "subtitle": "Standard · Micro-Milled Pigments, Vitamin E",
+    "category": "makeup",
+    "subCategory": "Face",
+    "price": 680,
+    "mrp": 799,
+    "rating": 4.6,
+    "reviewCount": 141,
+    "inStock": true,
+    "tag": "Weekly Deal",
+    "visualForm": "serum",
+    "imageUrl": "https://media.beautiful.in/media/catalog/product/cache/7c9a3bac3226bb16a4e00479967ed6c2/8/9/8904052451037-1.png",
+    "galleryImages": [
+      "https://media.beautiful.in/media/catalog/product/cache/7c9a3bac3226bb16a4e00479967ed6c2/8/9/8904052451037-1.png",
+      "https://media.beautiful.in/media/catalog/product/cache/7c9a3bac3226bb16a4e00479967ed6c2/8/9/8904052451037-2.png",
+      "https://media.beautiful.in/media/catalog/product/cache/7c9a3bac3226bb16a4e00479967ed6c2/8/9/8904052451037-3.png",
+      "https://media.beautiful.in/media/catalog/product/cache/7c9a3bac3226bb16a4e00479967ed6c2/8/9/8904052451037-4.png",
+      "https://media.beautiful.in/media/catalog/product/cache/7c9a3bac3226bb16a4e00479967ed6c2/8/9/8904052451037-5.png",
+      "https://media.beautiful.in/media/catalog/product/cache/7c9a3bac3226bb16a4e00479967ed6c2/8/9/8904052451037-6.png"
+    ],
+    "surfaceTone": "#FDF3F7",
+    "accentTone": "#DB2777",
+    "description": "This Antioxidant rich face serum is infused with the goodness of powerful ingredients that help brighten the skin, boost collagen and reveal a glowing luminous skin. The serum is formulated to make skin glow by correcting photo damage and enhancing collagen, improved skin texture, fine lines and wrinkles. It strengthens skin barrier as well as promotes skin brightening.",
+    "howToUse": "Apply an even layer to clean skin or blend over makeup with fingertips, brush, or damp sponge.",
+    "keyIngredients": [
+      "Micro-Milled Pigments",
+      "Vitamin E",
+      "Skin-Conditioning Esters"
+    ],
+    "variants": [
+      {
+        "label": "Standard",
+        "price": 680,
+        "mrp": 799
+      }
+    ]
+  },
+  {
+    "id": "bf-2291",
+    "slug": "colorbar-dark-spot-pigmentation-serum",
+    "brand": "Colorbar",
+    "name": "Dark Spot & Pigmentation Serum",
+    "subtitle": "Standard · Micro-Milled Pigments, Vitamin E",
+    "category": "makeup",
+    "subCategory": "Face",
+    "price": 680,
+    "mrp": 799,
+    "rating": 4.6,
+    "reviewCount": 154,
+    "inStock": true,
+    "tag": "Weekly Deal",
+    "visualForm": "serum",
+    "imageUrl": "https://media.beautiful.in/media/catalog/product/cache/7c9a3bac3226bb16a4e00479967ed6c2/8/9/8904052451020-1.png",
+    "galleryImages": [
+      "https://media.beautiful.in/media/catalog/product/cache/7c9a3bac3226bb16a4e00479967ed6c2/8/9/8904052451020-1.png",
+      "https://media.beautiful.in/media/catalog/product/cache/7c9a3bac3226bb16a4e00479967ed6c2/8/9/8904052451020-2.png",
+      "https://media.beautiful.in/media/catalog/product/cache/7c9a3bac3226bb16a4e00479967ed6c2/8/9/8904052451020-3.png",
+      "https://media.beautiful.in/media/catalog/product/cache/7c9a3bac3226bb16a4e00479967ed6c2/8/9/8904052451020-4.png",
+      "https://media.beautiful.in/media/catalog/product/cache/7c9a3bac3226bb16a4e00479967ed6c2/8/9/8904052451020-5.png",
+      "https://media.beautiful.in/media/catalog/product/cache/7c9a3bac3226bb16a4e00479967ed6c2/8/9/8904052451020-6.png"
+    ],
+    "surfaceTone": "#FDF3F7",
+    "accentTone": "#DB2777",
+    "description": "Not just a serum but a beauty potion! The Dark Spot & Pigmentation serum is enriched with a super ingredient trio of Alpha arbutin, Niacinamide, and Kakadu Plum. This amalgamation fights hyper-pigmentation, energizes dull skin, and improves skin radiance & luminosity. This amazing Colorbar serum soothes the skin, reduces dark spots and blemishes for brighter skin, and reduces tanning.",
+    "howToUse": "Apply an even layer to clean skin or blend over makeup with fingertips, brush, or damp sponge.",
+    "keyIngredients": [
+      "Micro-Milled Pigments",
+      "Vitamin E",
+      "Skin-Conditioning Esters"
+    ],
+    "variants": [
+      {
+        "label": "Standard",
+        "price": 680,
+        "mrp": 799
+      }
+    ]
+  },
+  {
+    "id": "bf-2292",
+    "slug": "colorbar-anti-ageing-serum",
+    "brand": "Colorbar",
+    "name": "Anti-Ageing Serum",
+    "subtitle": "Standard · Micro-Milled Pigments, Vitamin E",
+    "category": "makeup",
+    "subCategory": "Face",
+    "price": 594,
+    "mrp": 699,
+    "rating": 4.6,
+    "reviewCount": 167,
+    "inStock": true,
+    "tag": "Weekly Deal",
+    "visualForm": "serum",
+    "imageUrl": "https://media.beautiful.in/media/catalog/product/cache/7c9a3bac3226bb16a4e00479967ed6c2/8/9/8904052451013-1.png",
+    "galleryImages": [
+      "https://media.beautiful.in/media/catalog/product/cache/7c9a3bac3226bb16a4e00479967ed6c2/8/9/8904052451013-1.png",
+      "https://media.beautiful.in/media/catalog/product/cache/7c9a3bac3226bb16a4e00479967ed6c2/8/9/8904052451013-2.png",
+      "https://media.beautiful.in/media/catalog/product/cache/7c9a3bac3226bb16a4e00479967ed6c2/8/9/8904052451013-3.png",
+      "https://media.beautiful.in/media/catalog/product/cache/7c9a3bac3226bb16a4e00479967ed6c2/8/9/8904052451013-4.png",
+      "https://media.beautiful.in/media/catalog/product/cache/7c9a3bac3226bb16a4e00479967ed6c2/8/9/8904052451013-5.png",
+      "https://media.beautiful.in/media/catalog/product/cache/7c9a3bac3226bb16a4e00479967ed6c2/8/9/8904052451013-6.png"
+    ],
+    "surfaceTone": "#FDF3F7",
+    "accentTone": "#DB2777",
+    "description": "No fine lines, no filters. No wrinkles, no woes. With our anti-ageing face serum. Here comes a powerful anti-ageing face serum enriched with effective antioxidants like Vitamin C, Hyaluronic Acid and Retinol. These ingredients fight signs of ageing, boost collagen synthesis, and stimulate rejuvenating effects.",
+    "howToUse": "Apply an even layer to clean skin or blend over makeup with fingertips, brush, or damp sponge.",
+    "keyIngredients": [
+      "Micro-Milled Pigments",
+      "Vitamin E",
+      "Skin-Conditioning Esters"
+    ],
+    "variants": [
+      {
+        "label": "Standard",
+        "price": 594,
+        "mrp": 699
+      }
+    ]
+  },
+  {
+    "id": "bf-2293",
+    "slug": "colorbar-pro-facial-peeling-serum",
+    "brand": "Colorbar",
+    "name": "Pro Facial Peeling Serum",
+    "subtitle": "Standard · Micro-Milled Pigments, Vitamin E",
+    "category": "makeup",
+    "subCategory": "Face",
+    "price": 594,
+    "mrp": 699,
+    "rating": 4.6,
+    "reviewCount": 180,
+    "inStock": true,
+    "tag": "Weekly Deal",
+    "visualForm": "serum",
+    "imageUrl": "https://media.beautiful.in/media/catalog/product/cache/7c9a3bac3226bb16a4e00479967ed6c2/8/9/8904052451006-1.png",
+    "galleryImages": [
+      "https://media.beautiful.in/media/catalog/product/cache/7c9a3bac3226bb16a4e00479967ed6c2/8/9/8904052451006-1.png",
+      "https://media.beautiful.in/media/catalog/product/cache/7c9a3bac3226bb16a4e00479967ed6c2/8/9/8904052451006-2.png",
+      "https://media.beautiful.in/media/catalog/product/cache/7c9a3bac3226bb16a4e00479967ed6c2/8/9/8904052451006-3.png",
+      "https://media.beautiful.in/media/catalog/product/cache/7c9a3bac3226bb16a4e00479967ed6c2/8/9/8904052451006-4.png",
+      "https://media.beautiful.in/media/catalog/product/cache/7c9a3bac3226bb16a4e00479967ed6c2/8/9/8904052451006-5.png",
+      "https://media.beautiful.in/media/catalog/product/cache/7c9a3bac3226bb16a4e00479967ed6c2/8/9/8904052451006-6.png"
+    ],
+    "surfaceTone": "#FDF3F7",
+    "accentTone": "#DB2777",
+    "description": "Exfoliate your way to new skin with this Facial Peeling Serum. A Carefully formulated combination of 25% AHA + 2% BHA + 3% PHA, the Colorbar Pro Facial Peeling Serum provides multi-level exfoliation both at the topmost surface as well as in the deeper layers to clear pore congestion, remove dead skin cells, improve skin texture, and reveal glowing and smooth skin.",
+    "howToUse": "Apply an even layer to clean skin or blend over makeup with fingertips, brush, or damp sponge.",
+    "keyIngredients": [
+      "Micro-Milled Pigments",
+      "Vitamin E",
+      "Skin-Conditioning Esters"
+    ],
+    "variants": [
+      {
+        "label": "Standard",
+        "price": 594,
+        "mrp": 699
+      }
+    ]
+  },
+  {
+    "id": "bf-2294",
+    "slug": "colorbar-gentle-exfoliating-skin-balancing-serum",
+    "brand": "Colorbar",
+    "name": "Gentle Exfoliating & Skin Balancing Serum",
+    "subtitle": "Standard · Micro-Milled Pigments, Vitamin E",
+    "category": "makeup",
+    "subCategory": "Face",
+    "price": 594,
+    "mrp": 699,
+    "rating": 4.6,
+    "reviewCount": 193,
+    "inStock": true,
+    "tag": "Weekly Deal",
+    "visualForm": "serum",
+    "imageUrl": "https://media.beautiful.in/media/catalog/product/cache/7c9a3bac3226bb16a4e00479967ed6c2/8/9/8904052450962-1.png",
+    "galleryImages": [
+      "https://media.beautiful.in/media/catalog/product/cache/7c9a3bac3226bb16a4e00479967ed6c2/8/9/8904052450962-1.png",
+      "https://media.beautiful.in/media/catalog/product/cache/7c9a3bac3226bb16a4e00479967ed6c2/8/9/8904052450962-2.png",
+      "https://media.beautiful.in/media/catalog/product/cache/7c9a3bac3226bb16a4e00479967ed6c2/8/9/8904052450962-3.png",
+      "https://media.beautiful.in/media/catalog/product/cache/7c9a3bac3226bb16a4e00479967ed6c2/8/9/8904052450962-4.png",
+      "https://media.beautiful.in/media/catalog/product/cache/7c9a3bac3226bb16a4e00479967ed6c2/8/9/8904052450962-5.png",
+      "https://media.beautiful.in/media/catalog/product/cache/7c9a3bac3226bb16a4e00479967ed6c2/8/9/8904052450962-6.png"
+    ],
+    "surfaceTone": "#FDF3F7",
+    "accentTone": "#DB2777",
+    "description": "Scrub away your skin woes with the Colorbar Gentle Exfoliating & Skin Balancing Serum. Our Lactic acid and HA serum is a gentle superficial exfoliating solution that easily sinks into the skin to reveal radiant, clear, smooth, and hydrated skin. This exfoliating serum dissolves dead skin cells and acts as a skin texture-correcting agent.",
+    "howToUse": "Apply an even layer to clean skin or blend over makeup with fingertips, brush, or damp sponge.",
+    "keyIngredients": [
+      "Micro-Milled Pigments",
+      "Vitamin E",
+      "Skin-Conditioning Esters"
+    ],
+    "variants": [
+      {
+        "label": "Standard",
+        "price": 594,
+        "mrp": 699
+      }
+    ]
+  },
+  {
+    "id": "bf-2295",
+    "slug": "colorbar-blemish-oil-control-serum",
+    "brand": "Colorbar",
+    "name": "Blemish & oil Control serum",
+    "subtitle": "Standard · Micro-Milled Pigments, Vitamin E",
+    "category": "makeup",
+    "subCategory": "Face",
+    "price": 599,
+    "mrp": 699,
+    "rating": 4.6,
+    "reviewCount": 66,
+    "inStock": true,
+    "tag": "Bestseller",
+    "visualForm": "serum",
+    "imageUrl": "https://media.beautiful.in/media/catalog/product/cache/7c9a3bac3226bb16a4e00479967ed6c2/8/9/8904052450955-1.png",
+    "galleryImages": [
+      "https://media.beautiful.in/media/catalog/product/cache/7c9a3bac3226bb16a4e00479967ed6c2/8/9/8904052450955-1.png",
+      "https://media.beautiful.in/media/catalog/product/cache/7c9a3bac3226bb16a4e00479967ed6c2/8/9/8904052450955-2.png",
+      "https://media.beautiful.in/media/catalog/product/cache/7c9a3bac3226bb16a4e00479967ed6c2/8/9/8904052450955-3.png",
+      "https://media.beautiful.in/media/catalog/product/cache/7c9a3bac3226bb16a4e00479967ed6c2/8/9/8904052450955-4.png",
+      "https://media.beautiful.in/media/catalog/product/cache/7c9a3bac3226bb16a4e00479967ed6c2/8/9/8904052450955-5.png",
+      "https://media.beautiful.in/media/catalog/product/cache/7c9a3bac3226bb16a4e00479967ed6c2/8/9/8904052450955-6.png"
+    ],
+    "surfaceTone": "#FDF3F7",
+    "accentTone": "#DB2777",
+    "description": "It's a goodbye to the blemishes. Welcome hydrated and healthy skin Blemish & Oil Control Serum. Enriched with Hyaluronic Acid and Aloe Vera, the Colorbar Blemish & Oil Control Serum acts as a cleansing serum designed to counteract the appearance of blemishes and boost hydration.",
+    "howToUse": "Apply an even layer to clean skin or blend over makeup with fingertips, brush, or damp sponge.",
+    "keyIngredients": [
+      "Micro-Milled Pigments",
+      "Vitamin E",
+      "Skin-Conditioning Esters"
+    ],
+    "variants": [
+      {
+        "label": "Standard",
+        "price": 599,
+        "mrp": 699
+      }
+    ]
+  },
+  {
+    "id": "bf-2296",
+    "slug": "colorbar-anti-acne-breakout-serum",
+    "brand": "Colorbar",
+    "name": "Anti-Acne & Breakout Serum",
+    "subtitle": "Standard · Micro-Milled Pigments, Vitamin E",
+    "category": "makeup",
+    "subCategory": "Face",
+    "price": 594,
+    "mrp": 699,
+    "rating": 4.6,
+    "reviewCount": 79,
+    "inStock": true,
+    "tag": "Weekly Deal",
+    "visualForm": "serum",
+    "imageUrl": "https://media.beautiful.in/media/catalog/product/cache/7c9a3bac3226bb16a4e00479967ed6c2/8/9/8904052450948-1.png",
+    "galleryImages": [
+      "https://media.beautiful.in/media/catalog/product/cache/7c9a3bac3226bb16a4e00479967ed6c2/8/9/8904052450948-1.png",
+      "https://media.beautiful.in/media/catalog/product/cache/7c9a3bac3226bb16a4e00479967ed6c2/8/9/8904052450948-2.png",
+      "https://media.beautiful.in/media/catalog/product/cache/7c9a3bac3226bb16a4e00479967ed6c2/8/9/8904052450948-3.png",
+      "https://media.beautiful.in/media/catalog/product/cache/7c9a3bac3226bb16a4e00479967ed6c2/8/9/8904052450948-4.png",
+      "https://media.beautiful.in/media/catalog/product/cache/7c9a3bac3226bb16a4e00479967ed6c2/8/9/8904052450948-5.png",
+      "https://media.beautiful.in/media/catalog/product/cache/7c9a3bac3226bb16a4e00479967ed6c2/8/9/8904052450948-6.png"
+    ],
+    "surfaceTone": "#FDF3F7",
+    "accentTone": "#DB2777",
+    "description": "Break up with breakouts with Colorbar Anti-Acne & Breakout Serum. Say hello to clear and healthy skin with Anti-acne & Breakout Serum formulated with 2% salicylic acid and 1% HA serum. It helps in fighting acne, regulating sebum production, and hydrating the skin for a healthy appeal. The lightweight and fast-absorbing texture of this exfoliating serum feels extremely gentle on the skin.",
+    "howToUse": "Apply an even layer to clean skin or blend over makeup with fingertips, brush, or damp sponge.",
+    "keyIngredients": [
+      "Micro-Milled Pigments",
+      "Vitamin E",
+      "Skin-Conditioning Esters"
+    ],
+    "variants": [
+      {
+        "label": "Standard",
+        "price": 594,
+        "mrp": 699
+      }
+    ]
+  },
+  {
+    "id": "bf-2297",
+    "slug": "colorbar-stay-the-day-finishing-mist",
+    "brand": "Colorbar",
+    "name": "Stay The Day Finishing Mist",
+    "subtitle": "Standard · Micro-Milled Pigments, Vitamin E",
+    "category": "makeup",
+    "subCategory": "Face",
+    "price": 765,
+    "mrp": 899,
+    "rating": 4.6,
+    "reviewCount": 92,
+    "inStock": true,
+    "tag": "Weekly Deal",
+    "visualForm": "jar",
+    "imageUrl": "https://media.beautiful.in/media/catalog/product/cache/7c9a3bac3226bb16a4e00479967ed6c2/8/9/8904052465973-1.jpg",
+    "galleryImages": [
+      "https://media.beautiful.in/media/catalog/product/cache/7c9a3bac3226bb16a4e00479967ed6c2/8/9/8904052465973-1.jpg",
+      "https://media.beautiful.in/media/catalog/product/cache/7c9a3bac3226bb16a4e00479967ed6c2/8/9/8904052465973-2.jpg",
+      "https://media.beautiful.in/media/catalog/product/cache/7c9a3bac3226bb16a4e00479967ed6c2/8/9/8904052465973-3.jpg",
+      "https://media.beautiful.in/media/catalog/product/cache/7c9a3bac3226bb16a4e00479967ed6c2/8/9/8904052465973-4.jpg",
+      "https://media.beautiful.in/media/catalog/product/cache/7c9a3bac3226bb16a4e00479967ed6c2/8/9/8904052465973-5.jpg",
+      "https://media.beautiful.in/media/catalog/product/cache/7c9a3bac3226bb16a4e00479967ed6c2/8/9/8904052465973-6.jpg"
+    ],
+    "surfaceTone": "#FDF3F7",
+    "accentTone": "#DB2777",
+    "description": "The world's top makeup setting spray and toner locks in your makeup and moisture for up to 16 hours, without smudging or settling into fine lines. This lightweight makeup fixer blurs the pores and cools the skin for a fresh, flawless look that requires zero touch-ups. Come rain or shine, your makeup stays in place all thanks to this waterproof, smudge-proof and transfer- resistant legend.",
+    "howToUse": "Apply an even layer to clean skin or blend over makeup with fingertips, brush, or damp sponge.",
+    "keyIngredients": [
+      "Micro-Milled Pigments",
+      "Vitamin E",
+      "Skin-Conditioning Esters"
+    ],
+    "variants": [
+      {
+        "label": "Standard",
+        "price": 765,
+        "mrp": 899
+      }
+    ]
+  },
+  {
+    "id": "bf-2298",
+    "slug": "colorbar-spotlight-illuminating-lotion",
+    "brand": "Colorbar",
+    "name": "Spotlight Illuminating Lotion",
+    "subtitle": "Standard · Micro-Milled Pigments, Vitamin E",
+    "category": "makeup",
+    "subCategory": "Face",
+    "price": 807,
+    "mrp": 950,
+    "rating": 4.6,
+    "reviewCount": 105,
+    "inStock": true,
+    "tag": "Weekly Deal",
+    "visualForm": "jar",
+    "imageUrl": "https://media.beautiful.in/media/catalog/product/cache/7c9a3bac3226bb16a4e00479967ed6c2/8/9/8904052460978-1.jpg",
+    "galleryImages": [
+      "https://media.beautiful.in/media/catalog/product/cache/7c9a3bac3226bb16a4e00479967ed6c2/8/9/8904052460978-1.jpg",
+      "https://media.beautiful.in/media/catalog/product/cache/7c9a3bac3226bb16a4e00479967ed6c2/8/9/8904052460978-2.jpg",
+      "https://media.beautiful.in/media/catalog/product/cache/7c9a3bac3226bb16a4e00479967ed6c2/8/9/8904052460978-3.jpg",
+      "https://media.beautiful.in/media/catalog/product/cache/7c9a3bac3226bb16a4e00479967ed6c2/8/9/8904052460978-4.jpg",
+      "https://media.beautiful.in/media/catalog/product/cache/7c9a3bac3226bb16a4e00479967ed6c2/8/9/8904052460978-5.jpg",
+      "https://media.beautiful.in/media/catalog/product/cache/7c9a3bac3226bb16a4e00479967ed6c2/8/9/8904052460978-6.jpg"
+    ],
+    "surfaceTone": "#FDF3F7",
+    "accentTone": "#DB2777",
+    "description": "Look all heavenly and ethereal, this illuminating body lotion lends a natural but divine glow to your skin. The combined power of Hyaluronic Acid, light-reflecting pigments and Mulberry extract in the lotion evens skin tone, dims fine lines and dark spots, and gives you an instant, long-lasting glow. Phew! That's a whole lot of magic in a bottle. And this enchanting body lotion is super gentle on the skin!",
+    "howToUse": "Apply an even layer to clean skin or blend over makeup with fingertips, brush, or damp sponge.",
+    "keyIngredients": [
+      "Micro-Milled Pigments",
+      "Vitamin E",
+      "Skin-Conditioning Esters"
+    ],
+    "variants": [
+      {
+        "label": "Standard",
+        "price": 807,
+        "mrp": 950
+      }
+    ]
+  },
+  {
+    "id": "bf-2299",
+    "slug": "colorbar-hydra-white-toner",
+    "brand": "Colorbar",
+    "name": "Hydra White Toner",
+    "subtitle": "Standard · Illuminating Peptide Complex, Vitamin C",
+    "category": "makeup",
+    "subCategory": "Face",
+    "price": 756,
+    "mrp": 890,
+    "rating": 4.6,
+    "reviewCount": 118,
+    "inStock": true,
+    "tag": "Weekly Deal",
+    "visualForm": "jar",
+    "imageUrl": "https://media.beautiful.in/media/catalog/product/cache/7c9a3bac3226bb16a4e00479967ed6c2/8/9/8904052407423-1.png",
+    "galleryImages": [
+      "https://media.beautiful.in/media/catalog/product/cache/7c9a3bac3226bb16a4e00479967ed6c2/8/9/8904052407423-1.png",
+      "https://media.beautiful.in/media/catalog/product/cache/7c9a3bac3226bb16a4e00479967ed6c2/8/9/8904052407423-2.png"
+    ],
+    "surfaceTone": "#FDF3F7",
+    "accentTone": "#DB2777",
+    "description": "Hydration status: Locked in. With our extraordinary toner! Another skincare staple from the Colorbar Hydra WhiteTM Range, the Intense Whitening Hydrating Toner is a weightless formula that deeply penetrates the skin to even out your skin tone, intensely rehydrates, and purifies the skin from within.",
+    "howToUse": "Apply an even layer to clean skin or blend over makeup with fingertips, brush, or damp sponge.",
+    "keyIngredients": [
+      "Illuminating Peptide Complex",
+      "Vitamin C",
+      "Niacinamide"
+    ],
+    "variants": [
+      {
+        "label": "Standard",
+        "price": 756,
+        "mrp": 890
+      }
+    ]
+  },
+  {
+    "id": "bf-2300",
+    "slug": "colorbar-hydra-white-anti-spot-serum",
+    "brand": "Colorbar",
+    "name": "Hydra White Anti-Spot Serum",
+    "subtitle": "Standard · Illuminating Peptide Complex, Vitamin C",
+    "category": "makeup",
+    "subCategory": "Face",
+    "price": 762,
+    "mrp": 890,
+    "rating": 4.6,
+    "reviewCount": 131,
+    "inStock": true,
+    "tag": "Bestseller",
+    "visualForm": "serum",
+    "imageUrl": "https://media.beautiful.in/media/catalog/product/cache/7c9a3bac3226bb16a4e00479967ed6c2/8/9/8904052406044-1.jpg",
+    "galleryImages": [
+      "https://media.beautiful.in/media/catalog/product/cache/7c9a3bac3226bb16a4e00479967ed6c2/8/9/8904052406044-1.jpg",
+      "https://media.beautiful.in/media/catalog/product/cache/7c9a3bac3226bb16a4e00479967ed6c2/8/9/8904052406044-2.jpg",
+      "https://media.beautiful.in/media/catalog/product/cache/7c9a3bac3226bb16a4e00479967ed6c2/8/9/8904052406044-3.jpg",
+      "https://media.beautiful.in/media/catalog/product/cache/7c9a3bac3226bb16a4e00479967ed6c2/8/9/8904052406044-4.jpg",
+      "https://media.beautiful.in/media/catalog/product/cache/7c9a3bac3226bb16a4e00479967ed6c2/8/9/8904052406044-5.jpg",
+      "https://media.beautiful.in/media/catalog/product/cache/7c9a3bac3226bb16a4e00479967ed6c2/8/9/8904052406044-6.jpg"
+    ],
+    "surfaceTone": "#FDF3F7",
+    "accentTone": "#DB2777",
+    "description": "This divine anti-spot serum, from our Hydra WhiteTM Range, works hard to actively reduce dark spots or discoloration and hydrate the skin to full glow! The hydrating serum blends the patented Ilumeskin WhiteningTM Complex, an expert in actioning the serum's efficient 4D action.",
+    "howToUse": "Apply an even layer to clean skin or blend over makeup with fingertips, brush, or damp sponge.",
+    "keyIngredients": [
+      "Illuminating Peptide Complex",
+      "Vitamin C",
+      "Niacinamide"
+    ],
+    "variants": [
+      {
+        "label": "Standard",
+        "price": 762,
+        "mrp": 890
+      }
+    ]
+  },
+  {
+    "id": "bf-2301",
+    "slug": "colorbar-hydra-white-day-lotion",
+    "brand": "Colorbar",
+    "name": "Hydra White Day Lotion",
+    "subtitle": "Standard · Illuminating Peptide Complex, Vitamin C",
+    "category": "makeup",
+    "subCategory": "Face",
+    "price": 841,
+    "mrp": 990,
+    "rating": 4.6,
+    "reviewCount": 144,
+    "inStock": true,
+    "tag": "Weekly Deal",
+    "visualForm": "jar",
+    "imageUrl": "https://media.beautiful.in/media/catalog/product/cache/7c9a3bac3226bb16a4e00479967ed6c2/8/9/8904052406006-1.png",
+    "galleryImages": [
+      "https://media.beautiful.in/media/catalog/product/cache/7c9a3bac3226bb16a4e00479967ed6c2/8/9/8904052406006-1.png",
+      "https://media.beautiful.in/media/catalog/product/cache/7c9a3bac3226bb16a4e00479967ed6c2/8/9/8904052406006-2.png"
+    ],
+    "surfaceTone": "#FDF3F7",
+    "accentTone": "#DB2777",
+    "description": "Colorbar brings you the Hydra WhiteTM Range, formulated with our patented Illumeskin WhiteningTM Complex. This unique complex illuminates your skin with its 4D action that blocks the production of melanin, stimulates collagen synthesis, protects skin from UV damage, while giving it a boost of long-lasting hydration.",
+    "howToUse": "Apply an even layer to clean skin or blend over makeup with fingertips, brush, or damp sponge.",
+    "keyIngredients": [
+      "Illuminating Peptide Complex",
+      "Vitamin C",
+      "Niacinamide"
+    ],
+    "variants": [
+      {
+        "label": "Standard",
+        "price": 841,
+        "mrp": 990
+      }
+    ]
+  },
+  {
+    "id": "bf-2302",
+    "slug": "colorbar-hydra-white-foam-cleanser",
+    "brand": "Colorbar",
+    "name": "Hydra White Foam Cleanser",
+    "subtitle": "Standard · Illuminating Peptide Complex, Vitamin C",
+    "category": "makeup",
+    "subCategory": "Face",
+    "price": 677,
+    "mrp": 790,
+    "rating": 4.6,
+    "reviewCount": 157,
+    "inStock": true,
+    "tag": "Bestseller",
+    "visualForm": "jar",
+    "imageUrl": "https://media.beautiful.in/media/catalog/product/cache/7c9a3bac3226bb16a4e00479967ed6c2/8/9/8904052407416-1.jpg",
+    "galleryImages": [
+      "https://media.beautiful.in/media/catalog/product/cache/7c9a3bac3226bb16a4e00479967ed6c2/8/9/8904052407416-1.jpg",
+      "https://media.beautiful.in/media/catalog/product/cache/7c9a3bac3226bb16a4e00479967ed6c2/8/9/8904052407416-2.jpg"
+    ],
+    "surfaceTone": "#FDF3F7",
+    "accentTone": "#DB2777",
+    "description": "A brilliant foam cleanser for a brilliant beginning to your skincare routine! Part of the Colorbar Hydra WhiteTM Range, the Intense Whitening Foam Cleanser is an ultra-gentle, liquid-to-foam cleanser that removes all traces of dirt, impurities, and makeup, without disturbing the skin's natural moisture barrier.",
+    "howToUse": "Apply an even layer to clean skin or blend over makeup with fingertips, brush, or damp sponge.",
+    "keyIngredients": [
+      "Illuminating Peptide Complex",
+      "Vitamin C",
+      "Niacinamide"
+    ],
+    "variants": [
+      {
+        "label": "Standard",
+        "price": 677,
+        "mrp": 790
+      }
+    ]
+  },
+  {
+    "id": "bf-2303",
+    "slug": "colorbar-hydra-white-under-eye-serum",
+    "brand": "Colorbar",
+    "name": "Hydra White Under-Eye Serum",
+    "subtitle": "Standard · Illuminating Peptide Complex, Vitamin C",
+    "category": "makeup",
+    "subCategory": "Eyes",
+    "price": 756,
+    "mrp": 890,
+    "rating": 4.6,
+    "reviewCount": 170,
+    "inStock": true,
+    "tag": "Weekly Deal",
+    "visualForm": "concealer",
+    "imageUrl": "https://media.beautiful.in/media/catalog/product/cache/7c9a3bac3226bb16a4e00479967ed6c2/8/9/8904052407461-1.png",
+    "surfaceTone": "#FDF3F7",
+    "accentTone": "#DB2777",
+    "description": "Colorbar brings you the Hydra WhiteTM Range, formulated with our patented Illumeskin WhiteningTM Complex. This unique complex illuminates your skin with its 4D action that blocks the production of melanin, stimulates collagen synthesis, protects skin from UV damage, while giving it a boost of long-lasting hydration.",
+    "howToUse": "Glide smoothly along the lash line or lid and blend cleanly before setting.",
+    "keyIngredients": [
+      "Illuminating Peptide Complex",
+      "Vitamin C",
+      "Niacinamide"
+    ],
+    "variants": [
+      {
+        "label": "Standard",
+        "price": 756,
+        "mrp": 890
+      }
+    ]
+  },
+  {
+    "id": "bf-2304",
+    "slug": "colorbar-hydra-white-day-creme",
+    "brand": "Colorbar",
+    "name": "Hydra White Day Creme",
+    "subtitle": "Standard · Illuminating Peptide Complex, Vitamin C",
+    "category": "makeup",
+    "subCategory": "Face",
+    "price": 925,
+    "mrp": 1090,
+    "rating": 4.6,
+    "reviewCount": 183,
+    "inStock": true,
+    "tag": "Weekly Deal",
+    "visualForm": "jar",
+    "imageUrl": "https://media.beautiful.in/media/catalog/product/cache/7c9a3bac3226bb16a4e00479967ed6c2/8/9/8904052406037-1.jpg",
+    "galleryImages": [
+      "https://media.beautiful.in/media/catalog/product/cache/7c9a3bac3226bb16a4e00479967ed6c2/8/9/8904052406037-1.jpg",
+      "https://media.beautiful.in/media/catalog/product/cache/7c9a3bac3226bb16a4e00479967ed6c2/8/9/8904052406037-2.jpg"
+    ],
+    "surfaceTone": "#FDF3F7",
+    "accentTone": "#DB2777",
+    "description": "A dose of long-lasting hydration for dry skin with Hydra White Day Creme! Enriched with our patented Illumeskin WhiteningTM Complex, comes to you our Hydra White Day Creme. This moisturizing day cream offers the key benefits our entire Hydra White Range â„¢ ensures.",
+    "howToUse": "Apply an even layer to clean skin or blend over makeup with fingertips, brush, or damp sponge.",
+    "keyIngredients": [
+      "Illuminating Peptide Complex",
+      "Vitamin C",
+      "Niacinamide"
+    ],
+    "variants": [
+      {
+        "label": "Standard",
+        "price": 925,
+        "mrp": 1090
+      }
+    ]
+  },
+  {
+    "id": "bf-2305",
+    "slug": "colorbar-fresh-start-water-cleanser",
+    "brand": "Colorbar",
+    "name": "Fresh Start Water Cleanser",
+    "subtitle": "Standard · Micro-Milled Pigments, Vitamin E",
+    "category": "makeup",
+    "subCategory": "Face",
+    "price": 643,
+    "mrp": 750,
+    "rating": 4.6,
+    "reviewCount": 196,
+    "inStock": true,
+    "tag": "Bestseller",
+    "visualForm": "jar",
+    "imageUrl": "https://media.beautiful.in/media/catalog/product/cache/7c9a3bac3226bb16a4e00479967ed6c2/8/9/8904052464976-1.jpg",
+    "galleryImages": [
+      "https://media.beautiful.in/media/catalog/product/cache/7c9a3bac3226bb16a4e00479967ed6c2/8/9/8904052464976-1.jpg",
+      "https://media.beautiful.in/media/catalog/product/cache/7c9a3bac3226bb16a4e00479967ed6c2/8/9/8904052464976-2.jpg",
+      "https://media.beautiful.in/media/catalog/product/cache/7c9a3bac3226bb16a4e00479967ed6c2/8/9/8904052464976-3.jpg",
+      "https://media.beautiful.in/media/catalog/product/cache/7c9a3bac3226bb16a4e00479967ed6c2/8/9/8904052464976-4.jpg",
+      "https://media.beautiful.in/media/catalog/product/cache/7c9a3bac3226bb16a4e00479967ed6c2/8/9/8904052464976-5.jpg",
+      "https://media.beautiful.in/media/catalog/product/cache/7c9a3bac3226bb16a4e00479967ed6c2/8/9/8904052464976-6.jpg"
+    ],
+    "surfaceTone": "#FDF3F7",
+    "accentTone": "#DB2777",
+    "description": "Every day is a fresh start with this Colorbar Cleanser! Take the day off with our Fresh Start Water Cleanser. The gentle and mild formula of our water-based cleanser contains tiny micelles â€“ which are clusters of oil particles â€“ mixed with pure water. It effectively traps impurities, dead skin cells, and every trace of makeup without stripping away the skin's essential oils.",
+    "howToUse": "Apply an even layer to clean skin or blend over makeup with fingertips, brush, or damp sponge.",
+    "keyIngredients": [
+      "Micro-Milled Pigments",
+      "Vitamin E",
+      "Skin-Conditioning Esters"
+    ],
+    "variants": [
+      {
+        "label": "Standard",
+        "price": 643,
+        "mrp": 750
+      }
+    ]
+  },
+  {
+    "id": "bf-2306",
+    "slug": "colorbar-stunning-brow-pencil-chestnut",
+    "brand": "Colorbar",
+    "name": "Stunning Brow Pencil - Chestnut",
+    "subtitle": "Standard · Micro-Milled Pigments, Vitamin E",
+    "category": "makeup",
+    "subCategory": "Eyes",
+    "price": 596,
+    "mrp": 695,
+    "rating": 4.6,
+    "reviewCount": 69,
+    "inStock": true,
+    "tag": "Bestseller",
+    "visualForm": "concealer",
+    "imageUrl": "https://media.beautiful.in/media/catalog/product/cache/7c9a3bac3226bb16a4e00479967ed6c2/8/9/8904052432241-1.jpg",
+    "galleryImages": [
+      "https://media.beautiful.in/media/catalog/product/cache/7c9a3bac3226bb16a4e00479967ed6c2/8/9/8904052432241-1.jpg",
+      "https://media.beautiful.in/media/catalog/product/cache/7c9a3bac3226bb16a4e00479967ed6c2/8/9/8904052432241-2.jpeg",
+      "https://media.beautiful.in/media/catalog/product/cache/7c9a3bac3226bb16a4e00479967ed6c2/8/9/8904052432241-3.jpeg",
+      "https://media.beautiful.in/media/catalog/product/cache/7c9a3bac3226bb16a4e00479967ed6c2/8/9/8904052432241-4.jpeg",
+      "https://media.beautiful.in/media/catalog/product/cache/7c9a3bac3226bb16a4e00479967ed6c2/8/9/8904052432241-5.jpeg",
+      "https://media.beautiful.in/media/catalog/product/cache/7c9a3bac3226bb16a4e00479967ed6c2/8/9/8904052432241-6.jpeg"
+    ],
+    "surfaceTone": "#FDF3F7",
+    "accentTone": "#DB2777",
+    "description": "This eyebrow pencil from Colorbar powers your selfie game with on-fleek eyebrows. Fill and brush your way to breathtaking eyebrows with our Stunning Brow Pencil. Perfect the art of eyebrow makeup with this 2-in-1 eyebrow pencil.",
+    "howToUse": "Glide smoothly along the lash line or lid and blend cleanly before setting.",
+    "keyIngredients": [
+      "Micro-Milled Pigments",
+      "Vitamin E",
+      "Skin-Conditioning Esters"
+    ],
+    "variants": [
+      {
+        "label": "Standard",
+        "price": 596,
+        "mrp": 695
+      }
+    ]
+  },
+  {
+    "id": "bf-2307",
+    "slug": "colorbar-stunning-brow-pencil-mini",
+    "brand": "Colorbar",
+    "name": "Stunning Brow Pencil-Mini",
+    "subtitle": "Standard · Micro-Milled Pigments, Vitamin E",
+    "category": "makeup",
+    "subCategory": "Eyes",
+    "price": 254,
+    "mrp": 299,
+    "rating": 4.6,
+    "reviewCount": 82,
+    "inStock": true,
+    "tag": "Weekly Deal",
+    "visualForm": "concealer",
+    "imageUrl": "https://media.beautiful.in/media/catalog/product/cache/7c9a3bac3226bb16a4e00479967ed6c2/8/9/8904052433750-3.jpg",
+    "galleryImages": [
+      "https://media.beautiful.in/media/catalog/product/cache/7c9a3bac3226bb16a4e00479967ed6c2/8/9/8904052433750-3.jpg",
+      "https://media.beautiful.in/media/catalog/product/cache/7c9a3bac3226bb16a4e00479967ed6c2/8/9/8904052433750-1.png",
+      "https://media.beautiful.in/media/catalog/product/cache/7c9a3bac3226bb16a4e00479967ed6c2/8/9/8904052433750-2.png",
+      "https://media.beautiful.in/media/catalog/product/cache/7c9a3bac3226bb16a4e00479967ed6c2/8/9/8904052433750-4.jpg",
+      "https://media.beautiful.in/media/catalog/product/cache/7c9a3bac3226bb16a4e00479967ed6c2/8/9/8904052433750-5.jpg",
+      "https://media.beautiful.in/media/catalog/product/cache/7c9a3bac3226bb16a4e00479967ed6c2/8/9/8904052433750-6.jpg"
+    ],
+    "surfaceTone": "#FDF3F7",
+    "accentTone": "#DB2777",
+    "description": "Fill and shape your way to breath-taking brows with our Stunning Brow Pencil. Use the pencil to fill any gaps with our bendable, smudge-proof, all-day formula â€“ for beautiful brows, without the pain. No mineral-oils. No formaldehydes. Only brow love. Paraben Free I 100% Cruelty Free|Dermatologically tested| Made in Germany.",
+    "howToUse": "Glide smoothly along the lash line or lid and blend cleanly before setting.",
+    "keyIngredients": [
+      "Micro-Milled Pigments",
+      "Vitamin E",
+      "Skin-Conditioning Esters"
+    ],
+    "variants": [
+      {
+        "label": "Standard",
+        "price": 254,
+        "mrp": 299
+      }
+    ]
+  },
+  {
+    "id": "bf-2308",
+    "slug": "colorbar-perfect-selfie-primer-oil",
+    "brand": "Colorbar",
+    "name": "Perfect Selfie Primer Oil",
+    "subtitle": "Standard · Micro-Milled Pigments, Vitamin E",
+    "category": "makeup",
+    "subCategory": "Face",
+    "price": 722,
+    "mrp": 850,
+    "rating": 4.6,
+    "reviewCount": 95,
+    "inStock": true,
+    "tag": "Weekly Deal",
+    "visualForm": "serum",
+    "imageUrl": "https://media.beautiful.in/media/catalog/product/cache/7c9a3bac3226bb16a4e00479967ed6c2/8/9/8904052432722-1.png",
+    "galleryImages": [
+      "https://media.beautiful.in/media/catalog/product/cache/7c9a3bac3226bb16a4e00479967ed6c2/8/9/8904052432722-1.png",
+      "https://media.beautiful.in/media/catalog/product/cache/7c9a3bac3226bb16a4e00479967ed6c2/8/9/8904052432722-2.png",
+      "https://media.beautiful.in/media/catalog/product/cache/7c9a3bac3226bb16a4e00479967ed6c2/8/9/8904052432722-3.png",
+      "https://media.beautiful.in/media/catalog/product/cache/7c9a3bac3226bb16a4e00479967ed6c2/8/9/8904052432722-4.png",
+      "https://media.beautiful.in/media/catalog/product/cache/7c9a3bac3226bb16a4e00479967ed6c2/8/9/8904052432722-5.png",
+      "https://media.beautiful.in/media/catalog/product/cache/7c9a3bac3226bb16a4e00479967ed6c2/8/9/8904052432722-6.png"
+    ],
+    "surfaceTone": "#FDF3F7",
+    "accentTone": "#DB2777",
+    "description": "Did you know that staring at your smartphone or laptop screen for hours could damage your skin? Well, here's a primer to help you take care of that. Perfect Selfie Primer Oil is a hydrating and firming primer oil that focuses on protecting your skin from blue-light exposure and providing long-lasting makeup results.",
+    "howToUse": "Apply an even layer to clean skin or blend over makeup with fingertips, brush, or damp sponge.",
+    "keyIngredients": [
+      "Micro-Milled Pigments",
+      "Vitamin E",
+      "Skin-Conditioning Esters"
+    ],
+    "variants": [
+      {
+        "label": "Standard",
+        "price": 722,
+        "mrp": 850
+      }
+    ]
+  },
+  {
+    "id": "bf-2309",
+    "slug": "colorbar-perfect-match-primer",
+    "brand": "Colorbar",
+    "name": "Perfect Match Primer",
+    "subtitle": "Standard · Micro-Milled Pigments, Vitamin E",
+    "category": "makeup",
+    "subCategory": "Face",
+    "price": 810,
+    "mrp": 950,
+    "rating": 4.6,
+    "reviewCount": 108,
+    "inStock": true,
+    "tag": "Weekly Deal",
+    "visualForm": "serum",
+    "imageUrl": "https://media.beautiful.in/media/catalog/product/cache/7c9a3bac3226bb16a4e00479967ed6c2/8/9/8904052447146-2.png",
+    "galleryImages": [
+      "https://media.beautiful.in/media/catalog/product/cache/7c9a3bac3226bb16a4e00479967ed6c2/8/9/8904052447146-2.png",
+      "https://media.beautiful.in/media/catalog/product/cache/7c9a3bac3226bb16a4e00479967ed6c2/8/9/8904052447146-1.png",
+      "https://media.beautiful.in/media/catalog/product/cache/7c9a3bac3226bb16a4e00479967ed6c2/8/9/8904052447146-3.png",
+      "https://media.beautiful.in/media/catalog/product/cache/7c9a3bac3226bb16a4e00479967ed6c2/8/9/8904052447146-4.png",
+      "https://media.beautiful.in/media/catalog/product/cache/7c9a3bac3226bb16a4e00479967ed6c2/8/9/8904052447146-5.jpg",
+      "https://media.beautiful.in/media/catalog/product/cache/7c9a3bac3226bb16a4e00479967ed6c2/8/9/8904052447146-6.png"
+    ],
+    "surfaceTone": "#FDF3F7",
+    "accentTone": "#DB2777",
+    "description": "Our oil-free Perfect Match Primer creates a smooth canvas for your makeup and makes it last longer. Perfect Match Primer smoothens your skin's texture for a flawless application of your favorite foundation and concealer.",
+    "howToUse": "Apply an even layer to clean skin or blend over makeup with fingertips, brush, or damp sponge.",
+    "keyIngredients": [
+      "Micro-Milled Pigments",
+      "Vitamin E",
+      "Skin-Conditioning Esters"
+    ],
+    "variants": [
+      {
+        "label": "Standard",
+        "price": 810,
+        "mrp": 950
+      }
+    ]
+  },
+  {
+    "id": "bf-2310",
+    "slug": "colorbar-nail-polish-remover",
+    "brand": "Colorbar",
+    "name": "Nail Polish Remover",
+    "subtitle": "Standard · Resin Polymer, Vitamin E",
+    "category": "makeup",
+    "subCategory": "Nails",
+    "price": 170,
+    "mrp": 199,
+    "rating": 4.6,
+    "reviewCount": 121,
+    "inStock": true,
+    "tag": "Weekly Deal",
+    "visualForm": "concealer",
+    "imageUrl": "https://media.beautiful.in/media/catalog/product/cache/7c9a3bac3226bb16a4e00479967ed6c2/8/9/8904052447139-2.png",
+    "galleryImages": [
+      "https://media.beautiful.in/media/catalog/product/cache/7c9a3bac3226bb16a4e00479967ed6c2/8/9/8904052447139-2.png",
+      "https://media.beautiful.in/media/catalog/product/cache/7c9a3bac3226bb16a4e00479967ed6c2/8/9/8904052447139-1.png",
+      "https://media.beautiful.in/media/catalog/product/cache/7c9a3bac3226bb16a4e00479967ed6c2/8/9/8904052447139-3.png",
+      "https://media.beautiful.in/media/catalog/product/cache/7c9a3bac3226bb16a4e00479967ed6c2/8/9/8904052447139-4.png",
+      "https://media.beautiful.in/media/catalog/product/cache/7c9a3bac3226bb16a4e00479967ed6c2/8/9/8904052447139-5.png"
+    ],
+    "surfaceTone": "#FDF3F7",
+    "accentTone": "#DB2777",
+    "description": "Our enchanting bottle of Nail Polish Remover strips away all traces of past nail lacquer and nail polish. Even stubborn pigments, efficiently but gently. And later, leaves your nail bed strengthened and moisturised all thanks to the essential proteins and Vitamin B5 mixed in. This one is acetone-free! Twiddle those pretty, pretty nails, beauties! And get ready for a fresh coating of love. <!--.",
+    "howToUse": "Apply two thin coats over clean dry nails or use remover wipes gently across each nail.",
+    "keyIngredients": [
+      "Resin Polymer",
+      "Vitamin E",
+      "Sweet Almond Oil"
+    ],
+    "variants": [
+      {
+        "label": "Standard",
+        "price": 170,
+        "mrp": 199
+      }
+    ]
+  },
+  {
+    "id": "bf-2311",
+    "slug": "colorbar-on-the-go-nail-lacquer-remover-travel-wipes",
+    "brand": "Colorbar",
+    "name": "On The Go Nail Lacquer Remover Travel Wipes",
+    "subtitle": "Standard · Resin Polymer, Vitamin E",
+    "category": "makeup",
+    "subCategory": "Nails",
+    "price": 170,
+    "mrp": 199,
+    "rating": 4.6,
+    "reviewCount": 134,
+    "inStock": true,
+    "tag": "Weekly Deal",
+    "visualForm": "concealer",
+    "imageUrl": "https://media.beautiful.in/media/catalog/product/cache/7c9a3bac3226bb16a4e00479967ed6c2/8/9/8904052431589-1.png",
+    "galleryImages": [
+      "https://media.beautiful.in/media/catalog/product/cache/7c9a3bac3226bb16a4e00479967ed6c2/8/9/8904052431589-1.png",
+      "https://media.beautiful.in/media/catalog/product/cache/7c9a3bac3226bb16a4e00479967ed6c2/8/9/8904052431589-2.jpg",
+      "https://media.beautiful.in/media/catalog/product/cache/7c9a3bac3226bb16a4e00479967ed6c2/8/9/8904052431589-3.jpg"
+    ],
+    "surfaceTone": "#FDF3F7",
+    "accentTone": "#DB2777",
+    "description": "Whether you're on a flight to the beach with your gal-pals or in an Uber to your kick-ass job, our On the Go Remover wipes have got you covered. With the nourishing power of olive oil, each acetone-free wipe cleans your nails and leaves them feeling soft and moisturised. Go on, sneak them into your handbag completely guilt-free - they're PETA-approved and biodegradable too. Acetone-free. 100% Vegan.",
+    "howToUse": "Apply two thin coats over clean dry nails or use remover wipes gently across each nail.",
+    "keyIngredients": [
+      "Resin Polymer",
+      "Vitamin E",
+      "Sweet Almond Oil"
+    ],
+    "variants": [
+      {
+        "label": "Standard",
+        "price": 170,
+        "mrp": 199
+      }
+    ]
+  },
+  {
+    "id": "bf-2312",
+    "slug": "colorbar-on-the-go-nail-lacquer-remover-travel-wipes-sunshine-rose",
+    "brand": "Colorbar",
+    "name": "On The Go Nail Lacquer Remover Travel Wipes - Sunshine Rose",
+    "subtitle": "Standard · Resin Polymer, Vitamin E",
+    "category": "makeup",
+    "subCategory": "Nails",
+    "price": 170,
+    "mrp": 199,
+    "rating": 4.6,
+    "reviewCount": 147,
+    "inStock": true,
+    "tag": "Weekly Deal",
+    "visualForm": "concealer",
+    "imageUrl": "https://media.beautiful.in/media/catalog/product/cache/7c9a3bac3226bb16a4e00479967ed6c2/8/9/8904052431565-2.jpg",
+    "galleryImages": [
+      "https://media.beautiful.in/media/catalog/product/cache/7c9a3bac3226bb16a4e00479967ed6c2/8/9/8904052431565-2.jpg",
+      "https://media.beautiful.in/media/catalog/product/cache/7c9a3bac3226bb16a4e00479967ed6c2/8/9/8904052431565-1.png",
+      "https://media.beautiful.in/media/catalog/product/cache/7c9a3bac3226bb16a4e00479967ed6c2/8/9/8904052431565-3.jpg",
+      "https://media.beautiful.in/media/catalog/product/cache/7c9a3bac3226bb16a4e00479967ed6c2/8/9/8904052431565-4.jpg",
+      "https://media.beautiful.in/media/catalog/product/cache/7c9a3bac3226bb16a4e00479967ed6c2/8/9/8904052431565-5.jpg",
+      "https://media.beautiful.in/media/catalog/product/cache/7c9a3bac3226bb16a4e00479967ed6c2/8/9/8904052431565-6.jpg"
+    ],
+    "surfaceTone": "#FDF3F7",
+    "accentTone": "#DB2777",
+    "description": "Whether you're on a flight to the beach with your gal-pals or in an Uber to your kick-ass job, our On the Go Remover wipes have got you covered. With the nourishing power of olive oil, each acetone-free wipe cleans your nails and leaves them feeling soft and moisturised. Go on, sneak them into your handbag completely guilt-free - they're PETA-approved and biodegradable too. Acetone-free. 100% Vegan.",
+    "howToUse": "Apply two thin coats over clean dry nails or use remover wipes gently across each nail.",
+    "keyIngredients": [
+      "Resin Polymer",
+      "Vitamin E",
+      "Sweet Almond Oil"
+    ],
+    "variants": [
+      {
+        "label": "Standard",
+        "price": 170,
+        "mrp": 199
+      }
+    ]
+  },
+  {
+    "id": "bf-2313",
+    "slug": "colorbar-miracle-glow-primer",
+    "brand": "Colorbar",
+    "name": "Miracle Glow Primer",
+    "subtitle": "Standard · Micro-Milled Pigments, Vitamin E",
+    "category": "makeup",
+    "subCategory": "Face",
+    "price": 2814,
+    "mrp": 3150,
+    "rating": 4.6,
+    "reviewCount": 160,
+    "inStock": true,
+    "tag": "Bestseller",
+    "visualForm": "serum",
+    "imageUrl": "https://media.beautiful.in/media/catalog/product/cache/7c9a3bac3226bb16a4e00479967ed6c2/8/9/8904052436065-2.jpg",
+    "galleryImages": [
+      "https://media.beautiful.in/media/catalog/product/cache/7c9a3bac3226bb16a4e00479967ed6c2/8/9/8904052436065-2.jpg",
+      "https://media.beautiful.in/media/catalog/product/cache/7c9a3bac3226bb16a4e00479967ed6c2/8/9/8904052436065-1.jpg",
+      "https://media.beautiful.in/media/catalog/product/cache/7c9a3bac3226bb16a4e00479967ed6c2/8/9/8904052436065-3.jpg",
+      "https://media.beautiful.in/media/catalog/product/cache/7c9a3bac3226bb16a4e00479967ed6c2/8/9/8904052436065-4.jpg",
+      "https://media.beautiful.in/media/catalog/product/cache/7c9a3bac3226bb16a4e00479967ed6c2/8/9/8904052436065-5.jpg",
+      "https://media.beautiful.in/media/catalog/product/cache/7c9a3bac3226bb16a4e00479967ed6c2/8/9/8904052436065-6.jpg"
+    ],
+    "surfaceTone": "#FDF3F7",
+    "accentTone": "#DB2777",
+    "description": "A powerful primer that conjures an ultra smooth and dewy base for your makeup. It has the miraculous power to camouflage imperfection, minimize pore appearance and give a natural radiance. The primer works the magic of six potent ingredients for that perfect base. â¦ The dollop of Vitamin E enhances the glow and evens out the skin. â¦ The Niacinamide in the primer reduces blemishes and other imperfections.",
+    "howToUse": "Apply an even layer to clean skin or blend over makeup with fingertips, brush, or damp sponge.",
+    "keyIngredients": [
+      "Micro-Milled Pigments",
+      "Vitamin E",
+      "Skin-Conditioning Esters"
+    ],
+    "variants": [
+      {
+        "label": "Standard",
+        "price": 2814,
+        "mrp": 3150
+      }
+    ]
+  },
+  {
+    "id": "bf-2314",
+    "slug": "colorbar-mesmereyes-kajal-duo",
+    "brand": "Colorbar",
+    "name": "Mesmereyes Kajal Duo",
+    "subtitle": "Standard · Micro-Milled Pigments, Vitamin E",
+    "category": "makeup",
+    "subCategory": "Eyes",
+    "price": 595,
+    "mrp": 699,
+    "rating": 4.6,
+    "reviewCount": 173,
+    "inStock": true,
+    "tag": "Weekly Deal",
+    "visualForm": "concealer",
+    "imageUrl": "https://media.beautiful.in/media/catalog/product/cache/7c9a3bac3226bb16a4e00479967ed6c2/8/9/8904052418122-7.png",
+    "galleryImages": [
+      "https://media.beautiful.in/media/catalog/product/cache/7c9a3bac3226bb16a4e00479967ed6c2/8/9/8904052418122-7.png",
+      "https://media.beautiful.in/media/catalog/product/cache/7c9a3bac3226bb16a4e00479967ed6c2/8/9/8904052418122-1.png",
+      "https://media.beautiful.in/media/catalog/product/cache/7c9a3bac3226bb16a4e00479967ed6c2/8/9/8904052418122-2.png",
+      "https://media.beautiful.in/media/catalog/product/cache/7c9a3bac3226bb16a4e00479967ed6c2/8/9/8904052418122-3.png",
+      "https://media.beautiful.in/media/catalog/product/cache/7c9a3bac3226bb16a4e00479967ed6c2/8/9/8904052418122-4.png",
+      "https://media.beautiful.in/media/catalog/product/cache/7c9a3bac3226bb16a4e00479967ed6c2/8/9/8904052418122-5.png"
+    ],
+    "surfaceTone": "#FDF3F7",
+    "accentTone": "#DB2777",
+    "description": "Extreme joy is two of this one-of-a-kind moisturizing kajal! The unique moisturizing tonic - Defensil is a power combo of Hyaluronic Acid, and Vitamin E, C and B3. Super creamy, the kajal pencils deliver a rich and intense color that hug your eye lids for up to 10 hours.",
+    "howToUse": "Glide smoothly along the lash line or lid and blend cleanly before setting.",
+    "keyIngredients": [
+      "Micro-Milled Pigments",
+      "Vitamin E",
+      "Skin-Conditioning Esters"
+    ],
+    "variants": [
+      {
+        "label": "Standard",
+        "price": 595,
+        "mrp": 699
+      }
+    ]
+  },
+  {
+    "id": "bf-2315",
+    "slug": "colorbar-my-go-to-partner-makeup-cleanser",
+    "brand": "Colorbar",
+    "name": "My Go-To Partner Makeup Cleanser",
+    "subtitle": "Standard · Micro-Milled Pigments, Vitamin E",
+    "category": "makeup",
+    "subCategory": "Face",
+    "price": 637,
+    "mrp": 750,
+    "rating": 4.6,
+    "reviewCount": 186,
+    "inStock": true,
+    "tag": "Weekly Deal",
+    "visualForm": "jar",
+    "imageUrl": "https://media.beautiful.in/media/catalog/product/cache/7c9a3bac3226bb16a4e00479967ed6c2/8/9/8904052434498-3.png",
+    "galleryImages": [
+      "https://media.beautiful.in/media/catalog/product/cache/7c9a3bac3226bb16a4e00479967ed6c2/8/9/8904052434498-3.png",
+      "https://media.beautiful.in/media/catalog/product/cache/7c9a3bac3226bb16a4e00479967ed6c2/8/9/8904052434498-1.png",
+      "https://media.beautiful.in/media/catalog/product/cache/7c9a3bac3226bb16a4e00479967ed6c2/8/9/8904052434498-2.png",
+      "https://media.beautiful.in/media/catalog/product/cache/7c9a3bac3226bb16a4e00479967ed6c2/8/9/8904052434498-4.png",
+      "https://media.beautiful.in/media/catalog/product/cache/7c9a3bac3226bb16a4e00479967ed6c2/8/9/8904052434498-5.png",
+      "https://media.beautiful.in/media/catalog/product/cache/7c9a3bac3226bb16a4e00479967ed6c2/8/9/8904052434498-6.png"
+    ],
+    "surfaceTone": "#FDF3F7",
+    "accentTone": "#DB2777",
+    "description": "Nothing compares to the struggle of removing makeup after a long day! We've created your special companion - 'My Go-To Partner'- a unique cleanser that works its magic when it's time to take it all off. This transforming 3-in-1 'balm-oil-milk' cleanser contains our smart 'MAGIC-6' formula. It is loaded with skin-loving ingredients to give you an instant super soft, dewy complexion.",
+    "howToUse": "Apply an even layer to clean skin or blend over makeup with fingertips, brush, or damp sponge.",
+    "keyIngredients": [
+      "Micro-Milled Pigments",
+      "Vitamin E",
+      "Skin-Conditioning Esters"
+    ],
+    "variants": [
+      {
+        "label": "Standard",
+        "price": 637,
+        "mrp": 750
+      }
+    ]
+  },
+  {
+    "id": "bf-2316",
+    "slug": "colorbar-mesmereyes-kajal-black",
+    "brand": "Colorbar",
+    "name": "Mesmereyes Kajal - Black",
+    "subtitle": "Standard · Micro-Milled Pigments, Vitamin E",
+    "category": "makeup",
+    "subCategory": "Eyes",
+    "price": 340,
+    "mrp": 399,
+    "rating": 4.6,
+    "reviewCount": 199,
+    "inStock": true,
+    "tag": "Weekly Deal",
+    "visualForm": "concealer",
+    "imageUrl": "https://media.beautiful.in/media/catalog/product/cache/7c9a3bac3226bb16a4e00479967ed6c2/8/9/8904052410119-1.png",
+    "galleryImages": [
+      "https://media.beautiful.in/media/catalog/product/cache/7c9a3bac3226bb16a4e00479967ed6c2/8/9/8904052410119-1.png",
+      "https://media.beautiful.in/media/catalog/product/cache/7c9a3bac3226bb16a4e00479967ed6c2/8/9/8904052410119-2.png",
+      "https://media.beautiful.in/media/catalog/product/cache/7c9a3bac3226bb16a4e00479967ed6c2/8/9/8904052410119-3.png",
+      "https://media.beautiful.in/media/catalog/product/cache/7c9a3bac3226bb16a4e00479967ed6c2/8/9/8904052410119-4.png",
+      "https://media.beautiful.in/media/catalog/product/cache/7c9a3bac3226bb16a4e00479967ed6c2/8/9/8904052410119-5.png",
+      "https://media.beautiful.in/media/catalog/product/cache/7c9a3bac3226bb16a4e00479967ed6c2/8/9/8904052410119-6.png"
+    ],
+    "surfaceTone": "#FDF3F7",
+    "accentTone": "#DB2777",
+    "description": "This one-of-a-kind kajal comes with a unique moisturizing tonic - Defensil, a power combo of Hyaluronic Acid, and Vitamin E, C and B3. Super creamy, the kajal pencil delivers a rich and intense color that hugs your eye lids for up to 10 hours.",
+    "howToUse": "Glide smoothly along the lash line or lid and blend cleanly before setting.",
+    "keyIngredients": [
+      "Micro-Milled Pigments",
+      "Vitamin E",
+      "Skin-Conditioning Esters"
+    ],
+    "variants": [
+      {
+        "label": "Standard",
+        "price": 340,
+        "mrp": 399
+      }
+    ]
+  },
+  {
+    "id": "bf-2317",
+    "slug": "colorbar-miracle-glow-moisturiser",
+    "brand": "Colorbar",
+    "name": "Miracle Glow Moisturiser",
+    "subtitle": "Standard · Micro-Milled Pigments, Vitamin E",
+    "category": "makeup",
+    "subCategory": "Face",
+    "price": 2125,
+    "mrp": 2500,
+    "rating": 4.6,
+    "reviewCount": 72,
+    "inStock": true,
+    "tag": "Weekly Deal",
+    "visualForm": "jar",
+    "imageUrl": "https://media.beautiful.in/media/catalog/product/cache/7c9a3bac3226bb16a4e00479967ed6c2/8/9/8904052436058-2.jpg",
+    "galleryImages": [
+      "https://media.beautiful.in/media/catalog/product/cache/7c9a3bac3226bb16a4e00479967ed6c2/8/9/8904052436058-2.jpg",
+      "https://media.beautiful.in/media/catalog/product/cache/7c9a3bac3226bb16a4e00479967ed6c2/8/9/8904052436058-1.jpg",
+      "https://media.beautiful.in/media/catalog/product/cache/7c9a3bac3226bb16a4e00479967ed6c2/8/9/8904052436058-3.jpg",
+      "https://media.beautiful.in/media/catalog/product/cache/7c9a3bac3226bb16a4e00479967ed6c2/8/9/8904052436058-4.jpg",
+      "https://media.beautiful.in/media/catalog/product/cache/7c9a3bac3226bb16a4e00479967ed6c2/8/9/8904052436058-5.jpg",
+      "https://media.beautiful.in/media/catalog/product/cache/7c9a3bac3226bb16a4e00479967ed6c2/8/9/8904052436058-6.jpg"
+    ],
+    "surfaceTone": "#FDF3F7",
+    "accentTone": "#DB2777",
+    "description": "Our magic cream has been developed by the world's best scientists and laboratory to transform dull, tired skin within seconds. It is powered by our unique 6 Matrix of magic ingredients plus Vita Nova extracts, Vitamin C, patented Moisture Complex that reach deep into your skin to give you a hydrated healthy looking glow in seconds. You will never do you makeup again without our magic cream, once you use it.",
+    "howToUse": "Apply an even layer to clean skin or blend over makeup with fingertips, brush, or damp sponge.",
+    "keyIngredients": [
+      "Micro-Milled Pigments",
+      "Vitamin E",
+      "Skin-Conditioning Esters"
+    ],
+    "variants": [
+      {
+        "label": "Standard",
+        "price": 2125,
+        "mrp": 2500
+      }
+    ]
+  },
+  {
+    "id": "bf-2318",
+    "slug": "colorbar-intensely-rich-kajal-duo-black",
+    "brand": "Colorbar",
+    "name": "Intensely Rich Kajal-duo - Black",
+    "subtitle": "Standard · Micro-Milled Pigments, Vitamin E",
+    "category": "makeup",
+    "subCategory": "Eyes",
+    "price": 340,
+    "mrp": 399,
+    "rating": 4.6,
+    "reviewCount": 85,
+    "inStock": true,
+    "tag": "Weekly Deal",
+    "visualForm": "concealer",
+    "imageUrl": "https://media.beautiful.in/media/catalog/product/cache/7c9a3bac3226bb16a4e00479967ed6c2/8/9/8904052449478-1.jpg",
+    "galleryImages": [
+      "https://media.beautiful.in/media/catalog/product/cache/7c9a3bac3226bb16a4e00479967ed6c2/8/9/8904052449478-1.jpg",
+      "https://media.beautiful.in/media/catalog/product/cache/7c9a3bac3226bb16a4e00479967ed6c2/8/9/8904052449478-2.jpg",
+      "https://media.beautiful.in/media/catalog/product/cache/7c9a3bac3226bb16a4e00479967ed6c2/8/9/8904052449478-3.jpg",
+      "https://media.beautiful.in/media/catalog/product/cache/7c9a3bac3226bb16a4e00479967ed6c2/8/9/8904052449478-4.jpg",
+      "https://media.beautiful.in/media/catalog/product/cache/7c9a3bac3226bb16a4e00479967ed6c2/8/9/8904052449478-5.jpg",
+      "https://media.beautiful.in/media/catalog/product/cache/7c9a3bac3226bb16a4e00479967ed6c2/8/9/8904052449478-6.jpg"
+    ],
+    "surfaceTone": "#FDF3F7",
+    "accentTone": "#DB2777",
+    "description": "As we said earlier too - this kajal is the blackest! Now double up the intensity with this kajal duo! Give next-level intensity and precision to your eyes with this Intensely Rich Kajal Duo, which ensures a stay of 12 hours. The Colorbar Intensely Rich Kajal helps you create incredibly scintillating eye makeup looks. With a pigmentation to die for, this kajal awakens your eyes with an intense black matte color.",
+    "howToUse": "Glide smoothly along the lash line or lid and blend cleanly before setting.",
+    "keyIngredients": [
+      "Micro-Milled Pigments",
+      "Vitamin E",
+      "Skin-Conditioning Esters"
+    ],
+    "variants": [
+      {
+        "label": "Standard",
+        "price": 340,
+        "mrp": 399
+      }
+    ]
+  },
+  {
+    "id": "bf-2319",
+    "slug": "colorbar-intensely-rich-kajal-dreamy-black",
+    "brand": "Colorbar",
+    "name": "Intensely Rich Kajal - Dreamy Black",
+    "subtitle": "Standard · Micro-Milled Pigments, Vitamin E",
+    "category": "makeup",
+    "subCategory": "Eyes",
+    "price": 169,
+    "mrp": 199,
+    "rating": 4.6,
+    "reviewCount": 98,
+    "inStock": true,
+    "tag": "Weekly Deal",
+    "visualForm": "concealer",
+    "imageUrl": "https://media.beautiful.in/media/catalog/product/cache/7c9a3bac3226bb16a4e00479967ed6c2/8/9/8904052435129-1.jpg",
+    "galleryImages": [
+      "https://media.beautiful.in/media/catalog/product/cache/7c9a3bac3226bb16a4e00479967ed6c2/8/9/8904052435129-1.jpg",
+      "https://media.beautiful.in/media/catalog/product/cache/7c9a3bac3226bb16a4e00479967ed6c2/8/9/8904052435129-2.png",
+      "https://media.beautiful.in/media/catalog/product/cache/7c9a3bac3226bb16a4e00479967ed6c2/8/9/8904052435129-3.jpg",
+      "https://media.beautiful.in/media/catalog/product/cache/7c9a3bac3226bb16a4e00479967ed6c2/8/9/8904052435129-4.png",
+      "https://media.beautiful.in/media/catalog/product/cache/7c9a3bac3226bb16a4e00479967ed6c2/8/9/8904052435129-5.jpg",
+      "https://media.beautiful.in/media/catalog/product/cache/7c9a3bac3226bb16a4e00479967ed6c2/8/9/8904052435129-6.jpg"
+    ],
+    "surfaceTone": "#FDF3F7",
+    "accentTone": "#DB2777",
+    "description": "Blackest. Safest. 12-Hour Stay. Just one stroke of this kajal is all your eyes need! Intensify your eyes with the Intensely Rich Kajal which awakens and defines the eyes with ultimate precision. Seriously, this eye kajal is your gateway to a sensational look. Our hyper-pigmented kajal offers an ultra-black finish with long-wearing, smudge-proof, and non-flaking results.",
+    "howToUse": "Glide smoothly along the lash line or lid and blend cleanly before setting.",
+    "keyIngredients": [
+      "Micro-Milled Pigments",
+      "Vitamin E",
+      "Skin-Conditioning Esters"
+    ],
+    "variants": [
+      {
+        "label": "Standard",
+        "price": 169,
+        "mrp": 199
+      }
+    ]
+  },
+  {
+    "id": "bf-2320",
+    "slug": "colorbar-instant-glow-cream",
+    "brand": "Colorbar",
+    "name": "Instant Glow Cream",
+    "subtitle": "Standard · Micro-Milled Pigments, Vitamin E",
+    "category": "makeup",
+    "subCategory": "Face",
+    "price": 1104,
+    "mrp": 1299,
+    "rating": 4.6,
+    "reviewCount": 111,
+    "inStock": true,
+    "tag": "Weekly Deal",
+    "visualForm": "jar",
+    "imageUrl": "https://media.beautiful.in/media/catalog/product/cache/7c9a3bac3226bb16a4e00479967ed6c2/8/9/8904052436041-1.jpg",
+    "galleryImages": [
+      "https://media.beautiful.in/media/catalog/product/cache/7c9a3bac3226bb16a4e00479967ed6c2/8/9/8904052436041-1.jpg",
+      "https://media.beautiful.in/media/catalog/product/cache/7c9a3bac3226bb16a4e00479967ed6c2/8/9/8904052436041-2.jpg",
+      "https://media.beautiful.in/media/catalog/product/cache/7c9a3bac3226bb16a4e00479967ed6c2/8/9/8904052436041-3.jpg",
+      "https://media.beautiful.in/media/catalog/product/cache/7c9a3bac3226bb16a4e00479967ed6c2/8/9/8904052436041-4.jpg",
+      "https://media.beautiful.in/media/catalog/product/cache/7c9a3bac3226bb16a4e00479967ed6c2/8/9/8904052436041-5.jpg",
+      "https://media.beautiful.in/media/catalog/product/cache/7c9a3bac3226bb16a4e00479967ed6c2/8/9/8904052436041-6.jpg"
+    ],
+    "surfaceTone": "#FDF3F7",
+    "accentTone": "#DB2777",
+    "description": "This powerful spell for radiance takes 28 seconds to wake your skin to eternal glow. The moisturizing cream has a unique CCP or Color Complex Plate formula that instantly evens out the skin tone so your skin looks bright and healthy all day. The magic face moisturizer is infused with Vitamin B5 moisturizing complex that hydrates the skin to oh-so-heavenly suppleness.",
+    "howToUse": "Apply an even layer to clean skin or blend over makeup with fingertips, brush, or damp sponge.",
+    "keyIngredients": [
+      "Micro-Milled Pigments",
+      "Vitamin E",
+      "Skin-Conditioning Esters"
+    ],
+    "variants": [
+      {
+        "label": "Standard",
+        "price": 1104,
+        "mrp": 1299
+      }
+    ]
+  },
+  {
+    "id": "bf-2321",
+    "slug": "colorbar-glow-crazy-palette-stunner",
+    "brand": "Colorbar",
+    "name": "Glow Crazy Palette - Stunner",
+    "subtitle": "Standard · Micro-Milled Pigments, Vitamin E",
+    "category": "makeup",
+    "subCategory": "Face",
+    "price": 1185,
+    "mrp": 1395,
+    "rating": 4.6,
+    "reviewCount": 124,
+    "inStock": true,
+    "tag": "Weekly Deal",
+    "visualForm": "jar",
+    "imageUrl": "https://media.beautiful.in/media/catalog/product/cache/7c9a3bac3226bb16a4e00479967ed6c2/8/9/8904052433903-1.jpg",
+    "galleryImages": [
+      "https://media.beautiful.in/media/catalog/product/cache/7c9a3bac3226bb16a4e00479967ed6c2/8/9/8904052433903-1.jpg",
+      "https://media.beautiful.in/media/catalog/product/cache/7c9a3bac3226bb16a4e00479967ed6c2/8/9/8904052433903-2.jpg",
+      "https://media.beautiful.in/media/catalog/product/cache/7c9a3bac3226bb16a4e00479967ed6c2/8/9/8904052433903-3.jpg",
+      "https://media.beautiful.in/media/catalog/product/cache/7c9a3bac3226bb16a4e00479967ed6c2/8/9/8904052433903-4.jpg",
+      "https://media.beautiful.in/media/catalog/product/cache/7c9a3bac3226bb16a4e00479967ed6c2/8/9/8904052433903-5.jpg",
+      "https://media.beautiful.in/media/catalog/product/cache/7c9a3bac3226bb16a4e00479967ed6c2/8/9/8904052433903-6.jpg"
+    ],
+    "surfaceTone": "#FDF3F7",
+    "accentTone": "#DB2777",
+    "description": "Let 'metallic glow' be your new superpower with Glow Crazy Palette. Unlock your skin's glow with these blusher & highlighter palettes that accentuate the natural contours of your face and brighten your skin! The Glow Crazy Palettes are highlighter and blusher trio palettes available in two shade variants. Both of them are designed to give your skin a glowing and metallic finish.",
+    "howToUse": "Apply an even layer to clean skin or blend over makeup with fingertips, brush, or damp sponge.",
+    "keyIngredients": [
+      "Micro-Milled Pigments",
+      "Vitamin E",
+      "Skin-Conditioning Esters"
+    ],
+    "variants": [
+      {
+        "label": "Standard",
+        "price": 1185,
+        "mrp": 1395
+      }
+    ]
+  },
+  {
+    "id": "bf-2322",
+    "slug": "colorbar-flawless-touch-contour-and-highlighter",
+    "brand": "Colorbar",
+    "name": "Flawless Touch Contour And Highlighter",
+    "subtitle": "Standard · Micro-Milled Pigments, Vitamin E",
+    "category": "makeup",
+    "subCategory": "Face",
+    "price": 845,
+    "mrp": 995,
+    "rating": 4.6,
+    "reviewCount": 137,
+    "inStock": true,
+    "tag": "Weekly Deal",
+    "visualForm": "jar",
+    "imageUrl": "https://media.beautiful.in/media/catalog/product/cache/7c9a3bac3226bb16a4e00479967ed6c2/8/9/8904052413547-1.jpg",
+    "galleryImages": [
+      "https://media.beautiful.in/media/catalog/product/cache/7c9a3bac3226bb16a4e00479967ed6c2/8/9/8904052413547-1.jpg",
+      "https://media.beautiful.in/media/catalog/product/cache/7c9a3bac3226bb16a4e00479967ed6c2/8/9/8904052413547-2.png",
+      "https://media.beautiful.in/media/catalog/product/cache/7c9a3bac3226bb16a4e00479967ed6c2/8/9/8904052413547-3.png",
+      "https://media.beautiful.in/media/catalog/product/cache/7c9a3bac3226bb16a4e00479967ed6c2/8/9/8904052413547-4.png",
+      "https://media.beautiful.in/media/catalog/product/cache/7c9a3bac3226bb16a4e00479967ed6c2/8/9/8904052413547-5.png"
+    ],
+    "surfaceTone": "#FDF3F7",
+    "accentTone": "#DB2777",
+    "description": "Sculpt your way to sexiness with Colorbar's Flawless Touch Contour & Highlighter! A duo palette featuring a face contour powder and luminizing highlighter for a naturally sculpted look. The contour and highlighting palette from Colorbar not only makes your face look perfectly chiseled but also flawless.",
+    "howToUse": "Apply an even layer to clean skin or blend over makeup with fingertips, brush, or damp sponge.",
+    "keyIngredients": [
+      "Micro-Milled Pigments",
+      "Vitamin E",
+      "Skin-Conditioning Esters"
+    ],
+    "variants": [
+      {
+        "label": "Standard",
+        "price": 845,
+        "mrp": 995
+      }
+    ]
+  },
+  {
+    "id": "bf-2323",
+    "slug": "colorbar-face-the-sun-broad-spectrum-daily-face-protector",
+    "brand": "Colorbar",
+    "name": "Face the Sun Broad Spectrum Daily Face Protector",
+    "subtitle": "Standard · Micro-Milled Pigments, Vitamin E",
+    "category": "makeup",
+    "subCategory": "Face",
+    "price": 510,
+    "mrp": 599,
+    "rating": 4.6,
+    "reviewCount": 150,
+    "inStock": true,
+    "tag": "Weekly Deal",
+    "visualForm": "jar",
+    "imageUrl": "https://media.beautiful.in/media/catalog/product/cache/7c9a3bac3226bb16a4e00479967ed6c2/8/9/8904052435082-1.png",
+    "galleryImages": [
+      "https://media.beautiful.in/media/catalog/product/cache/7c9a3bac3226bb16a4e00479967ed6c2/8/9/8904052435082-1.png",
+      "https://media.beautiful.in/media/catalog/product/cache/7c9a3bac3226bb16a4e00479967ed6c2/8/9/8904052435082-2.jpg",
+      "https://media.beautiful.in/media/catalog/product/cache/7c9a3bac3226bb16a4e00479967ed6c2/8/9/8904052435082-3.jpg",
+      "https://media.beautiful.in/media/catalog/product/cache/7c9a3bac3226bb16a4e00479967ed6c2/8/9/8904052435082-4.jpg",
+      "https://media.beautiful.in/media/catalog/product/cache/7c9a3bac3226bb16a4e00479967ed6c2/8/9/8904052435082-5.jpg",
+      "https://media.beautiful.in/media/catalog/product/cache/7c9a3bac3226bb16a4e00479967ed6c2/8/9/8904052435082-6.jpg"
+    ],
+    "surfaceTone": "#FDF3F7",
+    "accentTone": "#DB2777",
+    "description": "Face the Sun with our SPF 50+ and PA++++ rated powerful sunscreen. Extremely effective against UVA & UVB rays, this one gives you long-lasting broad-spectrum protection. Its lightweight and water-resistant formula spreads evenly and seeps into the skin with ease. The added Olive Leaf Extracts & Vitamin E impart moisture to the skin. The sunscreen brightens dull skin tone and gives an added glow too.",
+    "howToUse": "Apply an even layer to clean skin or blend over makeup with fingertips, brush, or damp sponge.",
+    "keyIngredients": [
+      "Micro-Milled Pigments",
+      "Vitamin E",
+      "Skin-Conditioning Esters"
+    ],
+    "variants": [
+      {
+        "label": "Standard",
+        "price": 510,
+        "mrp": 599
+      }
+    ]
+  },
+  {
+    "id": "bf-2324",
+    "slug": "colorbar-precision-waterproof-liquid-eye-liner-black",
+    "brand": "Colorbar",
+    "name": "Precision Waterproof Liquid Eye Liner - black",
+    "subtitle": "Standard · Micro-Milled Pigments, Vitamin E",
+    "category": "makeup",
+    "subCategory": "Eyes",
+    "price": 6305,
+    "mrp": 7000,
+    "rating": 4.6,
+    "reviewCount": 163,
+    "inStock": true,
+    "tag": "Bestseller",
+    "visualForm": "concealer",
+    "imageUrl": "https://media.beautiful.in/media/catalog/product/cache/7c9a3bac3226bb16a4e00479967ed6c2/8/9/8904052432975-1.jpg",
+    "galleryImages": [
+      "https://media.beautiful.in/media/catalog/product/cache/7c9a3bac3226bb16a4e00479967ed6c2/8/9/8904052432975-1.jpg",
+      "https://media.beautiful.in/media/catalog/product/cache/7c9a3bac3226bb16a4e00479967ed6c2/8/9/8904052432975-2.jpg",
+      "https://media.beautiful.in/media/catalog/product/cache/7c9a3bac3226bb16a4e00479967ed6c2/8/9/8904052432975-3.jpg",
+      "https://media.beautiful.in/media/catalog/product/cache/7c9a3bac3226bb16a4e00479967ed6c2/8/9/8904052432975-4.jpg",
+      "https://media.beautiful.in/media/catalog/product/cache/7c9a3bac3226bb16a4e00479967ed6c2/8/9/8904052432975-5.jpg",
+      "https://media.beautiful.in/media/catalog/product/cache/7c9a3bac3226bb16a4e00479967ed6c2/8/9/8904052432975-6.jpg"
+    ],
+    "surfaceTone": "#FDF3F7",
+    "accentTone": "#DB2777",
+    "description": "Just like magic, this waterproof, liquid eyeliner delivers precision for subtle eye makeup looks or a dramatic wing. The quick-drying formula promises intense black strokes that are smudge-proof, non-flaking, and non-cracking. Light on the lids, this one has a enchanting matte finish.",
+    "howToUse": "Glide smoothly along the lash line or lid and blend cleanly before setting.",
+    "keyIngredients": [
+      "Micro-Milled Pigments",
+      "Vitamin E",
+      "Skin-Conditioning Esters"
+    ],
+    "variants": [
+      {
+        "label": "Standard",
+        "price": 6305,
+        "mrp": 7000
+      }
+    ]
+  },
+  {
+    "id": "bf-2325",
+    "slug": "colorbar-lash-illusion-duo-mascara-black",
+    "brand": "Colorbar",
+    "name": "Lash Illusion Duo Mascara - Black",
+    "subtitle": "Standard · Micro-Milled Pigments, Vitamin E",
+    "category": "makeup",
+    "subCategory": "Eyes",
+    "price": 426,
+    "mrp": 495,
+    "rating": 4.6,
+    "reviewCount": 176,
+    "inStock": true,
+    "tag": "Bestseller",
+    "visualForm": "concealer",
+    "imageUrl": "https://media.beautiful.in/media/catalog/product/cache/7c9a3bac3226bb16a4e00479967ed6c2/8/9/8904052400172-1.png",
+    "galleryImages": [
+      "https://media.beautiful.in/media/catalog/product/cache/7c9a3bac3226bb16a4e00479967ed6c2/8/9/8904052400172-1.png",
+      "https://media.beautiful.in/media/catalog/product/cache/7c9a3bac3226bb16a4e00479967ed6c2/8/9/8904052400172-2.png",
+      "https://media.beautiful.in/media/catalog/product/cache/7c9a3bac3226bb16a4e00479967ed6c2/8/9/8904052400172-3.png",
+      "https://media.beautiful.in/media/catalog/product/cache/7c9a3bac3226bb16a4e00479967ed6c2/8/9/8904052400172-4.png",
+      "https://media.beautiful.in/media/catalog/product/cache/7c9a3bac3226bb16a4e00479967ed6c2/8/9/8904052400172-5.png",
+      "https://media.beautiful.in/media/catalog/product/cache/7c9a3bac3226bb16a4e00479967ed6c2/8/9/8904052400172-6.jpg"
+    ],
+    "surfaceTone": "#FDF3F7",
+    "accentTone": "#DB2777",
+    "description": "Fluttery, flirty, fabulous - this mascara lengthens and volumises lashes, adding the final Midas touch to your eye makeup. Its Lash Lengthening side conditions and primes. While the Lash Voluminizing side is used to create thicker, darker more dramatic lashes. The formula is clump-free and non-flaking so you can layer on till your lashes reach cloud nine.",
+    "howToUse": "Glide smoothly along the lash line or lid and blend cleanly before setting.",
+    "keyIngredients": [
+      "Micro-Milled Pigments",
+      "Vitamin E",
+      "Skin-Conditioning Esters"
+    ],
+    "variants": [
+      {
+        "label": "Standard",
+        "price": 426,
+        "mrp": 495
+      }
+    ]
+  },
+  {
+    "id": "bf-2326",
+    "slug": "colorbar-zoom-and-whoosh-mascara-black",
+    "brand": "Colorbar",
+    "name": "Zoom And Whoosh Mascara - Black",
+    "subtitle": "Standard · Micro-Milled Pigments, Vitamin E",
+    "category": "makeup",
+    "subCategory": "Eyes",
+    "price": 807,
+    "mrp": 950,
+    "rating": 4.6,
+    "reviewCount": 189,
+    "inStock": true,
+    "tag": "Weekly Deal",
+    "visualForm": "concealer",
+    "imageUrl": "https://media.beautiful.in/media/catalog/product/cache/7c9a3bac3226bb16a4e00479967ed6c2/8/9/8904052422976-3.png",
+    "galleryImages": [
+      "https://media.beautiful.in/media/catalog/product/cache/7c9a3bac3226bb16a4e00479967ed6c2/8/9/8904052422976-3.png",
+      "https://media.beautiful.in/media/catalog/product/cache/7c9a3bac3226bb16a4e00479967ed6c2/8/9/8904052422976-2.png",
+      "https://media.beautiful.in/media/catalog/product/cache/7c9a3bac3226bb16a4e00479967ed6c2/8/9/8904052422976-4.png",
+      "https://media.beautiful.in/media/catalog/product/cache/7c9a3bac3226bb16a4e00479967ed6c2/8/9/8904052422976-5.png",
+      "https://media.beautiful.in/media/catalog/product/cache/7c9a3bac3226bb16a4e00479967ed6c2/8/9/8904052422976-6.png",
+      "https://media.beautiful.in/media/catalog/product/cache/7c9a3bac3226bb16a4e00479967ed6c2/8/9/8904052422976-7.png"
+    ],
+    "surfaceTone": "#FDF3F7",
+    "accentTone": "#DB2777",
+    "description": "You don't have a boring personality, so there's no reason for your mascara to have one â€“ go from everyday natural to intense drama in one swipe. Zoom & Whoosh Mascara's conditioning formula coats each lash with rich black color and lots of love. Its intense matte color makes your lashes the talk of the town. Our long-lasting and water-resistant mascara stays stuck with your lashes through thick and thin.",
+    "howToUse": "Glide smoothly along the lash line or lid and blend cleanly before setting.",
+    "keyIngredients": [
+      "Micro-Milled Pigments",
+      "Vitamin E",
+      "Skin-Conditioning Esters"
+    ],
+    "variants": [
+      {
+        "label": "Standard",
+        "price": 807,
+        "mrp": 950
+      }
+    ]
+  },
+  {
+    "id": "bf-2327",
+    "slug": "colorbar-luminous-rose-boosting-oil",
+    "brand": "Colorbar",
+    "name": "Luminous Rose Boosting Oil",
+    "subtitle": "Standard · Micro-Milled Pigments, Vitamin E",
+    "category": "makeup",
+    "subCategory": "Face",
+    "price": 722,
+    "mrp": 850,
+    "rating": 4.6,
+    "reviewCount": 202,
+    "inStock": true,
+    "tag": "Weekly Deal",
+    "visualForm": "serum",
+    "imageUrl": "https://media.beautiful.in/media/catalog/product/cache/7c9a3bac3226bb16a4e00479967ed6c2/8/9/8904052432715-1.jpeg",
+    "galleryImages": [
+      "https://media.beautiful.in/media/catalog/product/cache/7c9a3bac3226bb16a4e00479967ed6c2/8/9/8904052432715-1.jpeg",
+      "https://media.beautiful.in/media/catalog/product/cache/7c9a3bac3226bb16a4e00479967ed6c2/8/9/8904052432715-2.jpeg",
+      "https://media.beautiful.in/media/catalog/product/cache/7c9a3bac3226bb16a4e00479967ed6c2/8/9/8904052432715-3.jpeg",
+      "https://media.beautiful.in/media/catalog/product/cache/7c9a3bac3226bb16a4e00479967ed6c2/8/9/8904052432715-4.jpeg",
+      "https://media.beautiful.in/media/catalog/product/cache/7c9a3bac3226bb16a4e00479967ed6c2/8/9/8904052432715-5.jpeg",
+      "https://media.beautiful.in/media/catalog/product/cache/7c9a3bac3226bb16a4e00479967ed6c2/8/9/8904052432715-6.jpeg"
+    ],
+    "surfaceTone": "#FDF3F7",
+    "accentTone": "#DB2777",
+    "description": "The power of nature captured in a bottle! This oil is a promising explosion of nourishment and luminosity. It is enriched with a complex of super fruit oils and real rose petals inside, to boost your skin and care for deeply. Not only is it beautiful to see, but also a real supplement of nutrition that lends a healthy, youthful radiance.",
+    "howToUse": "Apply an even layer to clean skin or blend over makeup with fingertips, brush, or damp sponge.",
+    "keyIngredients": [
+      "Micro-Milled Pigments",
+      "Vitamin E",
+      "Skin-Conditioning Esters"
+    ],
+    "variants": [
+      {
+        "label": "Standard",
+        "price": 722,
+        "mrp": 850
+      }
+    ]
+  },
+  {
+    "id": "bf-2328",
+    "slug": "colorbar-nectar-crush-eyeshadow-palette",
+    "brand": "Colorbar",
+    "name": "Nectar Crush Eyeshadow Palette",
+    "subtitle": "Standard · Micro-Milled Pigments, Vitamin E",
+    "category": "makeup",
+    "subCategory": "Eyes",
+    "price": 1870,
+    "mrp": 2200,
+    "rating": 4.6,
+    "reviewCount": 75,
+    "inStock": true,
+    "tag": "Weekly Deal",
+    "visualForm": "mask",
+    "imageUrl": "https://media.beautiful.in/media/catalog/product/cache/7c9a3bac3226bb16a4e00479967ed6c2/8/9/8904052441137-1.jpg",
+    "galleryImages": [
+      "https://media.beautiful.in/media/catalog/product/cache/7c9a3bac3226bb16a4e00479967ed6c2/8/9/8904052441137-1.jpg",
+      "https://media.beautiful.in/media/catalog/product/cache/7c9a3bac3226bb16a4e00479967ed6c2/8/9/8904052441137-2.jpg",
+      "https://media.beautiful.in/media/catalog/product/cache/7c9a3bac3226bb16a4e00479967ed6c2/8/9/8904052441137-3.jpg",
+      "https://media.beautiful.in/media/catalog/product/cache/7c9a3bac3226bb16a4e00479967ed6c2/8/9/8904052441137-4.jpg",
+      "https://media.beautiful.in/media/catalog/product/cache/7c9a3bac3226bb16a4e00479967ed6c2/8/9/8904052441137-5.jpg",
+      "https://media.beautiful.in/media/catalog/product/cache/7c9a3bac3226bb16a4e00479967ed6c2/8/9/8904052441137-6.jpg"
+    ],
+    "surfaceTone": "#FDF3F7",
+    "accentTone": "#DB2777",
+    "description": "A sultry palette with golden hues for a glamorous and sensual woman in you. It surely brightens up your day and night and makes you feel the sexiest in the town. The line-up of opulent golden neutral eyeshadows in the palette are made for every eye color and skin tone.",
+    "howToUse": "Glide smoothly along the lash line or lid and blend cleanly before setting.",
+    "keyIngredients": [
+      "Micro-Milled Pigments",
+      "Vitamin E",
+      "Skin-Conditioning Esters"
+    ],
+    "variants": [
+      {
+        "label": "Standard",
+        "price": 1870,
+        "mrp": 2200
+      }
+    ]
+  },
+  {
+    "id": "bf-2329",
+    "slug": "colorbar-berry-blush-eyeshadow-palette",
+    "brand": "Colorbar",
+    "name": "Berry Blush Eyeshadow Palette",
+    "subtitle": "Standard · Micro-Milled Pigments, Vitamin E",
+    "category": "makeup",
+    "subCategory": "Eyes",
+    "price": 1870,
+    "mrp": 2200,
+    "rating": 4.6,
+    "reviewCount": 88,
+    "inStock": true,
+    "tag": "Weekly Deal",
+    "visualForm": "mask",
+    "imageUrl": "https://media.beautiful.in/media/catalog/product/cache/7c9a3bac3226bb16a4e00479967ed6c2/8/9/8904052441120-1.jpg",
+    "galleryImages": [
+      "https://media.beautiful.in/media/catalog/product/cache/7c9a3bac3226bb16a4e00479967ed6c2/8/9/8904052441120-1.jpg",
+      "https://media.beautiful.in/media/catalog/product/cache/7c9a3bac3226bb16a4e00479967ed6c2/8/9/8904052441120-2.jpg",
+      "https://media.beautiful.in/media/catalog/product/cache/7c9a3bac3226bb16a4e00479967ed6c2/8/9/8904052441120-3.jpg",
+      "https://media.beautiful.in/media/catalog/product/cache/7c9a3bac3226bb16a4e00479967ed6c2/8/9/8904052441120-4.jpg",
+      "https://media.beautiful.in/media/catalog/product/cache/7c9a3bac3226bb16a4e00479967ed6c2/8/9/8904052441120-5.jpg"
+    ],
+    "surfaceTone": "#FDF3F7",
+    "accentTone": "#DB2777",
+    "description": "Very juicy, very luscious, very sweet. It's Berry Bonanza on your eyes with this Colorbar Eyeshadow Palette. Dress up your eyes in a delightful and mouth-watering berry-hued range of eyeshadow shades. This eyeshadow palette lets you indulge in its wild and frisky shades ranging from shimmering pinks and warm peaches to reddish plums and deep burgundies.",
+    "howToUse": "Glide smoothly along the lash line or lid and blend cleanly before setting.",
+    "keyIngredients": [
+      "Micro-Milled Pigments",
+      "Vitamin E",
+      "Skin-Conditioning Esters"
+    ],
+    "variants": [
+      {
+        "label": "Standard",
+        "price": 1870,
+        "mrp": 2200
+      }
+    ]
+  },
+  {
+    "id": "bf-2330",
+    "slug": "colorbar-just-nude-eyeshadow-palette",
+    "brand": "Colorbar",
+    "name": "Just Nude Eyeshadow Palette",
+    "subtitle": "Standard · Micro-Milled Pigments, Vitamin E",
+    "category": "makeup",
+    "subCategory": "Eyes",
+    "price": 1870,
+    "mrp": 2200,
+    "rating": 4.6,
+    "reviewCount": 101,
+    "inStock": true,
+    "tag": "Weekly Deal",
+    "visualForm": "mask",
+    "imageUrl": "https://media.beautiful.in/media/catalog/product/cache/7c9a3bac3226bb16a4e00479967ed6c2/8/9/8904052441113-1.jpg",
+    "galleryImages": [
+      "https://media.beautiful.in/media/catalog/product/cache/7c9a3bac3226bb16a4e00479967ed6c2/8/9/8904052441113-1.jpg",
+      "https://media.beautiful.in/media/catalog/product/cache/7c9a3bac3226bb16a4e00479967ed6c2/8/9/8904052441113-2.jpg",
+      "https://media.beautiful.in/media/catalog/product/cache/7c9a3bac3226bb16a4e00479967ed6c2/8/9/8904052441113-3.jpg",
+      "https://media.beautiful.in/media/catalog/product/cache/7c9a3bac3226bb16a4e00479967ed6c2/8/9/8904052441113-4.jpg",
+      "https://media.beautiful.in/media/catalog/product/cache/7c9a3bac3226bb16a4e00479967ed6c2/8/9/8904052441113-5.jpg",
+      "https://media.beautiful.in/media/catalog/product/cache/7c9a3bac3226bb16a4e00479967ed6c2/8/9/8904052441113-6.jpg"
+    ],
+    "surfaceTone": "#FDF3F7",
+    "accentTone": "#DB2777",
+    "description": "Possibilities? They are endless if you get your hands on our Just Nude Eyeshadow Palette. This Colorbar Eyeshadow Palette brings to you a mix of opulent complementing shades that will help you achieve multiple looks, from a bold, smokey eye to a sexy splash of color and everything in between.",
+    "howToUse": "Glide smoothly along the lash line or lid and blend cleanly before setting.",
+    "keyIngredients": [
+      "Micro-Milled Pigments",
+      "Vitamin E",
+      "Skin-Conditioning Esters"
+    ],
+    "variants": [
+      {
+        "label": "Standard",
+        "price": 1870,
+        "mrp": 2200
+      }
+    ]
+  },
+  {
+    "id": "bf-2331",
+    "slug": "colorbar-cellular-dry-oil",
+    "brand": "Colorbar",
+    "name": "Cellular Dry Oil",
+    "subtitle": "Standard · Micro-Milled Pigments, Vitamin E",
+    "category": "makeup",
+    "subCategory": "Face",
+    "price": 1320,
+    "mrp": 1470,
+    "rating": 4.6,
+    "reviewCount": 114,
+    "inStock": true,
+    "tag": "Bestseller",
+    "visualForm": "serum",
+    "imageUrl": "https://media.beautiful.in/media/catalog/product/cache/7c9a3bac3226bb16a4e00479967ed6c2/8/9/8904052416326-1.jpg",
+    "galleryImages": [
+      "https://media.beautiful.in/media/catalog/product/cache/7c9a3bac3226bb16a4e00479967ed6c2/8/9/8904052416326-1.jpg",
+      "https://media.beautiful.in/media/catalog/product/cache/7c9a3bac3226bb16a4e00479967ed6c2/8/9/8904052416326-2.jpeg",
+      "https://media.beautiful.in/media/catalog/product/cache/7c9a3bac3226bb16a4e00479967ed6c2/8/9/8904052416326-3.jpeg",
+      "https://media.beautiful.in/media/catalog/product/cache/7c9a3bac3226bb16a4e00479967ed6c2/8/9/8904052416326-4.jpeg",
+      "https://media.beautiful.in/media/catalog/product/cache/7c9a3bac3226bb16a4e00479967ed6c2/8/9/8904052416326-5.jpeg",
+      "https://media.beautiful.in/media/catalog/product/cache/7c9a3bac3226bb16a4e00479967ed6c2/8/9/8904052416326-6.jpeg"
+    ],
+    "surfaceTone": "#FDF3F7",
+    "accentTone": "#DB2777",
+    "description": "Give your skin an extra dose of love and moisture with Cellular Dry Oil. Immerse your skin in the sheer, lightweight luxury of our unique oil complex. Formulated in Korea, this face oil contains a blend of pure essential oils that lock in the natural moisture of your skin without weighing it down with an oily residue. What you get is lovely skin that is energized, smooth, and radiant.",
+    "howToUse": "Apply an even layer to clean skin or blend over makeup with fingertips, brush, or damp sponge.",
+    "keyIngredients": [
+      "Micro-Milled Pigments",
+      "Vitamin E",
+      "Skin-Conditioning Esters"
+    ],
+    "variants": [
+      {
+        "label": "Standard",
+        "price": 1320,
+        "mrp": 1470
+      }
+    ]
+  },
+  {
+    "id": "bf-2332",
+    "slug": "colorbar-skin-shield-serum-oil",
+    "brand": "Colorbar",
+    "name": "Skin Shield Serum Oil",
+    "subtitle": "Standard · Micro-Milled Pigments, Vitamin E",
+    "category": "makeup",
+    "subCategory": "Face",
+    "price": 467,
+    "mrp": 550,
+    "rating": 4.6,
+    "reviewCount": 127,
+    "inStock": true,
+    "tag": "Weekly Deal",
+    "visualForm": "serum",
+    "imageUrl": "https://media.beautiful.in/media/catalog/product/cache/7c9a3bac3226bb16a4e00479967ed6c2/8/9/8904052434696-1.jpg",
+    "galleryImages": [
+      "https://media.beautiful.in/media/catalog/product/cache/7c9a3bac3226bb16a4e00479967ed6c2/8/9/8904052434696-1.jpg",
+      "https://media.beautiful.in/media/catalog/product/cache/7c9a3bac3226bb16a4e00479967ed6c2/8/9/8904052434696-2.jpg",
+      "https://media.beautiful.in/media/catalog/product/cache/7c9a3bac3226bb16a4e00479967ed6c2/8/9/8904052434696-3.jpg",
+      "https://media.beautiful.in/media/catalog/product/cache/7c9a3bac3226bb16a4e00479967ed6c2/8/9/8904052434696-4.jpg",
+      "https://media.beautiful.in/media/catalog/product/cache/7c9a3bac3226bb16a4e00479967ed6c2/8/9/8904052434696-5.jpg",
+      "https://media.beautiful.in/media/catalog/product/cache/7c9a3bac3226bb16a4e00479967ed6c2/8/9/8904052434696-6.jpg"
+    ],
+    "surfaceTone": "#FDF3F7",
+    "accentTone": "#DB2777",
+    "description": "Your skin needs the ultimate blue light filter that works backstage while you indulge in your overwhelming digital lifestyle. This light-weight yet powerful serum oil fights all day long to shield the entry of blue light creating the absolute defensive barrier.",
+    "howToUse": "Apply an even layer to clean skin or blend over makeup with fingertips, brush, or damp sponge.",
+    "keyIngredients": [
+      "Micro-Milled Pigments",
+      "Vitamin E",
+      "Skin-Conditioning Esters"
+    ],
+    "variants": [
+      {
+        "label": "Standard",
+        "price": 467,
+        "mrp": 550
+      }
+    ]
+  },
+  {
+    "id": "bf-2333",
+    "slug": "colorbar-clear-solution-coffee-masque",
+    "brand": "Colorbar",
+    "name": "Clear Solution Coffee Masque",
+    "subtitle": "Standard · Micro-Milled Pigments, Vitamin E",
+    "category": "makeup",
+    "subCategory": "Face",
+    "price": 382,
+    "mrp": 450,
+    "rating": 4.6,
+    "reviewCount": 140,
+    "inStock": true,
+    "tag": "Weekly Deal",
+    "visualForm": "jar",
+    "imageUrl": "https://media.beautiful.in/media/catalog/product/cache/7c9a3bac3226bb16a4e00479967ed6c2/8/9/8904052434689-2.jpg",
+    "galleryImages": [
+      "https://media.beautiful.in/media/catalog/product/cache/7c9a3bac3226bb16a4e00479967ed6c2/8/9/8904052434689-2.jpg",
+      "https://media.beautiful.in/media/catalog/product/cache/7c9a3bac3226bb16a4e00479967ed6c2/8/9/8904052434689-1.jpg",
+      "https://media.beautiful.in/media/catalog/product/cache/7c9a3bac3226bb16a4e00479967ed6c2/8/9/8904052434689-3.jpg",
+      "https://media.beautiful.in/media/catalog/product/cache/7c9a3bac3226bb16a4e00479967ed6c2/8/9/8904052434689-4.jpg",
+      "https://media.beautiful.in/media/catalog/product/cache/7c9a3bac3226bb16a4e00479967ed6c2/8/9/8904052434689-5.jpg",
+      "https://media.beautiful.in/media/catalog/product/cache/7c9a3bac3226bb16a4e00479967ed6c2/8/9/8904052434689-6.jpg"
+    ],
+    "surfaceTone": "#FDF3F7",
+    "accentTone": "#DB2777",
+    "description": "Magicians, like you and us alike, spend more than 8 hours in front of the screen. Our skin is exposed to the harmful effects of blue light rays that aid in free radical formation. Our Blue Light Defense collection is your spell to ward off all the evils of blue light including premature ageing, pigmentation, dryness, loss of elasticity and more.",
+    "howToUse": "Apply an even layer to clean skin or blend over makeup with fingertips, brush, or damp sponge.",
+    "keyIngredients": [
+      "Micro-Milled Pigments",
+      "Vitamin E",
+      "Skin-Conditioning Esters"
+    ],
+    "variants": [
+      {
+        "label": "Standard",
+        "price": 382,
+        "mrp": 450
+      }
+    ]
+  },
+  {
+    "id": "bf-2334",
+    "slug": "colorbar-resurfacing-instant-scrub-facial",
+    "brand": "Colorbar",
+    "name": "Resurfacing Instant Scrub Facial",
+    "subtitle": "Standard · Micro-Milled Pigments, Vitamin E",
+    "category": "makeup",
+    "subCategory": "Face",
+    "price": 467,
+    "mrp": 550,
+    "rating": 4.6,
+    "reviewCount": 153,
+    "inStock": true,
+    "tag": "Weekly Deal",
+    "visualForm": "jar",
+    "imageUrl": "https://media.beautiful.in/media/catalog/product/cache/7c9a3bac3226bb16a4e00479967ed6c2/8/9/8904052434672-2.jpg",
+    "galleryImages": [
+      "https://media.beautiful.in/media/catalog/product/cache/7c9a3bac3226bb16a4e00479967ed6c2/8/9/8904052434672-2.jpg",
+      "https://media.beautiful.in/media/catalog/product/cache/7c9a3bac3226bb16a4e00479967ed6c2/8/9/8904052434672-1.jpg",
+      "https://media.beautiful.in/media/catalog/product/cache/7c9a3bac3226bb16a4e00479967ed6c2/8/9/8904052434672-3.jpg",
+      "https://media.beautiful.in/media/catalog/product/cache/7c9a3bac3226bb16a4e00479967ed6c2/8/9/8904052434672-4.jpg",
+      "https://media.beautiful.in/media/catalog/product/cache/7c9a3bac3226bb16a4e00479967ed6c2/8/9/8904052434672-5.jpg",
+      "https://media.beautiful.in/media/catalog/product/cache/7c9a3bac3226bb16a4e00479967ed6c2/8/9/8904052434672-6.jpg"
+    ],
+    "surfaceTone": "#FDF3F7",
+    "accentTone": "#DB2777",
+    "description": "Our MODERN skin is constantly exposed to invisible BLUE LIGHT rays emitted from the several Digital devices we use like smartphones, laptops, televisions, tablets etc. It can disturb your skin's natural barrier function and accelerate signs of ageing.",
+    "howToUse": "Apply an even layer to clean skin or blend over makeup with fingertips, brush, or damp sponge.",
+    "keyIngredients": [
+      "Micro-Milled Pigments",
+      "Vitamin E",
+      "Skin-Conditioning Esters"
+    ],
+    "variants": [
+      {
+        "label": "Standard",
+        "price": 467,
+        "mrp": 550
+      }
+    ]
+  },
+  {
+    "id": "bf-2335",
+    "slug": "colorbar-everyday-facial-cleanser",
+    "brand": "Colorbar",
+    "name": "Everyday Facial Cleanser",
+    "subtitle": "Standard · Micro-Milled Pigments, Vitamin E",
+    "category": "makeup",
+    "subCategory": "Face",
+    "price": 382,
+    "mrp": 450,
+    "rating": 4.6,
+    "reviewCount": 166,
+    "inStock": true,
+    "tag": "Weekly Deal",
+    "visualForm": "jar",
+    "imageUrl": "https://media.beautiful.in/media/catalog/product/cache/7c9a3bac3226bb16a4e00479967ed6c2/8/9/8904052434665-2.jpg",
+    "galleryImages": [
+      "https://media.beautiful.in/media/catalog/product/cache/7c9a3bac3226bb16a4e00479967ed6c2/8/9/8904052434665-2.jpg",
+      "https://media.beautiful.in/media/catalog/product/cache/7c9a3bac3226bb16a4e00479967ed6c2/8/9/8904052434665-1.jpeg",
+      "https://media.beautiful.in/media/catalog/product/cache/7c9a3bac3226bb16a4e00479967ed6c2/8/9/8904052434665-3.jpg",
+      "https://media.beautiful.in/media/catalog/product/cache/7c9a3bac3226bb16a4e00479967ed6c2/8/9/8904052434665-4.jpeg",
+      "https://media.beautiful.in/media/catalog/product/cache/7c9a3bac3226bb16a4e00479967ed6c2/8/9/8904052434665-5.jpg",
+      "https://media.beautiful.in/media/catalog/product/cache/7c9a3bac3226bb16a4e00479967ed6c2/8/9/8904052434665-6.jpg"
+    ],
+    "surfaceTone": "#FDF3F7",
+    "accentTone": "#DB2777",
+    "description": "Magicians, like you and us alike, spend more than 8 hours in front of the screen. Our skin is exposed to the harmful effects of blue light rays that aid in free radical formation. Our Blue Light Defense collection is your spell to ward off all the evils of blue light including premature ageing, pigmentation, dryness, loss of elasticity and more. This sulphate-free face wash is gentle, hydrating and moisturising.",
+    "howToUse": "Apply an even layer to clean skin or blend over makeup with fingertips, brush, or damp sponge.",
+    "keyIngredients": [
+      "Micro-Milled Pigments",
+      "Vitamin E",
+      "Skin-Conditioning Esters"
+    ],
+    "variants": [
+      {
+        "label": "Standard",
+        "price": 382,
+        "mrp": 450
+      }
+    ]
+  },
+  {
+    "id": "bf-2336",
+    "slug": "colorbar-avocado-body-milk",
+    "brand": "Colorbar",
+    "name": "Avocado Body Milk",
+    "subtitle": "Standard · Micro-Milled Pigments, Vitamin E",
+    "category": "makeup",
+    "subCategory": "Face",
+    "price": 259,
+    "mrp": 299,
+    "rating": 4.6,
+    "reviewCount": 179,
+    "inStock": true,
+    "tag": "Bestseller",
+    "visualForm": "jar",
+    "imageUrl": "https://media.beautiful.in/media/catalog/product/cache/7c9a3bac3226bb16a4e00479967ed6c2/8/9/8904052448235-1.jpg",
+    "galleryImages": [
+      "https://media.beautiful.in/media/catalog/product/cache/7c9a3bac3226bb16a4e00479967ed6c2/8/9/8904052448235-1.jpg",
+      "https://media.beautiful.in/media/catalog/product/cache/7c9a3bac3226bb16a4e00479967ed6c2/8/9/8904052448235-2.jpg",
+      "https://media.beautiful.in/media/catalog/product/cache/7c9a3bac3226bb16a4e00479967ed6c2/8/9/8904052448235-3.jpg",
+      "https://media.beautiful.in/media/catalog/product/cache/7c9a3bac3226bb16a4e00479967ed6c2/8/9/8904052448235-4.jpg",
+      "https://media.beautiful.in/media/catalog/product/cache/7c9a3bac3226bb16a4e00479967ed6c2/8/9/8904052448235-5.jpg",
+      "https://media.beautiful.in/media/catalog/product/cache/7c9a3bac3226bb16a4e00479967ed6c2/8/9/8904052448235-6.jpg"
+    ],
+    "surfaceTone": "#FDF3F7",
+    "accentTone": "#DB2777",
+    "description": "The Avocado Body Milk is a lightweight formula that moisturizes your skin leaving it smooth and supple all day long. This luxurious body milk works deep within the skin and helps in repairing dryness layer by layer stimulates moisture production naturally. It leaves your skin supple and moisturized, while also restoring its natural moisture.",
+    "howToUse": "Apply an even layer to clean skin or blend over makeup with fingertips, brush, or damp sponge.",
+    "keyIngredients": [
+      "Micro-Milled Pigments",
+      "Vitamin E",
+      "Skin-Conditioning Esters"
+    ],
+    "variants": [
+      {
+        "label": "Standard",
+        "price": 259,
+        "mrp": 299
+      }
+    ]
+  },
+  {
+    "id": "bf-2337",
+    "slug": "colorbar-argan-oil",
+    "brand": "Colorbar",
+    "name": "Argan Oil",
+    "subtitle": "Standard · Micro-Milled Pigments, Vitamin E",
+    "category": "makeup",
+    "subCategory": "Face",
+    "price": 680,
+    "mrp": 800,
+    "rating": 4.6,
+    "reviewCount": 192,
+    "inStock": true,
+    "tag": "Weekly Deal",
+    "visualForm": "serum",
+    "imageUrl": "https://media.beautiful.in/media/catalog/product/cache/7c9a3bac3226bb16a4e00479967ed6c2/8/9/8904052414452-1.png",
+    "galleryImages": [
+      "https://media.beautiful.in/media/catalog/product/cache/7c9a3bac3226bb16a4e00479967ed6c2/8/9/8904052414452-1.png",
+      "https://media.beautiful.in/media/catalog/product/cache/7c9a3bac3226bb16a4e00479967ed6c2/8/9/8904052414452-2.png",
+      "https://media.beautiful.in/media/catalog/product/cache/7c9a3bac3226bb16a4e00479967ed6c2/8/9/8904052414452-3.png",
+      "https://media.beautiful.in/media/catalog/product/cache/7c9a3bac3226bb16a4e00479967ed6c2/8/9/8904052414452-4.png",
+      "https://media.beautiful.in/media/catalog/product/cache/7c9a3bac3226bb16a4e00479967ed6c2/8/9/8904052414452-5.png",
+      "https://media.beautiful.in/media/catalog/product/cache/7c9a3bac3226bb16a4e00479967ed6c2/8/9/8904052414452-6.png"
+    ],
+    "surfaceTone": "#FDF3F7",
+    "accentTone": "#DB2777",
+    "description": "Colorbar's Earth C7 Argan Oil is a blend of argan oil, almond oil, jojoba oil, sesame oil, walnut oil, tulsi extract oil, and wheatgerm oil- also known as 'Liquid Gold', and is a centuries old Moroccan secret for beautiful skin. The formula is fast-absorbing and heals your skin, hair and nails for a rejuvenating experience.",
+    "howToUse": "Apply an even layer to clean skin or blend over makeup with fingertips, brush, or damp sponge.",
+    "keyIngredients": [
+      "Micro-Milled Pigments",
+      "Vitamin E",
+      "Skin-Conditioning Esters"
+    ],
+    "variants": [
+      {
+        "label": "Standard",
+        "price": 680,
+        "mrp": 800
+      }
+    ]
+  },
+  {
+    "id": "bf-2338",
+    "slug": "colorbar-almond-body-milk",
+    "brand": "Colorbar",
+    "name": "Almond Body Milk",
+    "subtitle": "Standard · Micro-Milled Pigments, Vitamin E",
+    "category": "makeup",
+    "subCategory": "Face",
+    "price": 259,
+    "mrp": 299,
+    "rating": 4.6,
+    "reviewCount": 65,
+    "inStock": true,
+    "tag": "Bestseller",
+    "visualForm": "jar",
+    "imageUrl": "https://media.beautiful.in/media/catalog/product/cache/7c9a3bac3226bb16a4e00479967ed6c2/8/9/8904052448228-1.jpg",
+    "galleryImages": [
+      "https://media.beautiful.in/media/catalog/product/cache/7c9a3bac3226bb16a4e00479967ed6c2/8/9/8904052448228-1.jpg",
+      "https://media.beautiful.in/media/catalog/product/cache/7c9a3bac3226bb16a4e00479967ed6c2/8/9/8904052448228-2.jpg",
+      "https://media.beautiful.in/media/catalog/product/cache/7c9a3bac3226bb16a4e00479967ed6c2/8/9/8904052448228-3.jpg",
+      "https://media.beautiful.in/media/catalog/product/cache/7c9a3bac3226bb16a4e00479967ed6c2/8/9/8904052448228-4.jpg",
+      "https://media.beautiful.in/media/catalog/product/cache/7c9a3bac3226bb16a4e00479967ed6c2/8/9/8904052448228-5.jpg",
+      "https://media.beautiful.in/media/catalog/product/cache/7c9a3bac3226bb16a4e00479967ed6c2/8/9/8904052448228-6.jpg"
+    ],
+    "surfaceTone": "#FDF3F7",
+    "accentTone": "#DB2777",
+    "description": "The Avocado Body Milk is a lightweight formula that moisturizes your skin leaving it smooth and supple all day long. This luxurious body milk works deep within the skin and helps in repairing dryness layer by layer stimulate moisture production naturally. It leaves your skin supple and moisturized, while also restoring its natural moisture.",
+    "howToUse": "Apply an even layer to clean skin or blend over makeup with fingertips, brush, or damp sponge.",
+    "keyIngredients": [
+      "Micro-Milled Pigments",
+      "Vitamin E",
+      "Skin-Conditioning Esters"
+    ],
+    "variants": [
+      {
+        "label": "Standard",
+        "price": 259,
+        "mrp": 299
+      }
+    ]
+  }
+];
+
+export const BIGEN_IMPORT_PRODUCTS: Product[] = [
+  {
+    "id": "bf-2339",
+    "slug": "bigen-proffesional-beard-colour-b101-natural-black-80-g",
+    "brand": "Bigen",
+    "name": "Professional Beard Colour B101 Natural Black (80 g)",
+    "subtitle": "80 g · Taurine, Olive Oil Extract",
+    "category": "hair",
+    "subCategory": "Colour & Beard",
+    "price": 860,
+    "mrp": 949,
+    "rating": 4.6,
+    "reviewCount": 64,
+    "inStock": true,
+    "tag": "Bestseller",
+    "visualForm": "mask",
+    "imageUrl": "https://media.beautiful.in/media/catalog/product/cache/7c9a3bac3226bb16a4e00479967ed6c2/6/1/61oju8qc9il.jpg",
+    "galleryImages": [
+      "https://media.beautiful.in/media/catalog/product/cache/7c9a3bac3226bb16a4e00479967ed6c2/6/1/61oju8qc9il.jpg",
+      "https://media.beautiful.in/media/catalog/product/cache/7c9a3bac3226bb16a4e00479967ed6c2/6/1/610cpvxvc3l.jpg",
+      "https://media.beautiful.in/media/catalog/product/cache/7c9a3bac3226bb16a4e00479967ed6c2/6/1/6164yfmplal.jpg",
+      "https://media.beautiful.in/media/catalog/product/cache/7c9a3bac3226bb16a4e00479967ed6c2/6/1/61tizmambsl.jpg",
+      "https://media.beautiful.in/media/catalog/product/cache/7c9a3bac3226bb16a4e00479967ed6c2/6/1/61u_mzq9ecl.jpg"
+    ],
+    "surfaceTone": "#F6F4EF",
+    "accentTone": "#92400E",
+    "description": "Features: Japan's No.1 Formula: Trusted by grooming experts, Bigen Beard Colour features an advanced formula from Japan, ensuring top-notch quality and reliability for a superior coloring experience. Enriched with Olive Oil: Infused with the goodness of Olive Oil, our beard colour not only imparts a rich, deep shade but also nourishes your facial hair, leaving it soft, smooth, and impeccably groomed.",
+    "howToUse": "Mix developer and colour crème in a non-metallic bowl, apply to dry hair or beard, leave for 5 minutes, and rinse thoroughly.",
+    "keyIngredients": [
+      "Taurine",
+      "Olive Oil Extract",
+      "Aloe Vera (Ammonia-Free)"
+    ],
+    "variants": [
+      {
+        "label": "80 g",
+        "price": 860,
+        "mrp": 949
+      }
+    ]
+  },
+  {
+    "id": "bf-2340",
+    "slug": "bigen-speedy-hair-color-dark-brown-883-80-g",
+    "brand": "Bigen",
+    "name": "Speedy Hair Color, Dark Brown 883 (80 g)",
+    "subtitle": "80 g · Taurine, Olive Oil Extract",
+    "category": "hair",
+    "subCategory": "Colour & Beard",
+    "price": 521,
+    "mrp": 549,
+    "rating": 4.6,
+    "reviewCount": 77,
+    "inStock": true,
+    "tag": "Bestseller",
+    "visualForm": "mask",
+    "imageUrl": "https://media.beautiful.in/media/catalog/product/cache/7c9a3bac3226bb16a4e00479967ed6c2/5/1/51pdjzuvtcl.jpg",
+    "galleryImages": [
+      "https://media.beautiful.in/media/catalog/product/cache/7c9a3bac3226bb16a4e00479967ed6c2/5/1/51pdjzuvtcl.jpg",
+      "https://media.beautiful.in/media/catalog/product/cache/7c9a3bac3226bb16a4e00479967ed6c2/6/1/61x1wyxqvel.jpg",
+      "https://media.beautiful.in/media/catalog/product/cache/7c9a3bac3226bb16a4e00479967ed6c2/6/1/61dihiugwrl.jpg"
+    ],
+    "surfaceTone": "#F6F4EF",
+    "accentTone": "#92400E",
+    "description": "Add some pizzazz to your hair look with the Bigen Speedy Hair Color - 883 Dark Brown (80g). It offers permanent hair color solution and enables easy application without dripping. This conditioning hair color contains 6 herbal conditioners to nourish, fortify, and safeguard the hair against damage and promote shiny hair.",
+    "howToUse": "Mix developer and colour crème in a non-metallic bowl, apply to dry hair or beard, leave for 5 minutes, and rinse thoroughly.",
+    "keyIngredients": [
+      "Taurine",
+      "Olive Oil Extract",
+      "Aloe Vera (Ammonia-Free)"
+    ],
+    "variants": [
+      {
+        "label": "80 g",
+        "price": 521,
+        "mrp": 549
+      }
+    ]
+  },
+  {
+    "id": "bf-2341",
+    "slug": "bigen-men-s-speedy-hair-color-104-natural-brown-80g",
+    "brand": "Bigen",
+    "name": "Men's Speedy Hair Color - 104 Natural Brown (80 g)",
+    "subtitle": "80 g · Taurine, Olive Oil Extract",
+    "category": "hair",
+    "subCategory": "Colour & Beard",
+    "price": 455,
+    "mrp": 499,
+    "rating": 4.6,
+    "reviewCount": 90,
+    "inStock": true,
+    "tag": "Bestseller",
+    "visualForm": "mask",
+    "imageUrl": "https://media.beautiful.in/media/catalog/product/cache/7c9a3bac3226bb16a4e00479967ed6c2/4/9/4987205944581-1.jpg",
+    "surfaceTone": "#F6F4EF",
+    "accentTone": "#92400E",
+    "description": "Bigen men’s speedy hair colour is the solution for men’s grey to carry out a stylish look in just 10 minutes. The 3 conditioning ingredients present moisturizes your hair and gives natural gloss. Comes with easy applicator comb Colour in 10 minutes Does not stain skin No ammonia.",
+    "howToUse": "Mix developer and colour crème in a non-metallic bowl, apply to dry hair or beard, leave for 5 minutes, and rinse thoroughly.",
+    "keyIngredients": [
+      "Taurine",
+      "Olive Oil Extract",
+      "Aloe Vera (Ammonia-Free)"
+    ],
+    "variants": [
+      {
+        "label": "80 g",
+        "price": 455,
+        "mrp": 499
+      }
+    ]
+  },
+  {
+    "id": "bf-2342",
+    "slug": "bigen-men-s-beard-color-b105-medium-brown-40g",
+    "brand": "Bigen",
+    "name": "Men's Beard Color B105 Medium Brown (40 g)",
+    "subtitle": "40 g · Taurine, Olive Oil Extract",
+    "category": "hair",
+    "subCategory": "Colour & Beard",
+    "price": 455,
+    "mrp": 499,
+    "rating": 4.6,
+    "reviewCount": 103,
+    "inStock": true,
+    "tag": "Bestseller",
+    "visualForm": "mask",
+    "imageUrl": "https://media.beautiful.in/media/catalog/product/cache/7c9a3bac3226bb16a4e00479967ed6c2/4/5/4549228105709-1.jpg",
+    "galleryImages": [
+      "https://media.beautiful.in/media/catalog/product/cache/7c9a3bac3226bb16a4e00479967ed6c2/4/5/4549228105709-1.jpg",
+      "https://media.beautiful.in/media/catalog/product/cache/7c9a3bac3226bb16a4e00479967ed6c2/4/5/4549228105709-2.jpg"
+    ],
+    "surfaceTone": "#F6F4EF",
+    "accentTone": "#92400E",
+    "description": "Bigen Men's Beard Colour perfectly covers gray hair without staining your skin. Made with the goodness of taurine and olive oil, this beard colour is easy to use and it is suitable for short beard styles. The fast touch comb makes it easy to apply to any part of the beard/moustache even for short beard styles.",
+    "howToUse": "Mix developer and colour crème in a non-metallic bowl, apply to dry hair or beard, leave for 5 minutes, and rinse thoroughly.",
+    "keyIngredients": [
+      "Taurine",
+      "Olive Oil Extract",
+      "Aloe Vera (Ammonia-Free)"
+    ],
+    "variants": [
+      {
+        "label": "40 g",
+        "price": 455,
+        "mrp": 499
+      }
+    ]
+  },
+  {
+    "id": "bf-2343",
+    "slug": "bigen-professional-beard-colour-b103-dark-brown-80-g",
+    "brand": "Bigen",
+    "name": "Professional Beard Colour B103 Dark Brown (80 g)",
+    "subtitle": "80 g · Taurine, Olive Oil Extract",
+    "category": "hair",
+    "subCategory": "Colour & Beard",
+    "price": 806,
+    "mrp": 849,
+    "rating": 4.6,
+    "reviewCount": 116,
+    "inStock": true,
+    "tag": "Bestseller",
+    "visualForm": "mask",
+    "imageUrl": "https://media.beautiful.in/media/catalog/product/cache/7c9a3bac3226bb16a4e00479967ed6c2/6/1/61zonunxqol.jpg",
+    "galleryImages": [
+      "https://media.beautiful.in/media/catalog/product/cache/7c9a3bac3226bb16a4e00479967ed6c2/6/1/61zonunxqol.jpg",
+      "https://media.beautiful.in/media/catalog/product/cache/7c9a3bac3226bb16a4e00479967ed6c2/5/1/51or6pcjfzl.jpg",
+      "https://media.beautiful.in/media/catalog/product/cache/7c9a3bac3226bb16a4e00479967ed6c2/4/1/41tiu2hs3yl.jpg",
+      "https://media.beautiful.in/media/catalog/product/cache/7c9a3bac3226bb16a4e00479967ed6c2/4/1/41ndwv8ey3l.jpg",
+      "https://media.beautiful.in/media/catalog/product/cache/7c9a3bac3226bb16a4e00479967ed6c2/6/1/61l12u1tozl.jpg",
+      "https://media.beautiful.in/media/catalog/product/cache/7c9a3bac3226bb16a4e00479967ed6c2/6/1/6164yfmplal.jpg"
+    ],
+    "surfaceTone": "#F6F4EF",
+    "accentTone": "#92400E",
+    "description": "Features: Japan's No.1 Formula: Trusted by grooming experts, Bigen Beard Colour features an advanced formula from Japan, ensuring top-notch quality and reliability for a superior coloring experience. Enriched with Olive Oil: Infused with the goodness of Olive Oil, our beard colour not only imparts a rich, deep shade but also nourishes your facial hair, leaving it soft, smooth, and impeccably groomed.",
+    "howToUse": "Mix developer and colour crème in a non-metallic bowl, apply to dry hair or beard, leave for 5 minutes, and rinse thoroughly.",
+    "keyIngredients": [
+      "Taurine",
+      "Olive Oil Extract",
+      "Aloe Vera (Ammonia-Free)"
+    ],
+    "variants": [
+      {
+        "label": "80 g",
+        "price": 806,
+        "mrp": 849
+      }
+    ]
+  },
+  {
+    "id": "bf-2344",
+    "slug": "bigen-professional-beard-color-b102-brown-black-80-g",
+    "brand": "Bigen",
+    "name": "Professional Beard Color B102 Brown Black (80 g)",
+    "subtitle": "80 g · Taurine, Olive Oil Extract",
+    "category": "hair",
+    "subCategory": "Colour & Beard",
+    "price": 860,
+    "mrp": 949,
+    "rating": 4.6,
+    "reviewCount": 129,
+    "inStock": true,
+    "tag": "Bestseller",
+    "visualForm": "mask",
+    "imageUrl": "https://media.beautiful.in/media/catalog/product/cache/7c9a3bac3226bb16a4e00479967ed6c2/6/1/61c5cx1-i0l.jpg",
+    "galleryImages": [
+      "https://media.beautiful.in/media/catalog/product/cache/7c9a3bac3226bb16a4e00479967ed6c2/6/1/61c5cx1-i0l.jpg",
+      "https://media.beautiful.in/media/catalog/product/cache/7c9a3bac3226bb16a4e00479967ed6c2/5/1/51or6pcjfzl.jpg",
+      "https://media.beautiful.in/media/catalog/product/cache/7c9a3bac3226bb16a4e00479967ed6c2/4/1/41tiu2hs3yl.jpg",
+      "https://media.beautiful.in/media/catalog/product/cache/7c9a3bac3226bb16a4e00479967ed6c2/4/1/41ndwv8ey3l.jpg",
+      "https://media.beautiful.in/media/catalog/product/cache/7c9a3bac3226bb16a4e00479967ed6c2/6/1/61yqf8rtzsl.jpg",
+      "https://media.beautiful.in/media/catalog/product/cache/7c9a3bac3226bb16a4e00479967ed6c2/6/1/61mgsq2crdl.jpg"
+    ],
+    "surfaceTone": "#F6F4EF",
+    "accentTone": "#92400E",
+    "description": "Features: Japan's No.1 Formula: Trusted by grooming experts, Bigen Beard Colour features an advanced formula from Japan, ensuring top-notch quality and reliability for a superior coloring experience. Enriched with Olive Oil: Infused with the goodness of Olive Oil, our beard colour not only imparts a rich, deep shade but also nourishes your facial hair, leaving it soft, smooth, and impeccably groomed.",
+    "howToUse": "Mix developer and colour crème in a non-metallic bowl, apply to dry hair or beard, leave for 5 minutes, and rinse thoroughly.",
+    "keyIngredients": [
+      "Taurine",
+      "Olive Oil Extract",
+      "Aloe Vera (Ammonia-Free)"
+    ],
+    "variants": [
+      {
+        "label": "80 g",
+        "price": 860,
+        "mrp": 949
+      }
+    ]
+  },
+  {
+    "id": "bf-2345",
+    "slug": "bigen-speedy-hair-color-natural-brown-884-80-g",
+    "brand": "Bigen",
+    "name": "Speedy Hair Color, Natural Brown 884 (80 g)",
+    "subtitle": "80 g · Taurine, Olive Oil Extract",
+    "category": "hair",
+    "subCategory": "Colour & Beard",
+    "price": 521,
+    "mrp": 549,
+    "rating": 4.6,
+    "reviewCount": 142,
+    "inStock": true,
+    "tag": "Bestseller",
+    "visualForm": "mask",
+    "imageUrl": "https://media.beautiful.in/media/catalog/product/cache/7c9a3bac3226bb16a4e00479967ed6c2/6/1/61ietipw3cl.jpg",
+    "galleryImages": [
+      "https://media.beautiful.in/media/catalog/product/cache/7c9a3bac3226bb16a4e00479967ed6c2/6/1/61ietipw3cl.jpg",
+      "https://media.beautiful.in/media/catalog/product/cache/7c9a3bac3226bb16a4e00479967ed6c2/4/1/41ue-mkhpyl.jpg",
+      "https://media.beautiful.in/media/catalog/product/cache/7c9a3bac3226bb16a4e00479967ed6c2/6/1/61pniqu2eel.jpg",
+      "https://media.beautiful.in/media/catalog/product/cache/7c9a3bac3226bb16a4e00479967ed6c2/4/1/41c5om6qbrl.jpg"
+    ],
+    "surfaceTone": "#F6F4EF",
+    "accentTone": "#92400E",
+    "description": "Take your hair look to the next level with the Bigen Speedy Hair Color - 884 Natural Brown (80g). It offers permanent hair color solution and enables easy application without dripping. This conditioning hair color contains 6 herbal conditioners to nourish, fortify, and safeguard the hair against damage and promote shiny hair.",
+    "howToUse": "Mix developer and colour crème in a non-metallic bowl, apply to dry hair or beard, leave for 5 minutes, and rinse thoroughly.",
+    "keyIngredients": [
+      "Taurine",
+      "Olive Oil Extract",
+      "Aloe Vera (Ammonia-Free)"
+    ],
+    "variants": [
+      {
+        "label": "80 g",
+        "price": 521,
+        "mrp": 549
+      }
+    ]
+  },
+  {
+    "id": "bf-2346",
+    "slug": "bigen-speedy-hair-color-no-881-natural-brown-80-g",
+    "brand": "Bigen",
+    "name": "Speedy Hair Color No.881 Natural Brown (80 g)",
+    "subtitle": "80 g · Taurine, Olive Oil Extract",
+    "category": "hair",
+    "subCategory": "Colour & Beard",
+    "price": 521,
+    "mrp": 549,
+    "rating": 4.6,
+    "reviewCount": 155,
+    "inStock": true,
+    "tag": "Bestseller",
+    "visualForm": "mask",
+    "imageUrl": "https://media.beautiful.in/media/catalog/product/cache/7c9a3bac3226bb16a4e00479967ed6c2/6/1/61vdzvszbdl.jpg",
+    "galleryImages": [
+      "https://media.beautiful.in/media/catalog/product/cache/7c9a3bac3226bb16a4e00479967ed6c2/6/1/61vdzvszbdl.jpg",
+      "https://media.beautiful.in/media/catalog/product/cache/7c9a3bac3226bb16a4e00479967ed6c2/4/1/41nuhujaq8l.jpg",
+      "https://media.beautiful.in/media/catalog/product/cache/7c9a3bac3226bb16a4e00479967ed6c2/4/1/41hvb4xa1hl.jpg",
+      "https://media.beautiful.in/media/catalog/product/cache/7c9a3bac3226bb16a4e00479967ed6c2/5/1/517qrpmornl.jpg",
+      "https://media.beautiful.in/media/catalog/product/cache/7c9a3bac3226bb16a4e00479967ed6c2/6/1/616lapgt0pl.jpg",
+      "https://media.beautiful.in/media/catalog/product/cache/7c9a3bac3226bb16a4e00479967ed6c2/6/1/61qyu1ptuul.jpg"
+    ],
+    "surfaceTone": "#F6F4EF",
+    "accentTone": "#92400E",
+    "description": "Add a dash of color to your hair with the Bigen Speedy Hair Color - 881 Natural Black (80g). It offers permanent hair color solution and enables easy application without dripping. This conditioning hair color contains 6 herbal conditioners to nourish, fortify, and safeguard the hair against damage and promote shiny hair.",
+    "howToUse": "Mix developer and colour crème in a non-metallic bowl, apply to dry hair or beard, leave for 5 minutes, and rinse thoroughly.",
+    "keyIngredients": [
+      "Taurine",
+      "Olive Oil Extract",
+      "Aloe Vera (Ammonia-Free)"
+    ],
+    "variants": [
+      {
+        "label": "80 g",
+        "price": 521,
+        "mrp": 549
+      }
+    ]
+  },
+  {
+    "id": "bf-2347",
+    "slug": "bigen-no-882-brownish-black-hair-color-80-g",
+    "brand": "Bigen",
+    "name": "No.882 Brownish Black Hair Color (80 g)",
+    "subtitle": "80 g · Taurine, Olive Oil Extract",
+    "category": "hair",
+    "subCategory": "Colour & Beard",
+    "price": 557,
+    "mrp": 589,
+    "rating": 4.6,
+    "reviewCount": 168,
+    "inStock": true,
+    "tag": "Bestseller",
+    "visualForm": "mask",
+    "imageUrl": "https://media.beautiful.in/media/catalog/product/cache/7c9a3bac3226bb16a4e00479967ed6c2/6/1/61uldjpjsll.jpg",
+    "galleryImages": [
+      "https://media.beautiful.in/media/catalog/product/cache/7c9a3bac3226bb16a4e00479967ed6c2/6/1/61uldjpjsll.jpg",
+      "https://media.beautiful.in/media/catalog/product/cache/7c9a3bac3226bb16a4e00479967ed6c2/4/1/41bn7zvzm8l.jpg",
+      "https://media.beautiful.in/media/catalog/product/cache/7c9a3bac3226bb16a4e00479967ed6c2/5/1/51yxznlsvxl.jpg",
+      "https://media.beautiful.in/media/catalog/product/cache/7c9a3bac3226bb16a4e00479967ed6c2/8/1/81xskvcaoul.jpg",
+      "https://media.beautiful.in/media/catalog/product/cache/7c9a3bac3226bb16a4e00479967ed6c2/5/1/51opylycp4l.jpg",
+      "https://media.beautiful.in/media/catalog/product/cache/7c9a3bac3226bb16a4e00479967ed6c2/7/1/71dukc1agol.jpg"
+    ],
+    "surfaceTone": "#F6F4EF",
+    "accentTone": "#92400E",
+    "description": "Glam up your hair with the Bigen Speedy Hair Color - 882 Brownish Black (80g). It offers permanent hair color solution and enables easy application without dripping. This conditioning hair color contains 6 herbal conditioners to nourish, fortify, and safeguard the hair against damage and promote shiny hair.",
+    "howToUse": "Mix developer and colour crème in a non-metallic bowl, apply to dry hair or beard, leave for 5 minutes, and rinse thoroughly.",
+    "keyIngredients": [
+      "Taurine",
+      "Olive Oil Extract",
+      "Aloe Vera (Ammonia-Free)"
+    ],
+    "variants": [
+      {
+        "label": "80 g",
+        "price": 557,
+        "mrp": 589
+      }
+    ]
+  },
+  {
+    "id": "bf-2348",
+    "slug": "bigen-men-s-beard-color-b104-natural-brown-40g",
+    "brand": "Bigen",
+    "name": "Men's Beard Color B104 Natural Brown (40 g)",
+    "subtitle": "40 g · Taurine, Olive Oil Extract",
+    "category": "hair",
+    "subCategory": "Colour & Beard",
+    "price": 455,
+    "mrp": 499,
+    "rating": 4.6,
+    "reviewCount": 181,
+    "inStock": true,
+    "tag": "Bestseller",
+    "visualForm": "mask",
+    "imageUrl": "https://media.beautiful.in/media/catalog/product/cache/7c9a3bac3226bb16a4e00479967ed6c2/4/5/4549228105693-1.jpg",
+    "surfaceTone": "#F6F4EF",
+    "accentTone": "#92400E",
+    "description": "Bigen Men’s Beard leaves no stains and perfectly covers gray without staining your skin. The fast touch comb makes it easy to apply to any part of the beard/ moustache even for short beard styles. How to Use Mixing Squeeze out an equal amount of cream from both the tubes into a mixing tray and mix well till it is homogenous.",
+    "howToUse": "Mix developer and colour crème in a non-metallic bowl, apply to dry hair or beard, leave for 5 minutes, and rinse thoroughly.",
+    "keyIngredients": [
+      "Taurine",
+      "Olive Oil Extract",
+      "Aloe Vera (Ammonia-Free)"
+    ],
+    "variants": [
+      {
+        "label": "40 g",
+        "price": 455,
+        "mrp": 499
+      }
+    ]
+  },
+  {
+    "id": "bf-2349",
+    "slug": "bigen-beard-oil-30ml",
+    "brand": "Bigen",
+    "name": "Beard Oil (30 ml)",
+    "subtitle": "30 ml · Japanese Camellia Oil, Sweet Almond Oil",
+    "category": "hair",
+    "subCategory": "Masks & Treatments",
+    "price": 379,
+    "mrp": 399,
+    "rating": 4.6,
+    "reviewCount": 194,
+    "inStock": true,
+    "tag": "Bestseller",
+    "visualForm": "serum",
+    "imageUrl": "https://media.beautiful.in/media/catalog/product/cache/7c9a3bac3226bb16a4e00479967ed6c2/4/5/4549228118839-1.jpeg",
+    "galleryImages": [
+      "https://media.beautiful.in/media/catalog/product/cache/7c9a3bac3226bb16a4e00479967ed6c2/4/5/4549228118839-1.jpeg",
+      "https://media.beautiful.in/media/catalog/product/cache/7c9a3bac3226bb16a4e00479967ed6c2/4/5/4549228118839-2.jpeg",
+      "https://media.beautiful.in/media/catalog/product/cache/7c9a3bac3226bb16a4e00479967ed6c2/4/5/4549228118839-3.jpeg"
+    ],
+    "surfaceTone": "#F6F4EF",
+    "accentTone": "#92400E",
+    "description": "Bigen Beard Oil for Men for shiny and smooth beard. Elegant and sophisticated friesia fragrance, Prevent color from fading, Argan oil keep skin hydrated, Rosehip Oil keep hair soft and healthy Put the shine and smoothness in your beard Enriched with Argan Oil and Rosehip oil No parabens. No harmful chemicals Comes with fliptop cap for easy application Apply and forget. No need to rinse off.",
+    "howToUse": "Warm 3–5 drops between palms and massage into beard hair and skin daily.",
+    "keyIngredients": [
+      "Japanese Camellia Oil",
+      "Sweet Almond Oil",
+      "Vitamin E"
+    ],
+    "variants": [
+      {
+        "label": "30 ml",
+        "price": 379,
+        "mrp": 399
+      }
+    ]
+  },
+  {
+    "id": "bf-2350",
+    "slug": "bigen-men-s-speedy-hair-color-105-medium-brown-80g",
+    "brand": "Bigen",
+    "name": "Men's Speedy Hair Color - 105 Medium Brown (80 g)",
+    "subtitle": "80 g · Taurine, Olive Oil Extract",
+    "category": "hair",
+    "subCategory": "Colour & Beard",
+    "price": 464,
+    "mrp": 499,
+    "rating": 4.6,
+    "reviewCount": 67,
+    "inStock": true,
+    "tag": "Bestseller",
+    "visualForm": "mask",
+    "imageUrl": "https://media.beautiful.in/media/catalog/product/cache/7c9a3bac3226bb16a4e00479967ed6c2/4/9/4987205944598-2.jpg",
+    "galleryImages": [
+      "https://media.beautiful.in/media/catalog/product/cache/7c9a3bac3226bb16a4e00479967ed6c2/4/9/4987205944598-2.jpg",
+      "https://media.beautiful.in/media/catalog/product/cache/7c9a3bac3226bb16a4e00479967ed6c2/4/9/4987205944598-1.jpg"
+    ],
+    "surfaceTone": "#F6F4EF",
+    "accentTone": "#92400E",
+    "description": "Description Bigen Men's Speedy Colour for men is the solution to help you colour and cover gray hair while giving you a stylish look. It contains 3 conditioning ingredients which imparts gloss and moisture to your hair. Glycine is a protein substance which helps protect the hair and decrease hair damage caused by using hair coloring products. Easy-to-use, this hair colour can cover gray hair quickly.",
+    "howToUse": "Mix developer and colour crème in a non-metallic bowl, apply to dry hair or beard, leave for 5 minutes, and rinse thoroughly.",
+    "keyIngredients": [
+      "Taurine",
+      "Olive Oil Extract",
+      "Aloe Vera (Ammonia-Free)"
+    ],
+    "variants": [
+      {
+        "label": "80 g",
+        "price": 464,
+        "mrp": 499
+      }
+    ]
+  }
+];
+
+export const CETAPHIL_IMPORT_PRODUCTS: Product[] = [
+  {
+    "id": "bf-2351",
+    "slug": "cetaphil-dry-to-normal-sensitive-skin-moisturising-cream-450-g",
+    "brand": "Cetaphil",
+    "name": "Dry To Normal, Sensitive Skin Moisturising Cream (450 g)",
+    "subtitle": "450 g · Niacinamide (Vitamin B3), Panthenol (Pro-Vitamin B5)",
+    "category": "skin",
+    "subCategory": "Moisturizers",
+    "price": 1890,
+    "mrp": 1999,
+    "rating": 4.6,
+    "reviewCount": 64,
+    "inStock": true,
+    "tag": "New",
+    "visualForm": "jar",
+    "imageUrl": "https://media.beautiful.in/media/catalog/product/cache/7c9a3bac3226bb16a4e00479967ed6c2/o/f/of36ehn8aa-cetaphil_moisturising_cream_450_gm_774252_0_0.avif",
+    "galleryImages": [
+      "https://media.beautiful.in/media/catalog/product/cache/7c9a3bac3226bb16a4e00479967ed6c2/o/f/of36ehn8aa-cetaphil_moisturising_cream_450_gm_774252_0_0.avif",
+      "https://media.beautiful.in/media/catalog/product/cache/7c9a3bac3226bb16a4e00479967ed6c2/u/i/uizygcrdlw-cetaphil_moisturising_cream_450_gm_774255_3_0.avif",
+      "https://media.beautiful.in/media/catalog/product/cache/7c9a3bac3226bb16a4e00479967ed6c2/h/a/hau5_xs8ps-cetaphil_moisturising_cream_450_gm_774254_2_0.avif",
+      "https://media.beautiful.in/media/catalog/product/cache/7c9a3bac3226bb16a4e00479967ed6c2/o/l/olqvl9kewm-cetaphil_moisturising_cream_450_gm_774253_1_0.avif"
+    ],
+    "surfaceTone": "#EFF6FA",
+    "accentTone": "#005DAA",
+    "description": "Completely Restores Skin Barrier after 1 week Rehydrates Skin and maintains hydration after Single Application Fragrance Free and Paraben Free Non-Comedogenic Hypoallergenic Key Benefits &bull; MOISTURISER FOR EVEN THE DRIEST SKIN: A rich, fragrance-free moisturiser that replenishes even the driest skin into soft, smooth and healthy skin &bull; 48 HOURS HYDRATION: Enriched with Sweet Almond Oil, Niacinamide, Pantheno.",
+    "howToUse": "Apply evenly to face or body after cleansing to seal in long-lasting barrier hydration.",
+    "keyIngredients": [
+      "Niacinamide (Vitamin B3)",
+      "Panthenol (Pro-Vitamin B5)",
+      "Glycerin"
+    ],
+    "variants": [
+      {
+        "label": "450 g",
+        "price": 1890,
+        "mrp": 1999
+      }
+    ]
+  },
+  {
+    "id": "bf-2352",
+    "slug": "cetaphil-bright-healthy-radiance-gentle-renewing-cleanser-100-g",
+    "brand": "Cetaphil",
+    "name": "Bright Healthy Radiance Gentle Renewing Cleanser (100 g)",
+    "subtitle": "100 g · Sea Daffodil Extract, Niacinamide",
+    "category": "skin",
+    "subCategory": "Cleansers",
+    "price": 935,
+    "mrp": 990,
+    "rating": 4.6,
+    "reviewCount": 77,
+    "inStock": true,
+    "tag": "New",
+    "visualForm": "cleanser",
+    "imageUrl": "https://media.beautiful.in/media/catalog/product/cache/7c9a3bac3226bb16a4e00479967ed6c2/4/1/41jtfmkc2wl._sl1000_.jpg",
+    "galleryImages": [
+      "https://media.beautiful.in/media/catalog/product/cache/7c9a3bac3226bb16a4e00479967ed6c2/4/1/41jtfmkc2wl._sl1000_.jpg",
+      "https://media.beautiful.in/media/catalog/product/cache/7c9a3bac3226bb16a4e00479967ed6c2/6/1/61r8pbu6nml._sl1080_.jpg",
+      "https://media.beautiful.in/media/catalog/product/cache/7c9a3bac3226bb16a4e00479967ed6c2/5/1/51its0ubejl._sl1080_.jpg",
+      "https://media.beautiful.in/media/catalog/product/cache/7c9a3bac3226bb16a4e00479967ed6c2/6/1/613dzy-7w_l._sl1080_.jpg",
+      "https://media.beautiful.in/media/catalog/product/cache/7c9a3bac3226bb16a4e00479967ed6c2/6/1/61ml9dawtkl._sl1080_.jpg",
+      "https://media.beautiful.in/media/catalog/product/cache/7c9a3bac3226bb16a4e00479967ed6c2/7/1/71mvwpjb9hl._sl1080_.jpg"
+    ],
+    "surfaceTone": "#EFF6FA",
+    "accentTone": "#005DAA",
+    "description": "Bright Healthy Radiance Gentle Renewing Cleanser (100 g) by Cetaphil crafted for gentle daily skin barrier care.",
+    "howToUse": "Massage gently onto damp skin, work into a mild lather, and rinse clean with lukewarm water.",
+    "keyIngredients": [
+      "Sea Daffodil Extract",
+      "Niacinamide",
+      "Glycerin"
+    ],
+    "variants": [
+      {
+        "label": "100 g",
+        "price": 935,
+        "mrp": 990
+      }
+    ]
+  },
+  {
+    "id": "bf-2353",
+    "slug": "cetaphil-gentle-exfoliating-sa-cleanser-236ml",
+    "brand": "Cetaphil",
+    "name": "Gentle Exfoliating SA Cleanser (236 ml)",
+    "subtitle": "236 ml · Salicylic Acid, Mandelic Acid",
+    "category": "skin",
+    "subCategory": "Cleansers",
+    "price": 1125,
+    "mrp": 1250,
+    "rating": 4.6,
+    "reviewCount": 90,
+    "inStock": true,
+    "tag": "New",
+    "visualForm": "cleanser",
+    "imageUrl": "https://media.beautiful.in/media/catalog/product/cache/7c9a3bac3226bb16a4e00479967ed6c2/c/1/c18a75ccetap00000154s_1.jpg",
+    "galleryImages": [
+      "https://media.beautiful.in/media/catalog/product/cache/7c9a3bac3226bb16a4e00479967ed6c2/c/1/c18a75ccetap00000154s_1.jpg",
+      "https://media.beautiful.in/media/catalog/product/cache/7c9a3bac3226bb16a4e00479967ed6c2/c/1/c18a75ccetap00000154s_3.jpg",
+      "https://media.beautiful.in/media/catalog/product/cache/7c9a3bac3226bb16a4e00479967ed6c2/c/1/c18a75ccetap00000154s_4.jpg",
+      "https://media.beautiful.in/media/catalog/product/cache/7c9a3bac3226bb16a4e00479967ed6c2/c/1/c18a75ccetap00000154s_5.jpg",
+      "https://media.beautiful.in/media/catalog/product/cache/7c9a3bac3226bb16a4e00479967ed6c2/c/1/c18a75ccetap00000154s_6.jpg",
+      "https://media.beautiful.in/media/catalog/product/cache/7c9a3bac3226bb16a4e00479967ed6c2/c/1/c18a75ccetap00000154s_7.jpg"
+    ],
+    "surfaceTone": "#EFF6FA",
+    "accentTone": "#005DAA",
+    "description": "This foaming gel cleanser unclog pores, remove excess oil, and lift away dead skin cells while preserving skin barrier. Softer, smoother skin after just 1 use Features: Deeply cleanses skin that unclog pores, remove excess oil, and lift away dead skin cells Softer and smoother skin after 1 use4 Hours Hydration Maintains skin moisture barrierMore even-looking skin in just 2 days Improves the skin radiance and the appe.",
+    "howToUse": "Massage gently onto damp skin, work into a mild lather, and rinse clean with lukewarm water.",
+    "keyIngredients": [
+      "Salicylic Acid",
+      "Mandelic Acid",
+      "Niacinamide"
+    ],
+    "variants": [
+      {
+        "label": "236 ml",
+        "price": 1125,
+        "mrp": 1250
+      }
+    ]
+  },
+  {
+    "id": "bf-2354",
+    "slug": "cetaphil-gentle-exfoliating-sa-lotion-236ml",
+    "brand": "Cetaphil",
+    "name": "Gentle Exfoliating SA Lotion (236 ml)",
+    "subtitle": "236 ml · Salicylic Acid, Mandelic Acid",
+    "category": "skin",
+    "subCategory": "Moisturizers",
+    "price": 1344,
+    "mrp": 1450,
+    "rating": 4.6,
+    "reviewCount": 103,
+    "inStock": true,
+    "tag": "New",
+    "visualForm": "jar",
+    "imageUrl": "https://media.beautiful.in/media/catalog/product/cache/7c9a3bac3226bb16a4e00479967ed6c2/c/1/c18a75ccetap00000157s_1.jpg",
+    "galleryImages": [
+      "https://media.beautiful.in/media/catalog/product/cache/7c9a3bac3226bb16a4e00479967ed6c2/c/1/c18a75ccetap00000157s_1.jpg",
+      "https://media.beautiful.in/media/catalog/product/cache/7c9a3bac3226bb16a4e00479967ed6c2/c/e/cetaphil_e-com05226_copy.jpg",
+      "https://media.beautiful.in/media/catalog/product/cache/7c9a3bac3226bb16a4e00479967ed6c2/c/1/c18a75ccetap00000157s_3.jpg",
+      "https://media.beautiful.in/media/catalog/product/cache/7c9a3bac3226bb16a4e00479967ed6c2/c/1/c18a75ccetap00000157s_4.jpg",
+      "https://media.beautiful.in/media/catalog/product/cache/7c9a3bac3226bb16a4e00479967ed6c2/c/1/c18a75ccetap00000157s_5.jpg",
+      "https://media.beautiful.in/media/catalog/product/cache/7c9a3bac3226bb16a4e00479967ed6c2/c/1/c18a75ccetap00000157s_6.jpg"
+    ],
+    "surfaceTone": "#EFF6FA",
+    "accentTone": "#005DAA",
+    "description": "This lightweight lotion gently hydrates and promote daily surface skin cell renewal for softer and smoother skin from 1st use. Helps to improve skin's tone and texture to reveal healthier looking skin every day Features: Softer and smoother skin after 1 useHelps to improve skin's tone and texture to reveal healthier looking skin every day48H moisturizationHydrate and restore skin moisture barrier Provides a more even.",
+    "howToUse": "Apply evenly to face or body after cleansing to seal in long-lasting barrier hydration.",
+    "keyIngredients": [
+      "Salicylic Acid",
+      "Mandelic Acid",
+      "Niacinamide"
+    ],
+    "variants": [
+      {
+        "label": "236 ml",
+        "price": 1344,
+        "mrp": 1450
+      }
+    ]
+  },
+  {
+    "id": "bf-2355",
+    "slug": "cetaphil-soothing-comforting-cica-balancing-toner-150-ml",
+    "brand": "Cetaphil",
+    "name": "Soothing & Comforting Cica Balancing Toner (150 ml)",
+    "subtitle": "150 ml · Centella Asiatica, Allantoin",
+    "category": "skin",
+    "subCategory": "Toners",
+    "price": 1728,
+    "mrp": 1730,
+    "rating": 4.6,
+    "reviewCount": 116,
+    "inStock": true,
+    "tag": "New",
+    "visualForm": "serum",
+    "imageUrl": "https://media.beautiful.in/media/catalog/product/cache/7c9a3bac3226bb16a4e00479967ed6c2/3/4/3499320017305-1.jpg",
+    "galleryImages": [
+      "https://media.beautiful.in/media/catalog/product/cache/7c9a3bac3226bb16a4e00479967ed6c2/3/4/3499320017305-1.jpg",
+      "https://media.beautiful.in/media/catalog/product/cache/7c9a3bac3226bb16a4e00479967ed6c2/3/4/3499320017305-3.jpg",
+      "https://media.beautiful.in/media/catalog/product/cache/7c9a3bac3226bb16a4e00479967ed6c2/3/4/3499320017305-4.jpg",
+      "https://media.beautiful.in/media/catalog/product/cache/7c9a3bac3226bb16a4e00479967ed6c2/3/4/3499320017305-2.jpg"
+    ],
+    "surfaceTone": "#EFF6FA",
+    "accentTone": "#005DAA",
+    "description": "Skin type: For For Dry to Normal & Sensitive Skin Fast-absorbing toner instantly hydrates, helps to rebalance sensitive skin and visibly reduce redness. Powered by Centella Asiatica Leaf extract, Allantoin and hyaluronic acid that soothes and protects skin barrier leaving it feeling immediately softened, refreshed & hydrated.",
+    "howToUse": "Sweep over cleansed skin with a cotton pad or press gently with palms before serums.",
+    "keyIngredients": [
+      "Centella Asiatica",
+      "Allantoin",
+      "Niacinamide"
+    ],
+    "variants": [
+      {
+        "label": "150 ml",
+        "price": 1728,
+        "mrp": 1730
+      }
+    ]
+  },
+  {
+    "id": "bf-2356",
+    "slug": "cetaphil-optimal-hydration-night-cream-50-g",
+    "brand": "Cetaphil",
+    "name": "Optimal Hydration Night Cream (50 g)",
+    "subtitle": "50 g · Niacinamide (Vitamin B3), Panthenol (Pro-Vitamin B5)",
+    "category": "skin",
+    "subCategory": "Moisturizers",
+    "price": 1170,
+    "mrp": 1299,
+    "rating": 4.6,
+    "reviewCount": 129,
+    "inStock": true,
+    "tag": "New",
+    "visualForm": "jar",
+    "imageUrl": "https://media.beautiful.in/media/catalog/product/cache/7c9a3bac3226bb16a4e00479967ed6c2/8/9/8906005275011-1.jpg",
+    "galleryImages": [
+      "https://media.beautiful.in/media/catalog/product/cache/7c9a3bac3226bb16a4e00479967ed6c2/8/9/8906005275011-1.jpg",
+      "https://media.beautiful.in/media/catalog/product/cache/7c9a3bac3226bb16a4e00479967ed6c2/8/9/8906005275011-2.jpg",
+      "https://media.beautiful.in/media/catalog/product/cache/7c9a3bac3226bb16a4e00479967ed6c2/8/9/8906005275011-3.jpg",
+      "https://media.beautiful.in/media/catalog/product/cache/7c9a3bac3226bb16a4e00479967ed6c2/8/9/8906005275011-4.jpg"
+    ],
+    "surfaceTone": "#EFF6FA",
+    "accentTone": "#005DAA",
+    "description": "Key Ingredients Aqua, Dicaprylyl Carbonate, Glycerin, Caprylic/Capric Triglyceride, Glyceryl Stearate Citrate, Cetearyl Alcohol, Niacinamide, Anhydroxylitol, Butyrospermum Parkii Oil, Citric Acid, Globularia Alypum Leaf Extract, Hydrolyzed Hyaluronic Acid, Panthenol, Pantolactone, Phenoxyethanol, Sodium Benzoate, Sodium Polyacrylate, Squalane, Tocopherol, Xylitol, Xylitylglucoside.",
+    "howToUse": "Apply evenly to face or body after cleansing to seal in long-lasting barrier hydration.",
+    "keyIngredients": [
+      "Niacinamide (Vitamin B3)",
+      "Panthenol (Pro-Vitamin B5)",
+      "Glycerin"
+    ],
+    "variants": [
+      {
+        "label": "50 g",
+        "price": 1170,
+        "mrp": 1299
+      }
+    ]
+  },
+  {
+    "id": "bf-2357",
+    "slug": "cetaphil-hydrating-foaming-cream-cleanser-236ml",
+    "brand": "Cetaphil",
+    "name": "Hydrating Foaming Cream Cleanser (236 ml)",
+    "subtitle": "236 ml · Niacinamide (Vitamin B3), Panthenol (Pro-Vitamin B5)",
+    "category": "skin",
+    "subCategory": "Cleansers",
+    "price": 1087,
+    "mrp": 1150,
+    "rating": 4.6,
+    "reviewCount": 142,
+    "inStock": true,
+    "tag": "New",
+    "visualForm": "cleanser",
+    "imageUrl": "https://media.beautiful.in/media/catalog/product/cache/7c9a3bac3226bb16a4e00479967ed6c2/3/4/3499320016018-1.jpg",
+    "galleryImages": [
+      "https://media.beautiful.in/media/catalog/product/cache/7c9a3bac3226bb16a4e00479967ed6c2/3/4/3499320016018-1.jpg",
+      "https://media.beautiful.in/media/catalog/product/cache/7c9a3bac3226bb16a4e00479967ed6c2/3/4/3499320016018-2.jpg",
+      "https://media.beautiful.in/media/catalog/product/cache/7c9a3bac3226bb16a4e00479967ed6c2/3/4/3499320016018-3.jpg",
+      "https://media.beautiful.in/media/catalog/product/cache/7c9a3bac3226bb16a4e00479967ed6c2/3/4/3499320016018-4.jpg",
+      "https://media.beautiful.in/media/catalog/product/cache/7c9a3bac3226bb16a4e00479967ed6c2/3/4/3499320016018-5.jpg",
+      "https://media.beautiful.in/media/catalog/product/cache/7c9a3bac3226bb16a4e00479967ed6c2/3/4/3499320016018-6.jpg"
+    ],
+    "surfaceTone": "#EFF6FA",
+    "accentTone": "#005DAA",
+    "description": "Wet face and dispense cleanser into hand. Work cream into a rich lather, adding more water if thicker foam is desired. Massage onto skin in a gentle, circular motion. Rinse thoroughly and pat dry. CANADA Manufacturer/Marketer address Lotus Corporate Park, D Wing, Unit 801 & 802, Off Western Express Highway, Goregaon (East), Mumbai 400 063, India.",
+    "howToUse": "Massage gently onto damp skin, work into a mild lather, and rinse clean with lukewarm water.",
+    "keyIngredients": [
+      "Niacinamide (Vitamin B3)",
+      "Panthenol (Pro-Vitamin B5)",
+      "Glycerin"
+    ],
+    "variants": [
+      {
+        "label": "236 ml",
+        "price": 1087,
+        "mrp": 1150
+      }
+    ]
+  },
+  {
+    "id": "bf-2358",
+    "slug": "cetaphil-daily-hydrating-lotion-non-comedogenic",
+    "brand": "Cetaphil",
+    "name": "Daily Hydrating Lotion 88 ml",
+    "subtitle": "88 ml · Niacinamide (Vitamin B3), Panthenol (Pro-Vitamin B5)",
+    "category": "skin",
+    "subCategory": "Moisturizers",
+    "price": 1170,
+    "mrp": 1299,
+    "rating": 4.6,
+    "reviewCount": 155,
+    "inStock": true,
+    "tag": "New",
+    "visualForm": "jar",
+    "imageUrl": "https://media.beautiful.in/media/catalog/product/cache/7c9a3bac3226bb16a4e00479967ed6c2/0/0/001982338-1_optimised.jpg",
+    "galleryImages": [
+      "https://media.beautiful.in/media/catalog/product/cache/7c9a3bac3226bb16a4e00479967ed6c2/0/0/001982338-1_optimised.jpg",
+      "https://media.beautiful.in/media/catalog/product/cache/7c9a3bac3226bb16a4e00479967ed6c2/0/0/001982338-2_optimised.jpg",
+      "https://media.beautiful.in/media/catalog/product/cache/7c9a3bac3226bb16a4e00479967ed6c2/0/0/001982338-3_optimised.jpg",
+      "https://media.beautiful.in/media/catalog/product/cache/7c9a3bac3226bb16a4e00479967ed6c2/0/0/001982338-4_optimised.jpg",
+      "https://media.beautiful.in/media/catalog/product/cache/7c9a3bac3226bb16a4e00479967ed6c2/0/0/001982338-5_optimised.jpg",
+      "https://media.beautiful.in/media/catalog/product/cache/7c9a3bac3226bb16a4e00479967ed6c2/0/0/001982338-6_optimised.jpg"
+    ],
+    "surfaceTone": "#EFF6FA",
+    "accentTone": "#005DAA",
+    "description": "Highlights Combination to Oily Skin - for face Ultra lightweight Provides immediate and lasting hydration 24 hour hydration Suitable for use under makeup Wont clog pores, fragrance free, hypoallergenic, Paraben free Ingredients Hyaluronic Acid, Glycerin \" AQUA, DICAPRYLYL CARBONATE, CYCLOPENTASILOXANE, GLYCERIN, HYDROXYETHYL UREA, GLYCERYL STEARATE, PEG-100 STEARATE, ACRYLATES/C10-30 ALKYL ACRYLATE CROSSPOLYMER, CAPR.",
+    "howToUse": "Apply evenly to face or body after cleansing to seal in long-lasting barrier hydration.",
+    "keyIngredients": [
+      "Niacinamide (Vitamin B3)",
+      "Panthenol (Pro-Vitamin B5)",
+      "Glycerin"
+    ],
+    "variants": [
+      {
+        "label": "88 ml",
+        "price": 1170,
+        "mrp": 1299
+      }
+    ]
+  },
+  {
+    "id": "bf-2359",
+    "slug": "cetaphil-flare-up-relief-body-wash-591-ml",
+    "brand": "Cetaphil",
+    "name": "Flare-Up Relief Body Wash (591 ml)",
+    "subtitle": "591 ml · Niacinamide (Vitamin B3), Panthenol (Pro-Vitamin B5)",
+    "category": "skin",
+    "subCategory": "Cleansers",
+    "price": 2175,
+    "mrp": null,
+    "rating": 4.6,
+    "reviewCount": 168,
+    "inStock": true,
+    "tag": "New",
+    "visualForm": "cleanser",
+    "imageUrl": "https://media.beautiful.in/media/catalog/product/cache/7c9a3bac3226bb16a4e00479967ed6c2/0/8/083841-flare-upreliefbodywash_front.jpg",
+    "galleryImages": [
+      "https://media.beautiful.in/media/catalog/product/cache/7c9a3bac3226bb16a4e00479967ed6c2/0/8/083841-flare-upreliefbodywash_front.jpg",
+      "https://media.beautiful.in/media/catalog/product/cache/7c9a3bac3226bb16a4e00479967ed6c2/1/3/1325343_cetaphil-body-wash-new-flare-up-relief-body-wash-with-colloidal-oatmeal-to-help-soothe-and-condition.jpeg"
+    ],
+    "surfaceTone": "#EFF6FA",
+    "accentTone": "#005DAA",
+    "description": "A creamy, rich-lather body wash with amino acid rich Filaggrin technology helps repair skin's moisture barrier while colloidal oatmeal helps soothe and condition skin providing 24-hour dryness relief. Defends against 5 signs of skin sensitivity, including a weakened skin barrier, irritation, roughness, tightness and dryness.",
+    "howToUse": "Massage gently onto damp skin, work into a mild lather, and rinse clean with lukewarm water.",
+    "keyIngredients": [
+      "Niacinamide (Vitamin B3)",
+      "Panthenol (Pro-Vitamin B5)",
+      "Glycerin"
+    ],
+    "variants": [
+      {
+        "label": "591 ml",
+        "price": 2175,
+        "mrp": null
+      }
+    ]
+  },
+  {
+    "id": "bf-2360",
+    "slug": "cetaphil-moisturising-cream-550-g",
+    "brand": "Cetaphil",
+    "name": "Moisturising Cream (550 g)",
+    "subtitle": "550 g · Niacinamide (Vitamin B3), Panthenol (Pro-Vitamin B5)",
+    "category": "skin",
+    "subCategory": "Moisturizers",
+    "price": 2275,
+    "mrp": null,
+    "rating": 4.6,
+    "reviewCount": 181,
+    "inStock": true,
+    "tag": "New",
+    "visualForm": "jar",
+    "imageUrl": "https://media.beautiful.in/media/catalog/product/cache/7c9a3bac3226bb16a4e00479967ed6c2/_/9/_9318637391714.jpg",
+    "surfaceTone": "#EFF6FA",
+    "accentTone": "#005DAA",
+    "description": "Cetaphil Moisturising Cream is for use on dry, sensitive skin working to bind water to the skin which softens your skin whilst helping to prevent moisture loss. This cream is lanolin, paraben and fragrance-free, and is non-comedogenic so it won't block pores. It is suitable for use on both the face and body.",
+    "howToUse": "Apply evenly to face or body after cleansing to seal in long-lasting barrier hydration.",
+    "keyIngredients": [
+      "Niacinamide (Vitamin B3)",
+      "Panthenol (Pro-Vitamin B5)",
+      "Glycerin"
+    ],
+    "variants": [
+      {
+        "label": "550 g",
+        "price": 2275,
+        "mrp": null
+      }
+    ]
+  },
+  {
+    "id": "bf-2361",
+    "slug": "cetaphil-oily-skin-cleanser-250ml",
+    "brand": "Cetaphil",
+    "name": "Oily Skin Cleanser (250 ml)",
+    "subtitle": "250 ml · Niacinamide (Vitamin B3), Panthenol (Pro-Vitamin B5)",
+    "category": "skin",
+    "subCategory": "Cleansers",
+    "price": 990,
+    "mrp": 1099,
+    "rating": 4.6,
+    "reviewCount": 194,
+    "inStock": true,
+    "tag": "New",
+    "visualForm": "cleanser",
+    "imageUrl": "https://media.beautiful.in/media/catalog/product/cache/7c9a3bac3226bb16a4e00479967ed6c2/2/a/2aa71cbcetap00000113_1.jpg",
+    "galleryImages": [
+      "https://media.beautiful.in/media/catalog/product/cache/7c9a3bac3226bb16a4e00479967ed6c2/2/a/2aa71cbcetap00000113_1.jpg",
+      "https://media.beautiful.in/media/catalog/product/cache/7c9a3bac3226bb16a4e00479967ed6c2/2/a/2aa71cbcetap00000113_2.jpg",
+      "https://media.beautiful.in/media/catalog/product/cache/7c9a3bac3226bb16a4e00479967ed6c2/2/a/2aa71cbcetap00000113_3.jpg",
+      "https://media.beautiful.in/media/catalog/product/cache/7c9a3bac3226bb16a4e00479967ed6c2/2/a/2aa71cbcetap00000113_4.jpg",
+      "https://media.beautiful.in/media/catalog/product/cache/7c9a3bac3226bb16a4e00479967ed6c2/2/a/2aa71cbcetap00000113_5.jpg",
+      "https://media.beautiful.in/media/catalog/product/cache/7c9a3bac3226bb16a4e00479967ed6c2/2/a/2aa71cbcetap00000113_6.jpg"
+    ],
+    "surfaceTone": "#EFF6FA",
+    "accentTone": "#005DAA",
+    "description": "Low lather gel formula deep cleans skin and reduces the appearance of pores. Clinically tested to remove dirt, excess oils and makeup without leaving skin dry or tight. Formulated with a science backed blend of vitamin B3 and pro-vitamin B5 to preserve the natural skin barrier. Defends against 5 signs of skin sensitivity including dryness, irritation, roughness, tightness and a weakened skin barrier.",
+    "howToUse": "Massage gently onto damp skin, work into a mild lather, and rinse clean with lukewarm water.",
+    "keyIngredients": [
+      "Niacinamide (Vitamin B3)",
+      "Panthenol (Pro-Vitamin B5)",
+      "Glycerin"
+    ],
+    "variants": [
+      {
+        "label": "250 ml",
+        "price": 990,
+        "mrp": 1099
+      }
+    ]
+  },
+  {
+    "id": "bf-2362",
+    "slug": "cetaphil-gentle-makeup-removing-wipes-25-wipes",
+    "brand": "Cetaphil",
+    "name": "Gentle Makeup Removing Wipes (25 wipes)",
+    "subtitle": "25 wipes · Niacinamide (Vitamin B3), Panthenol (Pro-Vitamin B5)",
+    "category": "skin",
+    "subCategory": "Cleansers",
+    "price": 1674,
+    "mrp": 1675,
+    "rating": 4.6,
+    "reviewCount": 67,
+    "inStock": true,
+    "tag": "New",
+    "visualForm": "cleanser",
+    "imageUrl": "https://media.beautiful.in/media/catalog/product/cache/7c9a3bac3226bb16a4e00479967ed6c2/u/n/untitled_design_35__3.png",
+    "galleryImages": [
+      "https://media.beautiful.in/media/catalog/product/cache/7c9a3bac3226bb16a4e00479967ed6c2/u/n/untitled_design_35__3.png",
+      "https://media.beautiful.in/media/catalog/product/cache/7c9a3bac3226bb16a4e00479967ed6c2/8/1/81xwaxhtill._sl1500_.jpg",
+      "https://media.beautiful.in/media/catalog/product/cache/7c9a3bac3226bb16a4e00479967ed6c2/6/1/61c6vpsp93l._sl1500_.jpg"
+    ],
+    "surfaceTone": "#EFF6FA",
+    "accentTone": "#005DAA",
+    "description": "Effectively lifts off makeup, dirt and oil non-alkalin Leaves skin smooth and fresh during after use Dermatologist Tested, Ophthalmologist Tested.",
+    "howToUse": "Massage gently onto damp skin, work into a mild lather, and rinse clean with lukewarm water.",
+    "keyIngredients": [
+      "Niacinamide (Vitamin B3)",
+      "Panthenol (Pro-Vitamin B5)",
+      "Glycerin"
+    ],
+    "variants": [
+      {
+        "label": "25 wipes",
+        "price": 1674,
+        "mrp": 1675
+      }
+    ]
+  },
+  {
+    "id": "bf-2363",
+    "slug": "cetaphil-gentle-skin-cleansing-cloths-25-cloths-12-x-20-cm",
+    "brand": "Cetaphil",
+    "name": "Gentle Skin Cleansing Cloths (25 Cloths) (12 x 20 cm)",
+    "subtitle": "25 Cloths · Niacinamide (Vitamin B3), Panthenol (Pro-Vitamin B5)",
+    "category": "skin",
+    "subCategory": "Cleansers",
+    "price": 1295,
+    "mrp": null,
+    "rating": 4.6,
+    "reviewCount": 80,
+    "inStock": true,
+    "tag": "New",
+    "visualForm": "cleanser",
+    "imageUrl": "https://media.beautiful.in/media/catalog/product/cache/7c9a3bac3226bb16a4e00479967ed6c2/u/n/untitled_design_33__1.png",
+    "galleryImages": [
+      "https://media.beautiful.in/media/catalog/product/cache/7c9a3bac3226bb16a4e00479967ed6c2/u/n/untitled_design_33__1.png",
+      "https://media.beautiful.in/media/catalog/product/cache/7c9a3bac3226bb16a4e00479967ed6c2/u/n/untitled_design_34__3.png"
+    ],
+    "surfaceTone": "#EFF6FA",
+    "accentTone": "#005DAA",
+    "description": "Description Formulated for Sensitive Skin Sensitive Skin Ultra-Soft Wipes Remove Dirt, Makeup and Impurities without Irritation Aloe Vera, Essential Vitamins B5 & B3 Trusted by Dermatologists for 75 Years Soothing Ingredients Cleanse without Stripping Skin Non-Comedogenic, Fragrance Free and pH Balanced Dermatologist Recommended Paraben Free Won't Clog Pores Hypoallergenic Thoroughly removes dirt, excess oil and make.",
+    "howToUse": "Massage gently onto damp skin, work into a mild lather, and rinse clean with lukewarm water.",
+    "keyIngredients": [
+      "Niacinamide (Vitamin B3)",
+      "Panthenol (Pro-Vitamin B5)",
+      "Glycerin"
+    ],
+    "variants": [
+      {
+        "label": "25 Cloths",
+        "price": 1295,
+        "mrp": null
+      }
+    ]
+  },
+  {
+    "id": "bf-2364",
+    "slug": "cetaphil-gentle-skin-cleansing-wipes-25-wipes-12-x-20-cm",
+    "brand": "Cetaphil",
+    "name": "Gentle Skin Cleansing Wipes (25 wipes) (12 x 20 cm)",
+    "subtitle": "25 wipes · Niacinamide (Vitamin B3), Panthenol (Pro-Vitamin B5)",
+    "category": "skin",
+    "subCategory": "Cleansers",
+    "price": 1195,
+    "mrp": null,
+    "rating": 4.6,
+    "reviewCount": 93,
+    "inStock": true,
+    "tag": "New",
+    "visualForm": "cleanser",
+    "imageUrl": "https://media.beautiful.in/media/catalog/product/cache/7c9a3bac3226bb16a4e00479967ed6c2/u/n/untitled_design_32__1.png",
+    "surfaceTone": "#EFF6FA",
+    "accentTone": "#005DAA",
+    "description": "Description Cetaphil Gentle Skin Cleansing Wipes for sensitive skin Pre-moistened wipes—perfect for at home, travel or after exercising. Mild formulation won't strip skin of its natural protective oils and emollients Ultra-soft and gentle to use on face and body Flexible plastic closure ensures cloths remain moist, making them convenient for travel, the gym or in the car Dermatologist tested and clinically proven to.",
+    "howToUse": "Massage gently onto damp skin, work into a mild lather, and rinse clean with lukewarm water.",
+    "keyIngredients": [
+      "Niacinamide (Vitamin B3)",
+      "Panthenol (Pro-Vitamin B5)",
+      "Glycerin"
+    ],
+    "variants": [
+      {
+        "label": "25 wipes",
+        "price": 1195,
+        "mrp": null
+      }
+    ]
+  },
+  {
+    "id": "bf-2365",
+    "slug": "cetaphil-soothing-comforting-cica-restoring-serum-30-ml",
+    "brand": "Cetaphil",
+    "name": "Soothing & Comforting Cica Restoring Serum (30 ml)",
+    "subtitle": "30 ml · Centella Asiatica, Allantoin",
+    "category": "skin",
+    "subCategory": "Serums & Essence",
+    "price": 1800,
+    "mrp": 1999,
+    "rating": 4.6,
+    "reviewCount": 106,
+    "inStock": true,
+    "tag": "New",
+    "visualForm": "serum",
+    "imageUrl": "https://media.beautiful.in/media/catalog/product/cache/7c9a3bac3226bb16a4e00479967ed6c2/3/4/3499320017312-1.jpg",
+    "galleryImages": [
+      "https://media.beautiful.in/media/catalog/product/cache/7c9a3bac3226bb16a4e00479967ed6c2/3/4/3499320017312-1.jpg",
+      "https://media.beautiful.in/media/catalog/product/cache/7c9a3bac3226bb16a4e00479967ed6c2/3/4/3499320017312-3.jpg",
+      "https://media.beautiful.in/media/catalog/product/cache/7c9a3bac3226bb16a4e00479967ed6c2/3/4/3499320017312-2.jpg",
+      "https://media.beautiful.in/media/catalog/product/cache/7c9a3bac3226bb16a4e00479967ed6c2/3/4/3499320017312-4.jpg"
+    ],
+    "surfaceTone": "#EFF6FA",
+    "accentTone": "#005DAA",
+    "description": "Cetaphil Soothing and Comforting Cica Restoring Serum is a lightweight, ultra soothing serum that helps to restore skin barrier to visibly reduce redness. +75% faster skin barrier recovery in 3 days&sup1; Significant decrease in skin redness of up to 8hr after 1 use&sup2; Immediate increase in skin hydration that lasts up to 48hr&sup3; Formulated with Cica, Allantoin and Pentavitin to soothe sensitive skin and restor.",
+    "howToUse": "Apply evenly to face or body after cleansing to seal in long-lasting barrier hydration.",
+    "keyIngredients": [
+      "Centella Asiatica",
+      "Allantoin",
+      "Niacinamide"
+    ],
+    "variants": [
+      {
+        "label": "30 ml",
+        "price": 1800,
+        "mrp": 1999
+      }
+    ]
+  },
+  {
+    "id": "bf-2366",
+    "slug": "cetaphil-moisturizing-cream-very-dry-to-dry-sensitive-cream",
+    "brand": "Cetaphil",
+    "name": "Moisturizing Cream Very Dry to Dry, Sensitive Cream (453 g)",
+    "subtitle": "453 g · Niacinamide (Vitamin B3), Panthenol (Pro-Vitamin B5)",
+    "category": "skin",
+    "subCategory": "Moisturizers",
+    "price": 2190,
+    "mrp": 2435,
+    "rating": 4.6,
+    "reviewCount": 119,
+    "inStock": true,
+    "tag": "New",
+    "visualForm": "jar",
+    "imageUrl": "https://media.beautiful.in/media/catalog/product/cache/7c9a3bac3226bb16a4e00479967ed6c2/7/9/79145059-9f2c-460e-bea4-7ca11f8b3633-1000x1000-hkhj27uupfsk1atmpfsbf05yoxiqnrcrvzijz64b_1_.jpg",
+    "galleryImages": [
+      "https://media.beautiful.in/media/catalog/product/cache/7c9a3bac3226bb16a4e00479967ed6c2/7/9/79145059-9f2c-460e-bea4-7ca11f8b3633-1000x1000-hkhj27uupfsk1atmpfsbf05yoxiqnrcrvzijz64b_1_.jpg",
+      "https://media.beautiful.in/media/catalog/product/cache/7c9a3bac3226bb16a4e00479967ed6c2/3/0/302993917571-2_1.jpg",
+      "https://media.beautiful.in/media/catalog/product/cache/7c9a3bac3226bb16a4e00479967ed6c2/3/0/302993917571-5_1.jpg",
+      "https://media.beautiful.in/media/catalog/product/cache/7c9a3bac3226bb16a4e00479967ed6c2/3/0/302993917571-4_1.jpg",
+      "https://media.beautiful.in/media/catalog/product/cache/7c9a3bac3226bb16a4e00479967ed6c2/3/0/302993917571-3_1.jpg"
+    ],
+    "surfaceTone": "#EFF6FA",
+    "accentTone": "#005DAA",
+    "description": "Moisturize your dry skin like never before! This rich cream intensely hydrates for a full 24-hours replenishing moisture for softer, smoother, healthier looking skin. Infused with a superior system of emollients and humectants to restore the skin's natural moisture barrier.",
+    "howToUse": "Apply evenly to face or body after cleansing to seal in long-lasting barrier hydration.",
+    "keyIngredients": [
+      "Niacinamide (Vitamin B3)",
+      "Panthenol (Pro-Vitamin B5)",
+      "Glycerin"
+    ],
+    "variants": [
+      {
+        "label": "453 g",
+        "price": 2190,
+        "mrp": 2435
+      }
+    ]
+  },
+  {
+    "id": "bf-2367",
+    "slug": "cetaphil-moisturising-lotion-normal-to-combination-sensitive-skin-500-ml",
+    "brand": "Cetaphil",
+    "name": "Moisturising Lotion Normal to Combination, Sensitive Skin (500 ml)",
+    "subtitle": "500 ml · Niacinamide (Vitamin B3), Panthenol (Pro-Vitamin B5)",
+    "category": "skin",
+    "subCategory": "Moisturizers",
+    "price": 1530,
+    "mrp": 1699,
+    "rating": 4.6,
+    "reviewCount": 132,
+    "inStock": true,
+    "tag": "New",
+    "visualForm": "jar",
+    "imageUrl": "https://media.beautiful.in/media/catalog/product/cache/7c9a3bac3226bb16a4e00479967ed6c2/8/9/8906005274144-1.jpg",
+    "galleryImages": [
+      "https://media.beautiful.in/media/catalog/product/cache/7c9a3bac3226bb16a4e00479967ed6c2/8/9/8906005274144-1.jpg",
+      "https://media.beautiful.in/media/catalog/product/cache/7c9a3bac3226bb16a4e00479967ed6c2/8/9/8906005274144-2.jpg"
+    ],
+    "surfaceTone": "#EFF6FA",
+    "accentTone": "#005DAA",
+    "description": "Cetaphil Moisturising Lotion (500 ml) A non-greasy lotion for long lasting moisturisation. Use this fast-acting formulation daily for smooth and soft skin! Benefits:.",
+    "howToUse": "Apply evenly to face or body after cleansing to seal in long-lasting barrier hydration.",
+    "keyIngredients": [
+      "Niacinamide (Vitamin B3)",
+      "Panthenol (Pro-Vitamin B5)",
+      "Glycerin"
+    ],
+    "variants": [
+      {
+        "label": "500 ml",
+        "price": 1530,
+        "mrp": 1699
+      }
+    ]
+  },
+  {
+    "id": "bf-2368",
+    "slug": "cetaphil-pro-oil-control-moisturizing-lotion-120-ml",
+    "brand": "Cetaphil",
+    "name": "Pro Oil Control Moisturizing Lotion (120 ml)",
+    "subtitle": "120 ml · Niacinamide (Vitamin B3), Panthenol (Pro-Vitamin B5)",
+    "category": "skin",
+    "subCategory": "Moisturizers",
+    "price": 1187,
+    "mrp": 1250,
+    "rating": 4.6,
+    "reviewCount": 145,
+    "inStock": true,
+    "tag": "New",
+    "visualForm": "serum",
+    "imageUrl": "https://media.beautiful.in/media/catalog/product/cache/7c9a3bac3226bb16a4e00479967ed6c2/3/4/3499320011693-1.jpg",
+    "galleryImages": [
+      "https://media.beautiful.in/media/catalog/product/cache/7c9a3bac3226bb16a4e00479967ed6c2/3/4/3499320011693-1.jpg",
+      "https://media.beautiful.in/media/catalog/product/cache/7c9a3bac3226bb16a4e00479967ed6c2/3/4/3499320011693-2.jpg"
+    ],
+    "surfaceTone": "#EFF6FA",
+    "accentTone": "#005DAA",
+    "description": "Cetaphil Pro Oil Control Moisturising Lotion with SPF 30 improves dryness and roughness within one week of use in those with acne prone skin. Clinically proven oil-free lotion delivers lightweight 24 hour hydration, while MicroPearl mattifying technology absorbs surface oil and reduces shine for balanced, healthy looking skin.",
+    "howToUse": "Apply evenly to face or body after cleansing to seal in long-lasting barrier hydration.",
+    "keyIngredients": [
+      "Niacinamide (Vitamin B3)",
+      "Panthenol (Pro-Vitamin B5)",
+      "Glycerin"
+    ],
+    "variants": [
+      {
+        "label": "120 ml",
+        "price": 1187,
+        "mrp": 1250
+      }
+    ]
+  },
+  {
+    "id": "bf-2369",
+    "slug": "cetaphil-sun-kids-sunscreen-spf-50-liposomal-lotion-very-high-protection-150ml",
+    "brand": "Cetaphil",
+    "name": "Sun Kids Sunscreen SPF 50+ Liposomal Lotion Very High Protection (150 ml)",
+    "subtitle": "150 ml · UVA/UVB Broadband Filters, Vitamin E",
+    "category": "skin",
+    "subCategory": "Sun Care",
+    "price": 1965,
+    "mrp": 2177,
+    "rating": 4.6,
+    "reviewCount": 158,
+    "inStock": true,
+    "tag": "New",
+    "visualForm": "lotion",
+    "imageUrl": "https://media.beautiful.in/media/catalog/product/cache/7c9a3bac3226bb16a4e00479967ed6c2/3/4/3499320012065-1.png",
+    "galleryImages": [
+      "https://media.beautiful.in/media/catalog/product/cache/7c9a3bac3226bb16a4e00479967ed6c2/3/4/3499320012065-1.png",
+      "https://media.beautiful.in/media/catalog/product/cache/7c9a3bac3226bb16a4e00479967ed6c2/3/4/3499320012065-2.png",
+      "https://media.beautiful.in/media/catalog/product/cache/7c9a3bac3226bb16a4e00479967ed6c2/3/4/3499320012065-3.png"
+    ],
+    "surfaceTone": "#EFF6FA",
+    "accentTone": "#005DAA",
+    "description": "Description Dermatologically tested Fragrance-free Paraben-free Uses of Cetaphil Sun Kids SPF 50+ Liposomal Lotion, 150 ml Skin Care Key Benefits Liposomal formulation providing 24 hours hydration. Proven protection against UV & IR rays. Water & sweat resistant. Directions for Use Apply every 2-3 hours on the face and body. Safety Information Avoid direct contact with eyes.",
+    "howToUse": "Apply generously to face and exposed skin 15 minutes before sun exposure; reapply every 2–3 hours.",
+    "keyIngredients": [
+      "UVA/UVB Broadband Filters",
+      "Vitamin E",
+      "Panthenol"
+    ],
+    "variants": [
+      {
+        "label": "150 ml",
+        "price": 1965,
+        "mrp": 2177
+      }
+    ]
+  },
+  {
+    "id": "bf-2370",
+    "slug": "cetaphil-optimal-hydration-48h-activation-serum-30ml",
+    "brand": "Cetaphil",
+    "name": "Optimal Hydration 48h Activation Serum (30 ml)",
+    "subtitle": "30 ml · Niacinamide (Vitamin B3), Panthenol (Pro-Vitamin B5)",
+    "category": "skin",
+    "subCategory": "Serums & Essence",
+    "price": 851,
+    "mrp": 899,
+    "rating": 4.6,
+    "reviewCount": 171,
+    "inStock": true,
+    "tag": "New",
+    "visualForm": "serum",
+    "imageUrl": "https://media.beautiful.in/media/catalog/product/cache/7c9a3bac3226bb16a4e00479967ed6c2/8/9/8906005274656-1.png",
+    "surfaceTone": "#EFF6FA",
+    "accentTone": "#005DAA",
+    "description": "This serum instantly absorbs to deliver deep 48 hour hydration. Featuring our exclusive HydroSensitiv.",
+    "howToUse": "Apply evenly to face or body after cleansing to seal in long-lasting barrier hydration.",
+    "keyIngredients": [
+      "Niacinamide (Vitamin B3)",
+      "Panthenol (Pro-Vitamin B5)",
+      "Glycerin"
+    ],
+    "variants": [
+      {
+        "label": "30 ml",
+        "price": 851,
+        "mrp": 899
+      }
+    ]
+  },
+  {
+    "id": "bf-2371",
+    "slug": "cetaphil-optimal-hydration-replenishing-lotion-237ml",
+    "brand": "Cetaphil",
+    "name": "Optimal Hydration Replenishing Lotion (237 ml)",
+    "subtitle": "237 ml · Niacinamide (Vitamin B3), Panthenol (Pro-Vitamin B5)",
+    "category": "skin",
+    "subCategory": "Moisturizers",
+    "price": 1335,
+    "mrp": 1480,
+    "rating": 4.6,
+    "reviewCount": 184,
+    "inStock": true,
+    "tag": "New",
+    "visualForm": "jar",
+    "imageUrl": "https://media.beautiful.in/media/catalog/product/cache/7c9a3bac3226bb16a4e00479967ed6c2/8/9/8906005274632-1.png",
+    "surfaceTone": "#EFF6FA",
+    "accentTone": "#005DAA",
+    "description": "For dry or dehydrated, sensitive skin Replenishing lotion with Hyaluronic Acid, Sunflower Seed Oil, and Pro-Vitamin B5 and Vitamin E intensely hydrates skin for 48 hours, helps repair the skin barrier and visibly improves skin roughness in just 2 weeks. Immediately your skin feels silky soft and replenished.",
+    "howToUse": "Apply evenly to face or body after cleansing to seal in long-lasting barrier hydration.",
+    "keyIngredients": [
+      "Niacinamide (Vitamin B3)",
+      "Panthenol (Pro-Vitamin B5)",
+      "Glycerin"
+    ],
+    "variants": [
+      {
+        "label": "237 ml",
+        "price": 1335,
+        "mrp": 1480
+      }
+    ]
+  },
+  {
+    "id": "bf-2372",
+    "slug": "cetaphil-optimal-hydration-body-spray-moisturizer-207ml",
+    "brand": "Cetaphil",
+    "name": "Optimal Hydration Body Spray Moisturizer (207 ml)",
+    "subtitle": "207 ml · Niacinamide (Vitamin B3), Panthenol (Pro-Vitamin B5)",
+    "category": "skin",
+    "subCategory": "Moisturizers",
+    "price": 1265,
+    "mrp": 1400,
+    "rating": 4.6,
+    "reviewCount": 197,
+    "inStock": true,
+    "tag": "New",
+    "visualForm": "jar",
+    "imageUrl": "https://media.beautiful.in/media/catalog/product/cache/7c9a3bac3226bb16a4e00479967ed6c2/8/9/8906005274649-1.png",
+    "surfaceTone": "#EFF6FA",
+    "accentTone": "#005DAA",
+    "description": "Optimal Hydration Body Spray Moisturizer (207 ml) by Cetaphil crafted for gentle daily skin barrier care.",
+    "howToUse": "Apply evenly to face or body after cleansing to seal in long-lasting barrier hydration.",
+    "keyIngredients": [
+      "Niacinamide (Vitamin B3)",
+      "Panthenol (Pro-Vitamin B5)",
+      "Glycerin"
+    ],
+    "variants": [
+      {
+        "label": "207 ml",
+        "price": 1265,
+        "mrp": 1400
+      }
+    ]
+  },
+  {
+    "id": "bf-2373",
+    "slug": "cetaphil-acne-relief-2-salicylic-acid-body-wash-591ml",
+    "brand": "Cetaphil",
+    "name": "Acne Relief 2% Salicylic Acid Body Wash (591 ml)",
+    "subtitle": "591 ml · Salicylic Acid, Mandelic Acid",
+    "category": "skin",
+    "subCategory": "Cleansers",
+    "price": 2295,
+    "mrp": null,
+    "rating": 4.6,
+    "reviewCount": 70,
+    "inStock": true,
+    "tag": "New",
+    "visualForm": "cleanser",
+    "imageUrl": "https://media.beautiful.in/media/catalog/product/cache/7c9a3bac3226bb16a4e00479967ed6c2/3/0/302994121007-1.png",
+    "surfaceTone": "#EFF6FA",
+    "accentTone": "#005DAA",
+    "description": "CETAPHIL Acne Relief Body Wash is designed to help eliminate and prevent breakouts for those with acne-prone skin. Formulated with an Advanced Moisture Blend made up of glycerin, shea butter and soybean oil to provide 24 hour relief from dryness.",
+    "howToUse": "Massage gently onto damp skin, work into a mild lather, and rinse clean with lukewarm water.",
+    "keyIngredients": [
+      "Salicylic Acid",
+      "Mandelic Acid",
+      "Niacinamide"
+    ],
+    "variants": [
+      {
+        "label": "591 ml",
+        "price": 2295,
+        "mrp": null
+      }
+    ]
+  },
+  {
+    "id": "bf-2374",
+    "slug": "cetaphil-moisturizing-relief-therapeutic-body-wash-591ml",
+    "brand": "Cetaphil",
+    "name": "Moisturizing Relief Therapeutic Body Wash (591 ml)",
+    "subtitle": "591 ml · Niacinamide (Vitamin B3), Panthenol (Pro-Vitamin B5)",
+    "category": "skin",
+    "subCategory": "Cleansers",
+    "price": 2295,
+    "mrp": null,
+    "rating": 4.6,
+    "reviewCount": 83,
+    "inStock": true,
+    "tag": "New",
+    "visualForm": "cleanser",
+    "imageUrl": "https://media.beautiful.in/media/catalog/product/cache/7c9a3bac3226bb16a4e00479967ed6c2/3/0/302990118001-1.png",
+    "surfaceTone": "#EFF6FA",
+    "accentTone": "#005DAA",
+    "description": "CETAPHIL Moisturizing Relief Body Wash is designed to gently cleanse dry, sensitive skin, with a rich, creamy texture that instantly leaves skin feeling silky soft. Formulated with an Advanced Moisture Blend made up of glycerin, shea butter and soybean oil to provide 24 hour relief from dryness, helping to prevent the drying effects of water.",
+    "howToUse": "Massage gently onto damp skin, work into a mild lather, and rinse clean with lukewarm water.",
+    "keyIngredients": [
+      "Niacinamide (Vitamin B3)",
+      "Panthenol (Pro-Vitamin B5)",
+      "Glycerin"
+    ],
+    "variants": [
+      {
+        "label": "591 ml",
+        "price": 2295,
+        "mrp": null
+      }
+    ]
+  },
+  {
+    "id": "bf-2375",
+    "slug": "cetaphil-smoothing-relief-exfoliating-body-wash-591ml",
+    "brand": "Cetaphil",
+    "name": "Smoothing Relief Exfoliating Body Wash (591 ml)",
+    "subtitle": "591 ml · Salicylic Acid, Mandelic Acid",
+    "category": "skin",
+    "subCategory": "Cleansers",
+    "price": 2295,
+    "mrp": null,
+    "rating": 4.6,
+    "reviewCount": 96,
+    "inStock": true,
+    "tag": "New",
+    "visualForm": "cleanser",
+    "imageUrl": "https://media.beautiful.in/media/catalog/product/cache/7c9a3bac3226bb16a4e00479967ed6c2/3/0/302990118049-1.png",
+    "surfaceTone": "#EFF6FA",
+    "accentTone": "#005DAA",
+    "description": "CETAPHIL Smoothing Relief Body Wash is designed to gently cleanse and exfoliate rough, textured skin without drying out the skin's moisture barrier, leaving you with softer and smoother looking skin. Formulated with an Advanced Moisture Blend made up of glycerin, shea butter and soybean oil to provide 24 hour relief from dryness.",
+    "howToUse": "Massage gently onto damp skin, work into a mild lather, and rinse clean with lukewarm water.",
+    "keyIngredients": [
+      "Salicylic Acid",
+      "Mandelic Acid",
+      "Niacinamide"
+    ],
+    "variants": [
+      {
+        "label": "591 ml",
+        "price": 2295,
+        "mrp": null
+      }
+    ]
+  },
+  {
+    "id": "bf-2376",
+    "slug": "cetaphil-bright-healthy-radiance-perfecting-serum-30ml",
+    "brand": "Cetaphil",
+    "name": "Bright Healthy Radiance Perfecting Serum (30 ml)",
+    "subtitle": "30 ml · Sea Daffodil Extract, Niacinamide",
+    "category": "skin",
+    "subCategory": "Serums & Essence",
+    "price": 2070,
+    "mrp": 2299,
+    "rating": 4.6,
+    "reviewCount": 109,
+    "inStock": true,
+    "tag": "New",
+    "visualForm": "serum",
+    "imageUrl": "https://media.beautiful.in/media/catalog/product/cache/7c9a3bac3226bb16a4e00479967ed6c2/3/4/3499320016056-1.png",
+    "galleryImages": [
+      "https://media.beautiful.in/media/catalog/product/cache/7c9a3bac3226bb16a4e00479967ed6c2/3/4/3499320016056-1.png",
+      "https://media.beautiful.in/media/catalog/product/cache/7c9a3bac3226bb16a4e00479967ed6c2/3/4/3499320016056-2.jpg",
+      "https://media.beautiful.in/media/catalog/product/cache/7c9a3bac3226bb16a4e00479967ed6c2/3/4/3499320016056-3.jpg",
+      "https://media.beautiful.in/media/catalog/product/cache/7c9a3bac3226bb16a4e00479967ed6c2/3/4/3499320016056-4.jpg",
+      "https://media.beautiful.in/media/catalog/product/cache/7c9a3bac3226bb16a4e00479967ed6c2/3/4/3499320016056-5.jpg"
+    ],
+    "surfaceTone": "#EFF6FA",
+    "accentTone": "#005DAA",
+    "description": "This potent serum is a complete approach effectively targeting different types of dark spots* and delivers longlasting efficacy on skin uniformity, radiance and fine line reduction. Powered by our GentleBright Technology.",
+    "howToUse": "Apply evenly to face or body after cleansing to seal in long-lasting barrier hydration.",
+    "keyIngredients": [
+      "Sea Daffodil Extract",
+      "Niacinamide",
+      "Glycerin"
+    ],
+    "variants": [
+      {
+        "label": "30 ml",
+        "price": 2070,
+        "mrp": 2299
+      }
+    ]
+  }
+];
+
+export const AVEENO_IMPORT_PRODUCTS: Product[] = [
+  {
+    "id": "bf-2377",
+    "slug": "aveeno-volumising-soothing-cucumber-rosemary",
+    "brand": "Aveeno",
+    "name": "Scalp Soothing Haircare Volumising Shampoo, Fresh Green Blend (300 ml)",
+    "subtitle": "300 ml · Colloidal Oat Extract, Botanical Blends",
+    "category": "skin",
+    "subCategory": "Cleansers",
+    "price": 1555,
+    "mrp": null,
+    "rating": 4.6,
+    "reviewCount": 64,
+    "inStock": true,
+    "tag": "New",
+    "visualForm": "cleanser",
+    "imageUrl": "https://media.beautiful.in/media/catalog/product/cache/7c9a3bac3226bb16a4e00479967ed6c2/0/0/001126820-1_optimised.jpg",
+    "galleryImages": [
+      "https://media.beautiful.in/media/catalog/product/cache/7c9a3bac3226bb16a4e00479967ed6c2/0/0/001126820-1_optimised.jpg",
+      "https://media.beautiful.in/media/catalog/product/cache/7c9a3bac3226bb16a4e00479967ed6c2/0/0/001126820-2_optimised.jpg",
+      "https://media.beautiful.in/media/catalog/product/cache/7c9a3bac3226bb16a4e00479967ed6c2/0/0/001126820-3_optimised.jpg",
+      "https://media.beautiful.in/media/catalog/product/cache/7c9a3bac3226bb16a4e00479967ed6c2/0/0/001126820-4_optimised.jpg",
+      "https://media.beautiful.in/media/catalog/product/cache/7c9a3bac3226bb16a4e00479967ed6c2/0/0/001126820-5_optimised.jpg",
+      "https://media.beautiful.in/media/catalog/product/cache/7c9a3bac3226bb16a4e00479967ed6c2/0/0/001126820-6_optimised.jpg"
+    ],
+    "surfaceTone": "#F3F8F2",
+    "accentTone": "#2C5E3B",
+    "description": "Highlights Helps to make fine hair look thick and full and is a dry scalp shampoo. With Rosemary Oil, Peppermint Oil and Cucumber Water. Itchy Scalp Shampoo, clinically proven to relieve itchy scalp Gentle enough for daily use and suitable for sensitive and dry scalps Free from SLS/SLES Sulfates At Aveeno, we understand that a healthy scalp is the foundation for beautiful hair.",
+    "howToUse": "Massage gently onto damp skin, work into a mild lather, and rinse clean with lukewarm water.",
+    "keyIngredients": [
+      "Colloidal Oat Extract",
+      "Botanical Blends",
+      "pH-Balanced Surfactants"
+    ],
+    "variants": [
+      {
+        "label": "300 ml",
+        "price": 1555,
+        "mrp": null
+      }
+    ]
+  },
+  {
+    "id": "bf-2378",
+    "slug": "aveeno-volumising-greens-soothing-conditioner",
+    "brand": "Aveeno",
+    "name": "Scalp Soothing Haircare Volumising Conditioner, Fresh Green Blend (300 ml)",
+    "subtitle": "300 ml · Colloidal Oat Extract, Botanical Blends",
+    "category": "skin",
+    "subCategory": "Moisturizers",
+    "price": 1610,
+    "mrp": null,
+    "rating": 4.6,
+    "reviewCount": 77,
+    "inStock": true,
+    "tag": "New",
+    "visualForm": "jar",
+    "imageUrl": "https://media.beautiful.in/media/catalog/product/cache/7c9a3bac3226bb16a4e00479967ed6c2/0/0/001126821-1_optimised.jpg",
+    "galleryImages": [
+      "https://media.beautiful.in/media/catalog/product/cache/7c9a3bac3226bb16a4e00479967ed6c2/0/0/001126821-1_optimised.jpg",
+      "https://media.beautiful.in/media/catalog/product/cache/7c9a3bac3226bb16a4e00479967ed6c2/0/0/001126821-2_optimised.jpg",
+      "https://media.beautiful.in/media/catalog/product/cache/7c9a3bac3226bb16a4e00479967ed6c2/0/0/001126821-3_optimised.jpg",
+      "https://media.beautiful.in/media/catalog/product/cache/7c9a3bac3226bb16a4e00479967ed6c2/0/0/001126821-4_optimised.jpg",
+      "https://media.beautiful.in/media/catalog/product/cache/7c9a3bac3226bb16a4e00479967ed6c2/0/0/001126821-5_optimised.jpg",
+      "https://media.beautiful.in/media/catalog/product/cache/7c9a3bac3226bb16a4e00479967ed6c2/0/0/001126821-6_optimised.jpg"
+    ],
+    "surfaceTone": "#F3F8F2",
+    "accentTone": "#2C5E3B",
+    "description": "Highlights Helps to make fine hair look thick and full Gentle enough for daily use and suitable for senstive scalps Clinically proven to relieve itchy scalp Free from SLS/SLES Sulfates At Aveeno, we understand that a healthy scalp is the foundation for beautiful hair.",
+    "howToUse": "Apply evenly to face or body after cleansing to seal in long-lasting barrier hydration.",
+    "keyIngredients": [
+      "Colloidal Oat Extract",
+      "Botanical Blends",
+      "pH-Balanced Surfactants"
+    ],
+    "variants": [
+      {
+        "label": "300 ml",
+        "price": 1610,
+        "mrp": null
+      }
+    ]
+  },
+  {
+    "id": "bf-2379",
+    "slug": "aveeno-tone-texture-daily-renewing-body-lotion-fragrance-free-532ml",
+    "brand": "Aveeno",
+    "name": "Tone + Texture Daily Renewing Body Lotion Fragrance Free (532 ml)",
+    "subtitle": "532 ml · 4% Natural PHA, Prebiotic Colloidal Oat",
+    "category": "skin",
+    "subCategory": "Moisturizers",
+    "price": 1795,
+    "mrp": null,
+    "rating": 4.6,
+    "reviewCount": 90,
+    "inStock": true,
+    "tag": "New",
+    "visualForm": "jar",
+    "imageUrl": "https://media.beautiful.in/media/catalog/product/cache/7c9a3bac3226bb16a4e00479967ed6c2/6/1/612cjxeydol._sl1500__1.jpg",
+    "galleryImages": [
+      "https://media.beautiful.in/media/catalog/product/cache/7c9a3bac3226bb16a4e00479967ed6c2/6/1/612cjxeydol._sl1500__1.jpg",
+      "https://media.beautiful.in/media/catalog/product/cache/7c9a3bac3226bb16a4e00479967ed6c2/9/1/913xbzrvqxl._sl1500__1.jpg",
+      "https://media.beautiful.in/media/catalog/product/cache/7c9a3bac3226bb16a4e00479967ed6c2/6/1/61gkl8n_bpl._sl1500__1.jpg",
+      "https://media.beautiful.in/media/catalog/product/cache/7c9a3bac3226bb16a4e00479967ed6c2/7/1/712ow57a4sl._sl1500__1.jpg",
+      "https://media.beautiful.in/media/catalog/product/cache/7c9a3bac3226bb16a4e00479967ed6c2/a/1/a1kh8xsb7rl._sl1500__1.jpg",
+      "https://media.beautiful.in/media/catalog/product/cache/7c9a3bac3226bb16a4e00479967ed6c2/7/1/71idv2rhlcl._sl1500__1.jpg"
+    ],
+    "surfaceTone": "#F3F8F2",
+    "accentTone": "#2C5E3B",
+    "description": "Get softer, smoother, and more even toned skin with Aveeno Tone + Texture Daily Renewing Body Lotion for sensitive skin. This moisturizing lotion for men and women from Aveeno, a dermatologist-recommended brand for over 70 years, gently exfoliates and hydrates sensitive skin while helping smooth rough, bumpy skin and improve uneven tone.",
+    "howToUse": "Apply evenly to face or body after cleansing to seal in long-lasting barrier hydration.",
+    "keyIngredients": [
+      "4% Natural PHA",
+      "Prebiotic Colloidal Oat",
+      "Pro-Vitamin B3"
+    ],
+    "variants": [
+      {
+        "label": "532 ml",
+        "price": 1795,
+        "mrp": null
+      }
+    ]
+  },
+  {
+    "id": "bf-2380",
+    "slug": "aveeno-plant-protein-blend-strength-length-conditioner-354ml",
+    "brand": "Aveeno",
+    "name": "Plant Protein Blend Strength & Length Conditioner (354 ml)",
+    "subtitle": "354 ml · Colloidal Oat Extract, Botanical Blends",
+    "category": "skin",
+    "subCategory": "Moisturizers",
+    "price": 1674,
+    "mrp": 1675,
+    "rating": 4.6,
+    "reviewCount": 103,
+    "inStock": true,
+    "tag": "New",
+    "visualForm": "jar",
+    "imageUrl": "https://media.beautiful.in/media/catalog/product/cache/7c9a3bac3226bb16a4e00479967ed6c2/g/u/guest_902be305-fab0-4550-bd2e-b04526f6baff.jpg",
+    "galleryImages": [
+      "https://media.beautiful.in/media/catalog/product/cache/7c9a3bac3226bb16a4e00479967ed6c2/g/u/guest_902be305-fab0-4550-bd2e-b04526f6baff.jpg",
+      "https://media.beautiful.in/media/catalog/product/cache/7c9a3bac3226bb16a4e00479967ed6c2/g/u/guest_0bfdf708-7d34-4e85-9afb-22b6b9cd7fad.jpg",
+      "https://media.beautiful.in/media/catalog/product/cache/7c9a3bac3226bb16a4e00479967ed6c2/g/u/guest_6c2871a2-5365-4e73-96ce-d7a5d6290fee.jpg",
+      "https://media.beautiful.in/media/catalog/product/cache/7c9a3bac3226bb16a4e00479967ed6c2/g/u/guest_6f598547-5ffd-4075-9cb0-73ce01b82ce7.jpg",
+      "https://media.beautiful.in/media/catalog/product/cache/7c9a3bac3226bb16a4e00479967ed6c2/g/u/guest_a5b918f9-0be7-4946-ac22-ad61d2931da1_1_1.jpg"
+    ],
+    "surfaceTone": "#F3F8F2",
+    "accentTone": "#2C5E3B",
+    "description": "Keep frizzy hair growing strong with Aveeno Plant Protein Blend Conditioner. This strengthening conditioner helps promote a healthy scalp while nourishing and strengthening strands. Great for frizzy, damaged hair, this formula infused with plant protein, vegan keratin and chia seeds helps control frizz while leaving hair soft and manageable.",
+    "howToUse": "Apply evenly to face or body after cleansing to seal in long-lasting barrier hydration.",
+    "keyIngredients": [
+      "Colloidal Oat Extract",
+      "Botanical Blends",
+      "pH-Balanced Surfactants"
+    ],
+    "variants": [
+      {
+        "label": "354 ml",
+        "price": 1674,
+        "mrp": 1675
+      }
+    ]
+  },
+  {
+    "id": "bf-2381",
+    "slug": "aveeno-scalp-soothing-oat-milk-blend-daily-moisturizing-hair-conditioner-354ml",
+    "brand": "Aveeno",
+    "name": "Scalp Soothing Oat Milk Blend Daily Moisturizing Hair Conditioner (354 ml)",
+    "subtitle": "354 ml · Colloidal Oat Extract, Botanical Blends",
+    "category": "skin",
+    "subCategory": "Moisturizers",
+    "price": 1674,
+    "mrp": 1675,
+    "rating": 4.6,
+    "reviewCount": 116,
+    "inStock": true,
+    "tag": "New",
+    "visualForm": "jar",
+    "imageUrl": "https://media.beautiful.in/media/catalog/product/cache/7c9a3bac3226bb16a4e00479967ed6c2/g/u/guest_50ca9b74-7c3e-4ba7-b772-40e14ce0bbea_1.jpg",
+    "galleryImages": [
+      "https://media.beautiful.in/media/catalog/product/cache/7c9a3bac3226bb16a4e00479967ed6c2/g/u/guest_50ca9b74-7c3e-4ba7-b772-40e14ce0bbea_1.jpg",
+      "https://media.beautiful.in/media/catalog/product/cache/7c9a3bac3226bb16a4e00479967ed6c2/g/u/guest_6aa5ba56-0fe5-4d33-92b7-033f048a2c66_1.jpg",
+      "https://media.beautiful.in/media/catalog/product/cache/7c9a3bac3226bb16a4e00479967ed6c2/g/u/guest_91584f0e-729e-4ccb-bafb-e3be70150842_1.jpg",
+      "https://media.beautiful.in/media/catalog/product/cache/7c9a3bac3226bb16a4e00479967ed6c2/g/u/guest_feb5ae42-23b1-4b3e-b20d-058cda59a226_1.jpg"
+    ],
+    "surfaceTone": "#F3F8F2",
+    "accentTone": "#2C5E3B",
+    "description": "Hydrate and nourish your dry, damaged hair with Aveeno Oat Milk Blend Conditioner. This hydrating conditioner helps promote a healthy scalp while adding moisture and softening hair. Great for dry, damaged hair, the oat milk formula leaves hair feeling soft and naturally nourished.",
+    "howToUse": "Apply evenly to face or body after cleansing to seal in long-lasting barrier hydration.",
+    "keyIngredients": [
+      "Colloidal Oat Extract",
+      "Botanical Blends",
+      "pH-Balanced Surfactants"
+    ],
+    "variants": [
+      {
+        "label": "354 ml",
+        "price": 1674,
+        "mrp": 1675
+      }
+    ]
+  },
+  {
+    "id": "bf-2382",
+    "slug": "aveeno-daily-moisturizing-body-lotion-nurishes-dry-skin-532ml",
+    "brand": "Aveeno",
+    "name": "Daily Moisturizing Body Lotion Nourishes Dry Skin (532 ml)",
+    "subtitle": "532 ml · Prebiotic Colloidal Oatmeal, Shea & Oat Oils",
+    "category": "skin",
+    "subCategory": "Moisturizers",
+    "price": 2745,
+    "mrp": 3050,
+    "rating": 4.6,
+    "reviewCount": 129,
+    "inStock": true,
+    "tag": "New",
+    "visualForm": "jar",
+    "imageUrl": "https://media.beautiful.in/media/catalog/product/cache/7c9a3bac3226bb16a4e00479967ed6c2/6/1/61ylrw8x2hl._sl1500.jpg",
+    "galleryImages": [
+      "https://media.beautiful.in/media/catalog/product/cache/7c9a3bac3226bb16a4e00479967ed6c2/6/1/61ylrw8x2hl._sl1500.jpg",
+      "https://media.beautiful.in/media/catalog/product/cache/7c9a3bac3226bb16a4e00479967ed6c2/g/t/gt_74_e33c7594-327d-47b8-bc90-1b6574e161dd.png",
+      "https://media.beautiful.in/media/catalog/product/cache/7c9a3bac3226bb16a4e00479967ed6c2/6/1/61bvi4m8uxl._sl1500.jpg",
+      "https://media.beautiful.in/media/catalog/product/cache/7c9a3bac3226bb16a4e00479967ed6c2/8/1/81qc11pkq6l._sl1500.jpg",
+      "https://media.beautiful.in/media/catalog/product/cache/7c9a3bac3226bb16a4e00479967ed6c2/7/1/71emupq4jrl._sl1500.jpg"
+    ],
+    "surfaceTone": "#F3F8F2",
+    "accentTone": "#2C5E3B",
+    "description": "Aveeno Daily Moisturizing Lotion helps improve the health of your dry skin in one day. The formula contains Active Naturals Oatmeal, clinically shown to help moisturize and relieve dryness. This lotion replenishes moisture for softer, smoother, healthier-looking skin. Recommended by dermatologists, it is fragrance-free, non- greasy, non-comedogenic, and gentle enough for daily use.",
+    "howToUse": "Apply evenly to face or body after cleansing to seal in long-lasting barrier hydration.",
+    "keyIngredients": [
+      "Prebiotic Colloidal Oatmeal",
+      "Shea & Oat Oils",
+      "Glycerin"
+    ],
+    "variants": [
+      {
+        "label": "532 ml",
+        "price": 2745,
+        "mrp": 3050
+      }
+    ]
+  },
+  {
+    "id": "bf-2383",
+    "slug": "aveeno-damage-soothing-conditioner-damaged",
+    "brand": "Aveeno",
+    "name": "Scalp Soothing Haircare Damage Repair Conditioner, Almond Oil Blend (300 ml)",
+    "subtitle": "300 ml · Colloidal Oat Extract, Botanical Blends",
+    "category": "skin",
+    "subCategory": "Moisturizers",
+    "price": 1540,
+    "mrp": null,
+    "rating": 4.6,
+    "reviewCount": 142,
+    "inStock": true,
+    "tag": "New",
+    "visualForm": "serum",
+    "imageUrl": "https://media.beautiful.in/media/catalog/product/cache/7c9a3bac3226bb16a4e00479967ed6c2/0/0/001977927-1_optimised.jpg",
+    "galleryImages": [
+      "https://media.beautiful.in/media/catalog/product/cache/7c9a3bac3226bb16a4e00479967ed6c2/0/0/001977927-1_optimised.jpg",
+      "https://media.beautiful.in/media/catalog/product/cache/7c9a3bac3226bb16a4e00479967ed6c2/0/0/001977927-2_optimised.jpg",
+      "https://media.beautiful.in/media/catalog/product/cache/7c9a3bac3226bb16a4e00479967ed6c2/0/0/001977927-3_optimised.jpg",
+      "https://media.beautiful.in/media/catalog/product/cache/7c9a3bac3226bb16a4e00479967ed6c2/0/0/001977927-4_optimised.jpg",
+      "https://media.beautiful.in/media/catalog/product/cache/7c9a3bac3226bb16a4e00479967ed6c2/0/0/001977927-5_optimised.jpg",
+      "https://media.beautiful.in/media/catalog/product/cache/7c9a3bac3226bb16a4e00479967ed6c2/0/0/001977927-6_optimised.jpg"
+    ],
+    "surfaceTone": "#F3F8F2",
+    "accentTone": "#2C5E3B",
+    "description": "Highlights Helps to nourish and repair damaged hair Gentle enough for daily use and suitable for sensitive and dry scalps Clinically proven to relieve itchy scalp Free from SLS/SLES Sulfates At Aveeno, we understand that a healthy scalp is the foundation for beautiful hair.",
+    "howToUse": "Apply evenly to face or body after cleansing to seal in long-lasting barrier hydration.",
+    "keyIngredients": [
+      "Colloidal Oat Extract",
+      "Botanical Blends",
+      "pH-Balanced Surfactants"
+    ],
+    "variants": [
+      {
+        "label": "300 ml",
+        "price": 1540,
+        "mrp": null
+      }
+    ]
+  },
+  {
+    "id": "bf-2384",
+    "slug": "aveeno-daily-moisturizing-body-wash",
+    "brand": "Aveeno",
+    "name": "Daily Moisturizing Body Wash (975 ml) Value Size",
+    "subtitle": "975 ml · Prebiotic Colloidal Oatmeal, Shea & Oat Oils",
+    "category": "skin",
+    "subCategory": "Cleansers",
+    "price": 3195,
+    "mrp": null,
+    "rating": 4.6,
+    "reviewCount": 155,
+    "inStock": true,
+    "tag": "New",
+    "visualForm": "cleanser",
+    "imageUrl": "https://media.beautiful.in/media/catalog/product/cache/7c9a3bac3226bb16a4e00479967ed6c2/0/0/001002140-1_optimised.jpg",
+    "galleryImages": [
+      "https://media.beautiful.in/media/catalog/product/cache/7c9a3bac3226bb16a4e00479967ed6c2/0/0/001002140-1_optimised.jpg",
+      "https://media.beautiful.in/media/catalog/product/cache/7c9a3bac3226bb16a4e00479967ed6c2/0/0/001002140-2_optimised.jpg",
+      "https://media.beautiful.in/media/catalog/product/cache/7c9a3bac3226bb16a4e00479967ed6c2/0/0/001002140-3_optimised.jpg",
+      "https://media.beautiful.in/media/catalog/product/cache/7c9a3bac3226bb16a4e00479967ed6c2/0/0/001002140-4_optimised.jpg",
+      "https://media.beautiful.in/media/catalog/product/cache/7c9a3bac3226bb16a4e00479967ed6c2/0/0/001002140-5_optimised.jpg",
+      "https://media.beautiful.in/media/catalog/product/cache/7c9a3bac3226bb16a4e00479967ed6c2/0/0/001002140-6_optimised.jpg"
+    ],
+    "surfaceTone": "#F3F8F2",
+    "accentTone": "#2C5E3B",
+    "description": "This body wash is designed to provide long-lasting moisture to your skin, leaving it feeling soft, smooth, and healthier-looking. It is formulated with nourishing oatmeal, which helps to replenish the skin's natural moisture barrier. The unique formula combines oatmeal with rich emollients to lock in moisture, making it gentle enough for sensitive skin.",
+    "howToUse": "Massage gently onto damp skin, work into a mild lather, and rinse clean with lukewarm water.",
+    "keyIngredients": [
+      "Prebiotic Colloidal Oatmeal",
+      "Shea & Oat Oils",
+      "Glycerin"
+    ],
+    "variants": [
+      {
+        "label": "975 ml",
+        "price": 3195,
+        "mrp": null
+      }
+    ]
+  },
+  {
+    "id": "bf-2385",
+    "slug": "aveeno-skin-relief-moisturizing-lotion-532-ml",
+    "brand": "Aveeno",
+    "name": "Skin Relief Moisturizing Lotion (532 ml)",
+    "subtitle": "532 ml · Prebiotic Colloidal Oatmeal, Shea & Oat Oils",
+    "category": "skin",
+    "subCategory": "Moisturizers",
+    "price": 2665,
+    "mrp": 2960,
+    "rating": 4.6,
+    "reviewCount": 168,
+    "inStock": true,
+    "tag": "New",
+    "visualForm": "jar",
+    "imageUrl": "https://media.beautiful.in/media/catalog/product/cache/7c9a3bac3226bb16a4e00479967ed6c2/6/1/61v8p8s0i1l_1280x.jpg",
+    "galleryImages": [
+      "https://media.beautiful.in/media/catalog/product/cache/7c9a3bac3226bb16a4e00479967ed6c2/6/1/61v8p8s0i1l_1280x.jpg",
+      "https://media.beautiful.in/media/catalog/product/cache/7c9a3bac3226bb16a4e00479967ed6c2/7/1/71c5uek-arl_1280x.jpg",
+      "https://media.beautiful.in/media/catalog/product/cache/7c9a3bac3226bb16a4e00479967ed6c2/7/1/71olumb3lil_1280x.jpg",
+      "https://media.beautiful.in/media/catalog/product/cache/7c9a3bac3226bb16a4e00479967ed6c2/7/1/71xl6vch0xl_1280x.jpg",
+      "https://media.beautiful.in/media/catalog/product/cache/7c9a3bac3226bb16a4e00479967ed6c2/8/1/81jm4llunrl_1280x.jpg",
+      "https://media.beautiful.in/media/catalog/product/cache/7c9a3bac3226bb16a4e00479967ed6c2/9/1/91mayu7k2zl_1280x.jpg"
+    ],
+    "surfaceTone": "#F3F8F2",
+    "accentTone": "#2C5E3B",
+    "description": "Combining the best ingredients of nature, Aveeno offers to you a 24hr moisturizing lotion that leaves your skin hydrated and well-nourished. Enriched with Shea butter and Triple Oat extracts, the lotion rejuvenates your skin and evenly moisturizes extra dry and itchy skin. The product acts like wonder on chapped skin. Winter comes with skin discomforts, leaving your skin flaky and itchy, bereft of all moisture.",
+    "howToUse": "Apply evenly to face or body after cleansing to seal in long-lasting barrier hydration.",
+    "keyIngredients": [
+      "Prebiotic Colloidal Oatmeal",
+      "Shea & Oat Oils",
+      "Glycerin"
+    ],
+    "variants": [
+      {
+        "label": "532 ml",
+        "price": 2665,
+        "mrp": 2960
+      }
+    ]
+  },
+  {
+    "id": "bf-2386",
+    "slug": "aveeno-stress-relief-moisturizing-lotion-lavender-532ml",
+    "brand": "Aveeno",
+    "name": "Stress Relief Moisturizing Lotion Lavender (532 ml)",
+    "subtitle": "532 ml · Prebiotic Colloidal Oatmeal, Shea & Oat Oils",
+    "category": "skin",
+    "subCategory": "Moisturizers",
+    "price": 2745,
+    "mrp": 3050,
+    "rating": 4.6,
+    "reviewCount": 181,
+    "inStock": true,
+    "tag": "New",
+    "visualForm": "jar",
+    "imageUrl": "https://media.beautiful.in/media/catalog/product/cache/7c9a3bac3226bb16a4e00479967ed6c2/6/1/612cjxeydol._sl1500_.jpg",
+    "galleryImages": [
+      "https://media.beautiful.in/media/catalog/product/cache/7c9a3bac3226bb16a4e00479967ed6c2/6/1/612cjxeydol._sl1500_.jpg",
+      "https://media.beautiful.in/media/catalog/product/cache/7c9a3bac3226bb16a4e00479967ed6c2/9/1/913xbzrvqxl._sl1500_.jpg",
+      "https://media.beautiful.in/media/catalog/product/cache/7c9a3bac3226bb16a4e00479967ed6c2/6/1/61gkl8n_bpl._sl1500_.jpg",
+      "https://media.beautiful.in/media/catalog/product/cache/7c9a3bac3226bb16a4e00479967ed6c2/7/1/712ow57a4sl._sl1500_.jpg",
+      "https://media.beautiful.in/media/catalog/product/cache/7c9a3bac3226bb16a4e00479967ed6c2/a/1/a1kh8xsb7rl._sl1500_.jpg",
+      "https://media.beautiful.in/media/catalog/product/cache/7c9a3bac3226bb16a4e00479967ed6c2/7/1/71idv2rhlcl._sl1500_.jpg"
+    ],
+    "surfaceTone": "#F3F8F2",
+    "accentTone": "#2C5E3B",
+    "description": "12-fluid ounces of Aveeno Stress Relief Moisturizing Body Lotion with lavender scent relaxes you while providing your skin with 24 hours of intense moisture. The unique formula includes oatmeal, an ingredient known for its skin-soothing properties Features the calming scent of lavender to help calm and relax you as you massage lotion into skin.",
+    "howToUse": "Apply evenly to face or body after cleansing to seal in long-lasting barrier hydration.",
+    "keyIngredients": [
+      "Prebiotic Colloidal Oatmeal",
+      "Shea & Oat Oils",
+      "Glycerin"
+    ],
+    "variants": [
+      {
+        "label": "532 ml",
+        "price": 2745,
+        "mrp": 3050
+      }
+    ]
+  },
+  {
+    "id": "bf-2387",
+    "slug": "aveeno-kefir-probiotic-blend-conditioner-354ml",
+    "brand": "Aveeno",
+    "name": "Kefir Probiotic Blend Conditioner (354 ml)",
+    "subtitle": "354 ml · Colloidal Oat Extract, Botanical Blends",
+    "category": "skin",
+    "subCategory": "Moisturizers",
+    "price": 1330,
+    "mrp": null,
+    "rating": 4.6,
+    "reviewCount": 194,
+    "inStock": true,
+    "tag": "New",
+    "visualForm": "jar",
+    "imageUrl": "https://media.beautiful.in/media/catalog/product/cache/7c9a3bac3226bb16a4e00479967ed6c2/7/1/71wqak1lzol._sl1500_.jpg",
+    "galleryImages": [
+      "https://media.beautiful.in/media/catalog/product/cache/7c9a3bac3226bb16a4e00479967ed6c2/7/1/71wqak1lzol._sl1500_.jpg",
+      "https://media.beautiful.in/media/catalog/product/cache/7c9a3bac3226bb16a4e00479967ed6c2/9/1/91-gg7czjml._sl1500_.jpg",
+      "https://media.beautiful.in/media/catalog/product/cache/7c9a3bac3226bb16a4e00479967ed6c2/7/1/71j9gvgpxwl._sl1500_.jpg",
+      "https://media.beautiful.in/media/catalog/product/cache/7c9a3bac3226bb16a4e00479967ed6c2/8/1/81vp0rm62ll._sl1500_.jpg",
+      "https://media.beautiful.in/media/catalog/product/cache/7c9a3bac3226bb16a4e00479967ed6c2/8/1/81romjju3il._sl1500_.jpg"
+    ],
+    "surfaceTone": "#F3F8F2",
+    "accentTone": "#2C5E3B",
+    "description": "We believe that beautiful hair starts at the root. Soothe and balance your scalp while adding moisture to your strands, with this farm-to-shower inspired Aveeno Kefir Probiotic Blend Conditioner. Oat as the first ingredient helps to promote a healthy scalp environment. Infused with probiotic kefir extract, this conditioner is designed to help balance scalp's microbiome to help nourish your hair and scalp.",
+    "howToUse": "Apply evenly to face or body after cleansing to seal in long-lasting barrier hydration.",
+    "keyIngredients": [
+      "Colloidal Oat Extract",
+      "Botanical Blends",
+      "pH-Balanced Surfactants"
+    ],
+    "variants": [
+      {
+        "label": "354 ml",
+        "price": 1330,
+        "mrp": null
+      }
+    ]
+  },
+  {
+    "id": "bf-2388",
+    "slug": "aveeno-blackberry-quinoa-blend-color-protect-strengthen-shampoo-354ml",
+    "brand": "Aveeno",
+    "name": "Blackberry Quinoa Blend Color Protect & Strengthen Shampoo (354 ml)",
+    "subtitle": "354 ml · Colloidal Oat Extract, Botanical Blends",
+    "category": "skin",
+    "subCategory": "Cleansers",
+    "price": 1674,
+    "mrp": 1675,
+    "rating": 4.6,
+    "reviewCount": 67,
+    "inStock": true,
+    "tag": "New",
+    "visualForm": "cleanser",
+    "imageUrl": "https://media.beautiful.in/media/catalog/product/cache/7c9a3bac3226bb16a4e00479967ed6c2/6/1/61qaowrmmkl._sl1500_.jpg",
+    "galleryImages": [
+      "https://media.beautiful.in/media/catalog/product/cache/7c9a3bac3226bb16a4e00479967ed6c2/6/1/61qaowrmmkl._sl1500_.jpg",
+      "https://media.beautiful.in/media/catalog/product/cache/7c9a3bac3226bb16a4e00479967ed6c2/7/1/715s2cqy1nl._sl1500_.jpg"
+    ],
+    "surfaceTone": "#F3F8F2",
+    "accentTone": "#2C5E3B",
+    "description": "Moisturize and strengthen your color-treated hair with Aveeno Blackberry & Quinoa Shampoo. This hair-strengthening shampoo helps promote a healthy scalp while preventing breakage and protecting your color-treated hair from fading. Great for color-treated hair, the blackberry and quinoa formula leaves hair feeling nourished and helps keep your color going strong.",
+    "howToUse": "Massage gently onto damp skin, work into a mild lather, and rinse clean with lukewarm water.",
+    "keyIngredients": [
+      "Colloidal Oat Extract",
+      "Botanical Blends",
+      "pH-Balanced Surfactants"
+    ],
+    "variants": [
+      {
+        "label": "354 ml",
+        "price": 1674,
+        "mrp": 1675
+      }
+    ]
+  },
+  {
+    "id": "bf-2389",
+    "slug": "aveeno-blackberry-quinoa-blend-color-protein-strengthen-conditioner-354ml",
+    "brand": "Aveeno",
+    "name": "Blackberry Quinoa Blend Color Protein & Strengthen Conditioner (354 ml)",
+    "subtitle": "354 ml · Colloidal Oat Extract, Botanical Blends",
+    "category": "skin",
+    "subCategory": "Moisturizers",
+    "price": 1620,
+    "mrp": null,
+    "rating": 4.6,
+    "reviewCount": 80,
+    "inStock": true,
+    "tag": "New",
+    "visualForm": "jar",
+    "imageUrl": "https://media.beautiful.in/media/catalog/product/cache/7c9a3bac3226bb16a4e00479967ed6c2/6/1/61sf_akrs1l_1_.jpg",
+    "galleryImages": [
+      "https://media.beautiful.in/media/catalog/product/cache/7c9a3bac3226bb16a4e00479967ed6c2/6/1/61sf_akrs1l_1_.jpg",
+      "https://media.beautiful.in/media/catalog/product/cache/7c9a3bac3226bb16a4e00479967ed6c2/8/1/816yi-606nl_1_.jpg",
+      "https://media.beautiful.in/media/catalog/product/cache/7c9a3bac3226bb16a4e00479967ed6c2/8/1/81cphmlf8ml_1_.jpg",
+      "https://media.beautiful.in/media/catalog/product/cache/7c9a3bac3226bb16a4e00479967ed6c2/9/1/91u7qvgp4pl_1_.jpg",
+      "https://media.beautiful.in/media/catalog/product/cache/7c9a3bac3226bb16a4e00479967ed6c2/8/1/817nfanav7l_1_.jpg"
+    ],
+    "surfaceTone": "#F3F8F2",
+    "accentTone": "#2C5E3B",
+    "description": "We are inspired by nature; our oat is sourced from a small town mill where pride and quality go hand and hand. Sulfate free conditioner free from dyes and parabens, making it safe for all hair types including color treated hair Scalp-soothing, strengthening, farm-fresh inspired shampoo infused with blackberry and quinoa protein Help protect color-treated and heat-styled hair from damage Blended to prevent breakage an.",
+    "howToUse": "Apply evenly to face or body after cleansing to seal in long-lasting barrier hydration.",
+    "keyIngredients": [
+      "Colloidal Oat Extract",
+      "Botanical Blends",
+      "pH-Balanced Surfactants"
+    ],
+    "variants": [
+      {
+        "label": "354 ml",
+        "price": 1620,
+        "mrp": null
+      }
+    ]
+  },
+  {
+    "id": "bf-2390",
+    "slug": "aveeno-rosewater-chamomile-blend-soothe-and-soften-conditioner-354ml",
+    "brand": "Aveeno",
+    "name": "Rosewater & Chamomile Blend Soothe and Soften Conditioner (354 ml)",
+    "subtitle": "354 ml · Colloidal Oat Extract, Botanical Blends",
+    "category": "skin",
+    "subCategory": "Moisturizers",
+    "price": 1620,
+    "mrp": null,
+    "rating": 4.6,
+    "reviewCount": 93,
+    "inStock": true,
+    "tag": "New",
+    "visualForm": "jar",
+    "imageUrl": "https://media.beautiful.in/media/catalog/product/cache/7c9a3bac3226bb16a4e00479967ed6c2/a/v/ave_052800673137_us_67313_rose_water_chamomile_conditioner_12oz_vanity_00000-en-us_1_.jpg",
+    "galleryImages": [
+      "https://media.beautiful.in/media/catalog/product/cache/7c9a3bac3226bb16a4e00479967ed6c2/a/v/ave_052800673137_us_67313_rose_water_chamomile_conditioner_12oz_vanity_00000-en-us_1_.jpg",
+      "https://media.beautiful.in/media/catalog/product/cache/7c9a3bac3226bb16a4e00479967ed6c2/9/1/91kfbvyllgl._sl1500_1500x_1_.jpg"
+    ],
+    "surfaceTone": "#F3F8F2",
+    "accentTone": "#2C5E3B",
+    "description": "Give dry hair a healthy, bouncy look and a soft-as-a-petal feel with Aveeno ® Rose Water & Chamomile Conditioner. This gentle conditioner helps promote a healthy scalp while nourishing dry strands. Great for fine, fragile hair, the rose water and chamomile formula helps soothe scalp and hydrate hair.",
+    "howToUse": "Apply evenly to face or body after cleansing to seal in long-lasting barrier hydration.",
+    "keyIngredients": [
+      "Colloidal Oat Extract",
+      "Botanical Blends",
+      "pH-Balanced Surfactants"
+    ],
+    "variants": [
+      {
+        "label": "354 ml",
+        "price": 1620,
+        "mrp": null
+      }
+    ]
+  },
+  {
+    "id": "bf-2391",
+    "slug": "aveeno-rose-water-chamomile-blend-soothe-soften-shampoo-354ml",
+    "brand": "Aveeno",
+    "name": "Rose Water & Chamomile Blend Soothe & Soften Shampoo (354 ml)",
+    "subtitle": "354 ml · Colloidal Oat Extract, Botanical Blends",
+    "category": "skin",
+    "subCategory": "Cleansers",
+    "price": 1620,
+    "mrp": null,
+    "rating": 4.6,
+    "reviewCount": 106,
+    "inStock": true,
+    "tag": "New",
+    "visualForm": "cleanser",
+    "imageUrl": "https://media.beautiful.in/media/catalog/product/cache/7c9a3bac3226bb16a4e00479967ed6c2/6/1/613mppc6fll._sl1500_.jpg",
+    "galleryImages": [
+      "https://media.beautiful.in/media/catalog/product/cache/7c9a3bac3226bb16a4e00479967ed6c2/6/1/613mppc6fll._sl1500_.jpg",
+      "https://media.beautiful.in/media/catalog/product/cache/7c9a3bac3226bb16a4e00479967ed6c2/8/1/81jmvynsfjl._sl1500_.jpg",
+      "https://media.beautiful.in/media/catalog/product/cache/7c9a3bac3226bb16a4e00479967ed6c2/8/1/81levj_2pml._sl1500_.jpg",
+      "https://media.beautiful.in/media/catalog/product/cache/7c9a3bac3226bb16a4e00479967ed6c2/8/1/81z7euv6sjl._sl1500_.jpg",
+      "https://media.beautiful.in/media/catalog/product/cache/7c9a3bac3226bb16a4e00479967ed6c2/7/1/71aid4zv9sl._sl1500_.jpg"
+    ],
+    "surfaceTone": "#F3F8F2",
+    "accentTone": "#2C5E3B",
+    "description": "SOFT AND GENTLE: Oat is the first ingredient in this scalp-soothing, farm-fresh inspired shampoo blend. Infused with delicate rose water and chamomile, it helps give you that soft-as-a-petal, bouncy look FOR SENSITIVE SKIN: This scalp-soothing, gentle shampoo is ideal for sensitive skin and fine or fragile hair. It's free of sulfates, dyes and parabens and it's safe for all hair types and color treated hair.",
+    "howToUse": "Massage gently onto damp skin, work into a mild lather, and rinse clean with lukewarm water.",
+    "keyIngredients": [
+      "Colloidal Oat Extract",
+      "Botanical Blends",
+      "pH-Balanced Surfactants"
+    ],
+    "variants": [
+      {
+        "label": "354 ml",
+        "price": 1620,
+        "mrp": null
+      }
+    ]
+  },
+  {
+    "id": "bf-2392",
+    "slug": "aveeno-plant-protein-blend-strength-length-shampoo-354ml",
+    "brand": "Aveeno",
+    "name": "Plant Protein Blend Strength & Length Shampoo (354 ml)",
+    "subtitle": "354 ml · Colloidal Oat Extract, Botanical Blends",
+    "category": "skin",
+    "subCategory": "Cleansers",
+    "price": 1330,
+    "mrp": null,
+    "rating": 4.6,
+    "reviewCount": 119,
+    "inStock": true,
+    "tag": "New",
+    "visualForm": "cleanser",
+    "imageUrl": "https://media.beautiful.in/media/catalog/product/cache/7c9a3bac3226bb16a4e00479967ed6c2/g/u/guest_c5cc1e1f-75c1-4d5b-ad56-54a3db2470dd.jpg",
+    "galleryImages": [
+      "https://media.beautiful.in/media/catalog/product/cache/7c9a3bac3226bb16a4e00479967ed6c2/g/u/guest_c5cc1e1f-75c1-4d5b-ad56-54a3db2470dd.jpg",
+      "https://media.beautiful.in/media/catalog/product/cache/7c9a3bac3226bb16a4e00479967ed6c2/g/u/guest_7a43fa1a-33dc-4c28-bc4f-d4201e760784_1.jpg",
+      "https://media.beautiful.in/media/catalog/product/cache/7c9a3bac3226bb16a4e00479967ed6c2/g/u/guest_41ab1e6e-15fa-4edb-a09e-b969d5ce299e_1.jpg",
+      "https://media.beautiful.in/media/catalog/product/cache/7c9a3bac3226bb16a4e00479967ed6c2/g/u/guest_790a09b3-9289-42a4-aa09-24c877adb0fe_2.jpg",
+      "https://media.beautiful.in/media/catalog/product/cache/7c9a3bac3226bb16a4e00479967ed6c2/g/u/guest_d9117570-4e7f-4266-92cf-2b5909398eee.jpg"
+    ],
+    "surfaceTone": "#F3F8F2",
+    "accentTone": "#2C5E3B",
+    "description": "Keep frizzy hair growing strong with Aveeno Plant Protein Blend Shampoo. This strengthening shampoo helps promote a healthy scalp while nourishing and strengthening strands. Great for frizzy, damaged hair, this formula infused with plant protein, vegan keratin and chia seeds helps control frizz while leaving hair soft and manageable.",
+    "howToUse": "Massage gently onto damp skin, work into a mild lather, and rinse clean with lukewarm water.",
+    "keyIngredients": [
+      "Colloidal Oat Extract",
+      "Botanical Blends",
+      "pH-Balanced Surfactants"
+    ],
+    "variants": [
+      {
+        "label": "354 ml",
+        "price": 1330,
+        "mrp": null
+      }
+    ]
+  },
+  {
+    "id": "bf-2393",
+    "slug": "aveeno-fresh-greens-blend-refresh-and-thicken-conditioner-354ml",
+    "brand": "Aveeno",
+    "name": "Fresh Greens Blend Refresh and Thicken Conditioner (354 ml)",
+    "subtitle": "354 ml · Colloidal Oat Extract, Botanical Blends",
+    "category": "skin",
+    "subCategory": "Moisturizers",
+    "price": 1620,
+    "mrp": null,
+    "rating": 4.6,
+    "reviewCount": 132,
+    "inStock": true,
+    "tag": "New",
+    "visualForm": "jar",
+    "imageUrl": "https://media.beautiful.in/media/catalog/product/cache/7c9a3bac3226bb16a4e00479967ed6c2/g/u/guest_6a1bba75-577b-4215-974d-d1c88b2a5410_1.jpg",
+    "galleryImages": [
+      "https://media.beautiful.in/media/catalog/product/cache/7c9a3bac3226bb16a4e00479967ed6c2/g/u/guest_6a1bba75-577b-4215-974d-d1c88b2a5410_1.jpg",
+      "https://media.beautiful.in/media/catalog/product/cache/7c9a3bac3226bb16a4e00479967ed6c2/a/v/ave_052800673113_fresh_greens_blend_conditioner_12oz_vanity-en-us_1.jpg",
+      "https://media.beautiful.in/media/catalog/product/cache/7c9a3bac3226bb16a4e00479967ed6c2/g/u/guest_19602fcf-a130-44db-acaf-c3b317a569f0_1.jpg",
+      "https://media.beautiful.in/media/catalog/product/cache/7c9a3bac3226bb16a4e00479967ed6c2/g/u/guest_662a2d79-b077-4e4f-b82f-774bc0f4361f_1.jpg",
+      "https://media.beautiful.in/media/catalog/product/cache/7c9a3bac3226bb16a4e00479967ed6c2/g/u/guest_5493b43e-ef15-44cc-ba82-e86c6c718f46_1.jpg",
+      "https://media.beautiful.in/media/catalog/product/cache/7c9a3bac3226bb16a4e00479967ed6c2/g/u/guest_a5b918f9-0be7-4946-ac22-ad61d2931da1_1.jpg"
+    ],
+    "surfaceTone": "#F3F8F2",
+    "accentTone": "#2C5E3B",
+    "description": "Clarify and volumize your hair with Aveeno Fresh Green Blend Conditioner. This volumizing conditioner helps promote a healthy scalp while refreshing your strands and adding healthy body to thin hair. Great for fine to medium hair, the fresh greens formula adds body and leaves hair feeling refreshed and naturally nourished.",
+    "howToUse": "Apply evenly to face or body after cleansing to seal in long-lasting barrier hydration.",
+    "keyIngredients": [
+      "Colloidal Oat Extract",
+      "Botanical Blends",
+      "pH-Balanced Surfactants"
+    ],
+    "variants": [
+      {
+        "label": "354 ml",
+        "price": 1620,
+        "mrp": null
+      }
+    ]
+  },
+  {
+    "id": "bf-2394",
+    "slug": "aveeno-fresh-greens-blend-refresh-and-thicken-shampoo-354ml",
+    "brand": "Aveeno",
+    "name": "Fresh Greens Blend Refresh and Thicken Shampoo (354 ml)",
+    "subtitle": "354 ml · Colloidal Oat Extract, Botanical Blends",
+    "category": "skin",
+    "subCategory": "Cleansers",
+    "price": 1330,
+    "mrp": null,
+    "rating": 4.6,
+    "reviewCount": 145,
+    "inStock": true,
+    "tag": "New",
+    "visualForm": "cleanser",
+    "imageUrl": "https://media.beautiful.in/media/catalog/product/cache/7c9a3bac3226bb16a4e00479967ed6c2/g/u/guest_7c30cabe-1d3c-4e0c-82a1-b91651f293db.jpg",
+    "galleryImages": [
+      "https://media.beautiful.in/media/catalog/product/cache/7c9a3bac3226bb16a4e00479967ed6c2/g/u/guest_7c30cabe-1d3c-4e0c-82a1-b91651f293db.jpg",
+      "https://media.beautiful.in/media/catalog/product/cache/7c9a3bac3226bb16a4e00479967ed6c2/g/u/guest_6493de5d-4676-497d-9dc7-f506f790c614.jpg",
+      "https://media.beautiful.in/media/catalog/product/cache/7c9a3bac3226bb16a4e00479967ed6c2/g/u/guest_18c901c1-b114-4c95-bbb4-4f98282a7f9a.jpg",
+      "https://media.beautiful.in/media/catalog/product/cache/7c9a3bac3226bb16a4e00479967ed6c2/g/u/guest_c7572a9d-267d-4e09-b764-6ee0b42f47f0.jpg",
+      "https://media.beautiful.in/media/catalog/product/cache/7c9a3bac3226bb16a4e00479967ed6c2/g/u/guest_edfb5890-c01c-4a69-aee4-d38e5dbb5421.jpg"
+    ],
+    "surfaceTone": "#F3F8F2",
+    "accentTone": "#2C5E3B",
+    "description": "Achieve clarity and volume with Aveeno Fresh Green Blend Shampoo. This volumizing formula promotes a healthy scalp while refreshing and adding body to thin hair. Perfect for fine hair to medium hair types, the fresh greens blend leaves hair feeling revitalized and naturally nourished.",
+    "howToUse": "Massage gently onto damp skin, work into a mild lather, and rinse clean with lukewarm water.",
+    "keyIngredients": [
+      "Colloidal Oat Extract",
+      "Botanical Blends",
+      "pH-Balanced Surfactants"
+    ],
+    "variants": [
+      {
+        "label": "354 ml",
+        "price": 1330,
+        "mrp": null
+      }
+    ]
+  },
+  {
+    "id": "bf-2395",
+    "slug": "aveeno-scalp-soothing-oat-milk-blend-daily-moisturizing-shampoo-354ml",
+    "brand": "Aveeno",
+    "name": "Scalp Soothing Oat Milk Blend Daily Moisturizing Shampoo (354 ml)",
+    "subtitle": "354 ml · Colloidal Oat Extract, Botanical Blends",
+    "category": "skin",
+    "subCategory": "Cleansers",
+    "price": 1620,
+    "mrp": null,
+    "rating": 4.6,
+    "reviewCount": 158,
+    "inStock": true,
+    "tag": "New",
+    "visualForm": "cleanser",
+    "imageUrl": "https://media.beautiful.in/media/catalog/product/cache/7c9a3bac3226bb16a4e00479967ed6c2/g/u/guest_29ec5dd8-aeec-4950-82b8-ea7fd3acf6e8_1.jpg",
+    "galleryImages": [
+      "https://media.beautiful.in/media/catalog/product/cache/7c9a3bac3226bb16a4e00479967ed6c2/g/u/guest_29ec5dd8-aeec-4950-82b8-ea7fd3acf6e8_1.jpg",
+      "https://media.beautiful.in/media/catalog/product/cache/7c9a3bac3226bb16a4e00479967ed6c2/g/u/guest_389c1828-3cc5-43cb-a531-e7b3d83c13b0_1.jpg",
+      "https://media.beautiful.in/media/catalog/product/cache/7c9a3bac3226bb16a4e00479967ed6c2/g/u/guest_790a09b3-9289-42a4-aa09-24c877adb0fe_1.jpg",
+      "https://media.beautiful.in/media/catalog/product/cache/7c9a3bac3226bb16a4e00479967ed6c2/g/u/guest_812d45ad-329c-4afe-8a7b-5eb799c8e3af_1.jpg",
+      "https://media.beautiful.in/media/catalog/product/cache/7c9a3bac3226bb16a4e00479967ed6c2/g/u/guest_8442a8a0-d405-4947-8a81-2400881fefa3_1.jpg",
+      "https://media.beautiful.in/media/catalog/product/cache/7c9a3bac3226bb16a4e00479967ed6c2/g/u/guest_d2973220-e556-417d-a7ce-bf667c9b2fb3_1.jpg"
+    ],
+    "surfaceTone": "#F3F8F2",
+    "accentTone": "#2C5E3B",
+    "description": "Hydrate and nourish your dry, damaged hair with Aveeno Oat Milk Blend Shampoo. This hydrating shampoo helps promote a healthy scalp while adding moisture and softening hair. Great for dry, damaged hair, the oat milk formula leaves hair feeling soft and naturally nourished.",
+    "howToUse": "Massage gently onto damp skin, work into a mild lather, and rinse clean with lukewarm water.",
+    "keyIngredients": [
+      "Colloidal Oat Extract",
+      "Botanical Blends",
+      "pH-Balanced Surfactants"
+    ],
+    "variants": [
+      {
+        "label": "354 ml",
+        "price": 1620,
+        "mrp": null
+      }
+    ]
+  },
+  {
+    "id": "bf-2396",
+    "slug": "aveeno-apple-cider-vinegar-blend-clarify-shine-conditioner-300ml",
+    "brand": "Aveeno",
+    "name": "Apple Cider Vinegar Blend Clarify & Shine Conditioner (300 ml)",
+    "subtitle": "300 ml · Colloidal Oat Extract, Botanical Blends",
+    "category": "skin",
+    "subCategory": "Moisturizers",
+    "price": 1620,
+    "mrp": null,
+    "rating": 4.6,
+    "reviewCount": 171,
+    "inStock": true,
+    "tag": "New",
+    "visualForm": "jar",
+    "imageUrl": "https://media.beautiful.in/media/catalog/product/cache/7c9a3bac3226bb16a4e00479967ed6c2/g/u/guest_a3d4604e-705e-49c2-953f-dcaad3a70dc0.jpg",
+    "galleryImages": [
+      "https://media.beautiful.in/media/catalog/product/cache/7c9a3bac3226bb16a4e00479967ed6c2/g/u/guest_a3d4604e-705e-49c2-953f-dcaad3a70dc0.jpg",
+      "https://media.beautiful.in/media/catalog/product/cache/7c9a3bac3226bb16a4e00479967ed6c2/g/u/guest_4317255a-9073-4acc-829b-9ebbe120f5ce_1.jpg",
+      "https://media.beautiful.in/media/catalog/product/cache/7c9a3bac3226bb16a4e00479967ed6c2/g/u/guest_cc4df3a5-e824-4baf-8f91-eb42beb3c5a8.jpg",
+      "https://media.beautiful.in/media/catalog/product/cache/7c9a3bac3226bb16a4e00479967ed6c2/g/u/guest_feb5ae42-23b1-4b3e-b20d-058cda59a226.jpg"
+    ],
+    "surfaceTone": "#F3F8F2",
+    "accentTone": "#2C5E3B",
+    "description": "Clarify and nourish your hair with Aveeno Apple Cider Vinegar Conditioner. This nourishing conditioner helps promote a healthy scalp while cleansing and reinforcing shine. Great for oily, dull hair, the apple cider vinegar formula leaves hair feeling healthy, clean and shiny.",
+    "howToUse": "Apply evenly to face or body after cleansing to seal in long-lasting barrier hydration.",
+    "keyIngredients": [
+      "Colloidal Oat Extract",
+      "Botanical Blends",
+      "pH-Balanced Surfactants"
+    ],
+    "variants": [
+      {
+        "label": "300 ml",
+        "price": 1620,
+        "mrp": null
+      }
+    ]
+  },
+  {
+    "id": "bf-2397",
+    "slug": "aveeno-clarify-shine-shampoo-354ml",
+    "brand": "Aveeno",
+    "name": "Clarify & Shine Shampoo (354 ml)",
+    "subtitle": "354 ml · Colloidal Oat Extract, Botanical Blends",
+    "category": "skin",
+    "subCategory": "Cleansers",
+    "price": 1330,
+    "mrp": null,
+    "rating": 4.6,
+    "reviewCount": 184,
+    "inStock": true,
+    "tag": "New",
+    "visualForm": "cleanser",
+    "imageUrl": "https://media.beautiful.in/media/catalog/product/cache/7c9a3bac3226bb16a4e00479967ed6c2/g/u/guest_4e8ff7b5-52f8-444c-8c1f-e1928d10bdf7.jpg",
+    "galleryImages": [
+      "https://media.beautiful.in/media/catalog/product/cache/7c9a3bac3226bb16a4e00479967ed6c2/g/u/guest_4e8ff7b5-52f8-444c-8c1f-e1928d10bdf7.jpg",
+      "https://media.beautiful.in/media/catalog/product/cache/7c9a3bac3226bb16a4e00479967ed6c2/g/u/guest_8b5b4150-c5ce-4229-8972-b8fc2e2d54fa.jpg",
+      "https://media.beautiful.in/media/catalog/product/cache/7c9a3bac3226bb16a4e00479967ed6c2/g/u/guest_4317255a-9073-4acc-829b-9ebbe120f5ce.jpg",
+      "https://media.beautiful.in/media/catalog/product/cache/7c9a3bac3226bb16a4e00479967ed6c2/g/u/guest_b994048f-0937-4199-b1a0-ca4d2d87375d.jpg",
+      "https://media.beautiful.in/media/catalog/product/cache/7c9a3bac3226bb16a4e00479967ed6c2/g/u/guest_ef795720-67ff-44c7-b632-e64551125773.jpg"
+    ],
+    "surfaceTone": "#F3F8F2",
+    "accentTone": "#2C5E3B",
+    "description": "Aveeno Apple Cider Vinegar Shampoo is your go-to solution for oily hair, designed to clarify and invigorate. Infused with the cleansing properties of apple cider vinegar, this shampoo effectively removes buildup from styling products and excess oil, ensuring your hair feels fresh and lightweight. The nourishing formula promotes a healthy scalp, balancing oil production while enhancing natural shine and smoothness.",
+    "howToUse": "Massage gently onto damp skin, work into a mild lather, and rinse clean with lukewarm water.",
+    "keyIngredients": [
+      "Colloidal Oat Extract",
+      "Botanical Blends",
+      "pH-Balanced Surfactants"
+    ],
+    "variants": [
+      {
+        "label": "354 ml",
+        "price": 1330,
+        "mrp": null
+      }
+    ]
+  },
+  {
+    "id": "bf-2398",
+    "slug": "aveeno-skin-relief-body-oil-spray-200ml",
+    "brand": "Aveeno",
+    "name": "Skin Relief Body Oil Spray (200 ml)",
+    "subtitle": "200 ml · Prebiotic Colloidal Oatmeal, Shea & Oat Oils",
+    "category": "skin",
+    "subCategory": "Moisturizers",
+    "price": 1695,
+    "mrp": null,
+    "rating": 4.6,
+    "reviewCount": 197,
+    "inStock": true,
+    "tag": "New",
+    "visualForm": "serum",
+    "imageUrl": "https://media.beautiful.in/media/catalog/product/cache/7c9a3bac3226bb16a4e00479967ed6c2/u/n/untitled_design_11__1.png",
+    "surfaceTone": "#F3F8F2",
+    "accentTone": "#2C5E3B",
+    "description": "Aveeno Skin Relief Body Oil is a nourishing spray that deeply hydrates very dry, sensitive skin, delivering smoother, more even skin in just one week. With 96% of users reporting instantly softer skin, this fast-absorbing, silky formula provides long-lasting moisture from the first application, helping to relieve and repair dry skin.",
+    "howToUse": "Apply evenly to face or body after cleansing to seal in long-lasting barrier hydration.",
+    "keyIngredients": [
+      "Prebiotic Colloidal Oatmeal",
+      "Shea & Oat Oils",
+      "Glycerin"
+    ],
+    "variants": [
+      {
+        "label": "200 ml",
+        "price": 1695,
+        "mrp": null
+      }
+    ]
+  },
+  {
+    "id": "bf-2399",
+    "slug": "aveeno-daily-moisturizing-oil-mist-200ml",
+    "brand": "Aveeno",
+    "name": "Daily Moisturizing Oil Mist 200 ml",
+    "subtitle": "200 ml · Prebiotic Colloidal Oatmeal, Shea & Oat Oils",
+    "category": "skin",
+    "subCategory": "Moisturizers",
+    "price": 1735,
+    "mrp": 1925,
+    "rating": 4.6,
+    "reviewCount": 70,
+    "inStock": true,
+    "tag": "New",
+    "visualForm": "serum",
+    "imageUrl": "https://media.beautiful.in/media/catalog/product/cache/7c9a3bac3226bb16a4e00479967ed6c2/6/1/618m4-i9mml._sl1500_.jpg",
+    "galleryImages": [
+      "https://media.beautiful.in/media/catalog/product/cache/7c9a3bac3226bb16a4e00479967ed6c2/6/1/618m4-i9mml._sl1500_.jpg",
+      "https://media.beautiful.in/media/catalog/product/cache/7c9a3bac3226bb16a4e00479967ed6c2/9/1/91y3-9tigvl._sl1500_.jpg",
+      "https://media.beautiful.in/media/catalog/product/cache/7c9a3bac3226bb16a4e00479967ed6c2/7/1/71e9yign7cl._sl1500_.jpg",
+      "https://media.beautiful.in/media/catalog/product/cache/7c9a3bac3226bb16a4e00479967ed6c2/8/1/81vur8nhgdl._sl1500_.jpg"
+    ],
+    "surfaceTone": "#F3F8F2",
+    "accentTone": "#2C5E3B",
+    "description": "Aveeno Daily Moisturizing Oil Mist 200ml Aveeno Daily Moisturizing Oil Mist 200ml: Naturally Radiant, Instantly Soothed Skin Unlock the secret to smoother, more even skin with the Aveeno Daily Moisturizing Oil Mist 200ml. Designed for those seeking a lightweight yet intensely hydrating solution for dry, rough, or sensitive skin, this innovative mist delivers a burst of natural goodness.",
+    "howToUse": "Apply evenly to face or body after cleansing to seal in long-lasting barrier hydration.",
+    "keyIngredients": [
+      "Prebiotic Colloidal Oatmeal",
+      "Shea & Oat Oils",
+      "Glycerin"
+    ],
+    "variants": [
+      {
+        "label": "200 ml",
+        "price": 1735,
+        "mrp": 1925
+      }
+    ]
+  },
+  {
+    "id": "bf-2400",
+    "slug": "aveeno-daily-moisturizing-body-lotion-lntensely-nourishes-dry-skin-227gm",
+    "brand": "Aveeno",
+    "name": "Daily moisturizing body Lotion Intensely Nourishes Dry skin 227 g",
+    "subtitle": "227 g · Prebiotic Colloidal Oatmeal, Shea & Oat Oils",
+    "category": "skin",
+    "subCategory": "Moisturizers",
+    "price": 1260,
+    "mrp": null,
+    "rating": 4.6,
+    "reviewCount": 83,
+    "inStock": true,
+    "tag": "New",
+    "visualForm": "jar",
+    "imageUrl": "https://media.beautiful.in/media/catalog/product/cache/7c9a3bac3226bb16a4e00479967ed6c2/2/0/20240719-121009.jpg",
+    "galleryImages": [
+      "https://media.beautiful.in/media/catalog/product/cache/7c9a3bac3226bb16a4e00479967ed6c2/2/0/20240719-121009.jpg",
+      "https://media.beautiful.in/media/catalog/product/cache/7c9a3bac3226bb16a4e00479967ed6c2/2/0/20240719-120951.jpg"
+    ],
+    "surfaceTone": "#F3F8F2",
+    "accentTone": "#2C5E3B",
+    "description": "Aveeno Daily Moisturizing Lotion is clinically proven to improve the health of dry skin in 1 day, with significant improvement in 2 weeks. Formulated with Active Naturals Colloidal Oatmeal and rich emollients, this nourishing lotion helps prevent and protect dry skin for a full 24 hours.",
+    "howToUse": "Apply evenly to face or body after cleansing to seal in long-lasting barrier hydration.",
+    "keyIngredients": [
+      "Prebiotic Colloidal Oatmeal",
+      "Shea & Oat Oils",
+      "Glycerin"
+    ],
+    "variants": [
+      {
+        "label": "227 g",
+        "price": 1260,
+        "mrp": null
+      }
+    ]
+  },
+  {
+    "id": "bf-2401",
+    "slug": "aveeno-dry-shampoo-sensitive-and-soft-rosewater-and-chamomile-blend-238ml",
+    "brand": "Aveeno",
+    "name": "Dry shampoo Sensitive & Soft Rosewater & Chamomile Blend (238 ml)",
+    "subtitle": "238 ml · Colloidal Oat Extract, Botanical Blends",
+    "category": "skin",
+    "subCategory": "Cleansers",
+    "price": 897,
+    "mrp": null,
+    "rating": 4.6,
+    "reviewCount": 96,
+    "inStock": true,
+    "tag": "New",
+    "visualForm": "cleanser",
+    "imageUrl": "https://media.beautiful.in/media/catalog/product/cache/7c9a3bac3226bb16a4e00479967ed6c2/a/v/aveenodryshampoosensitive_softrosewater_chamomileblend_238ml.jpg",
+    "surfaceTone": "#F3F8F2",
+    "accentTone": "#2C5E3B",
+    "description": "Description Dry shampoo that gently refreshes hair. Farm-fresh inspired shampoo blend infused with rose water and chamomile formulated for sensitive scalps and soft hair. Achieve that fresh look and feel without the shower, our dry shampoo absorbs excess oil and grease. Free from sulfates, dyes and parabens.",
+    "howToUse": "Massage gently onto damp skin, work into a mild lather, and rinse clean with lukewarm water.",
+    "keyIngredients": [
+      "Colloidal Oat Extract",
+      "Botanical Blends",
+      "pH-Balanced Surfactants"
+    ],
+    "variants": [
+      {
+        "label": "238 ml",
+        "price": 897,
+        "mrp": null
+      }
+    ]
+  },
+  {
+    "id": "bf-2402",
+    "slug": "aveeno-daily-moisturizing-body-lotion-200-ml",
+    "brand": "Aveeno",
+    "name": "Daily Moisturizing Body Lotion (200 ml)",
+    "subtitle": "200 ml · Prebiotic Colloidal Oatmeal, Shea & Oat Oils",
+    "category": "skin",
+    "subCategory": "Moisturizers",
+    "price": 800,
+    "mrp": null,
+    "rating": 4.6,
+    "reviewCount": 109,
+    "inStock": true,
+    "tag": "New",
+    "visualForm": "jar",
+    "imageUrl": "https://media.beautiful.in/media/catalog/product/cache/7c9a3bac3226bb16a4e00479967ed6c2/3/5/3574660123425___l.jpg",
+    "surfaceTone": "#F3F8F2",
+    "accentTone": "#2C5E3B",
+    "description": "Fragrance free. With naturally active colloidal oatmeal. Moisturizes dry skin for 24 hours. Everyday Moisturizing Lotion combines the concentrated goodness of finely milled naturally active colloidal oatmeal with rich emollients.",
+    "howToUse": "Apply evenly to face or body after cleansing to seal in long-lasting barrier hydration.",
+    "keyIngredients": [
+      "Prebiotic Colloidal Oatmeal",
+      "Shea & Oat Oils",
+      "Glycerin"
+    ],
+    "variants": [
+      {
+        "label": "200 ml",
+        "price": 800,
+        "mrp": null
+      }
+    ]
+  },
+  {
+    "id": "bf-2403",
+    "slug": "aveeno-skin-relief-moisturising-lotion-354-ml",
+    "brand": "Aveeno",
+    "name": "Skin Relief Moisturising Lotion (354 ml)",
+    "subtitle": "354 ml · Prebiotic Colloidal Oatmeal, Shea & Oat Oils",
+    "category": "skin",
+    "subCategory": "Moisturizers",
+    "price": 1553,
+    "mrp": null,
+    "rating": 4.6,
+    "reviewCount": 122,
+    "inStock": true,
+    "tag": "New",
+    "visualForm": "jar",
+    "imageUrl": "https://media.beautiful.in/media/catalog/product/cache/7c9a3bac3226bb16a4e00479967ed6c2/u/n/untitleddesign_23.jpg",
+    "surfaceTone": "#F3F8F2",
+    "accentTone": "#2C5E3B",
+    "description": "Description Quantity: 354ml; Item Form: Lotion; Hydrating body lotion gentle enough for sensitive skin; Contains soothing prebiotic Triple Oat Complex and natural shea butter. Active ingredient oatmeal can help restore skin's normal ph and prevent and protect dry skin; Clinically tested and proven to relieve itchy, extra-dry skin Moisturizes skin for a full 24 hours. Dermatologist recommende.",
+    "howToUse": "Apply evenly to face or body after cleansing to seal in long-lasting barrier hydration.",
+    "keyIngredients": [
+      "Prebiotic Colloidal Oatmeal",
+      "Shea & Oat Oils",
+      "Glycerin"
+    ],
+    "variants": [
+      {
+        "label": "354 ml",
+        "price": 1553,
+        "mrp": null
+      }
+    ]
+  },
+  {
+    "id": "bf-2404",
+    "slug": "aveeno-daily-moisturizing-yogurt-body-wash-354-ml",
+    "brand": "Aveeno",
+    "name": "Daily Moisturizing Yogurt Body Wash (354 ml)",
+    "subtitle": "354 ml · Prebiotic Colloidal Oatmeal, Shea & Oat Oils",
+    "category": "skin",
+    "subCategory": "Cleansers",
+    "price": 1058,
+    "mrp": null,
+    "rating": 4.6,
+    "reviewCount": 135,
+    "inStock": true,
+    "tag": "New",
+    "visualForm": "cleanser",
+    "imageUrl": "https://media.beautiful.in/media/catalog/product/cache/7c9a3bac3226bb16a4e00479967ed6c2/7/1/71w-zcat73l._sl1500.jpg",
+    "surfaceTone": "#F3F8F2",
+    "accentTone": "#2C5E3B",
+    "description": "Description 18-fluid ounce bottle of moisturizing yogurt body wash Gently cleanses and nourishes for skin that is soft and smooth long after you shower Nutrient-rich yogurt and Active Naturals oatmeal nourish skin Rich, creamy vanilla and oat body wash keeps skin velvety soft and healthy looking.",
+    "howToUse": "Massage gently onto damp skin, work into a mild lather, and rinse clean with lukewarm water.",
+    "keyIngredients": [
+      "Prebiotic Colloidal Oatmeal",
+      "Shea & Oat Oils",
+      "Glycerin"
+    ],
+    "variants": [
+      {
+        "label": "354 ml",
+        "price": 1058,
+        "mrp": null
+      }
+    ]
+  },
+  {
+    "id": "bf-2405",
+    "slug": "aveeno-skin-relief-body-wash-chamomile-scented-532ml",
+    "brand": "Aveeno",
+    "name": "Skin Relief Body Wash Chamomile Scented (532 ml)",
+    "subtitle": "532 ml · Prebiotic Colloidal Oatmeal, Shea & Oat Oils",
+    "category": "skin",
+    "subCategory": "Cleansers",
+    "price": 1490,
+    "mrp": null,
+    "rating": 4.6,
+    "reviewCount": 148,
+    "inStock": true,
+    "tag": "New",
+    "visualForm": "cleanser",
+    "imageUrl": "https://media.beautiful.in/media/catalog/product/cache/7c9a3bac3226bb16a4e00479967ed6c2/6/1/61zk93d0uml._sl1500.jpg",
+    "surfaceTone": "#F3F8F2",
+    "accentTone": "#2C5E3B",
+    "description": "Calm your skin and your senses with our creamy, moisturizing body wash that features the cozy scent of chamomile. Made with soothing oat, its gentle formula soothes itchy, dry and even the most sensitive skin. Now you can step out of the shower to skin that’s softer, smoother and more relaxed.",
+    "howToUse": "Massage gently onto damp skin, work into a mild lather, and rinse clean with lukewarm water.",
+    "keyIngredients": [
+      "Prebiotic Colloidal Oatmeal",
+      "Shea & Oat Oils",
+      "Glycerin"
+    ],
+    "variants": [
+      {
+        "label": "532 ml",
+        "price": 1490,
+        "mrp": null
+      }
+    ]
+  },
+  {
+    "id": "bf-2406",
+    "slug": "aveeno-skin-relief-soothes-itchy-dry-skin-body-wash-975-ml",
+    "brand": "Aveeno",
+    "name": "Skin Relief Soothes Itchy Dry Skin Body Wash (975 ml)",
+    "subtitle": "975 ml · Prebiotic Colloidal Oatmeal, Shea & Oat Oils",
+    "category": "skin",
+    "subCategory": "Cleansers",
+    "price": 3278,
+    "mrp": 4098,
+    "rating": 4.6,
+    "reviewCount": 161,
+    "inStock": true,
+    "tag": "Weekly Deal",
+    "visualForm": "cleanser",
+    "imageUrl": "https://media.beautiful.in/media/catalog/product/cache/7c9a3bac3226bb16a4e00479967ed6c2/3/8/381371178537-1.jpg",
+    "galleryImages": [
+      "https://media.beautiful.in/media/catalog/product/cache/7c9a3bac3226bb16a4e00479967ed6c2/3/8/381371178537-1.jpg",
+      "https://media.beautiful.in/media/catalog/product/cache/7c9a3bac3226bb16a4e00479967ed6c2/3/8/381371178537-2.jpg",
+      "https://media.beautiful.in/media/catalog/product/cache/7c9a3bac3226bb16a4e00479967ed6c2/3/8/381371178537-4.jpg",
+      "https://media.beautiful.in/media/catalog/product/cache/7c9a3bac3226bb16a4e00479967ed6c2/3/8/381371178537-7.jpg",
+      "https://media.beautiful.in/media/catalog/product/cache/7c9a3bac3226bb16a4e00479967ed6c2/3/8/381371178537-5.jpg",
+      "https://media.beautiful.in/media/catalog/product/cache/7c9a3bac3226bb16a4e00479967ed6c2/3/8/381371178537-6.jpg"
+    ],
+    "surfaceTone": "#F3F8F2",
+    "accentTone": "#2C5E3B",
+    "description": "Large, 33-fluid ounce bottle of Aveeno Skin Relief Fragrance-Free Body Wash for both women and men, dry and sensitive skin with a Triple Oat formula leaves itchy, dry skin feeling soothed and moisturized The unique body wash formula is enriched with soothing Triple Oat blend made with oat flour, oat extract and oat oil to gently cleanse and help preserve skin's natural moisture barrier From a dermatologist-recommende.",
+    "howToUse": "Massage gently onto damp skin, work into a mild lather, and rinse clean with lukewarm water.",
+    "keyIngredients": [
+      "Prebiotic Colloidal Oatmeal",
+      "Shea & Oat Oils",
+      "Glycerin"
+    ],
+    "variants": [
+      {
+        "label": "975 ml",
+        "price": 3278,
+        "mrp": 4098
+      }
+    ]
+  },
+  {
+    "id": "bf-2407",
+    "slug": "aveeno-stress-relief-calms-relaxes-moisturizing-body-lotion-975-ml",
+    "brand": "Aveeno",
+    "name": "Stress Relief Calms & Relaxes Moisturizing Body Lotion (975 ml)",
+    "subtitle": "975 ml · Prebiotic Colloidal Oatmeal, Shea & Oat Oils",
+    "category": "skin",
+    "subCategory": "Moisturizers",
+    "price": 2799,
+    "mrp": 3999,
+    "rating": 4.6,
+    "reviewCount": 174,
+    "inStock": true,
+    "tag": "Weekly Deal",
+    "visualForm": "jar",
+    "imageUrl": "https://media.beautiful.in/media/catalog/product/cache/7c9a3bac3226bb16a4e00479967ed6c2/3/8/381371182183-1.jpg",
+    "galleryImages": [
+      "https://media.beautiful.in/media/catalog/product/cache/7c9a3bac3226bb16a4e00479967ed6c2/3/8/381371182183-1.jpg",
+      "https://media.beautiful.in/media/catalog/product/cache/7c9a3bac3226bb16a4e00479967ed6c2/3/8/381371182183-6.jpg",
+      "https://media.beautiful.in/media/catalog/product/cache/7c9a3bac3226bb16a4e00479967ed6c2/3/8/381371182183-4.jpg",
+      "https://media.beautiful.in/media/catalog/product/cache/7c9a3bac3226bb16a4e00479967ed6c2/3/8/381371182183-2.jpg",
+      "https://media.beautiful.in/media/catalog/product/cache/7c9a3bac3226bb16a4e00479967ed6c2/3/8/381371182183-5.jpg",
+      "https://media.beautiful.in/media/catalog/product/cache/7c9a3bac3226bb16a4e00479967ed6c2/3/8/381371182183-3.jpg"
+    ],
+    "surfaceTone": "#F3F8F2",
+    "accentTone": "#2C5E3B",
+    "description": "Aveeno Stress Relief Moisturizing Body Lotion with lavender scent and prebiotic oat helps calm and relax you while moisturizing for a full 24 hours to leave skin soft and smooth. Using the goodness of nature and the power of science, this soothing daily body lotion is made with prebiotic oat and intensely hydrates skin, leaving it feeling soft and smooth.",
+    "howToUse": "Apply evenly to face or body after cleansing to seal in long-lasting barrier hydration.",
+    "keyIngredients": [
+      "Prebiotic Colloidal Oatmeal",
+      "Shea & Oat Oils",
+      "Glycerin"
+    ],
+    "variants": [
+      {
+        "label": "975 ml",
+        "price": 2799,
+        "mrp": 3999
+      }
+    ]
+  },
+  {
+    "id": "bf-2408",
+    "slug": "aveeno-stress-relief-calms-relaxes-body-wash-975-ml",
+    "brand": "Aveeno",
+    "name": "Stress Relief Calms & Relaxes Body Wash (975 ml)",
+    "subtitle": "975 ml · Prebiotic Colloidal Oatmeal, Shea & Oat Oils",
+    "category": "skin",
+    "subCategory": "Cleansers",
+    "price": 3278,
+    "mrp": 4098,
+    "rating": 4.6,
+    "reviewCount": 187,
+    "inStock": true,
+    "tag": "Weekly Deal",
+    "visualForm": "cleanser",
+    "imageUrl": "https://media.beautiful.in/media/catalog/product/cache/7c9a3bac3226bb16a4e00479967ed6c2/3/8/381371177578-1.jpg",
+    "galleryImages": [
+      "https://media.beautiful.in/media/catalog/product/cache/7c9a3bac3226bb16a4e00479967ed6c2/3/8/381371177578-1.jpg",
+      "https://media.beautiful.in/media/catalog/product/cache/7c9a3bac3226bb16a4e00479967ed6c2/3/8/381371177578-6.jpg",
+      "https://media.beautiful.in/media/catalog/product/cache/7c9a3bac3226bb16a4e00479967ed6c2/3/8/381371177578-3.jpg",
+      "https://media.beautiful.in/media/catalog/product/cache/7c9a3bac3226bb16a4e00479967ed6c2/3/8/381371177578-5.jpg",
+      "https://media.beautiful.in/media/catalog/product/cache/7c9a3bac3226bb16a4e00479967ed6c2/3/8/381371177578-4.jpg",
+      "https://media.beautiful.in/media/catalog/product/cache/7c9a3bac3226bb16a4e00479967ed6c2/3/8/381371177578-2.jpg"
+    ],
+    "surfaceTone": "#F3F8F2",
+    "accentTone": "#2C5E3B",
+    "description": "Aveeno Stress Relief Lavender Scent Calms & Relaxes Body Wash This calming body wash is infused with lavender and chamomile, designed to help relieve stress and promote relaxation. The soothing formula gently cleanses the skin while providing a calming, aromatic experience that helps unwind after a long day.",
+    "howToUse": "Massage gently onto damp skin, work into a mild lather, and rinse clean with lukewarm water.",
+    "keyIngredients": [
+      "Prebiotic Colloidal Oatmeal",
+      "Shea & Oat Oils",
+      "Glycerin"
+    ],
+    "variants": [
+      {
+        "label": "975 ml",
+        "price": 3278,
+        "mrp": 4098
+      }
+    ]
+  },
+  {
+    "id": "bf-2409",
+    "slug": "aveeno-daily-moisturizing-sheer-hydration-body-lotion-530-ml",
+    "brand": "Aveeno",
+    "name": "Daily Moisturizing Sheer Hydration Body Lotion (530 ml)",
+    "subtitle": "530 ml · Prebiotic Colloidal Oatmeal, Shea & Oat Oils",
+    "category": "skin",
+    "subCategory": "Moisturizers",
+    "price": 2745,
+    "mrp": 3050,
+    "rating": 4.6,
+    "reviewCount": 200,
+    "inStock": true,
+    "tag": "New",
+    "visualForm": "jar",
+    "imageUrl": "https://media.beautiful.in/media/catalog/product/cache/7c9a3bac3226bb16a4e00479967ed6c2/3/8/381371161058-1.jpg",
+    "galleryImages": [
+      "https://media.beautiful.in/media/catalog/product/cache/7c9a3bac3226bb16a4e00479967ed6c2/3/8/381371161058-1.jpg",
+      "https://media.beautiful.in/media/catalog/product/cache/7c9a3bac3226bb16a4e00479967ed6c2/3/8/381371161058-8.jpg",
+      "https://media.beautiful.in/media/catalog/product/cache/7c9a3bac3226bb16a4e00479967ed6c2/3/8/381371161058-9.jpg",
+      "https://media.beautiful.in/media/catalog/product/cache/7c9a3bac3226bb16a4e00479967ed6c2/3/8/381371161058-6.jpg",
+      "https://media.beautiful.in/media/catalog/product/cache/7c9a3bac3226bb16a4e00479967ed6c2/3/8/381371161058-7.jpg",
+      "https://media.beautiful.in/media/catalog/product/cache/7c9a3bac3226bb16a4e00479967ed6c2/3/8/381371161058-5.jpg"
+    ],
+    "surfaceTone": "#F3F8F2",
+    "accentTone": "#2C5E3B",
+    "description": "This naturally hydrating, ultra-sheer lotion absorbs in seconds, for a fresh, powdery-light feel you'll want to use year-round. The unique formula with Active Naturals Oat goes on feather-light to replenish and hydrate your skin. Aveeno Daily Moisturizing Lotion Sheer Hydration moisturizes for a full 24 hours, for velvety soft, beautiful, healthy-looking skin. Discover Aveeno Active Naturals.",
+    "howToUse": "Apply evenly to face or body after cleansing to seal in long-lasting barrier hydration.",
+    "keyIngredients": [
+      "Prebiotic Colloidal Oatmeal",
+      "Shea & Oat Oils",
+      "Glycerin"
+    ],
+    "variants": [
+      {
+        "label": "530 ml",
+        "price": 2745,
+        "mrp": 3050
+      }
+    ]
+  },
+  {
+    "id": "bf-2410",
+    "slug": "aveeno-positively-ageless-firmin-body-lotion-227-g",
+    "brand": "Aveeno",
+    "name": "Positively Ageless Firming Body lotion (227 g)",
+    "subtitle": "227 g · Prebiotic Colloidal Oatmeal, Shea & Oat Oils",
+    "category": "skin",
+    "subCategory": "Moisturizers",
+    "price": 1030,
+    "mrp": null,
+    "rating": 4.6,
+    "reviewCount": 73,
+    "inStock": true,
+    "tag": "New",
+    "visualForm": "jar",
+    "imageUrl": "https://media.beautiful.in/media/catalog/product/cache/7c9a3bac3226bb16a4e00479967ed6c2/p/o/postively_ageless_firming_discon.png",
+    "galleryImages": [
+      "https://media.beautiful.in/media/catalog/product/cache/7c9a3bac3226bb16a4e00479967ed6c2/p/o/postively_ageless_firming_discon.png",
+      "https://media.beautiful.in/media/catalog/product/cache/7c9a3bac3226bb16a4e00479967ed6c2/a/v/ave_381371010776_00005_1000wx1000h-en-us.jpg"
+    ],
+    "surfaceTone": "#F3F8F2",
+    "accentTone": "#2C5E3B",
+    "description": "Turn the clock back on your skincare routine. Our anti-aging body lotion combines shitake mushroom complex and wheat protein to visibly improve skin's texture and elasticity. Clinically shown to provide firmer-looking skin in just two weeks, this miracle in a bottle locks in moisture so your skin feels softer and smoother all day long.",
+    "howToUse": "Apply evenly to face or body after cleansing to seal in long-lasting barrier hydration.",
+    "keyIngredients": [
+      "Prebiotic Colloidal Oatmeal",
+      "Shea & Oat Oils",
+      "Glycerin"
+    ],
+    "variants": [
+      {
+        "label": "227 g",
+        "price": 1030,
+        "mrp": null
+      }
+    ]
+  }
+];
+
+export const CETAPHIL_BABY_IMPORT_PRODUCTS: Product[] = [
+  {
+    "id": "bf-2411",
+    "slug": "cetaphil-baby-soothing-moisturising-cream-566gm",
+    "brand": "Cetaphil Baby",
+    "name": "Soothing Moisturising Cream (566 g)",
+    "subtitle": "566 g · Organic Calendula, Shea Butter",
+    "category": "mom-baby",
+    "subCategory": "Baby Lotions",
+    "price": 1625,
+    "mrp": 1799,
+    "rating": 4.6,
+    "reviewCount": 64,
+    "inStock": true,
+    "tag": "New",
+    "visualForm": "lotion",
+    "imageUrl": "https://media.beautiful.in/media/catalog/product/cache/7c9a3bac3226bb16a4e00479967ed6c2/1/_/1__1_.jpg",
+    "surfaceTone": "#EFF8FC",
+    "accentTone": "#0284C7",
+    "description": "This lightweight lotion gently hydrates and promote daily surface skin cell renewal for softer and smoother skin from 1st use. Helps to improve skin's tone and texture to reveal healthier looking skin every day Formulated with a triple active blend of hydrating Glycerin, Sunflower Seed Oil and Sweet Almond Oil to leave baby's skin feeling soft, soothed and hydrated after just 1 use.",
+    "howToUse": "Work gently onto wet baby skin or hair during bath time or massage in after bathing; rinse clean where indicated.",
+    "keyIngredients": [
+      "Organic Calendula",
+      "Shea Butter",
+      "Panthenol & Glycerin"
+    ],
+    "variants": [
+      {
+        "label": "566 g",
+        "price": 1625,
+        "mrp": 1799
+      }
+    ]
+  }
+];
+
+export const SUAVE_KIDS_IMPORT_PRODUCTS: Product[] = [
+  {
+    "id": "bf-2412",
+    "slug": "suave-kids-3-in-1-shampoo-conditioner-body-wash-purely-fun-828-ml",
+    "brand": "Suave Kids",
+    "name": "3-in-1 Shampoo Conditioner & Body Wash Purely Fun (828 ml)",
+    "subtitle": "828 ml · Tear-Free Gentle Cleansers, Botanical Conditioners",
+    "category": "mom-baby",
+    "subCategory": "Baby Wash",
+    "price": 1999,
+    "mrp": 2599,
+    "rating": 4.6,
+    "reviewCount": 64,
+    "inStock": true,
+    "tag": "Weekly Deal",
+    "visualForm": "baby",
+    "imageUrl": "https://media.beautiful.in/media/catalog/product/cache/7c9a3bac3226bb16a4e00479967ed6c2/s/u/suave-kids-3-in-1-shampoo-conditioner-body-wash-purely-fun-28-oz-single_41dde33b-ea73-49ce-a46f-df9e0cfcb500.27b91c3d4f1b4d2f4c591a8a218b5512.jpg",
+    "galleryImages": [
+      "https://media.beautiful.in/media/catalog/product/cache/7c9a3bac3226bb16a4e00479967ed6c2/s/u/suave-kids-3-in-1-shampoo-conditioner-body-wash-purely-fun-28-oz-single_41dde33b-ea73-49ce-a46f-df9e0cfcb500.27b91c3d4f1b4d2f4c591a8a218b5512.jpg",
+      "https://media.beautiful.in/media/catalog/product/cache/7c9a3bac3226bb16a4e00479967ed6c2/4/2/42c7b461-60d2-4018-aeac-16cb6dc8ecf4.4fbf85afc5a70393c187a2715a80c5a4.jpg",
+      "https://media.beautiful.in/media/catalog/product/cache/7c9a3bac3226bb16a4e00479967ed6c2/5/8/582c5f6e-e9c8-4096-aec7-87084f4049c5.e42f4fecd6146e344b6219fa51d8d0af.jpg",
+      "https://media.beautiful.in/media/catalog/product/cache/7c9a3bac3226bb16a4e00479967ed6c2/6/3/639c41f0-8dc9-40c7-9584-dafea9a79d19.dcb7bef24c2a9d6c8a7c1e95bc1a7ca5.jpg",
+      "https://media.beautiful.in/media/catalog/product/cache/7c9a3bac3226bb16a4e00479967ed6c2/5/5/55980207-b4b7-403d-9d1e-a4c897f52d96.8e434ec87a9df066ea96868d40c0adb1.jpg",
+      "https://media.beautiful.in/media/catalog/product/cache/7c9a3bac3226bb16a4e00479967ed6c2/e/1/e15521d6-8b04-41bb-aaa2-8b6c082801bd.d41142f0e972cd2156da8c9502547d8f.jpg"
+    ],
+    "surfaceTone": "#EFF6FF",
+    "accentTone": "#2563EB",
+    "description": "Suave Kids Purely Fun 3-in-1 Shampoo Conditioner Body Wash uses a mild, tear-free formula made just for kids. Our gentle shampoo, conditioner, and body wash contains no parabens, no dyes, and is also aluminum-free. Suave Kids 3-in-1 shampoo, conditioner, and body wash is infused with moisturizing jojoba oil and features a mild, clean scent that will leave your little ones smelling fresh.",
+    "howToUse": "Work gently onto wet baby skin or hair during bath time or massage in after bathing; rinse clean where indicated.",
+    "keyIngredients": [
+      "Tear-Free Gentle Cleansers",
+      "Botanical Conditioners",
+      "Dermatologist-Tested Base"
+    ],
+    "variants": [
+      {
+        "label": "828 ml",
+        "price": 1999,
+        "mrp": 2599
+      }
+    ]
+  },
+  {
+    "id": "bf-2413",
+    "slug": "suave-kids-3-in-1-shampoo-conditioner-body-wash-disney-frozen-828-ml",
+    "brand": "Suave Kids",
+    "name": "3-in-1 Shampoo Conditioner & Body Wash Disney Frozen (828 ml)",
+    "subtitle": "828 ml · Tear-Free Gentle Cleansers, Botanical Conditioners",
+    "category": "mom-baby",
+    "subCategory": "Baby Wash",
+    "price": 1999,
+    "mrp": 2499,
+    "rating": 4.6,
+    "reviewCount": 77,
+    "inStock": true,
+    "tag": "Weekly Deal",
+    "visualForm": "baby",
+    "imageUrl": "https://media.beautiful.in/media/catalog/product/cache/7c9a3bac3226bb16a4e00479967ed6c2/9/4/94649319-88666560-disney-frozen-enchanted-berry-3-in-1-shampoo.png.rendition.767.767.jpg",
+    "galleryImages": [
+      "https://media.beautiful.in/media/catalog/product/cache/7c9a3bac3226bb16a4e00479967ed6c2/9/4/94649319-88666560-disney-frozen-enchanted-berry-3-in-1-shampoo.png.rendition.767.767.jpg",
+      "https://media.beautiful.in/media/catalog/product/cache/7c9a3bac3226bb16a4e00479967ed6c2/8/1/81593814-079400646767-07.png.rendition.767.767.jpg"
+    ],
+    "surfaceTone": "#EFF6FF",
+    "accentTone": "#2563EB",
+    "description": "Turn bath time into a berry fun adventure with Anna and Elsa. This Enchanted Berry 3-in-1 Shampoo, Conditioner and Body wash leaves hair looking royal and skin feeling soft and smooth.This Disney Frozen shampoo, conditioner, and body wash 3-in-1 cleanses kids' hair and skin in one simple step, so they can get cleaned up and back to the fun.",
+    "howToUse": "Work gently onto wet baby skin or hair during bath time or massage in after bathing; rinse clean where indicated.",
+    "keyIngredients": [
+      "Tear-Free Gentle Cleansers",
+      "Botanical Conditioners",
+      "Dermatologist-Tested Base"
+    ],
+    "variants": [
+      {
+        "label": "828 ml",
+        "price": 1999,
+        "mrp": 2499
+      }
+    ]
+  },
+  {
+    "id": "bf-2414",
+    "slug": "suave-kids-3-in-1-shampoo-conditioner-body-wash-peach-pal-828-ml",
+    "brand": "Suave Kids",
+    "name": "3-in-1 Shampoo Conditioner & Body Wash Peach Pal (828 ml)",
+    "subtitle": "828 ml · Tear-Free Gentle Cleansers, Botanical Conditioners",
+    "category": "mom-baby",
+    "subCategory": "Baby Wash",
+    "price": 1950,
+    "mrp": null,
+    "rating": 4.6,
+    "reviewCount": 90,
+    "inStock": true,
+    "tag": "New",
+    "visualForm": "baby",
+    "imageUrl": "https://media.beautiful.in/media/catalog/product/cache/7c9a3bac3226bb16a4e00479967ed6c2/9/4/94646828-87446602-peach-3-in-1-shampoo--conditioner--body-wash.png.rendition.767.767.jpg",
+    "galleryImages": [
+      "https://media.beautiful.in/media/catalog/product/cache/7c9a3bac3226bb16a4e00479967ed6c2/9/4/94646828-87446602-peach-3-in-1-shampoo--conditioner--body-wash.png.rendition.767.767.jpg",
+      "https://media.beautiful.in/media/catalog/product/cache/7c9a3bac3226bb16a4e00479967ed6c2/8/1/81687970-079400499974-07.png.rendition.767.767.jpg"
+    ],
+    "surfaceTone": "#EFF6FF",
+    "accentTone": "#2563EB",
+    "description": "Make bathtime a blast with the Sunshine Bay Crew! Get Peachy Clean with Raffi the Walrus! Raffi loves making bath time an adventure with the Peach Pal 3 in 1 that leaves hair and skin feeling clean. This 3-in-1 formula combines kids shampoo, conditioner, and body wash to refresh hair and cleans skin in just one easy step.",
+    "howToUse": "Work gently onto wet baby skin or hair during bath time or massage in after bathing; rinse clean where indicated.",
+    "keyIngredients": [
+      "Tear-Free Gentle Cleansers",
+      "Botanical Conditioners",
+      "Dermatologist-Tested Base"
+    ],
+    "variants": [
+      {
+        "label": "828 ml",
+        "price": 1950,
+        "mrp": null
+      }
+    ]
+  },
+  {
+    "id": "bf-2415",
+    "slug": "suave-kids-body-wash-berry-blue-355ml",
+    "brand": "Suave Kids",
+    "name": "Body Wash Berry Blue (355 ml)",
+    "subtitle": "355 ml · Tear-Free Gentle Cleansers, Botanical Conditioners",
+    "category": "mom-baby",
+    "subCategory": "Baby Wash",
+    "price": 391,
+    "mrp": null,
+    "rating": 4.6,
+    "reviewCount": 103,
+    "inStock": true,
+    "tag": "New",
+    "visualForm": "baby",
+    "imageUrl": "https://media.beautiful.in/media/catalog/product/cache/7c9a3bac3226bb16a4e00479967ed6c2/c/8/c8241831-2f2e-4b1b-81c2-d765e40e20e3_1.jpg",
+    "surfaceTone": "#EFF6FF",
+    "accentTone": "#2563EB",
+    "description": "Suave® Berry Blue Kids Body Wash. Gentle on sensitive skin. Tear free. Dive into a sea of fun with our mild body washes! This gentle formula is dermatologist tested and effectively cleanses kids' sensitive skin without drying it out like a bar soap can. Did you know? Fish have been on the earth for more than 450 million years - long before dinosaurs roamed the earth. Please recycle.",
+    "howToUse": "Work gently onto wet baby skin or hair during bath time or massage in after bathing; rinse clean where indicated.",
+    "keyIngredients": [
+      "Tear-Free Gentle Cleansers",
+      "Botanical Conditioners",
+      "Dermatologist-Tested Base"
+    ],
+    "variants": [
+      {
+        "label": "355 ml",
+        "price": 391,
+        "mrp": null
+      }
+    ]
+  },
+  {
+    "id": "bf-2416",
+    "slug": "suave-kids-straw-berry-gentle-on-sensitive-skin-body-wash-355-ml",
+    "brand": "Suave Kids",
+    "name": "Strawberry Gentle On Sensitive Skin Body Wash (355 ml)",
+    "subtitle": "355 ml · Tear-Free Gentle Cleansers, Botanical Conditioners",
+    "category": "mom-baby",
+    "subCategory": "Baby Wash",
+    "price": 370,
+    "mrp": 399,
+    "rating": 4.6,
+    "reviewCount": 116,
+    "inStock": true,
+    "tag": "New",
+    "visualForm": "baby",
+    "imageUrl": "https://media.beautiful.in/media/catalog/product/cache/7c9a3bac3226bb16a4e00479967ed6c2/5/1/514i5qmzyvl._sx522.jpg",
+    "surfaceTone": "#EFF6FF",
+    "accentTone": "#2563EB",
+    "description": "Introducing Suave Kids Strawberry Gentle On Sensitive Skin Body Wash, a delightful and nurturing bath time companion designed especially for your little ones. This 355 ml bottle holds the essence of tender care, combining a playful strawberry fragrance with a formula that caters to even the most delicate skin.",
+    "howToUse": "Work gently onto wet baby skin or hair during bath time or massage in after bathing; rinse clean where indicated.",
+    "keyIngredients": [
+      "Tear-Free Gentle Cleansers",
+      "Botanical Conditioners",
+      "Dermatologist-Tested Base"
+    ],
+    "variants": [
+      {
+        "label": "355 ml",
+        "price": 370,
+        "mrp": 399
+      }
+    ]
+  },
+  {
+    "id": "bf-2417",
+    "slug": "suave-kids-coconut-splash-2-in-1-smoothing-355-ml",
+    "brand": "Suave Kids",
+    "name": "Coconut Splash 2-in-1 Smoothing (355 ml)",
+    "subtitle": "355 ml · Tear-Free Gentle Cleansers, Botanical Conditioners",
+    "category": "mom-baby",
+    "subCategory": "Baby Wash",
+    "price": 335,
+    "mrp": 385,
+    "rating": 4.6,
+    "reviewCount": 129,
+    "inStock": true,
+    "tag": "New",
+    "visualForm": "baby",
+    "imageUrl": "https://media.beautiful.in/media/catalog/product/cache/7c9a3bac3226bb16a4e00479967ed6c2/_/0/_079400206374-2.jpg",
+    "galleryImages": [
+      "https://media.beautiful.in/media/catalog/product/cache/7c9a3bac3226bb16a4e00479967ed6c2/_/0/_079400206374-2.jpg",
+      "https://media.beautiful.in/media/catalog/product/cache/7c9a3bac3226bb16a4e00479967ed6c2/_/0/_079400206374-main.jpg",
+      "https://media.beautiful.in/media/catalog/product/cache/7c9a3bac3226bb16a4e00479967ed6c2/_/0/_079400206374-3.jpg"
+    ],
+    "surfaceTone": "#EFF6FF",
+    "accentTone": "#2563EB",
+    "description": "Coconut Splash 2-in-1 Smoothing (355 ml) by Suave Kids crafted for delicate baby care.",
+    "howToUse": "Work gently onto wet baby skin or hair during bath time or massage in after bathing; rinse clean where indicated.",
+    "keyIngredients": [
+      "Tear-Free Gentle Cleansers",
+      "Botanical Conditioners",
+      "Dermatologist-Tested Base"
+    ],
+    "variants": [
+      {
+        "label": "355 ml",
+        "price": 335,
+        "mrp": 385
+      }
+    ]
+  },
+  {
+    "id": "bf-2418",
+    "slug": "suave-kids-surf-s-up-2-in-1-355-ml",
+    "brand": "Suave Kids",
+    "name": "Surf's Up 2-in-1 (355 ml)",
+    "subtitle": "355 ml · Tear-Free Gentle Cleansers, Botanical Conditioners",
+    "category": "mom-baby",
+    "subCategory": "Baby Wash",
+    "price": 335,
+    "mrp": 385,
+    "rating": 4.6,
+    "reviewCount": 142,
+    "inStock": true,
+    "tag": "New",
+    "visualForm": "baby",
+    "imageUrl": "https://media.beautiful.in/media/catalog/product/cache/7c9a3bac3226bb16a4e00479967ed6c2/_/0/_079400065148-2.jpg",
+    "galleryImages": [
+      "https://media.beautiful.in/media/catalog/product/cache/7c9a3bac3226bb16a4e00479967ed6c2/_/0/_079400065148-2.jpg",
+      "https://media.beautiful.in/media/catalog/product/cache/7c9a3bac3226bb16a4e00479967ed6c2/_/0/_079400065148-main.jpg",
+      "https://media.beautiful.in/media/catalog/product/cache/7c9a3bac3226bb16a4e00479967ed6c2/_/0/_079400065148-4.jpg",
+      "https://media.beautiful.in/media/catalog/product/cache/7c9a3bac3226bb16a4e00479967ed6c2/_/0/_079400065148-3.jpg"
+    ],
+    "surfaceTone": "#EFF6FF",
+    "accentTone": "#2563EB",
+    "description": "Surf's Up 2-in-1 (355 ml) by Suave Kids crafted for delicate baby care.",
+    "howToUse": "Work gently onto wet baby skin or hair during bath time or massage in after bathing; rinse clean where indicated.",
+    "keyIngredients": [
+      "Tear-Free Gentle Cleansers",
+      "Botanical Conditioners",
+      "Dermatologist-Tested Base"
+    ],
+    "variants": [
+      {
+        "label": "355 ml",
+        "price": 335,
+        "mrp": 385
+      }
+    ]
+  },
+  {
+    "id": "bf-2419",
+    "slug": "suave-kids-watermelon-wonder-3-in-1-532-ml",
+    "brand": "Suave Kids",
+    "name": "Watermelon Wonder 3-in-1 (532 ml)",
+    "subtitle": "532 ml · Tear-Free Gentle Cleansers, Botanical Conditioners",
+    "category": "mom-baby",
+    "subCategory": "Baby Wash",
+    "price": 850,
+    "mrp": null,
+    "rating": 4.6,
+    "reviewCount": 155,
+    "inStock": true,
+    "tag": "New",
+    "visualForm": "baby",
+    "imageUrl": "https://media.beautiful.in/media/catalog/product/cache/7c9a3bac3226bb16a4e00479967ed6c2/_/0/_079400459480-2.jpg",
+    "galleryImages": [
+      "https://media.beautiful.in/media/catalog/product/cache/7c9a3bac3226bb16a4e00479967ed6c2/_/0/_079400459480-2.jpg",
+      "https://media.beautiful.in/media/catalog/product/cache/7c9a3bac3226bb16a4e00479967ed6c2/_/0/_079400459480-main.jpg",
+      "https://media.beautiful.in/media/catalog/product/cache/7c9a3bac3226bb16a4e00479967ed6c2/_/0/_079400459480-3.jpg"
+    ],
+    "surfaceTone": "#EFF6FF",
+    "accentTone": "#2563EB",
+    "description": "Watermelon Wonder 3-in-1 (532 ml) by Suave Kids crafted for delicate baby care.",
+    "howToUse": "Work gently onto wet baby skin or hair during bath time or massage in after bathing; rinse clean where indicated.",
+    "keyIngredients": [
+      "Tear-Free Gentle Cleansers",
+      "Botanical Conditioners",
+      "Dermatologist-Tested Base"
+    ],
+    "variants": [
+      {
+        "label": "532 ml",
+        "price": 850,
+        "mrp": null
+      }
+    ]
+  },
+  {
+    "id": "bf-2420",
+    "slug": "suave-kids-coconut-splash-2-in-1-smoothing-532-ml",
+    "brand": "Suave Kids",
+    "name": "Coconut Splash 2-in-1 Smoothing (532 ml)",
+    "subtitle": "532 ml · Tear-Free Gentle Cleansers, Botanical Conditioners",
+    "category": "mom-baby",
+    "subCategory": "Baby Wash",
+    "price": 850,
+    "mrp": null,
+    "rating": 4.6,
+    "reviewCount": 168,
+    "inStock": true,
+    "tag": "New",
+    "visualForm": "baby",
+    "imageUrl": "https://media.beautiful.in/media/catalog/product/cache/7c9a3bac3226bb16a4e00479967ed6c2/_/0/_079400459497-main.jpg",
+    "galleryImages": [
+      "https://media.beautiful.in/media/catalog/product/cache/7c9a3bac3226bb16a4e00479967ed6c2/_/0/_079400459497-main.jpg",
+      "https://media.beautiful.in/media/catalog/product/cache/7c9a3bac3226bb16a4e00479967ed6c2/_/0/_079400459497-2.jpg"
+    ],
+    "surfaceTone": "#EFF6FF",
+    "accentTone": "#2563EB",
+    "description": "Coconut Splash 2-in-1 Smoothing (532 ml) by Suave Kids crafted for delicate baby care.",
+    "howToUse": "Work gently onto wet baby skin or hair during bath time or massage in after bathing; rinse clean where indicated.",
+    "keyIngredients": [
+      "Tear-Free Gentle Cleansers",
+      "Botanical Conditioners",
+      "Dermatologist-Tested Base"
+    ],
+    "variants": [
+      {
+        "label": "532 ml",
+        "price": 850,
+        "mrp": null
+      }
+    ]
+  },
+  {
+    "id": "bf-2421",
+    "slug": "suave-kids-strawberry-blast-2-in-1-smoothing-532-ml",
+    "brand": "Suave Kids",
+    "name": "Strawberry Blast 2-in-1 Smoothing (532 ml)",
+    "subtitle": "532 ml · Tear-Free Gentle Cleansers, Botanical Conditioners",
+    "category": "mom-baby",
+    "subCategory": "Baby Wash",
+    "price": 850,
+    "mrp": null,
+    "rating": 4.6,
+    "reviewCount": 181,
+    "inStock": true,
+    "tag": "New",
+    "visualForm": "baby",
+    "imageUrl": "https://media.beautiful.in/media/catalog/product/cache/7c9a3bac3226bb16a4e00479967ed6c2/_/0/_079400459510-2.jpg",
+    "galleryImages": [
+      "https://media.beautiful.in/media/catalog/product/cache/7c9a3bac3226bb16a4e00479967ed6c2/_/0/_079400459510-2.jpg",
+      "https://media.beautiful.in/media/catalog/product/cache/7c9a3bac3226bb16a4e00479967ed6c2/_/0/_079400459510-main.jpg",
+      "https://media.beautiful.in/media/catalog/product/cache/7c9a3bac3226bb16a4e00479967ed6c2/_/0/_079400459510-4.jpg",
+      "https://media.beautiful.in/media/catalog/product/cache/7c9a3bac3226bb16a4e00479967ed6c2/_/0/_079400459510-3.jpg"
+    ],
+    "surfaceTone": "#EFF6FF",
+    "accentTone": "#2563EB",
+    "description": "Strawberry Blast 2-in-1 Smoothing (532 ml) by Suave Kids crafted for delicate baby care.",
+    "howToUse": "Work gently onto wet baby skin or hair during bath time or massage in after bathing; rinse clean where indicated.",
+    "keyIngredients": [
+      "Tear-Free Gentle Cleansers",
+      "Botanical Conditioners",
+      "Dermatologist-Tested Base"
+    ],
+    "variants": [
+      {
+        "label": "532 ml",
+        "price": 850,
+        "mrp": null
+      }
+    ]
+  }
+];
+
+export const CHICCO_IMPORT_PRODUCTS: Product[] = [
+  {
+    "id": "bf-2422",
+    "slug": "chicco-baby-moments-mild-refresh-body-wash-200ml",
+    "brand": "Chicco",
+    "name": "Mild Refresh Body Wash (200 ml)",
+    "subtitle": "200 ml · Chamomile Extract, Vegetable Glycerin",
+    "category": "mom-baby",
+    "subCategory": "Baby Wash",
+    "price": 224,
+    "mrp": 249,
+    "rating": 4.6,
+    "reviewCount": 64,
+    "inStock": true,
+    "tag": "New",
+    "visualForm": "baby",
+    "imageUrl": "https://media.beautiful.in/media/catalog/product/cache/7c9a3bac3226bb16a4e00479967ed6c2/8/0/8058664152339-1.png",
+    "galleryImages": [
+      "https://media.beautiful.in/media/catalog/product/cache/7c9a3bac3226bb16a4e00479967ed6c2/8/0/8058664152339-1.png",
+      "https://media.beautiful.in/media/catalog/product/cache/7c9a3bac3226bb16a4e00479967ed6c2/8/0/8058664152339-2.png",
+      "https://media.beautiful.in/media/catalog/product/cache/7c9a3bac3226bb16a4e00479967ed6c2/8/0/8058664152339-3.png",
+      "https://media.beautiful.in/media/catalog/product/cache/7c9a3bac3226bb16a4e00479967ed6c2/8/0/8058664152339-4.png",
+      "https://media.beautiful.in/media/catalog/product/cache/7c9a3bac3226bb16a4e00479967ed6c2/8/0/8058664152339-5.png",
+      "https://media.beautiful.in/media/catalog/product/cache/7c9a3bac3226bb16a4e00479967ed6c2/8/0/8058664152339-6.png"
+    ],
+    "surfaceTone": "#F1F6FA",
+    "accentTone": "#004B8D",
+    "description": "Taking care of the newborn's bodywash is an essential care for any new parent. This New Baby Moments Mild Body Wash Refresh No Tears has an Advanced formula that does not contain Phenoxyethanol & Parabens. Moreover, it is also free from other harmful toxins & preservatives like Tropolone, Mineral oil, Dyes, Alcohol, Phthalates, and EDTA, which can adversely impact the baby's delicate skin.",
+    "howToUse": "Work gently onto wet baby skin or hair during bath time or massage in after bathing; rinse clean where indicated.",
+    "keyIngredients": [
+      "Chamomile Extract",
+      "Vegetable Glycerin",
+      "Tear-Free Conditioning Base"
+    ],
+    "variants": [
+      {
+        "label": "200 ml",
+        "price": 224,
+        "mrp": 249
+      }
+    ]
+  }
+];
+
+export const PRODUCTS: Product[] = [...CORE_PRODUCTS, ...ALAN_TRUMAN_PRODUCTS, ...LOREAL_PRO_PRODUCTS, ...WELLA_PRO_PRODUCTS, ...MOM_BABY_IMPORT_PRODUCTS, ...TIGI_BED_HEAD_PRODUCTS, ...CERAVE_IMPORT_PRODUCTS, ...SALLY_HANSEN_PRODUCTS, ...BIOTOP_PRODUCTS, ...JIMMY_CHOO_IMPORT_PRODUCTS, ...SUGAR_COSMETICS_PRODUCTS, ...LATTAFA_PRODUCTS, ...FRENCH_AVENUE_PRODUCTS, ...KERASTASE_PRODUCTS, ...WAHL_PRODUCTS, ...SCHWARZKOPF_PRO_IMPORT_PRODUCTS, ...PRADA_IMPORT_PRODUCTS, ...LA_ROCHE_POSAY_IMPORT_PRODUCTS, ...MOROCCANOIL_PRODUCTS, ...CANTU_IMPORT_PRODUCTS, ...THE_ORDINARY_IMPORT_PRODUCTS, ...NARS_PRODUCTS, ...TARTE_PRODUCTS, ...NATASHA_DENONA_PRODUCTS, ...FENTY_BEAUTY_PRODUCTS, ...TOO_FACED_PRODUCTS, ...COLORBAR_IMPORT_PRODUCTS, ...BIGEN_IMPORT_PRODUCTS, ...CETAPHIL_IMPORT_PRODUCTS, ...AVEENO_IMPORT_PRODUCTS, ...CETAPHIL_BABY_IMPORT_PRODUCTS, ...SUAVE_KIDS_IMPORT_PRODUCTS, ...CHICCO_IMPORT_PRODUCTS];
 export const STORES: StoreLocation[] = [
   {
     id: 'store-bandra',
@@ -69565,7 +75941,7 @@ export const SERVICES: BeautyService[] = [
     priceLabel: 'Complimentary',
     fee: 0,
     summary:
-      'Natural-daylight undertone mapping across PAC Cosmetics, Faces Canada, Sugar, and Charlotte Tilbury bases and concealers.',
+      'Natural-daylight undertone mapping across NARS, Fenty Beauty, Sugar Cosmetics, and Colorbar bases and concealers.',
     includes: [
       'Undertone & oxidation test on jawline',
       'Concealer & lip pairing trial',

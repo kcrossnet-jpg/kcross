@@ -1,7 +1,18 @@
 import { FirebaseApp, initializeApp } from 'firebase/app';
-import { Auth, getAuth, GoogleAuthProvider } from 'firebase/auth';
+import {
+  Auth,
+  getAuth,
+  GoogleAuthProvider,
+  OAuthCredential,
+  onAuthStateChanged,
+  signInWithPopup,
+  User,
+} from 'firebase/auth';
 import { doc, Firestore, getDocFromServer, getFirestore } from 'firebase/firestore';
 import { mapEnvToRawFirebaseConfig, resolveFirebaseConfig } from './utils/firebaseConfig';
+
+export const GMAIL_SEND_SCOPE = 'https://www.googleapis.com/auth/gmail.send';
+export const SCOPES = [GMAIL_SEND_SCOPE] as const;
 
 const localFallback = __LOCAL_FIREBASE_CONFIG__ || {};
 
@@ -42,11 +53,129 @@ if (isFirebaseConfigured) {
   dbInstance = firestoreDatabaseId ? getFirestore(app, firestoreDatabaseId) : getFirestore(app);
   authInstance = getAuth(app);
   googleProviderInstance = new GoogleAuthProvider();
+  for (const scope of SCOPES) {
+    googleProviderInstance.addScope(scope);
+  }
 }
 
 export const db = dbInstance;
 export const auth = authInstance;
 export const googleProvider = googleProviderInstance;
+
+export interface GmailAuthState {
+  hasToken: boolean;
+  senderEmail: string | null;
+}
+
+// Keep OAuth access tokens strictly in memory (never localStorage or sessionStorage).
+let isGmailSigningIn = false;
+let cachedGmailAccessToken: string | null = null;
+let cachedGmailSenderEmail: string | null = null;
+const gmailAuthListeners = new Set<(state: GmailAuthState) => void>();
+
+function notifyGmailAuthListeners(): void {
+  const snapshot: GmailAuthState = {
+    hasToken: Boolean(cachedGmailAccessToken),
+    senderEmail: cachedGmailSenderEmail,
+  };
+  for (const listener of gmailAuthListeners) {
+    listener(snapshot);
+  }
+}
+
+if (authInstance) {
+  onAuthStateChanged(authInstance, (user: User | null) => {
+    if (!user) {
+      cachedGmailAccessToken = null;
+      cachedGmailSenderEmail = null;
+      notifyGmailAuthListeners();
+    } else if (!isGmailSigningIn && !cachedGmailAccessToken) {
+      cachedGmailSenderEmail = user.email ?? null;
+      notifyGmailAuthListeners();
+    }
+  });
+}
+
+export function getGmailAuthState(): GmailAuthState {
+  return {
+    hasToken: Boolean(cachedGmailAccessToken),
+    senderEmail: cachedGmailSenderEmail ?? authInstance?.currentUser?.email ?? null,
+  };
+}
+
+export function subscribeGmailAuthState(
+  listener: (state: GmailAuthState) => void
+): () => void {
+  gmailAuthListeners.add(listener);
+  listener(getGmailAuthState());
+  return () => {
+    gmailAuthListeners.delete(listener);
+  };
+}
+
+export function setGmailAuthInFlight(active: boolean): void {
+  isGmailSigningIn = active;
+}
+
+export function captureGoogleCredentialToken(
+  credential: OAuthCredential | null | undefined,
+  senderEmail?: string | null
+): string | null {
+  const token = credential?.accessToken?.trim() || null;
+  if (token) {
+    cachedGmailAccessToken = token;
+    cachedGmailSenderEmail = senderEmail?.trim() || authInstance?.currentUser?.email || null;
+    notifyGmailAuthListeners();
+  }
+  return token;
+}
+
+export function clearGmailAccessToken(): void {
+  cachedGmailAccessToken = null;
+  cachedGmailSenderEmail = null;
+  notifyGmailAuthListeners();
+}
+
+export async function getGmailAccessToken(): Promise<string | null> {
+  return cachedGmailAccessToken;
+}
+
+export async function connectGmailWithGooglePopup(): Promise<{
+  user: User;
+  accessToken: string;
+  senderEmail: string | null;
+}> {
+  if (!authInstance) {
+    throw new Error('Firebase Authentication is not configured in this build.');
+  }
+
+  const gmailProvider = new GoogleAuthProvider();
+  for (const scope of SCOPES) {
+    gmailProvider.addScope(scope);
+  }
+  gmailProvider.setCustomParameters({
+    prompt: 'consent select_account',
+  });
+
+  isGmailSigningIn = true;
+  try {
+    const result = await signInWithPopup(authInstance, gmailProvider);
+    const credential = GoogleAuthProvider.credentialFromResult(result);
+    if (!credential?.accessToken) {
+      throw new Error('Google sign-in completed, but no Gmail send access token was returned.');
+    }
+    cachedGmailAccessToken = credential.accessToken;
+    cachedGmailSenderEmail = result.user?.email ?? null;
+    notifyGmailAuthListeners();
+    return {
+      user: result.user,
+      accessToken: cachedGmailAccessToken,
+      senderEmail: cachedGmailSenderEmail,
+    };
+  } finally {
+    isGmailSigningIn = false;
+  }
+}
 
 export enum OperationType {
   CREATE = 'create',
