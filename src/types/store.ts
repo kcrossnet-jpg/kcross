@@ -156,10 +156,7 @@ export interface OrderEmailNotification {
   subject: string;
   previewText: string;
   sentAt: string;
-  deliveryChannel: 'gmail-api' | 'email-api' | 'webhook' | 'automated-dispatch';
-  gmailMessageId?: string;
-  senderEmail?: string;
-  deliveryWindow?: string;
+  deliveryChannel: 'email-api' | 'webhook' | 'automated-dispatch';
   linkedEndpoint?: string;
   remoteSynced?: boolean;
 }

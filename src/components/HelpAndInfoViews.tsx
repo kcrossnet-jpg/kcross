@@ -27,7 +27,6 @@ import {
   validateContactForm,
 } from '../utils/storeLogic';
 import { buildOrderDeliverySchedule } from '../utils/gmailMime';
-import { GoogleSignInButton } from './GoogleSignInButton';
 import { ProductArt } from './ProductArt';
 import { ProductCard } from './ProductCard';
 import { SocialMediaLinks } from './SocialMediaLinks';
@@ -98,12 +97,6 @@ interface TrackOrderViewProps {
   authReady?: boolean;
   isAuthenticated?: boolean;
   authUserUid?: string | null;
-  hasGmailToken?: boolean;
-  gmailSenderEmail?: string | null;
-  isConnectingGmail?: boolean;
-  autoPromptGmailOnOrder?: boolean;
-  onToggleAutoPromptGmail?: (next: boolean) => void;
-  onConnectGmail?: () => Promise<boolean>;
   onRequireLogin?: () => void;
   onAdvanceOrderStatus?: (
     order: OrderRecord,
@@ -118,12 +111,6 @@ export const TrackOrderView: React.FC<TrackOrderViewProps> = ({
   authReady = true,
   isAuthenticated = true,
   authUserUid = null,
-  hasGmailToken = false,
-  gmailSenderEmail = null,
-  isConnectingGmail = false,
-  autoPromptGmailOnOrder = true,
-  onToggleAutoPromptGmail,
-  onConnectGmail,
   onRequireLogin,
   onAdvanceOrderStatus,
   onTriggerStatusEmail,
@@ -504,17 +491,17 @@ export const TrackOrderView: React.FC<TrackOrderViewProps> = ({
             </div>
           </div>
 
-          {/* Automated Gmail & Delivery Schedule Dispatch Card */}
+          {/* Automated Order Status Emails Card */}
           <div className="rounded-2xl border border-[#EFE3E3] bg-white p-6 space-y-4">
             <div className="flex flex-wrap items-center justify-between gap-2 border-b border-[#F7EAEC] pb-3.5">
               <div className="flex items-center gap-2">
                 <BellRing className="h-4 w-4 text-[#B91C1C]" aria-hidden="true" />
                 <h2 className="font-display text-xl font-medium text-[#241115]">
-                  Gmail Order &amp; Delivery Schedule Alerts
+                  Automated Order Status Emails
                 </h2>
               </div>
               <span className="text-xs text-[#755A60]">
-                Customer Mail ID: <strong className="text-[#241115]">{found.email}</strong>
+                Notification Email: <strong className="text-[#241115]">{found.email}</strong>
               </span>
             </div>
 
@@ -532,45 +519,12 @@ export const TrackOrderView: React.FC<TrackOrderViewProps> = ({
               </div>
             )}
 
-            <div className="flex flex-wrap items-center justify-between gap-3 rounded-xl border border-[#EFE3E3] bg-[#FDFBF9] px-4 py-3 text-xs">
-              <div className="space-y-1">
-                {hasGmailToken ? (
-                  <p className="font-semibold text-[#1E462A]">
-                    Gmail Connected: {gmailSenderEmail || 'Google Account'}
-                  </p>
-                ) : (
-                  <p className="text-[#593E43]">
-                    Connect Google to send order &amp; delivery schedule updates via Gmail API.
-                  </p>
-                )}
-                {onToggleAutoPromptGmail && (
-                  <label className="inline-flex items-center gap-2 cursor-pointer text-[#241115]">
-                    <input
-                      type="checkbox"
-                      checked={autoPromptGmailOnOrder}
-                      onChange={(e) => onToggleAutoPromptGmail(e.target.checked)}
-                      className="h-3.5 w-3.5 accent-[#B91C1C]"
-                    />
-                    <span>Auto-confirm Gmail send on every website order &amp; stage update</span>
-                  </label>
-                )}
-              </div>
-
-              {!hasGmailToken && onConnectGmail && (
-                <GoogleSignInButton
-                  onClick={() => void onConnectGmail()}
-                  disabled={isConnectingGmail}
-                  label={isConnectingGmail ? 'Connecting...' : 'Sign in with Google'}
-                />
-              )}
-            </div>
-
             {notifications.length === 0 ? (
               <div className="rounded-xl border border-[#EFE3E3] bg-[#FDFBF9] p-4 flex flex-wrap items-center justify-between gap-3 text-xs text-[#593E43]">
                 <span>
-                  Gmail order &amp; delivery schedule alerts trigger on order placement and every
-                  status change (<strong>Placed</strong>, <strong>Processing</strong>,{' '}
-                  <strong>Shipped</strong>, <strong>Delivered</strong>).
+                  Status emails dispatch automatically on placement and every stage update (
+                  <strong>Placed</strong>, <strong>Processing</strong>, <strong>Shipped</strong>,{' '}
+                  <strong>Delivered</strong>).
                 </span>
                 {onTriggerStatusEmail && (
                   <button
@@ -579,7 +533,7 @@ export const TrackOrderView: React.FC<TrackOrderViewProps> = ({
                     onClick={() => void handleResendEmail(found)}
                     className="rounded-lg border border-[#241115] bg-white px-3 py-1.5 font-semibold text-[#241115] hover:bg-[#241115] hover:text-white transition-colors"
                   >
-                    Send {getOrderStageLabel(found.status)} Gmail Now
+                    Trigger {getOrderStageLabel(found.status)} Email
                   </button>
                 )}
               </div>
@@ -596,13 +550,12 @@ export const TrackOrderView: React.FC<TrackOrderViewProps> = ({
                         <div className="flex flex-wrap items-center gap-2">
                           <p className="font-semibold text-[#241115]">{notif.subject}</p>
                           <span className="rounded border border-[#C6DFCB] bg-white px-1.5 py-0.5 text-[10px] font-semibold uppercase tracking-wider text-[#1E462A]">
-                            {notif.deliveryChannel === 'gmail-api' ? 'Gmail API' : notif.deliveryChannel}
+                            {notif.deliveryChannel}
                           </span>
                         </div>
                         <p className="text-[#2D5A3B]">{notif.previewText}</p>
                         <p className="text-[11px] text-[#593E43]">
                           To: {notif.recipientEmail} · Stage: <strong>{notif.stage}</strong>
-                          {notif.gmailMessageId ? ` · Gmail ID: ${notif.gmailMessageId}` : ''}
                         </p>
                       </div>
                     </div>
