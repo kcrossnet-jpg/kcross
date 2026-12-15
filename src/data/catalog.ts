@@ -949,6 +949,70 @@ export const BRANDS: BrandInfo[] = [
     specialty: 'Cruelty-free Born This Way undetectable complexion & iconic Lip Injection plumping glosses',
     highlight: 'Born This Way Foundation, Concealer & Lip Injection',
   },
+  {
+    id: 'mancera',
+    name: 'Mancera',
+    origin: 'Paris, France',
+    tier: 'Luxury',
+    specialty: 'Art Deco Parisian haute parfumerie blending Mediterranean citrus, velvet rose, amber & agarwood in signature crystal flacons',
+    highlight: 'Cedrat Boise, Instant Crush, Red Tobacco & Roses Vanille',
+  },
+  {
+    id: 'memo-paris',
+    name: 'Memo Paris',
+    origin: 'Paris, France',
+    tier: 'Luxury',
+    specialty: 'Destination-inspired French haute parfumerie crafting evocative leather, tuberose & spice Eau de Parfum journeys',
+    highlight: 'Irish Leather, African Leather, Marfa & French Leather',
+  },
+  {
+    id: 'montale-paris',
+    name: 'Montale Paris',
+    origin: 'Paris, France',
+    tier: 'Luxury',
+    specialty: 'High-sillage French-Arabian niche perfumes preserved in signature aluminium flacons with rose, oud, vanilla & café accords',
+    highlight: 'Intense Café, Arabians Tonka, Roses Musk & Black Aoud',
+  },
+  {
+    id: 'parfums-de-marly',
+    name: 'Parfums de Marly',
+    origin: 'Paris, France',
+    tier: 'Luxury',
+    specialty: 'Royal 18th-century French equestrian haute parfumerie renowned for Delina florals, Layton & Althaïr signatures',
+    highlight: 'Delina, Layton, Althaïr, Valaya & Herod',
+  },
+  {
+    id: 'xerjoff',
+    name: 'Xerjoff',
+    origin: 'Turin, Italy',
+    tier: 'Luxury',
+    specialty: 'Italian luxury haute parfumerie uniting rare botanicals, Sicilian citrus, Tuscan craft & sculptural crystal flacons',
+    highlight: 'Naxos, Erba Pura, Alexandria II & Tony Iommi',
+  },
+  {
+    id: 'etat-libre-dorange',
+    name: "Etat Libre d'Orange",
+    origin: 'Paris, France',
+    tier: 'Luxury',
+    specialty: 'Avant-garde Parisian perfume house creating bold, playful & unconventional Eau de Parfum signatures',
+    highlight: 'You or Someone Like You, Archives 69, Hermann & Ghost in the Shell',
+  },
+  {
+    id: 'orto-parisi',
+    name: 'Orto Parisi',
+    origin: 'Rome & Amsterdam',
+    tier: 'Luxury',
+    specialty: 'Artisanal Extrait de Parfum creations by Alessandro Gualtieri celebrated for visceral projection & organic intensity',
+    highlight: 'Megamare, Terroni, Bergamask & Boccanera',
+  },
+  {
+    id: 'nishane',
+    name: 'Nishane',
+    origin: 'Istanbul, Turkey',
+    tier: 'Luxury',
+    specialty: 'Istanbul’s celebrated haute parfumerie famed for long-lasting Extrait de Parfum creations blending East and West',
+    highlight: 'Ani, Hacivat, Wūlóng Chá & Hundred Silent Ways',
+  },
 ];
 
 const CORE_PRODUCTS: Product[] = [
@@ -7391,6 +7455,13 @@ const CORE_PRODUCTS: Product[] = [
     reviewCount: 164,
     inStock: true,
     visualForm: "concealer",
+    imageUrl: "https://cdn.shopify.com/s/files/1/0939/2845/6557/files/Ivory_Fair_Radiant_Foundation.png?v=1793689616",
+    galleryImages: [
+      "https://cdn.shopify.com/s/files/1/0939/2845/6557/files/Ivory_Fair_Radiant_Foundation.png?v=1793689616",
+      "https://cdn.shopify.com/s/files/1/0939/2845/6557/files/3_57df1874-6b9b-462f-9735-aed42f486aeb.png?v=1793689614",
+      "https://cdn.shopify.com/s/files/1/0939/2845/6557/files/4_3173bbba-946a-4a68-bcb4-21e3c282d7c0.png?v=1793689614",
+      "https://cdn.shopify.com/s/files/1/0939/2845/6557/files/5_8e78ad1d-7d09-49d3-80db-adbbc669c2c1.png?v=1793689614",
+    ],
     surfaceTone: "#F8EDF2",
     accentTone: "#B8336A",
     description: "Formulated in Italy with essential amino acid lysine to support supple smoothness and Japanese brightness-boosting pigments, this weightless water-resistant high-coverage foundation fills fine lines for an even, satin radiance.",
@@ -7413,6 +7484,13 @@ const CORE_PRODUCTS: Product[] = [
     reviewCount: 142,
     inStock: true,
     visualForm: "concealer",
+    imageUrl: "https://cdn.shopify.com/s/files/1/0939/2845/6557/files/01_4dd35f22-bae0-4528-ab44-d22edbb9ebe0.png?v=1792385415",
+    galleryImages: [
+      "https://cdn.shopify.com/s/files/1/0939/2845/6557/files/01_4dd35f22-bae0-4528-ab44-d22edbb9ebe0.png?v=1792385415",
+      "https://cdn.shopify.com/s/files/1/0939/2845/6557/files/02_6c6bcf2e-c353-45c8-b69a-1b7a0fc106ee.png?v=1792385415",
+      "https://cdn.shopify.com/s/files/1/0939/2845/6557/files/03_085a395c-e896-421c-8c0d-9fe2e19ee396.png?v=1792385414",
+      "https://cdn.shopify.com/s/files/1/0939/2845/6557/files/04_431c5f6d-1d72-4eb2-9202-57081e029ae6.png?v=1792385414",
+    ],
     surfaceTone: "#F8EDF2",
     accentTone: "#B8336A",
     description: "Italian-formulated fluid foundation free of parabens, allergens, and added fragrances. Its refreshing aqua-infusion texture melts effortlessly into skin to mask blemishes and deliver day-to-night water-resistant radiance.",
@@ -7435,6 +7513,11 @@ const CORE_PRODUCTS: Product[] = [
     reviewCount: 196,
     inStock: true,
     visualForm: "lipstick",
+    imageUrl: "https://media6.ppl-media.com/tr:h-750,w-750,c-at_max,dpr-2,q-80/static/img/product/115413/colorbar-full-cover-makeup-stick-warm-beige-003_1_display_1672830706_b19cd165.jpg",
+    galleryImages: [
+      "https://media6.ppl-media.com/tr:h-750,w-750,c-at_max,dpr-2,q-80/static/img/product/115413/colorbar-full-cover-makeup-stick-warm-beige-003_1_display_1672830706_b19cd165.jpg",
+      "https://rukminim3.flixcart.com/image/832/832/concealer/9/g/p/colorbar-full-cover-makeup-stick-original-imadwetxawqhpsmq.jpeg?q=80",
+    ],
     surfaceTone: "#F8EDF2",
     accentTone: "#B8336A",
     description: "Double-duty cream concealer and foundation in a travel-friendly twist stick. Enriched with jojoba oil, shea butter, Vitamin E, and broad-spectrum SPF 30 for non-comedogenic medium-to-high matte coverage.",
@@ -7457,6 +7540,11 @@ const CORE_PRODUCTS: Product[] = [
     reviewCount: 158,
     inStock: true,
     visualForm: "jar",
+    imageUrl: "https://www.bbassets.com/media/uploads/p/l/40173340_1-colorbar-flawless-air-brush-finish-loose-powder.jpg",
+    galleryImages: [
+      "https://www.bbassets.com/media/uploads/p/l/40173340_1-colorbar-flawless-air-brush-finish-loose-powder.jpg",
+      "https://rukmini1.flixcart.com/image/1500/1500/bronzer/x/q/x/colorbar-flawless-air-brush-finish-loose-powder-original-imaephshpvwetvzq.jpeg?q=70",
+    ],
     surfaceTone: "#F8EDF2",
     accentTone: "#B8336A",
     description: "Italian-milled weightless loose setting powder engineered to absorb sweat and excess sebum while diffusing imperfections with micro-fine light-reflecting particles—crease-free and flashback-safe even in high humidity.",
@@ -7479,6 +7567,13 @@ const CORE_PRODUCTS: Product[] = [
     reviewCount: 224,
     inStock: true,
     visualForm: "jar",
+    imageUrl: "https://cdn.shopify.com/s/files/1/0939/2845/6557/files/01_c7f2a39e-d142-402b-a80e-c86d50bc49d4.png?v=1796201819",
+    galleryImages: [
+      "https://cdn.shopify.com/s/files/1/0939/2845/6557/files/01_c7f2a39e-d142-402b-a80e-c86d50bc49d4.png?v=1796201819",
+      "https://cdn.shopify.com/s/files/1/0939/2845/6557/files/02_a74aa1dd-cbaf-48c6-a9f5-6e2500b2aad6.png?v=1791357059",
+      "https://cdn.shopify.com/s/files/1/0939/2845/6557/files/3_6d0e0781-3022-44fc-aa2a-5e3832f17db1.png?v=1791357059",
+      "https://cdn.shopify.com/s/files/1/0939/2845/6557/files/4_04e926c6-a63b-44e4-adfa-7b31df43a7b8.png?v=1791357059",
+    ],
     surfaceTone: "#F8EDF2",
     accentTone: "#B8336A",
     description: "Micro-silky Italian powder blush that hugs cheeks with a buildable velvet veil and extreme-adhesion pigments—paraben-free, mineral-oil-free, and effortlessly blendable from subtle flush to sculpted radiance.",
@@ -7501,6 +7596,12 @@ const CORE_PRODUCTS: Product[] = [
     reviewCount: 289,
     inStock: true,
     visualForm: "lipstick",
+    imageUrl: "https://cdn.shopify.com/s/files/1/0939/2845/6557/files/kpln013_2_6ab860ee-7fe3-4790-b915-a34ca1ccdea6_d6fhxtdx0wsnfdn0_1.jpg?v=1794909066",
+    galleryImages: [
+      "https://cdn.shopify.com/s/files/1/0939/2845/6557/files/kpln013_2_6ab860ee-7fe3-4790-b915-a34ca1ccdea6_d6fhxtdx0wsnfdn0_1.jpg?v=1794909066",
+      "https://cdn.shopify.com/s/files/1/0939/2845/6557/files/kiss-proof-closeimg_4_rqlkykgwvl6b0rou_ku6ubwghl3jlfihr_f29d3905-b712-4a0d-b1c9-9c328091ff66.png?v=1794909066",
+      "https://cdn.shopify.com/s/files/1/0939/2845/6557/files/kissproof-swatches_15_1_8_1_ydt6uortuohv7sap_phsall9ohh0dza6y_16206eda-8754-446a-908a-8e60125094b3.png?v=1794909066",
+    ],
     surfaceTone: "#F8EDF2",
     accentTone: "#B8336A",
     description: "Iconic liquid-to-matte Colorbar lip color formulated with Vitamin E and high-stay volatile oils for zero feathering, smudge-proof all-day wear, and a weightless velvety finish.",
@@ -7523,6 +7624,11 @@ const CORE_PRODUCTS: Product[] = [
     reviewCount: 118,
     inStock: true,
     visualForm: "lipstick",
+    imageUrl: "https://media6.ppl-media.com/tr:h-750,w-750,c-at_max,dpr-2,q-80/static/img/product/206607/colorbar-cosmetics-born-to-glow-lipcolor-bloom-bgl008_2_display_1602391907_25fe1e9b.jpg",
+    galleryImages: [
+      "https://media6.ppl-media.com/tr:h-750,w-750,c-at_max,dpr-2,q-80/static/img/product/206607/colorbar-cosmetics-born-to-glow-lipcolor-bloom-bgl008_2_display_1602391907_25fe1e9b.jpg",
+      "https://rukminim3.flixcart.com/image/832/832/kesv0y80/lipstick/y/h/b/2-5-born-to-glow-lipcolor-colorbar-cosmetics-original-imafvezwwg4jfwrm.jpeg?q=80",
+    ],
     surfaceTone: "#F8EDF2",
     accentTone: "#B8336A",
     description: "Cushiony luminous lipcolor infused with conditioning plant waxes and light-catching pigments that wrap lips in vivid, non-sticky satin sheen and supple moisture.",
@@ -7545,6 +7651,12 @@ const CORE_PRODUCTS: Product[] = [
     reviewCount: 94,
     inStock: true,
     visualForm: "lipstick",
+    imageUrl: "https://assets.myntassets.com/h_1440,q_75,w_1080/v1/assets/images/10730012/2019/10/22/07cffc79-2940-4a76-824d-5ac520af5bf21571745531110-Drama-Blast-Lipstick-Flash-dancer-7011571745530669-1.jpg",
+    galleryImages: [
+      "https://assets.myntassets.com/h_1440,q_75,w_1080/v1/assets/images/10730012/2019/10/22/07cffc79-2940-4a76-824d-5ac520af5bf21571745531110-Drama-Blast-Lipstick-Flash-dancer-7011571745530669-1.jpg",
+      "https://assets.myntassets.com/h_1440,q_75,w_1080/v1/assets/images/10730000/2019/10/22/815dc281-75ec-4728-957d-c6195cd15c391571745484986-Drama-Blast-Lipstick-My-Pixie-201571745484552-1.jpg",
+      "https://rukmini1.flixcart.com/image/1500/1500/k1pbpu80/lipstick/6/z/a/3-5-drama-blast-lipstick-colorbar-original-imafh849tykbwu2u.jpeg?q=70",
+    ],
     surfaceTone: "#F8EDF2",
     accentTone: "#B8336A",
     description: "High-drama, single-swipe couture lipstick packed with saturated mineral pigments and lip-smoothing emollients for sculpted definition and plush crease-free comfort.",
@@ -7567,6 +7679,11 @@ const CORE_PRODUCTS: Product[] = [
     reviewCount: 132,
     inStock: true,
     visualForm: "lipstick",
+    imageUrl: "https://www.bbassets.com/media/uploads/p/l/40173404_2-colorbar-diva-lipstick.jpg",
+    galleryImages: [
+      "https://www.bbassets.com/media/uploads/p/l/40173404_2-colorbar-diva-lipstick.jpg",
+      "https://rukmini1.flixcart.com/image/1500/1500/jpr86fk0/lipstick/f/c/y/4-2-creme-touch-lipstick-colorbar-original-imafbxd2efwsymfc.jpeg?q=70",
+    ],
     surfaceTone: "#F8EDF2",
     accentTone: "#B8336A",
     description: "Rich creamy everyday bullet lipstick combining butter-soft glide with nourishing vitamin conditioners for smooth, fade-resistant colour without parching.",
@@ -7589,6 +7706,13 @@ const CORE_PRODUCTS: Product[] = [
     reviewCount: 205,
     inStock: true,
     visualForm: "concealer",
+    imageUrl: "https://cdn.shopify.com/s/files/1/0939/2845/6557/files/1_2a4de64e-450d-491f-9b8e-a870853484c8.png?v=1793006884",
+    galleryImages: [
+      "https://cdn.shopify.com/s/files/1/0939/2845/6557/files/1_2a4de64e-450d-491f-9b8e-a870853484c8.png?v=1793006884",
+      "https://cdn.shopify.com/s/files/1/0939/2845/6557/files/2_204efb92-7455-4138-b945-1b970fc4d28a.png?v=1793006884",
+      "https://cdn.shopify.com/s/files/1/0939/2845/6557/files/3_226a0c59-be72-49d5-a8c8-75efd6c250f2.png?v=1793006884",
+      "https://cdn.shopify.com/s/files/1/0939/2845/6557/files/4_45581c50-d6ba-46dc-b3c4-1375a7f8a821.png?v=1793006884",
+    ],
     surfaceTone: "#F8EDF2",
     accentTone: "#B8336A",
     description: "Ophthalmologically tested quick-dry matte liquid eyeliner engineered to resist water, humidity, and smudging for up to 16 hours—free of parabens, mineral oils, and formaldehydes.",
@@ -7611,6 +7735,13 @@ const CORE_PRODUCTS: Product[] = [
     reviewCount: 264,
     inStock: true,
     visualForm: "serum",
+    imageUrl: "https://cdn.shopify.com/s/files/1/0939/2845/6557/files/LNLPAN105_01.webp?v=1758774590",
+    galleryImages: [
+      "https://cdn.shopify.com/s/files/1/0939/2845/6557/files/LNLPAN105_01.webp?v=1758774590",
+      "https://cdn.shopify.com/s/files/1/0939/2845/6557/files/LNLPAN105_02.webp?v=1758774562",
+      "https://cdn.shopify.com/s/files/1/0939/2845/6557/files/LNLPAN105_03.webp?v=1758774612",
+      "https://cdn.shopify.com/s/files/1/0939/2845/6557/files/LNLPAN105_04.webp?v=1758774562",
+    ],
     surfaceTone: "#F8EDF2",
     accentTone: "#B8336A",
     description: "Expansive collection of 316 high-shine crèmes, neutrals, bold reds, pearls, chromes, and Arteffects nail enamels delivering one-coat opacity, smooth self-leveling colour, and chip-resistant wear without harsh yellowing plasticizers.",
@@ -7633,6 +7764,13 @@ const CORE_PRODUCTS: Product[] = [
     reviewCount: 418,
     inStock: true,
     visualForm: "serum",
+    imageUrl: "https://cdn.shopify.com/s/files/1/0939/2845/6557/files/NVNLFX263_01.webp?v=1764843100",
+    galleryImages: [
+      "https://cdn.shopify.com/s/files/1/0939/2845/6557/files/NVNLFX263_01.webp?v=1764843100",
+      "https://cdn.shopify.com/s/files/1/0939/2845/6557/files/NVNLFX263_02.webp?v=1764843100",
+      "https://cdn.shopify.com/s/files/1/0939/2845/6557/files/NVNLFX263_03.webp?v=1764843100",
+      "https://cdn.shopify.com/s/files/1/0939/2845/6557/files/NVNLDX221_02.webp?v=1764843100",
+    ],
     surfaceTone: "#F8EDF2",
     accentTone: "#B8336A",
     description: "Full spectrum of 59 luminous crèmes, ocean blues, botanical greens, pearls, and multi-dimensional glitter enamels engineered for even fan-brush payoff and glass-like gleam.",
@@ -7655,6 +7793,13 @@ const CORE_PRODUCTS: Product[] = [
     reviewCount: 87,
     inStock: true,
     visualForm: "serum",
+    imageUrl: "https://cdn.shopify.com/s/files/1/0939/2845/6557/files/LNLA97_02.webp?v=1758708990",
+    galleryImages: [
+      "https://cdn.shopify.com/s/files/1/0939/2845/6557/files/LNLA97_02.webp?v=1758708990",
+      "https://cdn.shopify.com/s/files/1/0939/2845/6557/files/LNLA93_01.webp?v=1758790737",
+      "https://cdn.shopify.com/s/files/1/0939/2845/6557/files/LNLA93_02.webp?v=1758790737",
+      "https://cdn.shopify.com/s/files/1/0939/2845/6557/files/LNLA93_03.webp?v=1758708872",
+    ],
     surfaceTone: "#F8EDF2",
     accentTone: "#B8336A",
     description: "Editorial special-effects gold metallic shimmer lacquer designed to wear opaque in two coats or layer over dark crèmes for instant statement nail art.",
@@ -75873,7 +76018,14652 @@ export const CHICCO_IMPORT_PRODUCTS: Product[] = [
   }
 ];
 
-export const PRODUCTS: Product[] = [...CORE_PRODUCTS, ...ALAN_TRUMAN_PRODUCTS, ...LOREAL_PRO_PRODUCTS, ...WELLA_PRO_PRODUCTS, ...MOM_BABY_IMPORT_PRODUCTS, ...TIGI_BED_HEAD_PRODUCTS, ...CERAVE_IMPORT_PRODUCTS, ...SALLY_HANSEN_PRODUCTS, ...BIOTOP_PRODUCTS, ...JIMMY_CHOO_IMPORT_PRODUCTS, ...SUGAR_COSMETICS_PRODUCTS, ...LATTAFA_PRODUCTS, ...FRENCH_AVENUE_PRODUCTS, ...KERASTASE_PRODUCTS, ...WAHL_PRODUCTS, ...SCHWARZKOPF_PRO_IMPORT_PRODUCTS, ...PRADA_IMPORT_PRODUCTS, ...LA_ROCHE_POSAY_IMPORT_PRODUCTS, ...MOROCCANOIL_PRODUCTS, ...CANTU_IMPORT_PRODUCTS, ...THE_ORDINARY_IMPORT_PRODUCTS, ...NARS_PRODUCTS, ...TARTE_PRODUCTS, ...NATASHA_DENONA_PRODUCTS, ...FENTY_BEAUTY_PRODUCTS, ...TOO_FACED_PRODUCTS, ...COLORBAR_IMPORT_PRODUCTS, ...BIGEN_IMPORT_PRODUCTS, ...CETAPHIL_IMPORT_PRODUCTS, ...AVEENO_IMPORT_PRODUCTS, ...CETAPHIL_BABY_IMPORT_PRODUCTS, ...SUAVE_KIDS_IMPORT_PRODUCTS, ...CHICCO_IMPORT_PRODUCTS];
+
+export const MANCERA_IMPORT_PRODUCTS: Product[] = [
+  {
+    "id": "bf-2423",
+    "slug": "mancera-pearl",
+    "brand": "Mancera",
+    "name": "Pearl Eau de Parfum (120 ml)",
+    "subtitle": "120 ml · Bergamot, Fig, Green Apple",
+    "category": "fragrance",
+    "subCategory": "Eau de Parfum",
+    "price": 12670,
+    "mrp": 18100,
+    "rating": 4.6,
+    "reviewCount": 24,
+    "inStock": true,
+    "tag": "Luxury",
+    "visualForm": "perfume",
+    "imageUrl": "https://cdn.shopify.com/s/files/1/0504/5239/8270/files/Pearl.jpg",
+    "galleryImages": [
+      "https://cdn.shopify.com/s/files/1/0504/5239/8270/files/Pearl.jpg"
+    ],
+    "surfaceTone": "#F8F4EC",
+    "accentTone": "#B88A3B",
+    "description": "A cologne: An absolutely chic creation with a mix of bewitching rose and jasmine, evoking a soft and sweet essence.",
+    "howToUse": "Mist lightly onto warm pulse points at the wrists, neck, and collarbones without rubbing.",
+    "keyIngredients": [
+      "Bergamot",
+      "Fig",
+      "Green Apple",
+      "White Peach"
+    ],
+    "variants": [
+      {
+        "label": "120 ml",
+        "price": 12670,
+        "mrp": 18100
+      }
+    ]
+  },
+  {
+    "id": "bf-2424",
+    "slug": "mancera-feminity",
+    "brand": "Mancera",
+    "name": "Feminity Eau de Parfum (120 ml)",
+    "subtitle": "120 ml · Tangerine, Pink Pepper, Black Coffee",
+    "category": "fragrance",
+    "subCategory": "Eau de Parfum",
+    "price": 11152,
+    "mrp": 16400,
+    "rating": 4.7,
+    "reviewCount": 41,
+    "inStock": true,
+    "tag": "Weekly Deal",
+    "visualForm": "perfume",
+    "imageUrl": "https://cdn.shopify.com/s/files/1/0504/5239/8270/files/Feminity.jpg",
+    "galleryImages": [
+      "https://cdn.shopify.com/s/files/1/0504/5239/8270/files/Feminity.jpg"
+    ],
+    "surfaceTone": "#F8F4EC",
+    "accentTone": "#B88A3B",
+    "description": "Powdery and fruity, sumptuous delight and seductive. A fragrant tribute to feminity, perfect to reveal your aura.",
+    "howToUse": "Mist lightly onto warm pulse points at the wrists, neck, and collarbones without rubbing.",
+    "keyIngredients": [
+      "Tangerine",
+      "Pink Pepper",
+      "Black Coffee",
+      "Violet"
+    ],
+    "variants": [
+      {
+        "label": "120 ml",
+        "price": 11152,
+        "mrp": 16400
+      }
+    ]
+  },
+  {
+    "id": "bf-2425",
+    "slug": "mancera-cherry-cherry",
+    "brand": "Mancera",
+    "name": "Cherry Cherry Eau de Parfum (120 ml)",
+    "subtitle": "120 ml · Black Cherry, Bergamot, Lemon",
+    "category": "fragrance",
+    "subCategory": "Eau de Parfum",
+    "price": 11505,
+    "mrp": 17700,
+    "rating": 4.8,
+    "reviewCount": 58,
+    "inStock": true,
+    "tag": "New",
+    "visualForm": "perfume",
+    "imageUrl": "https://cdn.shopify.com/s/files/1/0504/5239/8270/files/CherryCherry120ml.jpg",
+    "galleryImages": [
+      "https://cdn.shopify.com/s/files/1/0504/5239/8270/files/CherryCherry120ml.jpg"
+    ],
+    "surfaceTone": "#F8F4EC",
+    "accentTone": "#B88A3B",
+    "description": "A lush, juicy cherry gourmand wrapped in soft florals and sweet vanilla, brightened by citrus and anchored by clean musk.",
+    "howToUse": "Mist lightly onto warm pulse points at the wrists, neck, and collarbones without rubbing.",
+    "keyIngredients": [
+      "Black Cherry",
+      "Bergamot",
+      "Lemon",
+      "Patchouli"
+    ],
+    "variants": [
+      {
+        "label": "120 ml",
+        "price": 11505,
+        "mrp": 17700
+      }
+    ]
+  },
+  {
+    "id": "bf-2426",
+    "slug": "mancera-aoud-black-candy",
+    "brand": "Mancera",
+    "name": "Aoud Black Candy Eau de Parfum (100 ml)",
+    "subtitle": "100 ml · Licorice, Mint, Rose",
+    "category": "fragrance",
+    "subCategory": "Eau de Parfum",
+    "price": 10168,
+    "mrp": 16400,
+    "rating": 4.9,
+    "reviewCount": 75,
+    "inStock": true,
+    "tag": "Bestseller",
+    "visualForm": "perfume",
+    "imageUrl": "https://cdn.shopify.com/s/files/1/0504/5239/8270/files/AoudBlackCandy.jpg",
+    "galleryImages": [
+      "https://cdn.shopify.com/s/files/1/0504/5239/8270/files/AoudBlackCandy.jpg"
+    ],
+    "surfaceTone": "#F8F4EC",
+    "accentTone": "#B88A3B",
+    "description": "Top Notes Licorice, Mint Heart Notes Amber, Rose Base Notes Sweet notes, White Musk Olfactive Family Oriental Vanilla",
+    "howToUse": "Mist lightly onto warm pulse points at the wrists, neck, and collarbones without rubbing.",
+    "keyIngredients": [
+      "Licorice",
+      "Mint",
+      "Rose",
+      "Sweet"
+    ],
+    "variants": [
+      {
+        "label": "100 ml",
+        "price": 10168,
+        "mrp": 16400
+      }
+    ]
+  },
+  {
+    "id": "bf-2427",
+    "slug": "mancera-coco-vanille",
+    "brand": "Mancera",
+    "name": "Coco Vanille Eau de Parfum (120 ml)",
+    "subtitle": "120 ml · Coconut, White Peach, Ylang-Ylang",
+    "category": "fragrance",
+    "subCategory": "Eau de Parfum",
+    "price": 9900,
+    "mrp": 16500,
+    "rating": 4.6,
+    "reviewCount": 92,
+    "inStock": true,
+    "tag": "Luxury",
+    "visualForm": "perfume",
+    "imageUrl": "https://cdn.shopify.com/s/files/1/0504/5239/8270/files/Coco-Vanille.jpg",
+    "galleryImages": [
+      "https://cdn.shopify.com/s/files/1/0504/5239/8270/files/Coco-Vanille.jpg"
+    ],
+    "surfaceTone": "#F8F4EC",
+    "accentTone": "#B88A3B",
+    "description": "Sweet and innocent, yet dangerous and seductive. Addiction never smelled so gorgeous.",
+    "howToUse": "Mist lightly onto warm pulse points at the wrists, neck, and collarbones without rubbing.",
+    "keyIngredients": [
+      "Coconut",
+      "White Peach",
+      "Ylang-Ylang",
+      "Tiare Flower"
+    ],
+    "variants": [
+      {
+        "label": "120 ml",
+        "price": 9900,
+        "mrp": 16500
+      }
+    ]
+  },
+  {
+    "id": "bf-2428",
+    "slug": "mancera-deep-forest",
+    "brand": "Mancera",
+    "name": "Deep Forest Eau de Parfum (100 ml)",
+    "subtitle": "100 ml · Beragmot, Orange, Insence",
+    "category": "fragrance",
+    "subCategory": "Eau de Parfum",
+    "price": 9570,
+    "mrp": 16500,
+    "rating": 4.7,
+    "reviewCount": 109,
+    "inStock": true,
+    "tag": "Weekly Deal",
+    "visualForm": "perfume",
+    "imageUrl": "https://cdn.shopify.com/s/files/1/0504/5239/8270/files/DeepForest.jpg",
+    "galleryImages": [
+      "https://cdn.shopify.com/s/files/1/0504/5239/8270/files/DeepForest.jpg"
+    ],
+    "surfaceTone": "#F8F4EC",
+    "accentTone": "#B88A3B",
+    "description": "Top Notes Beragmot, Orange, Insence, Cinnamon, Clove, Oud, leather Heart Notes Bulgarian Rose, Orange Blossom, Violet Base Notes Amber, Vanilla pods, Sandalwood, Vetiver, White musk Olfactive Family Leather, Woody",
+    "howToUse": "Mist lightly onto warm pulse points at the wrists, neck, and collarbones without rubbing.",
+    "keyIngredients": [
+      "Beragmot",
+      "Orange",
+      "Insence",
+      "Cinnamon"
+    ],
+    "variants": [
+      {
+        "label": "100 ml",
+        "price": 9570,
+        "mrp": 16500
+      }
+    ]
+  },
+  {
+    "id": "bf-2429",
+    "slug": "mancera-tonka-cola",
+    "brand": "Mancera",
+    "name": "Tonka Cola Eau de Parfum (120 ml)",
+    "subtitle": "120 ml · Sicilian Lemon, Nutmeg, Cinnamon Stick",
+    "category": "fragrance",
+    "subCategory": "Eau de Parfum",
+    "price": 9020,
+    "mrp": 16400,
+    "rating": 4.8,
+    "reviewCount": 126,
+    "inStock": true,
+    "tag": "New",
+    "visualForm": "perfume",
+    "imageUrl": "https://cdn.shopify.com/s/files/1/0504/5239/8270/files/TonkaCola.jpg",
+    "galleryImages": [
+      "https://cdn.shopify.com/s/files/1/0504/5239/8270/files/TonkaCola.jpg"
+    ],
+    "surfaceTone": "#F8F4EC",
+    "accentTone": "#B88A3B",
+    "description": "On the trail of this famous spearhead of pop culture, invented in the United States, we followed in the footsteps of caravans, travelers and kola nut merchants. This journey took us from the hectic modernity of the world's great metropolises to the warm plains of the sunset empires, where the tonka bean awaited us. Sweet and engaging, pop and elegant, Tonka Cola will catch you in the moment.",
+    "howToUse": "Mist lightly onto warm pulse points at the wrists, neck, and collarbones without rubbing.",
+    "keyIngredients": [
+      "Sicilian Lemon",
+      "Nutmeg",
+      "Cinnamon Stick",
+      "Black Cherry"
+    ],
+    "variants": [
+      {
+        "label": "120 ml",
+        "price": 9020,
+        "mrp": 16400
+      }
+    ]
+  },
+  {
+    "id": "bf-2430",
+    "slug": "mancera-roses-jasmine",
+    "brand": "Mancera",
+    "name": "Roses Jasmine Eau de Parfum (100 ml)",
+    "subtitle": "100 ml · Pear, Grass, lemon",
+    "category": "fragrance",
+    "subCategory": "Eau de Parfum",
+    "price": 11550,
+    "mrp": 16500,
+    "rating": 4.9,
+    "reviewCount": 143,
+    "inStock": true,
+    "tag": "Bestseller",
+    "visualForm": "perfume",
+    "imageUrl": "https://cdn.shopify.com/s/files/1/0504/5239/8270/files/RosesJasmine.jpg",
+    "galleryImages": [
+      "https://cdn.shopify.com/s/files/1/0504/5239/8270/files/RosesJasmine.jpg"
+    ],
+    "surfaceTone": "#F8F4EC",
+    "accentTone": "#B88A3B",
+    "description": "Top Notes Pear, Grass, lemon, Mandarin Heart Notes Jasmine, Rose, Orange blossom, Patchouli Base Notes White Musk, Oakmoss, Cedar Olfactive Family Floral",
+    "howToUse": "Mist lightly onto warm pulse points at the wrists, neck, and collarbones without rubbing.",
+    "keyIngredients": [
+      "Pear",
+      "Grass",
+      "lemon",
+      "Mandarin"
+    ],
+    "variants": [
+      {
+        "label": "100 ml",
+        "price": 11550,
+        "mrp": 16500
+      }
+    ]
+  },
+  {
+    "id": "bf-2431",
+    "slug": "mancera-aoud-violet",
+    "brand": "Mancera",
+    "name": "Aoud Violet Eau de Parfum (120 ml)",
+    "subtitle": "120 ml · Bergamot, Spices, Fresh Herbs",
+    "category": "fragrance",
+    "subCategory": "Eau de Parfum",
+    "price": 11220,
+    "mrp": 16500,
+    "rating": 4.6,
+    "reviewCount": 160,
+    "inStock": true,
+    "tag": "Luxury",
+    "visualForm": "perfume",
+    "imageUrl": "https://cdn.shopify.com/s/files/1/0504/5239/8270/files/AoudViolet.jpg",
+    "galleryImages": [
+      "https://cdn.shopify.com/s/files/1/0504/5239/8270/files/AoudViolet.jpg"
+    ],
+    "surfaceTone": "#F8F4EC",
+    "accentTone": "#B88A3B",
+    "description": "Violet, bergamot and oakmoss in a patchouli base. Freshness and timeless elegance.",
+    "howToUse": "Mist lightly onto warm pulse points at the wrists, neck, and collarbones without rubbing.",
+    "keyIngredients": [
+      "Bergamot",
+      "Spices",
+      "Fresh Herbs",
+      "Violet"
+    ],
+    "variants": [
+      {
+        "label": "120 ml",
+        "price": 11220,
+        "mrp": 16500
+      }
+    ]
+  },
+  {
+    "id": "bf-2432",
+    "slug": "mancera-vetiver-sensuel",
+    "brand": "Mancera",
+    "name": "Vetiver sensuel Eau de Parfum (120 ml)",
+    "subtitle": "120 ml · Lemon, Orange, Bergamot",
+    "category": "fragrance",
+    "subCategory": "Eau de Parfum",
+    "price": 10660,
+    "mrp": 16400,
+    "rating": 4.7,
+    "reviewCount": 37,
+    "inStock": true,
+    "tag": "Weekly Deal",
+    "visualForm": "perfume",
+    "imageUrl": "https://cdn.shopify.com/s/files/1/0504/5239/8270/files/VetiverSensual.jpg",
+    "galleryImages": [
+      "https://cdn.shopify.com/s/files/1/0504/5239/8270/files/VetiverSensual.jpg"
+    ],
+    "surfaceTone": "#F8F4EC",
+    "accentTone": "#B88A3B",
+    "description": "The scent of piquant grass and flowers waking up after a warm rain reveals a woody and ambery vetiver. A zen, modern and resolutely masculine fragrance.",
+    "howToUse": "Mist lightly onto warm pulse points at the wrists, neck, and collarbones without rubbing.",
+    "keyIngredients": [
+      "Lemon",
+      "Orange",
+      "Bergamot",
+      "Lime"
+    ],
+    "variants": [
+      {
+        "label": "120 ml",
+        "price": 10660,
+        "mrp": 16400
+      }
+    ]
+  },
+  {
+    "id": "bf-2433",
+    "slug": "mancera-black-vanilla",
+    "brand": "Mancera",
+    "name": "Black Vanilla Eau de Parfum (120 ml)",
+    "subtitle": "120 ml · Bergamot, Blackcurrant, Coconut",
+    "category": "fragrance",
+    "subCategory": "Eau de Parfum",
+    "price": 11222,
+    "mrp": 18100,
+    "rating": 4.8,
+    "reviewCount": 54,
+    "inStock": true,
+    "tag": "New",
+    "visualForm": "perfume",
+    "imageUrl": "https://cdn.shopify.com/s/files/1/0504/5239/8270/files/BlackVanilla.jpg",
+    "galleryImages": [
+      "https://cdn.shopify.com/s/files/1/0504/5239/8270/files/BlackVanilla.jpg"
+    ],
+    "surfaceTone": "#F8F4EC",
+    "accentTone": "#B88A3B",
+    "description": "Black is deep and intense. The Madagascar vanilla exalts its power in this woody floral blend. A divine, addictive and solar fragrance.",
+    "howToUse": "Mist lightly onto warm pulse points at the wrists, neck, and collarbones without rubbing.",
+    "keyIngredients": [
+      "Bergamot",
+      "Blackcurrant",
+      "Coconut",
+      "White Peach"
+    ],
+    "variants": [
+      {
+        "label": "120 ml",
+        "price": 11222,
+        "mrp": 18100
+      }
+    ]
+  },
+  {
+    "id": "bf-2434",
+    "slug": "mancera-royal-vanilla",
+    "brand": "Mancera",
+    "name": "Royal Vanilla Eau de Parfum (120 ml)",
+    "subtitle": "120 ml · Citrus Fruits, Pink Rhubarb Leaves, Caramel",
+    "category": "fragrance",
+    "subCategory": "Eau de Parfum",
+    "price": 10980,
+    "mrp": 18300,
+    "rating": 4.9,
+    "reviewCount": 71,
+    "inStock": true,
+    "tag": "Bestseller",
+    "visualForm": "perfume",
+    "imageUrl": "https://cdn.shopify.com/s/files/1/0504/5239/8270/files/Royal-vanilla.jpg",
+    "galleryImages": [
+      "https://cdn.shopify.com/s/files/1/0504/5239/8270/files/Royal-vanilla.jpg"
+    ],
+    "surfaceTone": "#F8F4EC",
+    "accentTone": "#B88A3B",
+    "description": "Vanilla envelops us with a sensuality sublimed by Orange Blossom, Violet and Rose. To match the radiant heat of Toffee and Patchouli Leaves, the acidulous sweetness of the Rhubarb is essential in this delicate delicacy. A fragrance that does not lack temperament.",
+    "howToUse": "Mist lightly onto warm pulse points at the wrists, neck, and collarbones without rubbing.",
+    "keyIngredients": [
+      "Citrus Fruits",
+      "Pink Rhubarb Leaves",
+      "Caramel",
+      "Rose Petals"
+    ],
+    "variants": [
+      {
+        "label": "120 ml",
+        "price": 10980,
+        "mrp": 18300
+      }
+    ]
+  },
+  {
+    "id": "bf-2435",
+    "slug": "mancera-lemon-line",
+    "brand": "Mancera",
+    "name": "Lemon Line Eau de Parfum (120 ml)",
+    "subtitle": "120 ml · Fresh Lavender, White Flowers, Geranium",
+    "category": "fragrance",
+    "subCategory": "Eau de Parfum",
+    "price": 10498,
+    "mrp": 18100,
+    "rating": 4.6,
+    "reviewCount": 88,
+    "inStock": true,
+    "tag": "Luxury",
+    "visualForm": "perfume",
+    "imageUrl": "https://cdn.shopify.com/s/files/1/0504/5239/8270/files/LemonLine.jpg",
+    "galleryImages": [
+      "https://cdn.shopify.com/s/files/1/0504/5239/8270/files/LemonLine.jpg"
+    ],
+    "surfaceTone": "#F8F4EC",
+    "accentTone": "#B88A3B",
+    "description": "A cologne: citrus, lavender and oakmoss. A testament to the energizing, sensual power of citrus, Lemon Line proves that simplicity can be incredibly sexy.",
+    "howToUse": "Mist lightly onto warm pulse points at the wrists, neck, and collarbones without rubbing.",
+    "keyIngredients": [
+      "Fresh Lavender",
+      "White Flowers",
+      "Geranium",
+      "Sensual White Musk"
+    ],
+    "variants": [
+      {
+        "label": "120 ml",
+        "price": 10498,
+        "mrp": 18100
+      }
+    ]
+  },
+  {
+    "id": "bf-2436",
+    "slug": "mancera-holidays",
+    "brand": "Mancera",
+    "name": "Holidays Eau de Parfum (120 ml)",
+    "subtitle": "120 ml · Sparkling Bergamot, Coconut, Tiare Flower",
+    "category": "fragrance",
+    "subCategory": "Eau de Parfum",
+    "price": 9075,
+    "mrp": 16500,
+    "rating": 4.7,
+    "reviewCount": 105,
+    "inStock": true,
+    "tag": "Weekly Deal",
+    "visualForm": "perfume",
+    "imageUrl": "https://cdn.shopify.com/s/files/1/0504/5239/8270/files/Holidays.jpg",
+    "galleryImages": [
+      "https://cdn.shopify.com/s/files/1/0504/5239/8270/files/Holidays.jpg"
+    ],
+    "surfaceTone": "#F8F4EC",
+    "accentTone": "#B88A3B",
+    "description": "A beautiful « chypre » refreshed by soft marine notes lightened up by coconut and vanilla..",
+    "howToUse": "Mist lightly onto warm pulse points at the wrists, neck, and collarbones without rubbing.",
+    "keyIngredients": [
+      "Sparkling Bergamot",
+      "Coconut",
+      "Tiare Flower",
+      "Ylang-Ylang"
+    ],
+    "variants": [
+      {
+        "label": "120 ml",
+        "price": 9075,
+        "mrp": 16500
+      }
+    ]
+  },
+  {
+    "id": "bf-2437",
+    "slug": "mancera-indian-dream",
+    "brand": "Mancera",
+    "name": "Indian Dream Eau de Parfum (120 ml)",
+    "subtitle": "120 ml · Geranium, Heliotrope, Orange Blossom",
+    "category": "fragrance",
+    "subCategory": "Eau de Parfum",
+    "price": 11480,
+    "mrp": 16400,
+    "rating": 4.8,
+    "reviewCount": 122,
+    "inStock": true,
+    "tag": "New",
+    "visualForm": "perfume",
+    "imageUrl": "https://cdn.shopify.com/s/files/1/0504/5239/8270/files/IndianDream.jpg",
+    "galleryImages": [
+      "https://cdn.shopify.com/s/files/1/0504/5239/8270/files/IndianDream.jpg"
+    ],
+    "surfaceTone": "#F8F4EC",
+    "accentTone": "#B88A3B",
+    "description": "Flowers exude their affluence in this journey through the heart of India. A sumptuous and romantic amber floral with all the resplendent opulence of the Maharanis. The \"jasmine - rose - orange blossom\" heart captivates us with its vanilla nuance and reveals a bewitching woody and musky base note.",
+    "howToUse": "Mist lightly onto warm pulse points at the wrists, neck, and collarbones without rubbing.",
+    "keyIngredients": [
+      "Geranium",
+      "Heliotrope",
+      "Orange Blossom",
+      "Jasmine"
+    ],
+    "variants": [
+      {
+        "label": "120 ml",
+        "price": 11480,
+        "mrp": 16400
+      }
+    ]
+  },
+  {
+    "id": "bf-2438",
+    "slug": "mancera-red-tobacco",
+    "brand": "Mancera",
+    "name": "Red Tobacco Eau de Parfum (120 ml)",
+    "subtitle": "120 ml · Saffron, Cinnamon, Incense",
+    "category": "fragrance",
+    "subCategory": "Eau de Parfum",
+    "price": 12444,
+    "mrp": 18300,
+    "rating": 4.9,
+    "reviewCount": 139,
+    "inStock": true,
+    "tag": "Bestseller",
+    "visualForm": "perfume",
+    "imageUrl": "https://cdn.shopify.com/s/files/1/0504/5239/8270/files/Red-Tobacco.jpg",
+    "galleryImages": [
+      "https://cdn.shopify.com/s/files/1/0504/5239/8270/files/Red-Tobacco.jpg"
+    ],
+    "surfaceTone": "#F8F4EC",
+    "accentTone": "#B88A3B",
+    "description": "Red is warm and mesmerizing. Red Tobacco is an incredibly potent and sexy fragrance that mixes Cuban tobacco and spices. A true heat wave.",
+    "howToUse": "Mist lightly onto warm pulse points at the wrists, neck, and collarbones without rubbing.",
+    "keyIngredients": [
+      "Saffron",
+      "Cinnamon",
+      "Incense",
+      "Nutmeg"
+    ],
+    "variants": [
+      {
+        "label": "120 ml",
+        "price": 12444,
+        "mrp": 18300
+      }
+    ]
+  },
+  {
+    "id": "bf-2439",
+    "slug": "mancera-cedrat-boise",
+    "brand": "Mancera",
+    "name": "Cedrat Boise Eau de Parfum (120 ml)",
+    "subtitle": "120 ml · Citrus from Sicily, Blackcurrant, Cold Spices",
+    "category": "fragrance",
+    "subCategory": "Eau de Parfum",
+    "price": 10725,
+    "mrp": 16500,
+    "rating": 4.6,
+    "reviewCount": 156,
+    "inStock": true,
+    "tag": "Luxury",
+    "visualForm": "perfume",
+    "imageUrl": "https://cdn.shopify.com/s/files/1/0504/5239/8270/files/Cedrat-Boise.jpg",
+    "galleryImages": [
+      "https://cdn.shopify.com/s/files/1/0504/5239/8270/files/Cedrat-Boise.jpg"
+    ],
+    "surfaceTone": "#F8F4EC",
+    "accentTone": "#B88A3B",
+    "description": "Gorgeously blended and all-season appropriate, Cédrat Boisé is a remarkably versatile and enjoyable masculine fragrance - the one to reach for when you can only reach for one.",
+    "howToUse": "Mist lightly onto warm pulse points at the wrists, neck, and collarbones without rubbing.",
+    "keyIngredients": [
+      "Citrus from Sicily",
+      "Blackcurrant",
+      "Cold Spices",
+      "Aquatic Jasmine"
+    ],
+    "variants": [
+      {
+        "label": "120 ml",
+        "price": 10725,
+        "mrp": 16500
+      }
+    ]
+  },
+  {
+    "id": "bf-2440",
+    "slug": "mancera-roses-greedy",
+    "brand": "Mancera",
+    "name": "Roses Greedy Eau de Parfum (120 ml)",
+    "subtitle": "120 ml · Basket of Fruits: Mandarin, Peach, Coconut",
+    "category": "fragrance",
+    "subCategory": "Eau de Parfum",
+    "price": 10230,
+    "mrp": 16500,
+    "rating": 4.7,
+    "reviewCount": 33,
+    "inStock": true,
+    "tag": "Weekly Deal",
+    "visualForm": "perfume",
+    "imageUrl": "https://cdn.shopify.com/s/files/1/0504/5239/8270/files/Roses-greedy.jpg",
+    "galleryImages": [
+      "https://cdn.shopify.com/s/files/1/0504/5239/8270/files/Roses-greedy.jpg"
+    ],
+    "surfaceTone": "#F8F4EC",
+    "accentTone": "#B88A3B",
+    "description": "Looking for a rose sophisticated enough for an adult but too sexy for the nursing home? Look no further than Roses Greedy.",
+    "howToUse": "Mist lightly onto warm pulse points at the wrists, neck, and collarbones without rubbing.",
+    "keyIngredients": [
+      "Basket of Fruits: Mandarin",
+      "Peach",
+      "Coconut",
+      "Blackcurrant"
+    ],
+    "variants": [
+      {
+        "label": "120 ml",
+        "price": 10230,
+        "mrp": 16500
+      }
+    ]
+  },
+  {
+    "id": "bf-2441",
+    "slug": "mancera-hindu-kush",
+    "brand": "Mancera",
+    "name": "Hindu Kush Eau de Parfum (120 ml)",
+    "subtitle": "120 ml · Explosion of Spices, Intense Labdanum, Incense",
+    "category": "fragrance",
+    "subCategory": "Eau de Parfum",
+    "price": 9900,
+    "mrp": 16500,
+    "rating": 4.8,
+    "reviewCount": 50,
+    "inStock": true,
+    "tag": "New",
+    "visualForm": "perfume",
+    "imageUrl": "https://cdn.shopify.com/s/files/1/0504/5239/8270/files/Hindu-Kush.jpg",
+    "galleryImages": [
+      "https://cdn.shopify.com/s/files/1/0504/5239/8270/files/Hindu-Kush.jpg"
+    ],
+    "surfaceTone": "#F8F4EC",
+    "accentTone": "#B88A3B",
+    "description": "The Hindu Kush, a wild mountain range that crosses Pakistan and Afghanistan, draws the border between heaven and earth. A unique resinous scent, cultivated on a spicy land nuanced with incense. Your spirit rises, your body tingles.",
+    "howToUse": "Mist lightly onto warm pulse points at the wrists, neck, and collarbones without rubbing.",
+    "keyIngredients": [
+      "Explosion of Spices",
+      "Intense Labdanum",
+      "Incense",
+      "Oil of Cannabis"
+    ],
+    "variants": [
+      {
+        "label": "120 ml",
+        "price": 9900,
+        "mrp": 16500
+      }
+    ]
+  },
+  {
+    "id": "bf-2442",
+    "slug": "mancera-velvet-vanilla",
+    "brand": "Mancera",
+    "name": "Velvet Vanilla Eau de Parfum (120 ml)",
+    "subtitle": "120 ml · Angelica, Clove, Spices",
+    "category": "fragrance",
+    "subCategory": "Eau de Parfum",
+    "price": 9570,
+    "mrp": 16500,
+    "rating": 4.9,
+    "reviewCount": 67,
+    "inStock": true,
+    "tag": "Bestseller",
+    "visualForm": "perfume",
+    "imageUrl": "https://cdn.shopify.com/s/files/1/0504/5239/8270/files/Velvet-vanilla.jpg",
+    "galleryImages": [
+      "https://cdn.shopify.com/s/files/1/0504/5239/8270/files/Velvet-vanilla.jpg"
+    ],
+    "surfaceTone": "#F8F4EC",
+    "accentTone": "#B88A3B",
+    "description": "A sweet and rich velvety scent where white flowers and vanilla fill the air.",
+    "howToUse": "Mist lightly onto warm pulse points at the wrists, neck, and collarbones without rubbing.",
+    "keyIngredients": [
+      "Angelica",
+      "Clove",
+      "Spices",
+      "Blackcurrant"
+    ],
+    "variants": [
+      {
+        "label": "120 ml",
+        "price": 9570,
+        "mrp": 16500
+      }
+    ]
+  },
+  {
+    "id": "bf-2443",
+    "slug": "mancera-amber-roses",
+    "brand": "Mancera",
+    "name": "Amber & Roses Eau de Parfum (120 ml)",
+    "subtitle": "120 ml · Lemon from Sicily, Precious Rose, Rich Amber",
+    "category": "fragrance",
+    "subCategory": "Eau de Parfum",
+    "price": 9075,
+    "mrp": 16500,
+    "rating": 4.6,
+    "reviewCount": 84,
+    "inStock": true,
+    "tag": "Luxury",
+    "visualForm": "perfume",
+    "imageUrl": "https://cdn.shopify.com/s/files/1/0504/5239/8270/files/Amber-_-Roses.jpg",
+    "galleryImages": [
+      "https://cdn.shopify.com/s/files/1/0504/5239/8270/files/Amber-_-Roses.jpg"
+    ],
+    "surfaceTone": "#F8F4EC",
+    "accentTone": "#B88A3B",
+    "description": "Richly resinous, deeply floral and intensely musky. Amber & Roses is a fragrance for the bold and sensual.",
+    "howToUse": "Mist lightly onto warm pulse points at the wrists, neck, and collarbones without rubbing.",
+    "keyIngredients": [
+      "Lemon from Sicily",
+      "Precious Rose",
+      "Rich Amber",
+      "Mediterranean Labdanum"
+    ],
+    "variants": [
+      {
+        "label": "120 ml",
+        "price": 9075,
+        "mrp": 16500
+      }
+    ]
+  },
+  {
+    "id": "bf-2444",
+    "slug": "mancera-roses-vanille",
+    "brand": "Mancera",
+    "name": "Roses Vanille Eau de Parfum (120 ml)",
+    "subtitle": "120 ml · Fresh Lemon of Calabria, Turkish Delight with Rose, Cedarwood",
+    "category": "fragrance",
+    "subCategory": "Eau de Parfum",
+    "price": 11550,
+    "mrp": 16500,
+    "rating": 4.7,
+    "reviewCount": 101,
+    "inStock": true,
+    "tag": "Weekly Deal",
+    "visualForm": "perfume",
+    "imageUrl": "https://cdn.shopify.com/s/files/1/0504/5239/8270/files/Roses-Vanilla.jpg",
+    "galleryImages": [
+      "https://cdn.shopify.com/s/files/1/0504/5239/8270/files/Roses-Vanilla.jpg"
+    ],
+    "surfaceTone": "#F8F4EC",
+    "accentTone": "#B88A3B",
+    "description": "Sweet enough to capture you, rich enough to keep you and complex enoughto seduce you, Roses Vanille is an absolute standout and one of the sexiest floral gourmands you’ve ever smelled.",
+    "howToUse": "Mist lightly onto warm pulse points at the wrists, neck, and collarbones without rubbing.",
+    "keyIngredients": [
+      "Fresh Lemon of Calabria",
+      "Turkish Delight with Rose",
+      "Cedarwood",
+      "Intense Vanilla"
+    ],
+    "variants": [
+      {
+        "label": "120 ml",
+        "price": 11550,
+        "mrp": 16500
+      }
+    ]
+  },
+  {
+    "id": "bf-2445",
+    "slug": "mancera-wind-wood",
+    "brand": "Mancera",
+    "name": "Wind Wood Eau de Parfum (120 ml)",
+    "subtitle": "120 ml · Mandarin, Sensual Pink Pepper, Fresh Herbs",
+    "category": "fragrance",
+    "subCategory": "Eau de Parfum",
+    "price": 11220,
+    "mrp": 16500,
+    "rating": 4.8,
+    "reviewCount": 118,
+    "inStock": true,
+    "tag": "New",
+    "visualForm": "perfume",
+    "imageUrl": "https://cdn.shopify.com/s/files/1/0504/5239/8270/files/WindWood.jpg",
+    "galleryImages": [
+      "https://cdn.shopify.com/s/files/1/0504/5239/8270/files/WindWood.jpg"
+    ],
+    "surfaceTone": "#F8F4EC",
+    "accentTone": "#B88A3B",
+    "description": "Inspired by the elements of earth, grass, moss, and wood. It is the scent of a cold wind from northern forests.",
+    "howToUse": "Mist lightly onto warm pulse points at the wrists, neck, and collarbones without rubbing.",
+    "keyIngredients": [
+      "Mandarin",
+      "Sensual Pink Pepper",
+      "Fresh Herbs",
+      "Leaves of Patchouli"
+    ],
+    "variants": [
+      {
+        "label": "120 ml",
+        "price": 11220,
+        "mrp": 16500
+      }
+    ]
+  },
+  {
+    "id": "bf-2446",
+    "slug": "mancera-aoud-lemon-mint",
+    "brand": "Mancera",
+    "name": "Aoud Lemon Mint Eau de Parfum (120 ml)",
+    "subtitle": "120 ml · Lemon from Sicily, Fresh Coriander, Black Pepper",
+    "category": "fragrance",
+    "subCategory": "Eau de Parfum",
+    "price": 10660,
+    "mrp": 16400,
+    "rating": 4.9,
+    "reviewCount": 135,
+    "inStock": true,
+    "tag": "Bestseller",
+    "visualForm": "perfume",
+    "imageUrl": "https://cdn.shopify.com/s/files/1/0504/5239/8270/files/AoudLemonMint.jpg",
+    "galleryImages": [
+      "https://cdn.shopify.com/s/files/1/0504/5239/8270/files/AoudLemonMint.jpg"
+    ],
+    "surfaceTone": "#F8F4EC",
+    "accentTone": "#B88A3B",
+    "description": "Cuban inspiration for this fresh and sweet cocktail.",
+    "howToUse": "Mist lightly onto warm pulse points at the wrists, neck, and collarbones without rubbing.",
+    "keyIngredients": [
+      "Lemon from Sicily",
+      "Fresh Coriander",
+      "Black Pepper",
+      "Almonds"
+    ],
+    "variants": [
+      {
+        "label": "120 ml",
+        "price": 10660,
+        "mrp": 16400
+      }
+    ]
+  },
+  {
+    "id": "bf-2447",
+    "slug": "mancera-aoud-orchid",
+    "brand": "Mancera",
+    "name": "Aoud Orchid Eau de Parfum (120 ml)",
+    "subtitle": "120 ml · Mandarin, Peach, Coconut",
+    "category": "fragrance",
+    "subCategory": "Eau de Parfum",
+    "price": 10230,
+    "mrp": 16500,
+    "rating": 4.6,
+    "reviewCount": 152,
+    "inStock": true,
+    "tag": "Luxury",
+    "visualForm": "perfume",
+    "imageUrl": "https://cdn.shopify.com/s/files/1/0504/5239/8270/files/Aoud-Orchid.jpg",
+    "galleryImages": [
+      "https://cdn.shopify.com/s/files/1/0504/5239/8270/files/Aoud-Orchid.jpg"
+    ],
+    "surfaceTone": "#F8F4EC",
+    "accentTone": "#B88A3B",
+    "description": "A sensual fragrance, combining the orchid and the fresh citrus fruits with intense woody notes.",
+    "howToUse": "Mist lightly onto warm pulse points at the wrists, neck, and collarbones without rubbing.",
+    "keyIngredients": [
+      "Mandarin",
+      "Peach",
+      "Coconut",
+      "Sensual Orchid"
+    ],
+    "variants": [
+      {
+        "label": "120 ml",
+        "price": 10230,
+        "mrp": 16500
+      }
+    ]
+  },
+  {
+    "id": "bf-2448",
+    "slug": "mancera-fig-me-up",
+    "brand": "Mancera",
+    "name": "Fig Me Up Eau de Parfum (120 ml)",
+    "subtitle": "120 ml · Mediterranean Fig Leaves, Green Rhubarb, French Violet",
+    "category": "fragrance",
+    "subCategory": "Eau de Parfum",
+    "price": 10620,
+    "mrp": 17700,
+    "rating": 4.7,
+    "reviewCount": 29,
+    "inStock": true,
+    "tag": "Weekly Deal",
+    "visualForm": "perfume",
+    "imageUrl": "https://cdn.shopify.com/s/files/1/0504/5239/8270/files/FigmeUp120ml.jpg",
+    "galleryImages": [
+      "https://cdn.shopify.com/s/files/1/0504/5239/8270/files/FigmeUp120ml.jpg"
+    ],
+    "surfaceTone": "#F8F4EC",
+    "accentTone": "#B88A3B",
+    "description": "Bright fig leaves and green rhubarb start it off with a fresh, lively vibe. In the heart, creamy fig milk, oud, sandalwood and plum soften the rush, then it dries down into warm toffee, tobacco, tonka and musk.",
+    "howToUse": "Mist lightly onto warm pulse points at the wrists, neck, and collarbones without rubbing.",
+    "keyIngredients": [
+      "Mediterranean Fig Leaves",
+      "Green Rhubarb",
+      "French Violet",
+      "Creamy Fig Milk"
+    ],
+    "variants": [
+      {
+        "label": "120 ml",
+        "price": 10620,
+        "mrp": 17700
+      }
+    ]
+  },
+  {
+    "id": "bf-2449",
+    "slug": "mancera-gold-aoud",
+    "brand": "Mancera",
+    "name": "Gold Aoud Eau de Parfum (120 ml)",
+    "subtitle": "120 ml · Citrus Fruits, Black Pepper, Saffron",
+    "category": "fragrance",
+    "subCategory": "Eau de Parfum",
+    "price": 10614,
+    "mrp": 18300,
+    "rating": 4.8,
+    "reviewCount": 46,
+    "inStock": true,
+    "tag": "New",
+    "visualForm": "perfume",
+    "imageUrl": "https://cdn.shopify.com/s/files/1/0504/5239/8270/files/Gold-Aoud.jpg",
+    "galleryImages": [
+      "https://cdn.shopify.com/s/files/1/0504/5239/8270/files/Gold-Aoud.jpg"
+    ],
+    "surfaceTone": "#F8F4EC",
+    "accentTone": "#B88A3B",
+    "description": "Gold asserts its riches and the oud its splendor with a journey through the golden and searing Arabian deserts. A hypnotic fragrance for this oud, with woody and musky notes.",
+    "howToUse": "Mist lightly onto warm pulse points at the wrists, neck, and collarbones without rubbing.",
+    "keyIngredients": [
+      "Citrus Fruits",
+      "Black Pepper",
+      "Saffron",
+      "Nepalese Oud"
+    ],
+    "variants": [
+      {
+        "label": "120 ml",
+        "price": 10614,
+        "mrp": 18300
+      }
+    ]
+  },
+  {
+    "id": "bf-2450",
+    "slug": "mancera-precious-oud",
+    "brand": "Mancera",
+    "name": "Precious Oud Eau de Parfum (120 ml)",
+    "subtitle": "120 ml · Bergamot, Oud from Laos, Whiskey",
+    "category": "fragrance",
+    "subCategory": "Eau de Parfum",
+    "price": 9075,
+    "mrp": 16500,
+    "rating": 4.9,
+    "reviewCount": 63,
+    "inStock": true,
+    "tag": "Bestseller",
+    "visualForm": "perfume",
+    "imageUrl": "https://cdn.shopify.com/s/files/1/0504/5239/8270/files/Precious-Oud.jpg",
+    "galleryImages": [
+      "https://cdn.shopify.com/s/files/1/0504/5239/8270/files/Precious-Oud.jpg"
+    ],
+    "surfaceTone": "#F8F4EC",
+    "accentTone": "#B88A3B",
+    "description": "Precious Oud is a majestic celebration of the oud, which reveals its true strength and sensuality. Both mellow and intense, this woody and floral fragrance blends the mysterious notes of leather and whisky and the sweet notes of rose, magnolia and violet in a subtle alchemy.",
+    "howToUse": "Mist lightly onto warm pulse points at the wrists, neck, and collarbones without rubbing.",
+    "keyIngredients": [
+      "Bergamot",
+      "Oud from Laos",
+      "Whiskey",
+      "Rose"
+    ],
+    "variants": [
+      {
+        "label": "120 ml",
+        "price": 9075,
+        "mrp": 16500
+      }
+    ]
+  },
+  {
+    "id": "bf-2451",
+    "slug": "mancera-vanille-exclusive",
+    "brand": "Mancera",
+    "name": "Vanille Exclusive Eau de Parfum (120 ml)",
+    "subtitle": "120 ml · Osmanthus, White Peach, Brown Sugar",
+    "category": "fragrance",
+    "subCategory": "Eau de Parfum",
+    "price": 11480,
+    "mrp": 16400,
+    "rating": 4.6,
+    "reviewCount": 80,
+    "inStock": true,
+    "tag": "Luxury",
+    "visualForm": "perfume",
+    "imageUrl": "https://cdn.shopify.com/s/files/1/0504/5239/8270/files/VanilleExclusive.jpg",
+    "galleryImages": [
+      "https://cdn.shopify.com/s/files/1/0504/5239/8270/files/VanilleExclusive.jpg"
+    ],
+    "surfaceTone": "#F8F4EC",
+    "accentTone": "#B88A3B",
+    "description": "Vanilla, osmanthus, jasmine, peach... and whipped cream! A greedy and powdery fragrance like a brown sugar cookie..",
+    "howToUse": "Mist lightly onto warm pulse points at the wrists, neck, and collarbones without rubbing.",
+    "keyIngredients": [
+      "Osmanthus",
+      "White Peach",
+      "Brown Sugar",
+      "Whipped Cream"
+    ],
+    "variants": [
+      {
+        "label": "120 ml",
+        "price": 11480,
+        "mrp": 16400
+      }
+    ]
+  },
+  {
+    "id": "bf-2452",
+    "slug": "mancera-wild-leather",
+    "brand": "Mancera",
+    "name": "Wild Leather Eau de Parfum (120 ml)",
+    "subtitle": "120 ml · Bergamot from Sicily, Bulgarian Rose, Violet",
+    "category": "fragrance",
+    "subCategory": "Eau de Parfum",
+    "price": 12444,
+    "mrp": 18300,
+    "rating": 4.7,
+    "reviewCount": 97,
+    "inStock": true,
+    "tag": "Weekly Deal",
+    "visualForm": "perfume",
+    "imageUrl": "https://cdn.shopify.com/s/files/1/0504/5239/8270/files/Wild-Leather.jpg",
+    "galleryImages": [
+      "https://cdn.shopify.com/s/files/1/0504/5239/8270/files/Wild-Leather.jpg"
+    ],
+    "surfaceTone": "#F8F4EC",
+    "accentTone": "#B88A3B",
+    "description": "Intense yet subtle, sexy yet sophisticated, Wild Leather is a fragrance designed to turn headsâ€¦ gently. A powerful and charismatic fragrance.",
+    "howToUse": "Mist lightly onto warm pulse points at the wrists, neck, and collarbones without rubbing.",
+    "keyIngredients": [
+      "Bergamot from Sicily",
+      "Bulgarian Rose",
+      "Violet",
+      "Leaves of Patchouli"
+    ],
+    "variants": [
+      {
+        "label": "120 ml",
+        "price": 12444,
+        "mrp": 18300
+      }
+    ]
+  },
+  {
+    "id": "bf-2453",
+    "slug": "mancera-wild-rose-aoud",
+    "brand": "Mancera",
+    "name": "Wild Rose Aoud Eau de Parfum (120 ml)",
+    "subtitle": "120 ml · Citrus Fruits from Calabria, Turkish Rose, Jasmine",
+    "category": "fragrance",
+    "subCategory": "Eau de Parfum",
+    "price": 11895,
+    "mrp": 18300,
+    "rating": 4.8,
+    "reviewCount": 114,
+    "inStock": true,
+    "tag": "New",
+    "visualForm": "perfume",
+    "imageUrl": "https://cdn.shopify.com/s/files/1/0504/5239/8270/files/Wild-Rose-Aoud.jpg",
+    "galleryImages": [
+      "https://cdn.shopify.com/s/files/1/0504/5239/8270/files/Wild-Rose-Aoud.jpg"
+    ],
+    "surfaceTone": "#F8F4EC",
+    "accentTone": "#B88A3B",
+    "description": "Casual enough to wear every day, but captivating enough for the special moments in life, Wild Rose Aoud exudes an effortless beauty that will steal your heart.",
+    "howToUse": "Mist lightly onto warm pulse points at the wrists, neck, and collarbones without rubbing.",
+    "keyIngredients": [
+      "Citrus Fruits from Calabria",
+      "Turkish Rose",
+      "Jasmine",
+      "Leaves of Patchouli"
+    ],
+    "variants": [
+      {
+        "label": "120 ml",
+        "price": 11895,
+        "mrp": 18300
+      }
+    ]
+  },
+  {
+    "id": "bf-2454",
+    "slug": "mancera-midnight-gold",
+    "brand": "Mancera",
+    "name": "Midnight Gold Eau de Parfum (120 ml)",
+    "subtitle": "120 ml · Cardamom, Rosemary, Mandarin",
+    "category": "fragrance",
+    "subCategory": "Eau de Parfum",
+    "price": 10230,
+    "mrp": 16500,
+    "rating": 4.9,
+    "reviewCount": 131,
+    "inStock": true,
+    "tag": "Bestseller",
+    "visualForm": "perfume",
+    "imageUrl": "https://cdn.shopify.com/s/files/1/0504/5239/8270/files/Midnight-Gold.jpg",
+    "galleryImages": [
+      "https://cdn.shopify.com/s/files/1/0504/5239/8270/files/Midnight-Gold.jpg"
+    ],
+    "surfaceTone": "#F8F4EC",
+    "accentTone": "#B88A3B",
+    "description": "A luminous and fascinating perfume that opens on aromatic and solar notes and settles gently on woody notes that enchant the soul. Midnight Gold, a secret \"rendez-vous\" not to be missed.",
+    "howToUse": "Mist lightly onto warm pulse points at the wrists, neck, and collarbones without rubbing.",
+    "keyIngredients": [
+      "Cardamom",
+      "Rosemary",
+      "Mandarin",
+      "Lime"
+    ],
+    "variants": [
+      {
+        "label": "120 ml",
+        "price": 10230,
+        "mrp": 16500
+      }
+    ]
+  },
+  {
+    "id": "bf-2455",
+    "slug": "mancera-cinque-terre",
+    "brand": "Mancera",
+    "name": "Cinque Terre Eau de Parfum (120 ml)",
+    "subtitle": "120 ml · Lemon, Italian Rosemary, Cardamom",
+    "category": "fragrance",
+    "subCategory": "Eau de Parfum",
+    "price": 10620,
+    "mrp": 17700,
+    "rating": 4.6,
+    "reviewCount": 148,
+    "inStock": true,
+    "tag": "Luxury",
+    "visualForm": "perfume",
+    "imageUrl": "https://cdn.shopify.com/s/files/1/0504/5239/8270/files/CinqueTerre120ml.jpg",
+    "galleryImages": [
+      "https://cdn.shopify.com/s/files/1/0504/5239/8270/files/CinqueTerre120ml.jpg"
+    ],
+    "surfaceTone": "#F8F4EC",
+    "accentTone": "#B88A3B",
+    "description": "A fresh aromatic-woody scent evoking Mediterranean breezes: citrus and herbs up top, salty marine ambience with fig leaf and woods in the heart, then warm mossy woods and amber in the dry-down.",
+    "howToUse": "Mist lightly onto warm pulse points at the wrists, neck, and collarbones without rubbing.",
+    "keyIngredients": [
+      "Lemon",
+      "Italian Rosemary",
+      "Cardamom",
+      "Cedar"
+    ],
+    "variants": [
+      {
+        "label": "120 ml",
+        "price": 10620,
+        "mrp": 17700
+      }
+    ]
+  },
+  {
+    "id": "bf-2456",
+    "slug": "mancera-instant-crush",
+    "brand": "Mancera",
+    "name": "Instant Crush Eau de Parfum (120 ml)",
+    "subtitle": "120 ml · Citrus Fruits, Saffron, Ginger",
+    "category": "fragrance",
+    "subCategory": "Eau de Parfum",
+    "price": 9570,
+    "mrp": 16500,
+    "rating": 4.7,
+    "reviewCount": 25,
+    "inStock": true,
+    "tag": "Weekly Deal",
+    "visualForm": "perfume",
+    "imageUrl": "https://cdn.shopify.com/s/files/1/0504/5239/8270/files/Instant-Crush.jpg",
+    "galleryImages": [
+      "https://cdn.shopify.com/s/files/1/0504/5239/8270/files/Instant-Crush.jpg"
+    ],
+    "surfaceTone": "#F8F4EC",
+    "accentTone": "#B88A3B",
+    "description": "The irresistible trio - rose, jasmine, amber - strikes again, in a rich mix of sensuality and romance. Instant Crush is a wave of elegance that mixes citrus fruits and sandalwood with irresistible vanilla and surprising ginger. A real Â«crushÂ»!",
+    "howToUse": "Mist lightly onto warm pulse points at the wrists, neck, and collarbones without rubbing.",
+    "keyIngredients": [
+      "Citrus Fruits",
+      "Saffron",
+      "Ginger",
+      "Rose from Morocco"
+    ],
+    "variants": [
+      {
+        "label": "120 ml",
+        "price": 9570,
+        "mrp": 16500
+      }
+    ]
+  },
+  {
+    "id": "bf-2457",
+    "slug": "mancera-sicily",
+    "brand": "Mancera",
+    "name": "Sicily Eau de Parfum (120 ml)",
+    "subtitle": "120 ml · Citrus Fruits, Apple, Peach",
+    "category": "fragrance",
+    "subCategory": "Eau de Parfum",
+    "price": 9075,
+    "mrp": 16500,
+    "rating": 4.8,
+    "reviewCount": 42,
+    "inStock": true,
+    "tag": "New",
+    "visualForm": "perfume",
+    "imageUrl": "https://cdn.shopify.com/s/files/1/0504/5239/8270/files/Sicily.jpg",
+    "galleryImages": [
+      "https://cdn.shopify.com/s/files/1/0504/5239/8270/files/Sicily.jpg"
+    ],
+    "surfaceTone": "#F8F4EC",
+    "accentTone": "#B88A3B",
+    "description": "A mix of citruses - white flowers warmed together by sandalwood and cedarwood",
+    "howToUse": "Mist lightly onto warm pulse points at the wrists, neck, and collarbones without rubbing.",
+    "keyIngredients": [
+      "Citrus Fruits",
+      "Apple",
+      "Peach",
+      "Pineapple"
+    ],
+    "variants": [
+      {
+        "label": "120 ml",
+        "price": 9075,
+        "mrp": 16500
+      }
+    ]
+  },
+  {
+    "id": "bf-2458",
+    "slug": "mancera-gold-intensitive-aoud",
+    "brand": "Mancera",
+    "name": "Gold Intensitive Aoud Eau de Parfum (120 ml)",
+    "subtitle": "120 ml · Fresh Lemon of Calabria, Â Rose Petals, Geranium",
+    "category": "fragrance",
+    "subCategory": "Eau de Parfum",
+    "price": 11550,
+    "mrp": 16500,
+    "rating": 4.9,
+    "reviewCount": 59,
+    "inStock": true,
+    "tag": "Bestseller",
+    "visualForm": "perfume",
+    "imageUrl": "https://cdn.shopify.com/s/files/1/0504/5239/8270/files/Gold-Intensive-Aoud.jpg",
+    "galleryImages": [
+      "https://cdn.shopify.com/s/files/1/0504/5239/8270/files/Gold-Intensive-Aoud.jpg"
+    ],
+    "surfaceTone": "#F8F4EC",
+    "accentTone": "#B88A3B",
+    "description": "Rose and oud combined in a spicy dance leaving a cool and delicate sillage.",
+    "howToUse": "Mist lightly onto warm pulse points at the wrists, neck, and collarbones without rubbing.",
+    "keyIngredients": [
+      "Fresh Lemon of Calabria",
+      "Â Rose Petals",
+      "Geranium",
+      "Saffron Powder"
+    ],
+    "variants": [
+      {
+        "label": "120 ml",
+        "price": 11550,
+        "mrp": 16500
+      }
+    ]
+  },
+  {
+    "id": "bf-2459",
+    "slug": "mancera-black-intensitive-aoud",
+    "brand": "Mancera",
+    "name": "Black Intensitive Aoud Eau de Parfum (120 ml)",
+    "subtitle": "120 ml · Peach, Clove, Hot Pepper",
+    "category": "fragrance",
+    "subCategory": "Eau de Parfum",
+    "price": 11220,
+    "mrp": 16500,
+    "rating": 4.6,
+    "reviewCount": 76,
+    "inStock": true,
+    "tag": "Luxury",
+    "visualForm": "perfume",
+    "imageUrl": "https://cdn.shopify.com/s/files/1/0504/5239/8270/files/Black-Intensive-Aoud.jpg",
+    "galleryImages": [
+      "https://cdn.shopify.com/s/files/1/0504/5239/8270/files/Black-Intensive-Aoud.jpg"
+    ],
+    "surfaceTone": "#F8F4EC",
+    "accentTone": "#B88A3B",
+    "description": "Spices, oud and roses in a woody dance with a lingering intensity.",
+    "howToUse": "Mist lightly onto warm pulse points at the wrists, neck, and collarbones without rubbing.",
+    "keyIngredients": [
+      "Peach",
+      "Clove",
+      "Hot Pepper",
+      "Turkish Delight with Rose"
+    ],
+    "variants": [
+      {
+        "label": "120 ml",
+        "price": 11220,
+        "mrp": 16500
+      }
+    ]
+  },
+  {
+    "id": "bf-2460",
+    "slug": "mancera-roseaoud-musc",
+    "brand": "Mancera",
+    "name": "Roseaoud & Musc Eau de Parfum (120 ml)",
+    "subtitle": "120 ml · Hot Spices, Saffron Powder, Rose",
+    "category": "fragrance",
+    "subCategory": "Eau de Parfum",
+    "price": 10725,
+    "mrp": 16500,
+    "rating": 4.7,
+    "reviewCount": 93,
+    "inStock": true,
+    "tag": "Weekly Deal",
+    "visualForm": "perfume",
+    "imageUrl": "https://cdn.shopify.com/s/files/1/0504/5239/8270/files/Roseaoud-Musc.jpg",
+    "galleryImages": [
+      "https://cdn.shopify.com/s/files/1/0504/5239/8270/files/Roseaoud-Musc.jpg"
+    ],
+    "surfaceTone": "#F8F4EC",
+    "accentTone": "#B88A3B",
+    "description": "Hot spices warm a floral sandalwood. Eternally feminine.",
+    "howToUse": "Mist lightly onto warm pulse points at the wrists, neck, and collarbones without rubbing.",
+    "keyIngredients": [
+      "Hot Spices",
+      "Saffron Powder",
+      "Rose",
+      "Jasmine"
+    ],
+    "variants": [
+      {
+        "label": "120 ml",
+        "price": 10725,
+        "mrp": 16500
+      }
+    ]
+  },
+  {
+    "id": "bf-2461",
+    "slug": "mancera-amber-fever",
+    "brand": "Mancera",
+    "name": "Amber Fever Eau de Parfum (120 ml)",
+    "subtitle": "120 ml · Whisky, Tonka Bean, Roasted Hazelnuts",
+    "category": "fragrance",
+    "subCategory": "Eau de Parfum",
+    "price": 10974,
+    "mrp": 17700,
+    "rating": 4.8,
+    "reviewCount": 110,
+    "inStock": true,
+    "tag": "New",
+    "visualForm": "perfume",
+    "imageUrl": "https://cdn.shopify.com/s/files/1/0504/5239/8270/files/Amber-Fever.jpg",
+    "galleryImages": [
+      "https://cdn.shopify.com/s/files/1/0504/5239/8270/files/Amber-Fever.jpg"
+    ],
+    "surfaceTone": "#F8F4EC",
+    "accentTone": "#B88A3B",
+    "description": "Sensual and hypnotic, Amber Fever will leave on your skin its amber and floral signature. You are unforgettable, the night belongs to you!",
+    "howToUse": "Mist lightly onto warm pulse points at the wrists, neck, and collarbones without rubbing.",
+    "keyIngredients": [
+      "Whisky",
+      "Tonka Bean",
+      "Roasted Hazelnuts",
+      "Caramel"
+    ],
+    "variants": [
+      {
+        "label": "120 ml",
+        "price": 10974,
+        "mrp": 17700
+      }
+    ]
+  },
+  {
+    "id": "bf-2462",
+    "slug": "mancera-aoud-vanille",
+    "brand": "Mancera",
+    "name": "Aoud Vanille Eau de Parfum (120 ml)",
+    "subtitle": "120 ml · Nepalese Oud, Spices, Delicate Floral",
+    "category": "fragrance",
+    "subCategory": "Eau de Parfum",
+    "price": 9900,
+    "mrp": 16500,
+    "rating": 4.9,
+    "reviewCount": 127,
+    "inStock": true,
+    "tag": "Bestseller",
+    "visualForm": "perfume",
+    "imageUrl": "https://cdn.shopify.com/s/files/1/0504/5239/8270/files/Aoud-Vanilla.jpg",
+    "galleryImages": [
+      "https://cdn.shopify.com/s/files/1/0504/5239/8270/files/Aoud-Vanilla.jpg"
+    ],
+    "surfaceTone": "#F8F4EC",
+    "accentTone": "#B88A3B",
+    "description": "Warm, rich, mysterious and striking, Aoud Vanille is a captivating scent that hovers between oriental and gourmand.",
+    "howToUse": "Mist lightly onto warm pulse points at the wrists, neck, and collarbones without rubbing.",
+    "keyIngredients": [
+      "Nepalese Oud",
+      "Spices",
+      "Delicate Floral",
+      "Sandalwood"
+    ],
+    "variants": [
+      {
+        "label": "120 ml",
+        "price": 9900,
+        "mrp": 16500
+      }
+    ]
+  },
+  {
+    "id": "bf-2463",
+    "slug": "mancera-gold-incense",
+    "brand": "Mancera",
+    "name": "Gold Incense Eau de Parfum (120 ml)",
+    "subtitle": "120 ml · Incense from Oman, Pink Pepper, Mandarin",
+    "category": "fragrance",
+    "subCategory": "Eau de Parfum",
+    "price": 10614,
+    "mrp": 18300,
+    "rating": 4.6,
+    "reviewCount": 144,
+    "inStock": true,
+    "tag": "Luxury",
+    "visualForm": "perfume",
+    "imageUrl": "https://cdn.shopify.com/s/files/1/0504/5239/8270/files/Gold-Incense.jpg",
+    "galleryImages": [
+      "https://cdn.shopify.com/s/files/1/0504/5239/8270/files/Gold-Incense.jpg"
+    ],
+    "surfaceTone": "#F8F4EC",
+    "accentTone": "#B88A3B",
+    "description": "A resounding opulence for a refined scent, based on - rose, violet, incense - notes that merge with sandalwood and coffee. A fascinating and mystical scent.",
+    "howToUse": "Mist lightly onto warm pulse points at the wrists, neck, and collarbones without rubbing.",
+    "keyIngredients": [
+      "Incense from Oman",
+      "Pink Pepper",
+      "Mandarin",
+      "a Touch of Coffee"
+    ],
+    "variants": [
+      {
+        "label": "120 ml",
+        "price": 10614,
+        "mrp": 18300
+      }
+    ]
+  },
+  {
+    "id": "bf-2464",
+    "slug": "mancera-jasmin-exclusif",
+    "brand": "Mancera",
+    "name": "Jasmin Exclusif Eau de Parfum (120 ml)",
+    "subtitle": "120 ml · Warm Spices, Bergamot, Egyptian Jasmine",
+    "category": "fragrance",
+    "subCategory": "Eau de Parfum",
+    "price": 9020,
+    "mrp": 16400,
+    "rating": 4.7,
+    "reviewCount": 161,
+    "inStock": true,
+    "tag": "Weekly Deal",
+    "visualForm": "perfume",
+    "imageUrl": "https://cdn.shopify.com/s/files/1/0504/5239/8270/files/JasminExclusif.jpg",
+    "galleryImages": [
+      "https://cdn.shopify.com/s/files/1/0504/5239/8270/files/JasminExclusif.jpg"
+    ],
+    "surfaceTone": "#F8F4EC",
+    "accentTone": "#B88A3B",
+    "description": "A composition full of contrasts around Oud and Jasmine, two raw materials of a rare depth and multiple facets. Sandalwood and Vanilla extend the powdery accents of this new oriental treasure with a touch of sensuality.",
+    "howToUse": "Mist lightly onto warm pulse points at the wrists, neck, and collarbones without rubbing.",
+    "keyIngredients": [
+      "Warm Spices",
+      "Bergamot",
+      "Egyptian Jasmine",
+      "Patchouli Leaves"
+    ],
+    "variants": [
+      {
+        "label": "120 ml",
+        "price": 9020,
+        "mrp": 16400
+      }
+    ]
+  },
+  {
+    "id": "bf-2465",
+    "slug": "mancera-musky-garden",
+    "brand": "Mancera",
+    "name": "Musky Garden Eau de Parfum (120 ml)",
+    "subtitle": "120 ml · Citrus Fruits, Cranberry, White Peach",
+    "category": "fragrance",
+    "subCategory": "Eau de Parfum",
+    "price": 11480,
+    "mrp": 16400,
+    "rating": 4.8,
+    "reviewCount": 38,
+    "inStock": true,
+    "tag": "New",
+    "visualForm": "perfume",
+    "imageUrl": "https://cdn.shopify.com/s/files/1/0504/5239/8270/files/MuskyGarden.jpg",
+    "galleryImages": [
+      "https://cdn.shopify.com/s/files/1/0504/5239/8270/files/MuskyGarden.jpg"
+    ],
+    "surfaceTone": "#F8F4EC",
+    "accentTone": "#B88A3B",
+    "description": "Black is deep and intense. A marvelous fruity garden with a green and musky sillage. A summer memory, a break under the shade of a cypress.",
+    "howToUse": "Mist lightly onto warm pulse points at the wrists, neck, and collarbones without rubbing.",
+    "keyIngredients": [
+      "Citrus Fruits",
+      "Cranberry",
+      "White Peach",
+      "Iris Absolute"
+    ],
+    "variants": [
+      {
+        "label": "120 ml",
+        "price": 11480,
+        "mrp": 16400
+      }
+    ]
+  },
+  {
+    "id": "bf-2466",
+    "slug": "mancera-aoud-blue-notes",
+    "brand": "Mancera",
+    "name": "Aoud Blue Notes Eau de Parfum (120 ml)",
+    "subtitle": "120 ml · Bergamot, Citrus Fruits from Calabria, Fresh Herbs",
+    "category": "fragrance",
+    "subCategory": "Eau de Parfum",
+    "price": 11220,
+    "mrp": 16500,
+    "rating": 4.9,
+    "reviewCount": 55,
+    "inStock": true,
+    "tag": "Bestseller",
+    "visualForm": "perfume",
+    "imageUrl": "https://cdn.shopify.com/s/files/1/0504/5239/8270/files/AoudBlueNotes.jpg",
+    "galleryImages": [
+      "https://cdn.shopify.com/s/files/1/0504/5239/8270/files/AoudBlueNotes.jpg"
+    ],
+    "surfaceTone": "#F8F4EC",
+    "accentTone": "#B88A3B",
+    "description": "A fruity oud with soft notes of rose and vanilla.",
+    "howToUse": "Mist lightly onto warm pulse points at the wrists, neck, and collarbones without rubbing.",
+    "keyIngredients": [
+      "Bergamot",
+      "Citrus Fruits from Calabria",
+      "Fresh Herbs",
+      "Ylang-Ylang"
+    ],
+    "variants": [
+      {
+        "label": "120 ml",
+        "price": 11220,
+        "mrp": 16500
+      }
+    ]
+  },
+  {
+    "id": "bf-2467",
+    "slug": "mancera-black-gold",
+    "brand": "Mancera",
+    "name": "Black Gold Eau de Parfum (120 ml)",
+    "subtitle": "120 ml · Citrus Fruits, Nepalese Oud, Fresh Lavender",
+    "category": "fragrance",
+    "subCategory": "Eau de Parfum",
+    "price": 10725,
+    "mrp": 16500,
+    "rating": 4.6,
+    "reviewCount": 72,
+    "inStock": true,
+    "tag": "Luxury",
+    "visualForm": "perfume",
+    "imageUrl": "https://cdn.shopify.com/s/files/1/0504/5239/8270/files/Black-Gold.jpg",
+    "galleryImages": [
+      "https://cdn.shopify.com/s/files/1/0504/5239/8270/files/Black-Gold.jpg"
+    ],
+    "surfaceTone": "#F8F4EC",
+    "accentTone": "#B88A3B",
+    "description": "Freshness and strength united in a mysterious and intense fragrance. A bold and stylish masculine scent.",
+    "howToUse": "Mist lightly onto warm pulse points at the wrists, neck, and collarbones without rubbing.",
+    "keyIngredients": [
+      "Citrus Fruits",
+      "Nepalese Oud",
+      "Fresh Lavender",
+      "Cinnamon"
+    ],
+    "variants": [
+      {
+        "label": "120 ml",
+        "price": 10725,
+        "mrp": 16500
+      }
+    ]
+  },
+  {
+    "id": "bf-2468",
+    "slug": "mancera-wave-musk",
+    "brand": "Mancera",
+    "name": "Wave Musk Eau de Parfum (120 ml)",
+    "subtitle": "120 ml · Grapefruit, Blackcurrant, Fresh Herbs",
+    "category": "fragrance",
+    "subCategory": "Eau de Parfum",
+    "price": 10230,
+    "mrp": 16500,
+    "rating": 4.7,
+    "reviewCount": 89,
+    "inStock": true,
+    "tag": "Weekly Deal",
+    "visualForm": "perfume",
+    "imageUrl": "https://cdn.shopify.com/s/files/1/0504/5239/8270/files/WaveMusk.jpg",
+    "galleryImages": [
+      "https://cdn.shopify.com/s/files/1/0504/5239/8270/files/WaveMusk.jpg"
+    ],
+    "surfaceTone": "#F8F4EC",
+    "accentTone": "#B88A3B",
+    "description": "A cologne: Salty notes on a fruity breeze.",
+    "howToUse": "Mist lightly onto warm pulse points at the wrists, neck, and collarbones without rubbing.",
+    "keyIngredients": [
+      "Grapefruit",
+      "Blackcurrant",
+      "Fresh Herbs",
+      "Marine"
+    ],
+    "variants": [
+      {
+        "label": "120 ml",
+        "price": 10230,
+        "mrp": 16500
+      }
+    ]
+  },
+  {
+    "id": "bf-2469",
+    "slug": "mancera-jardin-exclusif",
+    "brand": "Mancera",
+    "name": "Jardin Exclusif Eau de Parfum (120 ml)",
+    "subtitle": "120 ml · Sweet Candy, Alliance of Jasmine, Rose",
+    "category": "fragrance",
+    "subCategory": "Eau de Parfum",
+    "price": 9900,
+    "mrp": 16500,
+    "rating": 4.8,
+    "reviewCount": 106,
+    "inStock": true,
+    "tag": "New",
+    "visualForm": "perfume",
+    "imageUrl": "https://cdn.shopify.com/s/files/1/0504/5239/8270/files/Jardin-Exclusif.jpg",
+    "galleryImages": [
+      "https://cdn.shopify.com/s/files/1/0504/5239/8270/files/Jardin-Exclusif.jpg"
+    ],
+    "surfaceTone": "#F8F4EC",
+    "accentTone": "#B88A3B",
+    "description": "A bewitching nectar of citrus and velvety fruits. The alliance of a floral and greedy accord. An addictive and captivating fragrance.",
+    "howToUse": "Mist lightly onto warm pulse points at the wrists, neck, and collarbones without rubbing.",
+    "keyIngredients": [
+      "Sweet Candy",
+      "Alliance of Jasmine",
+      "Rose",
+      "Violet"
+    ],
+    "variants": [
+      {
+        "label": "120 ml",
+        "price": 9900,
+        "mrp": 16500
+      }
+    ]
+  },
+  {
+    "id": "bf-2470",
+    "slug": "mancera-aoud-exclusif",
+    "brand": "Mancera",
+    "name": "Aoud Exclusif Eau de Parfum (120 ml)",
+    "subtitle": "120 ml · Explosion of Spices, Rose, Violet",
+    "category": "fragrance",
+    "subCategory": "Eau de Parfum",
+    "price": 9570,
+    "mrp": 16500,
+    "rating": 4.9,
+    "reviewCount": 123,
+    "inStock": true,
+    "tag": "Bestseller",
+    "visualForm": "perfume",
+    "imageUrl": "https://cdn.shopify.com/s/files/1/0504/5239/8270/files/Aoud-Exclusif.jpg",
+    "galleryImages": [
+      "https://cdn.shopify.com/s/files/1/0504/5239/8270/files/Aoud-Exclusif.jpg"
+    ],
+    "surfaceTone": "#F8F4EC",
+    "accentTone": "#B88A3B",
+    "description": "Oud and rose in a woody, spicy and leathery dance. A breath coming from elsewhere, a voluptuous scent inspired by an ancestral scented ritual.",
+    "howToUse": "Mist lightly onto warm pulse points at the wrists, neck, and collarbones without rubbing.",
+    "keyIngredients": [
+      "Explosion of Spices",
+      "Rose",
+      "Violet",
+      "Leaves of Patchouli"
+    ],
+    "variants": [
+      {
+        "label": "120 ml",
+        "price": 9570,
+        "mrp": 16500
+      }
+    ]
+  },
+  {
+    "id": "bf-2471",
+    "slug": "mancera-intense-cedrat-boise",
+    "brand": "Mancera",
+    "name": "Intense Cedrat Boise Eau de Parfum (120 ml)",
+    "subtitle": "120 ml · Sicilian Citrus Fruits, Hot Spices, Blackcurrant",
+    "category": "fragrance",
+    "subCategory": "Eau de Parfum",
+    "price": 9955,
+    "mrp": 18100,
+    "rating": 4.6,
+    "reviewCount": 140,
+    "inStock": true,
+    "tag": "Luxury",
+    "visualForm": "perfume",
+    "imageUrl": "https://cdn.shopify.com/s/files/1/0504/5239/8270/files/INTENSECedratBoise.jpg",
+    "galleryImages": [
+      "https://cdn.shopify.com/s/files/1/0504/5239/8270/files/INTENSECedratBoise.jpg"
+    ],
+    "surfaceTone": "#F8F4EC",
+    "accentTone": "#B88A3B",
+    "description": "This perfume extract opens with a sharp, zesty burst of blackcurrant and citrus, Cedrat Boise quickly lays down a sexy heart of jasmine and patchouli beneath the lingering fruity freshness, remaining lively for hours before slowly melting into a sumptuous base of cedar, sandalwood, leather and musky oakmoss. The one to choose when you can only choose one.",
+    "howToUse": "Mist lightly onto warm pulse points at the wrists, neck, and collarbones without rubbing.",
+    "keyIngredients": [
+      "Sicilian Citrus Fruits",
+      "Hot Spices",
+      "Blackcurrant",
+      "Patchouli Leaves"
+    ],
+    "variants": [
+      {
+        "label": "120 ml",
+        "price": 9955,
+        "mrp": 18100
+      }
+    ]
+  },
+  {
+    "id": "bf-2472",
+    "slug": "mancera-aqua-wood",
+    "brand": "Mancera",
+    "name": "Aqua Wood Eau de Parfum (120 ml)",
+    "subtitle": "120 ml · Citrus Fruits, Juicy Pear, Turkish Rose",
+    "category": "fragrance",
+    "subCategory": "Eau de Parfum",
+    "price": 11550,
+    "mrp": 16500,
+    "rating": 4.7,
+    "reviewCount": 157,
+    "inStock": true,
+    "tag": "Weekly Deal",
+    "visualForm": "perfume",
+    "imageUrl": "https://cdn.shopify.com/s/files/1/0504/5239/8270/files/Aqua-wood.jpg",
+    "galleryImages": [
+      "https://cdn.shopify.com/s/files/1/0504/5239/8270/files/Aqua-wood.jpg"
+    ],
+    "surfaceTone": "#F8F4EC",
+    "accentTone": "#B88A3B",
+    "description": "An ode to the rush of adventure, a fierce adrenaline rush of citrus and pear. In every note, the fresh wilderness of the ocean and the radiance of the sun. Easy to love, impossible to forget.",
+    "howToUse": "Mist lightly onto warm pulse points at the wrists, neck, and collarbones without rubbing.",
+    "keyIngredients": [
+      "Citrus Fruits",
+      "Juicy Pear",
+      "Turkish Rose",
+      "Indian Ginger Roots"
+    ],
+    "variants": [
+      {
+        "label": "120 ml",
+        "price": 11550,
+        "mrp": 16500
+      }
+    ]
+  }
+];
+
+export const MEMO_PARIS_IMPORT_PRODUCTS: Product[] = [
+  {
+    "id": "bf-2473",
+    "slug": "memo-paris-odeon",
+    "brand": "Memo Paris",
+    "name": "Odeon Eau de Parfum",
+    "subtitle": "75 ml · Rose absolute, Candied Rose accord, Sandalwood essence",
+    "category": "fragrance",
+    "subCategory": "Eau de Parfum",
+    "price": 23188,
+    "mrp": 34100,
+    "rating": 4.8,
+    "reviewCount": 34,
+    "inStock": true,
+    "tag": "New",
+    "visualForm": "perfume",
+    "imageUrl": "https://cdn.shopify.com/s/files/1/0504/5239/8270/files/Odeon_75ml_1.jpg",
+    "galleryImages": [
+      "https://cdn.shopify.com/s/files/1/0504/5239/8270/files/Odeon_75ml_1.jpg",
+      "https://cdn.shopify.com/s/files/1/0504/5239/8270/files/Odeon_75ml_2.jpg",
+      "https://cdn.shopify.com/s/files/1/0504/5239/8270/files/Odeon_75ml_3.jpg",
+      "https://cdn.shopify.com/s/files/1/0504/5239/8270/files/Odeon_30ml_4.jpg"
+    ],
+    "surfaceTone": "#F5F6F2",
+    "accentTone": "#A67C46",
+    "description": "In the heart of Paris, Memo Paris rediscovers a mythical district that always surprises. For this, ingredients we love to find again, such as rose, patchouli and tonka bean, are enlivened by a creative fire, thanks to the radiance of amber, fanned by candied date and sandalwood.",
+    "howToUse": "Mist lightly onto warm pulse points at the wrists, neck, and collarbones without rubbing.",
+    "keyIngredients": [
+      "Rose absolute",
+      "Candied Rose accord",
+      "Sandalwood essence",
+      "Cashmeran"
+    ],
+    "variants": [
+      {
+        "label": "75 ml",
+        "price": 23188,
+        "mrp": 34100
+      },
+      {
+        "label": "30 ml",
+        "price": 12036,
+        "mrp": 17700
+      }
+    ]
+  },
+  {
+    "id": "bf-2474",
+    "slug": "memo-paris-inle",
+    "brand": "Memo Paris",
+    "name": "Inle Eau de Parfum",
+    "subtitle": "75 ml · Cardamom essence, Bergamot essence, Tea accord",
+    "category": "fragrance",
+    "subCategory": "Eau de Parfum",
+    "price": 22165,
+    "mrp": 34100,
+    "rating": 4.9,
+    "reviewCount": 51,
+    "inStock": true,
+    "tag": "Bestseller",
+    "visualForm": "perfume",
+    "imageUrl": "https://cdn.shopify.com/s/files/1/0504/5239/8270/files/INLE_1.jpg",
+    "galleryImages": [
+      "https://cdn.shopify.com/s/files/1/0504/5239/8270/files/INLE_1.jpg",
+      "https://cdn.shopify.com/s/files/1/0504/5239/8270/files/INLE_2.jpg",
+      "https://cdn.shopify.com/s/files/1/0504/5239/8270/files/inle.jpg",
+      "https://cdn.shopify.com/s/files/1/0504/5239/8270/files/Inle_30ml.jpg"
+    ],
+    "surfaceTone": "#F5F6F2",
+    "accentTone": "#A67C46",
+    "description": "On Inlé Lake, in the heart of Myanmar, life is lived on the water. The view is unobstructed, sounds ricochet between the water and the sky, and come nightfall, the taste of silence is a rare, almost unknown delicacy. This is an eau de parfum that prolongs the dream of drifting on fragrant waters made of notes of Jasmine, Mate and Osmanthus.",
+    "howToUse": "Mist lightly onto warm pulse points at the wrists, neck, and collarbones without rubbing.",
+    "keyIngredients": [
+      "Cardamom essence",
+      "Bergamot essence",
+      "Tea accord",
+      "Neroli essence"
+    ],
+    "variants": [
+      {
+        "label": "75 ml",
+        "price": 22165,
+        "mrp": 34100
+      },
+      {
+        "label": "30 ml",
+        "price": 11505,
+        "mrp": 17700
+      }
+    ]
+  },
+  {
+    "id": "bf-2475",
+    "slug": "memo-paris-madurai",
+    "brand": "Memo Paris",
+    "name": "Madurai Eau de Parfum",
+    "subtitle": "75 ml · Lemon essence, Bergamot essence, Curcuma essence",
+    "category": "fragrance",
+    "subCategory": "Eau de Parfum",
+    "price": 21142,
+    "mrp": 34100,
+    "rating": 4.6,
+    "reviewCount": 68,
+    "inStock": true,
+    "tag": "Luxury",
+    "visualForm": "perfume",
+    "imageUrl": "https://cdn.shopify.com/s/files/1/0504/5239/8270/files/MADURAI_1.jpg",
+    "galleryImages": [
+      "https://cdn.shopify.com/s/files/1/0504/5239/8270/files/MADURAI_1.jpg",
+      "https://cdn.shopify.com/s/files/1/0504/5239/8270/files/MADURAI_2.jpg",
+      "https://cdn.shopify.com/s/files/1/0504/5239/8270/files/MADURAI_3.jpg",
+      "https://cdn.shopify.com/s/files/1/0504/5239/8270/files/Madurai_30ml.jpg"
+    ],
+    "surfaceTone": "#F5F6F2",
+    "accentTone": "#A67C46",
+    "description": "\"A memory of India, steeped in the rich and airy fragrance of jasmine sambac and the creamier scent of sandalwood, is what guided the composition of Madurai. A fragrance that stirs the senses with vibrant notes of citrus and turmeric, like a colourful market stall.",
+    "howToUse": "Mist lightly onto warm pulse points at the wrists, neck, and collarbones without rubbing.",
+    "keyIngredients": [
+      "Lemon essence",
+      "Bergamot essence",
+      "Curcuma essence",
+      "Clary Sage essence"
+    ],
+    "variants": [
+      {
+        "label": "75 ml",
+        "price": 21142,
+        "mrp": 34100
+      },
+      {
+        "label": "30 ml",
+        "price": 10974,
+        "mrp": 17700
+      }
+    ]
+  },
+  {
+    "id": "bf-2476",
+    "slug": "memo-paris-ithaque",
+    "brand": "Memo Paris",
+    "name": "Ithaque Eau de Parfum",
+    "subtitle": "75 ml · Bergamot essence, Orange Bitter essence, Pepper Timut absolute",
+    "category": "fragrance",
+    "subCategory": "Eau de Parfum",
+    "price": 20460,
+    "mrp": 34100,
+    "rating": 4.7,
+    "reviewCount": 85,
+    "inStock": true,
+    "tag": "Weekly Deal",
+    "visualForm": "perfume",
+    "imageUrl": "https://cdn.shopify.com/s/files/1/0504/5239/8270/files/ITHAQUE_1.jpg",
+    "galleryImages": [
+      "https://cdn.shopify.com/s/files/1/0504/5239/8270/files/ITHAQUE_1.jpg",
+      "https://cdn.shopify.com/s/files/1/0504/5239/8270/files/ITHAQUE_2.jpg",
+      "https://cdn.shopify.com/s/files/1/0504/5239/8270/files/Ithaque.jpg",
+      "https://cdn.shopify.com/s/files/1/0504/5239/8270/files/Ithaque_30ml.jpg"
+    ],
+    "surfaceTone": "#F5F6F2",
+    "accentTone": "#A67C46",
+    "description": "Set off for Ithaca, that mythical island in the Ionian Sea, home to the epic tale of Ulysses and Penelope. An island of encounters at the heart of the archipelago, where the strength of cedar, vivacity of bergamot and sweetness of blackcurrant come together as one.",
+    "howToUse": "Mist lightly onto warm pulse points at the wrists, neck, and collarbones without rubbing.",
+    "keyIngredients": [
+      "Bergamot essence",
+      "Orange Bitter essence",
+      "Pepper Timut absolute",
+      "Juniper Berries essence"
+    ],
+    "variants": [
+      {
+        "label": "75 ml",
+        "price": 20460,
+        "mrp": 34100
+      },
+      {
+        "label": "30 ml",
+        "price": 10620,
+        "mrp": 17700
+      }
+    ]
+  },
+  {
+    "id": "bf-2477",
+    "slug": "memo-paris-marfa",
+    "brand": "Memo Paris",
+    "name": "Marfa Eau de Parfum",
+    "subtitle": "75 ml · Mandarin essence, peach accord, Ylang ylang extract",
+    "category": "fragrance",
+    "subCategory": "Eau de Parfum",
+    "price": 19778,
+    "mrp": 34100,
+    "rating": 4.8,
+    "reviewCount": 102,
+    "inStock": true,
+    "tag": "New",
+    "visualForm": "perfume",
+    "imageUrl": "https://cdn.shopify.com/s/files/1/0504/5239/8270/files/1_75ml_a5845f37-8cda-4f75-8931-18246fd57620.jpg",
+    "galleryImages": [
+      "https://cdn.shopify.com/s/files/1/0504/5239/8270/files/1_75ml_a5845f37-8cda-4f75-8931-18246fd57620.jpg",
+      "https://cdn.shopify.com/s/files/1/0504/5239/8270/files/2_0ccd4094-ed3a-4eaa-a08d-6af7e74fd41e.jpg",
+      "https://cdn.shopify.com/s/files/1/0504/5239/8270/files/3_006bccdd-db05-4622-a8d2-dadffff87b71.jpg",
+      "https://cdn.shopify.com/s/files/1/0504/5239/8270/files/Marfa_30ml.jpg"
+    ],
+    "surfaceTone": "#F5F6F2",
+    "accentTone": "#A67C46",
+    "description": "\"Marfa inaugurates the Art Land collection of Memo Paris. Inspired by artistic destinations, Marfa pays homage to the Texan city famous for its desert and hypnotic sky. White musk, orange blossom and tuberose absolute distinguish this floral fragrance and invite contemplation. \"",
+    "howToUse": "Mist lightly onto warm pulse points at the wrists, neck, and collarbones without rubbing.",
+    "keyIngredients": [
+      "Mandarin essence",
+      "peach accord",
+      "Ylang ylang extract",
+      "Tuberose absolute"
+    ],
+    "variants": [
+      {
+        "label": "75 ml",
+        "price": 19778,
+        "mrp": 34100
+      },
+      {
+        "label": "30 ml",
+        "price": 10266,
+        "mrp": 17700
+      },
+      {
+        "label": "200 ml",
+        "price": 34568,
+        "mrp": 59600
+      }
+    ]
+  },
+  {
+    "id": "bf-2478",
+    "slug": "memo-paris-abu-dhabi",
+    "brand": "Memo Paris",
+    "name": "Abu Dhabi Eau de Parfum (75 ml)",
+    "subtitle": "75 ml · Bergamot Oil, Orange Oil Brazil, Pink Peppercorn CO2",
+    "category": "fragrance",
+    "subCategory": "Eau de Parfum",
+    "price": 18755,
+    "mrp": 34100,
+    "rating": 4.9,
+    "reviewCount": 119,
+    "inStock": true,
+    "tag": "Bestseller",
+    "visualForm": "perfume",
+    "imageUrl": "https://cdn.shopify.com/s/files/1/0504/5239/8270/files/ABUDHABI_1.jpg",
+    "galleryImages": [
+      "https://cdn.shopify.com/s/files/1/0504/5239/8270/files/ABUDHABI_1.jpg",
+      "https://cdn.shopify.com/s/files/1/0504/5239/8270/files/ABUDHABI_2.jpg",
+      "https://cdn.shopify.com/s/files/1/0504/5239/8270/files/ABUDHABI_3.jpg"
+    ],
+    "surfaceTone": "#F5F6F2",
+    "accentTone": "#A67C46",
+    "description": "The Abu Dhabi fragrance, composed by perfumer Mylène Arlan, has a guest of honor: the date. This tasty fruit, emblematic of the Al Aïn Oasis, an Emirati cultural and plant heritage, gives the fragrance its delicately generous, enveloping character. Abu Dhabi feels like the gentle undulation of a palm, and the caress of a fabric, that of Al Sadu, a traditional Bedouin weaving technique, which adorns the flacon.",
+    "howToUse": "Mist lightly onto warm pulse points at the wrists, neck, and collarbones without rubbing.",
+    "keyIngredients": [
+      "Bergamot Oil",
+      "Orange Oil Brazil",
+      "Pink Peppercorn CO2",
+      "Cardamom Oil India"
+    ],
+    "variants": [
+      {
+        "label": "75 ml",
+        "price": 18755,
+        "mrp": 34100
+      }
+    ]
+  },
+  {
+    "id": "bf-2479",
+    "slug": "memo-paris-french-leather",
+    "brand": "Memo Paris",
+    "name": "French Leather Eau de Parfum",
+    "subtitle": "75 ml · Juniper berry essence, Lime essence, Bergamot essence",
+    "category": "fragrance",
+    "subCategory": "Eau de Parfum",
+    "price": 23870,
+    "mrp": 34100,
+    "rating": 4.6,
+    "reviewCount": 136,
+    "inStock": true,
+    "tag": "Luxury",
+    "visualForm": "perfume",
+    "imageUrl": "https://cdn.shopify.com/s/files/1/0504/5239/8270/files/FRENCHLEATHER_1.jpg",
+    "galleryImages": [
+      "https://cdn.shopify.com/s/files/1/0504/5239/8270/files/FRENCHLEATHER_1.jpg",
+      "https://cdn.shopify.com/s/files/1/0504/5239/8270/files/FRENCHLEATHER_2.jpg",
+      "https://cdn.shopify.com/s/files/1/0504/5239/8270/files/FRENCHLEATHER_3.jpg",
+      "https://cdn.shopify.com/s/files/1/0504/5239/8270/files/french_leather_30ml.jpg"
+    ],
+    "surfaceTone": "#F5F6F2",
+    "accentTone": "#A67C46",
+    "description": "With its lime and rose essences and its suede accord evoking the inside of a handbag, this scent signs the adventure of a French rose, the one that makes your eyes shine. French Leather is a fragrance that hones the sensesand awakens the Parisian spirit in everyone",
+    "howToUse": "Mist lightly onto warm pulse points at the wrists, neck, and collarbones without rubbing.",
+    "keyIngredients": [
+      "Juniper berry essence",
+      "Lime essence",
+      "Bergamot essence",
+      "Pink pepper CO2"
+    ],
+    "variants": [
+      {
+        "label": "75 ml",
+        "price": 23870,
+        "mrp": 34100
+      },
+      {
+        "label": "30 ml",
+        "price": 12390,
+        "mrp": 17700
+      }
+    ]
+  },
+  {
+    "id": "bf-2480",
+    "slug": "memo-paris-irish-leather",
+    "brand": "Memo Paris",
+    "name": "Irish Leather Eau de Parfum",
+    "subtitle": "75 ml · Pepper essence, Mandarin essence, Juniper Berry essence",
+    "category": "fragrance",
+    "subCategory": "Eau de Parfum",
+    "price": 23188,
+    "mrp": 34100,
+    "rating": 4.7,
+    "reviewCount": 153,
+    "inStock": true,
+    "tag": "Weekly Deal",
+    "visualForm": "perfume",
+    "imageUrl": "https://cdn.shopify.com/s/files/1/0504/5239/8270/files/IRISHLEATHER_1.jpg",
+    "galleryImages": [
+      "https://cdn.shopify.com/s/files/1/0504/5239/8270/files/IRISHLEATHER_1.jpg",
+      "https://cdn.shopify.com/s/files/1/0504/5239/8270/files/IRISHLEATHER2.jpg",
+      "https://cdn.shopify.com/s/files/1/0504/5239/8270/files/IRISHLEATHER3.jpg",
+      "https://cdn.shopify.com/s/files/1/0504/5239/8270/files/irish_leather_30ml_965324d7-051c-4d10-913b-021b50895e47.jpg"
+    ],
+    "surfaceTone": "#F5F6F2",
+    "accentTone": "#A67C46",
+    "description": "Like a nod to the Irish origins of Memo Paris' co-founder, this fragrance blends green Leather with the windy freshness of Juniper Berries essence and Iris concrete.",
+    "howToUse": "Mist lightly onto warm pulse points at the wrists, neck, and collarbones without rubbing.",
+    "keyIngredients": [
+      "Pepper essence",
+      "Mandarin essence",
+      "Juniper Berry essence",
+      "Iris concrete"
+    ],
+    "variants": [
+      {
+        "label": "75 ml",
+        "price": 23188,
+        "mrp": 34100
+      },
+      {
+        "label": "30 ml",
+        "price": 12036,
+        "mrp": 17700
+      },
+      {
+        "label": "200 ml",
+        "price": 31688,
+        "mrp": 46600
+      }
+    ]
+  },
+  {
+    "id": "bf-2481",
+    "slug": "memo-paris-african-leather",
+    "brand": "Memo Paris",
+    "name": "African Leather Eau de Parfum",
+    "subtitle": "75 ml · Cardamom essence Guatemala, Geranium absolute egypt, Pink Pepper CO2 extract",
+    "category": "fragrance",
+    "subCategory": "Eau de Parfum",
+    "price": 22165,
+    "mrp": 34100,
+    "rating": 4.8,
+    "reviewCount": 30,
+    "inStock": true,
+    "tag": "New",
+    "visualForm": "perfume",
+    "imageUrl": "https://cdn.shopify.com/s/files/1/0504/5239/8270/files/AFRICANLEATHER_1.jpg",
+    "galleryImages": [
+      "https://cdn.shopify.com/s/files/1/0504/5239/8270/files/AFRICANLEATHER_1.jpg",
+      "https://cdn.shopify.com/s/files/1/0504/5239/8270/files/AFRICANLEATHER_2.jpg",
+      "https://cdn.shopify.com/s/files/1/0504/5239/8270/files/AFRICANLEATHER_3.jpg",
+      "https://cdn.shopify.com/s/files/1/0504/5239/8270/files/african_leather_30ml.jpg"
+    ],
+    "surfaceTone": "#F5F6F2",
+    "accentTone": "#A67C46",
+    "description": "Inspired by the African continent, this fragrance unveils warm spicy notes of cardamom and saffron over a floral touch of geranium, which mingle with a leather accord to give life to an exceptional wild leather.",
+    "howToUse": "Mist lightly onto warm pulse points at the wrists, neck, and collarbones without rubbing.",
+    "keyIngredients": [
+      "Cardamom essence Guatemala",
+      "Geranium absolute egypt",
+      "Pink Pepper CO2 extract",
+      "Rose essence"
+    ],
+    "variants": [
+      {
+        "label": "75 ml",
+        "price": 22165,
+        "mrp": 34100
+      },
+      {
+        "label": "30 ml",
+        "price": 11505,
+        "mrp": 17700
+      }
+    ]
+  },
+  {
+    "id": "bf-2482",
+    "slug": "memo-paris-darling-point-x-thomas-lelu",
+    "brand": "Memo Paris",
+    "name": "Darling Point X THOMAS LELU Eau de Parfum (75 ml)",
+    "subtitle": "75 ml · Cinnamon, sweet pear, apple",
+    "category": "fragrance",
+    "subCategory": "Eau de Parfum",
+    "price": 21142,
+    "mrp": 34100,
+    "rating": 4.9,
+    "reviewCount": 47,
+    "inStock": true,
+    "tag": "Bestseller",
+    "visualForm": "perfume",
+    "imageUrl": "https://cdn.shopify.com/s/files/1/0504/5239/8270/files/1_b4d85da2-b975-4649-9529-bb1183e9c024.jpg",
+    "galleryImages": [
+      "https://cdn.shopify.com/s/files/1/0504/5239/8270/files/1_b4d85da2-b975-4649-9529-bb1183e9c024.jpg",
+      "https://cdn.shopify.com/s/files/1/0504/5239/8270/files/2_7b9bdb99-bf1a-4424-93ed-1b2e24b024a3.jpg",
+      "https://cdn.shopify.com/s/files/1/0504/5239/8270/files/3_a745788f-2169-4f27-8430-64c926496cb7.jpg"
+    ],
+    "surfaceTone": "#F5F6F2",
+    "accentTone": "#A67C46",
+    "description": "Darling Point has a date with Sydney for an unprecedented Australian encounter. The eau de parfum sets its course towards the bay and one neighbourhood in particular: that of a perfectly sweet pear, the fruit of intense new visions facing the Opera House. Accompanied by a luminous orange blossom and an elegant rose absolute, Darling Point offers a captivating backdrop, sculpted for infinite horizons.",
+    "howToUse": "Mist lightly onto warm pulse points at the wrists, neck, and collarbones without rubbing.",
+    "keyIngredients": [
+      "Cinnamon",
+      "sweet pear",
+      "apple",
+      "Jasmine absolute"
+    ],
+    "variants": [
+      {
+        "label": "75 ml",
+        "price": 21142,
+        "mrp": 34100
+      }
+    ]
+  },
+  {
+    "id": "bf-2483",
+    "slug": "memo-paris-cap-camarat",
+    "brand": "Memo Paris",
+    "name": "Cap Camarat Eau de Parfum",
+    "subtitle": "75 ml · Pink Peppercorn essence, Watery Fruity Apple, Ylang Ylang Ylang",
+    "category": "fragrance",
+    "subCategory": "Eau de Parfum",
+    "price": 20460,
+    "mrp": 34100,
+    "rating": 4.6,
+    "reviewCount": 64,
+    "inStock": true,
+    "tag": "Luxury",
+    "visualForm": "perfume",
+    "imageUrl": "https://cdn.shopify.com/s/files/1/0504/5239/8270/files/1._cap_camara_75ml.jpg",
+    "galleryImages": [
+      "https://cdn.shopify.com/s/files/1/0504/5239/8270/files/1._cap_camara_75ml.jpg",
+      "https://cdn.shopify.com/s/files/1/0504/5239/8270/files/2._cap_camara_75ml.jpg",
+      "https://cdn.shopify.com/s/files/1/0504/5239/8270/files/3._cap_camara_75ml_box.jpg",
+      "https://cdn.shopify.com/s/files/1/0504/5239/8270/files/cap_camara_30ml.jpg"
+    ],
+    "surfaceTone": "#F5F6F2",
+    "accentTone": "#A67C46",
+    "description": "A Provençal coastal treasure with untouched charm, a Mediterranean haven of beauty, Cap Camarat inspires a fragrance like a smile in the sun. Ylang-ylang, vanilla absolute and amyris essence unite, offering their sensual embrace. Benzoin, sandalwood and labdanum bestow their aura to this elegant composition, reminiscent of pine landscapes and rolling sea waves that lull and invite contemplation.",
+    "howToUse": "Mist lightly onto warm pulse points at the wrists, neck, and collarbones without rubbing.",
+    "keyIngredients": [
+      "Pink Peppercorn essence",
+      "Watery Fruity Apple",
+      "Ylang Ylang Ylang",
+      "Jasmine extract"
+    ],
+    "variants": [
+      {
+        "label": "75 ml",
+        "price": 20460,
+        "mrp": 34100
+      },
+      {
+        "label": "30 ml",
+        "price": 10620,
+        "mrp": 17700
+      }
+    ]
+  },
+  {
+    "id": "bf-2484",
+    "slug": "memo-paris-indian-leather",
+    "brand": "Memo Paris",
+    "name": "Indian Leather Eau de Parfum (75 ml)",
+    "subtitle": "75 ml · Cypriol heart, Rose absolute, Jasmine absolute",
+    "category": "fragrance",
+    "subCategory": "Eau de Parfum",
+    "price": 19778,
+    "mrp": 34100,
+    "rating": 4.7,
+    "reviewCount": 81,
+    "inStock": true,
+    "tag": "Weekly Deal",
+    "visualForm": "perfume",
+    "imageUrl": "https://cdn.shopify.com/s/files/1/0504/5239/8270/files/INDIANLEATHER_1.jpg",
+    "galleryImages": [
+      "https://cdn.shopify.com/s/files/1/0504/5239/8270/files/INDIANLEATHER_1.jpg",
+      "https://cdn.shopify.com/s/files/1/0504/5239/8270/files/INDIANLEATHER_2.jpg",
+      "https://cdn.shopify.com/s/files/1/0504/5239/8270/files/INDIANLEATHER_3.jpg"
+    ],
+    "surfaceTone": "#F5F6F2",
+    "accentTone": "#A67C46",
+    "description": "This fragrance celebrates a majestic land, at once extravagant and delicate, animated by the presence of sacred animals, the tradition of offerings, and the aura of the Taj Mahal as a symbol of absolute love",
+    "howToUse": "Mist lightly onto warm pulse points at the wrists, neck, and collarbones without rubbing.",
+    "keyIngredients": [
+      "Cypriol heart",
+      "Rose absolute",
+      "Jasmine absolute",
+      "Vanilla bean extract CO2"
+    ],
+    "variants": [
+      {
+        "label": "75 ml",
+        "price": 19778,
+        "mrp": 34100
+      }
+    ]
+  },
+  {
+    "id": "bf-2485",
+    "slug": "memo-paris-portobello-road",
+    "brand": "Memo Paris",
+    "name": "Portobello Road Eau de Parfum",
+    "subtitle": "30 ml · Mandarin essence from Madagascar, Myrtle Essence, Green leaf",
+    "category": "fragrance",
+    "subCategory": "Eau de Parfum",
+    "price": 9735,
+    "mrp": 17700,
+    "rating": 4.8,
+    "reviewCount": 98,
+    "inStock": true,
+    "tag": "New",
+    "visualForm": "perfume",
+    "imageUrl": "https://cdn.shopify.com/s/files/1/0504/5239/8270/files/1_bc8cb945-5580-4125-9fc3-573a3eef8e27.jpg",
+    "galleryImages": [
+      "https://cdn.shopify.com/s/files/1/0504/5239/8270/files/1_bc8cb945-5580-4125-9fc3-573a3eef8e27.jpg",
+      "https://cdn.shopify.com/s/files/1/0504/5239/8270/files/2_d1f2c355-209e-4cdc-ae7d-00606f790ea9.jpg",
+      "https://cdn.shopify.com/s/files/1/0504/5239/8270/files/3_ca374e08-53e5-46ee-81ef-ff25c55c17df.jpg",
+      "https://cdn.shopify.com/s/files/1/0504/5239/8270/files/4.30ML.jpg"
+    ],
+    "surfaceTone": "#F5F6F2",
+    "accentTone": "#A67C46",
+    "description": "That moment of brilliance that catches you after the rain, in the heart of a street full of life and shared moments. With its floral, zesty notes that recall the cheerful colors of its facades and flower market, Portobello Road offers a delicate interplay between the scents of nature, from rose to green leaves to clary sage, and the damp pavement, thanks to an original asphalt accord.",
+    "howToUse": "Mist lightly onto warm pulse points at the wrists, neck, and collarbones without rubbing.",
+    "keyIngredients": [
+      "Mandarin essence from Madagascar",
+      "Myrtle Essence",
+      "Green leaf",
+      "Rose essence"
+    ],
+    "variants": [
+      {
+        "label": "30 ml",
+        "price": 9735,
+        "mrp": 17700
+      },
+      {
+        "label": "75 ml",
+        "price": 18755,
+        "mrp": 34100
+      }
+    ]
+  },
+  {
+    "id": "bf-2486",
+    "slug": "memo-paris-oriental-leather",
+    "brand": "Memo Paris",
+    "name": "Oriental Leather Eau de Parfum (75 ml)",
+    "subtitle": "75 ml · Essence of Lavender, Essence of Cinnamon, Essence of Patchouli",
+    "category": "fragrance",
+    "subCategory": "Eau de Parfum",
+    "price": 23030,
+    "mrp": 32900,
+    "rating": 4.9,
+    "reviewCount": 115,
+    "inStock": true,
+    "tag": "Bestseller",
+    "visualForm": "perfume",
+    "imageUrl": "https://cdn.shopify.com/s/files/1/0504/5239/8270/files/1_75ml_07a68ca3-f118-45d6-8d90-3878019d4142.jpg",
+    "galleryImages": [
+      "https://cdn.shopify.com/s/files/1/0504/5239/8270/files/1_75ml_07a68ca3-f118-45d6-8d90-3878019d4142.jpg",
+      "https://cdn.shopify.com/s/files/1/0504/5239/8270/files/2_72c332fe-5161-49e4-8139-90edf8b8cf7e.jpg",
+      "https://cdn.shopify.com/s/files/1/0504/5239/8270/files/3_a49b6d3a-d105-4fe2-931d-f94892f8e921.jpg"
+    ],
+    "surfaceTone": "#F5F6F2",
+    "accentTone": "#A67C46",
+    "description": "Among the Cuirs Nomades Collection, Oriental Leather, a rich and intoxicating eau de parfum, evokes the dazzling wonders of the Oman Sultanate, in a trail of leather and patchouli",
+    "howToUse": "Mist lightly onto warm pulse points at the wrists, neck, and collarbones without rubbing.",
+    "keyIngredients": [
+      "Essence of Lavender",
+      "Essence of Cinnamon",
+      "Essence of Patchouli"
+    ],
+    "variants": [
+      {
+        "label": "75 ml",
+        "price": 23030,
+        "mrp": 32900
+      }
+    ]
+  },
+  {
+    "id": "bf-2487",
+    "slug": "memo-paris-rose-paris-rose",
+    "brand": "Memo Paris",
+    "name": "Rose Paris Rose Eau de Parfum (75 ml)",
+    "subtitle": "75 ml · Grapefruit, Orange Brazil, Bergamot",
+    "category": "fragrance",
+    "subCategory": "Eau de Parfum",
+    "price": 22372,
+    "mrp": 32900,
+    "rating": 4.6,
+    "reviewCount": 132,
+    "inStock": true,
+    "tag": "Luxury",
+    "visualForm": "perfume",
+    "imageUrl": "https://cdn.shopify.com/s/files/1/0504/5239/8270/files/1_75ml_afd577eb-f70e-4b83-962c-991c0ab0bfcb.jpg",
+    "galleryImages": [
+      "https://cdn.shopify.com/s/files/1/0504/5239/8270/files/1_75ml_afd577eb-f70e-4b83-962c-991c0ab0bfcb.jpg",
+      "https://cdn.shopify.com/s/files/1/0504/5239/8270/files/2_31da0535-dcb8-4f50-ba69-8929fbefd4bb.jpg",
+      "https://cdn.shopify.com/s/files/1/0504/5239/8270/files/3_4336d3ce-d1c4-4fab-a115-284417c800bc.jpg"
+    ],
+    "surfaceTone": "#F5F6F2",
+    "accentTone": "#A67C46",
+    "description": "French bouquet At once sparkling, honeyed and suave, rose paris rose exalts the memory of Paris: its light provided by citrus notes, the dream continues with a sensual breeze of roses warmed by guaiac oil and essence of davana. Memory It all started in Paris for Memo. In this unforgettable city, which is the birthplace of our perfume house.",
+    "howToUse": "Mist lightly onto warm pulse points at the wrists, neck, and collarbones without rubbing.",
+    "keyIngredients": [
+      "Grapefruit",
+      "Orange Brazil",
+      "Bergamot",
+      "Cinnamon"
+    ],
+    "variants": [
+      {
+        "label": "75 ml",
+        "price": 22372,
+        "mrp": 32900
+      }
+    ]
+  },
+  {
+    "id": "bf-2488",
+    "slug": "memo-paris-corfu",
+    "brand": "Memo Paris",
+    "name": "Corfu Eau de Parfum (75 ml)",
+    "subtitle": "75 ml · Rhubarb, Lily of the valley, Musk Bergamot",
+    "category": "fragrance",
+    "subCategory": "Eau de Parfum",
+    "price": 22165,
+    "mrp": 34100,
+    "rating": 4.7,
+    "reviewCount": 149,
+    "inStock": true,
+    "tag": "Weekly Deal",
+    "visualForm": "perfume",
+    "imageUrl": "https://cdn.shopify.com/s/files/1/0504/5239/8270/products/Corfu.jpg",
+    "galleryImages": [
+      "https://cdn.shopify.com/s/files/1/0504/5239/8270/products/Corfu.jpg"
+    ],
+    "surfaceTone": "#F5F6F2",
+    "accentTone": "#A67C46",
+    "description": "Sunny Musk A solar perfume, as vibrant as the Greek sky, leaving on the skin a warm trail, like a memory of a dive in the Ionian Sea. A modern chypre overdosed with musk. Opening with a tart rhubarb, fizzy citrus and aromatic basil, the fragrance evolves towards a soft and delicate bouquet, leaving on the skin a sophisticated musk facetted with notes of milky sandalwood, creamy amber and cashmere woods.",
+    "howToUse": "Mist lightly onto warm pulse points at the wrists, neck, and collarbones without rubbing.",
+    "keyIngredients": [
+      "Rhubarb",
+      "Lily of the valley",
+      "Musk Bergamot",
+      "Mandarin"
+    ],
+    "variants": [
+      {
+        "label": "75 ml",
+        "price": 22165,
+        "mrp": 34100
+      }
+    ]
+  },
+  {
+    "id": "bf-2489",
+    "slug": "memo-paris-flam",
+    "brand": "Memo Paris",
+    "name": "Flam Eau de Parfum (75 ml)",
+    "subtitle": "75 ml · Bitter orange essence, mandarin ess yellow italy orpur, orange blossom abs n",
+    "category": "fragrance",
+    "subCategory": "Eau de Parfum",
+    "price": 21142,
+    "mrp": 34100,
+    "rating": 4.8,
+    "reviewCount": 26,
+    "inStock": true,
+    "tag": "New",
+    "visualForm": "perfume",
+    "imageUrl": "https://cdn.shopify.com/s/files/1/0504/5239/8270/files/1_75ml_9a9ecaa0-14dc-487a-8e4e-ec40d1bd71a7.jpg",
+    "galleryImages": [
+      "https://cdn.shopify.com/s/files/1/0504/5239/8270/files/1_75ml_9a9ecaa0-14dc-487a-8e4e-ec40d1bd71a7.jpg",
+      "https://cdn.shopify.com/s/files/1/0504/5239/8270/files/2_ef79ca01-0a95-46f4-a951-226f4ed9e41c.jpg",
+      "https://cdn.shopify.com/s/files/1/0504/5239/8270/files/3_fec09d0f-4f28-48fe-99c5-f9d991b326d7.jpg"
+    ],
+    "surfaceTone": "#F5F6F2",
+    "accentTone": "#A67C46",
+    "description": "Fjord and tonka sparkle A fragrance that brings to mind the magnetic energy of the northern lights alongside the protective warmth of a cozy wooden house. The marriage of natural ingredients including bergamot, bitter orange, aromatic clary sage, and sambac jasmine creates a rush of bright freshness. They whirl around suave, vibrant notes of cedarwood.",
+    "howToUse": "Mist lightly onto warm pulse points at the wrists, neck, and collarbones without rubbing.",
+    "keyIngredients": [
+      "Bitter orange essence",
+      "mandarin ess yellow italy orpur",
+      "orange blossom abs n",
+      "tonka beans res venezuela orpur"
+    ],
+    "variants": [
+      {
+        "label": "75 ml",
+        "price": 21142,
+        "mrp": 34100
+      }
+    ]
+  },
+  {
+    "id": "bf-2490",
+    "slug": "memo-paris-sicilian-leather",
+    "brand": "Memo Paris",
+    "name": "Sicilian Leather Eau de Parfum (75 ml)",
+    "subtitle": "75 ml · Bergamot, Red Fruits, Petitgrain Oil",
+    "category": "fragrance",
+    "subCategory": "Eau de Parfum",
+    "price": 20460,
+    "mrp": 34100,
+    "rating": 4.9,
+    "reviewCount": 43,
+    "inStock": true,
+    "tag": "Bestseller",
+    "visualForm": "perfume",
+    "imageUrl": "https://cdn.shopify.com/s/files/1/0504/5239/8270/products/Sicilian-Leather.jpg",
+    "galleryImages": [
+      "https://cdn.shopify.com/s/files/1/0504/5239/8270/products/Sicilian-Leather.jpg"
+    ],
+    "surfaceTone": "#F5F6F2",
+    "accentTone": "#A67C46",
+    "description": "Zest and volcano Sicilian Leather enables you to experience the freshness and liveliness of a leather accord. Solar, volcanic, invigorating: a composition carried by the sea winds, the island’s vegetation and the sovereign presence of Etna. Memory An island. Whose name recalls the song of a cicada.The sun stands proud, the earth welcomes it, the fruits are gorged with it. Italian bergamot oil.",
+    "howToUse": "Mist lightly onto warm pulse points at the wrists, neck, and collarbones without rubbing.",
+    "keyIngredients": [
+      "Bergamot",
+      "Red Fruits",
+      "Petitgrain Oil",
+      "Neroli"
+    ],
+    "variants": [
+      {
+        "label": "75 ml",
+        "price": 20460,
+        "mrp": 34100
+      }
+    ]
+  },
+  {
+    "id": "bf-2491",
+    "slug": "memo-paris-irish-oud",
+    "brand": "Memo Paris",
+    "name": "Irish Oud Eau de Parfum (75 ml)",
+    "subtitle": "75 ml · Juniper berry, Green mate absolute, Oud",
+    "category": "fragrance",
+    "subCategory": "Eau de Parfum",
+    "price": 38106,
+    "mrp": 65700,
+    "rating": 4.6,
+    "reviewCount": 60,
+    "inStock": true,
+    "tag": "Luxury",
+    "visualForm": "perfume",
+    "imageUrl": "https://cdn.shopify.com/s/files/1/0504/5239/8270/products/Irish-Oud.jpg",
+    "galleryImages": [
+      "https://cdn.shopify.com/s/files/1/0504/5239/8270/products/Irish-Oud.jpg"
+    ],
+    "surfaceTone": "#F5F6F2",
+    "accentTone": "#A67C46",
+    "description": "An extraordinary stopover that gives Irish Leather an oriental touch of Oud",
+    "howToUse": "Mist lightly onto warm pulse points at the wrists, neck, and collarbones without rubbing.",
+    "keyIngredients": [
+      "Juniper berry",
+      "Green mate absolute",
+      "Oud"
+    ],
+    "variants": [
+      {
+        "label": "75 ml",
+        "price": 38106,
+        "mrp": 65700
+      }
+    ]
+  },
+  {
+    "id": "bf-2492",
+    "slug": "memo-paris-sintra",
+    "brand": "Memo Paris",
+    "name": "Sintra Eau de Parfum (75 ml)",
+    "subtitle": "75 ml · Bergamot, Red Fruits, Petitgrain Oil",
+    "category": "fragrance",
+    "subCategory": "Eau de Parfum",
+    "price": 18755,
+    "mrp": 34100,
+    "rating": 4.7,
+    "reviewCount": 77,
+    "inStock": true,
+    "tag": "Weekly Deal",
+    "visualForm": "perfume",
+    "imageUrl": "https://cdn.shopify.com/s/files/1/0504/5239/8270/files/SINTRA_1.jpg",
+    "galleryImages": [
+      "https://cdn.shopify.com/s/files/1/0504/5239/8270/files/SINTRA_1.jpg",
+      "https://cdn.shopify.com/s/files/1/0504/5239/8270/files/SINTRA_2.jpg",
+      "https://cdn.shopify.com/s/files/1/0504/5239/8270/files/SINTRA_3.jpg"
+    ],
+    "surfaceTone": "#F5F6F2",
+    "accentTone": "#A67C46",
+    "description": "Sweet spirale Sintra, like a reminiscence of childhood with its marshmallow note brought by Orange blossom Absolut, petitgrain, Vanilla Madagascar Absolut. Both mellow and airy, thanks to the presence of musks, it is a very round, with a floral and fruity sweetness. Gourmet yet light, resolutely addictive. Memory Around the corner from a palace, an unexpected rainforest. The heart of an absolute orange.",
+    "howToUse": "Mist lightly onto warm pulse points at the wrists, neck, and collarbones without rubbing.",
+    "keyIngredients": [
+      "Bergamot",
+      "Red Fruits",
+      "Petitgrain Oil",
+      "Neroli Orange flower Absolut"
+    ],
+    "variants": [
+      {
+        "label": "75 ml",
+        "price": 18755,
+        "mrp": 34100
+      }
+    ]
+  },
+  {
+    "id": "bf-2493",
+    "slug": "memo-paris-sherwood",
+    "brand": "Memo Paris",
+    "name": "Sherwood Eau de Parfum (75 ml)",
+    "subtitle": "75 ml · Â Carrot Seed Oil, Blackcurrent Bud Absolute, Pink Pepper",
+    "category": "fragrance",
+    "subCategory": "Eau de Parfum",
+    "price": 23870,
+    "mrp": 34100,
+    "rating": 4.8,
+    "reviewCount": 94,
+    "inStock": true,
+    "tag": "New",
+    "visualForm": "perfume",
+    "imageUrl": "https://cdn.shopify.com/s/files/1/0504/5239/8270/files/Sherwood.jpg",
+    "galleryImages": [
+      "https://cdn.shopify.com/s/files/1/0504/5239/8270/files/Sherwood.jpg"
+    ],
+    "surfaceTone": "#F5F6F2",
+    "accentTone": "#A67C46",
+    "description": "Sherwood, inspired by the Major Oak from Sherwood forest and a wink to Robin Hood’s legendary arrows. Beautifully crafted with the richness of sensual Cashmeran and precious oakwood, sparkling blackcurrant buds and a bouquet of warm spice, including fusing pink pepper.",
+    "howToUse": "Mist lightly onto warm pulse points at the wrists, neck, and collarbones without rubbing.",
+    "keyIngredients": [
+      "Â Carrot Seed Oil",
+      "Blackcurrent Bud Absolute",
+      "Pink Pepper",
+      "Â Orange Blossom"
+    ],
+    "variants": [
+      {
+        "label": "75 ml",
+        "price": 23870,
+        "mrp": 34100
+      }
+    ]
+  },
+  {
+    "id": "bf-2494",
+    "slug": "memo-paris-lalibela",
+    "brand": "Memo Paris",
+    "name": "Lalibela Eau de Parfum (75 ml)",
+    "subtitle": "75 ml · Rose absolute, Patchouli, Frankincence",
+    "category": "fragrance",
+    "subCategory": "Eau de Parfum",
+    "price": 23188,
+    "mrp": 34100,
+    "rating": 4.9,
+    "reviewCount": 111,
+    "inStock": true,
+    "tag": "Bestseller",
+    "visualForm": "perfume",
+    "imageUrl": "https://cdn.shopify.com/s/files/1/0504/5239/8270/files/1_75ml_a215d58d-7c7a-4a8e-928f-1b823bd9a02e.jpg",
+    "galleryImages": [
+      "https://cdn.shopify.com/s/files/1/0504/5239/8270/files/1_75ml_a215d58d-7c7a-4a8e-928f-1b823bd9a02e.jpg",
+      "https://cdn.shopify.com/s/files/1/0504/5239/8270/files/2_320c4bf0-d3dd-4496-bf43-5df62525e6b0.jpg",
+      "https://cdn.shopify.com/s/files/1/0504/5239/8270/files/3_4d6b56a2-4230-4e92-bf72-853e2aaefa3b.jpg"
+    ],
+    "surfaceTone": "#F5F6F2",
+    "accentTone": "#A67C46",
+    "description": "Lalibela belongs to the Les Echappées collection, inspired by exceptional sites and secret stops. The fragrance owes its name to the majestic site composed of twelve rock-hewn churches in northern Ethiopia. It inspires a mystical rose scent that brings together rose absolute, patchouli and frankincense.",
+    "howToUse": "Mist lightly onto warm pulse points at the wrists, neck, and collarbones without rubbing.",
+    "keyIngredients": [
+      "Rose absolute",
+      "Patchouli",
+      "Frankincence",
+      "Chypre - Floral"
+    ],
+    "variants": [
+      {
+        "label": "75 ml",
+        "price": 23188,
+        "mrp": 34100
+      }
+    ]
+  },
+  {
+    "id": "bf-2495",
+    "slug": "memo-paris-tamarindo",
+    "brand": "Memo Paris",
+    "name": "Tamarindo Eau de Parfum (75 ml)",
+    "subtitle": "75 ml · Pineapple, Jasmine absolute, Vanilla absolute",
+    "category": "fragrance",
+    "subCategory": "Eau de Parfum",
+    "price": 22165,
+    "mrp": 34100,
+    "rating": 4.6,
+    "reviewCount": 128,
+    "inStock": true,
+    "tag": "Luxury",
+    "visualForm": "perfume",
+    "imageUrl": "https://cdn.shopify.com/s/files/1/0504/5239/8270/files/1_c2e41bb9-df23-4fa4-8e75-2cbe9c098b31.jpg",
+    "galleryImages": [
+      "https://cdn.shopify.com/s/files/1/0504/5239/8270/files/1_c2e41bb9-df23-4fa4-8e75-2cbe9c098b31.jpg",
+      "https://cdn.shopify.com/s/files/1/0504/5239/8270/files/2_b7b1a537-db21-486e-8b60-ba32951ecd31.jpg",
+      "https://cdn.shopify.com/s/files/1/0504/5239/8270/files/3_9119a8c2-364e-43c6-8774-46aff141cc8d.jpg"
+    ],
+    "surfaceTone": "#F5F6F2",
+    "accentTone": "#A67C46",
+    "description": "Tamarindo is part of the Graines Vagabondes collection, with botanical, aromatic and vibrant accents. It takes its name from a city located on the Pacific coast of Costa Rica, surrounded by a tropical forest populated by parrots. Pineapple, jasmine and vanilla make Tamarindo a floral and fruity addictive scent.",
+    "howToUse": "Mist lightly onto warm pulse points at the wrists, neck, and collarbones without rubbing.",
+    "keyIngredients": [
+      "Pineapple",
+      "Jasmine absolute",
+      "Vanilla absolute",
+      "ï»¿Oriental Spicy"
+    ],
+    "variants": [
+      {
+        "label": "75 ml",
+        "price": 22165,
+        "mrp": 34100
+      }
+    ]
+  },
+  {
+    "id": "bf-2496",
+    "slug": "memo-paris-ilha-do-mel",
+    "brand": "Memo Paris",
+    "name": "Ilha Do Mel Eau de Parfum",
+    "subtitle": "75 ml · Juniper berry essence, Bergamot, Gardenia",
+    "category": "fragrance",
+    "subCategory": "Eau de Parfum",
+    "price": 21142,
+    "mrp": 34100,
+    "rating": 4.7,
+    "reviewCount": 145,
+    "inStock": true,
+    "tag": "Weekly Deal",
+    "visualForm": "perfume",
+    "imageUrl": "https://cdn.shopify.com/s/files/1/0504/5239/8270/files/ILHADOMEL_1.jpg",
+    "galleryImages": [
+      "https://cdn.shopify.com/s/files/1/0504/5239/8270/files/ILHADOMEL_1.jpg",
+      "https://cdn.shopify.com/s/files/1/0504/5239/8270/files/ILHADOMEL_2.jpg",
+      "https://cdn.shopify.com/s/files/1/0504/5239/8270/files/ILHADOMEL_3.jpg",
+      "https://cdn.shopify.com/s/files/1/0504/5239/8270/files/Ilha_Do_Mel__30_ml.jpg"
+    ],
+    "surfaceTone": "#F5F6F2",
+    "accentTone": "#A67C46",
+    "description": "An enticing Brazilian island, allowing for all sorts of fantasies. Her name, Ilha do Mel or \"Honey Island\", immerses the soul in delicious dreams. This honey, which memories of love are made of, sends an urgent message: surrender to desire and lose yourself! It was its enchanting name that led Memo to this destination, a virtually untouched and pure island.",
+    "howToUse": "Mist lightly onto warm pulse points at the wrists, neck, and collarbones without rubbing.",
+    "keyIngredients": [
+      "Juniper berry essence",
+      "Bergamot",
+      "Gardenia",
+      "Cypriol essence"
+    ],
+    "variants": [
+      {
+        "label": "75 ml",
+        "price": 21142,
+        "mrp": 34100
+      },
+      {
+        "label": "30 ml",
+        "price": 10974,
+        "mrp": 17700
+      }
+    ]
+  },
+  {
+    "id": "bf-2497",
+    "slug": "memo-paris-vaadhoo",
+    "brand": "Memo Paris",
+    "name": "Vaadhoo Eau de Parfum (75 ml)",
+    "subtitle": "75 ml · ï»¿ Essence of Ginger, Immortal Absolute, essence of Patchouli",
+    "category": "fragrance",
+    "subCategory": "Eau de Parfum",
+    "price": 19740,
+    "mrp": 32900,
+    "rating": 4.8,
+    "reviewCount": 162,
+    "inStock": true,
+    "tag": "New",
+    "visualForm": "perfume",
+    "imageUrl": "https://cdn.shopify.com/s/files/1/0504/5239/8270/products/Vadhoo.jpg",
+    "galleryImages": [
+      "https://cdn.shopify.com/s/files/1/0504/5239/8270/products/Vadhoo.jpg"
+    ],
+    "surfaceTone": "#F5F6F2",
+    "accentTone": "#A67C46",
+    "description": "Vaadhoo, aromatic and spicy, reveals immortal flower, ginger and patchouli in an intensely fresh fragrance. Immortelle gives the composition a green and woody character that takes you to the unexpected.",
+    "howToUse": "Mist lightly onto warm pulse points at the wrists, neck, and collarbones without rubbing.",
+    "keyIngredients": [
+      "ï»¿ Essence of Ginger",
+      "Immortal Absolute",
+      "essence of Patchouli"
+    ],
+    "variants": [
+      {
+        "label": "75 ml",
+        "price": 19740,
+        "mrp": 32900
+      }
+    ]
+  },
+  {
+    "id": "bf-2498",
+    "slug": "memo-paris-kedu",
+    "brand": "Memo Paris",
+    "name": "Kedu Eau de Parfum",
+    "subtitle": "75 ml · Orange Sweet essence, Mandarin essence, Bergamot essence",
+    "category": "fragrance",
+    "subCategory": "Eau de Parfum",
+    "price": 19778,
+    "mrp": 34100,
+    "rating": 4.9,
+    "reviewCount": 39,
+    "inStock": true,
+    "tag": "Bestseller",
+    "visualForm": "perfume",
+    "imageUrl": "https://cdn.shopify.com/s/files/1/0504/5239/8270/files/1_75ML_a769d6a4-f4e4-4341-bb88-1b6e43e15795.jpg",
+    "galleryImages": [
+      "https://cdn.shopify.com/s/files/1/0504/5239/8270/files/1_75ML_a769d6a4-f4e4-4341-bb88-1b6e43e15795.jpg",
+      "https://cdn.shopify.com/s/files/1/0504/5239/8270/files/2_ce574d26-a83d-4680-882f-0db24eb1e2ad.jpg",
+      "https://cdn.shopify.com/s/files/1/0504/5239/8270/files/3_8e77adb4-063f-4597-a28d-38bd16b05280.jpg",
+      "https://cdn.shopify.com/s/files/1/0504/5239/8270/files/Kedu_30ml.jpg"
+    ],
+    "surfaceTone": "#F5F6F2",
+    "accentTone": "#A67C46",
+    "description": "Sesame and grapefruit come together and merge like the landscape that inspired them, the high plain of Kedu. Nestled on the island of Java, at the heart of Indonesia, this land is fertile, luxuriant and volcanic in one. The generosity of nature and the eruptive proximity of the Merapi volcano resound in echo, just like the promise of sesame and the burst of grapefruit answer one another.",
+    "howToUse": "Mist lightly onto warm pulse points at the wrists, neck, and collarbones without rubbing.",
+    "keyIngredients": [
+      "Orange Sweet essence",
+      "Mandarin essence",
+      "Bergamot essence",
+      "Grapefruit essence"
+    ],
+    "variants": [
+      {
+        "label": "75 ml",
+        "price": 19778,
+        "mrp": 34100
+      },
+      {
+        "label": "30 ml",
+        "price": 10266,
+        "mrp": 17700
+      }
+    ]
+  },
+  {
+    "id": "bf-2499",
+    "slug": "memo-paris-winter-palace",
+    "brand": "Memo Paris",
+    "name": "Winter Palace Eau de Parfum (75 ml)",
+    "subtitle": "75 ml · Dry Amber Wood Accord, Bergamot Essence, Red Tea Accord",
+    "category": "fragrance",
+    "subCategory": "Eau de Parfum",
+    "price": 18755,
+    "mrp": 34100,
+    "rating": 4.6,
+    "reviewCount": 56,
+    "inStock": true,
+    "tag": "Luxury",
+    "visualForm": "perfume",
+    "imageUrl": "https://cdn.shopify.com/s/files/1/0504/5239/8270/files/1_75ml_b3d7d1e4-a97e-4b89-811d-f22ce972ffbc.jpg",
+    "galleryImages": [
+      "https://cdn.shopify.com/s/files/1/0504/5239/8270/files/1_75ml_b3d7d1e4-a97e-4b89-811d-f22ce972ffbc.jpg",
+      "https://cdn.shopify.com/s/files/1/0504/5239/8270/files/2_62ad2905-140e-4db4-84c5-38112be5a771.jpg",
+      "https://cdn.shopify.com/s/files/1/0504/5239/8270/files/3_6796b438-c16a-4e86-856d-bd750abbbbc3.jpg"
+    ],
+    "surfaceTone": "#F5F6F2",
+    "accentTone": "#A67C46",
+    "description": "Winter Palace is a fresh and spicy eau de parfum, offering a powerful contrast between fire and ice. Inspired by the captivating energy of China and its imperial palaces, the first impression is that of an invigorating bergamot and orange essence that gives the fragrance its character and liveliness",
+    "howToUse": "Mist lightly onto warm pulse points at the wrists, neck, and collarbones without rubbing.",
+    "keyIngredients": [
+      "Dry Amber Wood Accord",
+      "Bergamot Essence",
+      "Red Tea Accord"
+    ],
+    "variants": [
+      {
+        "label": "75 ml",
+        "price": 18755,
+        "mrp": 34100
+      }
+    ]
+  },
+  {
+    "id": "bf-2500",
+    "slug": "memo-paris-cappadocia",
+    "brand": "Memo Paris",
+    "name": "Cappadocia Eau de Parfum (75 ml)",
+    "subtitle": "75 ml · Saffron, Â Jasmine Absolute, Â Rose Absolute",
+    "category": "fragrance",
+    "subCategory": "Eau de Parfum",
+    "price": 23870,
+    "mrp": 34100,
+    "rating": 4.7,
+    "reviewCount": 73,
+    "inStock": true,
+    "tag": "Weekly Deal",
+    "visualForm": "perfume",
+    "imageUrl": "https://cdn.shopify.com/s/files/1/0504/5239/8270/files/CAPPADOCIA_1.jpg",
+    "galleryImages": [
+      "https://cdn.shopify.com/s/files/1/0504/5239/8270/files/CAPPADOCIA_1.jpg",
+      "https://cdn.shopify.com/s/files/1/0504/5239/8270/files/CAPPADOCIA_2.jpg",
+      "https://cdn.shopify.com/s/files/1/0504/5239/8270/files/CAPPADOCIA_3.jpg"
+    ],
+    "surfaceTone": "#F5F6F2",
+    "accentTone": "#A67C46",
+    "description": "A representation of the 'fairy chimneys' that ponctuate the Cappadocia region. Volcanic eruptions created this surreal moonscape: the lava flows formed tuff rock, which wind and rain sculpted into sinuous valleys with curvy cliff faces and pointy fairy chimneys.",
+    "howToUse": "Mist lightly onto warm pulse points at the wrists, neck, and collarbones without rubbing.",
+    "keyIngredients": [
+      "Saffron",
+      "Â Jasmine Absolute",
+      "Â Rose Absolute",
+      "Orris Butter"
+    ],
+    "variants": [
+      {
+        "label": "75 ml",
+        "price": 23870,
+        "mrp": 34100
+      }
+    ]
+  },
+  {
+    "id": "bf-2501",
+    "slug": "memo-paris-jannat",
+    "brand": "Memo Paris",
+    "name": "Jannat Eau de Parfum (75 ml)",
+    "subtitle": "75 ml · Oil of grapefruit, Ginger oil LMR, Pepper pink CO2 LMR",
+    "category": "fragrance",
+    "subCategory": "Eau de Parfum",
+    "price": 22372,
+    "mrp": 32900,
+    "rating": 4.8,
+    "reviewCount": 90,
+    "inStock": true,
+    "tag": "New",
+    "visualForm": "perfume",
+    "imageUrl": "https://cdn.shopify.com/s/files/1/0504/5239/8270/products/Jannat.jpg",
+    "galleryImages": [
+      "https://cdn.shopify.com/s/files/1/0504/5239/8270/products/Jannat.jpg"
+    ],
+    "surfaceTone": "#F5F6F2",
+    "accentTone": "#A67C46",
+    "description": "The wild citrus of paradise A bat of an eyelash. Oil of grapefruit. A tinkle of laughter. Orange blossom. A river of flowers and fruits. Oil of neroli. A dazzling light. Gentian absolute. A breeze of youthfulness. Ginger. Joie de vivre and airiness. Musk. Paradise. Jannat. Memory A bat of an eyelash. A tinkle of laughter. A river of flowers and fruit.",
+    "howToUse": "Mist lightly onto warm pulse points at the wrists, neck, and collarbones without rubbing.",
+    "keyIngredients": [
+      "Oil of grapefruit",
+      "Ginger oil LMR",
+      "Pepper pink CO2 LMR",
+      "Lemon oil Orange blossom absolute"
+    ],
+    "variants": [
+      {
+        "label": "75 ml",
+        "price": 22372,
+        "mrp": 32900
+      }
+    ]
+  },
+  {
+    "id": "bf-2502",
+    "slug": "memo-paris-argentina",
+    "brand": "Memo Paris",
+    "name": "Argentina Eau de Parfum (75 ml)",
+    "subtitle": "75 ml · Ambrette absolute, Rose absolute, Oud oil Pink pepper",
+    "category": "fragrance",
+    "subCategory": "Eau de Parfum",
+    "price": 22165,
+    "mrp": 34100,
+    "rating": 4.9,
+    "reviewCount": 107,
+    "inStock": true,
+    "tag": "Bestseller",
+    "visualForm": "perfume",
+    "imageUrl": "https://cdn.shopify.com/s/files/1/0504/5239/8270/files/1_75ml.jpg",
+    "galleryImages": [
+      "https://cdn.shopify.com/s/files/1/0504/5239/8270/files/1_75ml.jpg",
+      "https://cdn.shopify.com/s/files/1/0504/5239/8270/files/2_b9c4ca93-04de-4ecf-9391-86ebbd54675c.jpg",
+      "https://cdn.shopify.com/s/files/1/0504/5239/8270/files/3_c133f013-ecfa-4a33-b48c-15f0c192906c.jpg"
+    ],
+    "surfaceTone": "#F5F6F2",
+    "accentTone": "#A67C46",
+    "description": "With Argentina, Memo plunges into the heart of a territory, a country, to the rhythm of a dance, a passionate impulse. Argentina is embraced in its entirety, carried away in a single movement; that of a twirling tango. A dance of mixing, of travel, and on the dance floor, corolla shapes appear. Like a rose, emblematic of perfume, queen of flowers and symbol of ardent love.",
+    "howToUse": "Mist lightly onto warm pulse points at the wrists, neck, and collarbones without rubbing.",
+    "keyIngredients": [
+      "Ambrette absolute",
+      "Rose absolute",
+      "Oud oil Pink pepper",
+      "Essence of Rose"
+    ],
+    "variants": [
+      {
+        "label": "75 ml",
+        "price": 22165,
+        "mrp": 34100
+      }
+    ]
+  },
+  {
+    "id": "bf-2503",
+    "slug": "memo-paris-inverness",
+    "brand": "Memo Paris",
+    "name": "Inverness Eau de Parfum (75 ml)",
+    "subtitle": "75 ml · Orris Butter, Â Mate Absolute, Amyris Oil",
+    "category": "fragrance",
+    "subCategory": "Eau de Parfum",
+    "price": 21142,
+    "mrp": 34100,
+    "rating": 4.6,
+    "reviewCount": 124,
+    "inStock": true,
+    "tag": "Luxury",
+    "visualForm": "perfume",
+    "imageUrl": "https://cdn.shopify.com/s/files/1/0504/5239/8270/files/INVERNESS_1.jpg",
+    "galleryImages": [
+      "https://cdn.shopify.com/s/files/1/0504/5239/8270/files/INVERNESS_1.jpg",
+      "https://cdn.shopify.com/s/files/1/0504/5239/8270/files/INVERNESS_2.jpg",
+      "https://cdn.shopify.com/s/files/1/0504/5239/8270/files/INVERNESS_3.jpg"
+    ],
+    "surfaceTone": "#F5F6F2",
+    "accentTone": "#A67C46",
+    "description": "A woody fragrance imagined as a tribute to Amyris guided by a deep and subtle woody conviction, which keeps its mystery intact. Inspired by the famous Scottish tartan,it brings the odours of different varieties of wood rising up from this endless green and bracing empire. Top Notes Orris Butter Heart Notes Â Mate Absolute Base Notes Amyris Oil, Guaiacwood Oil, Sandalwood Oil, Cedarwood Oil Olfactive Family Woody",
+    "howToUse": "Mist lightly onto warm pulse points at the wrists, neck, and collarbones without rubbing.",
+    "keyIngredients": [
+      "Orris Butter",
+      "Â Mate Absolute",
+      "Amyris Oil",
+      "Guaiacwood Oil"
+    ],
+    "variants": [
+      {
+        "label": "75 ml",
+        "price": 21142,
+        "mrp": 34100
+      }
+    ]
+  },
+  {
+    "id": "bf-2504",
+    "slug": "memo-paris-darling-point",
+    "brand": "Memo Paris",
+    "name": "Darling Point Eau de Parfum (30 ml)",
+    "subtitle": "30 ml · Cinnamon, sweet pear, apple",
+    "category": "fragrance",
+    "subCategory": "Eau de Parfum",
+    "price": 10620,
+    "mrp": 17700,
+    "rating": 4.7,
+    "reviewCount": 141,
+    "inStock": true,
+    "tag": "Weekly Deal",
+    "visualForm": "perfume",
+    "imageUrl": "https://cdn.shopify.com/s/files/1/0504/5239/8270/files/4_30ml.jpg",
+    "galleryImages": [
+      "https://cdn.shopify.com/s/files/1/0504/5239/8270/files/4_30ml.jpg"
+    ],
+    "surfaceTone": "#F5F6F2",
+    "accentTone": "#A67C46",
+    "description": "Darling Point has a date with Sydney for an unprecedented Australian encounter. The eau de parfum sets its course towards the bay and one neighbourhood in particular: that of a perfectly sweet pear, the fruit of intense new visions facing the Opera House. Accompanied by a luminous orange blossom and an elegant rose absolute, Darling Point offers a captivating backdrop, sculpted for infinite horizons.",
+    "howToUse": "Mist lightly onto warm pulse points at the wrists, neck, and collarbones without rubbing.",
+    "keyIngredients": [
+      "Cinnamon",
+      "sweet pear",
+      "apple",
+      "Jasmine absolute"
+    ],
+    "variants": [
+      {
+        "label": "30 ml",
+        "price": 10620,
+        "mrp": 17700
+      }
+    ]
+  },
+  {
+    "id": "bf-2505",
+    "slug": "memo-paris-zante",
+    "brand": "Memo Paris",
+    "name": "Zante Eau de Parfum (75 ml)",
+    "subtitle": "75 ml · Petit Grain essence, Mandarin essence, Bergamot essence",
+    "category": "fragrance",
+    "subCategory": "Eau de Parfum",
+    "price": 19778,
+    "mrp": 34100,
+    "rating": 4.8,
+    "reviewCount": 158,
+    "inStock": true,
+    "tag": "New",
+    "visualForm": "perfume",
+    "imageUrl": "https://cdn.shopify.com/s/files/1/0504/5239/8270/files/ZANTE_75ML.jpg",
+    "galleryImages": [
+      "https://cdn.shopify.com/s/files/1/0504/5239/8270/files/ZANTE_75ML.jpg",
+      "https://cdn.shopify.com/s/files/1/0504/5239/8270/files/ZANTE_75ML_1.jpg",
+      "https://cdn.shopify.com/s/files/1/0504/5239/8270/files/ZANTE_75ML_2.jpg"
+    ],
+    "surfaceTone": "#F5F6F2",
+    "accentTone": "#A67C46",
+    "description": "Oracles of freshness and sensual delight are leading us to Zante, as a citrus breeze gently carries us over a current of musk. If you are lucky, as you arrive from the Ionian Sea you may catch a glimpse of Navagio Beach lying in the shadow of an elegantly sprawling, languorous cliff. In the sky, the sun is as full and inviting as a bergamot. A musky cloud floats, tempering the mandarin orange fire.",
+    "howToUse": "Mist lightly onto warm pulse points at the wrists, neck, and collarbones without rubbing.",
+    "keyIngredients": [
+      "Petit Grain essence",
+      "Mandarin essence",
+      "Bergamot essence",
+      "Neroli essence"
+    ],
+    "variants": [
+      {
+        "label": "75 ml",
+        "price": 19778,
+        "mrp": 34100
+      }
+    ]
+  },
+  {
+    "id": "bf-2506",
+    "slug": "memo-paris-iberian-leather",
+    "brand": "Memo Paris",
+    "name": "Iberian Leather Eau de Parfum (75 ml)",
+    "subtitle": "75 ml · Bergamot, Coriander, Geranium",
+    "category": "fragrance",
+    "subCategory": "Eau de Parfum",
+    "price": 18755,
+    "mrp": 34100,
+    "rating": 4.9,
+    "reviewCount": 35,
+    "inStock": true,
+    "tag": "Bestseller",
+    "visualForm": "perfume",
+    "imageUrl": "https://cdn.shopify.com/s/files/1/0504/5239/8270/products/Iberian-Leather.jpg",
+    "galleryImages": [
+      "https://cdn.shopify.com/s/files/1/0504/5239/8270/products/Iberian-Leather.jpg"
+    ],
+    "surfaceTone": "#F5F6F2",
+    "accentTone": "#A67C46",
+    "description": "The lion’s cedar Iberian Leather is a dense and smoky leathery fragrance. At the top, aromatics and citrus blend with geranium and with its floral heart: iris, lily of the valley, rose, jasmine and Osmanthus. Cedar, vetiver, patchouli and oakmoss builds its woody identity while dark spices, saffron and vanilla seem to tell all its mysteries.",
+    "howToUse": "Mist lightly onto warm pulse points at the wrists, neck, and collarbones without rubbing.",
+    "keyIngredients": [
+      "Bergamot",
+      "Coriander",
+      "Geranium",
+      "Saffron"
+    ],
+    "variants": [
+      {
+        "label": "75 ml",
+        "price": 18755,
+        "mrp": 34100
+      }
+    ]
+  },
+  {
+    "id": "bf-2507",
+    "slug": "memo-paris-palais-bourbon",
+    "brand": "Memo Paris",
+    "name": "Palais Bourbon Eau de Parfum",
+    "subtitle": "30 ml · Black Pepper essence, Cardamom essence, Cinnamon Bark essence",
+    "category": "fragrance",
+    "subCategory": "Eau de Parfum",
+    "price": 12390,
+    "mrp": 17700,
+    "rating": 4.6,
+    "reviewCount": 52,
+    "inStock": true,
+    "tag": "Luxury",
+    "visualForm": "perfume",
+    "imageUrl": "https://cdn.shopify.com/s/files/1/0504/5239/8270/files/1.Palais_Bourbon_75ML.jpg",
+    "galleryImages": [
+      "https://cdn.shopify.com/s/files/1/0504/5239/8270/files/1.Palais_Bourbon_75ML.jpg",
+      "https://cdn.shopify.com/s/files/1/0504/5239/8270/files/2.PalaisBourbon_75ML.jpg",
+      "https://cdn.shopify.com/s/files/1/0504/5239/8270/files/3.PalaisBourbon_75ML_BOX.jpg",
+      "https://cdn.shopify.com/s/files/1/0504/5239/8270/files/Palais_Bourbon_30ML.jpg"
+    ],
+    "surfaceTone": "#F5F6F2",
+    "accentTone": "#A67C46",
+    "description": "\"Palais Bourbon, the Parisian home of the Assemblée Nationale, is made for unprecedented alliances. Behind its majestic pediment, the persuasive vanilla from Madagascar does not wield its power alone; it works with amber and oud as they develop their notes with warmth.",
+    "howToUse": "Mist lightly onto warm pulse points at the wrists, neck, and collarbones without rubbing.",
+    "keyIngredients": [
+      "Black Pepper essence",
+      "Cardamom essence",
+      "Cinnamon Bark essence",
+      "Incense resinoid"
+    ],
+    "variants": [
+      {
+        "label": "30 ml",
+        "price": 12390,
+        "mrp": 17700
+      },
+      {
+        "label": "75 ml",
+        "price": 23870,
+        "mrp": 34100
+      }
+    ]
+  },
+  {
+    "id": "bf-2508",
+    "slug": "memo-paris-italian-leather",
+    "brand": "Memo Paris",
+    "name": "Italian Leather Eau de Parfum (75 ml)",
+    "subtitle": "75 ml · Oil of green tomato leaf, Vanilla absolute, Leather accord",
+    "category": "fragrance",
+    "subCategory": "Eau de Parfum",
+    "price": 23188,
+    "mrp": 34100,
+    "rating": 4.7,
+    "reviewCount": 69,
+    "inStock": true,
+    "tag": "Weekly Deal",
+    "visualForm": "perfume",
+    "imageUrl": "https://cdn.shopify.com/s/files/1/0504/5239/8270/files/ITALIANLEATHER_1.jpg",
+    "galleryImages": [
+      "https://cdn.shopify.com/s/files/1/0504/5239/8270/files/ITALIANLEATHER_1.jpg",
+      "https://cdn.shopify.com/s/files/1/0504/5239/8270/files/ITALIANLEATHER_2.jpg",
+      "https://cdn.shopify.com/s/files/1/0504/5239/8270/files/Italian_Leather.jpg"
+    ],
+    "surfaceTone": "#F5F6F2",
+    "accentTone": "#A67C46",
+    "description": "Italian Leather belongs to the Cuirs Nomades collection. The vanilla absolute, the leather accord and the green tomato leaf essence recall the summers in Rome and the Italian way of life. La dolce vita for a dolce leather",
+    "howToUse": "Mist lightly onto warm pulse points at the wrists, neck, and collarbones without rubbing.",
+    "keyIngredients": [
+      "Oil of green tomato leaf",
+      "Vanilla absolute",
+      "Leather accord",
+      "ï»¿Leather"
+    ],
+    "variants": [
+      {
+        "label": "75 ml",
+        "price": 23188,
+        "mrp": 34100
+      }
+    ]
+  },
+  {
+    "id": "bf-2509",
+    "slug": "memo-paris-ocean-leather",
+    "brand": "Memo Paris",
+    "name": "Ocean Leather Eau de Parfum (75 ml)",
+    "subtitle": "75 ml · Essence of Mandarin, Clary Sage Absolute, Leather Accord",
+    "category": "fragrance",
+    "subCategory": "Eau de Parfum",
+    "price": 22165,
+    "mrp": 34100,
+    "rating": 4.8,
+    "reviewCount": 86,
+    "inStock": true,
+    "tag": "New",
+    "visualForm": "perfume",
+    "imageUrl": "https://cdn.shopify.com/s/files/1/0504/5239/8270/files/1_75ml_dc397a81-69c5-4194-88cd-3b304fd7c5b7.jpg",
+    "galleryImages": [
+      "https://cdn.shopify.com/s/files/1/0504/5239/8270/files/1_75ml_dc397a81-69c5-4194-88cd-3b304fd7c5b7.jpg",
+      "https://cdn.shopify.com/s/files/1/0504/5239/8270/files/2_dd4798ec-32b1-4553-9efe-0d0f651772bb.jpg",
+      "https://cdn.shopify.com/s/files/1/0504/5239/8270/files/3_adeec524-19f5-4682-80f9-f76c062065b9.jpg"
+    ],
+    "surfaceTone": "#F5F6F2",
+    "accentTone": "#A67C46",
+    "description": "With Ocean Leather, Memo decides to leave the mainland for a major destination, an infinitely blue one, the ocean, and sets off in search of a majestic cetacean, a mythical animal that has inspired literature and now the imagination of a perfume.",
+    "howToUse": "Mist lightly onto warm pulse points at the wrists, neck, and collarbones without rubbing.",
+    "keyIngredients": [
+      "Essence of Mandarin",
+      "Clary Sage Absolute",
+      "Leather Accord"
+    ],
+    "variants": [
+      {
+        "label": "75 ml",
+        "price": 22165,
+        "mrp": 34100
+      }
+    ]
+  },
+  {
+    "id": "bf-2510",
+    "slug": "memo-paris-retba",
+    "brand": "Memo Paris",
+    "name": "Retba Eau de Parfum (75 ml)",
+    "subtitle": "75 ml · Pink Pepper, Raspberry, Rose",
+    "category": "fragrance",
+    "subCategory": "Eau de Parfum",
+    "price": 20398,
+    "mrp": 32900,
+    "rating": 4.9,
+    "reviewCount": 103,
+    "inStock": true,
+    "tag": "Bestseller",
+    "visualForm": "perfume",
+    "imageUrl": "https://cdn.shopify.com/s/files/1/0504/5239/8270/products/Retba.jpg",
+    "galleryImages": [
+      "https://cdn.shopify.com/s/files/1/0504/5239/8270/products/Retba.jpg"
+    ],
+    "surfaceTone": "#F5F6F2",
+    "accentTone": "#A67C46",
+    "description": "Golden oud A lake, pink as a blossoming rose. Or as a raspberry. A cheeky smell, a composition driven by audacity, like the color of this astonishing lake which refuses to behave like the other ones. Retba is a pink rose fragrance twisted by warm spices.",
+    "howToUse": "Mist lightly onto warm pulse points at the wrists, neck, and collarbones without rubbing.",
+    "keyIngredients": [
+      "Pink Pepper",
+      "Raspberry",
+      "Rose",
+      "Ginger"
+    ],
+    "variants": [
+      {
+        "label": "75 ml",
+        "price": 20398,
+        "mrp": 32900
+      }
+    ]
+  },
+  {
+    "id": "bf-2511",
+    "slug": "memo-paris-moroccan-leather",
+    "brand": "Memo Paris",
+    "name": "Moroccan Leather Eau de Parfum (75 ml)",
+    "subtitle": "75 ml · Iris butter, Vetiver fraction oil, Leather accord",
+    "category": "fragrance",
+    "subCategory": "Eau de Parfum",
+    "price": 20460,
+    "mrp": 34100,
+    "rating": 4.6,
+    "reviewCount": 120,
+    "inStock": true,
+    "tag": "Luxury",
+    "visualForm": "perfume",
+    "imageUrl": "https://cdn.shopify.com/s/files/1/0504/5239/8270/products/Morrocan-Leather.jpg",
+    "galleryImages": [
+      "https://cdn.shopify.com/s/files/1/0504/5239/8270/products/Morrocan-Leather.jpg"
+    ],
+    "surfaceTone": "#F5F6F2",
+    "accentTone": "#A67C46",
+    "description": "Moroccan Leather is part of the Cuirs Nomades collection. Inspired by the indigo alleys of Chefchaouen, Morocco, it combines the floral character of iris fields and the fresh breeze of orange blossoms with a warm touch of musk and tonka bean, to reveal a leather accord and an exceptional fragrance. Lively and deep.",
+    "howToUse": "Mist lightly onto warm pulse points at the wrists, neck, and collarbones without rubbing.",
+    "keyIngredients": [
+      "Iris butter",
+      "Vetiver fraction oil",
+      "Leather accord",
+      "ï»¿Leather"
+    ],
+    "variants": [
+      {
+        "label": "75 ml",
+        "price": 20460,
+        "mrp": 34100
+      }
+    ]
+  },
+  {
+    "id": "bf-2512",
+    "slug": "memo-paris-eau-de-memo",
+    "brand": "Memo Paris",
+    "name": "Eau De Memo Eau de Parfum (100 ml)",
+    "subtitle": "100 ml · Jasmine Absolute, Green Tea Accord, Leather Accord",
+    "category": "fragrance",
+    "subCategory": "Eau de Parfum",
+    "price": 19778,
+    "mrp": 34100,
+    "rating": 4.7,
+    "reviewCount": 137,
+    "inStock": true,
+    "tag": "Weekly Deal",
+    "visualForm": "perfume",
+    "imageUrl": "https://cdn.shopify.com/s/files/1/0504/5239/8270/files/1_100ml_9cc0a780-384c-43d5-a3c8-5d3a6a816ef8.jpg",
+    "galleryImages": [
+      "https://cdn.shopify.com/s/files/1/0504/5239/8270/files/1_100ml_9cc0a780-384c-43d5-a3c8-5d3a6a816ef8.jpg",
+      "https://cdn.shopify.com/s/files/1/0504/5239/8270/files/2_188fd4ad-a153-4138-9783-511a5b2e3338.jpg",
+      "https://cdn.shopify.com/s/files/1/0504/5239/8270/files/3_91c7ced1-394f-4103-9e82-1115c511e0f0.jpg"
+    ],
+    "surfaceTone": "#F5F6F2",
+    "accentTone": "#A67C46",
+    "description": "Memo water, an anniversary fragrance created to celebrate 10 years of Memo Paris, sums up the spirit of the fragrance. On the bottle, birds, symbol of travel and freedom, take flight from a sky that could belong to Paris, the cradle of Memo. The composition is original and testifies to an ever-renewed desire to create.",
+    "howToUse": "Mist lightly onto warm pulse points at the wrists, neck, and collarbones without rubbing.",
+    "keyIngredients": [
+      "Jasmine Absolute",
+      "Green Tea Accord",
+      "Leather Accord"
+    ],
+    "variants": [
+      {
+        "label": "100 ml",
+        "price": 19778,
+        "mrp": 34100
+      }
+    ]
+  },
+  {
+    "id": "bf-2513",
+    "slug": "memo-paris-granada",
+    "brand": "Memo Paris",
+    "name": "Granada Eau de Parfum (75 ml)",
+    "subtitle": "75 ml · ï»¿Pomegranate, Orange blossom absolute, Jasmine absolute",
+    "category": "fragrance",
+    "subCategory": "Eau de Parfum",
+    "price": 18095,
+    "mrp": 32900,
+    "rating": 4.8,
+    "reviewCount": 154,
+    "inStock": true,
+    "tag": "New",
+    "visualForm": "perfume",
+    "imageUrl": "https://cdn.shopify.com/s/files/1/0504/5239/8270/files/1_75ml_688035f8-9d9c-4a91-a41a-fe48aae5e28f.jpg",
+    "galleryImages": [
+      "https://cdn.shopify.com/s/files/1/0504/5239/8270/files/1_75ml_688035f8-9d9c-4a91-a41a-fe48aae5e28f.jpg",
+      "https://cdn.shopify.com/s/files/1/0504/5239/8270/files/2_8c08cc00-32fd-4bc1-9314-8f24bbdc1987.jpg",
+      "https://cdn.shopify.com/s/files/1/0504/5239/8270/files/3_ba369310-0bfd-481a-9a58-f3552b0c8f45.jpg"
+    ],
+    "surfaceTone": "#F5F6F2",
+    "accentTone": "#A67C46",
+    "description": "Granada belongs to the Les Ã‰chappées collection, inspired by exceptional sites and secret stops. A perfume with a unique floral character, enhanced with pomegranate, orange blossom and jasmine absolutes, that takes us to Spain, close to the magnificent Andalusian gardens of the Alhambra.",
+    "howToUse": "Mist lightly onto warm pulse points at the wrists, neck, and collarbones without rubbing.",
+    "keyIngredients": [
+      "ï»¿Pomegranate",
+      "Orange blossom absolute",
+      "Jasmine absolute",
+      "FLORIENTAL"
+    ],
+    "variants": [
+      {
+        "label": "75 ml",
+        "price": 18095,
+        "mrp": 32900
+      }
+    ]
+  },
+  {
+    "id": "bf-2514",
+    "slug": "memo-paris-russian-leather",
+    "brand": "Memo Paris",
+    "name": "Russian Leather Eau de Parfum (75 ml)",
+    "subtitle": "75 ml · Fougère, Rosemary, Leather accord",
+    "category": "fragrance",
+    "subCategory": "Eau de Parfum",
+    "price": 23870,
+    "mrp": 34100,
+    "rating": 4.9,
+    "reviewCount": 31,
+    "inStock": true,
+    "tag": "Bestseller",
+    "visualForm": "perfume",
+    "imageUrl": "https://cdn.shopify.com/s/files/1/0504/5239/8270/products/Russian-Leather.jpg",
+    "galleryImages": [
+      "https://cdn.shopify.com/s/files/1/0504/5239/8270/products/Russian-Leather.jpg"
+    ],
+    "surfaceTone": "#F5F6F2",
+    "accentTone": "#A67C46",
+    "description": "Russian Leather belongs to the Cuirs Nomades Collection. Rosemary essence combined with fern and leather accords creates a fresh, frosty fragrance with intense green notes, evoking the Siberian winter, amidst plants stirred by the passage of a wolf.",
+    "howToUse": "Mist lightly onto warm pulse points at the wrists, neck, and collarbones without rubbing.",
+    "keyIngredients": [
+      "Fougère",
+      "Rosemary",
+      "Leather accord"
+    ],
+    "variants": [
+      {
+        "label": "75 ml",
+        "price": 23870,
+        "mrp": 34100
+      }
+    ]
+  },
+  {
+    "id": "bf-2515",
+    "slug": "memo-paris-shams-oud",
+    "brand": "Memo Paris",
+    "name": "Shams Oud Eau de Parfum (75 ml)",
+    "subtitle": "75 ml · Oil of ginger, Cashmeran, Oud",
+    "category": "fragrance",
+    "subCategory": "Eau de Parfum",
+    "price": 22372,
+    "mrp": 32900,
+    "rating": 4.6,
+    "reviewCount": 48,
+    "inStock": true,
+    "tag": "Luxury",
+    "visualForm": "perfume",
+    "imageUrl": "https://cdn.shopify.com/s/files/1/0504/5239/8270/products/Shams-Oud.jpg",
+    "galleryImages": [
+      "https://cdn.shopify.com/s/files/1/0504/5239/8270/products/Shams-Oud.jpg"
+    ],
+    "surfaceTone": "#F5F6F2",
+    "accentTone": "#A67C46",
+    "description": "At the heart of the Les Echappées collection, Shams Oud evokes the radiance of the Sun. With its ginger, cashmeran and oud essences, Shams Oud warms, dazzles and intoxicates",
+    "howToUse": "Mist lightly onto warm pulse points at the wrists, neck, and collarbones without rubbing.",
+    "keyIngredients": [
+      "Oil of ginger",
+      "Cashmeran",
+      "Oud",
+      "ï»¿Oriental-Wood-Oud"
+    ],
+    "variants": [
+      {
+        "label": "75 ml",
+        "price": 22372,
+        "mrp": 32900
+      }
+    ]
+  },
+  {
+    "id": "bf-2516",
+    "slug": "memo-paris-tigers-nest",
+    "brand": "Memo Paris",
+    "name": "Tiger's Nest Eau de Parfum (75 ml)",
+    "subtitle": "75 ml · Oil of Absinthe, Incense absolute ï»¿",
+    "category": "fragrance",
+    "subCategory": "Eau de Parfum",
+    "price": 22165,
+    "mrp": 34100,
+    "rating": 4.7,
+    "reviewCount": 65,
+    "inStock": true,
+    "tag": "Weekly Deal",
+    "visualForm": "perfume",
+    "imageUrl": "https://cdn.shopify.com/s/files/1/0504/5239/8270/products/Tigers-Nest.jpg",
+    "galleryImages": [
+      "https://cdn.shopify.com/s/files/1/0504/5239/8270/products/Tigers-Nest.jpg"
+    ],
+    "surfaceTone": "#F5F6F2",
+    "accentTone": "#A67C46",
+    "description": "Part of the Art Land collection, Memo Paris's Tiger's Nest eau de parfum emerges from the sacred mountain of Bhutan. Nestled between the forest and impenetrable clouds, a tiger's den overlooks the valley's abyss. Dazzling.",
+    "howToUse": "Mist lightly onto warm pulse points at the wrists, neck, and collarbones without rubbing.",
+    "keyIngredients": [
+      "Oil of Absinthe",
+      "Incense absolute ï»¿"
+    ],
+    "variants": [
+      {
+        "label": "75 ml",
+        "price": 22165,
+        "mrp": 34100
+      }
+    ]
+  },
+  {
+    "id": "bf-2517",
+    "slug": "memo-paris-cap-camarat-x-olimpia",
+    "brand": "Memo Paris",
+    "name": "Cap Camarat X Olimpia Eau de Parfum (75 ml)",
+    "subtitle": "75 ml · Pink Peppercorn essence, Watery Fruity Apple, Ylang Ylang Ylang",
+    "category": "fragrance",
+    "subCategory": "Eau de Parfum",
+    "price": 21142,
+    "mrp": 34100,
+    "rating": 4.8,
+    "reviewCount": 82,
+    "inStock": true,
+    "tag": "New",
+    "visualForm": "perfume",
+    "imageUrl": "https://cdn.shopify.com/s/files/1/0504/5239/8270/files/1_86fae1dd-e826-4c62-a614-b308f2d88963.jpg",
+    "galleryImages": [
+      "https://cdn.shopify.com/s/files/1/0504/5239/8270/files/1_86fae1dd-e826-4c62-a614-b308f2d88963.jpg",
+      "https://cdn.shopify.com/s/files/1/0504/5239/8270/files/2_00986914-d434-43cf-a420-5f3c955682a2.jpg"
+    ],
+    "surfaceTone": "#F5F6F2",
+    "accentTone": "#A67C46",
+    "description": "\"Cap Camarat Limited Edition marks a collaboration between Italian artist Olimpia Zagnoli and Memo Paris. Her colourful pop universe brings intensity and richness to this olfactory destination with its decidedly Mediterranean charm. A Provençal coastal treasure with untouched charm, a Mediterranean haven of beauty, Cap Camarat inspires a fragrance like a smile in the sun.",
+    "howToUse": "Mist lightly onto warm pulse points at the wrists, neck, and collarbones without rubbing.",
+    "keyIngredients": [
+      "Pink Peppercorn essence",
+      "Watery Fruity Apple",
+      "Ylang Ylang Ylang",
+      "Jasmine extract"
+    ],
+    "variants": [
+      {
+        "label": "75 ml",
+        "price": 21142,
+        "mrp": 34100
+      }
+    ]
+  },
+  {
+    "id": "bf-2518",
+    "slug": "memo-paris-siwa",
+    "brand": "Memo Paris",
+    "name": "Siwa Eau de Parfum (75 ml)",
+    "subtitle": "75 ml · Narcissus absolute, Oil of Incense, Vanilla absolute",
+    "category": "fragrance",
+    "subCategory": "Eau de Parfum",
+    "price": 20460,
+    "mrp": 34100,
+    "rating": 4.9,
+    "reviewCount": 99,
+    "inStock": true,
+    "tag": "Bestseller",
+    "visualForm": "perfume",
+    "imageUrl": "https://cdn.shopify.com/s/files/1/0504/5239/8270/files/1_75ml_d6b803de-7c8a-457f-9b6c-c24a3db263db.jpg",
+    "galleryImages": [
+      "https://cdn.shopify.com/s/files/1/0504/5239/8270/files/1_75ml_d6b803de-7c8a-457f-9b6c-c24a3db263db.jpg",
+      "https://cdn.shopify.com/s/files/1/0504/5239/8270/files/2_6d3e04b2-b7d5-4f2b-9214-3df119a68ed3.jpg",
+      "https://cdn.shopify.com/s/files/1/0504/5239/8270/files/3_ddb2d8a0-4e8e-411e-8ed9-9d1f3f2a0844.jpg"
+    ],
+    "surfaceTone": "#F5F6F2",
+    "accentTone": "#A67C46",
+    "description": "Among Les Graines Vagabondes, Memo Paris's eau de parfum Siwa, inspired by an oasis in an Egyptian desert, is a sweet fragrance enhanced with cereal and vanilla notes.",
+    "howToUse": "Mist lightly onto warm pulse points at the wrists, neck, and collarbones without rubbing.",
+    "keyIngredients": [
+      "Narcissus absolute",
+      "Oil of Incense",
+      "Vanilla absolute",
+      "Oriental Gourmand"
+    ],
+    "variants": [
+      {
+        "label": "75 ml",
+        "price": 20460,
+        "mrp": 34100
+      }
+    ]
+  },
+  {
+    "id": "bf-2519",
+    "slug": "memo-paris-marfa-hair-perfume",
+    "brand": "Memo Paris",
+    "name": "Marfa Hair Perfume (80 ml)",
+    "subtitle": "80 ml · Orange blossom absolute, Fresh Jasmine, Petitgrain",
+    "category": "fragrance",
+    "subCategory": "Body & Hair Mist",
+    "price": 4466,
+    "mrp": 7700,
+    "rating": 4.6,
+    "reviewCount": 116,
+    "inStock": true,
+    "tag": "Luxury",
+    "visualForm": "mist",
+    "imageUrl": "https://cdn.shopify.com/s/files/1/0504/5239/8270/products/Marfa-Hair-Spray.jpg",
+    "galleryImages": [
+      "https://cdn.shopify.com/s/files/1/0504/5239/8270/products/Marfa-Hair-Spray.jpg"
+    ],
+    "surfaceTone": "#F5F6F2",
+    "accentTone": "#A67C46",
+    "description": "Inspired by Marfa, discover our new gesture with the Hair perfume: its long-lasting, alcohol-free formula envelops the hair in a delicately scented veil. Ideal in all seasons, for hair exposed to the wind of Ireland, the sun of Italy and the sky of Paris...",
+    "howToUse": "Mist lightly onto dry hair lengths and ends from a short distance for an airy scent aura.",
+    "keyIngredients": [
+      "Orange blossom absolute",
+      "Fresh Jasmine",
+      "Petitgrain",
+      "Bergamot Tuberose absolute"
+    ],
+    "variants": [
+      {
+        "label": "80 ml",
+        "price": 4466,
+        "mrp": 7700
+      }
+    ]
+  },
+  {
+    "id": "bf-2520",
+    "slug": "memo-paris-irish-leather-hair-perfume",
+    "brand": "Memo Paris",
+    "name": "Irish Leather Hair Perfume (80 ml)",
+    "subtitle": "80 ml · Pepper, Mandarin Oil, Green",
+    "category": "fragrance",
+    "subCategory": "Body & Hair Mist",
+    "price": 4235,
+    "mrp": 7700,
+    "rating": 4.7,
+    "reviewCount": 133,
+    "inStock": true,
+    "tag": "Weekly Deal",
+    "visualForm": "mist",
+    "imageUrl": "https://cdn.shopify.com/s/files/1/0504/5239/8270/products/Irish-Leather-Hair-Spray.jpg",
+    "galleryImages": [
+      "https://cdn.shopify.com/s/files/1/0504/5239/8270/products/Irish-Leather-Hair-Spray.jpg"
+    ],
+    "surfaceTone": "#F5F6F2",
+    "accentTone": "#A67C46",
+    "description": "Inspired by Irish Leather, discover our new gesture with the Hair perfume: its long-lasting, alcohol-free formula envelops the hair in a delicately scented veil. Ideal in all seasons, for hair exposed to the wind of Ireland, the sun of Italy and the sky of Paris...",
+    "howToUse": "Mist lightly onto dry hair lengths and ends from a short distance for an airy scent aura.",
+    "keyIngredients": [
+      "Pepper",
+      "Mandarin Oil",
+      "Green",
+      "Sage Clary Oil French LMR"
+    ],
+    "variants": [
+      {
+        "label": "80 ml",
+        "price": 4235,
+        "mrp": 7700
+      }
+    ]
+  },
+  {
+    "id": "bf-2521",
+    "slug": "memo-paris-quartier-latin",
+    "brand": "Memo Paris",
+    "name": "Quartier Latin Eau de Parfum (75 ml)",
+    "subtitle": "75 ml · Oil of cedar, Oil of sandalwood, Woody-Amber",
+    "category": "fragrance",
+    "subCategory": "Eau de Parfum",
+    "price": 16590,
+    "mrp": 23700,
+    "rating": 4.8,
+    "reviewCount": 150,
+    "inStock": true,
+    "tag": "New",
+    "visualForm": "perfume",
+    "imageUrl": "https://cdn.shopify.com/s/files/1/0504/5239/8270/files/QUARTIERLATIN_1.jpg",
+    "galleryImages": [
+      "https://cdn.shopify.com/s/files/1/0504/5239/8270/files/QUARTIERLATIN_1.jpg",
+      "https://cdn.shopify.com/s/files/1/0504/5239/8270/files/QUARTIERLATIN_2.jpg"
+    ],
+    "surfaceTone": "#F5F6F2",
+    "accentTone": "#A67C46",
+    "description": "Paris is a fete and the artists are its stars. They meet in the Quartier Latin, the gathering place for youth and for Bohemians, dreams of paper, romance and color. Stone, slate and zinc are pieced together like a jigsaw beneath the Paris rooftops. The scent of book pages melts with jazzy airs. Behind each half-open door hides a stolen kiss.",
+    "howToUse": "Mist lightly onto warm pulse points at the wrists, neck, and collarbones without rubbing.",
+    "keyIngredients": [
+      "Oil of cedar",
+      "Oil of sandalwood",
+      "Woody-Amber"
+    ],
+    "variants": [
+      {
+        "label": "75 ml",
+        "price": 16590,
+        "mrp": 23700
+      }
+    ]
+  },
+  {
+    "id": "bf-2522",
+    "slug": "memo-paris-lalibela-oud",
+    "brand": "Memo Paris",
+    "name": "Lalibela Oud Eau de Parfum (75 ml)",
+    "subtitle": "75 ml · Rose absolute, Patchouli, Frankincence",
+    "category": "fragrance",
+    "subCategory": "Eau de Parfum",
+    "price": 44676,
+    "mrp": 65700,
+    "rating": 4.9,
+    "reviewCount": 27,
+    "inStock": true,
+    "tag": "Bestseller",
+    "visualForm": "perfume",
+    "imageUrl": "https://cdn.shopify.com/s/files/1/0504/5239/8270/products/Lalibela-Oud.jpg",
+    "galleryImages": [
+      "https://cdn.shopify.com/s/files/1/0504/5239/8270/products/Lalibela-Oud.jpg"
+    ],
+    "surfaceTone": "#F5F6F2",
+    "accentTone": "#A67C46",
+    "description": "Lalibela is covered with a veil of pure oud, an extraordinary stopover for a journey of renewed pleasure. Memo Paris's trips are not always long. During a stopover, as brief as it is extraordinary, the perfume is improvised, in a limited edition. It dresses in gold and light.",
+    "howToUse": "Mist lightly onto warm pulse points at the wrists, neck, and collarbones without rubbing.",
+    "keyIngredients": [
+      "Rose absolute",
+      "Patchouli",
+      "Frankincence",
+      "Oud"
+    ],
+    "variants": [
+      {
+        "label": "75 ml",
+        "price": 44676,
+        "mrp": 65700
+      }
+    ]
+  },
+  {
+    "id": "bf-2523",
+    "slug": "memo-paris-luxor-oud",
+    "brand": "Memo Paris",
+    "name": "Luxor Oud Eau de Parfum (75 ml)",
+    "subtitle": "75 ml · Oil of mandarine, Rose absolute, Oud",
+    "category": "fragrance",
+    "subCategory": "Eau de Parfum",
+    "price": 21385,
+    "mrp": 32900,
+    "rating": 4.6,
+    "reviewCount": 44,
+    "inStock": true,
+    "tag": "Luxury",
+    "visualForm": "perfume",
+    "imageUrl": "https://cdn.shopify.com/s/files/1/0504/5239/8270/products/Luxor-Oud.jpg",
+    "galleryImages": [
+      "https://cdn.shopify.com/s/files/1/0504/5239/8270/products/Luxor-Oud.jpg"
+    ],
+    "surfaceTone": "#F5F6F2",
+    "accentTone": "#A67C46",
+    "description": "Luxor Oud belongs to the Les Echappées collection, inspired by exceptional sites and secret stops. A fragrance that lives to the rhythm of the Nile River in Egypt. Mandarin essence, rose absolute and pharaoh's Oud form an oasis of roses and fruit, like a bath of freshness and sensualit",
+    "howToUse": "Mist lightly onto warm pulse points at the wrists, neck, and collarbones without rubbing.",
+    "keyIngredients": [
+      "Oil of mandarine",
+      "Rose absolute",
+      "Oud",
+      "ï»¿Oriental-Floral-Oud"
+    ],
+    "variants": [
+      {
+        "label": "75 ml",
+        "price": 21385,
+        "mrp": 32900
+      }
+    ]
+  }
+];
+
+export const MONTALE_PARIS_IMPORT_PRODUCTS: Product[] = [
+  {
+    "id": "bf-2524",
+    "slug": "montale-paris-oud-tobacco",
+    "brand": "Montale Paris",
+    "name": "Oud Tobacco Eau de Parfum (100 ml)",
+    "subtitle": "100 ml · Sweet Sumac, Sicilian Lemon, Indian Black Pepper",
+    "category": "fragrance",
+    "subCategory": "Eau de Parfum",
+    "price": 9052,
+    "mrp": 14600,
+    "rating": 4.7,
+    "reviewCount": 61,
+    "inStock": true,
+    "tag": "Weekly Deal",
+    "visualForm": "perfume",
+    "imageUrl": "https://cdn.shopify.com/s/files/1/0504/5239/8270/files/oud-tobacco-montale.jpg",
+    "galleryImages": [
+      "https://cdn.shopify.com/s/files/1/0504/5239/8270/files/oud-tobacco-montale.jpg"
+    ],
+    "surfaceTone": "#F6F4EF",
+    "accentTone": "#C59B38",
+    "description": "Hypnotic and wonderfully suave, Oud Tobacco intrigues with its Tonka - Tobacco accord. Citrus, Cumin and Red Sumac delight the senses, while Incense, Oud and Orange Blossom draw sophisticated narcotic volutes.",
+    "howToUse": "Mist lightly onto warm pulse points at the wrists, neck, and collarbones without rubbing.",
+    "keyIngredients": [
+      "Sweet Sumac",
+      "Sicilian Lemon",
+      "Indian Black Pepper",
+      "Clove"
+    ],
+    "variants": [
+      {
+        "label": "100 ml",
+        "price": 9052,
+        "mrp": 14600
+      }
+    ]
+  },
+  {
+    "id": "bf-2525",
+    "slug": "montale-paris-aoud-ambre",
+    "brand": "Montale Paris",
+    "name": "Aoud Ambre Eau de Parfum (100 ml)",
+    "subtitle": "100 ml · Clove from Sumatra, Geranium Bourbon, Bulgarian Rose",
+    "category": "fragrance",
+    "subCategory": "Eau de Parfum",
+    "price": 8760,
+    "mrp": 14600,
+    "rating": 4.8,
+    "reviewCount": 78,
+    "inStock": true,
+    "tag": "New",
+    "visualForm": "perfume",
+    "imageUrl": "https://cdn.shopify.com/s/files/1/0504/5239/8270/files/aoud-ambre-montale.jpg",
+    "galleryImages": [
+      "https://cdn.shopify.com/s/files/1/0504/5239/8270/files/aoud-ambre-montale.jpg"
+    ],
+    "surfaceTone": "#F6F4EF",
+    "accentTone": "#C59B38",
+    "description": "A very old Aoud combined with a magnificent Eastern Amber for a duo with vitality thanks to the Cystus Ladaniferus from the Indies and to 50 other components. The Aoud is feminine, refined and aphrodisiac by excellence.",
+    "howToUse": "Mist lightly onto warm pulse points at the wrists, neck, and collarbones without rubbing.",
+    "keyIngredients": [
+      "Clove from Sumatra",
+      "Geranium Bourbon",
+      "Bulgarian Rose",
+      "Egyptian Jasmine"
+    ],
+    "variants": [
+      {
+        "label": "100 ml",
+        "price": 8760,
+        "mrp": 14600
+      }
+    ]
+  },
+  {
+    "id": "bf-2526",
+    "slug": "montale-paris-aoud-greedy",
+    "brand": "Montale Paris",
+    "name": "Aoud Greedy Eau de Parfum (100 ml)",
+    "subtitle": "100 ml · Licorice, Lemon, Patchouli",
+    "category": "fragrance",
+    "subCategory": "Eau de Parfum",
+    "price": 8468,
+    "mrp": 14600,
+    "rating": 4.9,
+    "reviewCount": 95,
+    "inStock": true,
+    "tag": "Bestseller",
+    "visualForm": "perfume",
+    "imageUrl": "https://cdn.shopify.com/s/files/1/0504/5239/8270/files/aoud-greedy-montale.jpg",
+    "galleryImages": [
+      "https://cdn.shopify.com/s/files/1/0504/5239/8270/files/aoud-greedy-montale.jpg"
+    ],
+    "surfaceTone": "#F6F4EF",
+    "accentTone": "#C59B38",
+    "description": "ADelicious and sensual, Black Licorice, combined with Amber and Patchouli Leaves, diffuses an unforgettable sillage of greedy notes, Vetiver and White Musk.",
+    "howToUse": "Mist lightly onto warm pulse points at the wrists, neck, and collarbones without rubbing.",
+    "keyIngredients": [
+      "Licorice",
+      "Lemon",
+      "Patchouli",
+      "Vetiver"
+    ],
+    "variants": [
+      {
+        "label": "100 ml",
+        "price": 8468,
+        "mrp": 14600
+      }
+    ]
+  },
+  {
+    "id": "bf-2527",
+    "slug": "montale-paris-aoud-musk",
+    "brand": "Montale Paris",
+    "name": "Aoud Musk Eau de Parfum (100 ml)",
+    "subtitle": "100 ml · Woody Spicy, Fine Bergamot & Citrus, Velvet Rose & Jasmine",
+    "category": "fragrance",
+    "subCategory": "Eau de Parfum",
+    "price": 8030,
+    "mrp": 14600,
+    "rating": 4.6,
+    "reviewCount": 112,
+    "inStock": true,
+    "tag": "Luxury",
+    "visualForm": "perfume",
+    "imageUrl": "https://cdn.shopify.com/s/files/1/0504/5239/8270/files/aoud-musk-montale.jpg",
+    "galleryImages": [
+      "https://cdn.shopify.com/s/files/1/0504/5239/8270/files/aoud-musk-montale.jpg"
+    ],
+    "surfaceTone": "#F6F4EF",
+    "accentTone": "#C59B38",
+    "description": "A timeless elegance thanks to Saffron, Ebony and Vetiver. Amber spreads and reveals a noble oriental heart of Musk and Aoud.",
+    "howToUse": "Mist lightly onto warm pulse points at the wrists, neck, and collarbones without rubbing.",
+    "keyIngredients": [
+      "Woody Spicy",
+      "Fine Bergamot & Citrus",
+      "Velvet Rose & Jasmine",
+      "Warm Amber & Sandalwood"
+    ],
+    "variants": [
+      {
+        "label": "100 ml",
+        "price": 8030,
+        "mrp": 14600
+      }
+    ]
+  },
+  {
+    "id": "bf-2528",
+    "slug": "montale-paris-aoud-velvet",
+    "brand": "Montale Paris",
+    "name": "Aoud Velvet Eau de Parfum (100 ml)",
+    "subtitle": "100 ml · Tiare Flower, Ylang-Ylang, African Orange Flower",
+    "category": "fragrance",
+    "subCategory": "Eau de Parfum",
+    "price": 10220,
+    "mrp": 14600,
+    "rating": 4.7,
+    "reviewCount": 129,
+    "inStock": true,
+    "tag": "Weekly Deal",
+    "visualForm": "perfume",
+    "imageUrl": "https://cdn.shopify.com/s/files/1/0504/5239/8270/files/aoud-velvet-montale.jpg",
+    "galleryImages": [
+      "https://cdn.shopify.com/s/files/1/0504/5239/8270/files/aoud-velvet-montale.jpg"
+    ],
+    "surfaceTone": "#F6F4EF",
+    "accentTone": "#C59B38",
+    "description": "Orange Flower, Ylang-Ylang, Tiare Flower and Arabian Aoud in a lascivious dance, surrounded by warm notes of Vanilla, Tonka Bean and Sandalwood.",
+    "howToUse": "Mist lightly onto warm pulse points at the wrists, neck, and collarbones without rubbing.",
+    "keyIngredients": [
+      "Tiare Flower",
+      "Ylang-Ylang",
+      "African Orange Flower",
+      "Agarwood Oud"
+    ],
+    "variants": [
+      {
+        "label": "100 ml",
+        "price": 10220,
+        "mrp": 14600
+      }
+    ]
+  },
+  {
+    "id": "bf-2529",
+    "slug": "montale-paris-intense-roses-musk",
+    "brand": "Montale Paris",
+    "name": "Intense Roses Musk Extrait de Parfum (100 ml)",
+    "subtitle": "100 ml · Lemon from Calabria, Rose Petals, Sensual Bulgarian Rose",
+    "category": "fragrance",
+    "subCategory": "Eau de Parfum",
+    "price": 11764,
+    "mrp": 17300,
+    "rating": 4.8,
+    "reviewCount": 146,
+    "inStock": true,
+    "tag": "New",
+    "visualForm": "perfume",
+    "imageUrl": "https://cdn.shopify.com/s/files/1/0504/5239/8270/files/intense-roses-musk-montale.jpg",
+    "galleryImages": [
+      "https://cdn.shopify.com/s/files/1/0504/5239/8270/files/intense-roses-musk-montale.jpg"
+    ],
+    "surfaceTone": "#F6F4EF",
+    "accentTone": "#C59B38",
+    "description": "An intensified version of one of Montale's all-time classic fragrances, Intense Roses Musk still features an exquisitely pure bouquet of roses, delicately harmonized with sensual, precious musk. Underlined with a touch of deep, warm amber and intensely sexy jasmine, this special extrait version gives an elegant, powerful, long-lasting silage.",
+    "howToUse": "Mist lightly onto warm pulse points at the wrists, neck, and collarbones without rubbing.",
+    "keyIngredients": [
+      "Lemon from Calabria",
+      "Rose Petals",
+      "Sensual Bulgarian Rose",
+      "Rich Amber"
+    ],
+    "variants": [
+      {
+        "label": "100 ml",
+        "price": 11764,
+        "mrp": 17300
+      }
+    ]
+  },
+  {
+    "id": "bf-2530",
+    "slug": "montale-paris-red-aoud",
+    "brand": "Montale Paris",
+    "name": "Red Aoud Eau de Parfum (100 ml)",
+    "subtitle": "100 ml · Bergamot, Lemon, Orange",
+    "category": "fragrance",
+    "subCategory": "Eau de Parfum",
+    "price": 9490,
+    "mrp": 14600,
+    "rating": 4.9,
+    "reviewCount": 163,
+    "inStock": true,
+    "tag": "Bestseller",
+    "visualForm": "perfume",
+    "imageUrl": "https://cdn.shopify.com/s/files/1/0504/5239/8270/files/red-aoud-montale.jpg",
+    "galleryImages": [
+      "https://cdn.shopify.com/s/files/1/0504/5239/8270/files/red-aoud-montale.jpg"
+    ],
+    "surfaceTone": "#F6F4EF",
+    "accentTone": "#C59B38",
+    "description": "Montale's most powdered Aoud, laid on a spicy Rose's cloud of Saffron and Cumin, on a delicate woody base of Vetiver from Haiti, Mysore Sandalwood and Tonka Bean.",
+    "howToUse": "Mist lightly onto warm pulse points at the wrists, neck, and collarbones without rubbing.",
+    "keyIngredients": [
+      "Bergamot",
+      "Lemon",
+      "Orange",
+      "Lavender"
+    ],
+    "variants": [
+      {
+        "label": "100 ml",
+        "price": 9490,
+        "mrp": 14600
+      }
+    ]
+  },
+  {
+    "id": "bf-2531",
+    "slug": "montale-paris-red-vetiver",
+    "brand": "Montale Paris",
+    "name": "Red Vetiver Eau de Parfum (100 ml)",
+    "subtitle": "100 ml · Sparkling Bergamot, Orange from Sicily, Black Pepper",
+    "category": "fragrance",
+    "subCategory": "Eau de Parfum",
+    "price": 9052,
+    "mrp": 14600,
+    "rating": 4.6,
+    "reviewCount": 40,
+    "inStock": true,
+    "tag": "Luxury",
+    "visualForm": "perfume",
+    "imageUrl": "https://cdn.shopify.com/s/files/1/0504/5239/8270/files/red-vetiver-montale.jpg",
+    "galleryImages": [
+      "https://cdn.shopify.com/s/files/1/0504/5239/8270/files/red-vetiver-montale.jpg"
+    ],
+    "surfaceTone": "#F6F4EF",
+    "accentTone": "#C59B38",
+    "description": "The woody depth of Vetiver from Haiti, Cedar wood from the Moroccan Atlas Mountains and Patchouli Leaves reveals the fresh notes of Grapefruit, around an invigorating heart of Elemi and Black Pepper from Madagascar.",
+    "howToUse": "Mist lightly onto warm pulse points at the wrists, neck, and collarbones without rubbing.",
+    "keyIngredients": [
+      "Sparkling Bergamot",
+      "Orange from Sicily",
+      "Black Pepper",
+      "Fresh Geranium"
+    ],
+    "variants": [
+      {
+        "label": "100 ml",
+        "price": 9052,
+        "mrp": 14600
+      }
+    ]
+  },
+  {
+    "id": "bf-2532",
+    "slug": "montale-paris-dark-aoud",
+    "brand": "Montale Paris",
+    "name": "Dark Aoud Eau de Parfum (100 ml)",
+    "subtitle": "100 ml · Black Pepper, Pure Saffron, Indian Cardamom",
+    "category": "fragrance",
+    "subCategory": "Eau de Parfum",
+    "price": 8760,
+    "mrp": 14600,
+    "rating": 4.7,
+    "reviewCount": 57,
+    "inStock": true,
+    "tag": "Weekly Deal",
+    "visualForm": "perfume",
+    "imageUrl": "https://cdn.shopify.com/s/files/1/0504/5239/8270/files/dark-aoud-montale.jpg",
+    "galleryImages": [
+      "https://cdn.shopify.com/s/files/1/0504/5239/8270/files/dark-aoud-montale.jpg"
+    ],
+    "surfaceTone": "#F6F4EF",
+    "accentTone": "#C59B38",
+    "description": "A variation on the theme of dark and intense Aoud. The magnificence of the Sandalwood of India sieves this partition of materials come from the depths of the Asian forests.",
+    "howToUse": "Mist lightly onto warm pulse points at the wrists, neck, and collarbones without rubbing.",
+    "keyIngredients": [
+      "Black Pepper",
+      "Pure Saffron",
+      "Indian Cardamom",
+      "Nepalese Oud"
+    ],
+    "variants": [
+      {
+        "label": "100 ml",
+        "price": 8760,
+        "mrp": 14600
+      }
+    ]
+  },
+  {
+    "id": "bf-2533",
+    "slug": "montale-paris-santal-wood",
+    "brand": "Montale Paris",
+    "name": "Santal Wood Eau de Parfum (100 ml)",
+    "subtitle": "100 ml · Bergamot, Black Pepper, Lavender",
+    "category": "fragrance",
+    "subCategory": "Eau de Parfum",
+    "price": 8468,
+    "mrp": 14600,
+    "rating": 4.8,
+    "reviewCount": 74,
+    "inStock": true,
+    "tag": "New",
+    "visualForm": "perfume",
+    "imageUrl": "https://cdn.shopify.com/s/files/1/0504/5239/8270/files/santal-wood-montale.jpg",
+    "galleryImages": [
+      "https://cdn.shopify.com/s/files/1/0504/5239/8270/files/santal-wood-montale.jpg"
+    ],
+    "surfaceTone": "#F6F4EF",
+    "accentTone": "#C59B38",
+    "description": "A sparkling trio of hot spices: Nutmeg, Black Pepper from Madagascar and Cardamom transports us to India with a precious Sandal Wood and to Morocco thanks to a noble Cedarwood.",
+    "howToUse": "Mist lightly onto warm pulse points at the wrists, neck, and collarbones without rubbing.",
+    "keyIngredients": [
+      "Bergamot",
+      "Black Pepper",
+      "Lavender",
+      "Green"
+    ],
+    "variants": [
+      {
+        "label": "100 ml",
+        "price": 8468,
+        "mrp": 14600
+      }
+    ]
+  },
+  {
+    "id": "bf-2534",
+    "slug": "montale-paris-dark-purple",
+    "brand": "Montale Paris",
+    "name": "Dark Purple Eau de Parfum (100 ml)",
+    "subtitle": "100 ml · Greedy Plum, Juicy Orange, Bulgarian Rose",
+    "category": "fragrance",
+    "subCategory": "Eau de Parfum",
+    "price": 8030,
+    "mrp": 14600,
+    "rating": 4.9,
+    "reviewCount": 91,
+    "inStock": true,
+    "tag": "Bestseller",
+    "visualForm": "perfume",
+    "imageUrl": "https://cdn.shopify.com/s/files/1/0504/5239/8270/files/dark-purple-montale.jpg",
+    "galleryImages": [
+      "https://cdn.shopify.com/s/files/1/0504/5239/8270/files/dark-purple-montale.jpg"
+    ],
+    "surfaceTone": "#F6F4EF",
+    "accentTone": "#C59B38",
+    "description": "The subtle harmony of Plum and Teakwood, feminized by Rose and hedonic White Musk. Voluptuous and unique.",
+    "howToUse": "Mist lightly onto warm pulse points at the wrists, neck, and collarbones without rubbing.",
+    "keyIngredients": [
+      "Greedy Plum",
+      "Juicy Orange",
+      "Bulgarian Rose",
+      "Geranium Bourbon"
+    ],
+    "variants": [
+      {
+        "label": "100 ml",
+        "price": 8030,
+        "mrp": 14600
+      }
+    ]
+  },
+  {
+    "id": "bf-2535",
+    "slug": "montale-paris-intense-cafe",
+    "brand": "Montale Paris",
+    "name": "Intense Café Eau de Parfum (100 ml)",
+    "subtitle": "100 ml · Rose, Coffee, Vanilla",
+    "category": "fragrance",
+    "subCategory": "Eau de Parfum",
+    "price": 10220,
+    "mrp": 14600,
+    "rating": 4.6,
+    "reviewCount": 108,
+    "inStock": true,
+    "tag": "Luxury",
+    "visualForm": "perfume",
+    "imageUrl": "https://cdn.shopify.com/s/files/1/0504/5239/8270/files/IntenseCafe.jpg",
+    "galleryImages": [
+      "https://cdn.shopify.com/s/files/1/0504/5239/8270/files/IntenseCafe.jpg"
+    ],
+    "surfaceTone": "#F6F4EF",
+    "accentTone": "#C59B38",
+    "description": "Montale's Intense Cafe opens with a perfect waft of fresh brewing coffee that will take your breath away. The flourish of coffee bean is paired with a fresh, vegetal rose. The two combine for an unexpectedly dry and refreshing top note. As the coffee softens, a vanillic white musk emerges, slightly sweetening the brew with just a hint of cream and sugar.",
+    "howToUse": "Mist lightly onto warm pulse points at the wrists, neck, and collarbones without rubbing.",
+    "keyIngredients": [
+      "Rose",
+      "Coffee",
+      "Vanilla",
+      "White Musk"
+    ],
+    "variants": [
+      {
+        "label": "100 ml",
+        "price": 10220,
+        "mrp": 14600
+      }
+    ]
+  },
+  {
+    "id": "bf-2536",
+    "slug": "montale-paris-oudmazing",
+    "brand": "Montale Paris",
+    "name": "Oudmazing Eau de Parfum (100 ml)",
+    "subtitle": "100 ml · Oud, Fig, Pear",
+    "category": "fragrance",
+    "subCategory": "Eau de Parfum",
+    "price": 11220,
+    "mrp": 16500,
+    "rating": 4.7,
+    "reviewCount": 125,
+    "inStock": true,
+    "tag": "Weekly Deal",
+    "visualForm": "perfume",
+    "imageUrl": "https://cdn.shopify.com/s/files/1/0504/5239/8270/files/OudAmazing.jpg",
+    "galleryImages": [
+      "https://cdn.shopify.com/s/files/1/0504/5239/8270/files/OudAmazing.jpg"
+    ],
+    "surfaceTone": "#F6F4EF",
+    "accentTone": "#C59B38",
+    "description": "An amazing Aoud from Malaysia, audaciously blended with Orange and Bergamot, sweetened by mouth-watering Pear and Fig, unveils a sensual combination of Iris, Jasmine and Patchouli, and warms the skin with rich Leather notes, Vanilla, Pink Grape and White Musk.",
+    "howToUse": "Mist lightly onto warm pulse points at the wrists, neck, and collarbones without rubbing.",
+    "keyIngredients": [
+      "Oud",
+      "Fig",
+      "Pear",
+      "Sicilian Orange"
+    ],
+    "variants": [
+      {
+        "label": "100 ml",
+        "price": 11220,
+        "mrp": 16500
+      }
+    ]
+  },
+  {
+    "id": "bf-2537",
+    "slug": "montale-paris-boise-fruite",
+    "brand": "Montale Paris",
+    "name": "Boise Fruite Eau de Parfum (100 ml)",
+    "subtitle": "100 ml · Vetiver, Bergamot, Lime",
+    "category": "fragrance",
+    "subCategory": "Eau de Parfum",
+    "price": 9490,
+    "mrp": 14600,
+    "rating": 4.8,
+    "reviewCount": 142,
+    "inStock": true,
+    "tag": "New",
+    "visualForm": "perfume",
+    "imageUrl": "https://cdn.shopify.com/s/files/1/0504/5239/8270/files/BoiseFruite.jpg",
+    "galleryImages": [
+      "https://cdn.shopify.com/s/files/1/0504/5239/8270/files/BoiseFruite.jpg"
+    ],
+    "surfaceTone": "#F6F4EF",
+    "accentTone": "#C59B38",
+    "description": "The green and woody heart of Violet Leaves unites the fruity coolness of the Bergamot from Italy, the Mandarin Tree Leaves and the Lime to the brown depth of the Vetiver Roots from Indonesia and the Sandalwood from Mysore.",
+    "howToUse": "Mist lightly onto warm pulse points at the wrists, neck, and collarbones without rubbing.",
+    "keyIngredients": [
+      "Vetiver",
+      "Bergamot",
+      "Lime",
+      "Violet leaves"
+    ],
+    "variants": [
+      {
+        "label": "100 ml",
+        "price": 9490,
+        "mrp": 14600
+      }
+    ]
+  },
+  {
+    "id": "bf-2538",
+    "slug": "montale-paris-chypre-fruite",
+    "brand": "Montale Paris",
+    "name": "Chypre Fruite Eau de Parfum (100 ml)",
+    "subtitle": "100 ml · Tropical fruits, Oatmoss, Bergamot",
+    "category": "fragrance",
+    "subCategory": "Eau de Parfum",
+    "price": 7564,
+    "mrp": 12200,
+    "rating": 4.9,
+    "reviewCount": 159,
+    "inStock": true,
+    "tag": "Bestseller",
+    "visualForm": "perfume",
+    "imageUrl": "https://cdn.shopify.com/s/files/1/0504/5239/8270/files/ChypreFruite.jpg",
+    "galleryImages": [
+      "https://cdn.shopify.com/s/files/1/0504/5239/8270/files/ChypreFruite.jpg"
+    ],
+    "surfaceTone": "#F6F4EF",
+    "accentTone": "#C59B38",
+    "description": "Sophisticated and fruity, a seducing fragrance thanks to Musk and Chypre. A harmony of Bergamot, Rose, Jasmine on a base of Patchouli and Oak Moss combined with the vibrant coolness of Tropical fruits.",
+    "howToUse": "Mist lightly onto warm pulse points at the wrists, neck, and collarbones without rubbing.",
+    "keyIngredients": [
+      "Tropical fruits",
+      "Oatmoss",
+      "Bergamot",
+      "Musk"
+    ],
+    "variants": [
+      {
+        "label": "100 ml",
+        "price": 7564,
+        "mrp": 12200
+      }
+    ]
+  },
+  {
+    "id": "bf-2539",
+    "slug": "montale-paris-pure-gold",
+    "brand": "Montale Paris",
+    "name": "Pure Gold Eau de Parfum (100 ml)",
+    "subtitle": "100 ml · Apricot, Mandarin, Jasmine",
+    "category": "fragrance",
+    "subCategory": "Eau de Parfum",
+    "price": 8760,
+    "mrp": 14600,
+    "rating": 4.6,
+    "reviewCount": 36,
+    "inStock": true,
+    "tag": "Luxury",
+    "visualForm": "perfume",
+    "imageUrl": "https://cdn.shopify.com/s/files/1/0504/5239/8270/files/PureGold.jpg",
+    "galleryImages": [
+      "https://cdn.shopify.com/s/files/1/0504/5239/8270/files/PureGold.jpg"
+    ],
+    "surfaceTone": "#F6F4EF",
+    "accentTone": "#C59B38",
+    "description": "An extremely luminous concentrate of white flowers: Orange Blossom, Neroli and Jasmine from Egypt, and fruits: Apricot and Mandarin from Italy, for a supple and generous fragrance which develops on an intense base of White Musk, Vanilla and Patchouli.",
+    "howToUse": "Mist lightly onto warm pulse points at the wrists, neck, and collarbones without rubbing.",
+    "keyIngredients": [
+      "Apricot",
+      "Mandarin",
+      "Jasmine",
+      "Neroli"
+    ],
+    "variants": [
+      {
+        "label": "100 ml",
+        "price": 8760,
+        "mrp": 14600
+      }
+    ]
+  },
+  {
+    "id": "bf-2540",
+    "slug": "montale-paris-mango-manga",
+    "brand": "Montale Paris",
+    "name": "Mango Manga Eau de Parfum (100 ml)",
+    "subtitle": "100 ml · Mango, Orange, \" Ylang-Ylang",
+    "category": "fragrance",
+    "subCategory": "Eau de Parfum",
+    "price": 7076,
+    "mrp": 12200,
+    "rating": 4.7,
+    "reviewCount": 53,
+    "inStock": true,
+    "tag": "Weekly Deal",
+    "visualForm": "perfume",
+    "imageUrl": "https://cdn.shopify.com/s/files/1/0504/5239/8270/files/MangoManga.jpg",
+    "galleryImages": [
+      "https://cdn.shopify.com/s/files/1/0504/5239/8270/files/MangoManga.jpg"
+    ],
+    "surfaceTone": "#F6F4EF",
+    "accentTone": "#C59B38",
+    "description": "Montale Mango Manga Eau de Parfum is an olfactory celebration of tropical fruits and sun-soaked days, offering a revitalising, colourful fragrance that is both bold and playful ideal for anyone who craves a burst of summer energy.",
+    "howToUse": "Mist lightly onto warm pulse points at the wrists, neck, and collarbones without rubbing.",
+    "keyIngredients": [
+      "Mango",
+      "Orange",
+      "\" Ylang-Ylang",
+      "Jasmine"
+    ],
+    "variants": [
+      {
+        "label": "100 ml",
+        "price": 7076,
+        "mrp": 12200
+      }
+    ]
+  },
+  {
+    "id": "bf-2541",
+    "slug": "montale-paris-mukhallat",
+    "brand": "Montale Paris",
+    "name": "Mukhallat Eau de Parfum (100 ml)",
+    "subtitle": "100 ml · Delicious Strawberry, White Almondt, Sweet Peru Balsam",
+    "category": "fragrance",
+    "subCategory": "Eau de Parfum",
+    "price": 8030,
+    "mrp": 14600,
+    "rating": 4.8,
+    "reviewCount": 70,
+    "inStock": true,
+    "tag": "New",
+    "visualForm": "perfume",
+    "imageUrl": "https://cdn.shopify.com/s/files/1/0504/5239/8270/files/Mukhallat.jpg",
+    "galleryImages": [
+      "https://cdn.shopify.com/s/files/1/0504/5239/8270/files/Mukhallat.jpg"
+    ],
+    "surfaceTone": "#F6F4EF",
+    "accentTone": "#C59B38",
+    "description": "A sweet harmony of wild Strawberries and sweet Almonds combined with Balsam from Peru and Vanilla from Madagascar, subtly rounded by White Musk.",
+    "howToUse": "Mist lightly onto warm pulse points at the wrists, neck, and collarbones without rubbing.",
+    "keyIngredients": [
+      "Delicious Strawberry",
+      "White Almondt",
+      "Sweet Peru Balsam",
+      "Sensual Musk"
+    ],
+    "variants": [
+      {
+        "label": "100 ml",
+        "price": 8030,
+        "mrp": 14600
+      }
+    ]
+  },
+  {
+    "id": "bf-2542",
+    "slug": "montale-paris-vanilla-extasy",
+    "brand": "Montale Paris",
+    "name": "Vanilla Extasy Eau de Parfum (100 ml)",
+    "subtitle": "100 ml · Apricot, Apricot Blossom, Vanilla",
+    "category": "fragrance",
+    "subCategory": "Eau de Parfum",
+    "price": 8540,
+    "mrp": 12200,
+    "rating": 4.9,
+    "reviewCount": 87,
+    "inStock": true,
+    "tag": "Bestseller",
+    "visualForm": "perfume",
+    "imageUrl": "https://cdn.shopify.com/s/files/1/0504/5239/8270/files/VanillaExtasy.jpg",
+    "galleryImages": [
+      "https://cdn.shopify.com/s/files/1/0504/5239/8270/files/VanillaExtasy.jpg"
+    ],
+    "surfaceTone": "#F6F4EF",
+    "accentTone": "#C59B38",
+    "description": "A captivating fragrance that skillfully blends exoticism with charm, designed for those who appreciate the allure of vanilla fused with oriental nuances. Montale launched Vanilla Extasy as a miraculous blend that makes people feel enchanted and addicted. You can find this divine odor in the luxuriant and warm of Madagascar vanilla and its creamy feel which fills the air with fragrances that you will not forget.",
+    "howToUse": "Mist lightly onto warm pulse points at the wrists, neck, and collarbones without rubbing.",
+    "keyIngredients": [
+      "Apricot",
+      "Apricot Blossom",
+      "Vanilla",
+      "Ylang-Ylang"
+    ],
+    "variants": [
+      {
+        "label": "100 ml",
+        "price": 8540,
+        "mrp": 12200
+      }
+    ]
+  },
+  {
+    "id": "bf-2543",
+    "slug": "montale-paris-vanille-absolu",
+    "brand": "Montale Paris",
+    "name": "Vanille Absolu (100 ml)",
+    "subtitle": "100 ml · Plum, cherryt, Caramel",
+    "category": "fragrance",
+    "subCategory": "Eau de Parfum",
+    "price": 8296,
+    "mrp": 12200,
+    "rating": 4.6,
+    "reviewCount": 104,
+    "inStock": true,
+    "tag": "Luxury",
+    "visualForm": "perfume",
+    "imageUrl": "https://cdn.shopify.com/s/files/1/0504/5239/8270/files/VanillaAbsolu.jpg",
+    "galleryImages": [
+      "https://cdn.shopify.com/s/files/1/0504/5239/8270/files/VanillaAbsolu.jpg"
+    ],
+    "surfaceTone": "#F6F4EF",
+    "accentTone": "#C59B38",
+    "description": "Smooth and sweet, Vanille Absolu is everything you could ever desire in an upscale Vanilla: swirly folds of boozy Vanilla are set off and enhanced by sweet Cherry and Plum Notes. A refined Vanilla without being snooty with a little touch of Caramel.",
+    "howToUse": "Mist lightly onto warm pulse points at the wrists, neck, and collarbones without rubbing.",
+    "keyIngredients": [
+      "Plum",
+      "cherryt",
+      "Caramel",
+      "Powdery"
+    ],
+    "variants": [
+      {
+        "label": "100 ml",
+        "price": 8296,
+        "mrp": 12200
+      }
+    ]
+  },
+  {
+    "id": "bf-2544",
+    "slug": "montale-paris-sweet-peony",
+    "brand": "Montale Paris",
+    "name": "Sweet Peony Eau de Parfum (100 ml)",
+    "subtitle": "100 ml · Bergamot, Mandarin, Coffee",
+    "category": "fragrance",
+    "subCategory": "Eau de Parfum",
+    "price": 10270,
+    "mrp": 15800,
+    "rating": 4.7,
+    "reviewCount": 121,
+    "inStock": true,
+    "tag": "Weekly Deal",
+    "visualForm": "perfume",
+    "imageUrl": "https://cdn.shopify.com/s/files/1/0504/5239/8270/files/SweetPeony.jpg",
+    "galleryImages": [
+      "https://cdn.shopify.com/s/files/1/0504/5239/8270/files/SweetPeony.jpg"
+    ],
+    "surfaceTone": "#F6F4EF",
+    "accentTone": "#C59B38",
+    "description": "The ravishing scent of Peony, emphasized by a very round and suave combination of Jasmine, Rose, Peach and Coconut, intertwines the richness of Coffee and Clove from Java with Sandalwood and Vanilla.",
+    "howToUse": "Mist lightly onto warm pulse points at the wrists, neck, and collarbones without rubbing.",
+    "keyIngredients": [
+      "Bergamot",
+      "Mandarin",
+      "Coffee",
+      "Cinnamon"
+    ],
+    "variants": [
+      {
+        "label": "100 ml",
+        "price": 10270,
+        "mrp": 15800
+      }
+    ]
+  },
+  {
+    "id": "bf-2545",
+    "slug": "montale-paris-sweet-flowers",
+    "brand": "Montale Paris",
+    "name": "Sweet Flowers Eau de Parfum (100 ml)",
+    "subtitle": "100 ml · Cotton Candy, white peach, ginger",
+    "category": "fragrance",
+    "subCategory": "Eau de Parfum",
+    "price": 9796,
+    "mrp": 15800,
+    "rating": 4.8,
+    "reviewCount": 138,
+    "inStock": true,
+    "tag": "New",
+    "visualForm": "perfume",
+    "imageUrl": "https://cdn.shopify.com/s/files/1/0504/5239/8270/files/SweetFlowers.jpg",
+    "galleryImages": [
+      "https://cdn.shopify.com/s/files/1/0504/5239/8270/files/SweetFlowers.jpg"
+    ],
+    "surfaceTone": "#F6F4EF",
+    "accentTone": "#C59B38",
+    "description": "Sweet Flowers is a bright & sparkling fragrance. A sensual and addictive fragrance that combines for the first time the sweet smell of Cotton Candy, Bergamot and velvety White Peach with Patchouli, Jasmine, Tuberose and Vanilla.",
+    "howToUse": "Mist lightly onto warm pulse points at the wrists, neck, and collarbones without rubbing.",
+    "keyIngredients": [
+      "Cotton Candy",
+      "white peach",
+      "ginger",
+      "Pepper"
+    ],
+    "variants": [
+      {
+        "label": "100 ml",
+        "price": 9796,
+        "mrp": 15800
+      }
+    ]
+  },
+  {
+    "id": "bf-2546",
+    "slug": "montale-paris-oud-edition",
+    "brand": "Montale Paris",
+    "name": "Oud Edition Eau de Parfum (100 ml)",
+    "subtitle": "100 ml · Pink, Black pepper, Incense",
+    "category": "fragrance",
+    "subCategory": "Eau de Parfum",
+    "price": 8760,
+    "mrp": 14600,
+    "rating": 4.9,
+    "reviewCount": 155,
+    "inStock": true,
+    "tag": "Bestseller",
+    "visualForm": "perfume",
+    "imageUrl": "https://cdn.shopify.com/s/files/1/0504/5239/8270/files/OudEdition.jpg",
+    "galleryImages": [
+      "https://cdn.shopify.com/s/files/1/0504/5239/8270/files/OudEdition.jpg"
+    ],
+    "surfaceTone": "#F6F4EF",
+    "accentTone": "#C59B38",
+    "description": "A focus to the first Love of Pierre Montale, at the origin of everything: the Oud. A timeless fragrance, rich in contrast and at the same time so harmonious. With its limpid simplicity, it underlines the natural beauty and richness of Montale's signature ingredients: Rose, Oud, Incense, Leather, Sandalwood, and a powerful musky accord.",
+    "howToUse": "Mist lightly onto warm pulse points at the wrists, neck, and collarbones without rubbing.",
+    "keyIngredients": [
+      "Pink",
+      "Black pepper",
+      "Incense",
+      "Bergamot"
+    ],
+    "variants": [
+      {
+        "label": "100 ml",
+        "price": 8760,
+        "mrp": 14600
+      }
+    ]
+  },
+  {
+    "id": "bf-2547",
+    "slug": "montale-paris-candy-rose",
+    "brand": "Montale Paris",
+    "name": "Candy Rose Eau de Parfum (100 ml)",
+    "subtitle": "100 ml · Litchi, Raspberry, Black Currant",
+    "category": "fragrance",
+    "subCategory": "Eau de Parfum",
+    "price": 8468,
+    "mrp": 14600,
+    "rating": 4.6,
+    "reviewCount": 32,
+    "inStock": true,
+    "tag": "Luxury",
+    "visualForm": "perfume",
+    "imageUrl": "https://cdn.shopify.com/s/files/1/0504/5239/8270/files/CandyRose.jpg",
+    "galleryImages": [
+      "https://cdn.shopify.com/s/files/1/0504/5239/8270/files/CandyRose.jpg"
+    ],
+    "surfaceTone": "#F6F4EF",
+    "accentTone": "#C59B38",
+    "description": "Candy Rose by Montale is a Floral Fruity fragrance for women. Top notes are Litchi, Raspberry, Black Currant, Blood Orange and Mandarin Orange; middle notes are Rose, Patchouli, Lily-of-the-Valley and Jasmine; base notes are White Musk, Vanilla and Orange Blossom.",
+    "howToUse": "Mist lightly onto warm pulse points at the wrists, neck, and collarbones without rubbing.",
+    "keyIngredients": [
+      "Litchi",
+      "Raspberry",
+      "Black Currant",
+      "Blood Orange"
+    ],
+    "variants": [
+      {
+        "label": "100 ml",
+        "price": 8468,
+        "mrp": 14600
+      }
+    ]
+  },
+  {
+    "id": "bf-2548",
+    "slug": "montale-paris-aoud-purple-rose",
+    "brand": "Montale Paris",
+    "name": "Aoud Purple Rose Eau de Parfum (100 ml)",
+    "subtitle": "100 ml · Rose, Saffron, Blackberry",
+    "category": "fragrance",
+    "subCategory": "Eau de Parfum",
+    "price": 8030,
+    "mrp": 14600,
+    "rating": 4.7,
+    "reviewCount": 49,
+    "inStock": true,
+    "tag": "Weekly Deal",
+    "visualForm": "perfume",
+    "imageUrl": "https://cdn.shopify.com/s/files/1/0504/5239/8270/files/AoudPurpleRose.jpg",
+    "galleryImages": [
+      "https://cdn.shopify.com/s/files/1/0504/5239/8270/files/AoudPurpleRose.jpg"
+    ],
+    "surfaceTone": "#F6F4EF",
+    "accentTone": "#C59B38",
+    "description": "The delicacy of Rose Petals magically combined to a luminous Saffron powder reveals the power of luxurious Aoud.",
+    "howToUse": "Mist lightly onto warm pulse points at the wrists, neck, and collarbones without rubbing.",
+    "keyIngredients": [
+      "Rose",
+      "Saffron",
+      "Blackberry",
+      "Agarwood (Oud)"
+    ],
+    "variants": [
+      {
+        "label": "100 ml",
+        "price": 8030,
+        "mrp": 14600
+      }
+    ]
+  },
+  {
+    "id": "bf-2549",
+    "slug": "montale-paris-black-musk",
+    "brand": "Montale Paris",
+    "name": "Black Musk Eau de Parfum (100 ml)",
+    "subtitle": "100 ml · Black Pepper, Nutmeg, Clove",
+    "category": "fragrance",
+    "subCategory": "Eau de Parfum",
+    "price": 8540,
+    "mrp": 12200,
+    "rating": 4.8,
+    "reviewCount": 66,
+    "inStock": true,
+    "tag": "New",
+    "visualForm": "perfume",
+    "imageUrl": "https://cdn.shopify.com/s/files/1/0504/5239/8270/files/BlackMusk.jpg",
+    "galleryImages": [
+      "https://cdn.shopify.com/s/files/1/0504/5239/8270/files/BlackMusk.jpg"
+    ],
+    "surfaceTone": "#F6F4EF",
+    "accentTone": "#C59B38",
+    "description": "Montale Black Musk offers a captivating blend of rich musk with floral and woody notes, creating a distinctive fragrance ideal for those seeking a bold and luxurious scent.",
+    "howToUse": "Mist lightly onto warm pulse points at the wrists, neck, and collarbones without rubbing.",
+    "keyIngredients": [
+      "Black Pepper",
+      "Nutmeg",
+      "Clove",
+      "Saffron"
+    ],
+    "variants": [
+      {
+        "label": "100 ml",
+        "price": 8540,
+        "mrp": 12200
+      }
+    ]
+  },
+  {
+    "id": "bf-2550",
+    "slug": "montale-paris-the-new-rose",
+    "brand": "Montale Paris",
+    "name": "The New Rose Eau de Parfum (100 ml)",
+    "subtitle": "100 ml · Bulgarian Rose, Lemon, Rasberry",
+    "category": "fragrance",
+    "subCategory": "Eau de Parfum",
+    "price": 10744,
+    "mrp": 15800,
+    "rating": 4.9,
+    "reviewCount": 83,
+    "inStock": true,
+    "tag": "Bestseller",
+    "visualForm": "perfume",
+    "imageUrl": "https://cdn.shopify.com/s/files/1/0504/5239/8270/files/TheNewRose.jpg",
+    "galleryImages": [
+      "https://cdn.shopify.com/s/files/1/0504/5239/8270/files/TheNewRose.jpg"
+    ],
+    "surfaceTone": "#F6F4EF",
+    "accentTone": "#C59B38",
+    "description": "Notes Bulgarian Rose, Lemon, Rasberry, Black Currant, Peach Heart Notes Rose, Ylang-ylang, Lily of the valley Base Notes Sandalwood, Vanilla Olfactive Family Floral Fruity",
+    "howToUse": "Mist lightly onto warm pulse points at the wrists, neck, and collarbones without rubbing.",
+    "keyIngredients": [
+      "Bulgarian Rose",
+      "Lemon",
+      "Rasberry",
+      "Black Currant"
+    ],
+    "variants": [
+      {
+        "label": "100 ml",
+        "price": 10744,
+        "mrp": 15800
+      }
+    ]
+  },
+  {
+    "id": "bf-2551",
+    "slug": "montale-paris-diamond-flowers",
+    "brand": "Montale Paris",
+    "name": "Diamond Flowers Eau de Parfum (100 ml)",
+    "subtitle": "100 ml · Bergamot, Lemon, Green Apple",
+    "category": "fragrance",
+    "subCategory": "Eau de Parfum",
+    "price": 11050,
+    "mrp": 17000,
+    "rating": 4.6,
+    "reviewCount": 100,
+    "inStock": true,
+    "tag": "Luxury",
+    "visualForm": "perfume",
+    "imageUrl": "https://cdn.shopify.com/s/files/1/0504/5239/8270/files/DiamondFlowers.jpg",
+    "galleryImages": [
+      "https://cdn.shopify.com/s/files/1/0504/5239/8270/files/DiamondFlowers.jpg"
+    ],
+    "surfaceTone": "#F6F4EF",
+    "accentTone": "#C59B38",
+    "description": "Notes Bergamot, Lemon, Green Apple, White Peach Heart Notes Orris, Bulgarian Rose, Indian Jasmine, patchouli Base Notes Sandalwood, amber, Oakmoss, Vanilla pods from Madagascar Olfactive Family Floral",
+    "howToUse": "Mist lightly onto warm pulse points at the wrists, neck, and collarbones without rubbing.",
+    "keyIngredients": [
+      "Bergamot",
+      "Lemon",
+      "Green Apple",
+      "White Peach"
+    ],
+    "variants": [
+      {
+        "label": "100 ml",
+        "price": 11050,
+        "mrp": 17000
+      }
+    ]
+  },
+  {
+    "id": "bf-2552",
+    "slug": "montale-paris-velvet-fantasy",
+    "brand": "Montale Paris",
+    "name": "Velvet Fantasy Eau de Parfum (100 ml)",
+    "subtitle": "100 ml · Lemon, Bergamot, Green Apple",
+    "category": "fragrance",
+    "subCategory": "Eau de Parfum",
+    "price": 9796,
+    "mrp": 15800,
+    "rating": 4.7,
+    "reviewCount": 117,
+    "inStock": true,
+    "tag": "Weekly Deal",
+    "visualForm": "perfume",
+    "imageUrl": "https://cdn.shopify.com/s/files/1/0504/5239/8270/files/VelvetFantasy.jpg",
+    "galleryImages": [
+      "https://cdn.shopify.com/s/files/1/0504/5239/8270/files/VelvetFantasy.jpg"
+    ],
+    "surfaceTone": "#F6F4EF",
+    "accentTone": "#C59B38",
+    "description": "Notes Lemon, Bergamot, Green Apple, Orange, Strawberry, White Peach, Nutmeg, Incense Heart Notes Violet, Rose, Patchouli Base Notes Amber, white Musk Olfactive Family Ambery Floral",
+    "howToUse": "Mist lightly onto warm pulse points at the wrists, neck, and collarbones without rubbing.",
+    "keyIngredients": [
+      "Lemon",
+      "Bergamot",
+      "Green Apple",
+      "Orange"
+    ],
+    "variants": [
+      {
+        "label": "100 ml",
+        "price": 9796,
+        "mrp": 15800
+      }
+    ]
+  },
+  {
+    "id": "bf-2553",
+    "slug": "montale-paris-nepal-aoud",
+    "brand": "Montale Paris",
+    "name": "Nepal Aoud Eau de Parfum (100 ml)",
+    "subtitle": "100 ml · Oud, Saffron, Nutmeg",
+    "category": "fragrance",
+    "subCategory": "Eau de Parfum",
+    "price": 8760,
+    "mrp": 14600,
+    "rating": 4.8,
+    "reviewCount": 134,
+    "inStock": true,
+    "tag": "New",
+    "visualForm": "perfume",
+    "imageUrl": "https://cdn.shopify.com/s/files/1/0504/5239/8270/files/NepalAoud.jpg",
+    "galleryImages": [
+      "https://cdn.shopify.com/s/files/1/0504/5239/8270/files/NepalAoud.jpg"
+    ],
+    "surfaceTone": "#F6F4EF",
+    "accentTone": "#C59B38",
+    "description": "Notes Oud, Saffron, Nutmeg Heart Notes Bulgarian Rose, Amber Base Notes Leather, White Musk, Madagascar Vanilla Olfactive Family Oriental Woody",
+    "howToUse": "Mist lightly onto warm pulse points at the wrists, neck, and collarbones without rubbing.",
+    "keyIngredients": [
+      "Oud",
+      "Saffron",
+      "Nutmeg",
+      "Bulgarian Rose"
+    ],
+    "variants": [
+      {
+        "label": "100 ml",
+        "price": 8760,
+        "mrp": 14600
+      }
+    ]
+  },
+  {
+    "id": "bf-2554",
+    "slug": "montale-paris-oud-dream",
+    "brand": "Montale Paris",
+    "name": "Oud Dream Eau de Parfum (100 ml)",
+    "subtitle": "100 ml · Bergamot from Calabria, Cardamom, Coriander",
+    "category": "fragrance",
+    "subCategory": "Eau de Parfum",
+    "price": 9570,
+    "mrp": 16500,
+    "rating": 4.9,
+    "reviewCount": 151,
+    "inStock": true,
+    "tag": "Bestseller",
+    "visualForm": "perfume",
+    "imageUrl": "https://cdn.shopify.com/s/files/1/0504/5239/8270/files/oud-dream-montale.jpg",
+    "galleryImages": [
+      "https://cdn.shopify.com/s/files/1/0504/5239/8270/files/oud-dream-montale.jpg"
+    ],
+    "surfaceTone": "#F6F4EF",
+    "accentTone": "#C59B38",
+    "description": "A wonderfully exotic, spicy and honeyed fragrance. Gently sweet and slightly musky, Oud Dream is a sensual and bewitching fragrance. The Rose, the Oud and the Patchouli leaves envelop, as in a dream, this new refined creation with a leathery sillage.",
+    "howToUse": "Mist lightly onto warm pulse points at the wrists, neck, and collarbones without rubbing.",
+    "keyIngredients": [
+      "Bergamot from Calabria",
+      "Cardamom",
+      "Coriander",
+      "Black Pepper"
+    ],
+    "variants": [
+      {
+        "label": "100 ml",
+        "price": 9570,
+        "mrp": 16500
+      }
+    ]
+  },
+  {
+    "id": "bf-2555",
+    "slug": "montale-paris-soleil-de-capri-edp-100ml",
+    "brand": "Montale Paris",
+    "name": "Soleil de Capri EDP 100ml",
+    "subtitle": "100 ml · Citruses, Kumquat, Grapefruit",
+    "category": "fragrance",
+    "subCategory": "Eau de Parfum",
+    "price": 6710,
+    "mrp": 12200,
+    "rating": 4.6,
+    "reviewCount": 28,
+    "inStock": true,
+    "tag": "Luxury",
+    "visualForm": "perfume",
+    "imageUrl": "https://cdn.shopify.com/s/files/1/0504/5239/8270/files/MONE-53332.jpg",
+    "galleryImages": [
+      "https://cdn.shopify.com/s/files/1/0504/5239/8270/files/MONE-53332.jpg"
+    ],
+    "surfaceTone": "#F6F4EF",
+    "accentTone": "#C59B38",
+    "description": "A bright Mediterranean citrus: kumquat/grapefruit sparkle over white flowers, finishing on spicy Mediterranean accents and white musk.",
+    "howToUse": "Mist lightly onto warm pulse points at the wrists, neck, and collarbones without rubbing.",
+    "keyIngredients": [
+      "Citruses",
+      "Kumquat",
+      "Grapefruit",
+      "Bergamot"
+    ],
+    "variants": [
+      {
+        "label": "100 ml",
+        "price": 6710,
+        "mrp": 12200
+      }
+    ]
+  },
+  {
+    "id": "bf-2556",
+    "slug": "montale-paris-orange-aoud-edp-100ml",
+    "brand": "Montale Paris",
+    "name": "Orange Aoud EDP 100ml",
+    "subtitle": "100 ml · Oud (agarwood), Bergamot, Saffron",
+    "category": "fragrance",
+    "subCategory": "Eau de Parfum",
+    "price": 10220,
+    "mrp": 14600,
+    "rating": 4.7,
+    "reviewCount": 45,
+    "inStock": true,
+    "tag": "Weekly Deal",
+    "visualForm": "perfume",
+    "imageUrl": "https://cdn.shopify.com/s/files/1/0504/5239/8270/files/OrangeAoud100ml.jpg",
+    "galleryImages": [
+      "https://cdn.shopify.com/s/files/1/0504/5239/8270/files/OrangeAoud100ml.jpg"
+    ],
+    "surfaceTone": "#F6F4EF",
+    "accentTone": "#C59B38",
+    "description": "A chypre-oud fusion: bergamot/oud/saffron top into violet/rose/patchouli mid, finishing on leathery/woody notes and white musk.",
+    "howToUse": "Mist lightly onto warm pulse points at the wrists, neck, and collarbones without rubbing.",
+    "keyIngredients": [
+      "Oud (agarwood)",
+      "Bergamot",
+      "Saffron",
+      "Violet"
+    ],
+    "variants": [
+      {
+        "label": "100 ml",
+        "price": 10220,
+        "mrp": 14600
+      }
+    ]
+  },
+  {
+    "id": "bf-2557",
+    "slug": "montale-paris-dark-vanilla-edp-100ml",
+    "brand": "Montale Paris",
+    "name": "Dark Vanilla EDP 100ml",
+    "subtitle": "100 ml · Spices, pink pepper, saffron",
+    "category": "fragrance",
+    "subCategory": "Eau de Parfum",
+    "price": 10744,
+    "mrp": 15800,
+    "rating": 4.8,
+    "reviewCount": 62,
+    "inStock": true,
+    "tag": "New",
+    "visualForm": "perfume",
+    "imageUrl": "https://cdn.shopify.com/s/files/1/0504/5239/8270/files/DarkVanilla100ml.jpg",
+    "galleryImages": [
+      "https://cdn.shopify.com/s/files/1/0504/5239/8270/files/DarkVanilla100ml.jpg"
+    ],
+    "surfaceTone": "#F6F4EF",
+    "accentTone": "#C59B38",
+    "description": "A deep, resinous vanilla: spicy top notes, leathery/oud heart and a warm vanilla-amber musk base — narcotic and wintery.",
+    "howToUse": "Mist lightly onto warm pulse points at the wrists, neck, and collarbones without rubbing.",
+    "keyIngredients": [
+      "Spices",
+      "pink pepper",
+      "saffron",
+      "cumin"
+    ],
+    "variants": [
+      {
+        "label": "100 ml",
+        "price": 10744,
+        "mrp": 15800
+      }
+    ]
+  },
+  {
+    "id": "bf-2558",
+    "slug": "montale-paris-intense-pepper-edp-100ml",
+    "brand": "Montale Paris",
+    "name": "Intense Pepper EDP 100ml",
+    "subtitle": "100 ml · Black pepper (Madagascar), Pink pepper (Peru), Sicilian Lemon",
+    "category": "fragrance",
+    "subCategory": "Eau de Parfum",
+    "price": 10270,
+    "mrp": 15800,
+    "rating": 4.9,
+    "reviewCount": 79,
+    "inStock": true,
+    "tag": "Bestseller",
+    "visualForm": "perfume",
+    "imageUrl": "https://cdn.shopify.com/s/files/1/0504/5239/8270/files/IntensePepper100ml.jpg",
+    "galleryImages": [
+      "https://cdn.shopify.com/s/files/1/0504/5239/8270/files/IntensePepper100ml.jpg"
+    ],
+    "surfaceTone": "#F6F4EF",
+    "accentTone": "#C59B38",
+    "description": "A bright spicy-pepper fragrance: energetic lemon + black/pink pepper opening, floral heart and oud/cedar/amber base.",
+    "howToUse": "Mist lightly onto warm pulse points at the wrists, neck, and collarbones without rubbing.",
+    "keyIngredients": [
+      "Black pepper (Madagascar)",
+      "Pink pepper (Peru)",
+      "Sicilian Lemon",
+      "Malayan"
+    ],
+    "variants": [
+      {
+        "label": "100 ml",
+        "price": 10270,
+        "mrp": 15800
+      }
+    ]
+  },
+  {
+    "id": "bf-2559",
+    "slug": "montale-paris-tropical-wood-edp-100ml",
+    "brand": "Montale Paris",
+    "name": "Tropical Wood EDP 100ml",
+    "subtitle": "100 ml · Agarwood (Oud), Passionfruit, Pineapple",
+    "category": "fragrance",
+    "subCategory": "Eau de Parfum",
+    "price": 9796,
+    "mrp": 15800,
+    "rating": 4.6,
+    "reviewCount": 96,
+    "inStock": true,
+    "tag": "Luxury",
+    "visualForm": "perfume",
+    "imageUrl": "https://cdn.shopify.com/s/files/1/0504/5239/8270/files/TropicalWood100ml.jpg",
+    "galleryImages": [
+      "https://cdn.shopify.com/s/files/1/0504/5239/8270/files/TropicalWood100ml.jpg"
+    ],
+    "surfaceTone": "#F6F4EF",
+    "accentTone": "#C59B38",
+    "description": "A fruity-oud: tropical fruits (passionfruit, pineapple) and bergamot over an oud-rose heart, finishing on leather, vanilla and white musk.",
+    "howToUse": "Mist lightly onto warm pulse points at the wrists, neck, and collarbones without rubbing.",
+    "keyIngredients": [
+      "Agarwood (Oud)",
+      "Passionfruit",
+      "Pineapple",
+      "Bergamot"
+    ],
+    "variants": [
+      {
+        "label": "100 ml",
+        "price": 9796,
+        "mrp": 15800
+      }
+    ]
+  },
+  {
+    "id": "bf-2560",
+    "slug": "montale-paris-aoud-legend-edp-100ml",
+    "brand": "Montale Paris",
+    "name": "Aoud Legend EDP 100ml",
+    "subtitle": "100 ml · Agarwood (Oud), Saffron), Sandalwood",
+    "category": "fragrance",
+    "subCategory": "Eau de Parfum",
+    "price": 9480,
+    "mrp": 15800,
+    "rating": 4.7,
+    "reviewCount": 113,
+    "inStock": true,
+    "tag": "Weekly Deal",
+    "visualForm": "perfume",
+    "imageUrl": "https://cdn.shopify.com/s/files/1/0504/5239/8270/files/AoudLegend100ml.jpg",
+    "galleryImages": [
+      "https://cdn.shopify.com/s/files/1/0504/5239/8270/files/AoudLegend100ml.jpg"
+    ],
+    "surfaceTone": "#F6F4EF",
+    "accentTone": "#C59B38",
+    "description": "A rich saffron-leather oud: saffron and leather over a rosy, woody heart with ambergris/labdanum depth.",
+    "howToUse": "Mist lightly onto warm pulse points at the wrists, neck, and collarbones without rubbing.",
+    "keyIngredients": [
+      "Agarwood (Oud)",
+      "Saffron)",
+      "Sandalwood",
+      "Patchouli"
+    ],
+    "variants": [
+      {
+        "label": "100 ml",
+        "price": 9480,
+        "mrp": 15800
+      }
+    ]
+  },
+  {
+    "id": "bf-2561",
+    "slug": "montale-paris-sweet-oriental-dream-edp-100ml",
+    "brand": "Montale Paris",
+    "name": "Sweet Oriental Dream EDP 100ml",
+    "subtitle": "100 ml · Almond, Honey, Rose",
+    "category": "fragrance",
+    "subCategory": "Eau de Parfum",
+    "price": 7076,
+    "mrp": 12200,
+    "rating": 4.8,
+    "reviewCount": 130,
+    "inStock": true,
+    "tag": "New",
+    "visualForm": "perfume",
+    "imageUrl": "https://cdn.shopify.com/s/files/1/0504/5239/8270/files/SweetOrientalDream100ml.jpg",
+    "galleryImages": [
+      "https://cdn.shopify.com/s/files/1/0504/5239/8270/files/SweetOrientalDream100ml.jpg"
+    ],
+    "surfaceTone": "#F6F4EF",
+    "accentTone": "#C59B38",
+    "description": "A soft gourmand oriental: almond & honey up top, rose in the heart and a warm vanilla finish — cozy and sweet.",
+    "howToUse": "Mist lightly onto warm pulse points at the wrists, neck, and collarbones without rubbing.",
+    "keyIngredients": [
+      "Almond",
+      "Honey",
+      "Rose",
+      "Vanilla"
+    ],
+    "variants": [
+      {
+        "label": "100 ml",
+        "price": 7076,
+        "mrp": 12200
+      }
+    ]
+  },
+  {
+    "id": "bf-2562",
+    "slug": "montale-paris-intense-iris-edp-100ml",
+    "brand": "Montale Paris",
+    "name": "Intense Iris EDP 100ml",
+    "subtitle": "100 ml · Iris, Floral heart (jasmin, patchouli)",
+    "category": "fragrance",
+    "subCategory": "Eau de Parfum",
+    "price": 9680,
+    "mrp": 17600,
+    "rating": 4.9,
+    "reviewCount": 147,
+    "inStock": true,
+    "tag": "Bestseller",
+    "visualForm": "perfume",
+    "imageUrl": "https://cdn.shopify.com/s/files/1/0504/5239/8270/files/IntenseIris100ml.jpg",
+    "galleryImages": [
+      "https://cdn.shopify.com/s/files/1/0504/5239/8270/files/IntenseIris100ml.jpg"
+    ],
+    "surfaceTone": "#F6F4EF",
+    "accentTone": "#C59B38",
+    "description": "A clean, elegant iris-forward composition finished with creamy sandalwood and white musk (powdery, refined).",
+    "howToUse": "Mist lightly onto warm pulse points at the wrists, neck, and collarbones without rubbing.",
+    "keyIngredients": [
+      "Iris",
+      "Floral heart (jasmin",
+      "patchouli)",
+      "Sandalwood"
+    ],
+    "variants": [
+      {
+        "label": "100 ml",
+        "price": 9680,
+        "mrp": 17600
+      }
+    ]
+  },
+  {
+    "id": "bf-2563",
+    "slug": "montale-paris-oudrising-edp-100ml",
+    "brand": "Montale Paris",
+    "name": "Oudrising EDP 100ml",
+    "subtitle": "100 ml · Bergamot, Pink Grapefruit, Pepper",
+    "category": "fragrance",
+    "subCategory": "Eau de Parfum",
+    "price": 11550,
+    "mrp": 16500,
+    "rating": 4.6,
+    "reviewCount": 24,
+    "inStock": true,
+    "tag": "Luxury",
+    "visualForm": "perfume",
+    "imageUrl": "https://cdn.shopify.com/s/files/1/0504/5239/8270/files/Oudrising100ml.jpg",
+    "galleryImages": [
+      "https://cdn.shopify.com/s/files/1/0504/5239/8270/files/Oudrising100ml.jpg"
+    ],
+    "surfaceTone": "#F6F4EF",
+    "accentTone": "#C59B38",
+    "description": "A smoky, tannic leathery-oud with bergamot/grapefruit peppery citrus top, tea/labdanum heart and tobacco-vanilla amber base.",
+    "howToUse": "Mist lightly onto warm pulse points at the wrists, neck, and collarbones without rubbing.",
+    "keyIngredients": [
+      "Bergamot",
+      "Pink Grapefruit",
+      "Pepper",
+      "Agarwood (Oud)"
+    ],
+    "variants": [
+      {
+        "label": "100 ml",
+        "price": 11550,
+        "mrp": 16500
+      }
+    ]
+  },
+  {
+    "id": "bf-2564",
+    "slug": "montale-paris-intense-cherry-edp-100ml",
+    "brand": "Montale Paris",
+    "name": "Intense Cherry EDP 100ml",
+    "subtitle": "100 ml · Bergamot, Black Cherry, Rose Petals",
+    "category": "fragrance",
+    "subCategory": "Eau de Parfum",
+    "price": 10744,
+    "mrp": 15800,
+    "rating": 4.7,
+    "reviewCount": 41,
+    "inStock": true,
+    "tag": "Weekly Deal",
+    "visualForm": "perfume",
+    "imageUrl": "https://cdn.shopify.com/s/files/1/0504/5239/8270/files/IntenseCherry100ml.jpg",
+    "galleryImages": [
+      "https://cdn.shopify.com/s/files/1/0504/5239/8270/files/IntenseCherry100ml.jpg"
+    ],
+    "surfaceTone": "#F6F4EF",
+    "accentTone": "#C59B38",
+    "description": "A fruity-floral cherry composition: rich black cherry and bergamot into rose/jasmine petals, settled on vanilla-sandalwood musk.",
+    "howToUse": "Mist lightly onto warm pulse points at the wrists, neck, and collarbones without rubbing.",
+    "keyIngredients": [
+      "Bergamot",
+      "Black Cherry",
+      "Rose Petals",
+      "Jasmine"
+    ],
+    "variants": [
+      {
+        "label": "100 ml",
+        "price": 10744,
+        "mrp": 15800
+      }
+    ]
+  },
+  {
+    "id": "bf-2565",
+    "slug": "montale-paris-rose-elixir-edp-100ml",
+    "brand": "Montale Paris",
+    "name": "Rose Elixir EDP 100ml",
+    "subtitle": "100 ml · Citruses, Strawberry, Rose",
+    "category": "fragrance",
+    "subCategory": "Eau de Parfum",
+    "price": 9490,
+    "mrp": 14600,
+    "rating": 4.8,
+    "reviewCount": 58,
+    "inStock": true,
+    "tag": "New",
+    "visualForm": "perfume",
+    "imageUrl": "https://cdn.shopify.com/s/files/1/0504/5239/8270/files/RoseElixir100ml.jpg",
+    "galleryImages": [
+      "https://cdn.shopify.com/s/files/1/0504/5239/8270/files/RoseElixir100ml.jpg"
+    ],
+    "surfaceTone": "#F6F4EF",
+    "accentTone": "#C59B38",
+    "description": "A flirtatious rose gourmand: citrus & strawberry facets over a jasmine/orange-blossom heart and amber-vanilla musk base.",
+    "howToUse": "Mist lightly onto warm pulse points at the wrists, neck, and collarbones without rubbing.",
+    "keyIngredients": [
+      "Citruses",
+      "Strawberry",
+      "Rose",
+      "Jasmine"
+    ],
+    "variants": [
+      {
+        "label": "100 ml",
+        "price": 9490,
+        "mrp": 14600
+      }
+    ]
+  },
+  {
+    "id": "bf-2566",
+    "slug": "montale-paris-oud-dream-edp-100ml",
+    "brand": "Montale Paris",
+    "name": "Oud Dream EDP 100ml",
+    "subtitle": "100 ml · Rose, Oud, Honeyed",
+    "category": "fragrance",
+    "subCategory": "Eau de Parfum",
+    "price": 10230,
+    "mrp": 16500,
+    "rating": 4.9,
+    "reviewCount": 75,
+    "inStock": true,
+    "tag": "Bestseller",
+    "visualForm": "perfume",
+    "imageUrl": "https://cdn.shopify.com/s/files/1/0504/5239/8270/files/OudDream100ml.jpg",
+    "galleryImages": [
+      "https://cdn.shopify.com/s/files/1/0504/5239/8270/files/OudDream100ml.jpg"
+    ],
+    "surfaceTone": "#F6F4EF",
+    "accentTone": "#C59B38",
+    "description": "A honeyed, slightly gourmand oud: rose + oud and patchouli wrapped with a sweet, resinous, leathery-musky finish.",
+    "howToUse": "Mist lightly onto warm pulse points at the wrists, neck, and collarbones without rubbing.",
+    "keyIngredients": [
+      "Rose",
+      "Oud",
+      "Honeyed",
+      "Resinous Opening"
+    ],
+    "variants": [
+      {
+        "label": "100 ml",
+        "price": 10230,
+        "mrp": 16500
+      }
+    ]
+  },
+  {
+    "id": "bf-2567",
+    "slug": "montale-paris-crazy-in-love-edp-100ml",
+    "brand": "Montale Paris",
+    "name": "Crazy in Love EDP 100ml",
+    "subtitle": "100 ml · Wild Rose, Violet Leaves, Saffron",
+    "category": "fragrance",
+    "subCategory": "Eau de Parfum",
+    "price": 8400,
+    "mrp": 14000,
+    "rating": 4.6,
+    "reviewCount": 92,
+    "inStock": true,
+    "tag": "Luxury",
+    "visualForm": "perfume",
+    "imageUrl": "https://cdn.shopify.com/s/files/1/0504/5239/8270/files/Crazyinlove100ml.jpg",
+    "galleryImages": [
+      "https://cdn.shopify.com/s/files/1/0504/5239/8270/files/Crazyinlove100ml.jpg"
+    ],
+    "surfaceTone": "#F6F4EF",
+    "accentTone": "#C59B38",
+    "description": "A rich rose-saffron gourmand: wild rose and violet leaves over saffron and brown-sugar heart, warming to amber & vanilla.",
+    "howToUse": "Mist lightly onto warm pulse points at the wrists, neck, and collarbones without rubbing.",
+    "keyIngredients": [
+      "Wild Rose",
+      "Violet Leaves",
+      "Saffron",
+      "Brown Sugar"
+    ],
+    "variants": [
+      {
+        "label": "100 ml",
+        "price": 8400,
+        "mrp": 14000
+      }
+    ]
+  },
+  {
+    "id": "bf-2568",
+    "slug": "montale-paris-bakhoor-edp-100ml",
+    "brand": "Montale Paris",
+    "name": "Bakhoor EDP 100ml",
+    "subtitle": "100 ml · Intense Oud, Saffron, Tanned Leather",
+    "category": "fragrance",
+    "subCategory": "Eau de Parfum",
+    "price": 9570,
+    "mrp": 16500,
+    "rating": 4.7,
+    "reviewCount": 109,
+    "inStock": true,
+    "tag": "Weekly Deal",
+    "visualForm": "perfume",
+    "imageUrl": "https://cdn.shopify.com/s/files/1/0504/5239/8270/files/Bakhoor100ml.jpg",
+    "galleryImages": [
+      "https://cdn.shopify.com/s/files/1/0504/5239/8270/files/Bakhoor100ml.jpg"
+    ],
+    "surfaceTone": "#F6F4EF",
+    "accentTone": "#C59B38",
+    "description": "A resinous bakhoor (incense) style scent: intense oud/saffron/leather top into cedar/sandalwood heart, finishing on grey-amber, gaiacwood & musk.",
+    "howToUse": "Mist lightly onto warm pulse points at the wrists, neck, and collarbones without rubbing.",
+    "keyIngredients": [
+      "Intense Oud",
+      "Saffron",
+      "Tanned Leather",
+      "Cedarwood"
+    ],
+    "variants": [
+      {
+        "label": "100 ml",
+        "price": 9570,
+        "mrp": 16500
+      }
+    ]
+  },
+  {
+    "id": "bf-2569",
+    "slug": "montale-paris-montale-arabians-musk-edp-100ml",
+    "brand": "Montale Paris",
+    "name": "Montale Arabians Musk EDP 100ml",
+    "subtitle": "100 ml · Sweet Honey, Bergamot (bergamot zest, bergamot peel)",
+    "category": "fragrance",
+    "subCategory": "Eau de Parfum",
+    "price": 9075,
+    "mrp": 16500,
+    "rating": 4.8,
+    "reviewCount": 126,
+    "inStock": true,
+    "tag": "New",
+    "visualForm": "perfume",
+    "imageUrl": "https://cdn.shopify.com/s/files/1/0504/5239/8270/files/ArabiansMusk100ml_53c3345f-9a37-485f-95cb-4fe7b6fcdba2.jpg",
+    "galleryImages": [
+      "https://cdn.shopify.com/s/files/1/0504/5239/8270/files/ArabiansMusk100ml_53c3345f-9a37-485f-95cb-4fe7b6fcdba2.jpg"
+    ],
+    "surfaceTone": "#F6F4EF",
+    "accentTone": "#C59B38",
+    "description": "A warm, gourmand oriental-musk: honeyed bergamot and Medjool dates over orange-blossom petals, finishing on a sweet vanilla-tonka musk/sugar dry-down; a cozy, powdery “Arabian nights” musk.",
+    "howToUse": "Mist lightly onto warm pulse points at the wrists, neck, and collarbones without rubbing.",
+    "keyIngredients": [
+      "Sweet Honey",
+      "Bergamot (bergamot zest",
+      "bergamot peel)",
+      "Medjool Dates (Tunisian"
+    ],
+    "variants": [
+      {
+        "label": "100 ml",
+        "price": 9075,
+        "mrp": 16500
+      }
+    ]
+  },
+  {
+    "id": "bf-2570",
+    "slug": "montale-paris-fantastic-oud-edp-100ml",
+    "brand": "Montale Paris",
+    "name": "Fantastic Oud EDP 100ml",
+    "subtitle": "100 ml · Agarwood (Oud), Tobacco, Rose",
+    "category": "fragrance",
+    "subCategory": "Eau de Parfum",
+    "price": 11550,
+    "mrp": 16500,
+    "rating": 4.9,
+    "reviewCount": 143,
+    "inStock": true,
+    "tag": "Bestseller",
+    "visualForm": "perfume",
+    "imageUrl": "https://cdn.shopify.com/s/files/1/0504/5239/8270/files/FantasticOud100ml.jpg",
+    "galleryImages": [
+      "https://cdn.shopify.com/s/files/1/0504/5239/8270/files/FantasticOud100ml.jpg"
+    ],
+    "surfaceTone": "#F6F4EF",
+    "accentTone": "#C59B38",
+    "description": "A bold oud-tobacco leather: pure oud opening with tobacco, rose and incense heart, and leathery ambergris/sandalwood base.",
+    "howToUse": "Mist lightly onto warm pulse points at the wrists, neck, and collarbones without rubbing.",
+    "keyIngredients": [
+      "Agarwood (Oud)",
+      "Tobacco",
+      "Rose",
+      "Patchouli"
+    ],
+    "variants": [
+      {
+        "label": "100 ml",
+        "price": 11550,
+        "mrp": 16500
+      }
+    ]
+  },
+  {
+    "id": "bf-2571",
+    "slug": "montale-paris-oudyssee-edp-100ml",
+    "brand": "Montale Paris",
+    "name": "Oudyssée EDP 100ml",
+    "subtitle": "100 ml · Sea, Lemon, Bergamot",
+    "category": "fragrance",
+    "subCategory": "Eau de Parfum",
+    "price": 9928,
+    "mrp": 14600,
+    "rating": 4.6,
+    "reviewCount": 160,
+    "inStock": true,
+    "tag": "Luxury",
+    "visualForm": "perfume",
+    "imageUrl": "https://cdn.shopify.com/s/files/1/0504/5239/8270/files/Oudyssee100ml.jpg",
+    "galleryImages": [
+      "https://cdn.shopify.com/s/files/1/0504/5239/8270/files/Oudyssee100ml.jpg"
+    ],
+    "surfaceTone": "#F6F4EF",
+    "accentTone": "#C59B38",
+    "description": "A bright, marine-oud hybrid: sea/bergamot opening with lavender and ginger heart, and an oud-mate-musk woody base.",
+    "howToUse": "Mist lightly onto warm pulse points at the wrists, neck, and collarbones without rubbing.",
+    "keyIngredients": [
+      "Sea",
+      "Lemon",
+      "Bergamot",
+      "Lavender"
+    ],
+    "variants": [
+      {
+        "label": "100 ml",
+        "price": 9928,
+        "mrp": 14600
+      }
+    ]
+  },
+  {
+    "id": "bf-2572",
+    "slug": "montale-paris-montale-arabians-musk-edp-20ml",
+    "brand": "Montale Paris",
+    "name": "Montale Arabians MusK EDP 20ml",
+    "subtitle": "20 ml · Honey, Bergamot, Dates",
+    "category": "fragrance",
+    "subCategory": "Eau de Parfum",
+    "price": 2860,
+    "mrp": 4400,
+    "rating": 4.7,
+    "reviewCount": 37,
+    "inStock": true,
+    "tag": "Weekly Deal",
+    "visualForm": "perfume",
+    "imageUrl": "https://cdn.shopify.com/s/files/1/0504/5239/8270/files/ArabiansMusk100ml.jpg",
+    "galleryImages": [
+      "https://cdn.shopify.com/s/files/1/0504/5239/8270/files/ArabiansMusk100ml.jpg"
+    ],
+    "surfaceTone": "#F6F4EF",
+    "accentTone": "#C59B38",
+    "description": "A sweet, oriental musk evoking Arabian nights — honey & bergamot opening, dates/orange blossom heart, finishing on sugary-tonka musk and vanilla.",
+    "howToUse": "Mist lightly onto warm pulse points at the wrists, neck, and collarbones without rubbing.",
+    "keyIngredients": [
+      "Honey",
+      "Bergamot",
+      "Dates",
+      "Orange Blossom"
+    ],
+    "variants": [
+      {
+        "label": "20 ml",
+        "price": 2860,
+        "mrp": 4400
+      }
+    ]
+  },
+  {
+    "id": "bf-2573",
+    "slug": "montale-paris-arabians",
+    "brand": "Montale Paris",
+    "name": "Arabians Eau de Parfum (100 ml)",
+    "subtitle": "100 ml · Lavender from Provence, Cardamom, Black Pepper",
+    "category": "fragrance",
+    "subCategory": "Eau de Parfum",
+    "price": 10230,
+    "mrp": 16500,
+    "rating": 4.8,
+    "reviewCount": 54,
+    "inStock": true,
+    "tag": "New",
+    "visualForm": "perfume",
+    "imageUrl": "https://cdn.shopify.com/s/files/1/0504/5239/8270/files/arabians-montale.jpg",
+    "galleryImages": [
+      "https://cdn.shopify.com/s/files/1/0504/5239/8270/files/arabians-montale.jpg"
+    ],
+    "surfaceTone": "#F6F4EF",
+    "accentTone": "#C59B38",
+    "description": "A powerful oriental scent inspired by the Â« King of the Desert Â»: The Arabic Horse. Lavender, Leather, Red Thyme, Cardamom, Patchouli, Malaysian Aoud, Vetiver, Rose, Amber and Animal Musk: charisma and mystery for a unisex perfume in the sillage of an elegant king.",
+    "howToUse": "Mist lightly onto warm pulse points at the wrists, neck, and collarbones without rubbing.",
+    "keyIngredients": [
+      "Lavender from Provence",
+      "Cardamom",
+      "Black Pepper",
+      "Nutmeg"
+    ],
+    "variants": [
+      {
+        "label": "100 ml",
+        "price": 10230,
+        "mrp": 16500
+      }
+    ]
+  },
+  {
+    "id": "bf-2574",
+    "slug": "montale-paris-chocolate-greedy",
+    "brand": "Montale Paris",
+    "name": "Chocolate Greedy Eau de Parfum (100 ml)",
+    "subtitle": "100 ml · Cacao, Vanilla, Tonka Bean",
+    "category": "fragrance",
+    "subCategory": "Eau de Parfum",
+    "price": 7320,
+    "mrp": 12200,
+    "rating": 4.9,
+    "reviewCount": 71,
+    "inStock": true,
+    "tag": "Bestseller",
+    "visualForm": "perfume",
+    "imageUrl": "https://cdn.shopify.com/s/files/1/0504/5239/8270/files/ChocolateGreedy.jpg",
+    "galleryImages": [
+      "https://cdn.shopify.com/s/files/1/0504/5239/8270/files/ChocolateGreedy.jpg"
+    ],
+    "surfaceTone": "#F6F4EF",
+    "accentTone": "#C59B38",
+    "description": "Chocolate Greedy is a mouthwatering ode to delectable creaminess, a luscious, rich ganache of incredible scrumptiousness. The middle stage has an attractive hint of powderiness that makes us think of the highest-quality Cocoa generously sprinkled on very expensive truffles with a subtle undertone of Bitter Orange.",
+    "howToUse": "Mist lightly onto warm pulse points at the wrists, neck, and collarbones without rubbing.",
+    "keyIngredients": [
+      "Cacao",
+      "Vanilla",
+      "Tonka Bean",
+      "Bitter Orange"
+    ],
+    "variants": [
+      {
+        "label": "100 ml",
+        "price": 7320,
+        "mrp": 12200
+      }
+    ]
+  },
+  {
+    "id": "bf-2575",
+    "slug": "montale-paris-starry-nights",
+    "brand": "Montale Paris",
+    "name": "Starry Nights Eau de Parfum (100 ml)",
+    "subtitle": "100 ml · Sparkling Bergamot, Lemon from Sicily, Alliance of Bulgarian Rose",
+    "category": "fragrance",
+    "subCategory": "Eau de Parfum",
+    "price": 9164,
+    "mrp": 15800,
+    "rating": 4.6,
+    "reviewCount": 88,
+    "inStock": true,
+    "tag": "Luxury",
+    "visualForm": "perfume",
+    "imageUrl": "https://cdn.shopify.com/s/files/1/0504/5239/8270/files/stary-nights-montale.jpg",
+    "galleryImages": [
+      "https://cdn.shopify.com/s/files/1/0504/5239/8270/files/stary-nights-montale.jpg"
+    ],
+    "surfaceTone": "#F6F4EF",
+    "accentTone": "#C59B38",
+    "description": "Shining like a star, Bergamot from Calabria lights the way to a floral heart of Bulgarian Rose and Egyptian Jasmine empowered by oriental notes of Patchouli from Sumatra, and leaves a warm sillage of Sensual White Musk and Powdery Notes.",
+    "howToUse": "Mist lightly onto warm pulse points at the wrists, neck, and collarbones without rubbing.",
+    "keyIngredients": [
+      "Sparkling Bergamot",
+      "Lemon from Sicily",
+      "Alliance of Bulgarian Rose",
+      "Egyptian Jasmine"
+    ],
+    "variants": [
+      {
+        "label": "100 ml",
+        "price": 9164,
+        "mrp": 15800
+      }
+    ]
+  },
+  {
+    "id": "bf-2576",
+    "slug": "montale-paris-golden-sand",
+    "brand": "Montale Paris",
+    "name": "Golden Sand Eau de Parfum (100 ml)",
+    "subtitle": "100 ml · Spicies, Mint, Orange",
+    "category": "fragrance",
+    "subCategory": "Eau de Parfum",
+    "price": 9075,
+    "mrp": 16500,
+    "rating": 4.7,
+    "reviewCount": 105,
+    "inStock": true,
+    "tag": "Weekly Deal",
+    "visualForm": "perfume",
+    "imageUrl": "https://cdn.shopify.com/s/files/1/0504/5239/8270/files/GoldenSand_877bbd2e-527e-419d-8776-27177cdabc04.jpg",
+    "galleryImages": [
+      "https://cdn.shopify.com/s/files/1/0504/5239/8270/files/GoldenSand_877bbd2e-527e-419d-8776-27177cdabc04.jpg"
+    ],
+    "surfaceTone": "#F6F4EF",
+    "accentTone": "#C59B38",
+    "description": "The addictive duo, Orange from Calabria and Fresh Mint, warmed by Saffron. “The Golden Spice”, jealously guards a delicate heart of Violet, Rose and Jasmine and settle on the skin with rich Amber, desirable White Musk and Vanilla from Madagascar.",
+    "howToUse": "Mist lightly onto warm pulse points at the wrists, neck, and collarbones without rubbing.",
+    "keyIngredients": [
+      "Spicies",
+      "Mint",
+      "Orange",
+      "Bergamot"
+    ],
+    "variants": [
+      {
+        "label": "100 ml",
+        "price": 9075,
+        "mrp": 16500
+      }
+    ]
+  },
+  {
+    "id": "bf-2577",
+    "slug": "montale-paris-honey-aoud",
+    "brand": "Montale Paris",
+    "name": "Honey Aoud Eau de Parfum (100 ml)",
+    "subtitle": "100 ml · Honey, Oud, Cinnamon",
+    "category": "fragrance",
+    "subCategory": "Eau de Parfum",
+    "price": 10220,
+    "mrp": 14600,
+    "rating": 4.8,
+    "reviewCount": 122,
+    "inStock": true,
+    "tag": "New",
+    "visualForm": "perfume",
+    "imageUrl": "https://cdn.shopify.com/s/files/1/0504/5239/8270/files/HoneyAoud.jpg",
+    "galleryImages": [
+      "https://cdn.shopify.com/s/files/1/0504/5239/8270/files/HoneyAoud.jpg"
+    ],
+    "surfaceTone": "#F6F4EF",
+    "accentTone": "#C59B38",
+    "description": "An irresistible honeyed heart enclosing Leaves of Patchouli from Sumatra and Delicate Floral Notes, spirited with lively Cinnamon from Ceylan, is magnified with precious Laotian Aoud, Rich Amber, Leather and greedy Vanilla Pods from Madagascar.",
+    "howToUse": "Mist lightly onto warm pulse points at the wrists, neck, and collarbones without rubbing.",
+    "keyIngredients": [
+      "Honey",
+      "Oud",
+      "Cinnamon",
+      "Madagascar Vanilla"
+    ],
+    "variants": [
+      {
+        "label": "100 ml",
+        "price": 10220,
+        "mrp": 14600
+      }
+    ]
+  },
+  {
+    "id": "bf-2578",
+    "slug": "montale-paris-roses-musk",
+    "brand": "Montale Paris",
+    "name": "Roses Musk Eau de Parfum (100 ml)",
+    "subtitle": "100 ml · Sensual Bulgarian Rose, Rich Amber, Sensual White Musk",
+    "category": "fragrance",
+    "subCategory": "Eau de Parfum",
+    "price": 9928,
+    "mrp": 14600,
+    "rating": 4.9,
+    "reviewCount": 139,
+    "inStock": true,
+    "tag": "Bestseller",
+    "visualForm": "perfume",
+    "imageUrl": "https://cdn.shopify.com/s/files/1/0504/5239/8270/files/roses-musk.jpg",
+    "galleryImages": [
+      "https://cdn.shopify.com/s/files/1/0504/5239/8270/files/roses-musk.jpg"
+    ],
+    "surfaceTone": "#F6F4EF",
+    "accentTone": "#C59B38",
+    "description": "The name sounds so simple, but it says it all. Roses. Musk. Exquisite, dew-kissed roses in full, breathtaking bloom. Soft, clean skin-loving musk that caresses the senses. Blended together with a hint of sweetness to create a rose scent that is absolutely divine and astonishingly airy and light. Like a flawless diamond in a solitaire setting, sometimes it's best to leave perfection uncluttered. Simply lovely.",
+    "howToUse": "Mist lightly onto warm pulse points at the wrists, neck, and collarbones without rubbing.",
+    "keyIngredients": [
+      "Sensual Bulgarian Rose",
+      "Rich Amber",
+      "Sensual White Musk",
+      "Rose"
+    ],
+    "variants": [
+      {
+        "label": "100 ml",
+        "price": 9928,
+        "mrp": 14600
+      }
+    ]
+  },
+  {
+    "id": "bf-2579",
+    "slug": "montale-paris-aqua-gold",
+    "brand": "Montale Paris",
+    "name": "Aqua Gold Eau de Parfum (100 ml)",
+    "subtitle": "100 ml · Sparkling Lemon, Grapefruit from Sicily, Fresh Lavender",
+    "category": "fragrance",
+    "subCategory": "Eau de Parfum",
+    "price": 10725,
+    "mrp": 16500,
+    "rating": 4.6,
+    "reviewCount": 156,
+    "inStock": true,
+    "tag": "Luxury",
+    "visualForm": "perfume",
+    "imageUrl": "https://cdn.shopify.com/s/files/1/0504/5239/8270/files/aqua-gold-montale.jpg",
+    "galleryImages": [
+      "https://cdn.shopify.com/s/files/1/0504/5239/8270/files/aqua-gold-montale.jpg"
+    ],
+    "surfaceTone": "#F6F4EF",
+    "accentTone": "#C59B38",
+    "description": "An olfactory creation inspired by a landscape of the beautiful island of Capri, which combines the freshness of Lavender and Citrus Fruits from Italy, with enveloping notes of Jasmine, Orange Blossom, Cedar Wood, Leather & White Musk.",
+    "howToUse": "Mist lightly onto warm pulse points at the wrists, neck, and collarbones without rubbing.",
+    "keyIngredients": [
+      "Sparkling Lemon",
+      "Grapefruit from Sicily",
+      "Fresh Lavender",
+      "Ginger"
+    ],
+    "variants": [
+      {
+        "label": "100 ml",
+        "price": 10725,
+        "mrp": 16500
+      }
+    ]
+  },
+  {
+    "id": "bf-2580",
+    "slug": "montale-paris-oud-pashmina",
+    "brand": "Montale Paris",
+    "name": "Oud Pashmina Eau de Parfum (100 ml)",
+    "subtitle": "100 ml · Saffron, Incense, Lemon from Calabria",
+    "category": "fragrance",
+    "subCategory": "Eau de Parfum",
+    "price": 9796,
+    "mrp": 15800,
+    "rating": 4.7,
+    "reviewCount": 33,
+    "inStock": true,
+    "tag": "Weekly Deal",
+    "visualForm": "perfume",
+    "imageUrl": "https://cdn.shopify.com/s/files/1/0504/5239/8270/files/oud-pashmina-montale.jpg",
+    "galleryImages": [
+      "https://cdn.shopify.com/s/files/1/0504/5239/8270/files/oud-pashmina-montale.jpg"
+    ],
+    "surfaceTone": "#F6F4EF",
+    "accentTone": "#C59B38",
+    "description": "Oud Pashmina reveals the mesmerizing magic of a darkly woody, leathery and softly ambery Oud, whose multiple sumptuous vanilla-scented facets envelop you in a carnal veil of Grey Musk and Rose.",
+    "howToUse": "Mist lightly onto warm pulse points at the wrists, neck, and collarbones without rubbing.",
+    "keyIngredients": [
+      "Saffron",
+      "Incense",
+      "Lemon from Calabria",
+      "Crystallized Sugar"
+    ],
+    "variants": [
+      {
+        "label": "100 ml",
+        "price": 9796,
+        "mrp": 15800
+      }
+    ]
+  },
+  {
+    "id": "bf-2581",
+    "slug": "montale-paris-sweet-vanilla",
+    "brand": "Montale Paris",
+    "name": "Sweet Vanilla Eau de Parfum (100 ml)",
+    "subtitle": "100 ml · Swwet Apricot, Vanilla Pods from Madagascar",
+    "category": "fragrance",
+    "subCategory": "Eau de Parfum",
+    "price": 9900,
+    "mrp": 16500,
+    "rating": 4.8,
+    "reviewCount": 50,
+    "inStock": true,
+    "tag": "New",
+    "visualForm": "perfume",
+    "imageUrl": "https://cdn.shopify.com/s/files/1/0504/5239/8270/files/SweetVanilla.jpg",
+    "galleryImages": [
+      "https://cdn.shopify.com/s/files/1/0504/5239/8270/files/SweetVanilla.jpg"
+    ],
+    "surfaceTone": "#F6F4EF",
+    "accentTone": "#C59B38",
+    "description": "All the sweetness of Vanilla revealed by the crispness of Apricot and the soft White Musk: an intense and powdery scent.",
+    "howToUse": "Mist lightly onto warm pulse points at the wrists, neck, and collarbones without rubbing.",
+    "keyIngredients": [
+      "Swwet Apricot",
+      "Vanilla Pods from Madagascar"
+    ],
+    "variants": [
+      {
+        "label": "100 ml",
+        "price": 9900,
+        "mrp": 16500
+      }
+    ]
+  },
+  {
+    "id": "bf-2582",
+    "slug": "montale-paris-leather-patchouli",
+    "brand": "Montale Paris",
+    "name": "Leather Patchouli Eau de Parfum (100 ml)",
+    "subtitle": "100 ml · Leaves of Patchouly from Indonesia, Intense Labdanum, Tanned Leather",
+    "category": "fragrance",
+    "subCategory": "Eau de Parfum",
+    "price": 9164,
+    "mrp": 15800,
+    "rating": 4.9,
+    "reviewCount": 67,
+    "inStock": true,
+    "tag": "Bestseller",
+    "visualForm": "perfume",
+    "imageUrl": "https://cdn.shopify.com/s/files/1/0504/5239/8270/files/leather-patchouli-montale.jpg",
+    "galleryImages": [
+      "https://cdn.shopify.com/s/files/1/0504/5239/8270/files/leather-patchouli-montale.jpg"
+    ],
+    "surfaceTone": "#F6F4EF",
+    "accentTone": "#C59B38",
+    "description": "Leather Patchouli invites us onto the shores of a lake in India where we surprise the reflection of the first rays of the sun on the calm water. Oud wood, saffron, patchouli and vanilla fill the atmosphere with a sensual mist that evaporates delicately, making way for the intense warmth of leather and incense. A spiritual journey where time seems to stand still.",
+    "howToUse": "Mist lightly onto warm pulse points at the wrists, neck, and collarbones without rubbing.",
+    "keyIngredients": [
+      "Leaves of Patchouly from Indonesia",
+      "Intense Labdanum",
+      "Tanned Leather",
+      "Nepalese Oud"
+    ],
+    "variants": [
+      {
+        "label": "100 ml",
+        "price": 9164,
+        "mrp": 15800
+      }
+    ]
+  },
+  {
+    "id": "bf-2583",
+    "slug": "montale-paris-sensual-instinct",
+    "brand": "Montale Paris",
+    "name": "Sensual Instinct Eau de Parfum (100 ml)",
+    "subtitle": "100 ml · Bergamot, Mandarin, Whiskey",
+    "category": "fragrance",
+    "subCategory": "Eau de Parfum",
+    "price": 8690,
+    "mrp": 15800,
+    "rating": 4.6,
+    "reviewCount": 84,
+    "inStock": true,
+    "tag": "Luxury",
+    "visualForm": "perfume",
+    "imageUrl": "https://cdn.shopify.com/s/files/1/0504/5239/8270/files/SensualInstinct.jpg",
+    "galleryImages": [
+      "https://cdn.shopify.com/s/files/1/0504/5239/8270/files/SensualInstinct.jpg"
+    ],
+    "surfaceTone": "#F6F4EF",
+    "accentTone": "#C59B38",
+    "description": "Sensual Instinct invites you to let your primitive instinct take over. A lush, warm and dense fragrance, that combines vibrant notes of roasted coffee with the mysteries of the rose and creates a praline balance of mesmerizing sensuality. This olfactory nugget is sublimated by precious amber notes and the subtlety of cedarwood and oakmoss. An irresistible sillage, elegant and beastly obsessive.",
+    "howToUse": "Mist lightly onto warm pulse points at the wrists, neck, and collarbones without rubbing.",
+    "keyIngredients": [
+      "Bergamot",
+      "Mandarin",
+      "Whiskey",
+      "Saffron"
+    ],
+    "variants": [
+      {
+        "label": "100 ml",
+        "price": 8690,
+        "mrp": 15800
+      }
+    ]
+  },
+  {
+    "id": "bf-2584",
+    "slug": "montale-paris-ristretto-intense-cafe",
+    "brand": "Montale Paris",
+    "name": "Ristretto Intense Café Extrait de Parfum (100 ml)",
+    "subtitle": "100 ml · Italian Black Coffe, Turkish Rose Wter, French Rose Buds",
+    "category": "fragrance",
+    "subCategory": "Eau de Parfum",
+    "price": 12320,
+    "mrp": 17600,
+    "rating": 4.7,
+    "reviewCount": 101,
+    "inStock": true,
+    "tag": "Weekly Deal",
+    "visualForm": "perfume",
+    "imageUrl": "https://cdn.shopify.com/s/files/1/0504/5239/8270/files/ristretto-intense-cafe.jpg",
+    "galleryImages": [
+      "https://cdn.shopify.com/s/files/1/0504/5239/8270/files/ristretto-intense-cafe.jpg"
+    ],
+    "surfaceTone": "#F6F4EF",
+    "accentTone": "#C59B38",
+    "description": "Intense Café Ristretto opens with a perfect waft of fresh brewing coffee that will take your breath away. The flourish of the coffee bean is paired with a fresh, vegetal rose. The two combine for an unexpectedly dry and refreshing top note. As the coffee softens, a vanillic white musk emerges, slightly sweetening the brew with just a hint of cream and sugar.",
+    "howToUse": "Mist lightly onto warm pulse points at the wrists, neck, and collarbones without rubbing.",
+    "keyIngredients": [
+      "Italian Black Coffe",
+      "Turkish Rose Wter",
+      "French Rose Buds",
+      "Roasted Coffee Beans"
+    ],
+    "variants": [
+      {
+        "label": "100 ml",
+        "price": 12320,
+        "mrp": 17600
+      }
+    ]
+  },
+  {
+    "id": "bf-2585",
+    "slug": "montale-paris-aoud-leather",
+    "brand": "Montale Paris",
+    "name": "Aoud Leather Eau de Parfum (100 ml)",
+    "subtitle": "100 ml · Sparkling Bergamot, Lemon from Calabria, Ginger",
+    "category": "fragrance",
+    "subCategory": "Eau de Parfum",
+    "price": 9928,
+    "mrp": 14600,
+    "rating": 4.8,
+    "reviewCount": 118,
+    "inStock": true,
+    "tag": "New",
+    "visualForm": "perfume",
+    "imageUrl": "https://cdn.shopify.com/s/files/1/0504/5239/8270/files/aoud-leather-montale.jpg",
+    "galleryImages": [
+      "https://cdn.shopify.com/s/files/1/0504/5239/8270/files/aoud-leather-montale.jpg"
+    ],
+    "surfaceTone": "#F6F4EF",
+    "accentTone": "#C59B38",
+    "description": "A very cool Leather scintillating of noble Spices: Pepper from India, Cardamom from Guatemala, Saffron. The fruity note of Bergamot from Calabria shines on the Ambergris and Aoud’s depth.",
+    "howToUse": "Mist lightly onto warm pulse points at the wrists, neck, and collarbones without rubbing.",
+    "keyIngredients": [
+      "Sparkling Bergamot",
+      "Lemon from Calabria",
+      "Ginger",
+      "Nutmeg"
+    ],
+    "variants": [
+      {
+        "label": "100 ml",
+        "price": 9928,
+        "mrp": 14600
+      }
+    ]
+  },
+  {
+    "id": "bf-2586",
+    "slug": "montale-paris-aoud-lime",
+    "brand": "Montale Paris",
+    "name": "Aoud Lime Eau de Parfum (100 ml)",
+    "subtitle": "100 ml · Oud, Rose, Patchouli",
+    "category": "fragrance",
+    "subCategory": "Eau de Parfum",
+    "price": 9490,
+    "mrp": 14600,
+    "rating": 4.9,
+    "reviewCount": 135,
+    "inStock": true,
+    "tag": "Bestseller",
+    "visualForm": "perfume",
+    "imageUrl": "https://cdn.shopify.com/s/files/1/0504/5239/8270/files/AoudLime.jpg",
+    "galleryImages": [
+      "https://cdn.shopify.com/s/files/1/0504/5239/8270/files/AoudLime.jpg"
+    ],
+    "surfaceTone": "#F6F4EF",
+    "accentTone": "#C59B38",
+    "description": "Notes Oud, Rose, Patchouli, Saffron, Lemon, Sandalwood, Amber, Iris Olfactive Family Woody Spicy",
+    "howToUse": "Mist lightly onto warm pulse points at the wrists, neck, and collarbones without rubbing.",
+    "keyIngredients": [
+      "Oud",
+      "Rose",
+      "Patchouli",
+      "Saffron"
+    ],
+    "variants": [
+      {
+        "label": "100 ml",
+        "price": 9490,
+        "mrp": 14600
+      }
+    ]
+  },
+  {
+    "id": "bf-2587",
+    "slug": "montale-paris-ristretto-intense-cafe-1",
+    "brand": "Montale Paris",
+    "name": "Ristretto Intense Café Eau de Parfum (100 ml)",
+    "subtitle": "100 ml · Coffee, Turkey Red Rose, Roasted Coffee Beans",
+    "category": "fragrance",
+    "subCategory": "Eau de Parfum",
+    "price": 10912,
+    "mrp": 17600,
+    "rating": 4.6,
+    "reviewCount": 152,
+    "inStock": true,
+    "tag": "Luxury",
+    "visualForm": "perfume",
+    "imageUrl": "https://cdn.shopify.com/s/files/1/0504/5239/8270/files/RistrettoIntenseCafe.jpg",
+    "galleryImages": [
+      "https://cdn.shopify.com/s/files/1/0504/5239/8270/files/RistrettoIntenseCafe.jpg"
+    ],
+    "surfaceTone": "#F6F4EF",
+    "accentTone": "#C59B38",
+    "description": "Intense Café Ristretto opens with a perfect waft of fresh brewing coffee that will take your breath away. The flourish of the coffee bean is paired with a fresh, vegetal rose. The two combine for an unexpectedly dry and refreshing top note. As the coffee softens, a vanillic white musk emerges, slightly sweetening the brew with just a hint of cream and sugar.",
+    "howToUse": "Mist lightly onto warm pulse points at the wrists, neck, and collarbones without rubbing.",
+    "keyIngredients": [
+      "Coffee",
+      "Turkey Red Rose",
+      "Roasted Coffee Beans",
+      "French Rose"
+    ],
+    "variants": [
+      {
+        "label": "100 ml",
+        "price": 10912,
+        "mrp": 17600
+      }
+    ]
+  },
+  {
+    "id": "bf-2588",
+    "slug": "montale-paris-spicy-aoud",
+    "brand": "Montale Paris",
+    "name": "Spicy Aoud Eau de Parfum (100 ml)",
+    "subtitle": "100 ml · Oud, Patchouli, Orange",
+    "category": "fragrance",
+    "subCategory": "Eau de Parfum",
+    "price": 9480,
+    "mrp": 15800,
+    "rating": 4.7,
+    "reviewCount": 29,
+    "inStock": true,
+    "tag": "Weekly Deal",
+    "visualForm": "perfume",
+    "imageUrl": "https://cdn.shopify.com/s/files/1/0504/5239/8270/files/SpicyAoud.jpg",
+    "galleryImages": [
+      "https://cdn.shopify.com/s/files/1/0504/5239/8270/files/SpicyAoud.jpg"
+    ],
+    "surfaceTone": "#F6F4EF",
+    "accentTone": "#C59B38",
+    "description": "All the freshness of Orange combined with the warmth of Saffron on a delicate background of Patchouli reveals the intensity of a woody musk.",
+    "howToUse": "Mist lightly onto warm pulse points at the wrists, neck, and collarbones without rubbing.",
+    "keyIngredients": [
+      "Oud",
+      "Patchouli",
+      "Orange",
+      "Saffron"
+    ],
+    "variants": [
+      {
+        "label": "100 ml",
+        "price": 9480,
+        "mrp": 15800
+      }
+    ]
+  },
+  {
+    "id": "bf-2589",
+    "slug": "montale-paris-intense-black-aoud",
+    "brand": "Montale Paris",
+    "name": "Intense Black Aoud Extrait de Parfum (100 ml)",
+    "subtitle": "100 ml · Nepalese Oud, Sparkling Lemon, Mandarin From Sicily",
+    "category": "fragrance",
+    "subCategory": "Eau de Parfum",
+    "price": 10208,
+    "mrp": 17600,
+    "rating": 4.8,
+    "reviewCount": 46,
+    "inStock": true,
+    "tag": "New",
+    "visualForm": "perfume",
+    "imageUrl": "https://cdn.shopify.com/s/files/1/0504/5239/8270/files/Intense-black-aoud.jpg",
+    "galleryImages": [
+      "https://cdn.shopify.com/s/files/1/0504/5239/8270/files/Intense-black-aoud.jpg"
+    ],
+    "surfaceTone": "#F6F4EF",
+    "accentTone": "#C59B38",
+    "description": "Imagine the elegance of Black Aoud, with its perfect pairing of pert roses and mellow, woodsy oud and sandalwood base. Now take it up a notch in presence, sillage, and projection with Intense Black Aoud. It’s like adding a harmonized chorus for a song - the precious Cambodian oud is magnified with rich, earthy Indonesian patchouli leaves and a hint of tart mandarine.",
+    "howToUse": "Mist lightly onto warm pulse points at the wrists, neck, and collarbones without rubbing.",
+    "keyIngredients": [
+      "Nepalese Oud",
+      "Sparkling Lemon",
+      "Mandarin From Sicily",
+      "Fresh Geranium"
+    ],
+    "variants": [
+      {
+        "label": "100 ml",
+        "price": 10208,
+        "mrp": 17600
+      }
+    ]
+  },
+  {
+    "id": "bf-2590",
+    "slug": "montale-paris-black-aoud",
+    "brand": "Montale Paris",
+    "name": "Black Aoud Eau de Parfum (100 ml)",
+    "subtitle": "100 ml · Sparkling Lemon, Mandarin from Sicily, Nepalese Oud",
+    "category": "fragrance",
+    "subCategory": "Eau de Parfum",
+    "price": 8030,
+    "mrp": 14600,
+    "rating": 4.9,
+    "reviewCount": 63,
+    "inStock": true,
+    "tag": "Bestseller",
+    "visualForm": "perfume",
+    "imageUrl": "https://cdn.shopify.com/s/files/1/0504/5239/8270/files/black-aoud-montale.jpg",
+    "galleryImages": [
+      "https://cdn.shopify.com/s/files/1/0504/5239/8270/files/black-aoud-montale.jpg"
+    ],
+    "surfaceTone": "#F6F4EF",
+    "accentTone": "#C59B38",
+    "description": "Black Aoud is a dramatic fragrance – but don't confuse that with overly strong. It's medium bodied and very rich, a bubbling potion of velvety rose and the old leather feel of labdanum, mixed with mystical oud tree oils. It's a rare journey somewhere where you've probably never been and will beg to return toâ€¦ all it takes is a little whiff of this amazing, rare elixir.",
+    "howToUse": "Mist lightly onto warm pulse points at the wrists, neck, and collarbones without rubbing.",
+    "keyIngredients": [
+      "Sparkling Lemon",
+      "Mandarin from Sicily",
+      "Nepalese Oud",
+      "Saffron Powder"
+    ],
+    "variants": [
+      {
+        "label": "100 ml",
+        "price": 8030,
+        "mrp": 14600
+      }
+    ]
+  },
+  {
+    "id": "bf-2591",
+    "slug": "montale-paris-arabians-tonka",
+    "brand": "Montale Paris",
+    "name": "Arabians Tonka Eau de Parfum (100 ml)",
+    "subtitle": "100 ml · Sparkling Bergamot from Sicily, Saffron from Kashmir, Sensual Bulgarian Rose",
+    "category": "fragrance",
+    "subCategory": "Eau de Parfum",
+    "price": 11550,
+    "mrp": 16500,
+    "rating": 4.6,
+    "reviewCount": 80,
+    "inStock": true,
+    "tag": "Luxury",
+    "visualForm": "perfume",
+    "imageUrl": "https://cdn.shopify.com/s/files/1/0504/5239/8270/files/arabian-tonka-montale.jpg",
+    "galleryImages": [
+      "https://cdn.shopify.com/s/files/1/0504/5239/8270/files/arabian-tonka-montale.jpg"
+    ],
+    "surfaceTone": "#F6F4EF",
+    "accentTone": "#C59B38",
+    "description": "Arabians Tonka, intended for lovers of rare perfumes, is the complice of Arabians, a tribute fragrance to the Arabic Horse. A fine blend of spiced volutes, bewitching Roses, Tonka Bean and Bergamot reveal an animal temperament of Oud, Amber and Musk. An audacious, racy and fiery fragrance, with an almost feminine look.",
+    "howToUse": "Mist lightly onto warm pulse points at the wrists, neck, and collarbones without rubbing.",
+    "keyIngredients": [
+      "Sparkling Bergamot from Sicily",
+      "Saffron from Kashmir",
+      "Sensual Bulgarian Rose",
+      "Nepalese Oud"
+    ],
+    "variants": [
+      {
+        "label": "100 ml",
+        "price": 11550,
+        "mrp": 16500
+      }
+    ]
+  },
+  {
+    "id": "bf-2592",
+    "slug": "montale-paris-wood-spices",
+    "brand": "Montale Paris",
+    "name": "Wood & Spices Eau de Parfum (100 ml)",
+    "subtitle": "100 ml · Bergamot, Mandarin, Black Pepper",
+    "category": "fragrance",
+    "subCategory": "Eau de Parfum",
+    "price": 9112,
+    "mrp": 13400,
+    "rating": 4.7,
+    "reviewCount": 97,
+    "inStock": true,
+    "tag": "Weekly Deal",
+    "visualForm": "perfume",
+    "imageUrl": "https://cdn.shopify.com/s/files/1/0504/5239/8270/files/wood-_-Spices-montale.jpg",
+    "galleryImages": [
+      "https://cdn.shopify.com/s/files/1/0504/5239/8270/files/wood-_-Spices-montale.jpg"
+    ],
+    "surfaceTone": "#F6F4EF",
+    "accentTone": "#C59B38",
+    "description": "Ebony, Sandalwood, Vetiver, this precious wood trio combined with Incense Notes, Cardamom and Spices brings us to the Indian borders.",
+    "howToUse": "Mist lightly onto warm pulse points at the wrists, neck, and collarbones without rubbing.",
+    "keyIngredients": [
+      "Bergamot",
+      "Mandarin",
+      "Black Pepper",
+      "Tunisian Orange Flower"
+    ],
+    "variants": [
+      {
+        "label": "100 ml",
+        "price": 9112,
+        "mrp": 13400
+      }
+    ]
+  },
+  {
+    "id": "bf-2593",
+    "slug": "montale-paris-aoud-lagoon",
+    "brand": "Montale Paris",
+    "name": "Aoud Lagoon Eau de Parfum (100 ml)",
+    "subtitle": "100 ml · Osmanthus, Madarin Orange, lemon",
+    "category": "fragrance",
+    "subCategory": "Eau de Parfum",
+    "price": 10270,
+    "mrp": 15800,
+    "rating": 4.8,
+    "reviewCount": 114,
+    "inStock": true,
+    "tag": "New",
+    "visualForm": "perfume",
+    "imageUrl": "https://cdn.shopify.com/s/files/1/0504/5239/8270/files/AoudLagoon.jpg",
+    "galleryImages": [
+      "https://cdn.shopify.com/s/files/1/0504/5239/8270/files/AoudLagoon.jpg"
+    ],
+    "surfaceTone": "#F6F4EF",
+    "accentTone": "#C59B38",
+    "description": "The mysterious Osmanthus, sweetened by juicy Mandarin from Sicily, invites you to an intimate journey, where, guided by the mystic Lotus Flower and sensual Tiare, you discover unforgettable notes of Oak Moss, Guaiac Wood from Paraguay and Haitian Vetiver.",
+    "howToUse": "Mist lightly onto warm pulse points at the wrists, neck, and collarbones without rubbing.",
+    "keyIngredients": [
+      "Osmanthus",
+      "Madarin Orange",
+      "lemon",
+      "Tiare Flower"
+    ],
+    "variants": [
+      {
+        "label": "100 ml",
+        "price": 10270,
+        "mrp": 15800
+      }
+    ]
+  },
+  {
+    "id": "bf-2594",
+    "slug": "montale-paris-amber-musk",
+    "brand": "Montale Paris",
+    "name": "Amber Musk Eau de Parfum (100 ml)",
+    "subtitle": "100 ml · Sweet Amber, Powdery, Sensual White Musk",
+    "category": "fragrance",
+    "subCategory": "Eau de Parfum",
+    "price": 9796,
+    "mrp": 15800,
+    "rating": 4.9,
+    "reviewCount": 131,
+    "inStock": true,
+    "tag": "Bestseller",
+    "visualForm": "perfume",
+    "imageUrl": "https://cdn.shopify.com/s/files/1/0504/5239/8270/files/amber-musk-montale.jpg",
+    "galleryImages": [
+      "https://cdn.shopify.com/s/files/1/0504/5239/8270/files/amber-musk-montale.jpg"
+    ],
+    "surfaceTone": "#F6F4EF",
+    "accentTone": "#C59B38",
+    "description": "Can you imagine a fragrance that doesn't overwhelm the entire body? Like a caress, Amber Musk arouses a thrill, an emotion. A mysterious and carnal fragrance, that intertwines Musk and Ambergris in a dance of the senses.",
+    "howToUse": "Mist lightly onto warm pulse points at the wrists, neck, and collarbones without rubbing.",
+    "keyIngredients": [
+      "Sweet Amber",
+      "Powdery",
+      "Sensual White Musk",
+      "Grey Amber"
+    ],
+    "variants": [
+      {
+        "label": "100 ml",
+        "price": 9796,
+        "mrp": 15800
+      }
+    ]
+  },
+  {
+    "id": "bf-2595",
+    "slug": "montale-paris-aoud-night",
+    "brand": "Montale Paris",
+    "name": "Aoud Night Eau de Parfum (100 ml)",
+    "subtitle": "100 ml · Oud, bergamot, sicilian lemon",
+    "category": "fragrance",
+    "subCategory": "Eau de Parfum",
+    "price": 9480,
+    "mrp": 15800,
+    "rating": 4.6,
+    "reviewCount": 148,
+    "inStock": true,
+    "tag": "Luxury",
+    "visualForm": "perfume",
+    "imageUrl": "https://cdn.shopify.com/s/files/1/0504/5239/8270/files/AoudNight.jpg",
+    "galleryImages": [
+      "https://cdn.shopify.com/s/files/1/0504/5239/8270/files/AoudNight.jpg"
+    ],
+    "surfaceTone": "#F6F4EF",
+    "accentTone": "#C59B38",
+    "description": "Notes Oud, fruity notes, bergamot, sicilian lemon Heart Notes Moroccan Rose, Indonesian Patchouli Leaf Base Notes Leather, Sandalwood, Amber, White Musk, Guaiac Wood Olfactive Family Oriental Woody",
+    "howToUse": "Mist lightly onto warm pulse points at the wrists, neck, and collarbones without rubbing.",
+    "keyIngredients": [
+      "Oud",
+      "bergamot",
+      "sicilian lemon",
+      "Moroccan Rose"
+    ],
+    "variants": [
+      {
+        "label": "100 ml",
+        "price": 9480,
+        "mrp": 15800
+      }
+    ]
+  }
+];
+
+export const CASAMORATI_IMPORT_PRODUCTS: Product[] = [
+  {
+    "id": "bf-2596",
+    "slug": "casamorati-1888",
+    "brand": "Casamorati",
+    "name": "1888 Eau de Parfum (100 ml)",
+    "subtitle": "100 ml · Coriander, Cloves, Green Pepper",
+    "category": "fragrance",
+    "subCategory": "Eau de Parfum",
+    "price": 16936,
+    "mrp": 29200,
+    "rating": 4.7,
+    "reviewCount": 25,
+    "inStock": true,
+    "tag": "Weekly Deal",
+    "visualForm": "perfume",
+    "imageUrl": "https://cdn.shopify.com/s/files/1/0504/5239/8270/products/1888.jpg",
+    "galleryImages": [
+      "https://cdn.shopify.com/s/files/1/0504/5239/8270/products/1888.jpg"
+    ],
+    "surfaceTone": "#FAF3EA",
+    "accentTone": "#B45309",
+    "description": "A plush touch of saffron and fresh pepper imparted to a nocturnal bouquet of carnations and the mystic queen of orient, ylang-ylang. With shades of rose and amber, 1888 engulfs you in a fascinating classical aura. A mysterious aura of luxurious oriental themes emerges from exquisite woods and amber – elegantly floral, smoothly oriental, inviting, and dreamy.",
+    "howToUse": "Mist lightly onto warm pulse points at the wrists, neck, and collarbones without rubbing.",
+    "keyIngredients": [
+      "Coriander",
+      "Cloves",
+      "Green Pepper",
+      "Iranian Safran"
+    ],
+    "variants": [
+      {
+        "label": "100 ml",
+        "price": 16936,
+        "mrp": 29200
+      }
+    ]
+  },
+  {
+    "id": "bf-2597",
+    "slug": "casamorati-bouquet-ideale",
+    "brand": "Casamorati",
+    "name": "Bouquet Ideale Eau de Parfum (100 ml)",
+    "subtitle": "100 ml · Cinnamon, Nutmeg, Guaiaco Wood",
+    "category": "fragrance",
+    "subCategory": "Eau de Parfum",
+    "price": 16060,
+    "mrp": 29200,
+    "rating": 4.8,
+    "reviewCount": 42,
+    "inStock": true,
+    "tag": "New",
+    "visualForm": "perfume",
+    "imageUrl": "https://cdn.shopify.com/s/files/1/0504/5239/8270/products/Bouquet-Ideale.jpg",
+    "galleryImages": [
+      "https://cdn.shopify.com/s/files/1/0504/5239/8270/products/Bouquet-Ideale.jpg"
+    ],
+    "surfaceTone": "#FAF3EA",
+    "accentTone": "#B45309",
+    "description": "Full of life, full of romance, Bouquet Ideale is an arrangement of powdery cashmere accord, enchanting vanilla and cinnamon, and the supreme touch of labdanum amber to deliver the picture of a dreamy breeze from the Mediterranean Sea where the smell of flowers floats and the rocky seashores are smothered by the warm sunshine. Bouquet Ideale embraces you with a cozy yet flamboyant, dreamy and powdery aura.",
+    "howToUse": "Mist lightly onto warm pulse points at the wrists, neck, and collarbones without rubbing.",
+    "keyIngredients": [
+      "Cinnamon",
+      "Nutmeg",
+      "Guaiaco Wood",
+      "papyrus"
+    ],
+    "variants": [
+      {
+        "label": "100 ml",
+        "price": 16060,
+        "mrp": 29200
+      }
+    ]
+  },
+  {
+    "id": "bf-2598",
+    "slug": "casamorati-dolce-amalfi",
+    "brand": "Casamorati",
+    "name": "Dolce Amalfi Eau de Parfum (100 ml)",
+    "subtitle": "100 ml · Apple, Saffron, Quince",
+    "category": "fragrance",
+    "subCategory": "Eau de Parfum",
+    "price": 20440,
+    "mrp": 29200,
+    "rating": 4.9,
+    "reviewCount": 59,
+    "inStock": true,
+    "tag": "Bestseller",
+    "visualForm": "perfume",
+    "imageUrl": "https://cdn.shopify.com/s/files/1/0504/5239/8270/products/Dolce-Amalfi.jpg",
+    "galleryImages": [
+      "https://cdn.shopify.com/s/files/1/0504/5239/8270/products/Dolce-Amalfi.jpg"
+    ],
+    "surfaceTone": "#FAF3EA",
+    "accentTone": "#B45309",
+    "description": "A romantic perfume flows throughout the old roads of Amalfi, carrying along stories and memories of a timeless place. South of chaotic and fascinating Naples, the vertiginous and craggy Amalfi Coast has been a magnet for visitors since Roman times.",
+    "howToUse": "Mist lightly onto warm pulse points at the wrists, neck, and collarbones without rubbing.",
+    "keyIngredients": [
+      "Apple",
+      "Saffron",
+      "Quince",
+      "Cardamon"
+    ],
+    "variants": [
+      {
+        "label": "100 ml",
+        "price": 20440,
+        "mrp": 29200
+      }
+    ]
+  },
+  {
+    "id": "bf-2599",
+    "slug": "casamorati-gran-ballo",
+    "brand": "Casamorati",
+    "name": "Gran Ballo Eau de Parfum (100 ml)",
+    "subtitle": "100 ml · Berries, Tangerine, Honey",
+    "category": "fragrance",
+    "subCategory": "Eau de Parfum",
+    "price": 19856,
+    "mrp": 29200,
+    "rating": 4.6,
+    "reviewCount": 76,
+    "inStock": true,
+    "tag": "Luxury",
+    "visualForm": "perfume",
+    "imageUrl": "https://cdn.shopify.com/s/files/1/0504/5239/8270/products/Gran-Ballo.jpg",
+    "galleryImages": [
+      "https://cdn.shopify.com/s/files/1/0504/5239/8270/products/Gran-Ballo.jpg"
+    ],
+    "surfaceTone": "#FAF3EA",
+    "accentTone": "#B45309",
+    "description": "The night was remarkable, the party was palatial, the trail of her scent over the extent of her dress was out of this world. Gran Ballo displays the grandeur of 18th century tradition of aristocratic parties where young girls had the opportunity to find their Prince Charming.",
+    "howToUse": "Mist lightly onto warm pulse points at the wrists, neck, and collarbones without rubbing.",
+    "keyIngredients": [
+      "Berries",
+      "Tangerine",
+      "Honey",
+      "Gardenia"
+    ],
+    "variants": [
+      {
+        "label": "100 ml",
+        "price": 19856,
+        "mrp": 29200
+      }
+    ]
+  },
+  {
+    "id": "bf-2600",
+    "slug": "casamorati-casafutura",
+    "brand": "Casamorati",
+    "name": "Casafutura Eau de Parfum (100 ml)",
+    "subtitle": "100 ml · Lavender, Rosemary, Diphylleia Grayi",
+    "category": "fragrance",
+    "subCategory": "Eau de Parfum",
+    "price": 18980,
+    "mrp": 29200,
+    "rating": 4.7,
+    "reviewCount": 93,
+    "inStock": true,
+    "tag": "Weekly Deal",
+    "visualForm": "perfume",
+    "imageUrl": "https://cdn.shopify.com/s/files/1/0504/5239/8270/products/Casafutura.jpg",
+    "galleryImages": [
+      "https://cdn.shopify.com/s/files/1/0504/5239/8270/products/Casafutura.jpg"
+    ],
+    "surfaceTone": "#FAF3EA",
+    "accentTone": "#B45309",
+    "description": "Futurism was an Italian Art Movement in the early 20th century, between 1908 to 1944, which aimed to capture the dynamism and energy of the modern world in art form. The futurists were all focused in the latest developments in science and philosophy, and particularly fascinated with aviation and cinematography.",
+    "howToUse": "Mist lightly onto warm pulse points at the wrists, neck, and collarbones without rubbing.",
+    "keyIngredients": [
+      "Lavender",
+      "Rosemary",
+      "Diphylleia Grayi",
+      "Rose"
+    ],
+    "variants": [
+      {
+        "label": "100 ml",
+        "price": 18980,
+        "mrp": 29200
+      }
+    ]
+  },
+  {
+    "id": "bf-2601",
+    "slug": "casamorati-fiore-dulivo",
+    "brand": "Casamorati",
+    "name": "Fiore d'ulivo Eau de Parfum (100 ml)",
+    "subtitle": "100 ml · Lemon Peel, Basil Leaves, Lotus Flowers",
+    "category": "fragrance",
+    "subCategory": "Eau de Parfum",
+    "price": 18104,
+    "mrp": 29200,
+    "rating": 4.8,
+    "reviewCount": 110,
+    "inStock": true,
+    "tag": "New",
+    "visualForm": "perfume",
+    "imageUrl": "https://cdn.shopify.com/s/files/1/0504/5239/8270/products/Fiori-D-Ulivo.jpg",
+    "galleryImages": [
+      "https://cdn.shopify.com/s/files/1/0504/5239/8270/products/Fiori-D-Ulivo.jpg"
+    ],
+    "surfaceTone": "#FAF3EA",
+    "accentTone": "#B45309",
+    "description": "Like the unique experience of touching and smelling the unique blossoms of olive trees on the heights of the Mediterranean shores, Fiore d’Ulivo cocoons this treasured gift of nature in its breast and blooms it with mentholated lemon and soft animal ambrette seeds. A potent evocative facet of flowers enriches the lemon-optimizing elixir with jasmine and magnolia and improves the scent to a refreshing dimension.",
+    "howToUse": "Mist lightly onto warm pulse points at the wrists, neck, and collarbones without rubbing.",
+    "keyIngredients": [
+      "Lemon Peel",
+      "Basil Leaves",
+      "Lotus Flowers",
+      "Ambrette Seeds"
+    ],
+    "variants": [
+      {
+        "label": "100 ml",
+        "price": 18104,
+        "mrp": 29200
+      }
+    ]
+  },
+  {
+    "id": "bf-2602",
+    "slug": "casamorati-quattro-pizzi",
+    "brand": "Casamorati",
+    "name": "Quattro Pizzi Eau de Parfum (100 ml)",
+    "subtitle": "100 ml · of tuberose enchant, seduce at the heart, Rum",
+    "category": "fragrance",
+    "subCategory": "Eau de Parfum",
+    "price": 17520,
+    "mrp": 29200,
+    "rating": 4.9,
+    "reviewCount": 127,
+    "inStock": true,
+    "tag": "Bestseller",
+    "visualForm": "perfume",
+    "imageUrl": "https://cdn.shopify.com/s/files/1/0504/5239/8270/files/Casamorati-Quattro_Pizzi-eau_de_parfum-100ml-flacon.jpg",
+    "galleryImages": [
+      "https://cdn.shopify.com/s/files/1/0504/5239/8270/files/Casamorati-Quattro_Pizzi-eau_de_parfum-100ml-flacon.jpg",
+      "https://cdn.shopify.com/s/files/1/0504/5239/8270/files/Casamorati-QuattroPizzi-eaudeparfum-outerbox-100ml.jpg"
+    ],
+    "surfaceTone": "#FAF3EA",
+    "accentTone": "#B45309",
+    "description": "Quattro Pizzi, the most iconic palace that was home to Palermo’s most symbolic and prominent families. A perfume reminiscent of the Belle Époque era, where love, beauty and nobility entwine with secrecy and sin. A juxtapose of sweet and spicy hits the senses on first spray with rum, davana and pink pepper, where the intoxicating",
+    "howToUse": "Mist lightly onto warm pulse points at the wrists, neck, and collarbones without rubbing.",
+    "keyIngredients": [
+      "of tuberose enchant",
+      "seduce at the heart",
+      "Rum",
+      "Davana"
+    ],
+    "variants": [
+      {
+        "label": "100 ml",
+        "price": 17520,
+        "mrp": 29200
+      }
+    ]
+  },
+  {
+    "id": "bf-2603",
+    "slug": "casamorati-la-tosca",
+    "brand": "Casamorati",
+    "name": "La Tosca Eau de Parfum (100 ml)",
+    "subtitle": "100 ml · Cold-pressed Italian Lemon, Green Mandarin, Bulgarian Rose",
+    "category": "fragrance",
+    "subCategory": "Eau de Parfum",
+    "price": 16936,
+    "mrp": 29200,
+    "rating": 4.6,
+    "reviewCount": 144,
+    "inStock": true,
+    "tag": "Luxury",
+    "visualForm": "perfume",
+    "imageUrl": "https://cdn.shopify.com/s/files/1/0504/5239/8270/products/La-Tosca.jpg",
+    "galleryImages": [
+      "https://cdn.shopify.com/s/files/1/0504/5239/8270/products/La-Tosca.jpg"
+    ],
+    "surfaceTone": "#FAF3EA",
+    "accentTone": "#B45309",
+    "description": "La Tosca is the eponymous fragrance inspired by the famous opus of master composer, Giacomo Puccini, that illustrates the opulence and drama of the Art Nouveau epoch. La Tosca is a compilation of lemon and eucalyptus in the opening that promises powdery and springy violet petals and rose and a musky heart. It is a delicate yet strong feminine fragrance; a poetically floral and dramatic story trapped in a bottle.",
+    "howToUse": "Mist lightly onto warm pulse points at the wrists, neck, and collarbones without rubbing.",
+    "keyIngredients": [
+      "Cold-pressed Italian Lemon",
+      "Green Mandarin",
+      "Bulgarian Rose",
+      "Eucaliptus"
+    ],
+    "variants": [
+      {
+        "label": "100 ml",
+        "price": 16936,
+        "mrp": 29200
+      }
+    ]
+  },
+  {
+    "id": "bf-2604",
+    "slug": "casamorati-regio",
+    "brand": "Casamorati",
+    "name": "Regio Eau de Parfum (100 ml)",
+    "subtitle": "100 ml · Lemon flowers, Calabrian Bergamot, Lavanda flowers",
+    "category": "fragrance",
+    "subCategory": "Eau de Parfum",
+    "price": 16060,
+    "mrp": 29200,
+    "rating": 4.7,
+    "reviewCount": 161,
+    "inStock": true,
+    "tag": "Weekly Deal",
+    "visualForm": "perfume",
+    "imageUrl": "https://cdn.shopify.com/s/files/1/0504/5239/8270/products/Regio.jpg",
+    "galleryImages": [
+      "https://cdn.shopify.com/s/files/1/0504/5239/8270/products/Regio.jpg"
+    ],
+    "surfaceTone": "#FAF3EA",
+    "accentTone": "#B45309",
+    "description": "A memorable voyage along sea breezes and a collision of warm and fresh aromas like a sudden storm entrapping boats in a gigantic sea. Regio is a clash of warm oriental ylang-ylang and captivating animal nuances with freshly squeezed bergamot and lemon blossom, all cocooned by aromatic herbs and geranium. The fragrance opens with the essence of spices and astringent citruses.",
+    "howToUse": "Mist lightly onto warm pulse points at the wrists, neck, and collarbones without rubbing.",
+    "keyIngredients": [
+      "Lemon flowers",
+      "Calabrian Bergamot",
+      "Lavanda flowers",
+      "Grapefruit"
+    ],
+    "variants": [
+      {
+        "label": "100 ml",
+        "price": 16060,
+        "mrp": 29200
+      }
+    ]
+  },
+  {
+    "id": "bf-2605",
+    "slug": "casamorati-dama-bianca",
+    "brand": "Casamorati",
+    "name": "Dama Bianca Eau de Parfum (100 ml)",
+    "subtitle": "100 ml · Lime, Chinese, Kumquats",
+    "category": "fragrance",
+    "subCategory": "Eau de Parfum",
+    "price": 20440,
+    "mrp": 29200,
+    "rating": 4.8,
+    "reviewCount": 38,
+    "inStock": true,
+    "tag": "New",
+    "visualForm": "perfume",
+    "imageUrl": "https://cdn.shopify.com/s/files/1/0504/5239/8270/products/Dama-Bianaca.jpg",
+    "galleryImages": [
+      "https://cdn.shopify.com/s/files/1/0504/5239/8270/products/Dama-Bianaca.jpg"
+    ],
+    "surfaceTone": "#FAF3EA",
+    "accentTone": "#B45309",
+    "description": "Dama Bianca is enslaved by her own dreams, yet empowered by the irresistible gravity of vanilla – it is the dreamiest note in the perfume realm. It is a white fragrance, which evokes the feeling of sensuality and optimistic vistas over gilded vanilla, enriched by freshly hand-picked kumquat. A row of delicate flowers and Italy’s noble iris soften the overall finish to a powdery effect.",
+    "howToUse": "Mist lightly onto warm pulse points at the wrists, neck, and collarbones without rubbing.",
+    "keyIngredients": [
+      "Lime",
+      "Chinese",
+      "Kumquats",
+      "Florentine Orris"
+    ],
+    "variants": [
+      {
+        "label": "100 ml",
+        "price": 20440,
+        "mrp": 29200
+      }
+    ]
+  },
+  {
+    "id": "bf-2606",
+    "slug": "casamorati-mefisto",
+    "brand": "Casamorati",
+    "name": "Mefisto Eau de Parfum (100 ml)",
+    "subtitle": "100 ml · Calabrian Lemon, Grapefruit, Bergamot",
+    "category": "fragrance",
+    "subCategory": "Eau de Parfum",
+    "price": 19856,
+    "mrp": 29200,
+    "rating": 4.9,
+    "reviewCount": 55,
+    "inStock": true,
+    "tag": "Bestseller",
+    "visualForm": "perfume",
+    "imageUrl": "https://cdn.shopify.com/s/files/1/0504/5239/8270/products/Mefisto--1.jpg",
+    "galleryImages": [
+      "https://cdn.shopify.com/s/files/1/0504/5239/8270/products/Mefisto--1.jpg"
+    ],
+    "surfaceTone": "#FAF3EA",
+    "accentTone": "#B45309",
+    "description": "Fresh and light like clouds, blue sky and azure ocean, Mefisto is divine and soothing. Splendour of classical Italian citrus floral and woodsy perfume. A heritage. Mefisto unfolds with the marine vibe of a citrus accord which includes divine grapefruit and bergamot to sign its Italian identity.",
+    "howToUse": "Mist lightly onto warm pulse points at the wrists, neck, and collarbones without rubbing.",
+    "keyIngredients": [
+      "Calabrian Lemon",
+      "Grapefruit",
+      "Bergamot",
+      "Lavanda Flowers"
+    ],
+    "variants": [
+      {
+        "label": "100 ml",
+        "price": 19856,
+        "mrp": 29200
+      }
+    ]
+  },
+  {
+    "id": "bf-2607",
+    "slug": "casamorati-fiero",
+    "brand": "Casamorati",
+    "name": "Fiero Eau de Parfum (100 ml)",
+    "subtitle": "100 ml · Bergamot, Calabrian Lemon, Lemon-Grass",
+    "category": "fragrance",
+    "subCategory": "Eau de Parfum",
+    "price": 18980,
+    "mrp": 29200,
+    "rating": 4.6,
+    "reviewCount": 72,
+    "inStock": true,
+    "tag": "Luxury",
+    "visualForm": "perfume",
+    "imageUrl": "https://cdn.shopify.com/s/files/1/0504/5239/8270/products/Fiero.jpg",
+    "galleryImages": [
+      "https://cdn.shopify.com/s/files/1/0504/5239/8270/products/Fiero.jpg"
+    ],
+    "surfaceTone": "#FAF3EA",
+    "accentTone": "#B45309",
+    "description": "The heat of the sun, the cold of marble walls, the shades of bergamot and lemon trees. Fiero is a masculine powerhouse fragrance composed of rich classic mentholated bergamot, neroli, and fine dusty vetiver scaffolding drawing to picture of the glamorous tonsorial masculinity of the past.",
+    "howToUse": "Mist lightly onto warm pulse points at the wrists, neck, and collarbones without rubbing.",
+    "keyIngredients": [
+      "Bergamot",
+      "Calabrian Lemon",
+      "Lemon-Grass",
+      "Blood Orange"
+    ],
+    "variants": [
+      {
+        "label": "100 ml",
+        "price": 18980,
+        "mrp": 29200
+      }
+    ]
+  }
+];
+
+export const BVLGARI_IMPORT_PRODUCTS: Product[] = [
+  {
+    "id": "bf-2608",
+    "slug": "bvlgari-le-gemme-tygar-1",
+    "brand": "BVLGARI",
+    "name": "Le Gemme Tygar Eau de Parfum",
+    "subtitle": "125 ml · Grapefruit Accord Ambergris Accord, Fine Bergamot & Citrus, Velvet Rose & Jasmine",
+    "category": "fragrance",
+    "subCategory": "Eau de Parfum",
+    "price": 23095,
+    "mrp": 37250,
+    "rating": 4.7,
+    "reviewCount": 89,
+    "inStock": true,
+    "tag": "Weekly Deal",
+    "visualForm": "perfume",
+    "imageUrl": "https://cdn.shopify.com/s/files/1/0504/5239/8270/files/BVL-42170_1.jpg",
+    "galleryImages": [
+      "https://cdn.shopify.com/s/files/1/0504/5239/8270/files/BVL-42170_1.jpg",
+      "https://cdn.shopify.com/s/files/1/0504/5239/8270/files/BVL-42170_2.jpg",
+      "https://cdn.shopify.com/s/files/1/0504/5239/8270/files/BVL-42183_1.jpg",
+      "https://cdn.shopify.com/s/files/1/0504/5239/8270/files/BVL-42183_2.jpg"
+    ],
+    "surfaceTone": "#F7F5EE",
+    "accentTone": "#B4914B",
+    "description": "A journey through Kerala, known as the “spice garden of India”, and home to the magnetic Tiger’s Eye.",
+    "howToUse": "Mist lightly onto warm pulse points at the wrists, neck, and collarbones without rubbing.",
+    "keyIngredients": [
+      "Grapefruit Accord Ambergris Accord",
+      "Fine Bergamot & Citrus",
+      "Velvet Rose & Jasmine",
+      "Warm Amber & Sandalwood"
+    ],
+    "variants": [
+      {
+        "label": "125 ml",
+        "price": 23095,
+        "mrp": 37250
+      },
+      {
+        "label": "60 ml",
+        "price": 16337,
+        "mrp": 26350
+      }
+    ]
+  },
+  {
+    "id": "bf-2609",
+    "slug": "bvlgari-le-gemme-amunae",
+    "brand": "BVLGARI",
+    "name": "Le Gemme Amunae Eau de Parfum",
+    "subtitle": "125 ml · Fine Bergamot & Citrus, Velvet Rose & Jasmine, Warm Amber & Sandalwood",
+    "category": "fragrance",
+    "subCategory": "Eau de Parfum",
+    "price": 22350,
+    "mrp": 37250,
+    "rating": 4.8,
+    "reviewCount": 106,
+    "inStock": true,
+    "tag": "New",
+    "visualForm": "perfume",
+    "imageUrl": "https://cdn.shopify.com/s/files/1/0504/5239/8270/files/LeGemme_Amunae_125ml_pack_2100x1639_1c31396a-0678-4870-86fe-92ab9cc48227.jpg",
+    "galleryImages": [
+      "https://cdn.shopify.com/s/files/1/0504/5239/8270/files/LeGemme_Amunae_125ml_pack_2100x1639_1c31396a-0678-4870-86fe-92ab9cc48227.jpg",
+      "https://cdn.shopify.com/s/files/1/0504/5239/8270/files/LeGemme_Amunae_125ml_pack_outerpack_2100x1639_776deff2-cf1c-49aa-93b9-dd040558e549.jpg",
+      "https://cdn.shopify.com/s/files/1/0504/5239/8270/files/LeGemme_Amunae_60ml_pack.jpg",
+      "https://cdn.shopify.com/s/files/1/0504/5239/8270/files/LeGemme_Amunae_60ml_pack_outerpack.jpg"
+    ],
+    "surfaceTone": "#F7F5EE",
+    "accentTone": "#B4914B",
+    "description": "Discover Bvlgari Le Gemme Amunae, a striking radiant floral woody fragrance crafted around a splendid jasmine absolute and an intense woody black musk accord.",
+    "howToUse": "Mist lightly onto warm pulse points at the wrists, neck, and collarbones without rubbing.",
+    "keyIngredients": [
+      "Fine Bergamot & Citrus",
+      "Velvet Rose & Jasmine",
+      "Warm Amber & Sandalwood",
+      "Signature Musk Accord"
+    ],
+    "variants": [
+      {
+        "label": "125 ml",
+        "price": 22350,
+        "mrp": 37250
+      },
+      {
+        "label": "60 ml",
+        "price": 15810,
+        "mrp": 26350
+      }
+    ]
+  },
+  {
+    "id": "bf-2610",
+    "slug": "bvlgari-le-gemme-sahare-1",
+    "brand": "BVLGARI",
+    "name": "Le Gemme Sahare Eau de Parfum",
+    "subtitle": "125 ml · Taif Rose Accord Ambergris Accord, Ambery",
+    "category": "fragrance",
+    "subCategory": "Eau de Parfum",
+    "price": 21605,
+    "mrp": 37250,
+    "rating": 4.9,
+    "reviewCount": 123,
+    "inStock": true,
+    "tag": "Bestseller",
+    "visualForm": "perfume",
+    "imageUrl": "https://cdn.shopify.com/s/files/1/0504/5239/8270/files/BVL-42327_1.jpg",
+    "galleryImages": [
+      "https://cdn.shopify.com/s/files/1/0504/5239/8270/files/BVL-42327_1.jpg",
+      "https://cdn.shopify.com/s/files/1/0504/5239/8270/files/BVL-42327_2.jpg",
+      "https://cdn.shopify.com/s/files/1/0504/5239/8270/files/BVL-42326_1.jpg",
+      "https://cdn.shopify.com/s/files/1/0504/5239/8270/files/BVL-42326_2.jpg"
+    ],
+    "surfaceTone": "#F7F5EE",
+    "accentTone": "#B4914B",
+    "description": "A journey to the captivating Sahara Desert, to unveil the imperial Pink Jasper gemstone. The Imperial Pink Jasper is the gemstone of hope. It grants the courage to overcome the greatest of challenges, giving us the most precious thing we can ever have in life: hope. Ancient civilizations used to carry this stone to welcome the rain and favour rich harvests.",
+    "howToUse": "Mist lightly onto warm pulse points at the wrists, neck, and collarbones without rubbing.",
+    "keyIngredients": [
+      "Taif Rose Accord Ambergris Accord",
+      "Ambery"
+    ],
+    "variants": [
+      {
+        "label": "125 ml",
+        "price": 21605,
+        "mrp": 37250
+      },
+      {
+        "label": "60 ml",
+        "price": 15283,
+        "mrp": 26350
+      }
+    ]
+  },
+  {
+    "id": "bf-2611",
+    "slug": "bvlgari-le-gemme-falkar-1",
+    "brand": "BVLGARI",
+    "name": "Le Gemme Falkar Eau de Parfum",
+    "subtitle": "125 ml · Black Musk Accord Oud Essence, Black, Musk",
+    "category": "fragrance",
+    "subCategory": "Eau de Parfum",
+    "price": 20488,
+    "mrp": 37250,
+    "rating": 4.6,
+    "reviewCount": 140,
+    "inStock": true,
+    "tag": "Luxury",
+    "visualForm": "perfume",
+    "imageUrl": "https://cdn.shopify.com/s/files/1/0504/5239/8270/files/BVL-42178_1.jpg",
+    "galleryImages": [
+      "https://cdn.shopify.com/s/files/1/0504/5239/8270/files/BVL-42178_1.jpg",
+      "https://cdn.shopify.com/s/files/1/0504/5239/8270/files/BVL-42178_2.jpg",
+      "https://cdn.shopify.com/s/files/1/0504/5239/8270/files/BVL-42185_1.jpg",
+      "https://cdn.shopify.com/s/files/1/0504/5239/8270/files/BVL-42185_2.jpg"
+    ],
+    "surfaceTone": "#F7F5EE",
+    "accentTone": "#B4914B",
+    "description": "Dive into the splendour and natural richness of the Brazilian rainforest, the impressive home of Falcon’s Eye The fragrance draws its power from the green shimmering Falcon’s Eye gemstone of Brazil, which is said to protect travellers on their journeys. Inseparable from the majestic falcon, it is also associated with the hawk-headed Egyptian god Horus.",
+    "howToUse": "Mist lightly onto warm pulse points at the wrists, neck, and collarbones without rubbing.",
+    "keyIngredients": [
+      "Black Musk Accord Oud Essence",
+      "Black",
+      "Musk"
+    ],
+    "variants": [
+      {
+        "label": "125 ml",
+        "price": 20488,
+        "mrp": 37250
+      },
+      {
+        "label": "60 ml",
+        "price": 14493,
+        "mrp": 26350
+      }
+    ]
+  },
+  {
+    "id": "bf-2612",
+    "slug": "bvlgari-le-gemme-gyan-1",
+    "brand": "BVLGARI",
+    "name": "Le Gemme Gyan Eau de Parfum",
+    "subtitle": "125 ml · Fine Bergamot & Citrus, Velvet Rose & Jasmine, Warm Amber & Sandalwood",
+    "category": "fragrance",
+    "subCategory": "Eau de Parfum",
+    "price": 26075,
+    "mrp": 37250,
+    "rating": 4.7,
+    "reviewCount": 157,
+    "inStock": true,
+    "tag": "Weekly Deal",
+    "visualForm": "perfume",
+    "imageUrl": "https://cdn.shopify.com/s/files/1/0504/5239/8270/files/BVL-42179_1.jpg",
+    "galleryImages": [
+      "https://cdn.shopify.com/s/files/1/0504/5239/8270/files/BVL-42179_1.jpg",
+      "https://cdn.shopify.com/s/files/1/0504/5239/8270/files/BVL-42179_2.jpg",
+      "https://cdn.shopify.com/s/files/1/0504/5239/8270/files/BVL-42324_1.jpg",
+      "https://cdn.shopify.com/s/files/1/0504/5239/8270/files/BVL-42324_2.jpg"
+    ],
+    "surfaceTone": "#F7F5EE",
+    "accentTone": "#B4914B",
+    "description": "A tribute to the immensity of Kashmir and the spectacular snow-capped Himalayas, hiding the most precious sapphires. The Sapphire is synonymous with ‘blue’ for the Persians – in their mythology the Earth rests on an immense Sapphire which reflects its colour into the sky – it is the stone of spirituality.",
+    "howToUse": "Mist lightly onto warm pulse points at the wrists, neck, and collarbones without rubbing.",
+    "keyIngredients": [
+      "Fine Bergamot & Citrus",
+      "Velvet Rose & Jasmine",
+      "Warm Amber & Sandalwood",
+      "Signature Musk Accord"
+    ],
+    "variants": [
+      {
+        "label": "125 ml",
+        "price": 26075,
+        "mrp": 37250
+      },
+      {
+        "label": "60 ml",
+        "price": 18445,
+        "mrp": 26350
+      }
+    ]
+  },
+  {
+    "id": "bf-2613",
+    "slug": "bvlgari-le-gemme-onekh-1",
+    "brand": "BVLGARI",
+    "name": "Le Gemme Onekh Eau de Parfum",
+    "subtitle": "125 ml · Oud Essence Smoked Labdanum Accord, Ambery Oud",
+    "category": "fragrance",
+    "subCategory": "Eau de Parfum",
+    "price": 25330,
+    "mrp": 37250,
+    "rating": 4.8,
+    "reviewCount": 34,
+    "inStock": true,
+    "tag": "New",
+    "visualForm": "perfume",
+    "imageUrl": "https://cdn.shopify.com/s/files/1/0504/5239/8270/files/BVL-42175_1.jpg",
+    "galleryImages": [
+      "https://cdn.shopify.com/s/files/1/0504/5239/8270/files/BVL-42175_1.jpg",
+      "https://cdn.shopify.com/s/files/1/0504/5239/8270/files/BVL-42175_2.jpg",
+      "https://cdn.shopify.com/s/files/1/0504/5239/8270/files/BVL-42184_1.jpg",
+      "https://cdn.shopify.com/s/files/1/0504/5239/8270/files/BVL-42184_2.jpg"
+    ],
+    "surfaceTone": "#F7F5EE",
+    "accentTone": "#B4914B",
+    "description": "A celebration of the precious mysteries of the Arabian Peninsula, its eastern riches and powerful black onyx. Its impenetrable black summarises all the qualities which have been ascribed to black onyx, a variety of chalcedony, since the earliest times.",
+    "howToUse": "Mist lightly onto warm pulse points at the wrists, neck, and collarbones without rubbing.",
+    "keyIngredients": [
+      "Oud Essence Smoked Labdanum Accord",
+      "Ambery Oud"
+    ],
+    "variants": [
+      {
+        "label": "125 ml",
+        "price": 25330,
+        "mrp": 37250
+      },
+      {
+        "label": "60 ml",
+        "price": 17918,
+        "mrp": 26350
+      }
+    ]
+  },
+  {
+    "id": "bf-2614",
+    "slug": "bvlgari-eau-parfumee-the-imperial-edt",
+    "brand": "BVLGARI",
+    "name": "Eau Parfumee The Imperial EDT",
+    "subtitle": "75 ml · Fine Bergamot & Citrus, Velvet Rose & Jasmine, Warm Amber & Sandalwood",
+    "category": "fragrance",
+    "subCategory": "Eau de Toilette",
+    "price": 8970,
+    "mrp": 13800,
+    "rating": 4.9,
+    "reviewCount": 51,
+    "inStock": true,
+    "tag": "Bestseller",
+    "visualForm": "perfume",
+    "imageUrl": "https://cdn.shopify.com/s/files/1/0504/5239/8270/files/EPTI_150ml_pack.jpg",
+    "galleryImages": [
+      "https://cdn.shopify.com/s/files/1/0504/5239/8270/files/EPTI_150ml_pack.jpg",
+      "https://cdn.shopify.com/s/files/1/0504/5239/8270/files/EPTI_150ml_pack_outerpack.jpg",
+      "https://cdn.shopify.com/s/files/1/0504/5239/8270/files/P-26_EP_TheImperial_Craftsmanship02_2000x2000_f9623fdb-c2ed-4602-9f7c-8252e801d708.jpg",
+      "https://cdn.shopify.com/s/files/1/0504/5239/8270/files/P-26_EP_TheImperial_Lifestyle02_2000x2000_1.jpg"
+    ],
+    "surfaceTone": "#F7F5EE",
+    "accentTone": "#B4914B",
+    "description": "Created in 2017 by Master Perfumer Jacques Cavallier, the Olfactive signature fragrance of Bvlgari Hotels & Resorts was initially crafted exclusively for the distinguished guests of these gems of Italian hospitality. In 2026, honoring this unique heritage, Eau Parfumée Thé Impérial finds a new home in the Eau Parfumée collection.",
+    "howToUse": "Mist lightly onto warm pulse points at the wrists, neck, and collarbones without rubbing.",
+    "keyIngredients": [
+      "Fine Bergamot & Citrus",
+      "Velvet Rose & Jasmine",
+      "Warm Amber & Sandalwood",
+      "Signature Musk Accord"
+    ],
+    "variants": [
+      {
+        "label": "75 ml",
+        "price": 8970,
+        "mrp": 13800
+      },
+      {
+        "label": "150 ml",
+        "price": 13520,
+        "mrp": 20800
+      }
+    ]
+  },
+  {
+    "id": "bf-2615",
+    "slug": "bvlgari-bvl-42502-bvlgari-eau-parfumee-the-vert-edt",
+    "brand": "BVLGARI",
+    "name": "Eau Parfumee The Vert EDT",
+    "subtitle": "75 ml · Fine Bergamot & Citrus, Velvet Rose & Jasmine, Warm Amber & Sandalwood",
+    "category": "fragrance",
+    "subCategory": "Eau de Toilette",
+    "price": 8556,
+    "mrp": 13800,
+    "rating": 4.6,
+    "reviewCount": 68,
+    "inStock": true,
+    "tag": "Luxury",
+    "visualForm": "perfume",
+    "imageUrl": "https://cdn.shopify.com/s/files/1/0504/5239/8270/files/BVL-42502_1.jpg",
+    "galleryImages": [
+      "https://cdn.shopify.com/s/files/1/0504/5239/8270/files/BVL-42502_1.jpg",
+      "https://cdn.shopify.com/s/files/1/0504/5239/8270/files/BVL-42502_2.jpg",
+      "https://cdn.shopify.com/s/files/1/0504/5239/8270/files/BVL-42502_3.jpg",
+      "https://cdn.shopify.com/s/files/1/0504/5239/8270/files/BVL-42502_4.jpg"
+    ],
+    "surfaceTone": "#F7F5EE",
+    "accentTone": "#B4914B",
+    "description": "\"Eau Parfumee The Vert, launched in 1992, was initially designed as an exclusive gift aiming to cater to the close circle of the Maison's top high jewelry clients. Today, Bvlgari invites its clients to rediscover its original perfume creation through a new design, an upgraded formula featuring natural tea and a new conceptual story.",
+    "howToUse": "Mist lightly onto warm pulse points at the wrists, neck, and collarbones without rubbing.",
+    "keyIngredients": [
+      "Fine Bergamot & Citrus",
+      "Velvet Rose & Jasmine",
+      "Warm Amber & Sandalwood",
+      "Signature Musk Accord"
+    ],
+    "variants": [
+      {
+        "label": "75 ml",
+        "price": 8556,
+        "mrp": 13800
+      },
+      {
+        "label": "150 ml",
+        "price": 12896,
+        "mrp": 20800
+      }
+    ]
+  },
+  {
+    "id": "bf-2616",
+    "slug": "bvlgari-bvl-42508-bvlgari-eau-parfumee-the-vert-body-lotion",
+    "brand": "BVLGARI",
+    "name": "Eau Parfumee The Vert Body Lotion (300 ml)",
+    "subtitle": "300 ml · resourcing bounty, PYRAMID Neroli Petals Accord, isocetyl stearate",
+    "category": "fragrance",
+    "subCategory": "Body & Hair Mist",
+    "price": 5100,
+    "mrp": 8500,
+    "rating": 4.7,
+    "reviewCount": 85,
+    "inStock": true,
+    "tag": "Weekly Deal",
+    "visualForm": "lotion",
+    "imageUrl": "https://cdn.shopify.com/s/files/1/0504/5239/8270/files/BVL-42508_1.jpg",
+    "galleryImages": [
+      "https://cdn.shopify.com/s/files/1/0504/5239/8270/files/BVL-42508_1.jpg",
+      "https://cdn.shopify.com/s/files/1/0504/5239/8270/files/BVL-42508_2.jpg",
+      "https://cdn.shopify.com/s/files/1/0504/5239/8270/files/BVL-42508_3.jpg",
+      "https://cdn.shopify.com/s/files/1/0504/5239/8270/files/BVL-42508_4.jpg"
+    ],
+    "surfaceTone": "#F7F5EE",
+    "accentTone": "#B4914B",
+    "description": "Inspired by a dreamlike place where gems of nature spark the imagination. Bvlgari invites its clients to discover Eau Parfumee·s unique olfactive botanical harmonies inside its Botanical Garden. Eau Parfumee The Vert Body Lotion brings the essence of the Bvlgari Botanical Garden into your home, turning everyday moments into experiences of beauty, luxury and calm.",
+    "howToUse": "Smooth generously onto clean, dry skin after bathing for lasting hydration and a soft scented trail.",
+    "keyIngredients": [
+      "resourcing bounty",
+      "PYRAMID Neroli Petals Accord",
+      "isocetyl stearate",
+      "caprylic"
+    ],
+    "variants": [
+      {
+        "label": "300 ml",
+        "price": 5100,
+        "mrp": 8500
+      }
+    ]
+  },
+  {
+    "id": "bf-2617",
+    "slug": "bvlgari-bvl-42509-bvlgari-eau-parfumee-the-vert-body-shower-gel",
+    "brand": "BVLGARI",
+    "name": "Eau Parfumee The Vert Body Shower Gel (300 ml)",
+    "subtitle": "300 ml · resourcing bounty, PYRAMID Neroli Petals Accord, sodium laureth sulfate",
+    "category": "fragrance",
+    "subCategory": "Body & Hair Mist",
+    "price": 4321,
+    "mrp": 7450,
+    "rating": 4.8,
+    "reviewCount": 102,
+    "inStock": true,
+    "tag": "New",
+    "visualForm": "lotion",
+    "imageUrl": "https://cdn.shopify.com/s/files/1/0504/5239/8270/files/BVL-42509_1.jpg",
+    "galleryImages": [
+      "https://cdn.shopify.com/s/files/1/0504/5239/8270/files/BVL-42509_1.jpg",
+      "https://cdn.shopify.com/s/files/1/0504/5239/8270/files/BVL-42509_2.jpg",
+      "https://cdn.shopify.com/s/files/1/0504/5239/8270/files/BVL-42509_3.jpg",
+      "https://cdn.shopify.com/s/files/1/0504/5239/8270/files/BVL-42509_4.jpg"
+    ],
+    "surfaceTone": "#F7F5EE",
+    "accentTone": "#B4914B",
+    "description": "Inspired by a dreamlike place where gems of nature spark the imagination, Bvlgari invites its clients to discover Eau Parfumee·s unique olfactive botanical harmonies inside its Botanical Garden. Eau Parfumee The Vert Body Shower Gel brings the essence of the Bvlgari Botanical Garden into your home, turning everyday moments into experiences of beauty, luxury and calm.",
+    "howToUse": "Work into a rich lather on damp skin during bathing, massage gently, and rinse clean.",
+    "keyIngredients": [
+      "resourcing bounty",
+      "PYRAMID Neroli Petals Accord",
+      "sodium laureth sulfate",
+      "cocamidopropyl betaine"
+    ],
+    "variants": [
+      {
+        "label": "300 ml",
+        "price": 4321,
+        "mrp": 7450
+      }
+    ]
+  },
+  {
+    "id": "bf-2618",
+    "slug": "bvlgari-bvl-42499-bvlgari-eau-parfumee-the-blanc-edt",
+    "brand": "BVLGARI",
+    "name": "Eau Parfumee The Blanc EDT",
+    "subtitle": "75 ml · Fine Bergamot & Citrus, Velvet Rose & Jasmine, Warm Amber & Sandalwood",
+    "category": "fragrance",
+    "subCategory": "Eau de Toilette",
+    "price": 7590,
+    "mrp": 13800,
+    "rating": 4.9,
+    "reviewCount": 119,
+    "inStock": true,
+    "tag": "Bestseller",
+    "visualForm": "perfume",
+    "imageUrl": "https://cdn.shopify.com/s/files/1/0504/5239/8270/files/BVL-42499_1.jpg",
+    "galleryImages": [
+      "https://cdn.shopify.com/s/files/1/0504/5239/8270/files/BVL-42499_1.jpg",
+      "https://cdn.shopify.com/s/files/1/0504/5239/8270/files/BVL-42499_2.jpg",
+      "https://cdn.shopify.com/s/files/1/0504/5239/8270/files/BVL-42499_3.jpg",
+      "https://cdn.shopify.com/s/files/1/0504/5239/8270/files/BVL-42499_4.jpg"
+    ],
+    "surfaceTone": "#F7F5EE",
+    "accentTone": "#B4914B",
+    "description": "Eau Parfumee The Blanc, launched in 2003, was conceived as a new olfactory adventure inspired by the spirit of daring, generosity and innovation at the heart of this iconic fragrance collection. Today, Bvlgari invites its clients to rediscover this timeless perfume creation through a new design, an upgraded formula featuring natural tea and a new conceptual story.",
+    "howToUse": "Mist lightly onto warm pulse points at the wrists, neck, and collarbones without rubbing.",
+    "keyIngredients": [
+      "Fine Bergamot & Citrus",
+      "Velvet Rose & Jasmine",
+      "Warm Amber & Sandalwood",
+      "Signature Musk Accord"
+    ],
+    "variants": [
+      {
+        "label": "75 ml",
+        "price": 7590,
+        "mrp": 13800
+      },
+      {
+        "label": "150 ml",
+        "price": 11440,
+        "mrp": 20800
+      }
+    ]
+  },
+  {
+    "id": "bf-2619",
+    "slug": "bvlgari-bvl-42506-bvlgari-eau-parfumee-the-blanc-shower-gel",
+    "brand": "BVLGARI",
+    "name": "Eau Parfumee The Blanc Shower Gel (300 ml)",
+    "subtitle": "300 ml · the exquisite white tea, round, sodium laureth sulfate",
+    "category": "fragrance",
+    "subCategory": "Body & Hair Mist",
+    "price": 5215,
+    "mrp": 7450,
+    "rating": 4.6,
+    "reviewCount": 136,
+    "inStock": true,
+    "tag": "Luxury",
+    "visualForm": "lotion",
+    "imageUrl": "https://cdn.shopify.com/s/files/1/0504/5239/8270/files/BVL-42506_1.jpg",
+    "galleryImages": [
+      "https://cdn.shopify.com/s/files/1/0504/5239/8270/files/BVL-42506_1.jpg",
+      "https://cdn.shopify.com/s/files/1/0504/5239/8270/files/BVL-42506_2.jpg",
+      "https://cdn.shopify.com/s/files/1/0504/5239/8270/files/BVL-42506_3.jpg",
+      "https://cdn.shopify.com/s/files/1/0504/5239/8270/files/BVL-42506_4.jpg"
+    ],
+    "surfaceTone": "#F7F5EE",
+    "accentTone": "#B4914B",
+    "description": "Inspired by a dreamlike place where gems of nature spark the imagination, Bvlgari invites its clients to discover Eau Parfumée’s unique olfactive botanical harmonies inside its Botanical Garden. Eau Parfumée Thé Blanc Body Shower Gel brings the essence of the Bvlgari Botanical Garden into your home, turning everyday moments into experiences of beauty, luxury and calm.",
+    "howToUse": "Work into a rich lather on damp skin during bathing, massage gently, and rinse clean.",
+    "keyIngredients": [
+      "the exquisite white tea",
+      "round",
+      "sodium laureth sulfate",
+      "cocamidopropyl betaine"
+    ],
+    "variants": [
+      {
+        "label": "300 ml",
+        "price": 5215,
+        "mrp": 7450
+      }
+    ]
+  },
+  {
+    "id": "bf-2620",
+    "slug": "bvlgari-bvl-42505-bvlgari-eau-parfumee-the-blanc-body-lotion",
+    "brand": "BVLGARI",
+    "name": "Eau Parfumee The Blanc Body Lotion (300 ml)",
+    "subtitle": "300 ml · the exquisite white tea, round, isocetyl stearate",
+    "category": "fragrance",
+    "subCategory": "Body & Hair Mist",
+    "price": 5780,
+    "mrp": 8500,
+    "rating": 4.7,
+    "reviewCount": 153,
+    "inStock": true,
+    "tag": "Weekly Deal",
+    "visualForm": "lotion",
+    "imageUrl": "https://cdn.shopify.com/s/files/1/0504/5239/8270/files/BVL-42505_1.jpg",
+    "galleryImages": [
+      "https://cdn.shopify.com/s/files/1/0504/5239/8270/files/BVL-42505_1.jpg",
+      "https://cdn.shopify.com/s/files/1/0504/5239/8270/files/BVL-42505_2.jpg",
+      "https://cdn.shopify.com/s/files/1/0504/5239/8270/files/BVL-42505_3.jpg",
+      "https://cdn.shopify.com/s/files/1/0504/5239/8270/files/BVL-42505_4.jpg"
+    ],
+    "surfaceTone": "#F7F5EE",
+    "accentTone": "#B4914B",
+    "description": "Inspired by a dreamlike place where gems of nature spark the imagination, Bvlgari invites its clients to discover Eau Parfumée’s unique olfactive botanical harmonies inside its Botanical Garden. Eau Parfumée Thé Blanc Body Lotion brings the essence of the Bvlgari Botanical Garden into your home, turning everyday moments into experiences of beauty, luxury and calm.",
+    "howToUse": "Smooth generously onto clean, dry skin after bathing for lasting hydration and a soft scented trail.",
+    "keyIngredients": [
+      "the exquisite white tea",
+      "round",
+      "isocetyl stearate",
+      "caprylic"
+    ],
+    "variants": [
+      {
+        "label": "300 ml",
+        "price": 5780,
+        "mrp": 8500
+      }
+    ]
+  },
+  {
+    "id": "bf-2621",
+    "slug": "bvlgari-bvlgari-allegra-insieme",
+    "brand": "BVLGARI",
+    "name": "Allegra Insieme Eau de Parfum",
+    "subtitle": "100 ml · Fine Bergamot & Citrus, Velvet Rose & Jasmine, Warm Amber & Sandalwood",
+    "category": "fragrance",
+    "subCategory": "Eau de Parfum",
+    "price": 14950,
+    "mrp": 23000,
+    "rating": 4.8,
+    "reviewCount": 30,
+    "inStock": true,
+    "tag": "New",
+    "visualForm": "perfume",
+    "imageUrl": "https://cdn.shopify.com/s/files/1/0504/5239/8270/files/101.jpg",
+    "galleryImages": [
+      "https://cdn.shopify.com/s/files/1/0504/5239/8270/files/101.jpg",
+      "https://cdn.shopify.com/s/files/1/0504/5239/8270/files/Allegra_Insieme_100ml_pack_outerpack_f3ee137e-abbf-40df-bba0-5e07aef8d51f.jpg",
+      "https://cdn.shopify.com/s/files/1/0504/5239/8270/files/Allegra_Insieme_50ml_pack_63e114db-1db0-4ab1-80c4-3a1cba0e7b4c.jpg",
+      "https://cdn.shopify.com/s/files/1/0504/5239/8270/files/Allegra_Insieme_50ml_pack_outerpack_d0749186-32dd-4e6f-ba54-3759160d366e.jpg"
+    ],
+    "surfaceTone": "#F7F5EE",
+    "accentTone": "#B4914B",
+    "description": "Bvlgari Allegra Insieme celebrates togetherness in an unexpected Eau de Parfum crafted by Master Perfumer Jacques Cavallier and Camille Cavallier. Insieme is a tribute to that special power which makes people draw out the very best from each other, the inspiration to embrace one’s authentic self. It is the subtle and refined scent of this intimate yet universal feeling.",
+    "howToUse": "Mist lightly onto warm pulse points at the wrists, neck, and collarbones without rubbing.",
+    "keyIngredients": [
+      "Fine Bergamot & Citrus",
+      "Velvet Rose & Jasmine",
+      "Warm Amber & Sandalwood",
+      "Signature Musk Accord"
+    ],
+    "variants": [
+      {
+        "label": "100 ml",
+        "price": 14950,
+        "mrp": 23000
+      },
+      {
+        "label": "50 ml",
+        "price": 9653,
+        "mrp": 14850
+      }
+    ]
+  },
+  {
+    "id": "bf-2622",
+    "slug": "bvlgari-fantasia-veneta",
+    "brand": "BVLGARI",
+    "name": "Allegra Fantasia Veneta Eau de Parfum",
+    "subtitle": "100 ml · Â Patchouli, Red peach, Chypre Fruity",
+    "category": "fragrance",
+    "subCategory": "Eau de Parfum",
+    "price": 14260,
+    "mrp": 23000,
+    "rating": 4.9,
+    "reviewCount": 47,
+    "inStock": true,
+    "tag": "Bestseller",
+    "visualForm": "perfume",
+    "imageUrl": "https://cdn.shopify.com/s/files/1/0504/5239/8270/files/41243_001_ful_848821c7-6018-4e0d-9070-547ea3144a88.jpg",
+    "galleryImages": [
+      "https://cdn.shopify.com/s/files/1/0504/5239/8270/files/41243_001_ful_848821c7-6018-4e0d-9070-547ea3144a88.jpg",
+      "https://cdn.shopify.com/s/files/1/0504/5239/8270/files/41238_001_ful_ac4faadf-cd24-4e17-97d0-96e3001ad700.jpg"
+    ],
+    "surfaceTone": "#F7F5EE",
+    "accentTone": "#B4914B",
+    "description": "Fantasia Veneta unleashes a burst of enchanting energy with this extravagant and unforgettable chypre fragrance. Indonesian patchouli is the star of this lavish blend. Created exclusively for Bvlgari, this note is as prized as an invitation to a masked ball and as rich and nuanced as the brocade and jacquard costumes on show.",
+    "howToUse": "Mist lightly onto warm pulse points at the wrists, neck, and collarbones without rubbing.",
+    "keyIngredients": [
+      "Â Patchouli",
+      "Red peach",
+      "Chypre Fruity"
+    ],
+    "variants": [
+      {
+        "label": "100 ml",
+        "price": 14260,
+        "mrp": 23000
+      },
+      {
+        "label": "50 ml",
+        "price": 9207,
+        "mrp": 14850
+      }
+    ]
+  },
+  {
+    "id": "bf-2623",
+    "slug": "bvlgari-fiori-d-amore",
+    "brand": "BVLGARI",
+    "name": "Allegra Fiori d'Amore Eau de Parfum",
+    "subtitle": "100 ml · Â Rose, Prelude Raspberry",
+    "category": "fragrance",
+    "subCategory": "Eau de Parfum",
+    "price": 13800,
+    "mrp": 23000,
+    "rating": 4.6,
+    "reviewCount": 64,
+    "inStock": true,
+    "tag": "Luxury",
+    "visualForm": "perfume",
+    "imageUrl": "https://cdn.shopify.com/s/files/1/0504/5239/8270/files/41278_001_ful_f7675f56-884b-4dfe-bf8c-ed7f2903066b.jpg",
+    "galleryImages": [
+      "https://cdn.shopify.com/s/files/1/0504/5239/8270/files/41278_001_ful_f7675f56-884b-4dfe-bf8c-ed7f2903066b.jpg",
+      "https://cdn.shopify.com/s/files/1/0504/5239/8270/files/41241_001_ful_611b4e51-9617-465a-ba9d-233705c4985c.jpg"
+    ],
+    "surfaceTone": "#F7F5EE",
+    "accentTone": "#B4914B",
+    "description": "Fiori D'Amore captures the passionate energy of Italian love in a sensual rose fragrance. Turkish and Bvlgarian redÂ roses gather at the heart of the bouquet. Its fresh, youthful aroma is underscored by a new, modern note: Prelude Raspberry. This innovative fruity note evokes the smell of raspberries harvested at the height of a balmy summer.",
+    "howToUse": "Mist lightly onto warm pulse points at the wrists, neck, and collarbones without rubbing.",
+    "keyIngredients": [
+      "Â Rose",
+      "Prelude Raspberry"
+    ],
+    "variants": [
+      {
+        "label": "100 ml",
+        "price": 13800,
+        "mrp": 23000
+      },
+      {
+        "label": "50 ml",
+        "price": 8910,
+        "mrp": 14850
+      }
+    ]
+  },
+  {
+    "id": "bf-2624",
+    "slug": "bvlgari-riva-solare",
+    "brand": "BVLGARI",
+    "name": "Allegra Riva Solare Eau de Parfum",
+    "subtitle": "100 ml · Â Bergamot, Neroli, Citrus Floral",
+    "category": "fragrance",
+    "subCategory": "Eau de Parfum",
+    "price": 13340,
+    "mrp": 23000,
+    "rating": 4.7,
+    "reviewCount": 81,
+    "inStock": true,
+    "tag": "Weekly Deal",
+    "visualForm": "perfume",
+    "imageUrl": "https://cdn.shopify.com/s/files/1/0504/5239/8270/files/41252_001_ful_31b1f999-ac7e-4a0a-b1e4-403430339501.jpg",
+    "galleryImages": [
+      "https://cdn.shopify.com/s/files/1/0504/5239/8270/files/41252_001_ful_31b1f999-ac7e-4a0a-b1e4-403430339501.jpg",
+      "https://cdn.shopify.com/s/files/1/0504/5239/8270/files/41242_001_ful_4fd81c79-d971-4084-b4f4-4e07f6a11f4c.jpg"
+    ],
+    "surfaceTone": "#F7F5EE",
+    "accentTone": "#B4914B",
+    "description": "Riva Solare whisks your senses away to the Italian Riviera, where the azure-blue sea shimmers under sunlit skies. It begins with a lively splash of tart Calabrian bergamot. Crafted solely for Bvlgari, this fresh new note captures the special aura of both the Italian Riviera and the Maison itself. The citrus wave then ebbs, taken over by sun-kissed notes of orange blossom.",
+    "howToUse": "Mist lightly onto warm pulse points at the wrists, neck, and collarbones without rubbing.",
+    "keyIngredients": [
+      "Â Bergamot",
+      "Neroli",
+      "Citrus Floral"
+    ],
+    "variants": [
+      {
+        "label": "100 ml",
+        "price": 13340,
+        "mrp": 23000
+      },
+      {
+        "label": "50 ml",
+        "price": 8613,
+        "mrp": 14850
+      }
+    ]
+  },
+  {
+    "id": "bf-2625",
+    "slug": "bvlgari-chill-sole",
+    "brand": "BVLGARI",
+    "name": "Allegra Chill & Sole Eau de Parfum",
+    "subtitle": "100 ml · Â Italian lemon essence, Neroli essence, Floral Citrus",
+    "category": "fragrance",
+    "subCategory": "Eau de Parfum",
+    "price": 12650,
+    "mrp": 23000,
+    "rating": 4.8,
+    "reviewCount": 98,
+    "inStock": true,
+    "tag": "New",
+    "visualForm": "perfume",
+    "imageUrl": "https://cdn.shopify.com/s/files/1/0504/5239/8270/files/42277_204_ful_628cedd8-e9fc-46b3-a641-4b1c9a85cc71.jpg",
+    "galleryImages": [
+      "https://cdn.shopify.com/s/files/1/0504/5239/8270/files/42277_204_ful_628cedd8-e9fc-46b3-a641-4b1c9a85cc71.jpg",
+      "https://cdn.shopify.com/s/files/1/0504/5239/8270/files/42278_204_ful_485c6b69-393c-41ec-a246-4f0e46a6444b.jpg"
+    ],
+    "surfaceTone": "#F7F5EE",
+    "accentTone": "#B4914B",
+    "description": "The Bvlgari Allegra Chill & Sole inspires a desire to rediscover and reveal one's innermost self in a lavish Eau de Parfum crafted by Master Perfumer Jacques Cavallier. This bold composition combines the dazzling brilliance of neroli and its green, flamboyant floral side, with fresh notes of citrus, orange blossom and petitgrain, to culminate in a final caress.",
+    "howToUse": "Mist lightly onto warm pulse points at the wrists, neck, and collarbones without rubbing.",
+    "keyIngredients": [
+      "Â Italian lemon essence",
+      "Neroli essence",
+      "Floral Citrus"
+    ],
+    "variants": [
+      {
+        "label": "100 ml",
+        "price": 12650,
+        "mrp": 23000
+      },
+      {
+        "label": "50 ml",
+        "price": 8168,
+        "mrp": 14850
+      }
+    ]
+  },
+  {
+    "id": "bf-2626",
+    "slug": "bvlgari-rock-n-rome",
+    "brand": "BVLGARI",
+    "name": "Allegra Rock'n'Rome Eau de Parfum",
+    "subtitle": "100 ml · Â Osmanthus, Benzoin, Ambery",
+    "category": "fragrance",
+    "subCategory": "Eau de Parfum",
+    "price": 16100,
+    "mrp": 23000,
+    "rating": 4.9,
+    "reviewCount": 115,
+    "inStock": true,
+    "tag": "Bestseller",
+    "visualForm": "perfume",
+    "imageUrl": "https://cdn.shopify.com/s/files/1/0504/5239/8270/files/41249_001_ful_e5f29d5e-1f4a-4e35-a3ed-2764ed0433c7.jpg",
+    "galleryImages": [
+      "https://cdn.shopify.com/s/files/1/0504/5239/8270/files/41249_001_ful_e5f29d5e-1f4a-4e35-a3ed-2764ed0433c7.jpg",
+      "https://cdn.shopify.com/s/files/1/0504/5239/8270/files/41239_001_ful_19ff1d2f-3420-47c4-a7cd-6d30b0721dfb.jpg"
+    ],
+    "surfaceTone": "#F7F5EE",
+    "accentTone": "#B4914B",
+    "description": "Rock'n'Rome immortalises the intimacy of a spritz shared with a loved one in a floral amber fragrance. Like a fizzy cocktail, it begins with those effervescent, sparkling zesty notes. Osmanthus and apricot notes come together to form the fragrance's floral-fruity aroma. Then, the olfactory cocktail tapers into sweet benzoin gum.",
+    "howToUse": "Mist lightly onto warm pulse points at the wrists, neck, and collarbones without rubbing.",
+    "keyIngredients": [
+      "Â Osmanthus",
+      "Benzoin",
+      "Ambery"
+    ],
+    "variants": [
+      {
+        "label": "100 ml",
+        "price": 16100,
+        "mrp": 23000
+      },
+      {
+        "label": "50 ml",
+        "price": 10395,
+        "mrp": 14850
+      }
+    ]
+  },
+  {
+    "id": "bf-2627",
+    "slug": "bvlgari-passeggiata",
+    "brand": "BVLGARI",
+    "name": "Allegra Passeggiata Eau de Parfum",
+    "subtitle": "100 ml · Musk, Fine Bergamot & Citrus, Velvet Rose & Jasmine",
+    "category": "fragrance",
+    "subCategory": "Eau de Parfum",
+    "price": 15640,
+    "mrp": 23000,
+    "rating": 4.6,
+    "reviewCount": 132,
+    "inStock": true,
+    "tag": "Luxury",
+    "visualForm": "perfume",
+    "imageUrl": "https://cdn.shopify.com/s/files/1/0504/5239/8270/files/41968_001_e0720296-dcee-4371-8dcc-41880724178f.jpg",
+    "galleryImages": [
+      "https://cdn.shopify.com/s/files/1/0504/5239/8270/files/41968_001_e0720296-dcee-4371-8dcc-41880724178f.jpg",
+      "https://cdn.shopify.com/s/files/1/0504/5239/8270/files/41967_001_ful_35956d5c-58c6-405e-87e2-78e18e9a2b63.jpg"
+    ],
+    "surfaceTone": "#F7F5EE",
+    "accentTone": "#B4914B",
+    "description": "Bvlgari ALLEGRA Passeggiata Eau de Parfum invites you to take a delightful stroll around the city. It radiates the flamboyant scents of an extraordinary flower, blossoming both morning and evening: ylang-ylang, which shines at the heart of the fragrance.",
+    "howToUse": "Mist lightly onto warm pulse points at the wrists, neck, and collarbones without rubbing.",
+    "keyIngredients": [
+      "Musk",
+      "Fine Bergamot & Citrus",
+      "Velvet Rose & Jasmine",
+      "Warm Amber & Sandalwood"
+    ],
+    "variants": [
+      {
+        "label": "100 ml",
+        "price": 15640,
+        "mrp": 23000
+      },
+      {
+        "label": "50 ml",
+        "price": 10098,
+        "mrp": 14850
+      }
+    ]
+  },
+  {
+    "id": "bf-2628",
+    "slug": "bvlgari-spettacolore",
+    "brand": "BVLGARI",
+    "name": "Allegra Spettacolore Eau de Parfum",
+    "subtitle": "100 ml · Â Iris, Myrrh, Ambery",
+    "category": "fragrance",
+    "subCategory": "Eau de Parfum",
+    "price": 14950,
+    "mrp": 23000,
+    "rating": 4.7,
+    "reviewCount": 149,
+    "inStock": true,
+    "tag": "Weekly Deal",
+    "visualForm": "perfume",
+    "imageUrl": "https://cdn.shopify.com/s/files/1/0504/5239/8270/files/41554_204_ful_df98a80a-5bf3-4a73-b720-3f7a3607405e.jpg",
+    "galleryImages": [
+      "https://cdn.shopify.com/s/files/1/0504/5239/8270/files/41554_204_ful_df98a80a-5bf3-4a73-b720-3f7a3607405e.jpg",
+      "https://cdn.shopify.com/s/files/1/0504/5239/8270/files/41555_204_ful_ae5dee3a-a5a9-45ac-b20e-cf6564eb621a.jpg"
+    ],
+    "surfaceTone": "#F7F5EE",
+    "accentTone": "#B4914B",
+    "description": "A contrasted oriental signature that incarnates the enchantment of the magic and beauty of “La Festa Della Luce”",
+    "howToUse": "Mist lightly onto warm pulse points at the wrists, neck, and collarbones without rubbing.",
+    "keyIngredients": [
+      "Â Iris",
+      "Myrrh",
+      "Ambery"
+    ],
+    "variants": [
+      {
+        "label": "100 ml",
+        "price": 14950,
+        "mrp": 23000
+      },
+      {
+        "label": "50 ml",
+        "price": 9653,
+        "mrp": 14850
+      }
+    ]
+  },
+  {
+    "id": "bf-2629",
+    "slug": "bvlgari-ma-magnifica",
+    "brand": "BVLGARI",
+    "name": "Allegra Ma'magnifica Eau de Parfum",
+    "subtitle": "100 ml · Fine Bergamot & Citrus, Velvet Rose & Jasmine, Warm Amber & Sandalwood",
+    "category": "fragrance",
+    "subCategory": "Eau de Parfum",
+    "price": 14260,
+    "mrp": 23000,
+    "rating": 4.8,
+    "reviewCount": 26,
+    "inStock": true,
+    "tag": "New",
+    "visualForm": "perfume",
+    "imageUrl": "https://cdn.shopify.com/s/files/1/0504/5239/8270/files/41608_001_990c91d5-f4ee-4a3b-9f94-fb0ee898dc7a.jpg",
+    "galleryImages": [
+      "https://cdn.shopify.com/s/files/1/0504/5239/8270/files/41608_001_990c91d5-f4ee-4a3b-9f94-fb0ee898dc7a.jpg",
+      "https://cdn.shopify.com/s/files/1/0504/5239/8270/files/41609_201_e9fc540d-6cc9-48eb-83c0-e5e52f6a0212.jpg"
+    ],
+    "surfaceTone": "#F7F5EE",
+    "accentTone": "#B4914B",
+    "description": "Bvlgari Allegra Ma'magnifica is a majestic floral woody scent that pays tribute to the beauty and alluring warmth of Italian women.",
+    "howToUse": "Mist lightly onto warm pulse points at the wrists, neck, and collarbones without rubbing.",
+    "keyIngredients": [
+      "Fine Bergamot & Citrus",
+      "Velvet Rose & Jasmine",
+      "Warm Amber & Sandalwood",
+      "Signature Musk Accord"
+    ],
+    "variants": [
+      {
+        "label": "100 ml",
+        "price": 14260,
+        "mrp": 23000
+      },
+      {
+        "label": "50 ml",
+        "price": 9207,
+        "mrp": 14850
+      }
+    ]
+  },
+  {
+    "id": "bf-2630",
+    "slug": "bvlgari-bergamot",
+    "brand": "BVLGARI",
+    "name": "Bergamot Eau de Parfum (40 ml)",
+    "subtitle": "40 ml · Fine Bergamot & Citrus, Velvet Rose & Jasmine, Warm Amber & Sandalwood",
+    "category": "fragrance",
+    "subCategory": "Eau de Parfum",
+    "price": 9840,
+    "mrp": 16400,
+    "rating": 4.9,
+    "reviewCount": 43,
+    "inStock": true,
+    "tag": "Bestseller",
+    "visualForm": "perfume",
+    "imageUrl": "https://cdn.shopify.com/s/files/1/0504/5239/8270/files/41277_001_ful.jpg",
+    "galleryImages": [
+      "https://cdn.shopify.com/s/files/1/0504/5239/8270/files/41277_001_ful.jpg",
+      "https://cdn.shopify.com/s/files/1/0504/5239/8270/files/41277_002_ful.jpg",
+      "https://cdn.shopify.com/s/files/1/0504/5239/8270/files/41277_004_ful.jpg",
+      "https://cdn.shopify.com/s/files/1/0504/5239/8270/files/41277_206_ful.jpg"
+    ],
+    "surfaceTone": "#F7F5EE",
+    "accentTone": "#B4914B",
+    "description": "The citrus essence of Magnifying Bergamot bursts with sunny energy. To achieve this particularly bright distillation, Calabrian bergamot is harvested when perfectly ripe. The freshly picked bergamot contains sweet and crisp notes. Distilled to retain the fruit's multi-faceted freshness, Magnifying Bergamot exudes the upbeat promise of a gorgeous summer day.",
+    "howToUse": "Mist lightly onto warm pulse points at the wrists, neck, and collarbones without rubbing.",
+    "keyIngredients": [
+      "Fine Bergamot & Citrus",
+      "Velvet Rose & Jasmine",
+      "Warm Amber & Sandalwood",
+      "Signature Musk Accord"
+    ],
+    "variants": [
+      {
+        "label": "40 ml",
+        "price": 9840,
+        "mrp": 16400
+      }
+    ]
+  },
+  {
+    "id": "bf-2631",
+    "slug": "bvlgari-musk-2",
+    "brand": "BVLGARI",
+    "name": "Musk Eau de Parfum (40 ml)",
+    "subtitle": "40 ml · Fine Bergamot & Citrus, Velvet Rose & Jasmine, Warm Amber & Sandalwood",
+    "category": "fragrance",
+    "subCategory": "Eau de Parfum",
+    "price": 9512,
+    "mrp": 16400,
+    "rating": 4.6,
+    "reviewCount": 60,
+    "inStock": true,
+    "tag": "Luxury",
+    "visualForm": "perfume",
+    "imageUrl": "https://cdn.shopify.com/s/files/1/0504/5239/8270/files/41273_001_ful.jpg",
+    "galleryImages": [
+      "https://cdn.shopify.com/s/files/1/0504/5239/8270/files/41273_001_ful.jpg",
+      "https://cdn.shopify.com/s/files/1/0504/5239/8270/files/41273_003_ful.jpg",
+      "https://cdn.shopify.com/s/files/1/0504/5239/8270/files/41273_005_ful.jpg",
+      "https://cdn.shopify.com/s/files/1/0504/5239/8270/files/41273_206_ful.jpg"
+    ],
+    "surfaceTone": "#F7F5EE",
+    "accentTone": "#B4914B",
+    "description": "The warm and sultry essence of Magnifying Musk is inspired by the intimate feel of touch. Made with ambrette, the deceptively simple musk reveals a sophisticated radiance. With its strikingly expressive luminosity, Magnifying Musk recalls the unbridled joy of an embrace.",
+    "howToUse": "Mist lightly onto warm pulse points at the wrists, neck, and collarbones without rubbing.",
+    "keyIngredients": [
+      "Fine Bergamot & Citrus",
+      "Velvet Rose & Jasmine",
+      "Warm Amber & Sandalwood",
+      "Signature Musk Accord"
+    ],
+    "variants": [
+      {
+        "label": "40 ml",
+        "price": 9512,
+        "mrp": 16400
+      }
+    ]
+  },
+  {
+    "id": "bf-2632",
+    "slug": "bvlgari-patchouli-2",
+    "brand": "BVLGARI",
+    "name": "Patchouli Eau de Parfum (40 ml)",
+    "subtitle": "40 ml · Fine Bergamot & Citrus, Velvet Rose & Jasmine, Warm Amber & Sandalwood",
+    "category": "fragrance",
+    "subCategory": "Eau de Parfum",
+    "price": 9020,
+    "mrp": 16400,
+    "rating": 4.7,
+    "reviewCount": 77,
+    "inStock": true,
+    "tag": "Weekly Deal",
+    "visualForm": "perfume",
+    "imageUrl": "https://cdn.shopify.com/s/files/1/0504/5239/8270/files/41281_001_ful.jpg",
+    "galleryImages": [
+      "https://cdn.shopify.com/s/files/1/0504/5239/8270/files/41281_001_ful.jpg",
+      "https://cdn.shopify.com/s/files/1/0504/5239/8270/files/41281_003_ful.jpg",
+      "https://cdn.shopify.com/s/files/1/0504/5239/8270/files/41281_004_ful.jpg",
+      "https://cdn.shopify.com/s/files/1/0504/5239/8270/files/41281_206_ful.jpg"
+    ],
+    "surfaceTone": "#F7F5EE",
+    "accentTone": "#B4914B",
+    "description": "The elegant essence of Magnifying Patchouli enchants with its stark sensuality. Made with patchouli sourced from Indonesia, the opulent distillation is of unprecedented quality, freed of any dark, earthy notes by the exclusive fractionation process. Enriched with woody and chypre facets, Magnifying Patchouli is exquisite and powerful in its seduction.",
+    "howToUse": "Mist lightly onto warm pulse points at the wrists, neck, and collarbones without rubbing.",
+    "keyIngredients": [
+      "Fine Bergamot & Citrus",
+      "Velvet Rose & Jasmine",
+      "Warm Amber & Sandalwood",
+      "Signature Musk Accord"
+    ],
+    "variants": [
+      {
+        "label": "40 ml",
+        "price": 9020,
+        "mrp": 16400
+      }
+    ]
+  },
+  {
+    "id": "bf-2633",
+    "slug": "bvlgari-rose-1",
+    "brand": "BVLGARI",
+    "name": "Rose Eau de Parfum (40 ml)",
+    "subtitle": "40 ml · Fine Bergamot & Citrus, Velvet Rose & Jasmine, Warm Amber & Sandalwood",
+    "category": "fragrance",
+    "subCategory": "Eau de Parfum",
+    "price": 11480,
+    "mrp": 16400,
+    "rating": 4.8,
+    "reviewCount": 94,
+    "inStock": true,
+    "tag": "New",
+    "visualForm": "perfume",
+    "imageUrl": "https://cdn.shopify.com/s/files/1/0504/5239/8270/files/41282_001_ful.jpg",
+    "galleryImages": [
+      "https://cdn.shopify.com/s/files/1/0504/5239/8270/files/41282_001_ful.jpg",
+      "https://cdn.shopify.com/s/files/1/0504/5239/8270/files/41282_003_ful.jpg",
+      "https://cdn.shopify.com/s/files/1/0504/5239/8270/files/41282_004_ful.jpg",
+      "https://cdn.shopify.com/s/files/1/0504/5239/8270/files/41282_206_ful.jpg"
+    ],
+    "surfaceTone": "#F7F5EE",
+    "accentTone": "#B4914B",
+    "description": "The floral essence of Magnifying Rose entices with a velvety and voluptuous intensity. Unlike a classic, powdery rose, this blend of Bvlgarian and Turkish roses boasts a remarkable radiance, thanks to the unique fragmentation of essential oils with an unusual distillation process. With a sparkle refined by subtle woody notes, Magnifying Rose delivers a luscious bouquet brimming with love's boundless optimism.",
+    "howToUse": "Mist lightly onto warm pulse points at the wrists, neck, and collarbones without rubbing.",
+    "keyIngredients": [
+      "Fine Bergamot & Citrus",
+      "Velvet Rose & Jasmine",
+      "Warm Amber & Sandalwood",
+      "Signature Musk Accord"
+    ],
+    "variants": [
+      {
+        "label": "40 ml",
+        "price": 11480,
+        "mrp": 16400
+      }
+    ]
+  },
+  {
+    "id": "bf-2634",
+    "slug": "bvlgari-neroli",
+    "brand": "BVLGARI",
+    "name": "Neroli Eau de Parfum (40 ml)",
+    "subtitle": "40 ml · Fine Bergamot & Citrus, Velvet Rose & Jasmine, Warm Amber & Sandalwood",
+    "category": "fragrance",
+    "subCategory": "Eau de Parfum",
+    "price": 11152,
+    "mrp": 16400,
+    "rating": 4.9,
+    "reviewCount": 111,
+    "inStock": true,
+    "tag": "Bestseller",
+    "visualForm": "perfume",
+    "imageUrl": "https://cdn.shopify.com/s/files/1/0504/5239/8270/files/42285_201_ful.jpg",
+    "galleryImages": [
+      "https://cdn.shopify.com/s/files/1/0504/5239/8270/files/42285_201_ful.jpg",
+      "https://cdn.shopify.com/s/files/1/0504/5239/8270/files/42285_204_ful.jpg"
+    ],
+    "surfaceTone": "#F7F5EE",
+    "accentTone": "#B4914B",
+    "description": "The floral Magnifying Neroli Essence expresses all the soft and luminous facets of neroli crafted by Master Perfumer Jacques Cavallier. A bold and sparkling interpretation of intense freshness introducing unexpected nuances of green with invigorating and tender vivacity.",
+    "howToUse": "Mist lightly onto warm pulse points at the wrists, neck, and collarbones without rubbing.",
+    "keyIngredients": [
+      "Fine Bergamot & Citrus",
+      "Velvet Rose & Jasmine",
+      "Warm Amber & Sandalwood",
+      "Signature Musk Accord"
+    ],
+    "variants": [
+      {
+        "label": "40 ml",
+        "price": 11152,
+        "mrp": 16400
+      }
+    ]
+  },
+  {
+    "id": "bf-2635",
+    "slug": "bvlgari-myrrh",
+    "brand": "BVLGARI",
+    "name": "Myrrh Eau de Parfum (40 ml)",
+    "subtitle": "40 ml · Fine Bergamot & Citrus, Velvet Rose & Jasmine, Warm Amber & Sandalwood",
+    "category": "fragrance",
+    "subCategory": "Eau de Parfum",
+    "price": 10660,
+    "mrp": 16400,
+    "rating": 4.6,
+    "reviewCount": 128,
+    "inStock": true,
+    "tag": "Luxury",
+    "visualForm": "perfume",
+    "imageUrl": "https://cdn.shopify.com/s/files/1/0504/5239/8270/files/41551_201_ful.jpg",
+    "galleryImages": [
+      "https://cdn.shopify.com/s/files/1/0504/5239/8270/files/41551_201_ful.jpg",
+      "https://cdn.shopify.com/s/files/1/0504/5239/8270/files/41551_203_ful.jpg",
+      "https://cdn.shopify.com/s/files/1/0504/5239/8270/files/41551_204_ful.jpg",
+      "https://cdn.shopify.com/s/files/1/0504/5239/8270/files/41551_207_ful.jpg"
+    ],
+    "surfaceTone": "#F7F5EE",
+    "accentTone": "#B4914B",
+    "description": "The mysterious magnifying myrrh envelops your Eau de Parfum in an ambery veil.",
+    "howToUse": "Mist lightly onto warm pulse points at the wrists, neck, and collarbones without rubbing.",
+    "keyIngredients": [
+      "Fine Bergamot & Citrus",
+      "Velvet Rose & Jasmine",
+      "Warm Amber & Sandalwood",
+      "Signature Musk Accord"
+    ],
+    "variants": [
+      {
+        "label": "40 ml",
+        "price": 10660,
+        "mrp": 16400
+      }
+    ]
+  },
+  {
+    "id": "bf-2636",
+    "slug": "bvlgari-dolceestasi",
+    "brand": "BVLGARI",
+    "name": "Allegra DolceEstasi Eau de Parfum",
+    "subtitle": "100 ml · Â Musk, Heliotrope, Floral Poudre",
+    "category": "fragrance",
+    "subCategory": "Eau de Parfum",
+    "price": 14260,
+    "mrp": 23000,
+    "rating": 4.7,
+    "reviewCount": 145,
+    "inStock": true,
+    "tag": "Weekly Deal",
+    "visualForm": "perfume",
+    "imageUrl": "https://cdn.shopify.com/s/files/1/0504/5239/8270/files/41240_001_ful_b91426ad-73f7-4bfb-9009-fd1e74479cfb.jpg",
+    "galleryImages": [
+      "https://cdn.shopify.com/s/files/1/0504/5239/8270/files/41240_001_ful_b91426ad-73f7-4bfb-9009-fd1e74479cfb.jpg",
+      "https://cdn.shopify.com/s/files/1/0504/5239/8270/files/41250_001_ful_d7461f2c-4737-467c-839e-f7dc9b91fa6b.jpg"
+    ],
+    "surfaceTone": "#F7F5EE",
+    "accentTone": "#B4914B",
+    "description": "Dolce Estasi is a dreamy floral gourmand fragrance that evokes wondrous childhood memories. Replete with delicate notes, the fragrance centres on a heliotrope accord, a powdery floral with the irresistible creaminess of a dessert. The zest of Italian citrus fruit enhances its femininity, and the blend of musky notes at the end gives it a smooth, powdery finish.",
+    "howToUse": "Mist lightly onto warm pulse points at the wrists, neck, and collarbones without rubbing.",
+    "keyIngredients": [
+      "Â Musk",
+      "Heliotrope",
+      "Floral Poudre"
+    ],
+    "variants": [
+      {
+        "label": "100 ml",
+        "price": 14260,
+        "mrp": 23000
+      },
+      {
+        "label": "50 ml",
+        "price": 9207,
+        "mrp": 14850
+      }
+    ]
+  },
+  {
+    "id": "bf-2637",
+    "slug": "bvlgari-vanilla",
+    "brand": "BVLGARI",
+    "name": "Vanilla Eau de Parfum (40 ml)",
+    "subtitle": "40 ml · Fine Bergamot & Citrus, Velvet Rose & Jasmine, Warm Amber & Sandalwood",
+    "category": "fragrance",
+    "subCategory": "Eau de Parfum",
+    "price": 9840,
+    "mrp": 16400,
+    "rating": 4.8,
+    "reviewCount": 162,
+    "inStock": true,
+    "tag": "New",
+    "visualForm": "perfume",
+    "imageUrl": "https://cdn.shopify.com/s/files/1/0504/5239/8270/files/41283_001_ful.jpg",
+    "galleryImages": [
+      "https://cdn.shopify.com/s/files/1/0504/5239/8270/files/41283_001_ful.jpg",
+      "https://cdn.shopify.com/s/files/1/0504/5239/8270/files/41283_003_ful.jpg",
+      "https://cdn.shopify.com/s/files/1/0504/5239/8270/files/41283_004_ful.jpg",
+      "https://cdn.shopify.com/s/files/1/0504/5239/8270/files/41283_206_ful.jpg"
+    ],
+    "surfaceTone": "#F7F5EE",
+    "accentTone": "#B4914B",
+    "description": "Made with vanilla beans imported from Madagascar, the delicately sweet essence of Magnifying Vanilla it utterly tantalising. To bring out the fruit's more complex and nuanced facets, it's dried in the sun. Raw, leathery and sensual notes culminate in an addictive aroma, and Magnifying Vanilla ignites an irresistible attraction.",
+    "howToUse": "Mist lightly onto warm pulse points at the wrists, neck, and collarbones without rubbing.",
+    "keyIngredients": [
+      "Fine Bergamot & Citrus",
+      "Velvet Rose & Jasmine",
+      "Warm Amber & Sandalwood",
+      "Signature Musk Accord"
+    ],
+    "variants": [
+      {
+        "label": "40 ml",
+        "price": 9840,
+        "mrp": 16400
+      }
+    ]
+  },
+  {
+    "id": "bf-2638",
+    "slug": "bvlgari-le-gemme-tygar-extrait-125ml",
+    "brand": "BVLGARI",
+    "name": "Le Gemme Tygar Extrait",
+    "subtitle": "125 ml · Grapefruit Accord, Ambergris Accord",
+    "category": "fragrance",
+    "subCategory": "Eau de Parfum",
+    "price": 28101,
+    "mrp": 48450,
+    "rating": 4.9,
+    "reviewCount": 39,
+    "inStock": true,
+    "tag": "Bestseller",
+    "visualForm": "perfume",
+    "imageUrl": "https://cdn.shopify.com/s/files/1/0504/5239/8270/files/LeGemme_Tygar_Extrait_125ml_pack_1639x1639_jpg.jpg",
+    "galleryImages": [
+      "https://cdn.shopify.com/s/files/1/0504/5239/8270/files/LeGemme_Tygar_Extrait_125ml_pack_1639x1639_jpg.jpg",
+      "https://cdn.shopify.com/s/files/1/0504/5239/8270/files/LeGemme_Tygar_Extrait_125ml_pack_outerpack_1639x1639_jpg.jpg",
+      "https://cdn.shopify.com/s/files/1/0504/5239/8270/files/P-25_LeGemme_Tygar_Extrait_Ingredients_2000x2000_jpg.jpg"
+    ],
+    "surfaceTone": "#F7F5EE",
+    "accentTone": "#B4914B",
+    "description": "Discover Bvlgari Le Gemme Tygar Extrait, an ultimately sophisticated fragrance that intensifies the duality of the citrus woody notes with refined depth and sensuality, crafted from accords of intense grapefruit and superb ambergris.",
+    "howToUse": "Mist lightly onto warm pulse points at the wrists, neck, and collarbones without rubbing.",
+    "keyIngredients": [
+      "Grapefruit Accord",
+      "Ambergris Accord"
+    ],
+    "variants": [
+      {
+        "label": "125 ml",
+        "price": 28101,
+        "mrp": 48450
+      },
+      {
+        "label": "60 ml",
+        "price": 19836,
+        "mrp": 34200
+      }
+    ]
+  },
+  {
+    "id": "bf-2639",
+    "slug": "bvlgari-baciami",
+    "brand": "BVLGARI",
+    "name": "Allegra Baciami Eau de Parfum",
+    "subtitle": "100 ml · Gardenia accord, Vanilla essence, Ambery",
+    "category": "fragrance",
+    "subCategory": "Eau de Parfum",
+    "price": 12650,
+    "mrp": 23000,
+    "rating": 4.6,
+    "reviewCount": 56,
+    "inStock": true,
+    "tag": "Luxury",
+    "visualForm": "perfume",
+    "imageUrl": "https://cdn.shopify.com/s/files/1/0504/5239/8270/files/41603_201_ful.jpg",
+    "galleryImages": [
+      "https://cdn.shopify.com/s/files/1/0504/5239/8270/files/41603_201_ful.jpg",
+      "https://cdn.shopify.com/s/files/1/0504/5239/8270/files/41604_204_ful.jpg",
+      "https://cdn.shopify.com/s/files/1/0504/5239/8270/files/41604_202_ful.jpg",
+      "https://cdn.shopify.com/s/files/1/0504/5239/8270/files/41604_203_ful.jpg"
+    ],
+    "surfaceTone": "#F7F5EE",
+    "accentTone": "#B4914B",
+    "description": "Bvlgari Allegra immerses you in the romance of Italy, a wellspring of iconic love affairs. Bottling this pulse-racing passion, Bvlgari Allegra teases, exclaiming Baciami or “kiss me!” and exalts Italian seduction in an irresistible floral amber uniting in a headlong rush of gardenia accord and vanilla, a token of indelible Italian love. Your personalised scent experience starts here.",
+    "howToUse": "Mist lightly onto warm pulse points at the wrists, neck, and collarbones without rubbing.",
+    "keyIngredients": [
+      "Gardenia accord",
+      "Vanilla essence",
+      "Ambery"
+    ],
+    "variants": [
+      {
+        "label": "100 ml",
+        "price": 12650,
+        "mrp": 23000
+      },
+      {
+        "label": "50 ml",
+        "price": 8168,
+        "mrp": 14850
+      }
+    ]
+  },
+  {
+    "id": "bf-2640",
+    "slug": "bvlgari-sandalwood",
+    "brand": "BVLGARI",
+    "name": "Sandalwood Eau de Parfum (40 ml)",
+    "subtitle": "40 ml · Fine Bergamot & Citrus, Velvet Rose & Jasmine, Warm Amber & Sandalwood",
+    "category": "fragrance",
+    "subCategory": "Eau de Parfum",
+    "price": 11480,
+    "mrp": 16400,
+    "rating": 4.7,
+    "reviewCount": 73,
+    "inStock": true,
+    "tag": "Weekly Deal",
+    "visualForm": "perfume",
+    "imageUrl": "https://cdn.shopify.com/s/files/1/0504/5239/8270/files/41732_001_ful.jpg",
+    "galleryImages": [
+      "https://cdn.shopify.com/s/files/1/0504/5239/8270/files/41732_001_ful.jpg",
+      "https://cdn.shopify.com/s/files/1/0504/5239/8270/files/41732_003_ful.png",
+      "https://cdn.shopify.com/s/files/1/0504/5239/8270/files/41732_005_ful.jpg"
+    ],
+    "surfaceTone": "#F7F5EE",
+    "accentTone": "#B4914B",
+    "description": "The precious magnifying sandalwood exalts your Eau de Toilette with an enveloping creamy veil.",
+    "howToUse": "Mist lightly onto warm pulse points at the wrists, neck, and collarbones without rubbing.",
+    "keyIngredients": [
+      "Fine Bergamot & Citrus",
+      "Velvet Rose & Jasmine",
+      "Warm Amber & Sandalwood",
+      "Signature Musk Accord"
+    ],
+    "variants": [
+      {
+        "label": "40 ml",
+        "price": 11480,
+        "mrp": 16400
+      }
+    ]
+  },
+  {
+    "id": "bf-2641",
+    "slug": "bvlgari-eau-parfumee-the-imperial-body-lotion",
+    "brand": "BVLGARI",
+    "name": "Eau Parfumee The Imperial Body Lotion (300 ml)",
+    "subtitle": "300 ml · Italian Citrus, Sri Lanka Black Tea Sfe Extract, isocetyl stearate",
+    "category": "fragrance",
+    "subCategory": "Body & Hair Mist",
+    "price": 5780,
+    "mrp": 8500,
+    "rating": 4.8,
+    "reviewCount": 90,
+    "inStock": true,
+    "tag": "New",
+    "visualForm": "lotion",
+    "imageUrl": "https://cdn.shopify.com/s/files/1/0504/5239/8270/files/EPTI_BodyLotion_pack.jpg",
+    "galleryImages": [
+      "https://cdn.shopify.com/s/files/1/0504/5239/8270/files/EPTI_BodyLotion_pack.jpg",
+      "https://cdn.shopify.com/s/files/1/0504/5239/8270/files/EPTI_BodyLotion_pack_outerpack.jpg",
+      "https://cdn.shopify.com/s/files/1/0504/5239/8270/files/DigitalPlatine_EPTB_2000x2000_1_c925007f-299d-4b85-b6eb-92e6647b8a0b.jpg",
+      "https://cdn.shopify.com/s/files/1/0504/5239/8270/files/DigitalPlatine_EPTI_2000x2000_2.jpg"
+    ],
+    "surfaceTone": "#F7F5EE",
+    "accentTone": "#B4914B",
+    "description": "Infused with the same spirit of contemporary Italian elegance, Bvlgari Hotels & Resorts are exceptional destinations that convey the excitement of the Bvlgari Maison, its timeless glamour, and its heritage as a magnificent Roman jeweler. It was in this spirit that Eau Parfumée Thé Impérial was born, translating the sophistication and harmony of these rare havens into a Bathline experience.",
+    "howToUse": "Smooth generously onto clean, dry skin after bathing for lasting hydration and a soft scented trail.",
+    "keyIngredients": [
+      "Italian Citrus",
+      "Sri Lanka Black Tea Sfe Extract",
+      "isocetyl stearate",
+      "caprylic"
+    ],
+    "variants": [
+      {
+        "label": "300 ml",
+        "price": 5780,
+        "mrp": 8500
+      }
+    ]
+  },
+  {
+    "id": "bf-2642",
+    "slug": "bvlgari-eau-parfumee-the-imperial-body-shower-gel",
+    "brand": "BVLGARI",
+    "name": "Eau Parfumee The Imperial Body Shower Gel (300 ml)",
+    "subtitle": "300 ml · Italian Citrus, Sri Lanka Black Tea Sfe Extract, sodium laureth sulfate",
+    "category": "fragrance",
+    "subCategory": "Body & Hair Mist",
+    "price": 4843,
+    "mrp": 7450,
+    "rating": 4.9,
+    "reviewCount": 107,
+    "inStock": true,
+    "tag": "Bestseller",
+    "visualForm": "lotion",
+    "imageUrl": "https://cdn.shopify.com/s/files/1/0504/5239/8270/files/EPTI_ShowerGel_pack_3bbe58b6-8443-43a1-93f7-19368358562a.jpg",
+    "galleryImages": [
+      "https://cdn.shopify.com/s/files/1/0504/5239/8270/files/EPTI_ShowerGel_pack_3bbe58b6-8443-43a1-93f7-19368358562a.jpg",
+      "https://cdn.shopify.com/s/files/1/0504/5239/8270/files/EPTI_ShowerGel_pack_outerpack_f623e9dd-b415-42b6-8a73-b6a7070af7d4.jpg",
+      "https://cdn.shopify.com/s/files/1/0504/5239/8270/files/DigitalPlatine_EPTB_2000x2000_1_cbfd2fae-c5c8-4a3b-8176-5653da652cdc.jpg",
+      "https://cdn.shopify.com/s/files/1/0504/5239/8270/files/DigitalPlatine_EPTI_2000x2000_1_3b8d3a2c-5fd4-4033-9ef5-eb5f0e7cf136.jpg"
+    ],
+    "surfaceTone": "#F7F5EE",
+    "accentTone": "#B4914B",
+    "description": "Infused with the same spirit of contemporary Italian elegance, Bvlgari Hotels & Resorts are exceptional destinations that convey the excitement of the Bvlgari Maison, its timeless glamour, and its heritage as a magnificent Roman jeweler. It was in this spirit that Eau Parfumée Thé Impérial was born, translating the sophistication and harmony of these rare havens into a Bathline experience.",
+    "howToUse": "Work into a rich lather on damp skin during bathing, massage gently, and rinse clean.",
+    "keyIngredients": [
+      "Italian Citrus",
+      "Sri Lanka Black Tea Sfe Extract",
+      "sodium laureth sulfate",
+      "cocamidopropyl betaine"
+    ],
+    "variants": [
+      {
+        "label": "300 ml",
+        "price": 4843,
+        "mrp": 7450
+      }
+    ]
+  }
+];
+
+export const NASOMATTO_IMPORT_PRODUCTS: Product[] = [
+  {
+    "id": "bf-2643",
+    "slug": "nasomatto-pardon",
+    "brand": "Nasomatto",
+    "name": "Pardon Extrait de Parfum (30 ml)",
+    "subtitle": "30 ml · Mangolia Flowers, Dark Chocolate, Tonka Bean",
+    "category": "fragrance",
+    "subCategory": "Eau de Parfum",
+    "price": 10416,
+    "mrp": 16800,
+    "rating": 4.6,
+    "reviewCount": 124,
+    "inStock": true,
+    "tag": "Luxury",
+    "visualForm": "perfume",
+    "imageUrl": "https://cdn.shopify.com/s/files/1/0504/5239/8270/products/Pardon.jpg",
+    "galleryImages": [
+      "https://cdn.shopify.com/s/files/1/0504/5239/8270/products/Pardon.jpg"
+    ],
+    "surfaceTone": "#F5F2EE",
+    "accentTone": "#78350F",
+    "description": "The fragrance aims to evoke the persuasion of utmost elegance and charm.Pardon challenges an inner dandy man who values everything artisanal. He is here not just to survive, he is here to thrive and show his style.A gentleman who has time to enjoy the beauty of life,who puts more into the world than he takes.This is a celebration of a life in style,masculine elegance and charm.",
+    "howToUse": "Mist lightly onto warm pulse points at the wrists, neck, and collarbones without rubbing.",
+    "keyIngredients": [
+      "Mangolia Flowers",
+      "Dark Chocolate",
+      "Tonka Bean",
+      "Cinnamon"
+    ],
+    "variants": [
+      {
+        "label": "30 ml",
+        "price": 10416,
+        "mrp": 16800
+      }
+    ]
+  },
+  {
+    "id": "bf-2644",
+    "slug": "nasomatto-blamage",
+    "brand": "Nasomatto",
+    "name": "Blamage Extrait de Parfum (30 ml)",
+    "subtitle": "30 ml · White Wood, Birch, Musk",
+    "category": "fragrance",
+    "subCategory": "Eau de Parfum",
+    "price": 10080,
+    "mrp": 16800,
+    "rating": 4.7,
+    "reviewCount": 141,
+    "inStock": true,
+    "tag": "Weekly Deal",
+    "visualForm": "perfume",
+    "imageUrl": "https://cdn.shopify.com/s/files/1/0504/5239/8270/products/Balmage.jpg",
+    "galleryImages": [
+      "https://cdn.shopify.com/s/files/1/0504/5239/8270/products/Balmage.jpg"
+    ],
+    "surfaceTone": "#F5F2EE",
+    "accentTone": "#78350F",
+    "description": "This fragrance is an unwise and unfortuante creation caused by bad judgemnt and care. Blamage is about the failure and the acknowledgement of it. It is about the renewal of one’s mindset. This fragrance is about accepting and moving on. This perfume is a masterful consequence of an intentional misconception, a scent of a perfect mistake.",
+    "howToUse": "Mist lightly onto warm pulse points at the wrists, neck, and collarbones without rubbing.",
+    "keyIngredients": [
+      "White Wood",
+      "Birch",
+      "Musk"
+    ],
+    "variants": [
+      {
+        "label": "30 ml",
+        "price": 10080,
+        "mrp": 16800
+      }
+    ]
+  },
+  {
+    "id": "bf-2645",
+    "slug": "nasomatto-nudiflorum",
+    "brand": "Nasomatto",
+    "name": "Nudiflorum Extrait de Parfum (30 ml)",
+    "subtitle": "30 ml · Aldehydes, Ozonic, Greens",
+    "category": "fragrance",
+    "subCategory": "Eau de Parfum",
+    "price": 9744,
+    "mrp": 16800,
+    "rating": 4.8,
+    "reviewCount": 158,
+    "inStock": true,
+    "tag": "New",
+    "visualForm": "perfume",
+    "imageUrl": "https://cdn.shopify.com/s/files/1/0504/5239/8270/products/Nudiflorum.jpg",
+    "galleryImages": [
+      "https://cdn.shopify.com/s/files/1/0504/5239/8270/products/Nudiflorum.jpg"
+    ],
+    "surfaceTone": "#F5F2EE",
+    "accentTone": "#78350F",
+    "description": "Nudiflorum is an olfactory intimacy. It's a result of a quest to find a vanishing point in nature, the translucence of our senses, nude desire.",
+    "howToUse": "Mist lightly onto warm pulse points at the wrists, neck, and collarbones without rubbing.",
+    "keyIngredients": [
+      "Aldehydes",
+      "Ozonic",
+      "Greens",
+      "Yellow Jasmine"
+    ],
+    "variants": [
+      {
+        "label": "30 ml",
+        "price": 9744,
+        "mrp": 16800
+      }
+    ]
+  },
+  {
+    "id": "bf-2646",
+    "slug": "nasomatto-sadonaso",
+    "brand": "Nasomatto",
+    "name": "Sadonaso Extrait de Parfum (30 ml)",
+    "subtitle": "30 ml · Fine Bergamot & Citrus, Velvet Rose & Jasmine, Warm Amber & Sandalwood",
+    "category": "fragrance",
+    "subCategory": "Eau de Parfum",
+    "price": 9240,
+    "mrp": 16800,
+    "rating": 4.9,
+    "reviewCount": 35,
+    "inStock": true,
+    "tag": "Bestseller",
+    "visualForm": "perfume",
+    "imageUrl": "https://cdn.shopify.com/s/files/1/0504/5239/8270/files/Sadonaso.jpg",
+    "galleryImages": [
+      "https://cdn.shopify.com/s/files/1/0504/5239/8270/files/Sadonaso.jpg"
+    ],
+    "surfaceTone": "#F5F2EE",
+    "accentTone": "#78350F",
+    "description": "This bottle of perfume is part of the project Nasomatto. There is no purpose in life beyond the pleasure of the senses. I have a secret desire that even i don’t know about, as i am constantly discovering a new one. I think that secret represents the true future. The Nose",
+    "howToUse": "Mist lightly onto warm pulse points at the wrists, neck, and collarbones without rubbing.",
+    "keyIngredients": [
+      "Fine Bergamot & Citrus",
+      "Velvet Rose & Jasmine",
+      "Warm Amber & Sandalwood",
+      "Signature Musk Accord"
+    ],
+    "variants": [
+      {
+        "label": "30 ml",
+        "price": 9240,
+        "mrp": 16800
+      }
+    ]
+  },
+  {
+    "id": "bf-2647",
+    "slug": "nasomatto-baraonda",
+    "brand": "Nasomatto",
+    "name": "Baraonda Extrait de Parfum (30 ml)",
+    "subtitle": "30 ml · Musk, Anbrette (Musk Mallow), Whiskey",
+    "category": "fragrance",
+    "subCategory": "Eau de Parfum",
+    "price": 11760,
+    "mrp": 16800,
+    "rating": 4.6,
+    "reviewCount": 52,
+    "inStock": true,
+    "tag": "Luxury",
+    "visualForm": "perfume",
+    "imageUrl": "https://cdn.shopify.com/s/files/1/0504/5239/8270/products/Baraonda.jpg",
+    "galleryImages": [
+      "https://cdn.shopify.com/s/files/1/0504/5239/8270/products/Baraonda.jpg"
+    ],
+    "surfaceTone": "#F5F2EE",
+    "accentTone": "#78350F",
+    "description": "It is the result of a quest, to evoke the powerful and mighty whisper of an olfactory stirring which magically rejoins the nothing and the everything. Baraonda is a spirit in a perfume bottle. A delicate and costly creation that blends the taste and the smell of a single malt whiskey, lucid dreaming and reality, burning Russian Red, personal actions and reactions.",
+    "howToUse": "Mist lightly onto warm pulse points at the wrists, neck, and collarbones without rubbing.",
+    "keyIngredients": [
+      "Musk",
+      "Anbrette (Musk Mallow)",
+      "Whiskey",
+      "Roase"
+    ],
+    "variants": [
+      {
+        "label": "30 ml",
+        "price": 11760,
+        "mrp": 16800
+      }
+    ]
+  },
+  {
+    "id": "bf-2648",
+    "slug": "nasomatto-fantamos",
+    "brand": "Nasomatto",
+    "name": "Fantomas Extrait de Parfum (30 ml)",
+    "subtitle": "30 ml · Hazelnut leaf, Raspberry, Calamus",
+    "category": "fragrance",
+    "subCategory": "Eau de Parfum",
+    "price": 11424,
+    "mrp": 16800,
+    "rating": 4.7,
+    "reviewCount": 69,
+    "inStock": true,
+    "tag": "Weekly Deal",
+    "visualForm": "perfume",
+    "imageUrl": "https://cdn.shopify.com/s/files/1/0504/5239/8270/products/Fantamos.jpg",
+    "galleryImages": [
+      "https://cdn.shopify.com/s/files/1/0504/5239/8270/products/Fantamos.jpg"
+    ],
+    "surfaceTone": "#F5F2EE",
+    "accentTone": "#78350F",
+    "description": "This bottle of perfume is part of the project Nasomatto. The fragrance is an elusive hint towards the transgressive act that has been carried out with an ease of a refined precision.",
+    "howToUse": "Mist lightly onto warm pulse points at the wrists, neck, and collarbones without rubbing.",
+    "keyIngredients": [
+      "Hazelnut leaf",
+      "Raspberry",
+      "Calamus",
+      "Cedar"
+    ],
+    "variants": [
+      {
+        "label": "30 ml",
+        "price": 11424,
+        "mrp": 16800
+      }
+    ]
+  },
+  {
+    "id": "bf-2649",
+    "slug": "nasomatto-absinth",
+    "brand": "Nasomatto",
+    "name": "Absinth Extrait de Parfum (30 ml)",
+    "subtitle": "30 ml · Â Green, Vetiver, Warm Wood",
+    "category": "fragrance",
+    "subCategory": "Eau de Parfum",
+    "price": 10920,
+    "mrp": 16800,
+    "rating": 4.8,
+    "reviewCount": 86,
+    "inStock": true,
+    "tag": "New",
+    "visualForm": "perfume",
+    "imageUrl": "https://cdn.shopify.com/s/files/1/0504/5239/8270/products/Absinth.jpg",
+    "galleryImages": [
+      "https://cdn.shopify.com/s/files/1/0504/5239/8270/products/Absinth.jpg"
+    ],
+    "surfaceTone": "#F5F2EE",
+    "accentTone": "#78350F",
+    "description": "The fragrance seems to evoke degrees of Hysteria. It is the result of a quest to stimulate irresponsible behaviour. Absinth is the most luxurious type of madness. Writer’s forbidden delight. An escapism through giggles straight into the center of hysteria where the true meaning of life lies.",
+    "howToUse": "Mist lightly onto warm pulse points at the wrists, neck, and collarbones without rubbing.",
+    "keyIngredients": [
+      "Â Green",
+      "Vetiver",
+      "Warm Wood",
+      "Woody Aromatic"
+    ],
+    "variants": [
+      {
+        "label": "30 ml",
+        "price": 10920,
+        "mrp": 16800
+      }
+    ]
+  },
+  {
+    "id": "bf-2650",
+    "slug": "nasomatto-duro",
+    "brand": "Nasomatto",
+    "name": "Duro Extrait de Parfum (30 ml)",
+    "subtitle": "30 ml · Spices, Woody Chypre",
+    "category": "fragrance",
+    "subCategory": "Eau de Parfum",
+    "price": 10416,
+    "mrp": 16800,
+    "rating": 4.9,
+    "reviewCount": 103,
+    "inStock": true,
+    "tag": "Bestseller",
+    "visualForm": "perfume",
+    "imageUrl": "https://cdn.shopify.com/s/files/1/0504/5239/8270/products/Duro.jpg",
+    "galleryImages": [
+      "https://cdn.shopify.com/s/files/1/0504/5239/8270/products/Duro.jpg"
+    ],
+    "surfaceTone": "#F5F2EE",
+    "accentTone": "#78350F",
+    "description": "The frangrance aims to enhance all the manifestations of male strength.Duro is a hypnotic scent that enhances all the manifestations of strength. The idea of pure masculinity, male sexual power and durability is captured in this bottle of a fragrance.",
+    "howToUse": "Mist lightly onto warm pulse points at the wrists, neck, and collarbones without rubbing.",
+    "keyIngredients": [
+      "Spices",
+      "Woody Chypre"
+    ],
+    "variants": [
+      {
+        "label": "30 ml",
+        "price": 10416,
+        "mrp": 16800
+      }
+    ]
+  },
+  {
+    "id": "bf-2651",
+    "slug": "nasomatto-china-white",
+    "brand": "Nasomatto",
+    "name": "China White Extrait de Parfum (30 ml)",
+    "subtitle": "30 ml · Rose, Powdery, Musk",
+    "category": "fragrance",
+    "subCategory": "Eau de Parfum",
+    "price": 10080,
+    "mrp": 16800,
+    "rating": 4.6,
+    "reviewCount": 120,
+    "inStock": true,
+    "tag": "Luxury",
+    "visualForm": "perfume",
+    "imageUrl": "https://cdn.shopify.com/s/files/1/0504/5239/8270/products/China-White.jpg",
+    "galleryImages": [
+      "https://cdn.shopify.com/s/files/1/0504/5239/8270/products/China-White.jpg"
+    ],
+    "surfaceTone": "#F5F2EE",
+    "accentTone": "#78350F",
+    "description": "The fragrance aims to uncover the treasure of a sentimental journey. It is the result of a quest to reveal the strength of fragility. This is an invitation to a journey to discover the strength of fragility. China White awakens the feeling of almighty and the fragility through olfaction. Precious white flowers meet hard woods and spices.",
+    "howToUse": "Mist lightly onto warm pulse points at the wrists, neck, and collarbones without rubbing.",
+    "keyIngredients": [
+      "Rose",
+      "Powdery",
+      "Musk",
+      "Floral Woody Musk"
+    ],
+    "variants": [
+      {
+        "label": "30 ml",
+        "price": 10080,
+        "mrp": 16800
+      }
+    ]
+  },
+  {
+    "id": "bf-2652",
+    "slug": "nasomatto-silver-musk",
+    "brand": "Nasomatto",
+    "name": "Silver Musk Extrait de Parfum (30 ml)",
+    "subtitle": "30 ml · Musk, Fine Bergamot & Citrus, Velvet Rose & Jasmine",
+    "category": "fragrance",
+    "subCategory": "Eau de Parfum",
+    "price": 9744,
+    "mrp": 16800,
+    "rating": 4.7,
+    "reviewCount": 137,
+    "inStock": true,
+    "tag": "Weekly Deal",
+    "visualForm": "perfume",
+    "imageUrl": "https://cdn.shopify.com/s/files/1/0504/5239/8270/products/SilverMusk.jpg",
+    "galleryImages": [
+      "https://cdn.shopify.com/s/files/1/0504/5239/8270/products/SilverMusk.jpg"
+    ],
+    "surfaceTone": "#F5F2EE",
+    "accentTone": "#78350F",
+    "description": "The fragrance aims to evoke super hero magnetism. It is the result of a quest for mercurial liquid love sensation. Silver Musk rolls onto the stage like a quicksilver, embodying the uncatchable dreams and fantasies.This fragrance captures a concept of an idol, a magnetism towards the excellence far away,unreachable and immensely admired, a mercurial love.",
+    "howToUse": "Mist lightly onto warm pulse points at the wrists, neck, and collarbones without rubbing.",
+    "keyIngredients": [
+      "Musk",
+      "Fine Bergamot & Citrus",
+      "Velvet Rose & Jasmine",
+      "Warm Amber & Sandalwood"
+    ],
+    "variants": [
+      {
+        "label": "30 ml",
+        "price": 9744,
+        "mrp": 16800
+      }
+    ]
+  }
+];
+
+export const PARFUMS_DE_MARLY_IMPORT_PRODUCTS: Product[] = [
+  {
+    "id": "bf-2653",
+    "slug": "parfums-de-marly-athenais",
+    "brand": "Parfums de Marly",
+    "name": "Athenais Eau de Parfum (75 ml)",
+    "subtitle": "75 ml · Neroli, Bergamot, Yuzu",
+    "category": "fragrance",
+    "subCategory": "Eau de Parfum",
+    "price": 16940,
+    "mrp": 30800,
+    "rating": 4.8,
+    "reviewCount": 154,
+    "inStock": true,
+    "tag": "New",
+    "visualForm": "perfume",
+    "imageUrl": "https://cdn.shopify.com/s/files/1/0504/5239/8270/files/1_cbb3c9e7-26e1-4c82-95ef-f24d51825be6.jpg",
+    "galleryImages": [
+      "https://cdn.shopify.com/s/files/1/0504/5239/8270/files/1_cbb3c9e7-26e1-4c82-95ef-f24d51825be6.jpg",
+      "https://cdn.shopify.com/s/files/1/0504/5239/8270/files/2_ecb80ed1-50b5-4141-abd1-c0105cbe4e2c.jpg",
+      "https://cdn.shopify.com/s/files/1/0504/5239/8270/files/3_47a34335-bfe5-4784-9526-c39b78ec1892.jpg"
+    ],
+    "surfaceTone": "#F4F5F8",
+    "accentTone": "#B48A3E",
+    "description": "Athénaïs opens with sparkling notes of neroli and yuzu, followed by a luminous heart of orange blossom, settling on a warm and addictive tonka bean powdery base. Flamboyant, charming and vivacious.",
+    "howToUse": "Mist lightly onto warm pulse points at the wrists, neck, and collarbones without rubbing.",
+    "keyIngredients": [
+      "Neroli",
+      "Bergamot",
+      "Yuzu",
+      "Orange Blossom"
+    ],
+    "variants": [
+      {
+        "label": "75 ml",
+        "price": 16940,
+        "mrp": 30800
+      }
+    ]
+  },
+  {
+    "id": "bf-2654",
+    "slug": "parfums-de-marly-castley",
+    "brand": "Parfums de Marly",
+    "name": "Castley Eau de Parfum",
+    "subtitle": "125 ml · Bergamot, Fresh Ginger, Black Pepper",
+    "category": "fragrance",
+    "subCategory": "Eau de Parfum",
+    "price": 25130,
+    "mrp": 35900,
+    "rating": 4.9,
+    "reviewCount": 31,
+    "inStock": true,
+    "tag": "Bestseller",
+    "visualForm": "perfume",
+    "imageUrl": "https://cdn.shopify.com/s/files/1/0504/5239/8270/files/PDM-NPM3000PV.jpg",
+    "galleryImages": [
+      "https://cdn.shopify.com/s/files/1/0504/5239/8270/files/PDM-NPM3000PV.jpg",
+      "https://cdn.shopify.com/s/files/1/0504/5239/8270/files/PDM-NPM3000PV_box.jpg",
+      "https://cdn.shopify.com/s/files/1/0504/5239/8270/files/PDM-NPM3003PV_6d92070e-dec1-4363-94d8-eff059860bc6.jpg",
+      "https://cdn.shopify.com/s/files/1/0504/5239/8270/files/PDM-NPM3003PV_box.jpg"
+    ],
+    "surfaceTone": "#F4F5F8",
+    "accentTone": "#B48A3E",
+    "description": "Thanks to meticulously selected high-end ingredients, Castley expresses the perfect balance between luminous freshness and spicy energy, reflecting a vigorous man always on the move. Breezy citrusy and mineral notes, contrast with rich spicy Timut Pepper, ambery Labdanum and noble Akigwalawood that unveil an intense side.",
+    "howToUse": "Mist lightly onto warm pulse points at the wrists, neck, and collarbones without rubbing.",
+    "keyIngredients": [
+      "Bergamot",
+      "Fresh Ginger",
+      "Black Pepper",
+      "Petitgrain Citronnier"
+    ],
+    "variants": [
+      {
+        "label": "125 ml",
+        "price": 25130,
+        "mrp": 35900
+      },
+      {
+        "label": "75 ml",
+        "price": 19600,
+        "mrp": 28000
+      }
+    ]
+  },
+  {
+    "id": "bf-2655",
+    "slug": "parfums-de-marly-perseus",
+    "brand": "Parfums de Marly",
+    "name": "Perseus Eau de Parfum",
+    "subtitle": "125 ml · Bergamot, Grapefruit, Blackcurrant Bud",
+    "category": "fragrance",
+    "subCategory": "Eau de Parfum",
+    "price": 23936,
+    "mrp": 35200,
+    "rating": 4.6,
+    "reviewCount": 48,
+    "inStock": true,
+    "tag": "Luxury",
+    "visualForm": "perfume",
+    "imageUrl": "https://cdn.shopify.com/s/files/1/0504/5239/8270/files/Perseus.jpg",
+    "galleryImages": [
+      "https://cdn.shopify.com/s/files/1/0504/5239/8270/files/Perseus.jpg"
+    ],
+    "surfaceTone": "#F4F5F8",
+    "accentTone": "#B48A3E",
+    "description": "Perseus is a luminous and refreshing creation, combined with a long-lasting sillage. The fragrance is characterized by a grapefruit citrus accord and a vetiver heart that come to life the moment they meet. The former immediately invigorates, its freshness electrifying the skin. At the same time the earthy facet of the vetiver is revealed, refined, comforting and sensual.",
+    "howToUse": "Mist lightly onto warm pulse points at the wrists, neck, and collarbones without rubbing.",
+    "keyIngredients": [
+      "Bergamot",
+      "Grapefruit",
+      "Blackcurrant Bud",
+      "Vetiver"
+    ],
+    "variants": [
+      {
+        "label": "125 ml",
+        "price": 23936,
+        "mrp": 35200
+      },
+      {
+        "label": "75 ml",
+        "price": 18088,
+        "mrp": 26600
+      }
+    ]
+  },
+  {
+    "id": "bf-2656",
+    "slug": "parfums-de-marly-godolphin",
+    "brand": "Parfums de Marly",
+    "name": "Godolphin Eau de Parfum (125 ml)",
+    "subtitle": "125 ml · Thyme, Saffron, Roses",
+    "category": "fragrance",
+    "subCategory": "Eau de Parfum",
+    "price": 22880,
+    "mrp": 35200,
+    "rating": 4.7,
+    "reviewCount": 65,
+    "inStock": true,
+    "tag": "Weekly Deal",
+    "visualForm": "perfume",
+    "imageUrl": "https://cdn.shopify.com/s/files/1/0504/5239/8270/products/Godolphin.jpg",
+    "galleryImages": [
+      "https://cdn.shopify.com/s/files/1/0504/5239/8270/products/Godolphin.jpg"
+    ],
+    "surfaceTone": "#F4F5F8",
+    "accentTone": "#B48A3E",
+    "description": "Godolphin opens with fresh floral notes of jasmine and thyme before gaining depth with complex scents of saffron, rose and vanilla. The result is a powerful fragrance, both masculine and sophisticated.",
+    "howToUse": "Mist lightly onto warm pulse points at the wrists, neck, and collarbones without rubbing.",
+    "keyIngredients": [
+      "Thyme",
+      "Saffron",
+      "Roses",
+      "Iris"
+    ],
+    "variants": [
+      {
+        "label": "125 ml",
+        "price": 22880,
+        "mrp": 35200
+      }
+    ]
+  },
+  {
+    "id": "bf-2657",
+    "slug": "parfums-de-marly-darley",
+    "brand": "Parfums de Marly",
+    "name": "Darley Eau de Parfum (125 ml)",
+    "subtitle": "125 ml · Mint, Lemon, Lavender",
+    "category": "fragrance",
+    "subCategory": "Eau de Parfum",
+    "price": 19096,
+    "mrp": 30800,
+    "rating": 4.8,
+    "reviewCount": 82,
+    "inStock": true,
+    "tag": "New",
+    "visualForm": "perfume",
+    "imageUrl": "https://cdn.shopify.com/s/files/1/0504/5239/8270/files/Darley.jpg",
+    "galleryImages": [
+      "https://cdn.shopify.com/s/files/1/0504/5239/8270/files/Darley.jpg"
+    ],
+    "surfaceTone": "#F4F5F8",
+    "accentTone": "#B48A3E",
+    "description": "An eau de parfum that is both complex and elegant, Darley opens to a tonic trio of lemon, bergamot and mint. Softened and rounded by a heart of rose, orange blossom, lavender, rosemary and cinnamon the fragrance then meets new depths with its rich foundation of sandalwood, guaiac wood, patchouli, amber and tonka. It is the perfect blend of fresh, aromatic and precious notes house in a gold bottle.",
+    "howToUse": "Mist lightly onto warm pulse points at the wrists, neck, and collarbones without rubbing.",
+    "keyIngredients": [
+      "Mint",
+      "Lemon",
+      "Lavender",
+      "Cinnamon"
+    ],
+    "variants": [
+      {
+        "label": "125 ml",
+        "price": 19096,
+        "mrp": 30800
+      }
+    ]
+  },
+  {
+    "id": "bf-2658",
+    "slug": "parfums-de-marly-oriana",
+    "brand": "Parfums de Marly",
+    "name": "Oriana Eau de Parfum (75 ml)",
+    "subtitle": "75 ml · Mandarin, Bergamot, Grapefruit",
+    "category": "fragrance",
+    "subCategory": "Eau de Parfum",
+    "price": 20760,
+    "mrp": 34600,
+    "rating": 4.9,
+    "reviewCount": 99,
+    "inStock": true,
+    "tag": "Bestseller",
+    "visualForm": "perfume",
+    "imageUrl": "https://cdn.shopify.com/s/files/1/0504/5239/8270/products/Oriana.jpg",
+    "galleryImages": [
+      "https://cdn.shopify.com/s/files/1/0504/5239/8270/products/Oriana.jpg"
+    ],
+    "surfaceTone": "#F4F5F8",
+    "accentTone": "#B48A3E",
+    "description": "A gourmand, floral and fruity fragrance designed entirely as a variation on texture. A mille-feuille of flaky sweetness, softness, and sensuality. A sparkling and juicy opening of mandarin and Italian bergamot with a joyful orange blossom flower and blackcurrant heart leads to a flimsy delight of marshmallow and airy sweetness of Chantilly cream that are addictive.",
+    "howToUse": "Mist lightly onto warm pulse points at the wrists, neck, and collarbones without rubbing.",
+    "keyIngredients": [
+      "Mandarin",
+      "Bergamot",
+      "Grapefruit",
+      "Orange blossom"
+    ],
+    "variants": [
+      {
+        "label": "75 ml",
+        "price": 20760,
+        "mrp": 34600
+      }
+    ]
+  },
+  {
+    "id": "bf-2659",
+    "slug": "parfums-de-marly-pegasus-exclusif",
+    "brand": "Parfums de Marly",
+    "name": "Pegasus Exclusif Eau de Parfum",
+    "subtitle": "125 ml · Bergamot, Pink Pepper, Cardamom",
+    "category": "fragrance",
+    "subCategory": "Eau de Parfum",
+    "price": 23142,
+    "mrp": 39900,
+    "rating": 4.6,
+    "reviewCount": 116,
+    "inStock": true,
+    "tag": "Luxury",
+    "visualForm": "perfume",
+    "imageUrl": "https://cdn.shopify.com/s/files/1/0504/5239/8270/products/Pegasus-Exclusif.jpg",
+    "galleryImages": [
+      "https://cdn.shopify.com/s/files/1/0504/5239/8270/products/Pegasus-Exclusif.jpg"
+    ],
+    "surfaceTone": "#F4F5F8",
+    "accentTone": "#B48A3E",
+    "description": "With distinguishing marks of serene virility and exhilarating power, this unique creation embodies the sensuality of the much-appreciated vanilla, fused with an oriental twist of amber, sandalwood, natural oud and guaiac. All combined with floral heart notes of jasmine, lavender, bitter almond and geranium, the scent boasts a fine balance of fruits and spices including bergamot, pink pepper, cardamom and heliotrope.",
+    "howToUse": "Mist lightly onto warm pulse points at the wrists, neck, and collarbones without rubbing.",
+    "keyIngredients": [
+      "Bergamot",
+      "Pink Pepper",
+      "Cardamom",
+      "Heliotrope"
+    ],
+    "variants": [
+      {
+        "label": "125 ml",
+        "price": 23142,
+        "mrp": 39900
+      },
+      {
+        "label": "75 ml",
+        "price": 19256,
+        "mrp": 33200
+      }
+    ]
+  },
+  {
+    "id": "bf-2660",
+    "slug": "parfums-de-marly-althair",
+    "brand": "Parfums de Marly",
+    "name": "Althaïr Eau de Parfum",
+    "subtitle": "75 ml · Orange Blossom Absolute, Bergamot, Cinnamon",
+    "category": "fragrance",
+    "subCategory": "Eau de Parfum",
+    "price": 14630,
+    "mrp": 26600,
+    "rating": 4.7,
+    "reviewCount": 133,
+    "inStock": true,
+    "tag": "Weekly Deal",
+    "visualForm": "perfume",
+    "imageUrl": "https://cdn.shopify.com/s/files/1/0504/5239/8270/files/Althair.jpg",
+    "galleryImages": [
+      "https://cdn.shopify.com/s/files/1/0504/5239/8270/files/Althair.jpg"
+    ],
+    "surfaceTone": "#F4F5F8",
+    "accentTone": "#B48A3E",
+    "description": "Parfums de Marly presents Althaïr, a singular new trail brimming with contrast that is rooted in French haute parfumerie and honors the woody-vanilla and amber fragrance family.",
+    "howToUse": "Mist lightly onto warm pulse points at the wrists, neck, and collarbones without rubbing.",
+    "keyIngredients": [
+      "Orange Blossom Absolute",
+      "Bergamot",
+      "Cinnamon",
+      "Cardamom"
+    ],
+    "variants": [
+      {
+        "label": "75 ml",
+        "price": 14630,
+        "mrp": 26600
+      },
+      {
+        "label": "125 ml",
+        "price": 19360,
+        "mrp": 35200
+      }
+    ]
+  },
+  {
+    "id": "bf-2661",
+    "slug": "parfums-de-marly-carlisle",
+    "brand": "Parfums de Marly",
+    "name": "Carlisle Eau de Parfum (125 ml)",
+    "subtitle": "125 ml · Green Apple, Nutmeg, Tonka Bean",
+    "category": "fragrance",
+    "subCategory": "Eau de Parfum",
+    "price": 30170,
+    "mrp": 43100,
+    "rating": 4.8,
+    "reviewCount": 150,
+    "inStock": true,
+    "tag": "New",
+    "visualForm": "perfume",
+    "imageUrl": "https://cdn.shopify.com/s/files/1/0504/5239/8270/products/carlisle.jpg",
+    "galleryImages": [
+      "https://cdn.shopify.com/s/files/1/0504/5239/8270/products/carlisle.jpg"
+    ],
+    "surfaceTone": "#F4F5F8",
+    "accentTone": "#B48A3E",
+    "description": "Carlisle is the embodiment of light. Sunny and radiant, it boasts a warm sandalwood and vanilla accord lifted by a spiced heart of saffron and tonka bean, with an unexpectedly bitter green apple twist. A surprising and explosive alliance.",
+    "howToUse": "Mist lightly onto warm pulse points at the wrists, neck, and collarbones without rubbing.",
+    "keyIngredients": [
+      "Green Apple",
+      "Nutmeg",
+      "Tonka Bean",
+      "Rose"
+    ],
+    "variants": [
+      {
+        "label": "125 ml",
+        "price": 30170,
+        "mrp": 43100
+      }
+    ]
+  },
+  {
+    "id": "bf-2662",
+    "slug": "parfums-de-marly-layton",
+    "brand": "Parfums de Marly",
+    "name": "Layton Eau de Parfum",
+    "subtitle": "125 ml · Apple, Bergamot, Jasmine",
+    "category": "fragrance",
+    "subCategory": "Eau de Parfum",
+    "price": 23936,
+    "mrp": 35200,
+    "rating": 4.9,
+    "reviewCount": 27,
+    "inStock": true,
+    "tag": "Bestseller",
+    "visualForm": "perfume",
+    "imageUrl": "https://cdn.shopify.com/s/files/1/0504/5239/8270/products/layton.jpg",
+    "galleryImages": [
+      "https://cdn.shopify.com/s/files/1/0504/5239/8270/products/layton.jpg"
+    ],
+    "surfaceTone": "#F4F5F8",
+    "accentTone": "#B48A3E",
+    "description": "This seductive oriental-floral fragrance with an intense olfactory signature is carried by vanilla and precious woods. The aromas are further heightened by caramelised coffee.",
+    "howToUse": "Mist lightly onto warm pulse points at the wrists, neck, and collarbones without rubbing.",
+    "keyIngredients": [
+      "Apple",
+      "Bergamot",
+      "Jasmine",
+      "Violet"
+    ],
+    "variants": [
+      {
+        "label": "125 ml",
+        "price": 23936,
+        "mrp": 35200
+      },
+      {
+        "label": "75 ml",
+        "price": 18088,
+        "mrp": 26600
+      }
+    ]
+  },
+  {
+    "id": "bf-2663",
+    "slug": "parfums-de-marly-discovery-castle-feminine",
+    "brand": "Parfums de Marly",
+    "name": "Discovery Castle Feminine (4 x 10 ml)",
+    "subtitle": "4 x 10 ml · Bergamot, Mandarin, White Peach",
+    "category": "fragrance",
+    "subCategory": "Gift Sets",
+    "price": 14690,
+    "mrp": 22600,
+    "rating": 4.6,
+    "reviewCount": 44,
+    "inStock": true,
+    "tag": "Luxury",
+    "visualForm": "perfume",
+    "imageUrl": "https://cdn.shopify.com/s/files/1/0504/5239/8270/files/DiscoveryCastleFeminine_Valaya.jpg",
+    "galleryImages": [
+      "https://cdn.shopify.com/s/files/1/0504/5239/8270/files/DiscoveryCastleFeminine_Valaya.jpg"
+    ],
+    "surfaceTone": "#F4F5F8",
+    "accentTone": "#B48A3E",
+    "description": "The feminine fragrances include the perfume house's best-sellers Valaya, Delina, Delina Exclusif, Oriana.",
+    "howToUse": "Mist lightly onto warm pulse points at the wrists, neck, and collarbones without rubbing.",
+    "keyIngredients": [
+      "Bergamot",
+      "Mandarin",
+      "White Peach",
+      "Rhubarb"
+    ],
+    "variants": [
+      {
+        "label": "4 x 10 ml",
+        "price": 14690,
+        "mrp": 22600
+      }
+    ]
+  },
+  {
+    "id": "bf-2664",
+    "slug": "parfums-de-marly-herod",
+    "brand": "Parfums de Marly",
+    "name": "Herod Eau de Parfum",
+    "subtitle": "125 ml · Cinnamon, Pepper, Tobacco Leaf",
+    "category": "fragrance",
+    "subCategory": "Eau de Parfum",
+    "price": 21824,
+    "mrp": 35200,
+    "rating": 4.7,
+    "reviewCount": 61,
+    "inStock": true,
+    "tag": "Weekly Deal",
+    "visualForm": "perfume",
+    "imageUrl": "https://cdn.shopify.com/s/files/1/0504/5239/8270/products/herod.jpg",
+    "galleryImages": [
+      "https://cdn.shopify.com/s/files/1/0504/5239/8270/products/herod.jpg"
+    ],
+    "surfaceTone": "#F4F5F8",
+    "accentTone": "#B48A3E",
+    "description": "An ode to vanilla, crowned with tonka bean and sublimated with a hint of cinnamon, Herod leaves behind a delicate sillage which is both warm and bold.",
+    "howToUse": "Mist lightly onto warm pulse points at the wrists, neck, and collarbones without rubbing.",
+    "keyIngredients": [
+      "Cinnamon",
+      "Pepper",
+      "Tobacco Leaf",
+      "Incense"
+    ],
+    "variants": [
+      {
+        "label": "125 ml",
+        "price": 21824,
+        "mrp": 35200
+      },
+      {
+        "label": "75 ml",
+        "price": 16492,
+        "mrp": 26600
+      }
+    ]
+  },
+  {
+    "id": "bf-2665",
+    "slug": "parfums-de-marly-delina-travel-set-edp",
+    "brand": "Parfums de Marly",
+    "name": "Delina Travel Set EDP (3 x 10 ml)",
+    "subtitle": "3 x 10 ml · Rhubarb, Lychee, Turkish Rose",
+    "category": "fragrance",
+    "subCategory": "Gift Sets",
+    "price": 14460,
+    "mrp": 24100,
+    "rating": 4.8,
+    "reviewCount": 78,
+    "inStock": true,
+    "tag": "New",
+    "visualForm": "perfume",
+    "imageUrl": "https://cdn.shopify.com/s/files/1/0504/5239/8270/files/DelinaTravelSetEDP.jpg",
+    "galleryImages": [
+      "https://cdn.shopify.com/s/files/1/0504/5239/8270/files/DelinaTravelSetEDP.jpg"
+    ],
+    "surfaceTone": "#F4F5F8",
+    "accentTone": "#B48A3E",
+    "description": "The Parfums de Marly Delina set is perfect for travel and features a radiant and sparkling, purely feminine scent alongside a zamac spray. A bouquet of rose and peony with fruity notes of pear, lychee and grapefruit capture the soirée in all its beauty. Set with a subtle base of vanilla, musk and evernyl this scent is luminous and passionate and uses only the finest ingredients.",
+    "howToUse": "Mist lightly onto warm pulse points at the wrists, neck, and collarbones without rubbing.",
+    "keyIngredients": [
+      "Rhubarb",
+      "Lychee",
+      "Turkish Rose",
+      "Vanilla"
+    ],
+    "variants": [
+      {
+        "label": "3 x 10 ml",
+        "price": 14460,
+        "mrp": 24100
+      }
+    ]
+  },
+  {
+    "id": "bf-2666",
+    "slug": "parfums-de-marly-oajan",
+    "brand": "Parfums de Marly",
+    "name": "Oajan Eau de Parfum (125 ml)",
+    "subtitle": "125 ml · Honey, Cinnamon, Labdanum",
+    "category": "fragrance",
+    "subCategory": "Eau de Parfum",
+    "price": 20416,
+    "mrp": 35200,
+    "rating": 4.9,
+    "reviewCount": 95,
+    "inStock": true,
+    "tag": "Bestseller",
+    "visualForm": "perfume",
+    "imageUrl": "https://cdn.shopify.com/s/files/1/0504/5239/8270/products/oajan.jpg",
+    "galleryImages": [
+      "https://cdn.shopify.com/s/files/1/0504/5239/8270/products/oajan.jpg"
+    ],
+    "surfaceTone": "#F4F5F8",
+    "accentTone": "#B48A3E",
+    "description": "An irresistible and delicious blend of velvety fruits and pastel flowers, with a sprinkle of vanilla and wood. Joyous, sophisticated and distinguished.",
+    "howToUse": "Mist lightly onto warm pulse points at the wrists, neck, and collarbones without rubbing.",
+    "keyIngredients": [
+      "Honey",
+      "Cinnamon",
+      "Labdanum",
+      "Vanilla"
+    ],
+    "variants": [
+      {
+        "label": "125 ml",
+        "price": 20416,
+        "mrp": 35200
+      }
+    ]
+  },
+  {
+    "id": "bf-2667",
+    "slug": "parfums-de-marly-galloway",
+    "brand": "Parfums de Marly",
+    "name": "Galloway Eau de Parfum (125 ml)",
+    "subtitle": "125 ml · Pepper, Iris, Orange Blossom",
+    "category": "fragrance",
+    "subCategory": "Eau de Parfum",
+    "price": 19360,
+    "mrp": 35200,
+    "rating": 4.6,
+    "reviewCount": 112,
+    "inStock": true,
+    "tag": "Luxury",
+    "visualForm": "perfume",
+    "imageUrl": "https://cdn.shopify.com/s/files/1/0504/5239/8270/products/galloway.jpg",
+    "galleryImages": [
+      "https://cdn.shopify.com/s/files/1/0504/5239/8270/products/galloway.jpg"
+    ],
+    "surfaceTone": "#F4F5F8",
+    "accentTone": "#B48A3E",
+    "description": "Galloway stands out for its citrus and peppery notes which are gradually concealed by subtle scents of amber and musk which confer strength and sensuality.",
+    "howToUse": "Mist lightly onto warm pulse points at the wrists, neck, and collarbones without rubbing.",
+    "keyIngredients": [
+      "Pepper",
+      "Iris",
+      "Orange Blossom",
+      "Musk"
+    ],
+    "variants": [
+      {
+        "label": "125 ml",
+        "price": 19360,
+        "mrp": 35200
+      }
+    ]
+  },
+  {
+    "id": "bf-2668",
+    "slug": "parfums-de-marly-haltane",
+    "brand": "Parfums de Marly",
+    "name": "Haltane Eau de Parfum (125 ml)",
+    "subtitle": "125 ml · Bergamot, Lavender, Clary Sage",
+    "category": "fragrance",
+    "subCategory": "Eau de Parfum",
+    "price": 28420,
+    "mrp": 40600,
+    "rating": 4.7,
+    "reviewCount": 129,
+    "inStock": true,
+    "tag": "Weekly Deal",
+    "visualForm": "perfume",
+    "imageUrl": "https://cdn.shopify.com/s/files/1/0504/5239/8270/products/Haltane.jpg",
+    "galleryImages": [
+      "https://cdn.shopify.com/s/files/1/0504/5239/8270/products/Haltane.jpg"
+    ],
+    "surfaceTone": "#F4F5F8",
+    "accentTone": "#B48A3E",
+    "description": "\"Haltane is a fragrance for a gentleman of today, inspired by the gentilhommes of the Chateau de Marly in the 18th century.” Julien Sprecher, Founder and Artistic Director of Parfums de Marly. Haltane is an original scent of both radiance and shadow. Its composition features a blend of rare and noble ingredients which revisit the tradition of 18th century French perfume making.",
+    "howToUse": "Mist lightly onto warm pulse points at the wrists, neck, and collarbones without rubbing.",
+    "keyIngredients": [
+      "Bergamot",
+      "Lavender",
+      "Clary Sage",
+      "Saffron"
+    ],
+    "variants": [
+      {
+        "label": "125 ml",
+        "price": 28420,
+        "mrp": 40600
+      }
+    ]
+  },
+  {
+    "id": "bf-2669",
+    "slug": "parfums-de-marly-percival",
+    "brand": "Parfums de Marly",
+    "name": "Percival Eau de Parfum",
+    "subtitle": "125 ml · Bergamot, Mandarin, Lavender",
+    "category": "fragrance",
+    "subCategory": "Eau de Parfum",
+    "price": 23936,
+    "mrp": 35200,
+    "rating": 4.8,
+    "reviewCount": 146,
+    "inStock": true,
+    "tag": "New",
+    "visualForm": "perfume",
+    "imageUrl": "https://cdn.shopify.com/s/files/1/0504/5239/8270/products/percival.jpg",
+    "galleryImages": [
+      "https://cdn.shopify.com/s/files/1/0504/5239/8270/products/percival.jpg"
+    ],
+    "surfaceTone": "#F4F5F8",
+    "accentTone": "#B48A3E",
+    "description": "A fresh fragrance but one with a strong character, Percival plays on aromatic notes through the bergamot and mandarin scents on a woody base.",
+    "howToUse": "Mist lightly onto warm pulse points at the wrists, neck, and collarbones without rubbing.",
+    "keyIngredients": [
+      "Bergamot",
+      "Mandarin",
+      "Lavender",
+      "Geranium"
+    ],
+    "variants": [
+      {
+        "label": "125 ml",
+        "price": 23936,
+        "mrp": 35200
+      },
+      {
+        "label": "75 ml",
+        "price": 18088,
+        "mrp": 26600
+      }
+    ]
+  },
+  {
+    "id": "bf-2670",
+    "slug": "parfums-de-marly-greenley",
+    "brand": "Parfums de Marly",
+    "name": "Greenley Eau de Parfum",
+    "subtitle": "125 ml · Sicilian Bergamot, Mandarin, Green Apple",
+    "category": "fragrance",
+    "subCategory": "Eau de Parfum",
+    "price": 22100,
+    "mrp": 34000,
+    "rating": 4.9,
+    "reviewCount": 163,
+    "inStock": true,
+    "tag": "Bestseller",
+    "visualForm": "perfume",
+    "imageUrl": "https://cdn.shopify.com/s/files/1/0504/5239/8270/products/Greenley.jpg",
+    "galleryImages": [
+      "https://cdn.shopify.com/s/files/1/0504/5239/8270/products/Greenley.jpg"
+    ],
+    "surfaceTone": "#F4F5F8",
+    "accentTone": "#B48A3E",
+    "description": "Greenley is housed in a statuesque green bottle and modelled after its composition, reflective of pure energy and the fresh breath of spring. This olfactory signature draws upon nature to create a joyful whirlwind of fruit, citrus, bark and sap which flows into a crisp, tangy green apple surprise.",
+    "howToUse": "Mist lightly onto warm pulse points at the wrists, neck, and collarbones without rubbing.",
+    "keyIngredients": [
+      "Sicilian Bergamot",
+      "Mandarin",
+      "Green Apple",
+      "Cashmere Wood"
+    ],
+    "variants": [
+      {
+        "label": "125 ml",
+        "price": 22100,
+        "mrp": 34000
+      },
+      {
+        "label": "75 ml",
+        "price": 16900,
+        "mrp": 26000
+      }
+    ]
+  },
+  {
+    "id": "bf-2671",
+    "slug": "parfums-de-marly-palatine",
+    "brand": "Parfums de Marly",
+    "name": "Palatine Eau de Parfum (75 ml)",
+    "subtitle": "75 ml · Mandarin, Bergamot, Pear",
+    "category": "fragrance",
+    "subCategory": "Eau de Parfum",
+    "price": 21452,
+    "mrp": 34600,
+    "rating": 4.6,
+    "reviewCount": 40,
+    "inStock": true,
+    "tag": "Luxury",
+    "visualForm": "perfume",
+    "imageUrl": "https://cdn.shopify.com/s/files/1/0504/5239/8270/files/Palatine75ml.jpg",
+    "galleryImages": [
+      "https://cdn.shopify.com/s/files/1/0504/5239/8270/files/Palatine75ml.jpg",
+      "https://cdn.shopify.com/s/files/1/0504/5239/8270/files/Palatine_75ml_bottle_box.jpg",
+      "https://cdn.shopify.com/s/files/1/0504/5239/8270/files/Palatine_75ml_box.jpg"
+    ],
+    "surfaceTone": "#F4F5F8",
+    "accentTone": "#B48A3E",
+    "description": "\"This empowering, yet sophisticated Eau de Parfum revolves around a modern floral bouquet enhanced with fresh, fruity and powdery notes. An opening of mandarin, bergamot and pear lead to a daring, contemporary violet petal. For a velvety sensation, the overall fragrance settles on musk and creamy sandalwood. Palatine encourages confidence, instilling a feeling of assertiveness, and freedom.\"",
+    "howToUse": "Mist lightly onto warm pulse points at the wrists, neck, and collarbones without rubbing.",
+    "keyIngredients": [
+      "Mandarin",
+      "Bergamot",
+      "Pear",
+      "Violet Petal"
+    ],
+    "variants": [
+      {
+        "label": "75 ml",
+        "price": 21452,
+        "mrp": 34600
+      }
+    ]
+  },
+  {
+    "id": "bf-2672",
+    "slug": "parfums-de-marly-kalan",
+    "brand": "Parfums de Marly",
+    "name": "Kalan Eau de Parfum (125 ml)",
+    "subtitle": "125 ml · Blood Orange, Black Pepper, Lavender",
+    "category": "fragrance",
+    "subCategory": "Eau de Parfum",
+    "price": 21120,
+    "mrp": 35200,
+    "rating": 4.7,
+    "reviewCount": 57,
+    "inStock": true,
+    "tag": "Weekly Deal",
+    "visualForm": "perfume",
+    "imageUrl": "https://cdn.shopify.com/s/files/1/0504/5239/8270/products/kalam.jpg",
+    "galleryImages": [
+      "https://cdn.shopify.com/s/files/1/0504/5239/8270/products/kalam.jpg"
+    ],
+    "surfaceTone": "#F4F5F8",
+    "accentTone": "#B48A3E",
+    "description": "Intense and subtle at once – Kalan surprises with a sparkling opening, blending black pepper and spices with fresh notes of blood orange. The fragrance is embodied through a heart of orange blossom and lavender, while it evolves as facets of white sandalwood unfold and drape into notes of moss and precious wood.",
+    "howToUse": "Mist lightly onto warm pulse points at the wrists, neck, and collarbones without rubbing.",
+    "keyIngredients": [
+      "Blood Orange",
+      "Black Pepper",
+      "Lavender",
+      "Solar"
+    ],
+    "variants": [
+      {
+        "label": "125 ml",
+        "price": 21120,
+        "mrp": 35200
+      }
+    ]
+  },
+  {
+    "id": "bf-2673",
+    "slug": "parfums-de-marly-sedley",
+    "brand": "Parfums de Marly",
+    "name": "Sedley Eau de Parfum (125 ml)",
+    "subtitle": "125 ml · Bergamot, Spearmint, Watery accord",
+    "category": "fragrance",
+    "subCategory": "Eau de Parfum",
+    "price": 19720,
+    "mrp": 34000,
+    "rating": 4.8,
+    "reviewCount": 74,
+    "inStock": true,
+    "tag": "New",
+    "visualForm": "perfume",
+    "imageUrl": "https://cdn.shopify.com/s/files/1/0504/5239/8270/products/sedley.jpg",
+    "galleryImages": [
+      "https://cdn.shopify.com/s/files/1/0504/5239/8270/products/sedley.jpg"
+    ],
+    "surfaceTone": "#F4F5F8",
+    "accentTone": "#B48A3E",
+    "description": "A subtle mixture of classic and modern. The lightness of citrus sets off the power of mint. Sedley encapsulates in its olfactory DNA, the balance between opposites right, where noble materials and futurist molecules collide.",
+    "howToUse": "Mist lightly onto warm pulse points at the wrists, neck, and collarbones without rubbing.",
+    "keyIngredients": [
+      "Bergamot",
+      "Spearmint",
+      "Watery accord",
+      "Geranium"
+    ],
+    "variants": [
+      {
+        "label": "125 ml",
+        "price": 19720,
+        "mrp": 34000
+      }
+    ]
+  },
+  {
+    "id": "bf-2674",
+    "slug": "parfums-de-marly-valaya",
+    "brand": "Parfums de Marly",
+    "name": "Valaya Eau de Parfum (75 ml)",
+    "subtitle": "75 ml · Bergamot, Mandarin, White Peach",
+    "category": "fragrance",
+    "subCategory": "Eau de Parfum",
+    "price": 19085,
+    "mrp": 34700,
+    "rating": 4.9,
+    "reviewCount": 91,
+    "inStock": true,
+    "tag": "Bestseller",
+    "visualForm": "perfume",
+    "imageUrl": "https://cdn.shopify.com/s/files/1/0504/5239/8270/files/valaya-parfums-de-marly.jpg",
+    "galleryImages": [
+      "https://cdn.shopify.com/s/files/1/0504/5239/8270/files/valaya-parfums-de-marly.jpg"
+    ],
+    "surfaceTone": "#F4F5F8",
+    "accentTone": "#B48A3E",
+    "description": "A radiant aura and yet, an impalpable softness. This elegant floral-musky-woody fragrance created by Julien Sprecher is a unique play on codes, materials and subtle contrasts. An evocation of the skin caressed by a veil of cotton. Fresh top notes as bergamot, mandarin and sweet white peach, lead to a blend of white flowers, settling on musk and ambrofix sensual base notes.",
+    "howToUse": "Mist lightly onto warm pulse points at the wrists, neck, and collarbones without rubbing.",
+    "keyIngredients": [
+      "Bergamot",
+      "Mandarin",
+      "White Peach",
+      "Orange Flower"
+    ],
+    "variants": [
+      {
+        "label": "75 ml",
+        "price": 19085,
+        "mrp": 34700
+      }
+    ]
+  },
+  {
+    "id": "bf-2675",
+    "slug": "parfums-de-marly-valaya-exclusif",
+    "brand": "Parfums de Marly",
+    "name": "Valaya Exclusif Eau de Parfum",
+    "subtitle": "75 ml · Velvety Almond, Bergamot, Mandarin",
+    "category": "fragrance",
+    "subCategory": "Eau de Parfum",
+    "price": 27020,
+    "mrp": 38600,
+    "rating": 4.6,
+    "reviewCount": 108,
+    "inStock": true,
+    "tag": "Luxury",
+    "visualForm": "perfume",
+    "imageUrl": "https://cdn.shopify.com/s/files/1/0504/5239/8270/files/ValayaExclusif_75m.jpg",
+    "galleryImages": [
+      "https://cdn.shopify.com/s/files/1/0504/5239/8270/files/ValayaExclusif_75m.jpg",
+      "https://cdn.shopify.com/s/files/1/0504/5239/8270/files/Valaya_Exclusif_30ml.jpg"
+    ],
+    "surfaceTone": "#F4F5F8",
+    "accentTone": "#B48A3E",
+    "description": "A fragrance of refined luxury, exuding an intense aura that embodies feminine elegance for contemporary aesthetes who desire it all. Valaya Exclusif, a unique yet universal floral woody creation, unveils the sensual and velvety allure of almond, the lightness of transparent white flowers, and the refined strength of creamy white woods.",
+    "howToUse": "Mist lightly onto warm pulse points at the wrists, neck, and collarbones without rubbing.",
+    "keyIngredients": [
+      "Velvety Almond",
+      "Bergamot",
+      "Mandarin",
+      "Orange Blossom"
+    ],
+    "variants": [
+      {
+        "label": "75 ml",
+        "price": 27020,
+        "mrp": 38600
+      },
+      {
+        "label": "30 ml",
+        "price": 16800,
+        "mrp": 24000
+      }
+    ]
+  },
+  {
+    "id": "bf-2676",
+    "slug": "parfums-de-marly-layton-travel-set-edp",
+    "brand": "Parfums de Marly",
+    "name": "Layton Travel Set EDP (3 x 10 ml)",
+    "subtitle": "3 x 10 ml · Apple, Bergamot, Jasmine",
+    "category": "fragrance",
+    "subCategory": "Gift Sets",
+    "price": 15436,
+    "mrp": 22700,
+    "rating": 4.7,
+    "reviewCount": 125,
+    "inStock": true,
+    "tag": "Weekly Deal",
+    "visualForm": "perfume",
+    "imageUrl": "https://cdn.shopify.com/s/files/1/0504/5239/8270/files/LaytonTravelSetEDP.jpg",
+    "galleryImages": [
+      "https://cdn.shopify.com/s/files/1/0504/5239/8270/files/LaytonTravelSetEDP.jpg"
+    ],
+    "surfaceTone": "#F4F5F8",
+    "accentTone": "#B48A3E",
+    "description": "The Layton eau de parfum travel set is unforgettable thanks to its addictive presence and unique appeal. It is for the gentleman who is looking for an exhilarating fragrance that fits within the great lineage of Parfums de Marly. Its fragrant, sensual and mighty olfactory narrative makes it a must-have companion for travel and is presented alongside a zamac spray..",
+    "howToUse": "Mist lightly onto warm pulse points at the wrists, neck, and collarbones without rubbing.",
+    "keyIngredients": [
+      "Apple",
+      "Bergamot",
+      "Jasmine",
+      "Violet"
+    ],
+    "variants": [
+      {
+        "label": "3 x 10 ml",
+        "price": 15436,
+        "mrp": 22700
+      }
+    ]
+  },
+  {
+    "id": "bf-2677",
+    "slug": "parfums-de-marly-cassili",
+    "brand": "Parfums de Marly",
+    "name": "Cassili Eau de Parfum (75 ml)",
+    "subtitle": "75 ml · Red Currant, Bulgarian Rose, Transparent White Flowers",
+    "category": "fragrance",
+    "subCategory": "Eau de Parfum",
+    "price": 22490,
+    "mrp": 34600,
+    "rating": 4.8,
+    "reviewCount": 142,
+    "inStock": true,
+    "tag": "New",
+    "visualForm": "perfume",
+    "imageUrl": "https://cdn.shopify.com/s/files/1/0504/5239/8270/products/cassili.jpg",
+    "galleryImages": [
+      "https://cdn.shopify.com/s/files/1/0504/5239/8270/products/cassili.jpg"
+    ],
+    "surfaceTone": "#F4F5F8",
+    "accentTone": "#B48A3E",
+    "description": "An irresistible and delicious blend of velvety fruits and pastel flowers, with a sprinkle of vanilla and wood. Joyous, sophisticated and distinguished.",
+    "howToUse": "Mist lightly onto warm pulse points at the wrists, neck, and collarbones without rubbing.",
+    "keyIngredients": [
+      "Red Currant",
+      "Bulgarian Rose",
+      "Transparent White Flowers",
+      "Plum Accord"
+    ],
+    "variants": [
+      {
+        "label": "75 ml",
+        "price": 22490,
+        "mrp": 34600
+      }
+    ]
+  },
+  {
+    "id": "bf-2678",
+    "slug": "parfums-de-marly-layton-exclusif",
+    "brand": "Parfums de Marly",
+    "name": "Layton Exclusif Eau de Parfum",
+    "subtitle": "125 ml · Bergamot, Grapefruit, Geranium",
+    "category": "fragrance",
+    "subCategory": "Eau de Parfum",
+    "price": 24738,
+    "mrp": 39900,
+    "rating": 4.9,
+    "reviewCount": 159,
+    "inStock": true,
+    "tag": "Bestseller",
+    "visualForm": "perfume",
+    "imageUrl": "https://cdn.shopify.com/s/files/1/0504/5239/8270/products/layton-exclusif.jpg",
+    "galleryImages": [
+      "https://cdn.shopify.com/s/files/1/0504/5239/8270/products/layton-exclusif.jpg"
+    ],
+    "surfaceTone": "#F4F5F8",
+    "accentTone": "#B48A3E",
+    "description": "This striking new take on Layton shakes up its original composition, creating a twist with a hint of cardamom together with sandalwood and guaiac wood essence. A fragrance which asserts its strength and impetuousness.",
+    "howToUse": "Mist lightly onto warm pulse points at the wrists, neck, and collarbones without rubbing.",
+    "keyIngredients": [
+      "Bergamot",
+      "Grapefruit",
+      "Geranium",
+      "Cinnamon"
+    ],
+    "variants": [
+      {
+        "label": "125 ml",
+        "price": 24738,
+        "mrp": 39900
+      },
+      {
+        "label": "75 ml",
+        "price": 20584,
+        "mrp": 33200
+      }
+    ]
+  },
+  {
+    "id": "bf-2679",
+    "slug": "parfums-de-marly-pegasus",
+    "brand": "Parfums de Marly",
+    "name": "Pegasus Eau de Parfum (125 ml)",
+    "subtitle": "125 ml · Cypress, Â Violet leaf, Bitter Almond",
+    "category": "fragrance",
+    "subCategory": "Eau de Parfum",
+    "price": 21120,
+    "mrp": 35200,
+    "rating": 4.6,
+    "reviewCount": 36,
+    "inStock": true,
+    "tag": "Luxury",
+    "visualForm": "perfume",
+    "imageUrl": "https://cdn.shopify.com/s/files/1/0504/5239/8270/products/pegasus.jpg",
+    "galleryImages": [
+      "https://cdn.shopify.com/s/files/1/0504/5239/8270/products/pegasus.jpg"
+    ],
+    "surfaceTone": "#F4F5F8",
+    "accentTone": "#B48A3E",
+    "description": "Both powdery and fresh, Pegasus stands out for its classic structure of fern warmed by vanilla and creamy almond suffused with a veil of sandalwood. An intense and vibrant fragrance which has become a must-have.",
+    "howToUse": "Mist lightly onto warm pulse points at the wrists, neck, and collarbones without rubbing.",
+    "keyIngredients": [
+      "Cypress",
+      "Â Violet leaf",
+      "Bitter Almond",
+      "Vanilla"
+    ],
+    "variants": [
+      {
+        "label": "125 ml",
+        "price": 21120,
+        "mrp": 35200
+      }
+    ]
+  },
+  {
+    "id": "bf-2680",
+    "slug": "parfums-de-marly-habdan",
+    "brand": "Parfums de Marly",
+    "name": "Habdan Eau de Parfum (125 ml)",
+    "subtitle": "125 ml · Incense, Saffron, Apple",
+    "category": "fragrance",
+    "subCategory": "Eau de Parfum",
+    "price": 20532,
+    "mrp": 35400,
+    "rating": 4.7,
+    "reviewCount": 53,
+    "inStock": true,
+    "tag": "Weekly Deal",
+    "visualForm": "perfume",
+    "imageUrl": "https://cdn.shopify.com/s/files/1/0504/5239/8270/products/habdan.jpg",
+    "galleryImages": [
+      "https://cdn.shopify.com/s/files/1/0504/5239/8270/products/habdan.jpg"
+    ],
+    "surfaceTone": "#F4F5F8",
+    "accentTone": "#B48A3E",
+    "description": "An irresistible and delicious blend of velvety fruits and pastel flowers, with a sprinkle of vanilla and wood. Joyous, sophisticated and distinguished.",
+    "howToUse": "Mist lightly onto warm pulse points at the wrists, neck, and collarbones without rubbing.",
+    "keyIngredients": [
+      "Incense",
+      "Saffron",
+      "Apple",
+      "Agarwood"
+    ],
+    "variants": [
+      {
+        "label": "125 ml",
+        "price": 20532,
+        "mrp": 35400
+      }
+    ]
+  },
+  {
+    "id": "bf-2681",
+    "slug": "parfums-de-marly-athalia",
+    "brand": "Parfums de Marly",
+    "name": "Athalia Eau de Parfum (75 ml)",
+    "subtitle": "75 ml · Bitter Orange, Incense, Orange Blossom",
+    "category": "fragrance",
+    "subCategory": "Eau de Parfum",
+    "price": 19030,
+    "mrp": 34600,
+    "rating": 4.8,
+    "reviewCount": 70,
+    "inStock": true,
+    "tag": "New",
+    "visualForm": "perfume",
+    "imageUrl": "https://cdn.shopify.com/s/files/1/0504/5239/8270/products/athalia.jpg",
+    "galleryImages": [
+      "https://cdn.shopify.com/s/files/1/0504/5239/8270/products/athalia.jpg"
+    ],
+    "surfaceTone": "#F4F5F8",
+    "accentTone": "#B48A3E",
+    "description": "Athalia boasts an opulent and highly feminine floral-woody-musky olfactory signature. Its heart combines powdery iris and delicate orange blossom enveloped in mysterious amber and caressed by white musk. A bewitching fragrance blending softness and sophistication.",
+    "howToUse": "Mist lightly onto warm pulse points at the wrists, neck, and collarbones without rubbing.",
+    "keyIngredients": [
+      "Bitter Orange",
+      "Incense",
+      "Orange Blossom",
+      "Musk"
+    ],
+    "variants": [
+      {
+        "label": "75 ml",
+        "price": 19030,
+        "mrp": 34600
+      }
+    ]
+  },
+  {
+    "id": "bf-2682",
+    "slug": "parfums-de-marly-althair-exclusif",
+    "brand": "Parfums de Marly",
+    "name": "Althair Exclusif Eau de Parfum",
+    "subtitle": "125 ml · Bergamot, Amaretto, Saffron",
+    "category": "fragrance",
+    "subCategory": "Eau de Parfum",
+    "price": 26600,
+    "mrp": 38000,
+    "rating": 4.9,
+    "reviewCount": 87,
+    "inStock": true,
+    "tag": "Bestseller",
+    "visualForm": "perfume",
+    "imageUrl": "https://cdn.shopify.com/s/files/1/0504/5239/8270/files/1._125_ml.jpg",
+    "galleryImages": [
+      "https://cdn.shopify.com/s/files/1/0504/5239/8270/files/1._125_ml.jpg",
+      "https://cdn.shopify.com/s/files/1/0504/5239/8270/files/2_e951fd9d-8e39-4f4c-a20d-ca438f493976.jpg",
+      "https://cdn.shopify.com/s/files/1/0504/5239/8270/files/3._75_ml.jpg"
+    ],
+    "surfaceTone": "#F4F5F8",
+    "accentTone": "#B48A3E",
+    "description": "Althair Exclusif composes an olfactory sonata built around an intense Bourbon vanilla, elevated by the velvety nuances of amaretto and the warm radiance of saffron. Addictive, refined and captivating.",
+    "howToUse": "Mist lightly onto warm pulse points at the wrists, neck, and collarbones without rubbing.",
+    "keyIngredients": [
+      "Bergamot",
+      "Amaretto",
+      "Saffron",
+      "Cinnamon"
+    ],
+    "variants": [
+      {
+        "label": "125 ml",
+        "price": 26600,
+        "mrp": 38000
+      },
+      {
+        "label": "75 ml",
+        "price": 22120,
+        "mrp": 31600
+      }
+    ]
+  },
+  {
+    "id": "bf-2683",
+    "slug": "parfums-de-marly-nisean",
+    "brand": "Parfums de Marly",
+    "name": "Nisean Eau de Parfum (125 ml)",
+    "subtitle": "125 ml · Lime, Pink Pepper, Rose",
+    "category": "fragrance",
+    "subCategory": "Eau de Parfum",
+    "price": 22508,
+    "mrp": 33100,
+    "rating": 4.6,
+    "reviewCount": 104,
+    "inStock": true,
+    "tag": "Luxury",
+    "visualForm": "perfume",
+    "imageUrl": "https://cdn.shopify.com/s/files/1/0504/5239/8270/products/nisean.jpg",
+    "galleryImages": [
+      "https://cdn.shopify.com/s/files/1/0504/5239/8270/products/nisean.jpg"
+    ],
+    "surfaceTone": "#F4F5F8",
+    "accentTone": "#B48A3E",
+    "description": "Nisean is a tribute to incense resins, cedarwood and patchouli. A luscious combination with sensual leather accords heightened by smoked and milky hints that provide nuance.",
+    "howToUse": "Mist lightly onto warm pulse points at the wrists, neck, and collarbones without rubbing.",
+    "keyIngredients": [
+      "Lime",
+      "Pink Pepper",
+      "Rose",
+      "Geranium"
+    ],
+    "variants": [
+      {
+        "label": "125 ml",
+        "price": 22508,
+        "mrp": 33100
+      }
+    ]
+  },
+  {
+    "id": "bf-2684",
+    "slug": "parfums-de-marly-delina-spray",
+    "brand": "Parfums de Marly",
+    "name": "Delina Eau de Parfum (75 ml)",
+    "subtitle": "75 ml · Rhubarb, Lychee, Turkish Rose",
+    "category": "fragrance",
+    "subCategory": "Eau de Parfum",
+    "price": 22490,
+    "mrp": 34600,
+    "rating": 4.7,
+    "reviewCount": 121,
+    "inStock": true,
+    "tag": "Weekly Deal",
+    "visualForm": "perfume",
+    "imageUrl": "https://cdn.shopify.com/s/files/1/0504/5239/8270/products/Delina.jpg",
+    "galleryImages": [
+      "https://cdn.shopify.com/s/files/1/0504/5239/8270/products/Delina.jpg"
+    ],
+    "surfaceTone": "#F4F5F8",
+    "accentTone": "#B48A3E",
+    "description": "This sensual bouquet structured with Turkish rose, lily of the valley and peony grows in strength and complexity through a fruity trio of lychee, rhubarb and bergamot spiced with nutmeg. The base notes of cashmere wood and musk give depth to Delina and make it a subtle yet mysterious fragrance.",
+    "howToUse": "Mist lightly onto warm pulse points at the wrists, neck, and collarbones without rubbing.",
+    "keyIngredients": [
+      "Rhubarb",
+      "Lychee",
+      "Turkish Rose",
+      "Vanilla"
+    ],
+    "variants": [
+      {
+        "label": "75 ml",
+        "price": 22490,
+        "mrp": 34600
+      }
+    ]
+  },
+  {
+    "id": "bf-2685",
+    "slug": "parfums-de-marly-delina-la-rosee",
+    "brand": "Parfums de Marly",
+    "name": "Delina La Rosée Eau de Parfum (75 ml)",
+    "subtitle": "75 ml · Lychee, Pear, Bergamot Essence",
+    "category": "fragrance",
+    "subCategory": "Eau de Parfum",
+    "price": 20212,
+    "mrp": 32600,
+    "rating": 4.8,
+    "reviewCount": 138,
+    "inStock": true,
+    "tag": "New",
+    "visualForm": "perfume",
+    "imageUrl": "https://cdn.shopify.com/s/files/1/0504/5239/8270/products/Delina-La-Rosee.jpg",
+    "galleryImages": [
+      "https://cdn.shopify.com/s/files/1/0504/5239/8270/products/Delina-La-Rosee.jpg"
+    ],
+    "surfaceTone": "#F4F5F8",
+    "accentTone": "#B48A3E",
+    "description": "Delina La Rosée is the younger and more vibrant eau de parfum of the olfactory signature Delina. With a touch of freshness that delicately brightens the skin, the scent is a blend of transparent water flowers and peony. The olfactory narrative features a radiant citric top note of Italian bergamot, it is rich, soft, and fruity, before giving way to a grassier, balsamic scent.",
+    "howToUse": "Mist lightly onto warm pulse points at the wrists, neck, and collarbones without rubbing.",
+    "keyIngredients": [
+      "Lychee",
+      "Pear",
+      "Bergamot Essence",
+      "Turkish Rose"
+    ],
+    "variants": [
+      {
+        "label": "75 ml",
+        "price": 20212,
+        "mrp": 32600
+      }
+    ]
+  },
+  {
+    "id": "bf-2686",
+    "slug": "parfums-de-marly-kuhuyan",
+    "brand": "Parfums de Marly",
+    "name": "Kuhuyan Eau de Parfum (125 ml)",
+    "subtitle": "125 ml · Violet, Jasmine, Heliotrope",
+    "category": "fragrance",
+    "subCategory": "Eau de Parfum",
+    "price": 19860,
+    "mrp": 33100,
+    "rating": 4.9,
+    "reviewCount": 155,
+    "inStock": true,
+    "tag": "Bestseller",
+    "visualForm": "perfume",
+    "imageUrl": "https://cdn.shopify.com/s/files/1/0504/5239/8270/products/kuhuyan.jpg",
+    "galleryImages": [
+      "https://cdn.shopify.com/s/files/1/0504/5239/8270/products/kuhuyan.jpg"
+    ],
+    "surfaceTone": "#F4F5F8",
+    "accentTone": "#B48A3E",
+    "description": "A fragrance of contrasts, Kuhuyan enjoys the lightness and freshness of violet and jasmine and the intensity of leather and tonka bean. A contradictory and disconcerting perfume.",
+    "howToUse": "Mist lightly onto warm pulse points at the wrists, neck, and collarbones without rubbing.",
+    "keyIngredients": [
+      "Violet",
+      "Jasmine",
+      "Heliotrope",
+      "Tonka Bean"
+    ],
+    "variants": [
+      {
+        "label": "125 ml",
+        "price": 19860,
+        "mrp": 33100
+      }
+    ]
+  },
+  {
+    "id": "bf-2687",
+    "slug": "parfums-de-marly-meliora",
+    "brand": "Parfums de Marly",
+    "name": "Meliora Eau de Parfum (75 ml)",
+    "subtitle": "75 ml · Red Berries, Raspberry, Rose",
+    "category": "fragrance",
+    "subCategory": "Eau de Parfum",
+    "price": 20068,
+    "mrp": 34600,
+    "rating": 4.6,
+    "reviewCount": 32,
+    "inStock": true,
+    "tag": "Luxury",
+    "visualForm": "perfume",
+    "imageUrl": "https://cdn.shopify.com/s/files/1/0504/5239/8270/products/meliora.jpg",
+    "galleryImages": [
+      "https://cdn.shopify.com/s/files/1/0504/5239/8270/products/meliora.jpg"
+    ],
+    "surfaceTone": "#F4F5F8",
+    "accentTone": "#B48A3E",
+    "description": "When the innocence and softness of rose and lily encounter the fruity scents of raspberry and blackcurrantâ€¦ Meliora, a delicate cocktail of fruit and flowers enchants with its romanticism.",
+    "howToUse": "Mist lightly onto warm pulse points at the wrists, neck, and collarbones without rubbing.",
+    "keyIngredients": [
+      "Red Berries",
+      "Raspberry",
+      "Rose",
+      "Ylang-Ylang"
+    ],
+    "variants": [
+      {
+        "label": "75 ml",
+        "price": 20068,
+        "mrp": 34600
+      }
+    ]
+  },
+  {
+    "id": "bf-2688",
+    "slug": "parfums-de-marly-delina-exclusif",
+    "brand": "Parfums de Marly",
+    "name": "Delina Exclusif Eau de Parfum (75 ml)",
+    "subtitle": "75 ml · Pear, Lychee, Rosa Damascena",
+    "category": "fragrance",
+    "subCategory": "Eau de Parfum",
+    "price": 20460,
+    "mrp": 37200,
+    "rating": 4.7,
+    "reviewCount": 49,
+    "inStock": true,
+    "tag": "Weekly Deal",
+    "visualForm": "perfume",
+    "imageUrl": "https://cdn.shopify.com/s/files/1/0504/5239/8270/products/delina-exclusif.jpg",
+    "galleryImages": [
+      "https://cdn.shopify.com/s/files/1/0504/5239/8270/products/delina-exclusif.jpg"
+    ],
+    "surfaceTone": "#F4F5F8",
+    "accentTone": "#B48A3E",
+    "description": "This sensual bouquet structured with Turkish rose, lily of the valley and peony grows in strength and complexity through a fruity trio of lychee, rhubarb and bergamot spiced with nutmeg. The base notes of cashmere wood and musk give depth to Delina and make it a subtle yet mysterious fragrance.",
+    "howToUse": "Mist lightly onto warm pulse points at the wrists, neck, and collarbones without rubbing.",
+    "keyIngredients": [
+      "Pear",
+      "Lychee",
+      "Rosa Damascena",
+      "Incense"
+    ],
+    "variants": [
+      {
+        "label": "75 ml",
+        "price": 20460,
+        "mrp": 37200
+      }
+    ]
+  }
+];
+
+export const XERJOFF_IMPORT_PRODUCTS: Product[] = [
+  {
+    "id": "bf-2689",
+    "slug": "xerjoff-cruz-del-sur-i",
+    "brand": "Xerjoff",
+    "name": "Cruz Del Sur I Eau de Parfum (50 ml)",
+    "subtitle": "50 ml · Rum Extract, Grapefruit, Bergamot",
+    "category": "fragrance",
+    "subCategory": "Eau de Parfum",
+    "price": 17500,
+    "mrp": 25000,
+    "rating": 4.8,
+    "reviewCount": 66,
+    "inStock": true,
+    "tag": "New",
+    "visualForm": "perfume",
+    "imageUrl": "https://cdn.shopify.com/s/files/1/0504/5239/8270/products/Cruz-Del-Sur-I.jpg",
+    "galleryImages": [
+      "https://cdn.shopify.com/s/files/1/0504/5239/8270/products/Cruz-Del-Sur-I.jpg"
+    ],
+    "surfaceTone": "#F9F5EC",
+    "accentTone": "#B8933A",
+    "description": "Head deep into the depths of the South American tropical forest with Cruz del Sur I, a velvety, leather perfume inspired by the majesty of the jungle tribes. Opening with the spicy florals of bergamot and grapefruit, the heart of this scent opens into warm cinnamon, dried fruits and an intriguing hint of cumin.",
+    "howToUse": "Mist lightly onto warm pulse points at the wrists, neck, and collarbones without rubbing.",
+    "keyIngredients": [
+      "Rum Extract",
+      "Grapefruit",
+      "Bergamot",
+      "Dried Fruits"
+    ],
+    "variants": [
+      {
+        "label": "50 ml",
+        "price": 17500,
+        "mrp": 25000
+      }
+    ]
+  },
+  {
+    "id": "bf-2690",
+    "slug": "xerjoff-alexandria-ii",
+    "brand": "Xerjoff",
+    "name": "Alexandria II Eau de Parfum",
+    "subtitle": "100 ml · Banana Lavender, palisander Rosewood, cinnamon",
+    "category": "fragrance",
+    "subCategory": "Eau de Parfum",
+    "price": 40052,
+    "mrp": 58900,
+    "rating": 4.9,
+    "reviewCount": 83,
+    "inStock": true,
+    "tag": "Bestseller",
+    "visualForm": "perfume",
+    "imageUrl": "https://cdn.shopify.com/s/files/1/0504/5239/8270/products/Alexendria-II.jpg",
+    "galleryImages": [
+      "https://cdn.shopify.com/s/files/1/0504/5239/8270/products/Alexendria-II.jpg"
+    ],
+    "surfaceTone": "#F9F5EC",
+    "accentTone": "#B8933A",
+    "description": "Alexandria II opens with its sublime lavender, rosewood, cinnamon and rare fruity accords. A touch of rose in the backbone of Alexandria II enriches the lavender and deepens the rosewood. The Laotian oud brings a celestial meaning to this aromatic woody aura and echoes the excellent vanilla amber base",
+    "howToUse": "Mist lightly onto warm pulse points at the wrists, neck, and collarbones without rubbing.",
+    "keyIngredients": [
+      "Banana Lavender",
+      "palisander Rosewood",
+      "cinnamon",
+      "Apple"
+    ],
+    "variants": [
+      {
+        "label": "100 ml",
+        "price": 40052,
+        "mrp": 58900
+      },
+      {
+        "label": "50 ml",
+        "price": 23936,
+        "mrp": 35200
+      }
+    ]
+  },
+  {
+    "id": "bf-2691",
+    "slug": "xerjoff-tony-iommi-deified",
+    "brand": "Xerjoff",
+    "name": "Tony Iommi Deified Eau de Parfum (50 ml)",
+    "subtitle": "50 ml · Saffron, Cinnamon, Apple",
+    "category": "fragrance",
+    "subCategory": "Eau de Parfum",
+    "price": 19370,
+    "mrp": 29800,
+    "rating": 4.6,
+    "reviewCount": 100,
+    "inStock": true,
+    "tag": "Luxury",
+    "visualForm": "perfume",
+    "imageUrl": "https://cdn.shopify.com/s/files/1/0504/5239/8270/files/Xerjoff-DEIFIED-parfum-50ml-flacon.jpg",
+    "galleryImages": [
+      "https://cdn.shopify.com/s/files/1/0504/5239/8270/files/Xerjoff-DEIFIED-parfum-50ml-flacon.jpg",
+      "https://cdn.shopify.com/s/files/1/0504/5239/8270/files/Xerjoff-DEIFIED-chiuso-parfum-box.jpg"
+    ],
+    "surfaceTone": "#F9F5EC",
+    "accentTone": "#B8933A",
+    "description": "The second chapter of the almighty collaboration between the greatest riff master of all time, Black Sabbath’s legendary guitarist and rock composer, Tony Iommi and Xerjoff’s esteemed founder, Sergio Momo. A combination of forces that play on the palindromic nature of sound, scent and sensorial sequences.",
+    "howToUse": "Mist lightly onto warm pulse points at the wrists, neck, and collarbones without rubbing.",
+    "keyIngredients": [
+      "Saffron",
+      "Cinnamon",
+      "Apple",
+      "Rose"
+    ],
+    "variants": [
+      {
+        "label": "50 ml",
+        "price": 19370,
+        "mrp": 29800
+      }
+    ]
+  },
+  {
+    "id": "bf-2692",
+    "slug": "xerjoff-blend-duran-duran-neorio-fluo-yellow",
+    "brand": "Xerjoff",
+    "name": "Blend Duran Duran Neorio Fluo Yellow Eau de Parfum (50 ml)",
+    "subtitle": "50 ml · Candied Fig, Elemi Absolute, Rum",
+    "category": "fragrance",
+    "subCategory": "Eau de Parfum",
+    "price": 21142,
+    "mrp": 34100,
+    "rating": 4.7,
+    "reviewCount": 117,
+    "inStock": true,
+    "tag": "Weekly Deal",
+    "visualForm": "perfume",
+    "imageUrl": "https://cdn.shopify.com/s/files/1/0504/5239/8270/files/XER-XJB.NR2.50.jpg",
+    "galleryImages": [
+      "https://cdn.shopify.com/s/files/1/0504/5239/8270/files/XER-XJB.NR2.50.jpg"
+    ],
+    "surfaceTone": "#F9F5EC",
+    "accentTone": "#B8933A",
+    "description": "An avant-garde, artistic fragrance that fuses rock glamour with gourmand appeal. It electrifies with fig, rum, and elemi; deepens into sweet warmth and exotic florals; and settles into a grounding, creamy, balsamic base.",
+    "howToUse": "Mist lightly onto warm pulse points at the wrists, neck, and collarbones without rubbing.",
+    "keyIngredients": [
+      "Candied Fig",
+      "Elemi Absolute",
+      "Rum",
+      "Spanish Cistus (Rockrose) Oil"
+    ],
+    "variants": [
+      {
+        "label": "50 ml",
+        "price": 21142,
+        "mrp": 34100
+      }
+    ]
+  },
+  {
+    "id": "bf-2693",
+    "slug": "xerjoff-tony-iommi",
+    "brand": "Xerjoff",
+    "name": "Tony Iommi Eau de Parfum (50 ml)",
+    "subtitle": "50 ml · Bergamot, Rhum, Bulgarian Geranium",
+    "category": "fragrance",
+    "subCategory": "Eau de Parfum",
+    "price": 17880,
+    "mrp": 29800,
+    "rating": 4.8,
+    "reviewCount": 134,
+    "inStock": true,
+    "tag": "New",
+    "visualForm": "perfume",
+    "imageUrl": "https://cdn.shopify.com/s/files/1/0504/5239/8270/products/Tony-Iommi.jpg",
+    "galleryImages": [
+      "https://cdn.shopify.com/s/files/1/0504/5239/8270/products/Tony-Iommi.jpg"
+    ],
+    "surfaceTone": "#F9F5EC",
+    "accentTone": "#B8933A",
+    "description": "This Xerjoff Blends Rock Edition sees Black Sabbath's legendary guitarist, Tony Iommi, unify his monolithic riffs with Xerjoff's esteemed expertise to create the first multisensorial interaction primarily between music and perfume in an unexpected and unique olfactory venture. The Tony Iommi Monkey Special by Xerjoff Blends is what rock 'n' roll in the late '60s was for Iommi.",
+    "howToUse": "Mist lightly onto warm pulse points at the wrists, neck, and collarbones without rubbing.",
+    "keyIngredients": [
+      "Bergamot",
+      "Rhum",
+      "Bulgarian Geranium",
+      "Passion Fruit"
+    ],
+    "variants": [
+      {
+        "label": "50 ml",
+        "price": 17880,
+        "mrp": 29800
+      }
+    ]
+  },
+  {
+    "id": "bf-2694",
+    "slug": "xerjoff-newcleus",
+    "brand": "Xerjoff",
+    "name": "Newcleus Eau de Parfum (50 ml)",
+    "subtitle": "50 ml · Soft Rose Petals, Green, Milky",
+    "category": "fragrance",
+    "subCategory": "Eau de Parfum",
+    "price": 18212,
+    "mrp": 31400,
+    "rating": 4.9,
+    "reviewCount": 151,
+    "inStock": true,
+    "tag": "Bestseller",
+    "visualForm": "perfume",
+    "imageUrl": "https://cdn.shopify.com/s/files/1/0504/5239/8270/files/XerjoffNewcleus50ml.jpg",
+    "galleryImages": [
+      "https://cdn.shopify.com/s/files/1/0504/5239/8270/files/XerjoffNewcleus50ml.jpg",
+      "https://cdn.shopify.com/s/files/1/0504/5239/8270/files/XerjoffNewcleus50ml_Duo.jpg"
+    ],
+    "surfaceTone": "#F9F5EC",
+    "accentTone": "#B8933A",
+    "description": "\"Based on an entirely alcohol-free formula, Newcleus is unlike any perfume from the Xerjoff portfolio. Breaking boundaries, Newcleus is composed of precious alginate spheres which hold the scented oil within each single sphere. The encapsulated scent is only released once the pearls burst upon application, thus baptising the wearer in the charming and elegant scent that lies within.",
+    "howToUse": "Mist lightly onto warm pulse points at the wrists, neck, and collarbones without rubbing.",
+    "keyIngredients": [
+      "Soft Rose Petals",
+      "Green",
+      "Milky",
+      "Caramel"
+    ],
+    "variants": [
+      {
+        "label": "50 ml",
+        "price": 18212,
+        "mrp": 31400
+      }
+    ]
+  },
+  {
+    "id": "bf-2695",
+    "slug": "xerjoff-blend-duran-duran-neorio-fluo-green",
+    "brand": "Xerjoff",
+    "name": "Blend Duran Duran Neorio Fluo Green Eau de Parfum (50 ml)",
+    "subtitle": "50 ml · Candied Fig, Elemi Absolute, Rum",
+    "category": "fragrance",
+    "subCategory": "Eau de Parfum",
+    "price": 18755,
+    "mrp": 34100,
+    "rating": 4.6,
+    "reviewCount": 28,
+    "inStock": true,
+    "tag": "Luxury",
+    "visualForm": "perfume",
+    "imageUrl": "https://cdn.shopify.com/s/files/1/0504/5239/8270/files/XER-XJB.NR3.50.jpg",
+    "galleryImages": [
+      "https://cdn.shopify.com/s/files/1/0504/5239/8270/files/XER-XJB.NR3.50.jpg"
+    ],
+    "surfaceTone": "#F9F5EC",
+    "accentTone": "#B8933A",
+    "description": "An avant-garde, artistic fragrance that fuses rock glamour with gourmand appeal. It electrifies with fig, rum, and elemi; deepens into sweet warmth and exotic florals; and settles into a grounding, creamy, balsamic base.",
+    "howToUse": "Mist lightly onto warm pulse points at the wrists, neck, and collarbones without rubbing.",
+    "keyIngredients": [
+      "Candied Fig",
+      "Elemi Absolute",
+      "Rum",
+      "Spanish Cistus (Rockrose) Oil"
+    ],
+    "variants": [
+      {
+        "label": "50 ml",
+        "price": 18755,
+        "mrp": 34100
+      }
+    ]
+  },
+  {
+    "id": "bf-2696",
+    "slug": "xerjoff-torino-24",
+    "brand": "Xerjoff",
+    "name": "Torino 24 Eau de Parfum (50 ml)",
+    "subtitle": "50 ml · Mango, Bergamot, Mandarin",
+    "category": "fragrance",
+    "subCategory": "Eau de Parfum",
+    "price": 14770,
+    "mrp": 21100,
+    "rating": 4.7,
+    "reviewCount": 45,
+    "inStock": true,
+    "tag": "Weekly Deal",
+    "visualForm": "perfume",
+    "imageUrl": "https://cdn.shopify.com/s/files/1/0504/5239/8270/files/XER-XJ.ATP.TO24.50.jpg",
+    "galleryImages": [
+      "https://cdn.shopify.com/s/files/1/0504/5239/8270/files/XER-XJ.ATP.TO24.50.jpg"
+    ],
+    "surfaceTone": "#F9F5EC",
+    "accentTone": "#B8933A",
+    "description": "Created to evoke the spirit of Torino 2024 events—this vibrant fragrance bursts with juicy tropical fruits and bright citrus, softens into a luminous floral heart, and finishes with a clean, outdoorsy dry-down of musk, moss, and patchouli.",
+    "howToUse": "Mist lightly onto warm pulse points at the wrists, neck, and collarbones without rubbing.",
+    "keyIngredients": [
+      "Mango",
+      "Bergamot",
+      "Mandarin",
+      "Plum"
+    ],
+    "variants": [
+      {
+        "label": "50 ml",
+        "price": 14770,
+        "mrp": 21100
+      }
+    ]
+  },
+  {
+    "id": "bf-2697",
+    "slug": "xerjoff-blend-duran-duran-black-moonlight",
+    "brand": "Xerjoff",
+    "name": "Blend Duran Duran Black Moonlight Eau de Parfum (50 ml)",
+    "subtitle": "50 ml · Bergamot, Cardamom, Mandarin",
+    "category": "fragrance",
+    "subCategory": "Eau de Parfum",
+    "price": 23188,
+    "mrp": 34100,
+    "rating": 4.8,
+    "reviewCount": 62,
+    "inStock": true,
+    "tag": "New",
+    "visualForm": "perfume",
+    "imageUrl": "https://cdn.shopify.com/s/files/1/0504/5239/8270/files/XER-XJB.BM.50.jpg",
+    "galleryImages": [
+      "https://cdn.shopify.com/s/files/1/0504/5239/8270/files/XER-XJB.BM.50.jpg"
+    ],
+    "surfaceTone": "#F9F5EC",
+    "accentTone": "#B8933A",
+    "description": "A moody, sensually lit tribute to moonlit performance—bright citrus and saffron lead into a floral and resinous core, finishing with a rich, ambered base of patchouli and tonka.",
+    "howToUse": "Mist lightly onto warm pulse points at the wrists, neck, and collarbones without rubbing.",
+    "keyIngredients": [
+      "Bergamot",
+      "Cardamom",
+      "Mandarin",
+      "Saffron"
+    ],
+    "variants": [
+      {
+        "label": "50 ml",
+        "price": 23188,
+        "mrp": 34100
+      }
+    ]
+  },
+  {
+    "id": "bf-2698",
+    "slug": "xerjoff-blend-duran-duran-neorio-fluo-orange",
+    "brand": "Xerjoff",
+    "name": "Blend Duran Duran Neorio Fluo Orange Eau de Parfum (50 ml)",
+    "subtitle": "50 ml · Candied Fig, Elemi Absolute, Rum",
+    "category": "fragrance",
+    "subCategory": "Eau de Parfum",
+    "price": 22165,
+    "mrp": 34100,
+    "rating": 4.9,
+    "reviewCount": 79,
+    "inStock": true,
+    "tag": "Bestseller",
+    "visualForm": "perfume",
+    "imageUrl": "https://cdn.shopify.com/s/files/1/0504/5239/8270/files/XER-XJB.NR1.50.jpg",
+    "galleryImages": [
+      "https://cdn.shopify.com/s/files/1/0504/5239/8270/files/XER-XJB.NR1.50.jpg"
+    ],
+    "surfaceTone": "#F9F5EC",
+    "accentTone": "#B8933A",
+    "description": "An avant-garde, artistic fragrance that fuses rock glamour with gourmand appeal. It electrifies with fig, rum, and elemi; deepens into sweet warmth and exotic florals; and settles into a grounding, creamy, balsamic base.",
+    "howToUse": "Mist lightly onto warm pulse points at the wrists, neck, and collarbones without rubbing.",
+    "keyIngredients": [
+      "Candied Fig",
+      "Elemi Absolute",
+      "Rum",
+      "Spanish Cistus (Rockrose) Oil"
+    ],
+    "variants": [
+      {
+        "label": "50 ml",
+        "price": 22165,
+        "mrp": 34100
+      }
+    ]
+  },
+  {
+    "id": "bf-2699",
+    "slug": "xerjoff-lua",
+    "brand": "Xerjoff",
+    "name": "Lua Eau de Parfum (50 ml)",
+    "subtitle": "50 ml · Bergamot, Orange, Melon",
+    "category": "fragrance",
+    "subCategory": "Eau de Parfum",
+    "price": 15500,
+    "mrp": 25000,
+    "rating": 4.6,
+    "reviewCount": 96,
+    "inStock": true,
+    "tag": "Luxury",
+    "visualForm": "perfume",
+    "imageUrl": "https://cdn.shopify.com/s/files/1/0504/5239/8270/products/LUA.jpg",
+    "galleryImages": [
+      "https://cdn.shopify.com/s/files/1/0504/5239/8270/products/LUA.jpg"
+    ],
+    "surfaceTone": "#F9F5EC",
+    "accentTone": "#B8933A",
+    "description": "An oriental fragrance, a gourmand combination with notes of lemon, italian bergamot and melon, merged with the Bulgarian Rose and Florentine Iris.The capricious fruity savour is entwined in the musk and warm woody base to evoke a romantic summer night and its sensual comfort",
+    "howToUse": "Mist lightly onto warm pulse points at the wrists, neck, and collarbones without rubbing.",
+    "keyIngredients": [
+      "Bergamot",
+      "Orange",
+      "Melon",
+      "Lily of the Valley"
+    ],
+    "variants": [
+      {
+        "label": "50 ml",
+        "price": 15500,
+        "mrp": 25000
+      }
+    ]
+  },
+  {
+    "id": "bf-2700",
+    "slug": "xerjoff-shunkoin",
+    "brand": "Xerjoff",
+    "name": "Shunkoin Eau de Parfum (50 ml)",
+    "subtitle": "50 ml · Fine Bergamot & Citrus, Velvet Rose & Jasmine, Warm Amber & Sandalwood",
+    "category": "fragrance",
+    "subCategory": "Eau de Parfum",
+    "price": 11100,
+    "mrp": 18500,
+    "rating": 4.7,
+    "reviewCount": 113,
+    "inStock": true,
+    "tag": "Weekly Deal",
+    "visualForm": "perfume",
+    "imageUrl": "https://cdn.shopify.com/s/files/1/0504/5239/8270/products/Shunkoin.jpg",
+    "galleryImages": [
+      "https://cdn.shopify.com/s/files/1/0504/5239/8270/products/Shunkoin.jpg"
+    ],
+    "surfaceTone": "#F9F5EC",
+    "accentTone": "#B8933A",
+    "description": "The Join the Club collection of Xerjoff fragrances represents a series of exclusive clubs, from art and poetry to yachting and golf. In keeping with the rare nature of these fragrances, ingredients are kept a closely guarded secret, instead inviting the wearer to immerse themselves in the imagined world. Be still and serene with Shunkoin, Xerjoff's world of spiritual wellbeing.",
+    "howToUse": "Mist lightly onto warm pulse points at the wrists, neck, and collarbones without rubbing.",
+    "keyIngredients": [
+      "Fine Bergamot & Citrus",
+      "Velvet Rose & Jasmine",
+      "Warm Amber & Sandalwood",
+      "Signature Musk Accord"
+    ],
+    "variants": [
+      {
+        "label": "50 ml",
+        "price": 11100,
+        "mrp": 18500
+      }
+    ]
+  },
+  {
+    "id": "bf-2701",
+    "slug": "xerjoff-naxos",
+    "brand": "Xerjoff",
+    "name": "Naxos Eau de Parfum (100 ml)",
+    "subtitle": "100 ml · Bergamot, Lemon, Lavender",
+    "category": "fragrance",
+    "subCategory": "Eau de Parfum",
+    "price": 15370,
+    "mrp": 26500,
+    "rating": 4.8,
+    "reviewCount": 130,
+    "inStock": true,
+    "tag": "New",
+    "visualForm": "perfume",
+    "imageUrl": "https://cdn.shopify.com/s/files/1/0504/5239/8270/products/Naxos.jpg",
+    "galleryImages": [
+      "https://cdn.shopify.com/s/files/1/0504/5239/8270/products/Naxos.jpg"
+    ],
+    "surfaceTone": "#F9F5EC",
+    "accentTone": "#B8933A",
+    "description": "Naxos raises the flags of Sicily where the smoothness of citruses and the impregnable stone castles by azure Mediterranean landscape are the landmarks of an unique and ancient culture",
+    "howToUse": "Mist lightly onto warm pulse points at the wrists, neck, and collarbones without rubbing.",
+    "keyIngredients": [
+      "Bergamot",
+      "Lemon",
+      "Lavender",
+      "Jasmine Sambac"
+    ],
+    "variants": [
+      {
+        "label": "100 ml",
+        "price": 15370,
+        "mrp": 26500
+      }
+    ]
+  },
+  {
+    "id": "bf-2702",
+    "slug": "xerjoff-erba-pura",
+    "brand": "Xerjoff",
+    "name": "Erba Pura Eau de Parfum",
+    "subtitle": "100 ml · Orange, Lemon from Sicily, Calabrian Bergamot",
+    "category": "fragrance",
+    "subCategory": "Eau de Parfum",
+    "price": 14575,
+    "mrp": 26500,
+    "rating": 4.9,
+    "reviewCount": 147,
+    "inStock": true,
+    "tag": "Bestseller",
+    "visualForm": "perfume",
+    "imageUrl": "https://cdn.shopify.com/s/files/1/0504/5239/8270/products/Erba-pura.jpg",
+    "galleryImages": [
+      "https://cdn.shopify.com/s/files/1/0504/5239/8270/products/Erba-pura.jpg"
+    ],
+    "surfaceTone": "#F9F5EC",
+    "accentTone": "#B8933A",
+    "description": "A basket of most joyous fruits and fresh exuberant sicilian citruses and calabrian bergamot fill the composition with gaiety. A touch of fluffy musk and stark amber opens gates to the sensual and dreamy vanilla. Warm and fluent, fresh and divine, Erba Pura is Joie de Vivre.",
+    "howToUse": "Mist lightly onto warm pulse points at the wrists, neck, and collarbones without rubbing.",
+    "keyIngredients": [
+      "Orange",
+      "Lemon from Sicily",
+      "Calabrian Bergamot",
+      "White musk"
+    ],
+    "variants": [
+      {
+        "label": "100 ml",
+        "price": 14575,
+        "mrp": 26500
+      },
+      {
+        "label": "50 ml",
+        "price": 9845,
+        "mrp": 17900
+      }
+    ]
+  },
+  {
+    "id": "bf-2703",
+    "slug": "xerjoff-renaissance",
+    "brand": "Xerjoff",
+    "name": "Renaissance Eau de Parfum (100 ml)",
+    "subtitle": "100 ml · Petit Grain, Bergamot, Amalfi Lemon",
+    "category": "fragrance",
+    "subCategory": "Eau de Parfum",
+    "price": 18550,
+    "mrp": 26500,
+    "rating": 4.6,
+    "reviewCount": 24,
+    "inStock": true,
+    "tag": "Luxury",
+    "visualForm": "perfume",
+    "imageUrl": "https://cdn.shopify.com/s/files/1/0504/5239/8270/products/Renaissance.jpg",
+    "galleryImages": [
+      "https://cdn.shopify.com/s/files/1/0504/5239/8270/products/Renaissance.jpg"
+    ],
+    "surfaceTone": "#F9F5EC",
+    "accentTone": "#B8933A",
+    "description": "Renaissance is an authentic Italian citrus, a truly Italian heritage, shaped and polished with golden ratio precision",
+    "howToUse": "Mist lightly onto warm pulse points at the wrists, neck, and collarbones without rubbing.",
+    "keyIngredients": [
+      "Petit Grain",
+      "Bergamot",
+      "Amalfi Lemon",
+      "Tangerine"
+    ],
+    "variants": [
+      {
+        "label": "100 ml",
+        "price": 18550,
+        "mrp": 26500
+      }
+    ]
+  },
+  {
+    "id": "bf-2704",
+    "slug": "xerjoff-erba-gold",
+    "brand": "Xerjoff",
+    "name": "Erba Gold Eau de Parfum",
+    "subtitle": "100 ml · Amalfi Lemon, Calabrian Bergamot, Brazilian Orange",
+    "category": "fragrance",
+    "subCategory": "Eau de Parfum",
+    "price": 22780,
+    "mrp": 33500,
+    "rating": 4.7,
+    "reviewCount": 41,
+    "inStock": true,
+    "tag": "Weekly Deal",
+    "visualForm": "perfume",
+    "imageUrl": "https://cdn.shopify.com/s/files/1/0504/5239/8270/files/ErbaGold50ml.jpg",
+    "galleryImages": [
+      "https://cdn.shopify.com/s/files/1/0504/5239/8270/files/ErbaGold50ml.jpg"
+    ],
+    "surfaceTone": "#F9F5EC",
+    "accentTone": "#B8933A",
+    "description": "With a fresh new look on the outside and the same exquisite contents on the inside, Erba Gold opens to citrusy top notes of lemon from Amalfi, Brazilian orange and ginger, specked with a spicy heart of cardamom from Guatemala and cinnamon which makes way for an enticingly warm base of white musk, amber and Madagascan vanilla.",
+    "howToUse": "Mist lightly onto warm pulse points at the wrists, neck, and collarbones without rubbing.",
+    "keyIngredients": [
+      "Amalfi Lemon",
+      "Calabrian Bergamot",
+      "Brazilian Orange",
+      "Ginger"
+    ],
+    "variants": [
+      {
+        "label": "100 ml",
+        "price": 22780,
+        "mrp": 33500
+      },
+      {
+        "label": "50 ml",
+        "price": 14348,
+        "mrp": 21100
+      }
+    ]
+  },
+  {
+    "id": "bf-2705",
+    "slug": "xerjoff-more-than-words",
+    "brand": "Xerjoff",
+    "name": "More Than Words Eau de Parfum",
+    "subtitle": "100 ml · Fine Bergamot & Citrus, Velvet Rose & Jasmine, Warm Amber & Sandalwood",
+    "category": "fragrance",
+    "subCategory": "Eau de Parfum",
+    "price": 20410,
+    "mrp": 31400,
+    "rating": 4.8,
+    "reviewCount": 58,
+    "inStock": true,
+    "tag": "New",
+    "visualForm": "perfume",
+    "imageUrl": "https://cdn.shopify.com/s/files/1/0504/5239/8270/products/More-rthan-worsds.jpg",
+    "galleryImages": [
+      "https://cdn.shopify.com/s/files/1/0504/5239/8270/products/More-rthan-worsds.jpg"
+    ],
+    "surfaceTone": "#F9F5EC",
+    "accentTone": "#B8933A",
+    "description": "More than Words interprets the club of minds who accept no boundaries but paper sheet dimensions: writers and poets who share the passion for literature and the artistic temptation of words to stress their inner vision Top Notes Olibanum, labdanum, Ambergris, Fruity Notes, Woody Notes, Zaffran Heart Notes Oriental Notes, Oud, Floral Notes, Patchouli Base Notes Ambre Olfactive Family Oriental Floral and Amber",
+    "howToUse": "Mist lightly onto warm pulse points at the wrists, neck, and collarbones without rubbing.",
+    "keyIngredients": [
+      "Fine Bergamot & Citrus",
+      "Velvet Rose & Jasmine",
+      "Warm Amber & Sandalwood",
+      "Signature Musk Accord"
+    ],
+    "variants": [
+      {
+        "label": "100 ml",
+        "price": 20410,
+        "mrp": 31400
+      },
+      {
+        "label": "50 ml",
+        "price": 12675,
+        "mrp": 19500
+      }
+    ]
+  },
+  {
+    "id": "bf-2706",
+    "slug": "xerjoff-erba-pura-deodorant-spray",
+    "brand": "Xerjoff",
+    "name": "Erba Pura Deodorant Spray (100 ml)",
+    "subtitle": "100 ml · Orange, Lemon From Sicily, Calabrian Bergamot",
+    "category": "fragrance",
+    "subCategory": "Deodorant",
+    "price": 2666,
+    "mrp": 4300,
+    "rating": 4.9,
+    "reviewCount": 75,
+    "inStock": true,
+    "tag": "Bestseller",
+    "visualForm": "mist",
+    "imageUrl": "https://cdn.shopify.com/s/files/1/0504/5239/8270/files/ErbaPuraDeo_100ml.jpg",
+    "galleryImages": [
+      "https://cdn.shopify.com/s/files/1/0504/5239/8270/files/ErbaPuraDeo_100ml.jpg"
+    ],
+    "surfaceTone": "#F9F5EC",
+    "accentTone": "#B8933A",
+    "description": "\"Erba Pura Deodorant Spray offers a new way to experience the enticing elixir. Created with a composition of essential oils and pure essence at the base, due to its no-gas, no propellant properties, Erba Pura Deodorant Spray lends a softness to the skin.",
+    "howToUse": "Hold upright and spray evenly onto clean underarms or upper torso from 15 cm away.",
+    "keyIngredients": [
+      "Orange",
+      "Lemon From Sicily",
+      "Calabrian Bergamot",
+      "Vanilla Beans From Madagascar"
+    ],
+    "variants": [
+      {
+        "label": "100 ml",
+        "price": 2666,
+        "mrp": 4300
+      }
+    ]
+  },
+  {
+    "id": "bf-2707",
+    "slug": "xerjoff-homme-anniversary-17-17",
+    "brand": "Xerjoff",
+    "name": "Homme Anniversary 17/17 Eau de Parfum (50 ml)",
+    "subtitle": "50 ml · Lemon Mousse, Bergamot, Tarragon",
+    "category": "fragrance",
+    "subCategory": "Eau de Parfum",
+    "price": 25620,
+    "mrp": 42700,
+    "rating": 4.6,
+    "reviewCount": 92,
+    "inStock": true,
+    "tag": "Luxury",
+    "visualForm": "perfume",
+    "imageUrl": "https://cdn.shopify.com/s/files/1/0504/5239/8270/files/XER-XJ.HOANN.50.jpg",
+    "galleryImages": [
+      "https://cdn.shopify.com/s/files/1/0504/5239/8270/files/XER-XJ.HOANN.50.jpg"
+    ],
+    "surfaceTone": "#F9F5EC",
+    "accentTone": "#B8933A",
+    "description": "A luxurious, modern leather fragrance crafted to honor the original “17/17” concept. It opens with brisk lemon and bergamot, then deepens into clove-spiced leather and tonka-enhanced richness, settling into a seductive base of vanilla, candied fruit sweetness, moss, and warm styrax.",
+    "howToUse": "Mist lightly onto warm pulse points at the wrists, neck, and collarbones without rubbing.",
+    "keyIngredients": [
+      "Lemon Mousse",
+      "Bergamot",
+      "Tarragon",
+      "Orange Blossom"
+    ],
+    "variants": [
+      {
+        "label": "50 ml",
+        "price": 25620,
+        "mrp": 42700
+      }
+    ]
+  },
+  {
+    "id": "bf-2708",
+    "slug": "xerjoff-amabile",
+    "brand": "Xerjoff",
+    "name": "Amabile Eau de Parfum",
+    "subtitle": "100 ml · Green Apple, Amalfi Lemon, Calabrian bergamot",
+    "category": "fragrance",
+    "subCategory": "Eau de Parfum",
+    "price": 17574,
+    "mrp": 30300,
+    "rating": 4.7,
+    "reviewCount": 109,
+    "inStock": true,
+    "tag": "Weekly Deal",
+    "visualForm": "perfume",
+    "imageUrl": "https://cdn.shopify.com/s/files/1/0504/5239/8270/products/Amabile.jpg",
+    "galleryImages": [
+      "https://cdn.shopify.com/s/files/1/0504/5239/8270/products/Amabile.jpg"
+    ],
+    "surfaceTone": "#F9F5EC",
+    "accentTone": "#B8933A",
+    "description": "The perfume structure of AMABILE follows the path laid down by ACCENTO and ERBA PURA; timeless avant-garde perfumes recognizable for their sparkling and fresh top notes; pleasantly acidic notes of fresh fruits blended with floral and spicy notes. AMABILE with its ingredients structure perfectly matches the style of his two predecessors.",
+    "howToUse": "Mist lightly onto warm pulse points at the wrists, neck, and collarbones without rubbing.",
+    "keyIngredients": [
+      "Green Apple",
+      "Amalfi Lemon",
+      "Calabrian bergamot",
+      "Orange Blossom"
+    ],
+    "variants": [
+      {
+        "label": "100 ml",
+        "price": 17574,
+        "mrp": 30300
+      },
+      {
+        "label": "50 ml",
+        "price": 11658,
+        "mrp": 20100
+      }
+    ]
+  },
+  {
+    "id": "bf-2709",
+    "slug": "xerjoff-uden",
+    "brand": "Xerjoff",
+    "name": "Uden Eau de Parfum (50 ml)",
+    "subtitle": "50 ml · Grape Fruit, Citruses, Lemon",
+    "category": "fragrance",
+    "subCategory": "Eau de Parfum",
+    "price": 13750,
+    "mrp": 25000,
+    "rating": 4.8,
+    "reviewCount": 126,
+    "inStock": true,
+    "tag": "New",
+    "visualForm": "perfume",
+    "imageUrl": "https://cdn.shopify.com/s/files/1/0504/5239/8270/products/Uden.jpg",
+    "galleryImages": [
+      "https://cdn.shopify.com/s/files/1/0504/5239/8270/products/Uden.jpg"
+    ],
+    "surfaceTone": "#F9F5EC",
+    "accentTone": "#B8933A",
+    "description": "Uden is a saline aquatic fougère and a warm tropical citrus with a vanilla ambrosial sonata. A highly versatile modern perfume producing incredible sensations. Aristocratic, simple, charming, casual and prestigious",
+    "howToUse": "Mist lightly onto warm pulse points at the wrists, neck, and collarbones without rubbing.",
+    "keyIngredients": [
+      "Grape Fruit",
+      "Citruses",
+      "Lemon",
+      "Guaiac Wood"
+    ],
+    "variants": [
+      {
+        "label": "50 ml",
+        "price": 13750,
+        "mrp": 25000
+      }
+    ]
+  },
+  {
+    "id": "bf-2710",
+    "slug": "xerjoff-nio",
+    "brand": "Xerjoff",
+    "name": "Nio Eau de Parfum (50 ml)",
+    "subtitle": "50 ml · Neroli, Bergamot, Green",
+    "category": "fragrance",
+    "subCategory": "Eau de Parfum",
+    "price": 17500,
+    "mrp": 25000,
+    "rating": 4.9,
+    "reviewCount": 143,
+    "inStock": true,
+    "tag": "Bestseller",
+    "visualForm": "perfume",
+    "imageUrl": "https://cdn.shopify.com/s/files/1/0504/5239/8270/products/Nio.jpg",
+    "galleryImages": [
+      "https://cdn.shopify.com/s/files/1/0504/5239/8270/products/Nio.jpg"
+    ],
+    "surfaceTone": "#F9F5EC",
+    "accentTone": "#B8933A",
+    "description": "Nio is a remedy for the hot Mediterranean summer weather. An intense and astringent citrus accord mingles with cardamom, pink pepper and luring jasmine which heralds a rich, however subtle, amber woody base.",
+    "howToUse": "Mist lightly onto warm pulse points at the wrists, neck, and collarbones without rubbing.",
+    "keyIngredients": [
+      "Neroli",
+      "Bergamot",
+      "Green",
+      "Davana Essence"
+    ],
+    "variants": [
+      {
+        "label": "50 ml",
+        "price": 17500,
+        "mrp": 25000
+      }
+    ]
+  },
+  {
+    "id": "bf-2711",
+    "slug": "xerjoff-accento",
+    "brand": "Xerjoff",
+    "name": "Accento Eau de Parfum",
+    "subtitle": "100 ml · Pineapple, Hyacinth, Jasmine",
+    "category": "fragrance",
+    "subCategory": "Eau de Parfum",
+    "price": 20604,
+    "mrp": 30300,
+    "rating": 4.6,
+    "reviewCount": 160,
+    "inStock": true,
+    "tag": "Luxury",
+    "visualForm": "perfume",
+    "imageUrl": "https://cdn.shopify.com/s/files/1/0504/5239/8270/products/Accento.jpg",
+    "galleryImages": [
+      "https://cdn.shopify.com/s/files/1/0504/5239/8270/products/Accento.jpg"
+    ],
+    "surfaceTone": "#F9F5EC",
+    "accentTone": "#B8933A",
+    "description": "Accento caresses the senses like an elegant silk velvet drape to be worn over the most elegant dress, a drape that wraps and warms softly, for a moment of pure sensual pleasure.",
+    "howToUse": "Mist lightly onto warm pulse points at the wrists, neck, and collarbones without rubbing.",
+    "keyIngredients": [
+      "Pineapple",
+      "Hyacinth",
+      "Jasmine",
+      "Iris"
+    ],
+    "variants": [
+      {
+        "label": "100 ml",
+        "price": 20604,
+        "mrp": 30300
+      },
+      {
+        "label": "50 ml",
+        "price": 11628,
+        "mrp": 17100
+      }
+    ]
+  },
+  {
+    "id": "bf-2712",
+    "slug": "xerjoff-torino-23",
+    "brand": "Xerjoff",
+    "name": "Torino 23 Eau de Parfum (50 ml)",
+    "subtitle": "50 ml · Bergamot, Rose, Nutmeg",
+    "category": "fragrance",
+    "subCategory": "Eau de Parfum",
+    "price": 13715,
+    "mrp": 21100,
+    "rating": 4.7,
+    "reviewCount": 37,
+    "inStock": true,
+    "tag": "Weekly Deal",
+    "visualForm": "perfume",
+    "imageUrl": "https://cdn.shopify.com/s/files/1/0504/5239/8270/files/Torino.jpg",
+    "galleryImages": [
+      "https://cdn.shopify.com/s/files/1/0504/5239/8270/files/Torino.jpg",
+      "https://cdn.shopify.com/s/files/1/0504/5239/8270/files/Torino_box.jpg"
+    ],
+    "surfaceTone": "#F9F5EC",
+    "accentTone": "#B8933A",
+    "description": "A scent synonymous with the centuries-old sport for Xerjoff’s third year as Silver Partner for the Nitto ATP Finals in Turin. Timeless and traditional, TORINO23 evokes the class and sophistication that lies at the heart of tennis.",
+    "howToUse": "Mist lightly onto warm pulse points at the wrists, neck, and collarbones without rubbing.",
+    "keyIngredients": [
+      "Bergamot",
+      "Rose",
+      "Nutmeg",
+      "Cardamom"
+    ],
+    "variants": [
+      {
+        "label": "50 ml",
+        "price": 13715,
+        "mrp": 21100
+      }
+    ]
+  },
+  {
+    "id": "bf-2713",
+    "slug": "xerjoff-zefiro",
+    "brand": "Xerjoff",
+    "name": "Zefiro Eau de Parfum (100 ml)",
+    "subtitle": "100 ml · Bergamot, Artemisia, White Wine",
+    "category": "fragrance",
+    "subCategory": "Eau de Parfum",
+    "price": 16430,
+    "mrp": 26500,
+    "rating": 4.8,
+    "reviewCount": 54,
+    "inStock": true,
+    "tag": "New",
+    "visualForm": "perfume",
+    "imageUrl": "https://cdn.shopify.com/s/files/1/0504/5239/8270/products/Zefiro.jpg",
+    "galleryImages": [
+      "https://cdn.shopify.com/s/files/1/0504/5239/8270/products/Zefiro.jpg"
+    ],
+    "surfaceTone": "#F9F5EC",
+    "accentTone": "#B8933A",
+    "description": "Zefiro is tribute to Rome, its dignity and classicism. A cryptic elixir of seducing smoke, resins and spices to summon the ancient spirit of Rome and its grandeur",
+    "howToUse": "Mist lightly onto warm pulse points at the wrists, neck, and collarbones without rubbing.",
+    "keyIngredients": [
+      "Bergamot",
+      "Artemisia",
+      "White Wine",
+      "Elemi Resin"
+    ],
+    "variants": [
+      {
+        "label": "100 ml",
+        "price": 16430,
+        "mrp": 26500
+      }
+    ]
+  },
+  {
+    "id": "bf-2714",
+    "slug": "xerjoff-alexandria-iii",
+    "brand": "Xerjoff",
+    "name": "Alexandria III Eau de Parfum (50 ml)",
+    "subtitle": "50 ml · Palisander rosewood, Lavender, Cinnamon",
+    "category": "fragrance",
+    "subCategory": "Eau de Parfum",
+    "price": 21120,
+    "mrp": 35200,
+    "rating": 4.9,
+    "reviewCount": 71,
+    "inStock": true,
+    "tag": "Bestseller",
+    "visualForm": "perfume",
+    "imageUrl": "https://cdn.shopify.com/s/files/1/0504/5239/8270/products/Alexendria-III.jpg",
+    "galleryImages": [
+      "https://cdn.shopify.com/s/files/1/0504/5239/8270/products/Alexendria-III.jpg"
+    ],
+    "surfaceTone": "#F9F5EC",
+    "accentTone": "#B8933A",
+    "description": "The Alexandria series is a true achievement for Xerjoff, an elegant series of fragrances based around a rich core of exquisite florals and highest quality ouds from Southeast Asia. Each version plays out with virtuosic grandeur, finding bold new resonance in its variation- a true testament to the legendary opulence of history's greatest metropolis.",
+    "howToUse": "Mist lightly onto warm pulse points at the wrists, neck, and collarbones without rubbing.",
+    "keyIngredients": [
+      "Palisander rosewood",
+      "Lavender",
+      "Cinnamon",
+      "Bulgarian rose"
+    ],
+    "variants": [
+      {
+        "label": "50 ml",
+        "price": 21120,
+        "mrp": 35200
+      }
+    ]
+  },
+  {
+    "id": "bf-2715",
+    "slug": "xerjoff-decas",
+    "brand": "Xerjoff",
+    "name": "Decas Eau de Parfum (100 ml)",
+    "subtitle": "100 ml · Tuberose, Brazilian Mandarin, Tobacco",
+    "category": "fragrance",
+    "subCategory": "Eau de Parfum",
+    "price": 15370,
+    "mrp": 26500,
+    "rating": 4.6,
+    "reviewCount": 88,
+    "inStock": true,
+    "tag": "Luxury",
+    "visualForm": "perfume",
+    "imageUrl": "https://cdn.shopify.com/s/files/1/0504/5239/8270/products/Decas.jpg",
+    "galleryImages": [
+      "https://cdn.shopify.com/s/files/1/0504/5239/8270/products/Decas.jpg"
+    ],
+    "surfaceTone": "#F9F5EC",
+    "accentTone": "#B8933A",
+    "description": "Decas celebrates 10 years since the release of the first perfume in the Xerjoff 1861 collection, and evokes an inspiring mood with zesty notes of Calabrian mandarin. Intriguing and opulent, top notes of tuberose and tobacco lead the nose towards a heart of Italian orris and rich, ceremonial Benzoin, emulating the regal atmosphere of historic Italy.",
+    "howToUse": "Mist lightly onto warm pulse points at the wrists, neck, and collarbones without rubbing.",
+    "keyIngredients": [
+      "Tuberose",
+      "Brazilian Mandarin",
+      "Tobacco",
+      "Italian Tuscany Orris"
+    ],
+    "variants": [
+      {
+        "label": "100 ml",
+        "price": 15370,
+        "mrp": 26500
+      }
+    ]
+  },
+  {
+    "id": "bf-2716",
+    "slug": "xerjoff-comandante",
+    "brand": "Xerjoff",
+    "name": "Comandante Eau de Parfum",
+    "subtitle": "100 ml · Lemon from Sicily, Tobacco, Patchouly",
+    "category": "fragrance",
+    "subCategory": "Eau de Parfum",
+    "price": 16060,
+    "mrp": 29200,
+    "rating": 4.7,
+    "reviewCount": 105,
+    "inStock": true,
+    "tag": "Weekly Deal",
+    "visualForm": "perfume",
+    "imageUrl": "https://cdn.shopify.com/s/files/1/0504/5239/8270/products/Comandante.jpg",
+    "galleryImages": [
+      "https://cdn.shopify.com/s/files/1/0504/5239/8270/products/Comandante.jpg"
+    ],
+    "surfaceTone": "#F9F5EC",
+    "accentTone": "#B8933A",
+    "description": "Comandante presents the pleasure of smoking obsession by borrowing the finest materials of the fruity and spicy tobacco notes to picture the smell of a Cuban cigar, and embellishes them with smoky honey and sweet vanilla and harmonizes it with a prestigious fruity and floral twist",
+    "howToUse": "Mist lightly onto warm pulse points at the wrists, neck, and collarbones without rubbing.",
+    "keyIngredients": [
+      "Lemon from Sicily",
+      "Tobacco",
+      "Patchouly",
+      "Honey"
+    ],
+    "variants": [
+      {
+        "label": "100 ml",
+        "price": 16060,
+        "mrp": 29200
+      },
+      {
+        "label": "50 ml",
+        "price": 10175,
+        "mrp": 18500
+      }
+    ]
+  },
+  {
+    "id": "bf-2717",
+    "slug": "xerjoff-la-capitale",
+    "brand": "Xerjoff",
+    "name": "La Capitale Extrait de Parfum (50 ml)",
+    "subtitle": "50 ml · Strawberry, Peach, Labdanum",
+    "category": "fragrance",
+    "subCategory": "Eau de Parfum",
+    "price": 17500,
+    "mrp": 25000,
+    "rating": 4.8,
+    "reviewCount": 122,
+    "inStock": true,
+    "tag": "New",
+    "visualForm": "perfume",
+    "imageUrl": "https://cdn.shopify.com/s/files/1/0504/5239/8270/products/La-Capital.jpg",
+    "galleryImages": [
+      "https://cdn.shopify.com/s/files/1/0504/5239/8270/products/La-Capital.jpg"
+    ],
+    "surfaceTone": "#F9F5EC",
+    "accentTone": "#B8933A",
+    "description": "The sweet and powdery temptation of La Capitale Xerjoff is hard to resist. Opening with fresh strawberry, peach and caramel, this oriental aromatic scent is a sensual journey through warming ingredients. At the heart, Iranian saffron, ginger, rose and amber cast an intoxicating spell whilst a classic base accord of oud and vanilla bourbon serves only to entice further.",
+    "howToUse": "Mist lightly onto warm pulse points at the wrists, neck, and collarbones without rubbing.",
+    "keyIngredients": [
+      "Strawberry",
+      "Peach",
+      "Labdanum",
+      "Caramel"
+    ],
+    "variants": [
+      {
+        "label": "50 ml",
+        "price": 17500,
+        "mrp": 25000
+      }
+    ]
+  },
+  {
+    "id": "bf-2718",
+    "slug": "xerjoff-uden-overdose",
+    "brand": "Xerjoff",
+    "name": "Uden Overdose Eau de Parfum (50 ml)",
+    "subtitle": "50 ml · Lemon, Bergamot, Ginger",
+    "category": "fragrance",
+    "subCategory": "Eau de Parfum",
+    "price": 18768,
+    "mrp": 27600,
+    "rating": 4.9,
+    "reviewCount": 139,
+    "inStock": true,
+    "tag": "Bestseller",
+    "visualForm": "perfume",
+    "imageUrl": "https://cdn.shopify.com/s/files/1/0504/5239/8270/products/Uden-Overdose.jpg",
+    "galleryImages": [
+      "https://cdn.shopify.com/s/files/1/0504/5239/8270/products/Uden-Overdose.jpg"
+    ],
+    "surfaceTone": "#F9F5EC",
+    "accentTone": "#B8933A",
+    "description": "Though the name Uden Overdose implies that this scent is simply a stronger version of the original Uden, this scent has a distinct personality of its own and deserves to be taken on its own terms.",
+    "howToUse": "Mist lightly onto warm pulse points at the wrists, neck, and collarbones without rubbing.",
+    "keyIngredients": [
+      "Lemon",
+      "Bergamot",
+      "Ginger",
+      "Tobacco flowers"
+    ],
+    "variants": [
+      {
+        "label": "50 ml",
+        "price": 18768,
+        "mrp": 27600
+      }
+    ]
+  },
+  {
+    "id": "bf-2719",
+    "slug": "xerjoff-opera",
+    "brand": "Xerjoff",
+    "name": "Opera Eau de Parfum (100 ml)",
+    "subtitle": "100 ml · Fruity Basket, Turkish Rose, Ylang-Ylang",
+    "category": "fragrance",
+    "subCategory": "Eau de Parfum",
+    "price": 22880,
+    "mrp": 35200,
+    "rating": 4.6,
+    "reviewCount": 156,
+    "inStock": true,
+    "tag": "Luxury",
+    "visualForm": "perfume",
+    "imageUrl": "https://cdn.shopify.com/s/files/1/0504/5239/8270/products/Opera.jpg",
+    "galleryImages": [
+      "https://cdn.shopify.com/s/files/1/0504/5239/8270/products/Opera.jpg"
+    ],
+    "surfaceTone": "#F9F5EC",
+    "accentTone": "#B8933A",
+    "description": "Opera zings with vibrant touch of Nutmeg and Fruits, accentuated with prominent Ylang-Ylang and Turkish Rose. Alongside the Floral Spicy Spirit, Cedar Wood, Musk and Vanilla Set motion to a new woody chord within the delectable introduction. Wave after wave of the divine scent of Ambergris and Leather, it reaches the ultimate beauty.",
+    "howToUse": "Mist lightly onto warm pulse points at the wrists, neck, and collarbones without rubbing.",
+    "keyIngredients": [
+      "Fruity Basket",
+      "Turkish Rose",
+      "Ylang-Ylang",
+      "Nutmeg"
+    ],
+    "variants": [
+      {
+        "label": "100 ml",
+        "price": 22880,
+        "mrp": 35200
+      }
+    ]
+  },
+  {
+    "id": "bf-2720",
+    "slug": "xerjoff-alexandria-ii-anniversary-edition",
+    "brand": "Xerjoff",
+    "name": "Alexandria II-Anniversary Edition Eau de Parfum (100 ml)",
+    "subtitle": "100 ml · Bulgarian Rose, Cumin, Cardamom",
+    "category": "fragrance",
+    "subCategory": "Eau de Parfum",
+    "price": 38874,
+    "mrp": 62700,
+    "rating": 4.7,
+    "reviewCount": 33,
+    "inStock": true,
+    "tag": "Weekly Deal",
+    "visualForm": "perfume",
+    "imageUrl": "https://cdn.shopify.com/s/files/1/0504/5239/8270/files/Xerjoff-ALEXANDRIAIIAnniversary-parfum-100ml-flacon.jpg",
+    "galleryImages": [
+      "https://cdn.shopify.com/s/files/1/0504/5239/8270/files/Xerjoff-ALEXANDRIAIIAnniversary-parfum-100ml-flacon.jpg"
+    ],
+    "surfaceTone": "#F9F5EC",
+    "accentTone": "#B8933A",
+    "description": "Alexandria II Anniversary is emblematic of the complexity and triumph of Alexandria and Alexandria II from the Oud Stars Collection. A unique creation that honours the conception and significance of the two prestigious perfumes.",
+    "howToUse": "Mist lightly onto warm pulse points at the wrists, neck, and collarbones without rubbing.",
+    "keyIngredients": [
+      "Bulgarian Rose",
+      "Cumin",
+      "Cardamom",
+      "Lavender"
+    ],
+    "variants": [
+      {
+        "label": "100 ml",
+        "price": 38874,
+        "mrp": 62700
+      }
+    ]
+  },
+  {
+    "id": "bf-2721",
+    "slug": "xerjoff-40-knots",
+    "brand": "Xerjoff",
+    "name": "40 Knots Eau de Parfum",
+    "subtitle": "100 ml · Bergamotto, Salt, Green",
+    "category": "fragrance",
+    "subCategory": "Eau de Parfum",
+    "price": 18840,
+    "mrp": 31400,
+    "rating": 4.8,
+    "reviewCount": 50,
+    "inStock": true,
+    "tag": "New",
+    "visualForm": "perfume",
+    "imageUrl": "https://cdn.shopify.com/s/files/1/0504/5239/8270/products/40Knotts.jpg",
+    "galleryImages": [
+      "https://cdn.shopify.com/s/files/1/0504/5239/8270/products/40Knotts.jpg"
+    ],
+    "surfaceTone": "#F9F5EC",
+    "accentTone": "#B8933A",
+    "description": "40 Knots represents the pleasure of yachting and cruising on the mesmerizing Mediterranean Sea, and it mirrors the colorful marine life of open waters. The captivating colours of swordfish, gilded sun and the glimmer of millions of gold coins of sunshine on the sea surface, the smell of freedom and weightlessly",
+    "howToUse": "Mist lightly onto warm pulse points at the wrists, neck, and collarbones without rubbing.",
+    "keyIngredients": [
+      "Bergamotto",
+      "Salt",
+      "Green",
+      "Cedar"
+    ],
+    "variants": [
+      {
+        "label": "100 ml",
+        "price": 18840,
+        "mrp": 31400
+      },
+      {
+        "label": "50 ml",
+        "price": 11700,
+        "mrp": 19500
+      }
+    ]
+  },
+  {
+    "id": "bf-2722",
+    "slug": "xerjoff-accento-overdose",
+    "brand": "Xerjoff",
+    "name": "Accento Overdose Eau de Parfum (100 ml)",
+    "subtitle": "100 ml · green, Eucalyptus, Mediterrean pine",
+    "category": "fragrance",
+    "subCategory": "Eau de Parfum",
+    "price": 20416,
+    "mrp": 35200,
+    "rating": 4.9,
+    "reviewCount": 67,
+    "inStock": true,
+    "tag": "Bestseller",
+    "visualForm": "perfume",
+    "imageUrl": "https://cdn.shopify.com/s/files/1/0504/5239/8270/products/Accento-Overdose.jpg",
+    "galleryImages": [
+      "https://cdn.shopify.com/s/files/1/0504/5239/8270/products/Accento-Overdose.jpg"
+    ],
+    "surfaceTone": "#F9F5EC",
+    "accentTone": "#B8933A",
+    "description": "Abandon yourself to a journey of the senses with Accento Overdose, an intriguing perfume that enchants and delights.The aromatic compounds that underpin the sophisticated elegance are based on a blend of fruit-based essences enhanced by green and balsamic notes.The formulation's special molecule intensifies the fragrance's olfactory power for a celebration of the senses that is nothing short of perfect.",
+    "howToUse": "Mist lightly onto warm pulse points at the wrists, neck, and collarbones without rubbing.",
+    "keyIngredients": [
+      "green",
+      "Eucalyptus",
+      "Mediterrean pine",
+      "Egyptian Jasmine"
+    ],
+    "variants": [
+      {
+        "label": "100 ml",
+        "price": 20416,
+        "mrp": 35200
+      }
+    ]
+  },
+  {
+    "id": "bf-2723",
+    "slug": "xerjoff-renaissance-deodorant-spray",
+    "brand": "Xerjoff",
+    "name": "Renaissance Deodorant Spray (100 ml)",
+    "subtitle": "100 ml · Petitgrain Bigarade, Mandarin, Lemon",
+    "category": "fragrance",
+    "subCategory": "Deodorant",
+    "price": 2365,
+    "mrp": 4300,
+    "rating": 4.6,
+    "reviewCount": 84,
+    "inStock": true,
+    "tag": "Luxury",
+    "visualForm": "mist",
+    "imageUrl": "https://cdn.shopify.com/s/files/1/0504/5239/8270/files/RenaissanceDeo_100ml.jpg",
+    "galleryImages": [
+      "https://cdn.shopify.com/s/files/1/0504/5239/8270/files/RenaissanceDeo_100ml.jpg"
+    ],
+    "surfaceTone": "#F9F5EC",
+    "accentTone": "#B8933A",
+    "description": "\"Renaissance Deodorant Spray offers a new way to experience the rich cologne inspired by Italy's rich heritage. Created with a composition of essential oils and pure essence at the base, the Xerjoff experience intensifies due to its no gas properties, allowing the perfume to linger for longer on the skin once applied, while also lending a softness to the skin.",
+    "howToUse": "Hold upright and spray evenly onto clean underarms or upper torso from 15 cm away.",
+    "keyIngredients": [
+      "Petitgrain Bigarade",
+      "Mandarin",
+      "Lemon",
+      "Calabrian Bergamot"
+    ],
+    "variants": [
+      {
+        "label": "100 ml",
+        "price": 2365,
+        "mrp": 4300
+      }
+    ]
+  },
+  {
+    "id": "bf-2724",
+    "slug": "xerjoff-starlight",
+    "brand": "Xerjoff",
+    "name": "Starlight Eau de Parfum (50 ml)",
+    "subtitle": "50 ml · Cardamom, Bergamot, Cinnamon",
+    "category": "fragrance",
+    "subCategory": "Eau de Parfum",
+    "price": 17500,
+    "mrp": 25000,
+    "rating": 4.7,
+    "reviewCount": 101,
+    "inStock": true,
+    "tag": "Weekly Deal",
+    "visualForm": "perfume",
+    "imageUrl": "https://cdn.shopify.com/s/files/1/0504/5239/8270/products/Starlight.jpg",
+    "galleryImages": [
+      "https://cdn.shopify.com/s/files/1/0504/5239/8270/products/Starlight.jpg"
+    ],
+    "surfaceTone": "#F9F5EC",
+    "accentTone": "#B8933A",
+    "description": "Starlight is the ignition that sparks a seductive and sensual olfactory experience that is difficult to forget. With top notes of citrus bergamot and fresh cardamom, this fragrance from the Spotlight Collection travels to a comforting heart of almond, cinnamon and clove for an irresistibly alluring warmth. The enticing base of cedar wood and amber features balsamic accords that set the senses alight.",
+    "howToUse": "Mist lightly onto warm pulse points at the wrists, neck, and collarbones without rubbing.",
+    "keyIngredients": [
+      "Cardamom",
+      "Bergamot",
+      "Cinnamon",
+      "Almond"
+    ],
+    "variants": [
+      {
+        "label": "50 ml",
+        "price": 17500,
+        "mrp": 25000
+      }
+    ]
+  },
+  {
+    "id": "bf-2725",
+    "slug": "xerjoff-ouverture",
+    "brand": "Xerjoff",
+    "name": "Ouverture Eau de Parfum (100 ml)",
+    "subtitle": "100 ml · Orange, Magnolia, Fig Leaves",
+    "category": "fragrance",
+    "subCategory": "Eau de Parfum",
+    "price": 19788,
+    "mrp": 29100,
+    "rating": 4.8,
+    "reviewCount": 118,
+    "inStock": true,
+    "tag": "New",
+    "visualForm": "perfume",
+    "imageUrl": "https://cdn.shopify.com/s/files/1/0504/5239/8270/products/Ouverture.jpg",
+    "galleryImages": [
+      "https://cdn.shopify.com/s/files/1/0504/5239/8270/products/Ouverture.jpg"
+    ],
+    "surfaceTone": "#F9F5EC",
+    "accentTone": "#B8933A",
+    "description": "Few scents have the romantic charm of Ouverture. Floral and fruity, this irresistible scent is a rare and precious journey that sets the senses alight. Classic magnolia and fruity fig leaves open and lead the way for a heart of Bulgarian rose and ylang-ylang. The nose is invited to experience a warm, luxurious base of cashmere, vanilla and sandalwood that feels sensual and seductive.",
+    "howToUse": "Mist lightly onto warm pulse points at the wrists, neck, and collarbones without rubbing.",
+    "keyIngredients": [
+      "Orange",
+      "Magnolia",
+      "Fig Leaves",
+      "Ylang-Ylang"
+    ],
+    "variants": [
+      {
+        "label": "100 ml",
+        "price": 19788,
+        "mrp": 29100
+      }
+    ]
+  },
+  {
+    "id": "bf-2726",
+    "slug": "xerjoff-discovery-set-ii-xerjoff",
+    "brand": "Xerjoff",
+    "name": "Discovery Set II - Xerjoff (3 x 15 ml)",
+    "subtitle": "3 x 15 ml · Fine Bergamot & Citrus, Velvet Rose & Jasmine, Warm Amber & Sandalwood",
+    "category": "fragrance",
+    "subCategory": "Gift Sets",
+    "price": 16575,
+    "mrp": 25500,
+    "rating": 4.9,
+    "reviewCount": 135,
+    "inStock": true,
+    "tag": "Bestseller",
+    "visualForm": "perfume",
+    "imageUrl": "https://cdn.shopify.com/s/files/1/0504/5239/8270/files/Discovery-Set-II.jpg",
+    "galleryImages": [
+      "https://cdn.shopify.com/s/files/1/0504/5239/8270/files/Discovery-Set-II.jpg",
+      "https://cdn.shopify.com/s/files/1/0504/5239/8270/files/Discovery-Set-II-1.jpg",
+      "https://cdn.shopify.com/s/files/1/0504/5239/8270/files/Discovery-Set_b666e9e6-d171-48c5-846b-323abc306082.jpg"
+    ],
+    "surfaceTone": "#F9F5EC",
+    "accentTone": "#B8933A",
+    "description": "\"Romanticism in liquid form.\" A radiant, fruity floral perfume trio to take you on a journey that is out of this world. Thanks to the new Xerjoff Discovery Sets, each one composed of three 15ml flacons, you can dive into the Xerjoff Universe and decide which of the three scents will be the protagonist of your day, everyday. MUSE - APOLLONIA - ACCENTO OVERDOSE 3 x 15ml",
+    "howToUse": "Mist lightly onto warm pulse points at the wrists, neck, and collarbones without rubbing.",
+    "keyIngredients": [
+      "Fine Bergamot & Citrus",
+      "Velvet Rose & Jasmine",
+      "Warm Amber & Sandalwood",
+      "Signature Musk Accord"
+    ],
+    "variants": [
+      {
+        "label": "3 x 15 ml",
+        "price": 16575,
+        "mrp": 25500
+      }
+    ]
+  },
+  {
+    "id": "bf-2727",
+    "slug": "xerjoff-400",
+    "brand": "Xerjoff",
+    "name": "400 Eau de Parfum (50 ml)",
+    "subtitle": "50 ml · BHoney, Bitter Orange, Mandarin Orange",
+    "category": "fragrance",
+    "subCategory": "Eau de Parfum",
+    "price": 12090,
+    "mrp": 19500,
+    "rating": 4.6,
+    "reviewCount": 152,
+    "inStock": true,
+    "tag": "Luxury",
+    "visualForm": "perfume",
+    "imageUrl": "https://cdn.shopify.com/s/files/1/0504/5239/8270/products/400.jpg",
+    "galleryImages": [
+      "https://cdn.shopify.com/s/files/1/0504/5239/8270/products/400.jpg"
+    ],
+    "surfaceTone": "#F9F5EC",
+    "accentTone": "#B8933A",
+    "description": "400 JTC is now available in the new 50 ML version. The JTC 400 perfume seeks to entice, exhilarate and excite, much like the unique shopping experience that this perfume takes its inspiration from Oxford street is the world's biggest high street and offers over a mile of unrivalled shopping, and this perfume takes its inspiration from one of the most celebrated retail stores in the world, located in Oxford Stree...",
+    "howToUse": "Mist lightly onto warm pulse points at the wrists, neck, and collarbones without rubbing.",
+    "keyIngredients": [
+      "BHoney",
+      "Bitter Orange",
+      "Mandarin Orange",
+      "Bergamot"
+    ],
+    "variants": [
+      {
+        "label": "50 ml",
+        "price": 12090,
+        "mrp": 19500
+      }
+    ]
+  },
+  {
+    "id": "bf-2728",
+    "slug": "xerjoff-cruz-del-sur-ii",
+    "brand": "Xerjoff",
+    "name": "Cruz Del Sur II Eau de Parfum (50 ml)",
+    "subtitle": "50 ml · Mango, Pineapple, Apple Blossom",
+    "category": "fragrance",
+    "subCategory": "Eau de Parfum",
+    "price": 15000,
+    "mrp": 25000,
+    "rating": 4.7,
+    "reviewCount": 29,
+    "inStock": true,
+    "tag": "Weekly Deal",
+    "visualForm": "perfume",
+    "imageUrl": "https://cdn.shopify.com/s/files/1/0504/5239/8270/products/Cruz-Del-Sur-II.jpg",
+    "galleryImages": [
+      "https://cdn.shopify.com/s/files/1/0504/5239/8270/products/Cruz-Del-Sur-II.jpg"
+    ],
+    "surfaceTone": "#F9F5EC",
+    "accentTone": "#B8933A",
+    "description": "In the air smells of rum, of bergamot and of vague hints of grapes. We advance, and approach the inner landscape of desire by walking through scents of lily, cedar, dried fruits, cloves, cumin. Your closed eyes, overwhelmed by the solid base of sandalwood, amber, ladanum, incense, myrrh and castoreum, testify to a frantic search for the mythical city of gold that is much more than an obsession",
+    "howToUse": "Mist lightly onto warm pulse points at the wrists, neck, and collarbones without rubbing.",
+    "keyIngredients": [
+      "Mango",
+      "Pineapple",
+      "Apple Blossom",
+      "Guava"
+    ],
+    "variants": [
+      {
+        "label": "50 ml",
+        "price": 15000,
+        "mrp": 25000
+      }
+    ]
+  },
+  {
+    "id": "bf-2729",
+    "slug": "xerjoff-soprano",
+    "brand": "Xerjoff",
+    "name": "Soprano Eau de Parfum (100 ml)",
+    "subtitle": "100 ml · Litchi, Fruity Accord, Fresia",
+    "category": "fragrance",
+    "subCategory": "Eau de Parfum",
+    "price": 16878,
+    "mrp": 29100,
+    "rating": 4.8,
+    "reviewCount": 46,
+    "inStock": true,
+    "tag": "New",
+    "visualForm": "perfume",
+    "imageUrl": "https://cdn.shopify.com/s/files/1/0504/5239/8270/products/Soprano.jpg",
+    "galleryImages": [
+      "https://cdn.shopify.com/s/files/1/0504/5239/8270/products/Soprano.jpg"
+    ],
+    "surfaceTone": "#F9F5EC",
+    "accentTone": "#B8933A",
+    "description": "Soprano takes the ancestral lore of perfumery to a new dimension. Oriental and floral in character, it features Calabrian bergamot and freesia top notes with an extraordinary heart of Bulgarian rose and osmanthus. Agarwood and patchouli at the base entice the nose in deeper. Rich and mysterious, the V collection by Xerjoff celebrates the supreme beauty of velvet.",
+    "howToUse": "Mist lightly onto warm pulse points at the wrists, neck, and collarbones without rubbing.",
+    "keyIngredients": [
+      "Litchi",
+      "Fruity Accord",
+      "Fresia",
+      "Calabrian Bergamot"
+    ],
+    "variants": [
+      {
+        "label": "100 ml",
+        "price": 16878,
+        "mrp": 29100
+      }
+    ]
+  },
+  {
+    "id": "bf-2730",
+    "slug": "xerjoff-discovery-set-i-xerjoff",
+    "brand": "Xerjoff",
+    "name": "Discovery Set I - Xerjoff (3 x 15 ml)",
+    "subtitle": "3 x 15 ml · Fine Bergamot & Citrus, Velvet Rose & Jasmine, Warm Amber & Sandalwood",
+    "category": "fragrance",
+    "subCategory": "Gift Sets",
+    "price": 14025,
+    "mrp": 25500,
+    "rating": 4.9,
+    "reviewCount": 63,
+    "inStock": true,
+    "tag": "Bestseller",
+    "visualForm": "perfume",
+    "imageUrl": "https://cdn.shopify.com/s/files/1/0504/5239/8270/files/Discovery-Set-I.jpg",
+    "galleryImages": [
+      "https://cdn.shopify.com/s/files/1/0504/5239/8270/files/Discovery-Set-I.jpg",
+      "https://cdn.shopify.com/s/files/1/0504/5239/8270/files/Discovery-Set-I-1.jpg",
+      "https://cdn.shopify.com/s/files/1/0504/5239/8270/files/Discovery-Set.jpg"
+    ],
+    "surfaceTone": "#F9F5EC",
+    "accentTone": "#B8933A",
+    "description": "“Happiness is the perfect balance between love and perfume.” A remarkable Xerjoff perfume selection for a sparkling sweet and fruity voyage towards happiness. Thanks to the new Xerjoff Discovery Sets, each one composed of three 15ml flacons, you can indulge in a piece of the Xerjoff Universe, selecting which perfume suits your mood each day. CRUZ DEL SUR II - ERBA PURA - UDEN OVERDOSE 3 x 15ml",
+    "howToUse": "Mist lightly onto warm pulse points at the wrists, neck, and collarbones without rubbing.",
+    "keyIngredients": [
+      "Fine Bergamot & Citrus",
+      "Velvet Rose & Jasmine",
+      "Warm Amber & Sandalwood",
+      "Signature Musk Accord"
+    ],
+    "variants": [
+      {
+        "label": "3 x 15 ml",
+        "price": 14025,
+        "mrp": 25500
+      }
+    ]
+  },
+  {
+    "id": "bf-2731",
+    "slug": "xerjoff-apollonia",
+    "brand": "Xerjoff",
+    "name": "Apollonia Eau de Parfum (50 ml)",
+    "subtitle": "50 ml · White Flowers, Iris Butter, White Musk",
+    "category": "fragrance",
+    "subCategory": "Eau de Parfum",
+    "price": 17500,
+    "mrp": 25000,
+    "rating": 4.6,
+    "reviewCount": 80,
+    "inStock": true,
+    "tag": "Luxury",
+    "visualForm": "perfume",
+    "imageUrl": "https://cdn.shopify.com/s/files/1/0504/5239/8270/products/Appolonia.jpg",
+    "galleryImages": [
+      "https://cdn.shopify.com/s/files/1/0504/5239/8270/products/Appolonia.jpg"
+    ],
+    "surfaceTone": "#F9F5EC",
+    "accentTone": "#B8933A",
+    "description": "Apollonia is a truly unforgettable experience inspired by the enchanting night sky. Evoking the charm and mystery of deep space, it exudes the beauty of a dark sky illuminated by a sea of shining stars. Delicately floral in character, Apollonia opens to top notes of white flowers, leading to a fragrant heart of iris butter and closing with a classic white musk base.",
+    "howToUse": "Mist lightly onto warm pulse points at the wrists, neck, and collarbones without rubbing.",
+    "keyIngredients": [
+      "White Flowers",
+      "Iris Butter",
+      "White Musk"
+    ],
+    "variants": [
+      {
+        "label": "50 ml",
+        "price": 17500,
+        "mrp": 25000
+      }
+    ]
+  },
+  {
+    "id": "bf-2732",
+    "slug": "xerjoff-don",
+    "brand": "Xerjoff",
+    "name": "Don Eau de Parfum",
+    "subtitle": "100 ml · Gun Powder, Tobacco, Whiskey",
+    "category": "fragrance",
+    "subCategory": "Eau de Parfum",
+    "price": 21352,
+    "mrp": 31400,
+    "rating": 4.7,
+    "reviewCount": 97,
+    "inStock": true,
+    "tag": "Weekly Deal",
+    "visualForm": "perfume",
+    "imageUrl": "https://cdn.shopify.com/s/files/1/0504/5239/8270/products/Don.jpg",
+    "galleryImages": [
+      "https://cdn.shopify.com/s/files/1/0504/5239/8270/products/Don.jpg"
+    ],
+    "surfaceTone": "#F9F5EC",
+    "accentTone": "#B8933A",
+    "description": "Xerjoff’s Don exhibits a summary of the world of gangsters with a reckless oud-like tobacco, a stingy acrid gunpowder accord and caramelized whiskey",
+    "howToUse": "Mist lightly onto warm pulse points at the wrists, neck, and collarbones without rubbing.",
+    "keyIngredients": [
+      "Gun Powder",
+      "Tobacco",
+      "Whiskey",
+      "Spun Sugar"
+    ],
+    "variants": [
+      {
+        "label": "100 ml",
+        "price": 21352,
+        "mrp": 31400
+      },
+      {
+        "label": "50 ml",
+        "price": 13260,
+        "mrp": 19500
+      }
+    ]
+  }
+];
+
+export const ETAT_LIBRE_DORANGE_IMPORT_PRODUCTS: Product[] = [
+  {
+    "id": "bf-2733",
+    "slug": "etat-libre-dorange-archives-69",
+    "brand": "Etat Libre d'Orange",
+    "name": "Archives 69 Eau de Parfum (100 ml)",
+    "subtitle": "100 ml · Pink berries, Tangerine, pepper leaf",
+    "category": "fragrance",
+    "subCategory": "Eau de Parfum",
+    "price": 12110,
+    "mrp": 17300,
+    "rating": 4.6,
+    "reviewCount": 28,
+    "inStock": true,
+    "tag": "Luxury",
+    "visualForm": "perfume",
+    "imageUrl": "https://cdn.shopify.com/s/files/1/0504/5239/8270/products/Archives-69.jpg",
+    "galleryImages": [
+      "https://cdn.shopify.com/s/files/1/0504/5239/8270/products/Archives-69.jpg"
+    ],
+    "surfaceTone": "#FDF5F3",
+    "accentTone": "#C83737",
+    "description": "The name and the scent represent the attitude of Etat Libre d’Orange. A strong yet subtle fruity and spicy formulation designed to attract and bring others closer to you. It releases a seductive mood, perfect for an \"evening Ã deux\".Complex fragrance with unusual notes, such as camphor. For enthusiasts of the brand.",
+    "howToUse": "Mist lightly onto warm pulse points at the wrists, neck, and collarbones without rubbing.",
+    "keyIngredients": [
+      "Pink berries",
+      "Tangerine",
+      "pepper leaf",
+      "orchid"
+    ],
+    "variants": [
+      {
+        "label": "100 ml",
+        "price": 12110,
+        "mrp": 17300
+      }
+    ]
+  },
+  {
+    "id": "bf-2734",
+    "slug": "etat-libre-dorange-hermann-a-mes-cotes-me-paraissait-une-ombre",
+    "brand": "Etat Libre d'Orange",
+    "name": "Hermann A Mes Cotes Me Paraissait Une Ombre Eau de Parfum",
+    "subtitle": "100 ml · Blackcurrant buds, black pepper, galbanum",
+    "category": "fragrance",
+    "subCategory": "Eau de Parfum",
+    "price": 11764,
+    "mrp": 17300,
+    "rating": 4.7,
+    "reviewCount": 47,
+    "inStock": true,
+    "tag": "New",
+    "visualForm": "perfume",
+    "imageUrl": "https://cdn.shopify.com/s/files/1/0504/5239/8270/products/Hermannamescotesmeparaissaituneombre100ml.jpg",
+    "galleryImages": [
+      "https://cdn.shopify.com/s/files/1/0504/5239/8270/products/Hermannamescotesmeparaissaituneombre100ml.jpg"
+    ],
+    "surfaceTone": "#FDF5F3",
+    "accentTone": "#C83737",
+    "description": "We all have shadows, even at night in the dark forest. You may call yours by another nameâ€‰: your invisible friend. Your conscience, your soul, maybe even your complementary ego. Your shadow could have a name, like Hermann. Or your shadow could be your perfume. This is your companion. You can argue with your companion, you can challenge your companion, you can test the boundaries of your own attitudes.",
+    "howToUse": "Mist lightly onto warm pulse points at the wrists, neck, and collarbones without rubbing.",
+    "keyIngredients": [
+      "Blackcurrant buds",
+      "black pepper",
+      "galbanum",
+      "calypsone"
+    ],
+    "variants": [
+      {
+        "label": "100 ml",
+        "price": 11764,
+        "mrp": 17300
+      },
+      {
+        "label": "50 ml",
+        "price": 7752,
+        "mrp": 11400
+      }
+    ]
+  },
+  {
+    "id": "bf-2735",
+    "slug": "etat-libre-dorange-frustration",
+    "brand": "Etat Libre d'Orange",
+    "name": "Frustration Eau de Parfum (100 ml)",
+    "subtitle": "100 ml · Cumin HE, Cinnamon HE, Pure Rhum Jungle Essenceâ„¢",
+    "category": "fragrance",
+    "subCategory": "Eau de Parfum",
+    "price": 16900,
+    "mrp": 26000,
+    "rating": 4.8,
+    "reviewCount": 66,
+    "inStock": true,
+    "tag": "Weekly Deal",
+    "visualForm": "perfume",
+    "imageUrl": "https://cdn.shopify.com/s/files/1/0504/5239/8270/files/Frustration.jpg",
+    "galleryImages": [
+      "https://cdn.shopify.com/s/files/1/0504/5239/8270/files/Frustration.jpg"
+    ],
+    "surfaceTone": "#FDF5F3",
+    "accentTone": "#C83737",
+    "description": "Frustration, a perfume to awaken the strong child in the fragile adult or the fragile child in the too-strong adult, a perfume for a regressive journey to the dominion of vanilla, rum and vetiver.",
+    "howToUse": "Mist lightly onto warm pulse points at the wrists, neck, and collarbones without rubbing.",
+    "keyIngredients": [
+      "Cumin HE",
+      "Cinnamon HE",
+      "Pure Rhum Jungle Essenceâ„¢",
+      "Pure Vanilla Jungle Essenceâ„¢"
+    ],
+    "variants": [
+      {
+        "label": "100 ml",
+        "price": 16900,
+        "mrp": 26000
+      }
+    ]
+  },
+  {
+    "id": "bf-2736",
+    "slug": "etat-libre-dorange-dangerous-complicity",
+    "brand": "Etat Libre d'Orange",
+    "name": "Dangerous Complicity Eau de Parfum (100 ml)",
+    "subtitle": "100 ml · Rum JE, ginger JE, coconut JE",
+    "category": "fragrance",
+    "subCategory": "Eau de Parfum",
+    "price": 10726,
+    "mrp": 17300,
+    "rating": 4.9,
+    "reviewCount": 85,
+    "inStock": true,
+    "tag": "Bestseller",
+    "visualForm": "perfume",
+    "imageUrl": "https://cdn.shopify.com/s/files/1/0504/5239/8270/products/Dangerous-Complicity_4a9b56c8-5d43-4881-af57-48157754c9c8.jpg",
+    "galleryImages": [
+      "https://cdn.shopify.com/s/files/1/0504/5239/8270/products/Dangerous-Complicity_4a9b56c8-5d43-4881-af57-48157754c9c8.jpg"
+    ],
+    "surfaceTone": "#FDF5F3",
+    "accentTone": "#C83737",
+    "description": "A gentle formulation to be shared with a loved one. Very intimate and slightly suggestive. Stays close to the skin and as such is the only Etat Libre d’Orange scent that can be considered a “skin fragrance”. A generally well-appreciated scent, this is a good first suggestion to the brand’s newcomers. Works well as a gift.",
+    "howToUse": "Mist lightly onto warm pulse points at the wrists, neck, and collarbones without rubbing.",
+    "keyIngredients": [
+      "Rum JE",
+      "ginger JE",
+      "coconut JE",
+      "bay"
+    ],
+    "variants": [
+      {
+        "label": "100 ml",
+        "price": 10726,
+        "mrp": 17300
+      }
+    ]
+  },
+  {
+    "id": "bf-2737",
+    "slug": "etat-libre-dorange-she-was-an-anomaly",
+    "brand": "Etat Libre d'Orange",
+    "name": "She was an Anomaly Eau de Parfum (100 ml)",
+    "subtitle": "100 ml · Green Tangerines, Vanilla-Orchid Accord, Prunes Neo Jungle Essenceâ„¢",
+    "category": "fragrance",
+    "subCategory": "Eau de Parfum",
+    "price": 10380,
+    "mrp": 17300,
+    "rating": 4.6,
+    "reviewCount": 104,
+    "inStock": true,
+    "tag": "Luxury",
+    "visualForm": "perfume",
+    "imageUrl": "https://cdn.shopify.com/s/files/1/0504/5239/8270/products/She-was-an-anomaly.jpg",
+    "galleryImages": [
+      "https://cdn.shopify.com/s/files/1/0504/5239/8270/products/She-was-an-anomaly.jpg"
+    ],
+    "surfaceTone": "#FDF5F3",
+    "accentTone": "#C83737",
+    "description": "Golden Oud Extrait de Parfum is a tour de force. Its core is a natural Indian Agarwood resin. Known as “Liquid Gold” this resin has been intricately woven with layer upon layer of noble Damascas Rose mingling with warm sweet woods, Madagascar Vanilla absolute, natural Guaacwood, and a Patchouli Orris mist. Golden Oud is a full, voluptuous sensory experience.",
+    "howToUse": "Mist lightly onto warm pulse points at the wrists, neck, and collarbones without rubbing.",
+    "keyIngredients": [
+      "Green Tangerines",
+      "Vanilla-Orchid Accord",
+      "Prunes Neo Jungle Essenceâ„¢",
+      "Incense"
+    ],
+    "variants": [
+      {
+        "label": "100 ml",
+        "price": 10380,
+        "mrp": 17300
+      }
+    ]
+  },
+  {
+    "id": "bf-2738",
+    "slug": "etat-libre-dorange-you-or-someone-like-you",
+    "brand": "Etat Libre d'Orange",
+    "name": "You or Someone Like You Eau de Parfum",
+    "subtitle": "100 ml · Mint, Grapefruit, Bergamot",
+    "category": "fragrance",
+    "subCategory": "Eau de Parfum",
+    "price": 10034,
+    "mrp": 17300,
+    "rating": 4.7,
+    "reviewCount": 123,
+    "inStock": true,
+    "tag": "New",
+    "visualForm": "perfume",
+    "imageUrl": "https://cdn.shopify.com/s/files/1/0504/5239/8270/products/You-or-Someone-Like-you.jpg",
+    "galleryImages": [
+      "https://cdn.shopify.com/s/files/1/0504/5239/8270/products/You-or-Someone-Like-you.jpg"
+    ],
+    "surfaceTone": "#FDF5F3",
+    "accentTone": "#C83737",
+    "description": "\"It should be clear that You Or Someone Like You is not some kind of olfactory landscape painting. Anne is a serious gardener — I wrote a trellis of roses into her garden, I wrote in mint and wild grasses though the individual raw materials are in the end irrelevant. What You is is whatever you find it is. A scent you transplant to yourself. Synthetic and natural beauty. Possibility.\"",
+    "howToUse": "Mist lightly onto warm pulse points at the wrists, neck, and collarbones without rubbing.",
+    "keyIngredients": [
+      "Mint",
+      "Grapefruit",
+      "Bergamot",
+      "Anise"
+    ],
+    "variants": [
+      {
+        "label": "100 ml",
+        "price": 10034,
+        "mrp": 17300
+      },
+      {
+        "label": "50 ml",
+        "price": 6612,
+        "mrp": 11400
+      }
+    ]
+  },
+  {
+    "id": "bf-2739",
+    "slug": "etat-libre-dorange-like-this",
+    "brand": "Etat Libre d'Orange",
+    "name": "Like This Eau de Parfum",
+    "subtitle": "100 ml · Mandarin, Ginger, Pumpkin Accord",
+    "category": "fragrance",
+    "subCategory": "Eau de Parfum",
+    "price": 9515,
+    "mrp": 17300,
+    "rating": 4.8,
+    "reviewCount": 142,
+    "inStock": true,
+    "tag": "Weekly Deal",
+    "visualForm": "perfume",
+    "imageUrl": "https://cdn.shopify.com/s/files/1/0504/5239/8270/products/Like-This-100-ml.jpg",
+    "galleryImages": [
+      "https://cdn.shopify.com/s/files/1/0504/5239/8270/products/Like-This-100-ml.jpg"
+    ],
+    "surfaceTone": "#FDF5F3",
+    "accentTone": "#C83737",
+    "description": "The search for happiness begins with your dreams. They can take you in many directions. You might seek a place, a locale that seems to answer your questions. Speak another language. Eat different foods. Smell exotic scents. Are you happy now?",
+    "howToUse": "Mist lightly onto warm pulse points at the wrists, neck, and collarbones without rubbing.",
+    "keyIngredients": [
+      "Mandarin",
+      "Ginger",
+      "Pumpkin Accord",
+      "Immortelle flowers"
+    ],
+    "variants": [
+      {
+        "label": "100 ml",
+        "price": 9515,
+        "mrp": 17300
+      },
+      {
+        "label": "50 ml",
+        "price": 6270,
+        "mrp": 11400
+      }
+    ]
+  },
+  {
+    "id": "bf-2740",
+    "slug": "etat-libre-dorange-story-of-my-life",
+    "brand": "Etat Libre d'Orange",
+    "name": "Story of Your Life Eau de Parfum (100 ml)",
+    "subtitle": "100 ml · Cistus Essence, Davana Essence, Benzoin Siam Pure JE™",
+    "category": "fragrance",
+    "subCategory": "Eau de Parfum",
+    "price": 12110,
+    "mrp": 17300,
+    "rating": 4.9,
+    "reviewCount": 31,
+    "inStock": true,
+    "tag": "Bestseller",
+    "visualForm": "perfume",
+    "imageUrl": "https://cdn.shopify.com/s/files/1/0504/5239/8270/files/Storyofyourlife100ml.jpg",
+    "galleryImages": [
+      "https://cdn.shopify.com/s/files/1/0504/5239/8270/files/Storyofyourlife100ml.jpg"
+    ],
+    "surfaceTone": "#FDF5F3",
+    "accentTone": "#C83737",
+    "description": "Some of us have known it, others have yet to experience it, but we are all waiting or looking for it. It will come. True love is an eternal beginning again",
+    "howToUse": "Mist lightly onto warm pulse points at the wrists, neck, and collarbones without rubbing.",
+    "keyIngredients": [
+      "Cistus Essence",
+      "Davana Essence",
+      "Benzoin Siam Pure JE™",
+      "Laurel Essence"
+    ],
+    "variants": [
+      {
+        "label": "100 ml",
+        "price": 12110,
+        "mrp": 17300
+      }
+    ]
+  },
+  {
+    "id": "bf-2741",
+    "slug": "etat-libre-dorange-fils-de-dieu-du-riz-et-des-agrumes",
+    "brand": "Etat Libre d'Orange",
+    "name": "Fils De Dieu Du Riz Et Des Agrumes Eau de Parfum",
+    "subtitle": "100 ml · Lime, ginger, coriander leaves",
+    "category": "fragrance",
+    "subCategory": "Eau de Parfum",
+    "price": 11764,
+    "mrp": 17300,
+    "rating": 4.6,
+    "reviewCount": 50,
+    "inStock": true,
+    "tag": "Luxury",
+    "visualForm": "perfume",
+    "imageUrl": "https://cdn.shopify.com/s/files/1/0504/5239/8270/products/Fils-de-diie.jpg",
+    "galleryImages": [
+      "https://cdn.shopify.com/s/files/1/0504/5239/8270/products/Fils-de-diie.jpg"
+    ],
+    "surfaceTone": "#FDF5F3",
+    "accentTone": "#C83737",
+    "description": "This is the scent of warmth and sunshine and tropical pleasure, with a dreamy other-worldly sensation. It’s an emotional scent of contradictions— innocence and wisdom, fantasy and freedom. Citrus notes are what fade the fastest in every scent. With Fils de Dieu, customers need to be aware of the rice/coconut gourmand note that is going to build up underneath.",
+    "howToUse": "Mist lightly onto warm pulse points at the wrists, neck, and collarbones without rubbing.",
+    "keyIngredients": [
+      "Lime",
+      "ginger",
+      "coriander leaves",
+      "coconut JE"
+    ],
+    "variants": [
+      {
+        "label": "100 ml",
+        "price": 11764,
+        "mrp": 17300
+      },
+      {
+        "label": "50 ml",
+        "price": 7752,
+        "mrp": 11400
+      }
+    ]
+  },
+  {
+    "id": "bf-2742",
+    "slug": "etat-libre-dorange-noel-au-balcon",
+    "brand": "Etat Libre d'Orange",
+    "name": "NoeÌˆl au Balcon Eau de Parfum (50 ml)",
+    "subtitle": "50 ml · Bergamot essence OrpurÂ®, Cinnamon, Peppercorn",
+    "category": "fragrance",
+    "subCategory": "Eau de Parfum",
+    "price": 7410,
+    "mrp": 11400,
+    "rating": 4.7,
+    "reviewCount": 69,
+    "inStock": true,
+    "tag": "New",
+    "visualForm": "perfume",
+    "imageUrl": "https://cdn.shopify.com/s/files/1/0504/5239/8270/products/Noel-au-Balcon-100-ml.jpg",
+    "galleryImages": [
+      "https://cdn.shopify.com/s/files/1/0504/5239/8270/products/Noel-au-Balcon-100-ml.jpg"
+    ],
+    "surfaceTone": "#FDF5F3",
+    "accentTone": "#C83737",
+    "description": "This girl is a gift for well-behaved men. The one who bursts into a party and suddenly makes you want to believe in Santa Claus. Half way between a flirtatious temptress and a dancing queen, the temperature rises just by her presence.",
+    "howToUse": "Mist lightly onto warm pulse points at the wrists, neck, and collarbones without rubbing.",
+    "keyIngredients": [
+      "Bergamot essence OrpurÂ®",
+      "Cinnamon",
+      "Peppercorn",
+      "Rose essence OrpurÂ®"
+    ],
+    "variants": [
+      {
+        "label": "50 ml",
+        "price": 7410,
+        "mrp": 11400
+      }
+    ]
+  },
+  {
+    "id": "bf-2743",
+    "slug": "etat-libre-dorange-the-afternoon-of-a-faun",
+    "brand": "Etat Libre d'Orange",
+    "name": "The Afternoon of a Faun Eau de Parfum (100 ml)",
+    "subtitle": "100 ml · Bergamot, Cinnamon, Incense",
+    "category": "fragrance",
+    "subCategory": "Eau de Parfum",
+    "price": 8556,
+    "mrp": 13800,
+    "rating": 4.8,
+    "reviewCount": 88,
+    "inStock": true,
+    "tag": "Weekly Deal",
+    "visualForm": "perfume",
+    "imageUrl": "https://cdn.shopify.com/s/files/1/0504/5239/8270/products/The-afternoon-of-a-faun.jpg",
+    "galleryImages": [
+      "https://cdn.shopify.com/s/files/1/0504/5239/8270/products/The-afternoon-of-a-faun.jpg"
+    ],
+    "surfaceTone": "#FDF5F3",
+    "accentTone": "#C83737",
+    "description": "Signature Etat Libre d'Orange The Afternoon of a Faun crafted with expressive luxury aromatics and memorable longevity.",
+    "howToUse": "Mist lightly onto warm pulse points at the wrists, neck, and collarbones without rubbing.",
+    "keyIngredients": [
+      "Bergamot",
+      "Cinnamon",
+      "Incense",
+      "Rose"
+    ],
+    "variants": [
+      {
+        "label": "100 ml",
+        "price": 8556,
+        "mrp": 13800
+      }
+    ]
+  },
+  {
+    "id": "bf-2744",
+    "slug": "etat-libre-dorange-sous-le-pont-mirabeau",
+    "brand": "Etat Libre d'Orange",
+    "name": "Sous Le Pont Mirabeau Eau de Parfum (100 ml)",
+    "subtitle": "100 ml · Italian Bergamot HE SUSTAINABLE, Pure Pink Pepper Jungle Essence™, Elemi HE",
+    "category": "fragrance",
+    "subCategory": "Eau de Parfum",
+    "price": 10380,
+    "mrp": 17300,
+    "rating": 4.9,
+    "reviewCount": 107,
+    "inStock": true,
+    "tag": "Bestseller",
+    "visualForm": "perfume",
+    "imageUrl": "https://cdn.shopify.com/s/files/1/0504/5239/8270/files/SouslepontMirabeau100ml.jpg",
+    "galleryImages": [
+      "https://cdn.shopify.com/s/files/1/0504/5239/8270/files/SouslepontMirabeau100ml.jpg"
+    ],
+    "surfaceTone": "#FDF5F3",
+    "accentTone": "#C83737",
+    "description": "In this perfume we gathered the poetry of Guillaume Apollinaire, the beauty of a bridge and the romanticism of Paris. A trail of sandalwood, pink pepper and cedarwood.",
+    "howToUse": "Mist lightly onto warm pulse points at the wrists, neck, and collarbones without rubbing.",
+    "keyIngredients": [
+      "Italian Bergamot HE SUSTAINABLE",
+      "Pure Pink Pepper Jungle Essence™",
+      "Elemi HE",
+      "Fig Accord"
+    ],
+    "variants": [
+      {
+        "label": "100 ml",
+        "price": 10380,
+        "mrp": 17300
+      }
+    ]
+  },
+  {
+    "id": "bf-2745",
+    "slug": "etat-libre-dorange-putain-des-palaces",
+    "brand": "Etat Libre d'Orange",
+    "name": "Putain Des Palaces Eau de Parfum",
+    "subtitle": "100 ml · Rose absolute, violet, lily of the valley",
+    "category": "fragrance",
+    "subCategory": "Eau de Parfum",
+    "price": 10034,
+    "mrp": 17300,
+    "rating": 4.6,
+    "reviewCount": 126,
+    "inStock": true,
+    "tag": "Luxury",
+    "visualForm": "perfume",
+    "imageUrl": "https://cdn.shopify.com/s/files/1/0504/5239/8270/products/Putain-des-Palaces-100-ml.jpg",
+    "galleryImages": [
+      "https://cdn.shopify.com/s/files/1/0504/5239/8270/products/Putain-des-Palaces-100-ml.jpg"
+    ],
+    "surfaceTone": "#FDF5F3",
+    "accentTone": "#C83737",
+    "description": "She is the woman who dresses for seduction, and undresses for profit. Avery powdery scent with cosmetic notes. It evokes a fur coat smell with whiffs of perfumes and cosmetics. Dressed and elegant, with an obvious seductive twist to it.",
+    "howToUse": "Mist lightly onto warm pulse points at the wrists, neck, and collarbones without rubbing.",
+    "keyIngredients": [
+      "Rose absolute",
+      "violet",
+      "lily of the valley",
+      "tangerine"
+    ],
+    "variants": [
+      {
+        "label": "100 ml",
+        "price": 10034,
+        "mrp": 17300
+      },
+      {
+        "label": "50 ml",
+        "price": 6612,
+        "mrp": 11400
+      }
+    ]
+  },
+  {
+    "id": "bf-2746",
+    "slug": "etat-libre-dorange-soul-of-my-soul",
+    "brand": "Etat Libre d'Orange",
+    "name": "Soul of My Soul Eau de Parfum (100 ml)",
+    "subtitle": "100 ml · Bergamot Italy Orpur, Incense Essence Somalia Orpur, Pink peppercorn CO2 Orpur",
+    "category": "fragrance",
+    "subCategory": "Eau de Parfum",
+    "price": 14300,
+    "mrp": 26000,
+    "rating": 4.7,
+    "reviewCount": 145,
+    "inStock": true,
+    "tag": "New",
+    "visualForm": "perfume",
+    "imageUrl": "https://cdn.shopify.com/s/files/1/0504/5239/8270/files/Soulofmysoul100ml.jpg",
+    "galleryImages": [
+      "https://cdn.shopify.com/s/files/1/0504/5239/8270/files/Soulofmysoul100ml.jpg"
+    ],
+    "surfaceTone": "#FDF5F3",
+    "accentTone": "#C83737",
+    "description": "Here, perfume is soul, soul is perfume. A creamy explosion, where musk intermingles with iris butter, the powerful balm of vanilla, followed by the friction of tonka against benzoin.",
+    "howToUse": "Mist lightly onto warm pulse points at the wrists, neck, and collarbones without rubbing.",
+    "keyIngredients": [
+      "Bergamot Italy Orpur",
+      "Incense Essence Somalia Orpur",
+      "Pink peppercorn CO2 Orpur",
+      "Iris butter Orpur"
+    ],
+    "variants": [
+      {
+        "label": "100 ml",
+        "price": 14300,
+        "mrp": 26000
+      }
+    ]
+  },
+  {
+    "id": "bf-2747",
+    "slug": "etat-libre-dorange-rien-intense-incense",
+    "brand": "Etat Libre d'Orange",
+    "name": "Rien Intense Incense Eau de Parfum (100 ml)",
+    "subtitle": "100 ml · Black Pepper, Safraleine (Saffron, Leather Accord)",
+    "category": "fragrance",
+    "subCategory": "Eau de Parfum",
+    "price": 12110,
+    "mrp": 17300,
+    "rating": 4.8,
+    "reviewCount": 34,
+    "inStock": true,
+    "tag": "Weekly Deal",
+    "visualForm": "perfume",
+    "imageUrl": "https://cdn.shopify.com/s/files/1/0504/5239/8270/products/Rien-Intense-Incense.jpg",
+    "galleryImages": [
+      "https://cdn.shopify.com/s/files/1/0504/5239/8270/products/Rien-Intense-Incense.jpg"
+    ],
+    "surfaceTone": "#FDF5F3",
+    "accentTone": "#C83737",
+    "description": "Golden Oud Extrait de Parfum is a tour de force. Its core is a natural Indian Agarwood resin. Known as “Liquid Gold” this resin has been intricately woven with layer upon layer of noble Damascas Rose mingling with warm sweet woods, Madagascar Vanilla absolute, natural Guaacwood, and a Patchouli Orris mist. Golden Oud is a full, voluptuous sensory experience.",
+    "howToUse": "Mist lightly onto warm pulse points at the wrists, neck, and collarbones without rubbing.",
+    "keyIngredients": [
+      "Black Pepper",
+      "Safraleine (Saffron",
+      "Leather Accord)",
+      "Incense essence OrpurÂ®"
+    ],
+    "variants": [
+      {
+        "label": "100 ml",
+        "price": 12110,
+        "mrp": 17300
+      }
+    ]
+  },
+  {
+    "id": "bf-2748",
+    "slug": "etat-libre-dorange-jasmin-et-cigarette",
+    "brand": "Etat Libre d'Orange",
+    "name": "Jasmin Et Cigarette Eau de Parfum",
+    "subtitle": "100 ml · Galbanum, Sage Orpur, Jasmine Absolute",
+    "category": "fragrance",
+    "subCategory": "Eau de Parfum",
+    "price": 11764,
+    "mrp": 17300,
+    "rating": 4.9,
+    "reviewCount": 53,
+    "inStock": true,
+    "tag": "Bestseller",
+    "visualForm": "perfume",
+    "imageUrl": "https://cdn.shopify.com/s/files/1/0504/5239/8270/products/Jasmin-et-Cigarette-100-ml.jpg",
+    "galleryImages": [
+      "https://cdn.shopify.com/s/files/1/0504/5239/8270/products/Jasmin-et-Cigarette-100-ml.jpg"
+    ],
+    "surfaceTone": "#FDF5F3",
+    "accentTone": "#C83737",
+    "description": "It is the era of the grand studios when Greta Garbo and Marlene Dietrich magnetized men with a Hollywood look in the eye, smoking a cigarette in a smoky black and white ambiance.",
+    "howToUse": "Mist lightly onto warm pulse points at the wrists, neck, and collarbones without rubbing.",
+    "keyIngredients": [
+      "Galbanum",
+      "Sage Orpur",
+      "Jasmine Absolute",
+      "Curcuma"
+    ],
+    "variants": [
+      {
+        "label": "100 ml",
+        "price": 11764,
+        "mrp": 17300
+      },
+      {
+        "label": "50 ml",
+        "price": 7752,
+        "mrp": 11400
+      }
+    ]
+  },
+  {
+    "id": "bf-2749",
+    "slug": "etat-libre-dorange-attaquer-le-soleil-marquis-de-sade",
+    "brand": "Etat Libre d'Orange",
+    "name": "Attaquer Le Soleil - Marquis De Sade Eau de Parfum (100 ml)",
+    "subtitle": "100 ml · Cistus, Leathery",
+    "category": "fragrance",
+    "subCategory": "Eau de Parfum",
+    "price": 11245,
+    "mrp": 17300,
+    "rating": 4.6,
+    "reviewCount": 72,
+    "inStock": true,
+    "tag": "Luxury",
+    "visualForm": "perfume",
+    "imageUrl": "https://cdn.shopify.com/s/files/1/0504/5239/8270/products/ATTAQUER-LE-SOLEIL---MARQUIS-DE-SADE.jpg",
+    "galleryImages": [
+      "https://cdn.shopify.com/s/files/1/0504/5239/8270/products/ATTAQUER-LE-SOLEIL---MARQUIS-DE-SADE.jpg"
+    ],
+    "surfaceTone": "#FDF5F3",
+    "accentTone": "#C83737",
+    "description": "To attack the sun, to drive it from the universe, to create perpetual darkness – what an outrageous proposition! But Donatien Alphonse François, Marquis de Sade, was an outrageous man.",
+    "howToUse": "Mist lightly onto warm pulse points at the wrists, neck, and collarbones without rubbing.",
+    "keyIngredients": [
+      "Cistus",
+      "Leathery"
+    ],
+    "variants": [
+      {
+        "label": "100 ml",
+        "price": 11245,
+        "mrp": 17300
+      }
+    ]
+  },
+  {
+    "id": "bf-2750",
+    "slug": "etat-libre-dorange-experimentum-crucis",
+    "brand": "Etat Libre d'Orange",
+    "name": "Experimentum Crucis Eau de Parfum (100 ml)",
+    "subtitle": "100 ml · Lychee, Apple, Cumin",
+    "category": "fragrance",
+    "subCategory": "Eau de Parfum",
+    "price": 16120,
+    "mrp": 26000,
+    "rating": 4.7,
+    "reviewCount": 91,
+    "inStock": true,
+    "tag": "New",
+    "visualForm": "perfume",
+    "imageUrl": "https://cdn.shopify.com/s/files/1/0504/5239/8270/products/Expermentum-circuis.jpg",
+    "galleryImages": [
+      "https://cdn.shopify.com/s/files/1/0504/5239/8270/products/Expermentum-circuis.jpg"
+    ],
+    "surfaceTone": "#FDF5F3",
+    "accentTone": "#C83737",
+    "description": "Open a new scented path, beyond light and gravity newton, excuse us!",
+    "howToUse": "Mist lightly onto warm pulse points at the wrists, neck, and collarbones without rubbing.",
+    "keyIngredients": [
+      "Lychee",
+      "Apple",
+      "Cumin",
+      "Â Rose NeoAbsolute"
+    ],
+    "variants": [
+      {
+        "label": "100 ml",
+        "price": 16120,
+        "mrp": 26000
+      }
+    ]
+  },
+  {
+    "id": "bf-2751",
+    "slug": "etat-libre-dorange-divin-enfant",
+    "brand": "Etat Libre d'Orange",
+    "name": "Divin’Enfant Eau de Parfum",
+    "subtitle": "100 ml · Orange blossom, marshmallow, coffee",
+    "category": "fragrance",
+    "subCategory": "Eau de Parfum",
+    "price": 10380,
+    "mrp": 17300,
+    "rating": 4.8,
+    "reviewCount": 110,
+    "inStock": true,
+    "tag": "Weekly Deal",
+    "visualForm": "perfume",
+    "imageUrl": "https://cdn.shopify.com/s/files/1/0504/5239/8270/products/Divin-Enfant.jpg",
+    "galleryImages": [
+      "https://cdn.shopify.com/s/files/1/0504/5239/8270/products/Divin-Enfant.jpg"
+    ],
+    "surfaceTone": "#FDF5F3",
+    "accentTone": "#C83737",
+    "description": "Divin’Enfant is a sweet and gentle scent. It brings memories of childhood and/or parenthood: sweets, pastries, talcum powders and baby lotions.But the child grows up, and the sweetness is tempered with the subtle bitterness of cold tobacco.Despite having a more feminine touch to it, it can be very appealing to men as well. It is a popular scent, and is part of the must smell of Etat Libred’Orange.",
+    "howToUse": "Mist lightly onto warm pulse points at the wrists, neck, and collarbones without rubbing.",
+    "keyIngredients": [
+      "Orange blossom",
+      "marshmallow",
+      "coffee",
+      "rose"
+    ],
+    "variants": [
+      {
+        "label": "100 ml",
+        "price": 10380,
+        "mrp": 17300
+      },
+      {
+        "label": "50 ml",
+        "price": 6840,
+        "mrp": 11400
+      }
+    ]
+  },
+  {
+    "id": "bf-2752",
+    "slug": "etat-libre-dorange-yes-i-do",
+    "brand": "Etat Libre d'Orange",
+    "name": "Yes I Do Eau de Parfum (100 ml)",
+    "subtitle": "100 ml · Orange blossom, aldehydes, lily of the valley",
+    "category": "fragrance",
+    "subCategory": "Eau de Parfum",
+    "price": 10034,
+    "mrp": 17300,
+    "rating": 4.9,
+    "reviewCount": 129,
+    "inStock": true,
+    "tag": "Bestseller",
+    "visualForm": "perfume",
+    "imageUrl": "https://cdn.shopify.com/s/files/1/0504/5239/8270/products/Yes-I-do.jpg",
+    "galleryImages": [
+      "https://cdn.shopify.com/s/files/1/0504/5239/8270/products/Yes-I-do.jpg"
+    ],
+    "surfaceTone": "#FDF5F3",
+    "accentTone": "#C83737",
+    "description": "A very clean and pure white floral scent. It has a bridal feel to it, with hints of sweetness under the light green and white start. The Lily of the Valley is the strongest of the flowers in this bouquet. Works well with younger girls and/or white flowers addicts.",
+    "howToUse": "Mist lightly onto warm pulse points at the wrists, neck, and collarbones without rubbing.",
+    "keyIngredients": [
+      "Orange blossom",
+      "aldehydes",
+      "lily of the valley",
+      "jasmine"
+    ],
+    "variants": [
+      {
+        "label": "100 ml",
+        "price": 10034,
+        "mrp": 17300
+      }
+    ]
+  },
+  {
+    "id": "bf-2753",
+    "slug": "etat-libre-dorange-tom-of-finland",
+    "brand": "Etat Libre d'Orange",
+    "name": "Tom of Finland Eau de Parfum",
+    "subtitle": "100 ml · Aldehyde, Lemon, Birch Leaves",
+    "category": "fragrance",
+    "subCategory": "Eau de Parfum",
+    "price": 7095,
+    "mrp": 12900,
+    "rating": 4.6,
+    "reviewCount": 148,
+    "inStock": true,
+    "tag": "Luxury",
+    "visualForm": "perfume",
+    "imageUrl": "https://cdn.shopify.com/s/files/1/0504/5239/8270/products/Tom-of-Finland.jpg",
+    "galleryImages": [
+      "https://cdn.shopify.com/s/files/1/0504/5239/8270/products/Tom-of-Finland.jpg"
+    ],
+    "surfaceTone": "#FDF5F3",
+    "accentTone": "#C83737",
+    "description": "The water slips over him as if sliding down a marble rock, sinking into the grooves of his muscles, vanishing into his pores. This is fresh, pure water, with top notes of aldehydes and lemon, a water that washes away the sins of the night and leaves the skin luminous.",
+    "howToUse": "Mist lightly onto warm pulse points at the wrists, neck, and collarbones without rubbing.",
+    "keyIngredients": [
+      "Aldehyde",
+      "Lemon",
+      "Birch Leaves",
+      "Pine"
+    ],
+    "variants": [
+      {
+        "label": "100 ml",
+        "price": 7095,
+        "mrp": 12900
+      },
+      {
+        "label": "50 ml",
+        "price": 6270,
+        "mrp": 11400
+      }
+    ]
+  },
+  {
+    "id": "bf-2754",
+    "slug": "etat-libre-dorange-spice-must-flow-1",
+    "brand": "Etat Libre d'Orange",
+    "name": "Spice Must Flow Eau de Parfum (100 ml)",
+    "subtitle": "100 ml · Cardamom Pure Jungle Essence™, Pepper HE, Gingerbread Neo Jungle Essence",
+    "category": "fragrance",
+    "subCategory": "Eau de Parfum",
+    "price": 18200,
+    "mrp": 26000,
+    "rating": 4.7,
+    "reviewCount": 37,
+    "inStock": true,
+    "tag": "New",
+    "visualForm": "perfume",
+    "imageUrl": "https://cdn.shopify.com/s/files/1/0504/5239/8270/files/SpiceMustFlow100ml.jpg",
+    "galleryImages": [
+      "https://cdn.shopify.com/s/files/1/0504/5239/8270/files/SpiceMustFlow100ml.jpg"
+    ],
+    "surfaceTone": "#FDF5F3",
+    "accentTone": "#C83737",
+    "description": "The spice becomes cosmic, mystical, enchanting, and it carries the echo of your name to the brightness of the stars. A universal fragrance.",
+    "howToUse": "Mist lightly onto warm pulse points at the wrists, neck, and collarbones without rubbing.",
+    "keyIngredients": [
+      "Cardamom Pure Jungle Essence™",
+      "Pepper HE",
+      "Gingerbread Neo Jungle Essence",
+      "Cinnamon"
+    ],
+    "variants": [
+      {
+        "label": "100 ml",
+        "price": 18200,
+        "mrp": 26000
+      }
+    ]
+  },
+  {
+    "id": "bf-2755",
+    "slug": "etat-libre-dorange-fat-electrician",
+    "brand": "Etat Libre d'Orange",
+    "name": "Fat Electrician Eau de Parfum",
+    "subtitle": "100 ml · Black Pepper, Elemi Rezin, Cedarwood",
+    "category": "fragrance",
+    "subCategory": "Eau de Parfum",
+    "price": 11764,
+    "mrp": 17300,
+    "rating": 4.8,
+    "reviewCount": 56,
+    "inStock": true,
+    "tag": "Weekly Deal",
+    "visualForm": "perfume",
+    "imageUrl": "https://cdn.shopify.com/s/files/1/0504/5239/8270/products/Fat-Electrician.jpg",
+    "galleryImages": [
+      "https://cdn.shopify.com/s/files/1/0504/5239/8270/products/Fat-Electrician.jpg"
+    ],
+    "surfaceTone": "#FDF5F3",
+    "accentTone": "#C83737",
+    "description": "His beauty would have been his greatest asset. One imagines he was raised in the big air of Texas, his soft skin scrubbed by ears of wheat, his eyelashes curled by grappling with grace against a blinding sun. A Midnight Cowboy lost on city asphalt.",
+    "howToUse": "Mist lightly onto warm pulse points at the wrists, neck, and collarbones without rubbing.",
+    "keyIngredients": [
+      "Black Pepper",
+      "Elemi Rezin",
+      "Cedarwood",
+      "Vetiver"
+    ],
+    "variants": [
+      {
+        "label": "100 ml",
+        "price": 11764,
+        "mrp": 17300
+      },
+      {
+        "label": "50 ml",
+        "price": 7752,
+        "mrp": 11400
+      }
+    ]
+  },
+  {
+    "id": "bf-2756",
+    "slug": "etat-libre-dorange-500-years",
+    "brand": "Etat Libre d'Orange",
+    "name": "500 Years Eau de Parfum (100 ml)",
+    "subtitle": "100 ml · Blackcurrant buds, black pepper, galbanum",
+    "category": "fragrance",
+    "subCategory": "Eau de Parfum",
+    "price": 16900,
+    "mrp": 26000,
+    "rating": 4.9,
+    "reviewCount": 75,
+    "inStock": true,
+    "tag": "Bestseller",
+    "visualForm": "perfume",
+    "imageUrl": "https://cdn.shopify.com/s/files/1/0504/5239/8270/products/500-Years_New.jpg",
+    "galleryImages": [
+      "https://cdn.shopify.com/s/files/1/0504/5239/8270/products/500-Years_New.jpg"
+    ],
+    "surfaceTone": "#FDF5F3",
+    "accentTone": "#C83737",
+    "description": "The materials chosen are universal, intense, and rare. There is the perspective of a wake before eternity between oud and spices that serve the rose.s",
+    "howToUse": "Mist lightly onto warm pulse points at the wrists, neck, and collarbones without rubbing.",
+    "keyIngredients": [
+      "Blackcurrant buds",
+      "black pepper",
+      "galbanum",
+      "calypsone"
+    ],
+    "variants": [
+      {
+        "label": "100 ml",
+        "price": 16900,
+        "mrp": 26000
+      }
+    ]
+  },
+  {
+    "id": "bf-2757",
+    "slug": "etat-libre-dorange-remarkable-people",
+    "brand": "Etat Libre d'Orange",
+    "name": "Remarkable People Eau de Parfum (100 ml)",
+    "subtitle": "100 ml · Grapefruit, Champagne Accord, Cardamom",
+    "category": "fragrance",
+    "subCategory": "Eau de Parfum",
+    "price": 10726,
+    "mrp": 17300,
+    "rating": 4.6,
+    "reviewCount": 94,
+    "inStock": true,
+    "tag": "Luxury",
+    "visualForm": "perfume",
+    "imageUrl": "https://cdn.shopify.com/s/files/1/0504/5239/8270/products/Remarkable-People-100-ml.jpg",
+    "galleryImages": [
+      "https://cdn.shopify.com/s/files/1/0504/5239/8270/products/Remarkable-People-100-ml.jpg"
+    ],
+    "surfaceTone": "#FDF5F3",
+    "accentTone": "#C83737",
+    "description": "In classical mythologies, there were the demigods, the offspring of a god and a human, or a mortal who was raised to divine status. An ancient Greek poet used the word demigod as a synonym for hero. They demonstrated strength and power, a willingness to face challenges and confront danger.",
+    "howToUse": "Mist lightly onto warm pulse points at the wrists, neck, and collarbones without rubbing.",
+    "keyIngredients": [
+      "Grapefruit",
+      "Champagne Accord",
+      "Cardamom",
+      "Jasmin"
+    ],
+    "variants": [
+      {
+        "label": "100 ml",
+        "price": 10726,
+        "mrp": 17300
+      }
+    ]
+  },
+  {
+    "id": "bf-2758",
+    "slug": "etat-libre-dorange-rien",
+    "brand": "Etat Libre d'Orange",
+    "name": "Rien Eau de Parfum (100 ml)",
+    "subtitle": "100 ml · Grapefruit, champagne accord, cardamom",
+    "category": "fragrance",
+    "subCategory": "Eau de Parfum",
+    "price": 10380,
+    "mrp": 17300,
+    "rating": 4.7,
+    "reviewCount": 113,
+    "inStock": true,
+    "tag": "New",
+    "visualForm": "perfume",
+    "imageUrl": "https://cdn.shopify.com/s/files/1/0504/5239/8270/products/Rien.jpg",
+    "galleryImages": [
+      "https://cdn.shopify.com/s/files/1/0504/5239/8270/products/Rien.jpg"
+    ],
+    "surfaceTone": "#FDF5F3",
+    "accentTone": "#C83737",
+    "description": "Do not believe what you first see... under the demureness of the name, the spicy savour of blackcurrant bays and the musky notes of blonde suede. Rien is a second skin perfume, a perfume that clings to the body and perseveres in the mind. Like venial sin on the verge of becoming mortal, irresistible and resolutely pervasive.",
+    "howToUse": "Mist lightly onto warm pulse points at the wrists, neck, and collarbones without rubbing.",
+    "keyIngredients": [
+      "Grapefruit",
+      "champagne accord",
+      "cardamom",
+      "jasmine"
+    ],
+    "variants": [
+      {
+        "label": "100 ml",
+        "price": 10380,
+        "mrp": 17300
+      }
+    ]
+  },
+  {
+    "id": "bf-2759",
+    "slug": "etat-libre-dorange-exit-the-king",
+    "brand": "Etat Libre d'Orange",
+    "name": "Exit The King Eau de Parfum (100 ml)",
+    "subtitle": "100 ml · Timur JE, Soap Foam Accord (Aldehydes, Musk)",
+    "category": "fragrance",
+    "subCategory": "Eau de Parfum",
+    "price": 10034,
+    "mrp": 17300,
+    "rating": 4.8,
+    "reviewCount": 132,
+    "inStock": true,
+    "tag": "Weekly Deal",
+    "visualForm": "perfume",
+    "imageUrl": "https://cdn.shopify.com/s/files/1/0504/5239/8270/products/Exit-The-king.jpg",
+    "galleryImages": [
+      "https://cdn.shopify.com/s/files/1/0504/5239/8270/products/Exit-The-king.jpg"
+    ],
+    "surfaceTone": "#FDF5F3",
+    "accentTone": "#C83737",
+    "description": "Beyond whims, fashions and preferences revealed this innovative perfume characterizes the essence of free spirit and a charming man",
+    "howToUse": "Mist lightly onto warm pulse points at the wrists, neck, and collarbones without rubbing.",
+    "keyIngredients": [
+      "Timur JE",
+      "Soap Foam Accord (Aldehydes",
+      "Musk)",
+      "Pink Pepper JE"
+    ],
+    "variants": [
+      {
+        "label": "100 ml",
+        "price": 10034,
+        "mrp": 17300
+      }
+    ]
+  },
+  {
+    "id": "bf-2760",
+    "slug": "etat-libre-dorange-les-fleurs-du-dechet-i-am-trash",
+    "brand": "Etat Libre d'Orange",
+    "name": "Les Fleurs du Déchet - I Am Trash Eau de Parfum (100 ml)",
+    "subtitle": "100 ml · Apple Essence upcycling, Bitter Orange upcycling, Green Tangerine upcycling",
+    "category": "fragrance",
+    "subCategory": "Eau de Parfum",
+    "price": 9515,
+    "mrp": 17300,
+    "rating": 4.9,
+    "reviewCount": 151,
+    "inStock": true,
+    "tag": "Bestseller",
+    "visualForm": "perfume",
+    "imageUrl": "https://cdn.shopify.com/s/files/1/0504/5239/8270/products/I-am-Trash.jpg",
+    "galleryImages": [
+      "https://cdn.shopify.com/s/files/1/0504/5239/8270/products/I-am-Trash.jpg"
+    ],
+    "surfaceTone": "#FDF5F3",
+    "accentTone": "#C83737",
+    "description": "The most wanted scent made from the unwanted.",
+    "howToUse": "Mist lightly onto warm pulse points at the wrists, neck, and collarbones without rubbing.",
+    "keyIngredients": [
+      "Apple Essence upcycling",
+      "Bitter Orange upcycling",
+      "Green Tangerine upcycling",
+      "Rose Absolute upcycling"
+    ],
+    "variants": [
+      {
+        "label": "100 ml",
+        "price": 9515,
+        "mrp": 17300
+      }
+    ]
+  },
+  {
+    "id": "bf-2761",
+    "slug": "etat-libre-dorange-cologne",
+    "brand": "Etat Libre d'Orange",
+    "name": "Cologne Eau de Parfum (100 ml)",
+    "subtitle": "100 ml · Blood Orange, Orange Blossom, Bergamot",
+    "category": "fragrance",
+    "subCategory": "Eau de Parfum",
+    "price": 7560,
+    "mrp": 10800,
+    "rating": 4.6,
+    "reviewCount": 40,
+    "inStock": true,
+    "tag": "Luxury",
+    "visualForm": "perfume",
+    "imageUrl": "https://cdn.shopify.com/s/files/1/0504/5239/8270/products/Colonge.jpg",
+    "galleryImages": [
+      "https://cdn.shopify.com/s/files/1/0504/5239/8270/products/Colonge.jpg"
+    ],
+    "surfaceTone": "#FDF5F3",
+    "accentTone": "#C83737",
+    "description": "Gently exhilarating, a fresh take on colognes, truly modern and creative.Easy and cheerful, it refreshes you like a splash of cold water. Splash it on all over, and have a nice day.A perfect first Etat Libre d’Orange scent and a great gift. For all ages andgenders, a truly simple — but exciting — cologne.",
+    "howToUse": "Mist lightly onto warm pulse points at the wrists, neck, and collarbones without rubbing.",
+    "keyIngredients": [
+      "Blood Orange",
+      "Orange Blossom",
+      "Bergamot",
+      "Jasmine"
+    ],
+    "variants": [
+      {
+        "label": "100 ml",
+        "price": 7560,
+        "mrp": 10800
+      }
+    ]
+  },
+  {
+    "id": "bf-2762",
+    "slug": "etat-libre-dorange-nostos",
+    "brand": "Etat Libre d'Orange",
+    "name": "Nostos Eau de Parfum (100 ml)",
+    "subtitle": "100 ml · Oud, Suede, Turkish Rose",
+    "category": "fragrance",
+    "subCategory": "Eau de Parfum",
+    "price": 17680,
+    "mrp": 26000,
+    "rating": 4.7,
+    "reviewCount": 59,
+    "inStock": true,
+    "tag": "New",
+    "visualForm": "perfume",
+    "imageUrl": "https://cdn.shopify.com/s/files/1/0504/5239/8270/files/ELO-NOS100.jpg",
+    "galleryImages": [
+      "https://cdn.shopify.com/s/files/1/0504/5239/8270/files/ELO-NOS100.jpg"
+    ],
+    "surfaceTone": "#FDF5F3",
+    "accentTone": "#C83737",
+    "description": "With Nostos eau de parfum, Etat Libre d'Orange therefore turns its attention to ancient Greece, examining the concept of the word’s meaning – to return – and how it forms the etymological root of nostalgia.",
+    "howToUse": "Mist lightly onto warm pulse points at the wrists, neck, and collarbones without rubbing.",
+    "keyIngredients": [
+      "Oud",
+      "Suede",
+      "Turkish Rose",
+      "Incense"
+    ],
+    "variants": [
+      {
+        "label": "100 ml",
+        "price": 17680,
+        "mrp": 26000
+      }
+    ]
+  },
+  {
+    "id": "bf-2763",
+    "slug": "etat-libre-dorange-the-ghost-in-the-shell",
+    "brand": "Etat Libre d'Orange",
+    "name": "The Ghost in the Shell Eau de Parfum",
+    "subtitle": "100 ml · Aqualâ„¢, Yuzu HE, Hexyl Acetate (MANE Biotech)",
+    "category": "fragrance",
+    "subCategory": "Eau de Parfum",
+    "price": 11245,
+    "mrp": 17300,
+    "rating": 4.8,
+    "reviewCount": 78,
+    "inStock": true,
+    "tag": "Weekly Deal",
+    "visualForm": "perfume",
+    "imageUrl": "https://cdn.shopify.com/s/files/1/0504/5239/8270/products/Ghost-in-the-shell.jpg",
+    "galleryImages": [
+      "https://cdn.shopify.com/s/files/1/0504/5239/8270/products/Ghost-in-the-shell.jpg"
+    ],
+    "surfaceTone": "#FDF5F3",
+    "accentTone": "#C83737",
+    "description": "From the bottom of the matter, rise up.",
+    "howToUse": "Mist lightly onto warm pulse points at the wrists, neck, and collarbones without rubbing.",
+    "keyIngredients": [
+      "Aqualâ„¢",
+      "Yuzu HE",
+      "Hexyl Acetate (MANE Biotech)",
+      "Jasmin absolute"
+    ],
+    "variants": [
+      {
+        "label": "100 ml",
+        "price": 11245,
+        "mrp": 17300
+      },
+      {
+        "label": "50 ml",
+        "price": 7410,
+        "mrp": 11400
+      }
+    ]
+  }
+];
+
+export const ORTO_PARISI_IMPORT_PRODUCTS: Product[] = [
+  {
+    "id": "bf-2764",
+    "slug": "orto-parisi-boccanera",
+    "brand": "Orto Parisi",
+    "name": "Boccanera Extrait de Parfum (50 ml)",
+    "subtitle": "50 ml · Dark Chocolate, Ginger, Black Pepper",
+    "category": "fragrance",
+    "subCategory": "Eau de Parfum",
+    "price": 12462,
+    "mrp": 20100,
+    "rating": 4.9,
+    "reviewCount": 97,
+    "inStock": true,
+    "tag": "Bestseller",
+    "visualForm": "perfume",
+    "imageUrl": "https://cdn.shopify.com/s/files/1/0504/5239/8270/products/Boccanera.jpg",
+    "galleryImages": [
+      "https://cdn.shopify.com/s/files/1/0504/5239/8270/products/Boccanera.jpg"
+    ],
+    "surfaceTone": "#F8F4EE",
+    "accentTone": "#8C6239",
+    "description": "The gustatory inspiration to create Boccanera where the small dark chocolate sweets with hot chili peppers inside, the combination of the attractive sweet and the repulsive spicy taste sensations. Boccanera is in a direct relation to the aspect of bodily holes, meaning in Italian dark mouth’, it shows that the mouth that speaks only the truth is hot, attractive, shocking and biting – all at the same time.",
+    "howToUse": "Mist lightly onto warm pulse points at the wrists, neck, and collarbones without rubbing.",
+    "keyIngredients": [
+      "Dark Chocolate",
+      "Ginger",
+      "Black Pepper",
+      "Chili Pepper"
+    ],
+    "variants": [
+      {
+        "label": "50 ml",
+        "price": 12462,
+        "mrp": 20100
+      }
+    ]
+  },
+  {
+    "id": "bf-2765",
+    "slug": "orto-parisi-megamare",
+    "brand": "Orto Parisi",
+    "name": "Megamare Extrait de Parfum (50 ml)",
+    "subtitle": "50 ml · Aldehydic, Oud Butter, Aromatic Aquatic",
+    "category": "fragrance",
+    "subCategory": "Eau de Parfum",
+    "price": 12060,
+    "mrp": 20100,
+    "rating": 4.6,
+    "reviewCount": 116,
+    "inStock": true,
+    "tag": "Luxury",
+    "visualForm": "perfume",
+    "imageUrl": "https://cdn.shopify.com/s/files/1/0504/5239/8270/products/Megamare.jpg",
+    "galleryImages": [
+      "https://cdn.shopify.com/s/files/1/0504/5239/8270/products/Megamare.jpg"
+    ],
+    "surfaceTone": "#F8F4EE",
+    "accentTone": "#8C6239",
+    "description": "The sea is whole and infinite, it doesn’t need an explanation. This fragrance is an eternal feeling,are flection of endles sbreathing. Ambiguous and powerful, sophisticated and fragile. You cannot go against the sea. You cannot fight against the sea. Let it lead you Megamare will call you towards all and nothing – here, there, everywhere.",
+    "howToUse": "Mist lightly onto warm pulse points at the wrists, neck, and collarbones without rubbing.",
+    "keyIngredients": [
+      "Aldehydic",
+      "Oud Butter",
+      "Aromatic Aquatic"
+    ],
+    "variants": [
+      {
+        "label": "50 ml",
+        "price": 12060,
+        "mrp": 20100
+      }
+    ]
+  },
+  {
+    "id": "bf-2766",
+    "slug": "orto-parisi-terroni",
+    "brand": "Orto Parisi",
+    "name": "Terroni Extrait de Parfum (50 ml)",
+    "subtitle": "50 ml · Aldehydic, Oud Butter, Oriental Woody",
+    "category": "fragrance",
+    "subCategory": "Eau de Parfum",
+    "price": 11658,
+    "mrp": 20100,
+    "rating": 4.7,
+    "reviewCount": 135,
+    "inStock": true,
+    "tag": "New",
+    "visualForm": "perfume",
+    "imageUrl": "https://cdn.shopify.com/s/files/1/0504/5239/8270/products/Terroni.jpg",
+    "galleryImages": [
+      "https://cdn.shopify.com/s/files/1/0504/5239/8270/products/Terroni.jpg"
+    ],
+    "surfaceTone": "#F8F4EE",
+    "accentTone": "#8C6239",
+    "description": "The World began with an explosion and the terrain was created by a burning volcanic lava swallowing the surface underneath. Terroni is the dedication to the southern lands and southerners of the world, to the people who are more bind to the traditions, creating and working with hands.",
+    "howToUse": "Mist lightly onto warm pulse points at the wrists, neck, and collarbones without rubbing.",
+    "keyIngredients": [
+      "Aldehydic",
+      "Oud Butter",
+      "Oriental Woody"
+    ],
+    "variants": [
+      {
+        "label": "50 ml",
+        "price": 11658,
+        "mrp": 20100
+      }
+    ]
+  },
+  {
+    "id": "bf-2767",
+    "slug": "orto-parisi-brutus",
+    "brand": "Orto Parisi",
+    "name": "Brutus Extrait de Parfum (50 ml)",
+    "subtitle": "50 ml · Bergamot, Mandarin Orange, Patchouli",
+    "category": "fragrance",
+    "subCategory": "Eau de Parfum",
+    "price": 11055,
+    "mrp": 20100,
+    "rating": 4.8,
+    "reviewCount": 154,
+    "inStock": true,
+    "tag": "Weekly Deal",
+    "visualForm": "perfume",
+    "imageUrl": "https://cdn.shopify.com/s/files/1/0504/5239/8270/products/Brutus.jpg",
+    "galleryImages": [
+      "https://cdn.shopify.com/s/files/1/0504/5239/8270/products/Brutus.jpg"
+    ],
+    "surfaceTone": "#F8F4EE",
+    "accentTone": "#8C6239",
+    "description": "The Nose wanted to create something that speaks of the lack of eloquence. While creating, he was inspired by the brutalism movement and a character from Italian history – Marcus Junius Brutus, Roman senator who was mainly known for his lack of expressive rhetoric. He wasn’t a conversationalist, he was precise, sharp, direct and brutal. Once decided, he did never change his mind.",
+    "howToUse": "Mist lightly onto warm pulse points at the wrists, neck, and collarbones without rubbing.",
+    "keyIngredients": [
+      "Bergamot",
+      "Mandarin Orange",
+      "Patchouli",
+      "Aromatic Fougere"
+    ],
+    "variants": [
+      {
+        "label": "50 ml",
+        "price": 11055,
+        "mrp": 20100
+      }
+    ]
+  },
+  {
+    "id": "bf-2768",
+    "slug": "orto-parisi-stercus",
+    "brand": "Orto Parisi",
+    "name": "Stercus Extrait de Parfum (50 ml)",
+    "subtitle": "50 ml · Aldehydic, Oud Butter, Woody Floral",
+    "category": "fragrance",
+    "subCategory": "Eau de Parfum",
+    "price": 14070,
+    "mrp": 20100,
+    "rating": 4.9,
+    "reviewCount": 43,
+    "inStock": true,
+    "tag": "Bestseller",
+    "visualForm": "perfume",
+    "imageUrl": "https://cdn.shopify.com/s/files/1/0504/5239/8270/products/Stercus.jpg",
+    "galleryImages": [
+      "https://cdn.shopify.com/s/files/1/0504/5239/8270/products/Stercus.jpg"
+    ],
+    "surfaceTone": "#F8F4EE",
+    "accentTone": "#8C6239",
+    "description": "Stercus is an olfactory reference to the dung and comes from Latin meaning ‘feces’. For Alessandro, the dung is an essential part of the circle of life – it is an organic fertilizer for the soil, it’s natural and always true Feces is a link in between the end and the beginning of an infinite circle of life, it is an outcome processed by the body and a fertilizer to start a new life of a plant.",
+    "howToUse": "Mist lightly onto warm pulse points at the wrists, neck, and collarbones without rubbing.",
+    "keyIngredients": [
+      "Aldehydic",
+      "Oud Butter",
+      "Woody Floral",
+      "Musk"
+    ],
+    "variants": [
+      {
+        "label": "50 ml",
+        "price": 14070,
+        "mrp": 20100
+      }
+    ]
+  },
+  {
+    "id": "bf-2769",
+    "slug": "orto-parisi-seminalis",
+    "brand": "Orto Parisi",
+    "name": "Seminalis Extrait de Parfum (50 ml)",
+    "subtitle": "50 ml · Aldehydic, Oud Butter",
+    "category": "fragrance",
+    "subCategory": "Eau de Parfum",
+    "price": 13668,
+    "mrp": 20100,
+    "rating": 4.6,
+    "reviewCount": 62,
+    "inStock": true,
+    "tag": "Luxury",
+    "visualForm": "perfume",
+    "imageUrl": "https://cdn.shopify.com/s/files/1/0504/5239/8270/products/Semialis.jpg",
+    "galleryImages": [
+      "https://cdn.shopify.com/s/files/1/0504/5239/8270/products/Semialis.jpg"
+    ],
+    "surfaceTone": "#F8F4EE",
+    "accentTone": "#8C6239",
+    "description": "Seminalis is a stimulus in a fragrance bottle. Alessandro Gualtieri was inspired by a scientific study, which discovered the fact that human spermatozoa has the ability to recognize certain smells. Sperms are attracted by a smell that is released by female eggs Seminalis is the proof that life happened due to the smell, due to the olfactory attraction. This is a scent of life in the most literate sense.",
+    "howToUse": "Mist lightly onto warm pulse points at the wrists, neck, and collarbones without rubbing.",
+    "keyIngredients": [
+      "Aldehydic",
+      "Oud Butter"
+    ],
+    "variants": [
+      {
+        "label": "50 ml",
+        "price": 13668,
+        "mrp": 20100
+      }
+    ]
+  },
+  {
+    "id": "bf-2770",
+    "slug": "orto-parisi-bergamask",
+    "brand": "Orto Parisi",
+    "name": "Bergamask Extrait de Parfum (50 ml)",
+    "subtitle": "50 ml · Bergamot, Musk, Citrus Aromatitc",
+    "category": "fragrance",
+    "subCategory": "Eau de Parfum",
+    "price": 13065,
+    "mrp": 20100,
+    "rating": 4.7,
+    "reviewCount": 81,
+    "inStock": true,
+    "tag": "New",
+    "visualForm": "perfume",
+    "imageUrl": "https://cdn.shopify.com/s/files/1/0504/5239/8270/products/Bergamask.jpg",
+    "galleryImages": [
+      "https://cdn.shopify.com/s/files/1/0504/5239/8270/products/Bergamask.jpg"
+    ],
+    "surfaceTone": "#F8F4EE",
+    "accentTone": "#8C6239",
+    "description": "Bergamask is a very bold fragrance. It is an actual recreation of the feeling of attraction and repulsion through the combination of two very different fragrance ingredients – Calabrian bergamot and musk. First, being known as a very fresh and blooming citrusy note, second, an extremely strong animalic note.",
+    "howToUse": "Mist lightly onto warm pulse points at the wrists, neck, and collarbones without rubbing.",
+    "keyIngredients": [
+      "Bergamot",
+      "Musk",
+      "Citrus Aromatitc"
+    ],
+    "variants": [
+      {
+        "label": "50 ml",
+        "price": 13065,
+        "mrp": 20100
+      }
+    ]
+  },
+  {
+    "id": "bf-2771",
+    "slug": "orto-parisi-cuoium",
+    "brand": "Orto Parisi",
+    "name": "Cuoium Extrait de Parfum (50 ml)",
+    "subtitle": "50 ml · Bergamot, Musk, Citrus Aromatitc",
+    "category": "fragrance",
+    "subCategory": "Eau de Parfum",
+    "price": 12462,
+    "mrp": 20100,
+    "rating": 4.8,
+    "reviewCount": 100,
+    "inStock": true,
+    "tag": "Weekly Deal",
+    "visualForm": "perfume",
+    "imageUrl": "https://cdn.shopify.com/s/files/1/0504/5239/8270/products/Cuoium.jpg",
+    "galleryImages": [
+      "https://cdn.shopify.com/s/files/1/0504/5239/8270/products/Cuoium.jpg"
+    ],
+    "surfaceTone": "#F8F4EE",
+    "accentTone": "#8C6239",
+    "description": "Born out of willpower to trace the ancestry and to preserve it well. Cuoium is an embodiment of love and respect towards natural materials a manifestation of the legacy of leather. An essence that becomes an alchemical armor. A vision of a universe that flourishes in harmony and worships caretaking to secure longevity.This fragrance is about treasuring the origins and preserving them for the future.",
+    "howToUse": "Mist lightly onto warm pulse points at the wrists, neck, and collarbones without rubbing.",
+    "keyIngredients": [
+      "Bergamot",
+      "Musk",
+      "Citrus Aromatitc"
+    ],
+    "variants": [
+      {
+        "label": "50 ml",
+        "price": 12462,
+        "mrp": 20100
+      }
+    ]
+  },
+  {
+    "id": "bf-2772",
+    "slug": "orto-parisi-viride",
+    "brand": "Orto Parisi",
+    "name": "Viride Extrait de Parfum (50 ml)",
+    "subtitle": "50 ml · Herbal, Bright Citrus & Bergamot, Velvet Rose & Spices",
+    "category": "fragrance",
+    "subCategory": "Eau de Parfum",
+    "price": 12060,
+    "mrp": 20100,
+    "rating": 4.9,
+    "reviewCount": 119,
+    "inStock": true,
+    "tag": "Bestseller",
+    "visualForm": "perfume",
+    "imageUrl": "https://cdn.shopify.com/s/files/1/0504/5239/8270/products/Viride.jpg",
+    "galleryImages": [
+      "https://cdn.shopify.com/s/files/1/0504/5239/8270/products/Viride.jpg"
+    ],
+    "surfaceTone": "#F8F4EE",
+    "accentTone": "#8C6239",
+    "description": "Viride personifies a very strong green character. Alessandro was inspired to create this fragrance after visiting Yemen and encountering a tradition where the men wear floral crowns made out of different aromatic herbs and flowers. These colorful floral garlands are worn in a bid to look and smell good in the intense heat.",
+    "howToUse": "Mist lightly onto warm pulse points at the wrists, neck, and collarbones without rubbing.",
+    "keyIngredients": [
+      "Herbal",
+      "Bright Citrus & Bergamot",
+      "Velvet Rose & Spices",
+      "Warm Amberwood"
+    ],
+    "variants": [
+      {
+        "label": "50 ml",
+        "price": 12060,
+        "mrp": 20100
+      }
+    ]
+  }
+];
+
+export const NISHANE_IMPORT_PRODUCTS: Product[] = [
+  {
+    "id": "bf-2773",
+    "slug": "nishane-deziro",
+    "brand": "Nishane",
+    "name": "Deziro Extrait de Parfum",
+    "subtitle": "100 ml · Marine Accord, Mint, Vetiver",
+    "category": "fragrance",
+    "subCategory": "Eau de Parfum",
+    "price": 21634,
+    "mrp": 37300,
+    "rating": 4.6,
+    "reviewCount": 138,
+    "inStock": true,
+    "tag": "Luxury",
+    "visualForm": "perfume",
+    "imageUrl": "https://cdn.shopify.com/s/files/1/0504/5239/8270/files/Nishane_DEZIRO_100ML.jpg",
+    "galleryImages": [
+      "https://cdn.shopify.com/s/files/1/0504/5239/8270/files/Nishane_DEZIRO_100ML.jpg",
+      "https://cdn.shopify.com/s/files/1/0504/5239/8270/files/Nishane_DEZIRO_50ML_5ba9ea04-c180-4cfc-a185-4592c1f9acb9.jpg"
+    ],
+    "surfaceTone": "#FAF6EE",
+    "accentTone": "#B88A3B",
+    "description": "Embodies the force of Desire, an elemental emotion with the power to shape destinies and forge connections across the unfathomable depths of human experience. The freshness of a Marine Accord blends seamlessly with the coolness of Mint, evoking the sudden, refreshing crash of a wave. Anchoring this exhilarating introduction are notes of Vetiver and Cypriol, drawing from the Earth to provide depth and balance.",
+    "howToUse": "Mist lightly onto warm pulse points at the wrists, neck, and collarbones without rubbing.",
+    "keyIngredients": [
+      "Marine Accord",
+      "Fresh Mint",
+      "Vetiver",
+      "Cypriol"
+    ],
+    "variants": [
+      {
+        "label": "100 ml",
+        "price": 21634,
+        "mrp": 37300
+      },
+      {
+        "label": "50 ml",
+        "price": 15370,
+        "mrp": 26500
+      }
+    ]
+  },
+  {
+    "id": "bf-2774",
+    "slug": "nishane-ani",
+    "brand": "Nishane",
+    "name": "Ani Extrait de Parfum",
+    "subtitle": "50 ml · Bergamot, Green, Ginger",
+    "category": "fragrance",
+    "subCategory": "Eau de Parfum",
+    "price": 13365,
+    "mrp": 24300,
+    "rating": 4.7,
+    "reviewCount": 157,
+    "inStock": true,
+    "tag": "New",
+    "visualForm": "perfume",
+    "imageUrl": "https://cdn.shopify.com/s/files/1/0504/5239/8270/products/Ani.jpg",
+    "galleryImages": [
+      "https://cdn.shopify.com/s/files/1/0504/5239/8270/products/Ani.jpg"
+    ],
+    "surfaceTone": "#FAF6EE",
+    "accentTone": "#B88A3B",
+    "description": "An ancient metropolis now abandoned to the ages, Ani and its many ruined churches now stand as a monument to the both the majesty of empire and the inevitability of time. To honor this mystical place and capture its unique evolution, Nishane has created a fragrance that juxtaposes bright freshness, fiery spice, rugged woods, and rich warmth- a true voyage through the ages",
+    "howToUse": "Mist lightly onto warm pulse points at the wrists, neck, and collarbones without rubbing.",
+    "keyIngredients": [
+      "Bergamot",
+      "Green",
+      "Ginger",
+      "Pink Pepper"
+    ],
+    "variants": [
+      {
+        "label": "50 ml",
+        "price": 13365,
+        "mrp": 24300
+      },
+      {
+        "label": "100 ml",
+        "price": 19305,
+        "mrp": 35100
+      }
+    ]
+  },
+  {
+    "id": "bf-2775",
+    "slug": "nishane-wulong-cha",
+    "brand": "Nishane",
+    "name": "Wūlóng Chá Extrait de Parfum",
+    "subtitle": "50 ml · oolong tea - nutmeg, musk - fig, Green",
+    "category": "fragrance",
+    "subCategory": "Eau de Parfum",
+    "price": 17010,
+    "mrp": 24300,
+    "rating": 4.8,
+    "reviewCount": 46,
+    "inStock": true,
+    "tag": "Weekly Deal",
+    "visualForm": "perfume",
+    "imageUrl": "https://cdn.shopify.com/s/files/1/0504/5239/8270/products/Wulong-cha.jpg",
+    "galleryImages": [
+      "https://cdn.shopify.com/s/files/1/0504/5239/8270/products/Wulong-cha.jpg"
+    ],
+    "surfaceTone": "#FAF6EE",
+    "accentTone": "#B88A3B",
+    "description": "Opens on citrus notes of bergamot, orange and mandarin. While Mediterranean fig and musk provide a base for the fragrance, oolong tea china mesmerizes in an evasive Way",
+    "howToUse": "Mist lightly onto warm pulse points at the wrists, neck, and collarbones without rubbing.",
+    "keyIngredients": [
+      "oolong tea - nutmeg",
+      "musk - fig",
+      "Green"
+    ],
+    "variants": [
+      {
+        "label": "50 ml",
+        "price": 17010,
+        "mrp": 24300
+      },
+      {
+        "label": "100 ml",
+        "price": 24570,
+        "mrp": 35100
+      }
+    ]
+  },
+  {
+    "id": "bf-2776",
+    "slug": "nishane-fan-your-flames",
+    "brand": "Nishane",
+    "name": "Fan Your Flames Extrait de Parfum",
+    "subtitle": "50 ml · coconut - rum, tobacco - tonka bean, oakmoss - chinese cedarwood",
+    "category": "fragrance",
+    "subCategory": "Eau de Parfum",
+    "price": 16524,
+    "mrp": 24300,
+    "rating": 4.9,
+    "reviewCount": 65,
+    "inStock": true,
+    "tag": "Bestseller",
+    "visualForm": "perfume",
+    "imageUrl": "https://cdn.shopify.com/s/files/1/0504/5239/8270/products/Fan-your-Falmes.jpg",
+    "galleryImages": [
+      "https://cdn.shopify.com/s/files/1/0504/5239/8270/products/Fan-your-Falmes.jpg"
+    ],
+    "surfaceTone": "#FAF6EE",
+    "accentTone": "#B88A3B",
+    "description": "Depicts a lovely night-out with the company of loved ones smoking shisha with coconut, enjoying the nice chat, anticipating better days to come! Enjoy the good moods to celebrate life! ‘Set your life on fire and seek those who fan your flames’ Rumi",
+    "howToUse": "Mist lightly onto warm pulse points at the wrists, neck, and collarbones without rubbing.",
+    "keyIngredients": [
+      "coconut - rum",
+      "tobacco - tonka bean",
+      "oakmoss - chinese cedarwood",
+      "Boozy"
+    ],
+    "variants": [
+      {
+        "label": "50 ml",
+        "price": 16524,
+        "mrp": 24300
+      },
+      {
+        "label": "100 ml",
+        "price": 23868,
+        "mrp": 35100
+      }
+    ]
+  },
+  {
+    "id": "bf-2777",
+    "slug": "nishane-ani-x",
+    "brand": "Nishane",
+    "name": "Ani X Extrait de Parfum",
+    "subtitle": "100 ml · Bergamot oil, Lemon oil, Watery",
+    "category": "fragrance",
+    "subCategory": "Eau de Parfum",
+    "price": 24245,
+    "mrp": 37300,
+    "rating": 4.6,
+    "reviewCount": 84,
+    "inStock": true,
+    "tag": "Luxury",
+    "visualForm": "perfume",
+    "imageUrl": "https://cdn.shopify.com/s/files/1/0504/5239/8270/files/100ML_a8f75923-b2b2-4fcf-9ae1-af468ade7717.jpg",
+    "galleryImages": [
+      "https://cdn.shopify.com/s/files/1/0504/5239/8270/files/100ML_a8f75923-b2b2-4fcf-9ae1-af468ade7717.jpg",
+      "https://cdn.shopify.com/s/files/1/0504/5239/8270/files/50ml_38cee93c-8c33-4180-83e8-c620b5c75a0b.jpg"
+    ],
+    "surfaceTone": "#FAF6EE",
+    "accentTone": "#B88A3B",
+    "description": "With ANI X, NISHANE aimed to eliminate all emotional boundaries between people and enhance this mystical journey through time that the fans had with ANI, a fragrance that pays homage to an ancient metropolis that now stands as a monument to the might of empires and the inevitability of time.",
+    "howToUse": "Mist lightly onto warm pulse points at the wrists, neck, and collarbones without rubbing.",
+    "keyIngredients": [
+      "Bergamot oil",
+      "Lemon oil",
+      "Watery",
+      "Honeydew melon"
+    ],
+    "variants": [
+      {
+        "label": "100 ml",
+        "price": 24245,
+        "mrp": 37300
+      },
+      {
+        "label": "50 ml",
+        "price": 17225,
+        "mrp": 26500
+      }
+    ]
+  },
+  {
+    "id": "bf-2778",
+    "slug": "nishane-tempfluo",
+    "brand": "Nishane",
+    "name": "Tempfluo Extrait de Parfum (100 ml)",
+    "subtitle": "100 ml · Bright Citrus & Bergamot, Velvet Rose & Spices, Warm Amberwood",
+    "category": "fragrance",
+    "subCategory": "Eau de Parfum",
+    "price": 23126,
+    "mrp": 37300,
+    "rating": 4.7,
+    "reviewCount": 103,
+    "inStock": true,
+    "tag": "New",
+    "visualForm": "perfume",
+    "imageUrl": "https://cdn.shopify.com/s/files/1/0504/5239/8270/files/Tempfluo.jpg",
+    "galleryImages": [
+      "https://cdn.shopify.com/s/files/1/0504/5239/8270/files/Tempfluo.jpg"
+    ],
+    "surfaceTone": "#FAF6EE",
+    "accentTone": "#B88A3B",
+    "description": "Means Time Flow in Esperanto. The law of physics imply that the passage of time is an illusion. Sense of time is measured by someone's own perception of the duration of the indefinite and unfolding of events. The perceived time interval between two successive events is referred to as perceived duration.",
+    "howToUse": "Mist lightly onto warm pulse points at the wrists, neck, and collarbones without rubbing.",
+    "keyIngredients": [
+      "Bright Citrus & Bergamot",
+      "Velvet Rose & Spices",
+      "Warm Amberwood",
+      "Signature Musk Accord"
+    ],
+    "variants": [
+      {
+        "label": "100 ml",
+        "price": 23126,
+        "mrp": 37300
+      }
+    ]
+  },
+  {
+    "id": "bf-2779",
+    "slug": "nishane-nanshe",
+    "brand": "Nishane",
+    "name": "Nanshe Extrait de Parfum",
+    "subtitle": "50 ml · Bergamot, Carrot seeds, Cardamom",
+    "category": "fragrance",
+    "subCategory": "Eau de Parfum",
+    "price": 14580,
+    "mrp": 24300,
+    "rating": 4.8,
+    "reviewCount": 122,
+    "inStock": true,
+    "tag": "Weekly Deal",
+    "visualForm": "perfume",
+    "imageUrl": "https://cdn.shopify.com/s/files/1/0504/5239/8270/products/Nanshe.jpg",
+    "galleryImages": [
+      "https://cdn.shopify.com/s/files/1/0504/5239/8270/products/Nanshe.jpg"
+    ],
+    "surfaceTone": "#FAF6EE",
+    "accentTone": "#B88A3B",
+    "description": "NANSHE is the name of a Sumerian goddess of fertility, water, and social justice, who was believed to be the patroness of dreams and prophecy. He cared for orphans and widows, supervised justice, fresh water, birds and fish, fertility, and favored the prophets, giving them the ability to interpret dreams accurately.",
+    "howToUse": "Mist lightly onto warm pulse points at the wrists, neck, and collarbones without rubbing.",
+    "keyIngredients": [
+      "Bergamot",
+      "Carrot seeds",
+      "Cardamom",
+      "Yuzu"
+    ],
+    "variants": [
+      {
+        "label": "50 ml",
+        "price": 14580,
+        "mrp": 24300
+      },
+      {
+        "label": "100 ml",
+        "price": 21060,
+        "mrp": 35100
+      }
+    ]
+  },
+  {
+    "id": "bf-2780",
+    "slug": "nishane-unutamam",
+    "brand": "Nishane",
+    "name": "Unutamam Extrait de Parfum (30 ml)",
+    "subtitle": "30 ml · Lavender, Rosemary, Mint",
+    "category": "fragrance",
+    "subCategory": "Eau de Parfum",
+    "price": 10382,
+    "mrp": 17900,
+    "rating": 4.9,
+    "reviewCount": 141,
+    "inStock": true,
+    "tag": "Bestseller",
+    "visualForm": "perfume",
+    "imageUrl": "https://cdn.shopify.com/s/files/1/0504/5239/8270/products/Unutamam.jpg",
+    "galleryImages": [
+      "https://cdn.shopify.com/s/files/1/0504/5239/8270/products/Unutamam.jpg"
+    ],
+    "surfaceTone": "#FAF6EE",
+    "accentTone": "#B88A3B",
+    "description": "As the first entry in Nishane's bold new \"Experimental Collection, \" Unutamam was bound to defy easy categorization. But that turns out to be the point: as conceived by Nishane and star fragrance blogger and creator Miguel Matos, Unutamam (the name of a famous Turkish song) intentionally straddles the line between lush seduction and animalic ferocity, leaving it to the wearer to decide which mood to allow the sc...",
+    "howToUse": "Mist lightly onto warm pulse points at the wrists, neck, and collarbones without rubbing.",
+    "keyIngredients": [
+      "Lavender",
+      "Rosemary",
+      "Mint",
+      "Junipers"
+    ],
+    "variants": [
+      {
+        "label": "30 ml",
+        "price": 10382,
+        "mrp": 17900
+      }
+    ]
+  },
+  {
+    "id": "bf-2781",
+    "slug": "nishane-fan-your-flames-x",
+    "brand": "Nishane",
+    "name": "Fan your Flames X Extrait de Parfum (100 ml)",
+    "subtitle": "100 ml · Coconut, Rum, Lentisque",
+    "category": "fragrance",
+    "subCategory": "Eau de Parfum",
+    "price": 20515,
+    "mrp": 37300,
+    "rating": 4.6,
+    "reviewCount": 30,
+    "inStock": true,
+    "tag": "Luxury",
+    "visualForm": "perfume",
+    "imageUrl": "https://cdn.shopify.com/s/files/1/0504/5239/8270/files/FYF.jpg",
+    "galleryImages": [
+      "https://cdn.shopify.com/s/files/1/0504/5239/8270/files/FYF.jpg"
+    ],
+    "surfaceTone": "#FAF6EE",
+    "accentTone": "#B88A3B",
+    "description": "Inspired by the quote “Set your life on fire. Seek those who fan your flames” by Rumi, FAN YOUR FLAMES, launched in 2016, is another global hit of NISHANE. Underlining the desire of people to be surrounded by the friends who would encourage them no matter what they want to do with their life, the original formula offers a blend of notes that evoke a warm and inviting atmosphere.",
+    "howToUse": "Mist lightly onto warm pulse points at the wrists, neck, and collarbones without rubbing.",
+    "keyIngredients": [
+      "Coconut",
+      "Rum",
+      "Lentisque",
+      "Tobacco"
+    ],
+    "variants": [
+      {
+        "label": "100 ml",
+        "price": 20515,
+        "mrp": 37300
+      }
+    ]
+  },
+  {
+    "id": "bf-2782",
+    "slug": "nishane-hundred-silent-ways",
+    "brand": "Nishane",
+    "name": "Hundred Silent Ways Extrait de Parfum",
+    "subtitle": "50 ml · tuberose - mandarin - peach, white jasmine - gardenia - orris, vanilla - sandalwood - vetiver",
+    "category": "fragrance",
+    "subCategory": "Eau de Parfum",
+    "price": 17010,
+    "mrp": 24300,
+    "rating": 4.7,
+    "reviewCount": 49,
+    "inStock": true,
+    "tag": "New",
+    "visualForm": "perfume",
+    "imageUrl": "https://cdn.shopify.com/s/files/1/0504/5239/8270/products/hundred-Silent-Ways.jpg",
+    "galleryImages": [
+      "https://cdn.shopify.com/s/files/1/0504/5239/8270/products/hundred-Silent-Ways.jpg"
+    ],
+    "surfaceTone": "#FAF6EE",
+    "accentTone": "#B88A3B",
+    "description": "Was created as a a tribute to most-liked perfumes in the history of perfumery with a modern interpretation and blend of pleasant notes. With a drop, one would feel wearing the attractiveness of all beautiful souls ever lived on earth and silently share this with everyone he/she encounters. Get ready for the compliments. Â 'I closed my mouth and spoke to you in a hundred silent ways' Rumi",
+    "howToUse": "Mist lightly onto warm pulse points at the wrists, neck, and collarbones without rubbing.",
+    "keyIngredients": [
+      "tuberose - mandarin - peach",
+      "white jasmine - gardenia - orris",
+      "vanilla - sandalwood - vetiver"
+    ],
+    "variants": [
+      {
+        "label": "50 ml",
+        "price": 17010,
+        "mrp": 24300
+      },
+      {
+        "label": "100 ml",
+        "price": 24570,
+        "mrp": 35100
+      }
+    ]
+  },
+  {
+    "id": "bf-2783",
+    "slug": "nishane-tuberoza",
+    "brand": "Nishane",
+    "name": "Tuberóza Extrait de Parfum (50 ml)",
+    "subtitle": "50 ml · Floral Woody, Ambery",
+    "category": "fragrance",
+    "subCategory": "Eau de Parfum",
+    "price": 16524,
+    "mrp": 24300,
+    "rating": 4.8,
+    "reviewCount": 68,
+    "inStock": true,
+    "tag": "Weekly Deal",
+    "visualForm": "perfume",
+    "imageUrl": "https://cdn.shopify.com/s/files/1/0504/5239/8270/products/Tuberoza.jpg",
+    "galleryImages": [
+      "https://cdn.shopify.com/s/files/1/0504/5239/8270/products/Tuberoza.jpg"
+    ],
+    "surfaceTone": "#FAF6EE",
+    "accentTone": "#B88A3B",
+    "description": "Reveals mainly the captivating tuberose of Mexico which is accompanied by other floral notes like gardenia, marigold and jasmine. Strong ambery base is a guarantee for the distinctiveness of the scent.",
+    "howToUse": "Mist lightly onto warm pulse points at the wrists, neck, and collarbones without rubbing.",
+    "keyIngredients": [
+      "Floral Woody",
+      "Ambery"
+    ],
+    "variants": [
+      {
+        "label": "50 ml",
+        "price": 16524,
+        "mrp": 24300
+      }
+    ]
+  },
+  {
+    "id": "bf-2784",
+    "slug": "nishane-hacivat",
+    "brand": "Nishane",
+    "name": "Hacivat Extrait de Parfum",
+    "subtitle": "50 ml · bergamot - pineapple - grapefruit, jasmine - patchouli - cedarwood",
+    "category": "fragrance",
+    "subCategory": "Eau de Parfum",
+    "price": 17225,
+    "mrp": 26500,
+    "rating": 4.9,
+    "reviewCount": 87,
+    "inStock": true,
+    "tag": "Bestseller",
+    "visualForm": "perfume",
+    "imageUrl": "https://cdn.shopify.com/s/files/1/0504/5239/8270/products/Hacivat.jpg",
+    "galleryImages": [
+      "https://cdn.shopify.com/s/files/1/0504/5239/8270/products/Hacivat.jpg"
+    ],
+    "surfaceTone": "#FAF6EE",
+    "accentTone": "#B88A3B",
+    "description": "Is a tribute to elegance, kindness, competence, and love of art. Inspired by the traditional shadow play character, this eau cypre will help you live in your best dreams by the everlasting sparkles of its joyful structure made of the stimulating notes of pineapple and bergamot backed with the genuine woody notes. Enjoy being loved!",
+    "howToUse": "Mist lightly onto warm pulse points at the wrists, neck, and collarbones without rubbing.",
+    "keyIngredients": [
+      "bergamot - pineapple - grapefruit",
+      "jasmine - patchouli - cedarwood"
+    ],
+    "variants": [
+      {
+        "label": "50 ml",
+        "price": 17225,
+        "mrp": 26500
+      },
+      {
+        "label": "100 ml",
+        "price": 24245,
+        "mrp": 37300
+      }
+    ]
+  },
+  {
+    "id": "bf-2785",
+    "slug": "nishane-sultan-vetiver",
+    "brand": "Nishane",
+    "name": "Sultan Vetiver Extrait de Parfum (50 ml)",
+    "subtitle": "50 ml · Ambery, Bright Citrus & Bergamot, Velvet Rose & Spices",
+    "category": "fragrance",
+    "subCategory": "Eau de Parfum",
+    "price": 15066,
+    "mrp": 24300,
+    "rating": 4.6,
+    "reviewCount": 106,
+    "inStock": true,
+    "tag": "Luxury",
+    "visualForm": "perfume",
+    "imageUrl": "https://cdn.shopify.com/s/files/1/0504/5239/8270/products/Sultan-Vetiver.jpg",
+    "galleryImages": [
+      "https://cdn.shopify.com/s/files/1/0504/5239/8270/products/Sultan-Vetiver.jpg"
+    ],
+    "surfaceTone": "#FAF6EE",
+    "accentTone": "#B88A3B",
+    "description": "Opens on a neroli note intensified by Javanese, Haitian and bourbon vetiver at the same pot! As Sultans were the actual conquerors for ages, Sultan Vetiver is the new rule breaker in its genre.",
+    "howToUse": "Mist lightly onto warm pulse points at the wrists, neck, and collarbones without rubbing.",
+    "keyIngredients": [
+      "Ambery",
+      "Bright Citrus & Bergamot",
+      "Velvet Rose & Spices",
+      "Warm Amberwood"
+    ],
+    "variants": [
+      {
+        "label": "50 ml",
+        "price": 15066,
+        "mrp": 24300
+      }
+    ]
+  },
+  {
+    "id": "bf-2786",
+    "slug": "nishane-hacivat-x",
+    "brand": "Nishane",
+    "name": "Hacivat X Extrait de Parfum",
+    "subtitle": "100 ml · Bergamot, Pineapple, Pink pepper",
+    "category": "fragrance",
+    "subCategory": "Eau de Parfum",
+    "price": 22380,
+    "mrp": 37300,
+    "rating": 4.7,
+    "reviewCount": 125,
+    "inStock": true,
+    "tag": "New",
+    "visualForm": "perfume",
+    "imageUrl": "https://cdn.shopify.com/s/files/1/0504/5239/8270/files/100ml.jpg",
+    "galleryImages": [
+      "https://cdn.shopify.com/s/files/1/0504/5239/8270/files/100ml.jpg",
+      "https://cdn.shopify.com/s/files/1/0504/5239/8270/files/50ml_4d30b631-46a2-43f7-8965-d1979ef56a68.jpg"
+    ],
+    "surfaceTone": "#FAF6EE",
+    "accentTone": "#B88A3B",
+    "description": "HACIVAT X is the new interpretation of NISHANE’s global hit HACIVAT (launched in 2017), paying homage to the traditional shadow play character with a chypre structure that exudes elegance, competence, and love of art. This fragrance is a celebration of life, with stimulating notes of pineapple and bergamot backed by woody notes.",
+    "howToUse": "Mist lightly onto warm pulse points at the wrists, neck, and collarbones without rubbing.",
+    "keyIngredients": [
+      "Bergamot",
+      "Pineapple",
+      "Pink pepper",
+      "Lime"
+    ],
+    "variants": [
+      {
+        "label": "100 ml",
+        "price": 22380,
+        "mrp": 37300
+      },
+      {
+        "label": "50 ml",
+        "price": 15900,
+        "mrp": 26500
+      }
+    ]
+  },
+  {
+    "id": "bf-2787",
+    "slug": "nishane-ambra-calabria",
+    "brand": "Nishane",
+    "name": "Ambra Calabria Extrait de Parfum (50 ml)",
+    "subtitle": "50 ml · bergamot - galbanum - green leaves, jasmine - coriander seeds, Sweet Amber",
+    "category": "fragrance",
+    "subCategory": "Eau de Parfum",
+    "price": 14094,
+    "mrp": 24300,
+    "rating": 4.8,
+    "reviewCount": 144,
+    "inStock": true,
+    "tag": "Weekly Deal",
+    "visualForm": "perfume",
+    "imageUrl": "https://cdn.shopify.com/s/files/1/0504/5239/8270/products/Ambra-Calabria.jpg",
+    "galleryImages": [
+      "https://cdn.shopify.com/s/files/1/0504/5239/8270/products/Ambra-Calabria.jpg"
+    ],
+    "surfaceTone": "#FAF6EE",
+    "accentTone": "#B88A3B",
+    "description": "Will be a synonym of oxymoron in your olfactive journey. A romantic mixture of bergamote and green notes along with sweet amber and vanillaâ€¦ This is an intriguing and inviting fragrance both for special occasions and daily usage.",
+    "howToUse": "Mist lightly onto warm pulse points at the wrists, neck, and collarbones without rubbing.",
+    "keyIngredients": [
+      "bergamot - galbanum - green leaves",
+      "jasmine - coriander seeds",
+      "Sweet Amber",
+      "Musk"
+    ],
+    "variants": [
+      {
+        "label": "50 ml",
+        "price": 14094,
+        "mrp": 24300
+      }
+    ]
+  },
+  {
+    "id": "bf-2788",
+    "slug": "nishane-wulong-cha-x",
+    "brand": "Nishane",
+    "name": "Wulong Cha X Extrait de Parfum (100 ml)",
+    "subtitle": "100 ml · Bergamot, Yuzu, Litsea",
+    "category": "fragrance",
+    "subCategory": "Eau de Parfum",
+    "price": 20515,
+    "mrp": 37300,
+    "rating": 4.9,
+    "reviewCount": 33,
+    "inStock": true,
+    "tag": "Bestseller",
+    "visualForm": "perfume",
+    "imageUrl": "https://cdn.shopify.com/s/files/1/0504/5239/8270/files/WCHA.jpg",
+    "galleryImages": [
+      "https://cdn.shopify.com/s/files/1/0504/5239/8270/files/WCHA.jpg"
+    ],
+    "surfaceTone": "#FAF6EE",
+    "accentTone": "#B88A3B",
+    "description": "WÅªLÃ“NG CHÃ X is designed to mute the sharp edges of the original formula and enhance it with the addition of florals namely magnolia. This fragrance opens with a burst of zesty citrus notes of bergamot, orange, mandarin, and yuzu transporting the wearer to the sunny shores of the Mediterranean.",
+    "howToUse": "Mist lightly onto warm pulse points at the wrists, neck, and collarbones without rubbing.",
+    "keyIngredients": [
+      "Bergamot",
+      "Yuzu",
+      "Litsea",
+      "Mandarin"
+    ],
+    "variants": [
+      {
+        "label": "100 ml",
+        "price": 20515,
+        "mrp": 37300
+      }
+    ]
+  },
+  {
+    "id": "bf-2789",
+    "slug": "nishane-zenne",
+    "brand": "Nishane",
+    "name": "Zenne Extrait de Parfum (50 ml)",
+    "subtitle": "50 ml · vanilla - ambergris - musk, Bright Citrus & Bergamot, Velvet Rose & Spices",
+    "category": "fragrance",
+    "subCategory": "Eau de Parfum",
+    "price": 18550,
+    "mrp": 26500,
+    "rating": 4.6,
+    "reviewCount": 52,
+    "inStock": true,
+    "tag": "Luxury",
+    "visualForm": "perfume",
+    "imageUrl": "https://cdn.shopify.com/s/files/1/0504/5239/8270/products/Zenne.jpg",
+    "galleryImages": [
+      "https://cdn.shopify.com/s/files/1/0504/5239/8270/products/Zenne.jpg"
+    ],
+    "surfaceTone": "#FAF6EE",
+    "accentTone": "#B88A3B",
+    "description": "Is a tribute to beauty, energy, self-confidence, and flirtation. Inspired by the female character in the traditional shadow puppetry, Zenne will teleport you to the enigmas of the paradise gardens full of joy and romance with a deliberate mix of the fruity and floral accords along with vanilla, ambergris and musk at the base.",
+    "howToUse": "Mist lightly onto warm pulse points at the wrists, neck, and collarbones without rubbing.",
+    "keyIngredients": [
+      "vanilla - ambergris - musk",
+      "Bright Citrus & Bergamot",
+      "Velvet Rose & Spices",
+      "Warm Amberwood"
+    ],
+    "variants": [
+      {
+        "label": "50 ml",
+        "price": 18550,
+        "mrp": 26500
+      }
+    ]
+  },
+  {
+    "id": "bf-2790",
+    "slug": "nishane-papilefiko",
+    "brand": "Nishane",
+    "name": "Papilefiko Extrait de Parfum (100 ml)",
+    "subtitle": "100 ml · cardamom - coriander - citrus, lavandin – artemisia - jasmine, fir balsam – moss - styrax",
+    "category": "fragrance",
+    "subCategory": "Eau de Parfum",
+    "price": 25364,
+    "mrp": 37300,
+    "rating": 4.7,
+    "reviewCount": 71,
+    "inStock": true,
+    "tag": "New",
+    "visualForm": "perfume",
+    "imageUrl": "https://cdn.shopify.com/s/files/1/0504/5239/8270/files/Papilefiko.jpg",
+    "galleryImages": [
+      "https://cdn.shopify.com/s/files/1/0504/5239/8270/files/Papilefiko.jpg"
+    ],
+    "surfaceTone": "#FAF6EE",
+    "accentTone": "#B88A3B",
+    "description": "Is inspired by Papilia Efiko which means Butterfly Effect in Esperanto. Just like the butterfly effect – a property of chaotic systems by which small changes in primary conditions can lead to great-scale and unpredictable variation in the future state of the system– one individual’s action eventually will affect the flow of the whole world.",
+    "howToUse": "Mist lightly onto warm pulse points at the wrists, neck, and collarbones without rubbing.",
+    "keyIngredients": [
+      "cardamom - coriander - citrus",
+      "lavandin – artemisia - jasmine",
+      "fir balsam – moss - styrax",
+      "Balsamic"
+    ],
+    "variants": [
+      {
+        "label": "100 ml",
+        "price": 25364,
+        "mrp": 37300
+      }
+    ]
+  },
+  {
+    "id": "bf-2791",
+    "slug": "nishane-kredo",
+    "brand": "Nishane",
+    "name": "Kredo Extrait de Parfum (100 ml)",
+    "subtitle": "100 ml · Pink Pepper - Cardamom, Osmanthus Absolute, Oud Accord – Sandalwood - Suede",
+    "category": "fragrance",
+    "subCategory": "Eau de Parfum",
+    "price": 24245,
+    "mrp": 37300,
+    "rating": 4.8,
+    "reviewCount": 90,
+    "inStock": true,
+    "tag": "Weekly Deal",
+    "visualForm": "perfume",
+    "imageUrl": "https://cdn.shopify.com/s/files/1/0504/5239/8270/files/Kredo.jpg",
+    "galleryImages": [
+      "https://cdn.shopify.com/s/files/1/0504/5239/8270/files/Kredo.jpg"
+    ],
+    "surfaceTone": "#FAF6EE",
+    "accentTone": "#B88A3B",
+    "description": "Means belief in Esperanto. It’s no secret humans are social creatures with beliefs that are, literally, all over the map. What wasn’t known was how those beliefs are influenced by our social interactions. Beliefs are the assumptions we hold to be true. They stem from real life experiences. As human beings, our values and beliefs affect the quality of our life, our work, and our relationships.",
+    "howToUse": "Mist lightly onto warm pulse points at the wrists, neck, and collarbones without rubbing.",
+    "keyIngredients": [
+      "Pink Pepper - Cardamom",
+      "Osmanthus Absolute",
+      "Oud Accord – Sandalwood - Suede",
+      "Leathery"
+    ],
+    "variants": [
+      {
+        "label": "100 ml",
+        "price": 24245,
+        "mrp": 37300
+      }
+    ]
+  },
+  {
+    "id": "bf-2792",
+    "slug": "nishane-hundred-silent-ways-x",
+    "brand": "Nishane",
+    "name": "Hundred Silent Ways X Extrait de Parfum (100 ml)",
+    "subtitle": "100 ml · Tuberose, Mandarin, Peach",
+    "category": "fragrance",
+    "subCategory": "Eau de Parfum",
+    "price": 23126,
+    "mrp": 37300,
+    "rating": 4.9,
+    "reviewCount": 109,
+    "inStock": true,
+    "tag": "Bestseller",
+    "visualForm": "perfume",
+    "imageUrl": "https://cdn.shopify.com/s/files/1/0504/5239/8270/files/HSW.jpg",
+    "galleryImages": [
+      "https://cdn.shopify.com/s/files/1/0504/5239/8270/files/HSW.jpg"
+    ],
+    "surfaceTone": "#FAF6EE",
+    "accentTone": "#B88A3B",
+    "description": "HUNDRED SILENT WAYS X is designed to maintain the overall mood that the original fragrance (launched in 2016) offers. The leathery notes were resorted to be able to add an even more elegant touch to the original formula. It is a deliciously captivating fragrance that combines the elegance of floral notes with the richness of gourmand accords.",
+    "howToUse": "Mist lightly onto warm pulse points at the wrists, neck, and collarbones without rubbing.",
+    "keyIngredients": [
+      "Tuberose",
+      "Mandarin",
+      "Peach",
+      "Gardenia"
+    ],
+    "variants": [
+      {
+        "label": "100 ml",
+        "price": 23126,
+        "mrp": 37300
+      }
+    ]
+  },
+  {
+    "id": "bf-2793",
+    "slug": "nishane-ege",
+    "brand": "Nishane",
+    "name": "EGE/ΑΙΓΑΙΟ Extrait de Parfum",
+    "subtitle": "50 ml · Yuzu, Violet leaves, Anise",
+    "category": "fragrance",
+    "subCategory": "Eau de Parfum",
+    "price": 14580,
+    "mrp": 24300,
+    "rating": 4.6,
+    "reviewCount": 128,
+    "inStock": true,
+    "tag": "Luxury",
+    "visualForm": "perfume",
+    "imageUrl": "https://cdn.shopify.com/s/files/1/0504/5239/8270/products/EGE-AIFAIO.jpg",
+    "galleryImages": [
+      "https://cdn.shopify.com/s/files/1/0504/5239/8270/products/EGE-AIFAIO.jpg"
+    ],
+    "surfaceTone": "#FAF6EE",
+    "accentTone": "#B88A3B",
+    "description": "EGE / ΑΙΓΑΙΟ is a tribute to the Aegean Sea, an elongated inlet of the Mediterranean Sea located between the Greek and Anatolian peninsulas, which has been historically important, especially in regards to the civilization of ancient Greece, which inhabited the area around the the Aegean coast and the Aegean islands.",
+    "howToUse": "Mist lightly onto warm pulse points at the wrists, neck, and collarbones without rubbing.",
+    "keyIngredients": [
+      "Yuzu",
+      "Violet leaves",
+      "Anise",
+      "Basil"
+    ],
+    "variants": [
+      {
+        "label": "50 ml",
+        "price": 14580,
+        "mrp": 24300
+      },
+      {
+        "label": "100 ml",
+        "price": 21060,
+        "mrp": 35100
+      }
+    ]
+  },
+  {
+    "id": "bf-2794",
+    "slug": "nishane-pachuli-kozha",
+    "brand": "Nishane",
+    "name": "Pachulí Kozha Extrait de Parfum (50 ml)",
+    "subtitle": "50 ml · Hyacinth, Ylang Ylang, Armoise",
+    "category": "fragrance",
+    "subCategory": "Eau de Parfum",
+    "price": 15022,
+    "mrp": 25900,
+    "rating": 4.7,
+    "reviewCount": 147,
+    "inStock": true,
+    "tag": "New",
+    "visualForm": "perfume",
+    "imageUrl": "https://cdn.shopify.com/s/files/1/0504/5239/8270/products/Pachuli-Kozha.jpg",
+    "galleryImages": [
+      "https://cdn.shopify.com/s/files/1/0504/5239/8270/products/Pachuli-Kozha.jpg"
+    ],
+    "surfaceTone": "#FAF6EE",
+    "accentTone": "#B88A3B",
+    "description": "Is a voluptuous composition of patchouli, leather and incense. Final touch from honey not only balances the mixture but also adds more lustfulness. Feel the libertine sexuality with one of the strongest patchouli perfumes available.",
+    "howToUse": "Mist lightly onto warm pulse points at the wrists, neck, and collarbones without rubbing.",
+    "keyIngredients": [
+      "Hyacinth",
+      "Ylang Ylang",
+      "Armoise",
+      "Camomile"
+    ],
+    "variants": [
+      {
+        "label": "50 ml",
+        "price": 15022,
+        "mrp": 25900
+      }
+    ]
+  },
+  {
+    "id": "bf-2795",
+    "slug": "nishane-b-612",
+    "brand": "Nishane",
+    "name": "B-612 Extrait de Parfum (50 ml)",
+    "subtitle": "50 ml · lavender - geranium - cypress, musk - oakmoss - tonka bean, Balsamic",
+    "category": "fragrance",
+    "subCategory": "Eau de Parfum",
+    "price": 13365,
+    "mrp": 24300,
+    "rating": 4.8,
+    "reviewCount": 36,
+    "inStock": true,
+    "tag": "Weekly Deal",
+    "visualForm": "perfume",
+    "imageUrl": "https://cdn.shopify.com/s/files/1/0504/5239/8270/products/B-612_55027a44-2dd0-45f0-9abd-3209102c4b04.jpg",
+    "galleryImages": [
+      "https://cdn.shopify.com/s/files/1/0504/5239/8270/products/B-612_55027a44-2dd0-45f0-9abd-3209102c4b04.jpg"
+    ],
+    "surfaceTone": "#FAF6EE",
+    "accentTone": "#B88A3B",
+    "description": "The asteroid of the Little PrinceÂ approaches the world with its aromas to make the wearer of this perfume imaginative, open-minded, and aware of and sensitive to the mystery and beauty of the world with its alluring structure bringing back the forgotten traits from the childhood. Enlightenment through exploration. NISHANE invites all perfume lovers to regain their instinct to explore remembering their inner child.",
+    "howToUse": "Mist lightly onto warm pulse points at the wrists, neck, and collarbones without rubbing.",
+    "keyIngredients": [
+      "lavender - geranium - cypress",
+      "musk - oakmoss - tonka bean",
+      "Balsamic",
+      "Fougre"
+    ],
+    "variants": [
+      {
+        "label": "50 ml",
+        "price": 13365,
+        "mrp": 24300
+      }
+    ]
+  },
+  {
+    "id": "bf-2796",
+    "slug": "nishane-hacivat-oud",
+    "brand": "Nishane",
+    "name": "Hacivat Oud Extrait de Parfum (50 ml)",
+    "subtitle": "50 ml · Pineapple, Pepper pink, black",
+    "category": "fragrance",
+    "subCategory": "Eau de Parfum",
+    "price": 43470,
+    "mrp": 62100,
+    "rating": 4.9,
+    "reviewCount": 55,
+    "inStock": true,
+    "tag": "Bestseller",
+    "visualForm": "perfume",
+    "imageUrl": "https://cdn.shopify.com/s/files/1/0504/5239/8270/files/HacivatOud.jpg",
+    "galleryImages": [
+      "https://cdn.shopify.com/s/files/1/0504/5239/8270/files/HacivatOud.jpg"
+    ],
+    "surfaceTone": "#FAF6EE",
+    "accentTone": "#B88A3B",
+    "description": "HACIVAT OUD was crafted to address the taste of those who desire a luxurious scent that embodies elegance and charm but still has traces of Hacivat. Our new fragrance is the perfect choice for those who appreciate the finer things in life. The scent is a complex blend of oud and pineapple, making it an unforgettable fragrance that will leave a lasting impression.",
+    "howToUse": "Mist lightly onto warm pulse points at the wrists, neck, and collarbones without rubbing.",
+    "keyIngredients": [
+      "Pineapple",
+      "Pepper pink",
+      "black",
+      "Jasmine"
+    ],
+    "variants": [
+      {
+        "label": "50 ml",
+        "price": 43470,
+        "mrp": 62100
+      }
+    ]
+  },
+  {
+    "id": "bf-2797",
+    "slug": "nishane-tero",
+    "brand": "Nishane",
+    "name": "Tero Extrait de Parfum (100 ml)",
+    "subtitle": "100 ml · Patchouli - Cinnamon Bark, Bright Citrus & Bergamot, Velvet Rose & Spices",
+    "category": "fragrance",
+    "subCategory": "Eau de Parfum",
+    "price": 25364,
+    "mrp": 37300,
+    "rating": 4.6,
+    "reviewCount": 74,
+    "inStock": true,
+    "tag": "Luxury",
+    "visualForm": "perfume",
+    "imageUrl": "https://cdn.shopify.com/s/files/1/0504/5239/8270/files/Tero.jpg",
+    "galleryImages": [
+      "https://cdn.shopify.com/s/files/1/0504/5239/8270/files/Tero.jpg"
+    ],
+    "surfaceTone": "#FAF6EE",
+    "accentTone": "#B88A3B",
+    "description": "Means Earth in Esperanto. Even with billions of planets out there, finding a carbon-copy of the Earth seems unlikely (at least until today). Such a planet would have to have undergone the same steps in its evolution to get to a similar state to our “now”. So we all live in the same “place”: our planet earth and we are made up from the earth in a complex yet simple way.",
+    "howToUse": "Mist lightly onto warm pulse points at the wrists, neck, and collarbones without rubbing.",
+    "keyIngredients": [
+      "Patchouli - Cinnamon Bark",
+      "Bright Citrus & Bergamot",
+      "Velvet Rose & Spices",
+      "Warm Amberwood"
+    ],
+    "variants": [
+      {
+        "label": "100 ml",
+        "price": 25364,
+        "mrp": 37300
+      }
+    ]
+  },
+  {
+    "id": "bf-2798",
+    "slug": "nishane-afrika-olifant",
+    "brand": "Nishane",
+    "name": "Afrika - Olifant Extrait de Parfum (50 ml)",
+    "subtitle": "50 ml · Ambergris, Frankincense, Myrrhe",
+    "category": "fragrance",
+    "subCategory": "Eau de Parfum",
+    "price": 12870,
+    "mrp": 19800,
+    "rating": 4.7,
+    "reviewCount": 93,
+    "inStock": true,
+    "tag": "New",
+    "visualForm": "perfume",
+    "imageUrl": "https://cdn.shopify.com/s/files/1/0504/5239/8270/products/Afrika-Olifant_1de055da-ff8c-4121-9fc4-1ae58286e02f.jpg",
+    "galleryImages": [
+      "https://cdn.shopify.com/s/files/1/0504/5239/8270/products/Afrika-Olifant_1de055da-ff8c-4121-9fc4-1ae58286e02f.jpg"
+    ],
+    "surfaceTone": "#FAF6EE",
+    "accentTone": "#B88A3B",
+    "description": "Stimulates hidden desiresâ€¦The fragrance opens with frankincense and myrrh. As animalic notes castoreum and civet settle down, leather and oud dominate the battlefield. Timid and audacious at the same timeâ€¦",
+    "howToUse": "Mist lightly onto warm pulse points at the wrists, neck, and collarbones without rubbing.",
+    "keyIngredients": [
+      "Ambergris",
+      "Frankincense",
+      "Myrrhe",
+      "Labdanum"
+    ],
+    "variants": [
+      {
+        "label": "50 ml",
+        "price": 12870,
+        "mrp": 19800
+      }
+    ]
+  },
+  {
+    "id": "bf-2799",
+    "slug": "nishane-vain-naive",
+    "brand": "Nishane",
+    "name": "Vain & Naïve Extrait de Parfum (50 ml)",
+    "subtitle": "50 ml · bergamot - orange, Balsamic, Sweet",
+    "category": "fragrance",
+    "subCategory": "Eau de Parfum",
+    "price": 14260,
+    "mrp": 23000,
+    "rating": 4.8,
+    "reviewCount": 112,
+    "inStock": true,
+    "tag": "Weekly Deal",
+    "visualForm": "perfume",
+    "imageUrl": "https://cdn.shopify.com/s/files/1/0504/5239/8270/products/Vain-_--naive.jpg",
+    "galleryImages": [
+      "https://cdn.shopify.com/s/files/1/0504/5239/8270/products/Vain-_--naive.jpg"
+    ],
+    "surfaceTone": "#FAF6EE",
+    "accentTone": "#B88A3B",
+    "description": "Is a tribute to the each “unique love” ever experienced on earth. It is the time you have wasted for your rose that makes your rose so important. Discover the enchanting smell of the flower that Little Prince is in love with, which is simultaneously vain and naïve. There might be millions of roses in the whole world, but you are my only one, unique rose",
+    "howToUse": "Mist lightly onto warm pulse points at the wrists, neck, and collarbones without rubbing.",
+    "keyIngredients": [
+      "bergamot - orange",
+      "Balsamic",
+      "Sweet"
+    ],
+    "variants": [
+      {
+        "label": "50 ml",
+        "price": 14260,
+        "mrp": 23000
+      }
+    ]
+  },
+  {
+    "id": "bf-2800",
+    "slug": "nishane-suede-et-safran",
+    "brand": "Nishane",
+    "name": "Suède Et Safran Extrait de Parfum (50 ml)",
+    "subtitle": "50 ml · ambrette seed - saffron, suede - ginger, musk - leather",
+    "category": "fragrance",
+    "subCategory": "Eau de Parfum",
+    "price": 15540,
+    "mrp": 25900,
+    "rating": 4.9,
+    "reviewCount": 131,
+    "inStock": true,
+    "tag": "Bestseller",
+    "visualForm": "perfume",
+    "imageUrl": "https://cdn.shopify.com/s/files/1/0504/5239/8270/products/Suede-Et-Safran.jpg",
+    "galleryImages": [
+      "https://cdn.shopify.com/s/files/1/0504/5239/8270/products/Suede-Et-Safran.jpg"
+    ],
+    "surfaceTone": "#FAF6EE",
+    "accentTone": "#B88A3B",
+    "description": "Gives the feeling of a tailored leather jacket spiced with saffron from Iran and ambrette seed from India. A chic and fascinating signature suiteâ€¦",
+    "howToUse": "Mist lightly onto warm pulse points at the wrists, neck, and collarbones without rubbing.",
+    "keyIngredients": [
+      "ambrette seed - saffron",
+      "suede - ginger",
+      "musk - leather",
+      "Familys Spicy"
+    ],
+    "variants": [
+      {
+        "label": "50 ml",
+        "price": 15540,
+        "mrp": 25900
+      }
+    ]
+  },
+  {
+    "id": "bf-2801",
+    "slug": "nishane-karagoz",
+    "brand": "Nishane",
+    "name": "Karagoz Extrait de Parfum (50 ml)",
+    "subtitle": "50 ml · Pineapple, Balck Grape, Bouquet Garni",
+    "category": "fragrance",
+    "subCategory": "Eau de Parfum",
+    "price": 15370,
+    "mrp": 26500,
+    "rating": 4.6,
+    "reviewCount": 150,
+    "inStock": true,
+    "tag": "Luxury",
+    "visualForm": "perfume",
+    "imageUrl": "https://cdn.shopify.com/s/files/1/0504/5239/8270/products/Karagoz.jpg",
+    "galleryImages": [
+      "https://cdn.shopify.com/s/files/1/0504/5239/8270/products/Karagoz.jpg"
+    ],
+    "surfaceTone": "#FAF6EE",
+    "accentTone": "#B88A3B",
+    "description": "Is a tribute to playful treats of life, wittiness, straightforwardness and sincerity. Enjoy being noticed just as the famous shadow puppetry character “Karagöz”. The cheerful opening with the pineapple and the herbs is followed by the strong personality coming from the rich heart made of neroli, jasmine and patchouli.",
+    "howToUse": "Mist lightly onto warm pulse points at the wrists, neck, and collarbones without rubbing.",
+    "keyIngredients": [
+      "Pineapple",
+      "Balck Grape",
+      "Bouquet Garni",
+      "Neroli"
+    ],
+    "variants": [
+      {
+        "label": "50 ml",
+        "price": 15370,
+        "mrp": 26500
+      }
+    ]
+  },
+  {
+    "id": "bf-2802",
+    "slug": "nishane-spice-bazaar",
+    "brand": "Nishane",
+    "name": "Spice Bazaar Extrait de Parfum (50 ml)",
+    "subtitle": "50 ml · juniper - yuzu - rosemary - ginger, cedarwood - cinnamon - cumin, black pepper - saffron - vanilla",
+    "category": "fragrance",
+    "subCategory": "Eau de Parfum",
+    "price": 9515,
+    "mrp": 17300,
+    "rating": 4.7,
+    "reviewCount": 39,
+    "inStock": true,
+    "tag": "New",
+    "visualForm": "perfume",
+    "imageUrl": "https://cdn.shopify.com/s/files/1/0504/5239/8270/products/Spice-Bazaar.jpg",
+    "galleryImages": [
+      "https://cdn.shopify.com/s/files/1/0504/5239/8270/products/Spice-Bazaar.jpg"
+    ],
+    "surfaceTone": "#FAF6EE",
+    "accentTone": "#B88A3B",
+    "description": "Welcomes you with charming smell ofÂ The Grand Bazaar. Juniper, black pepper and saffron intensified cedar wood and vanilla in an oriental way. Take a sniff from the fragrance if you haven't been in!",
+    "howToUse": "Mist lightly onto warm pulse points at the wrists, neck, and collarbones without rubbing.",
+    "keyIngredients": [
+      "juniper - yuzu - rosemary - ginger",
+      "cedarwood - cinnamon - cumin",
+      "black pepper - saffron - vanilla"
+    ],
+    "variants": [
+      {
+        "label": "50 ml",
+        "price": 9515,
+        "mrp": 17300
+      }
+    ]
+  },
+  {
+    "id": "bf-2803",
+    "slug": "nishane-hundred-silent-ways-hacivat",
+    "brand": "Nishane",
+    "name": "HUNDRED SILENT WAYS - HACIVAT Extrait de Parfum (15 ml)",
+    "subtitle": "15 ml · Bright Citrus & Bergamot, Velvet Rose & Spices, Warm Amberwood",
+    "category": "fragrance",
+    "subCategory": "Eau de Parfum",
+    "price": 13230,
+    "mrp": 18900,
+    "rating": 4.8,
+    "reviewCount": 58,
+    "inStock": true,
+    "tag": "Weekly Deal",
+    "visualForm": "perfume",
+    "imageUrl": "https://cdn.shopify.com/s/files/1/0504/5239/8270/products/Hundred-Silent-ways---Hacivat.jpg",
+    "galleryImages": [
+      "https://cdn.shopify.com/s/files/1/0504/5239/8270/products/Hundred-Silent-ways---Hacivat.jpg"
+    ],
+    "surfaceTone": "#FAF6EE",
+    "accentTone": "#B88A3B",
+    "description": "Contain 2 x 15 ml travel bottles",
+    "howToUse": "Mist lightly onto warm pulse points at the wrists, neck, and collarbones without rubbing.",
+    "keyIngredients": [
+      "Bright Citrus & Bergamot",
+      "Velvet Rose & Spices",
+      "Warm Amberwood",
+      "Signature Musk Accord"
+    ],
+    "variants": [
+      {
+        "label": "15 ml",
+        "price": 13230,
+        "mrp": 18900
+      }
+    ]
+  }
+];
+export const PRODUCTS: Product[] = [...CORE_PRODUCTS, ...ALAN_TRUMAN_PRODUCTS, ...LOREAL_PRO_PRODUCTS, ...WELLA_PRO_PRODUCTS, ...MOM_BABY_IMPORT_PRODUCTS, ...TIGI_BED_HEAD_PRODUCTS, ...CERAVE_IMPORT_PRODUCTS, ...SALLY_HANSEN_PRODUCTS, ...BIOTOP_PRODUCTS, ...JIMMY_CHOO_IMPORT_PRODUCTS, ...SUGAR_COSMETICS_PRODUCTS, ...LATTAFA_PRODUCTS, ...FRENCH_AVENUE_PRODUCTS, ...KERASTASE_PRODUCTS, ...WAHL_PRODUCTS, ...SCHWARZKOPF_PRO_IMPORT_PRODUCTS, ...PRADA_IMPORT_PRODUCTS, ...LA_ROCHE_POSAY_IMPORT_PRODUCTS, ...MOROCCANOIL_PRODUCTS, ...CANTU_IMPORT_PRODUCTS, ...THE_ORDINARY_IMPORT_PRODUCTS, ...NARS_PRODUCTS, ...TARTE_PRODUCTS, ...NATASHA_DENONA_PRODUCTS, ...FENTY_BEAUTY_PRODUCTS, ...TOO_FACED_PRODUCTS, ...COLORBAR_IMPORT_PRODUCTS, ...BIGEN_IMPORT_PRODUCTS, ...CETAPHIL_IMPORT_PRODUCTS, ...AVEENO_IMPORT_PRODUCTS, ...CETAPHIL_BABY_IMPORT_PRODUCTS, ...SUAVE_KIDS_IMPORT_PRODUCTS, ...CHICCO_IMPORT_PRODUCTS, ...MANCERA_IMPORT_PRODUCTS, ...MEMO_PARIS_IMPORT_PRODUCTS, ...MONTALE_PARIS_IMPORT_PRODUCTS, ...CASAMORATI_IMPORT_PRODUCTS, ...BVLGARI_IMPORT_PRODUCTS, ...NASOMATTO_IMPORT_PRODUCTS, ...PARFUMS_DE_MARLY_IMPORT_PRODUCTS, ...XERJOFF_IMPORT_PRODUCTS, ...ETAT_LIBRE_DORANGE_IMPORT_PRODUCTS, ...ORTO_PARISI_IMPORT_PRODUCTS, ...NISHANE_IMPORT_PRODUCTS];
 export const STORES: StoreLocation[] = [
   {
     id: 'store-bandra',

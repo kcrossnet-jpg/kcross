@@ -12,6 +12,14 @@ import {
   normalizeCommerceBackendOrdersUrl,
   sanitizeConfiguredApiKey,
 } from './src/utils/storeLogic.ts';
+import {
+  buildPhonePeOrderStatusUrl,
+  buildPhonePePayPayload,
+  normalizePhonePeMerchantOrderId,
+  parsePhonePeCredentials,
+  PhonePeCredentials,
+  resolvePhonePeEndpoints,
+} from './src/utils/phonepeGateway.ts';
 
 const EMAIL_RE = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
 const ALLOWED_STATUSES = new Set(['Confirmed', 'Packed', 'In Transit', 'Delivered']);
@@ -44,11 +52,26 @@ interface SandboxOrderEntry {
 const SANDBOX_SIGNING_SECRET = crypto.randomBytes(32);
 const pendingSandboxOrders = new Map<string, SandboxOrderEntry>();
 
+interface PhonePeSandboxOrderEntry {
+  merchantOrderId: string;
+  orderId: string;
+  amount: number;
+  sandboxToken: string;
+  createdAtMs: number;
+}
+
+const pendingPhonePeSandboxOrders = new Map<string, PhonePeSandboxOrderEntry>();
+
 function pruneExpiredSandboxOrders() {
   const cutoff = Date.now() - 30 * 60 * 1000;
   for (const [id, entry] of pendingSandboxOrders.entries()) {
     if (entry.createdAtMs < cutoff) {
       pendingSandboxOrders.delete(id);
+    }
+  }
+  for (const [id, entry] of pendingPhonePeSandboxOrders.entries()) {
+    if (entry.createdAtMs < cutoff) {
+      pendingPhonePeSandboxOrders.delete(id);
     }
   }
 }
@@ -452,6 +475,99 @@ function classifyGeminiUpstreamError(error: unknown): {
 }
 
 let failedLiveAuthKeyId: string | null = null;
+let failedPhonePeAuthClientId: string | null = null;
+
+interface CachedPhonePeToken {
+  cacheKey: string;
+  accessToken: string;
+  expiresAtMs: number;
+}
+
+let cachedPhonePeToken: CachedPhonePeToken | null = null;
+
+function getValidPhonePeCredentials(): PhonePeCredentials | null {
+  return parsePhonePeCredentials({
+    clientId: process.env.PHONEPE_CLIENT_ID,
+    clientSecret: process.env.PHONEPE_CLIENT_SECRET,
+    clientVersion: process.env.PHONEPE_CLIENT_VERSION ?? '1',
+    env: process.env.PHONEPE_ENV ?? 'production',
+  });
+}
+
+async function fetchPhonePeOAuthToken(creds: PhonePeCredentials): Promise<string> {
+  const cacheKey = `${creds.env}:${creds.clientId}:${creds.clientVersion}`;
+  if (
+    cachedPhonePeToken &&
+    cachedPhonePeToken.cacheKey === cacheKey &&
+    Date.now() < cachedPhonePeToken.expiresAtMs - 60_000
+  ) {
+    return cachedPhonePeToken.accessToken;
+  }
+
+  const { oauthUrl } = resolvePhonePeEndpoints(creds.env);
+  const form = new URLSearchParams({
+    client_id: creds.clientId,
+    client_version: String(creds.clientVersion),
+    client_secret: creds.clientSecret,
+    grant_type: 'client_credentials',
+  });
+
+  const resp = await fetch(oauthUrl, {
+    method: 'POST',
+    headers: {
+      'Content-Type': 'application/x-www-form-urlencoded',
+      Accept: 'application/json',
+    },
+    signal: AbortSignal.timeout(8000),
+    body: form.toString(),
+  });
+
+  const data = (await resp.json().catch(() => ({}))) as {
+    access_token?: string;
+    expires_at?: number;
+    expires_in?: number;
+    message?: string;
+    error_description?: string;
+  };
+
+  if (!resp.ok || !data.access_token) {
+    const err = new Error(
+      data.message || data.error_description || `PhonePe OAuth rejected (${resp.status})`
+    ) as Error & { status?: number };
+    err.status = resp.status;
+    throw err;
+  }
+
+  const expiresAtMs =
+    typeof data.expires_at === 'number' && data.expires_at > 1_000_000_000
+      ? data.expires_at > 1_000_000_000_000
+        ? data.expires_at
+        : data.expires_at * 1000
+      : Date.now() + (typeof data.expires_in === 'number' ? data.expires_in * 1000 : 15 * 60_000);
+
+  cachedPhonePeToken = {
+    cacheKey,
+    accessToken: data.access_token,
+    expiresAtMs,
+  };
+  return data.access_token;
+}
+
+function resolveTrustedCheckoutRedirectUrl(req: Request, merchantOrderId: string): string {
+  const rawOrigin = typeof req.headers.origin === 'string' ? req.headers.origin.trim() : '';
+  if (rawOrigin && isTrustedOrderNotifyOrigin(rawOrigin)) {
+    return `${new URL(rawOrigin).origin}/?phonepeOrderId=${encodeURIComponent(merchantOrderId)}`;
+  }
+  const rawAppUrl = (process.env.APP_URL || '').trim();
+  if (rawAppUrl) {
+    try {
+      return `${new URL(rawAppUrl).origin}/?phonepeOrderId=${encodeURIComponent(merchantOrderId)}`;
+    } catch {
+      // Fallback safely below
+    }
+  }
+  return `http://localhost:3000/?phonepeOrderId=${encodeURIComponent(merchantOrderId)}`;
+}
 
 async function startServer() {
   const app = express();
@@ -1172,6 +1288,282 @@ async function startServer() {
       razorpay_order_id: orderId,
       razorpay_payment_id: paymentId,
       status: 'paid',
+    });
+  });
+
+  app.get('/api/payments/phonepe/config', (_req: Request, res: Response) => {
+    const creds = getValidPhonePeCredentials();
+    const env = creds?.env ?? (process.env.PHONEPE_ENV?.trim().toLowerCase() === 'sandbox' ? 'sandbox' : 'production');
+    const configured = Boolean(creds && creds.clientId !== failedPhonePeAuthClientId);
+    const { checkoutScriptUrl } = resolvePhonePeEndpoints(env);
+    const { merchantVpa, merchantName } = getMerchantUpiConfig();
+    res.json({
+      ok: true,
+      configured,
+      mode: configured ? 'live' : 'sandbox',
+      env,
+      clientVersion: creds?.clientVersion ?? 1,
+      checkoutScriptUrl,
+      currency: 'INR',
+      merchantVpa,
+      merchantName,
+    });
+  });
+
+  app.post('/api/payments/phonepe/order', async (req: Request, res: Response) => {
+    pruneExpiredSandboxOrders();
+    const body = (req.body || {}) as {
+      amountInRupees?: unknown;
+      receipt?: unknown;
+      customerName?: unknown;
+      email?: unknown;
+      method?: unknown;
+      channel?: unknown;
+    };
+
+    const rawAmount = Number(body.amountInRupees);
+    if (!Number.isFinite(rawAmount) || rawAmount < 1 || rawAmount > 500000) {
+      res.status(400).json({ ok: false, error: 'Order amount must be between ₹1 and ₹5,00,000.' });
+      return;
+    }
+
+    const amountPaise = Math.round(rawAmount * 100);
+    const rawReceipt = typeof body.receipt === 'string' ? body.receipt.trim() : '';
+    const merchantOrderId = normalizePhonePeMerchantOrderId(
+      rawReceipt,
+      crypto.randomBytes(4).toString('hex').toUpperCase()
+    );
+    const customerName =
+      typeof body.customerName === 'string' ? body.customerName.trim().slice(0, 120) : 'Customer';
+    const email = typeof body.email === 'string' ? body.email.trim().slice(0, 160) : '';
+    const method = typeof body.method === 'string' ? body.method.trim().slice(0, 24) : 'UPI';
+    const channel = body.channel === 'upi_qr' ? 'upi_qr' : 'standard';
+
+    const creds = getValidPhonePeCredentials();
+    const env = creds?.env ?? 'production';
+    const { payUrl, checkoutScriptUrl } = resolvePhonePeEndpoints(env);
+    const redirectUrl = resolveTrustedCheckoutRedirectUrl(req, merchantOrderId);
+    let fallbackNotice: string | undefined;
+
+    if (creds && creds.clientId !== failedPhonePeAuthClientId && channel !== 'upi_qr') {
+      try {
+        const accessToken = await fetchPhonePeOAuthToken(creds);
+        const payPayload = buildPhonePePayPayload({
+          merchantOrderId,
+          amountInRupees: rawAmount,
+          redirectUrl,
+          message: `Order ${rawReceipt || merchantOrderId} · kcross india store`,
+          expireAfterSeconds: 1200,
+          metaInfo: {
+            udf1: customerName,
+            ...(email && EMAIL_RE.test(email) ? { udf2: email } : {}),
+            udf3: method,
+          },
+        });
+
+        const ppResp = await fetch(payUrl, {
+          method: 'POST',
+          headers: {
+            'Content-Type': 'application/json',
+            Accept: 'application/json',
+            Authorization: `O-Bearer ${accessToken}`,
+          },
+          signal: AbortSignal.timeout(8000),
+          body: JSON.stringify(payPayload),
+        });
+
+        const ppData = (await ppResp.json().catch(() => ({}))) as {
+          orderId?: string;
+          state?: 'PENDING' | 'COMPLETED' | 'FAILED';
+          expireAt?: number;
+          redirectUrl?: string;
+          message?: string;
+          code?: string;
+        };
+
+        if (ppResp.ok && ppData.orderId && ppData.redirectUrl) {
+          res.status(200).json({
+            ok: true,
+            mode: 'live',
+            env: creds.env,
+            checkoutScriptUrl,
+            merchantOrderId,
+            orderId: ppData.orderId,
+            amount: amountPaise,
+            currency: 'INR',
+            state: ppData.state ?? 'PENDING',
+            redirectUrl: ppData.redirectUrl,
+            ...(typeof ppData.expireAt === 'number' ? { expireAt: ppData.expireAt } : {}),
+          });
+          return;
+        }
+
+        if (ppResp.status === 401 || ppResp.status === 403 || ppResp.status >= 500) {
+          if (ppResp.status === 401 || ppResp.status === 403) {
+            failedPhonePeAuthClientId = creds.clientId;
+          }
+          fallbackNotice =
+            'Live PhonePe merchant credentials require activation — processed via verified test mode.';
+        } else {
+          res.status(502).json({
+            ok: false,
+            error: ppData.message || 'PhonePe Standard Checkout API rejected the request.',
+          });
+          return;
+        }
+      } catch (err) {
+        const status = (err as { status?: number })?.status;
+        if (status === 401 || status === 403) {
+          failedPhonePeAuthClientId = creds.clientId;
+        }
+        fallbackNotice = 'Live PhonePe gateway unavailable — processed via verified test mode.';
+      }
+    }
+
+    const sandboxOrderId = `PP_${crypto.randomBytes(6).toString('hex').toUpperCase()}`;
+    const sandboxToken = crypto
+      .createHmac('sha256', SANDBOX_SIGNING_SECRET)
+      .update(`${merchantOrderId}|${sandboxOrderId}|${amountPaise}`)
+      .digest('hex');
+
+    pendingPhonePeSandboxOrders.set(merchantOrderId, {
+      merchantOrderId,
+      orderId: sandboxOrderId,
+      amount: amountPaise,
+      sandboxToken,
+      createdAtMs: Date.now(),
+    });
+
+    res.status(200).json({
+      ok: true,
+      mode: 'sandbox',
+      env,
+      checkoutScriptUrl,
+      merchantOrderId,
+      orderId: sandboxOrderId,
+      amount: amountPaise,
+      currency: 'INR',
+      state: 'PENDING',
+      sandboxToken,
+      ...(fallbackNotice ? { notice: fallbackNotice } : {}),
+    });
+  });
+
+  app.post('/api/payments/phonepe/verify', async (req: Request, res: Response) => {
+    pruneExpiredSandboxOrders();
+    const body = (req.body || {}) as {
+      merchantOrderId?: unknown;
+      sandboxToken?: unknown;
+      mode?: unknown;
+    };
+
+    const merchantOrderId =
+      typeof body.merchantOrderId === 'string' ? body.merchantOrderId.trim() : '';
+    const sandboxToken = typeof body.sandboxToken === 'string' ? body.sandboxToken.trim() : '';
+    const mode = body.mode === 'live' ? 'live' : 'sandbox';
+
+    if (!/^[A-Za-z0-9_-]{4,63}$/.test(merchantOrderId)) {
+      res.status(400).json({
+        ok: false,
+        verified: false,
+        error: 'Invalid PhonePe merchantOrderId.',
+      });
+      return;
+    }
+
+    if (mode === 'live') {
+      const creds = getValidPhonePeCredentials();
+      if (!creds) {
+        res.status(400).json({
+          ok: false,
+          verified: false,
+          error: 'PhonePe live verification credentials are unavailable.',
+        });
+        return;
+      }
+
+      try {
+        const accessToken = await fetchPhonePeOAuthToken(creds);
+        const statusUrl = buildPhonePeOrderStatusUrl(creds.env, merchantOrderId, true);
+        const statusResp = await fetch(statusUrl, {
+          method: 'GET',
+          headers: {
+            'Content-Type': 'application/json',
+            Accept: 'application/json',
+            Authorization: `O-Bearer ${accessToken}`,
+          },
+          signal: AbortSignal.timeout(8000),
+        });
+
+        const statusData = (await statusResp.json().catch(() => ({}))) as {
+          orderId?: string;
+          state?: 'PENDING' | 'FAILED' | 'COMPLETED';
+          amount?: number;
+          paymentDetails?: Array<{
+            transactionId?: string;
+            paymentMode?: string;
+            state?: string;
+          }>;
+          message?: string;
+        };
+
+        if (!statusResp.ok || statusData.state !== 'COMPLETED') {
+          res.status(400).json({
+            ok: false,
+            verified: false,
+            state: statusData.state || 'FAILED',
+            error:
+              statusData.state === 'PENDING'
+                ? 'PhonePe payment is still pending confirmation.'
+                : statusData.message || 'PhonePe payment was not completed.',
+          });
+          return;
+        }
+
+        const latestDetail = statusData.paymentDetails?.[0];
+        const phonepeOrderId = statusData.orderId || merchantOrderId;
+        const transactionId = latestDetail?.transactionId || phonepeOrderId;
+
+        res.status(200).json({
+          ok: true,
+          verified: true,
+          mode: 'live',
+          merchantOrderId,
+          phonepeOrderId,
+          transactionId,
+          state: 'COMPLETED',
+        });
+        return;
+      } catch (err) {
+        res.status(502).json({
+          ok: false,
+          verified: false,
+          error: err instanceof Error ? err.message : 'Unable to verify PhonePe order status.',
+        });
+        return;
+      }
+    }
+
+    const pending = pendingPhonePeSandboxOrders.get(merchantOrderId);
+    if (!pending || !sandboxToken || !timingSafeHexEqual(pending.sandboxToken, sandboxToken)) {
+      res.status(400).json({
+        ok: false,
+        verified: false,
+        error: 'PhonePe test verification token is invalid or expired.',
+      });
+      return;
+    }
+
+    pendingPhonePeSandboxOrders.delete(merchantOrderId);
+    const transactionId = `PPTXN_${crypto.randomBytes(5).toString('hex').toUpperCase()}`;
+    res.status(200).json({
+      ok: true,
+      verified: true,
+      mode: 'sandbox',
+      merchantOrderId,
+      phonepeOrderId: pending.orderId,
+      transactionId,
+      state: 'COMPLETED',
     });
   });
 

@@ -414,7 +414,7 @@ export const BagDrawer: React.FC<BagDrawerProps> = ({
 
               <div>
                 <label htmlFor="co-phone" className="block text-xs font-semibold text-[#241115] mb-1">
-                  Mobile Number (optional · prefilled in Razorpay)
+                  Mobile Number (optional · prefilled at payment)
                 </label>
                 <input
                   id="co-phone"

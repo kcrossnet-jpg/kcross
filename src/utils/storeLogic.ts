@@ -539,6 +539,8 @@ export type OrderMetadataOverride = Partial<
     | 'paymentLabel'
     | 'razorpayOrderId'
     | 'razorpayPaymentId'
+    | 'phonepeOrderId'
+    | 'phonepeTransactionId'
     | 'statusHistory'
     | 'emailNotifications'
   >
@@ -580,6 +582,10 @@ export function selectUserOnlyOrders(input: {
         ...(override.paymentLabel ? { paymentLabel: override.paymentLabel } : {}),
         ...(override.razorpayOrderId ? { razorpayOrderId: override.razorpayOrderId } : {}),
         ...(override.razorpayPaymentId ? { razorpayPaymentId: override.razorpayPaymentId } : {}),
+        ...(override.phonepeOrderId ? { phonepeOrderId: override.phonepeOrderId } : {}),
+        ...(override.phonepeTransactionId
+          ? { phonepeTransactionId: override.phonepeTransactionId }
+          : {}),
         ...(override.statusHistory ? { statusHistory: override.statusHistory } : {}),
         ...(override.emailNotifications ? { emailNotifications: override.emailNotifications } : {}),
       };

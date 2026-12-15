@@ -400,7 +400,7 @@ test('every brand on Brands page and every product brand has a registered logo s
   const { BRANDS, PRODUCTS } = await import('../data/catalog');
   const { BRAND_LOGO_REGISTRY, getBrandLogoMeta } = await import('./brandLogos');
 
-  assert.equal(BRANDS.length, 111);
+  assert.equal(BRANDS.length, 119);
   for (const brand of BRANDS) {
     assert.ok(
       BRAND_LOGO_REGISTRY[brand.id],
@@ -505,8 +505,8 @@ test('all 15 + 50 imported fragrance products from CSV exist in Fragrance depart
     'Gift Sets',
   ]);
   const fragranceProducts = filterProducts(PRODUCTS, { category: 'fragrance' });
-  assert.equal(PRODUCTS.length, 2308);
-  assert.equal(fragranceProducts.length, 740);
+  assert.equal(PRODUCTS.length, 2689);
+  assert.equal(fragranceProducts.length, 1121);
 
   for (const handle of [...batch1Handles, ...batch2Handles]) {
     const product = PRODUCTS.find((p) => p.slug === handle);
@@ -1418,7 +1418,9 @@ test('all 69 luxury fragrance products from Jovoy_Paris CSV import cleanly into 
     const matches =
       brandName === 'Yves Saint Laurent'
         ? allBrandMatches.filter((p) => jovoyYslSlugs.has(p.slug))
-        : allBrandMatches;
+        : brandName === 'Nasomatto'
+          ? allBrandMatches.filter((p) => Number(p.id.replace('bf-', '')) <= 676)
+          : allBrandMatches;
     assert.equal(matches.length, expectedCount, `Unexpected count for ${brandName}`);
     assert.ok(
       allBrandMatches.every((p) => p.category === 'fragrance'),
@@ -1486,10 +1488,14 @@ test('all 98 luxury fragrance & home scent products from Diptyque CSV import cle
 
   let combinedTotal = 0;
   for (const [brandName, expectedCount] of Object.entries(expectedBrandTotals)) {
-    const matches = filterProducts(PRODUCTS, { category: 'all', brand: brandName });
+    const allBrandMatches = filterProducts(PRODUCTS, { category: 'all', brand: brandName });
+    const matches =
+      brandName === 'Casamorati'
+        ? allBrandMatches.filter((p) => Number(p.id.replace('bf-', '')) <= 774)
+        : allBrandMatches;
     assert.equal(matches.length, expectedCount, `Unexpected count for ${brandName}`);
     assert.ok(
-      matches.every((p) => p.category === 'fragrance'),
+      allBrandMatches.every((p) => p.category === 'fragrance'),
       `${brandName} products should all resolve strictly to fragrance department for auto-selection`
     );
     assert.ok(
@@ -4222,3 +4228,314 @@ test('buildOrderDeliverySchedule and buildOrderGmailTemplate include complete or
   assert.ok(decoded.includes('From: kcross.net@gmail.com\r\n'));
   assert.ok(decoded.includes(`To: ${sampleOrder.email}\r\n`));
 });
+
+test('PhonePe PG v2 helpers validate credentials, resolve endpoints, and build PG_CHECKOUT payloads cleanly', async () => {
+  const {
+    buildPhonePeOrderStatusUrl,
+    buildPhonePePayPayload,
+    normalizePhonePeMerchantOrderId,
+    parsePhonePeCredentials,
+    resolvePhonePeEndpoints,
+  } = await import('./phonepeGateway');
+
+  // Placeholder / empty / mismatched credentials must be rejected
+  assert.equal(
+    parsePhonePeCredentials({
+      clientId: '<clientId>',
+      clientSecret: '<clientSecret>',
+      clientVersion: '<clientVersion>',
+    }),
+    null
+  );
+  assert.equal(
+    parsePhonePeCredentials({
+      clientId: 'SAME_VALUE',
+      clientSecret: 'SAME_VALUE',
+      clientVersion: '1',
+    }),
+    null
+  );
+  assert.equal(
+    parsePhonePeCredentials({
+      clientId: 'TEST-CLIENT-ID',
+      clientSecret: 'real-secret-value-123',
+      clientVersion: 'abc',
+    }),
+    null
+  );
+
+  const prodCreds = parsePhonePeCredentials({
+    clientId: 'SU250101123456',
+    clientSecret: 'sec_live_abc987',
+    clientVersion: '1',
+    env: 'production',
+  });
+  assert.deepEqual(prodCreds, {
+    clientId: 'SU250101123456',
+    clientSecret: 'sec_live_abc987',
+    clientVersion: 1,
+    env: 'production',
+  });
+
+  const sandboxCreds = parsePhonePeCredentials({
+    clientId: 'SU250101123456',
+    clientSecret: 'sec_uat_abc987',
+    clientVersion: 2,
+    env: 'sandbox',
+  });
+  assert.equal(sandboxCreds?.env, 'sandbox');
+  assert.equal(sandboxCreds?.clientVersion, 2);
+
+  assert.equal(
+    resolvePhonePeEndpoints('production').oauthUrl,
+    'https://api.phonepe.com/apis/identity-manager/v1/oauth/token'
+  );
+  assert.equal(
+    resolvePhonePeEndpoints('production').payUrl,
+    'https://api.phonepe.com/apis/pg/checkout/v2/pay'
+  );
+  assert.equal(
+    resolvePhonePeEndpoints('sandbox').oauthUrl,
+    'https://api-preprod.phonepe.com/apis/pg-sandbox/v1/oauth/token'
+  );
+  assert.equal(
+    resolvePhonePeEndpoints('sandbox').checkoutScriptUrl,
+    'https://mercury-stg.phonepe.com/web/bundle/checkout.js'
+  );
+
+  const merchantOrderId = normalizePhonePeMerchantOrderId('BF-450192', 'A1B2C3D4');
+  assert.equal(merchantOrderId, 'MO_BF-450192_A1B2C3D4');
+  assert.ok(merchantOrderId.length <= 63);
+
+  const payload = buildPhonePePayPayload({
+    merchantOrderId,
+    amountInRupees: 1499.5,
+    redirectUrl: 'https://kcrossindia.store/?phonepeOrderId=' + merchantOrderId,
+    message: 'Order BF-450192',
+    expireAfterSeconds: 1200,
+    metaInfo: { udf1: 'Ananya', udf2: 'ananya@example.com' },
+  });
+  assert.equal(payload.amount, 149950);
+  assert.equal(payload.paymentFlow.type, 'PG_CHECKOUT');
+  assert.equal(
+    payload.paymentFlow.merchantUrls.redirectUrl,
+    `https://kcrossindia.store/?phonepeOrderId=${merchantOrderId}`
+  );
+  assert.equal(
+    buildPhonePeOrderStatusUrl('production', merchantOrderId, true),
+    `https://api.phonepe.com/apis/pg/checkout/v2/order/${merchantOrderId}/status?details=true`
+  );
+
+  assert.throws(() =>
+    buildPhonePePayPayload({
+      merchantOrderId,
+      amountInRupees: 0,
+      redirectUrl: 'https://kcrossindia.store/',
+    })
+  );
+});
+
+test('all 13 requested Colorbar products have live HTTPS imageUrl and galleryImages fields', () => {
+  const targetNames = [
+    'Amino Skin Radiant Foundation (15 g)',
+    'Aquafeel Foundation (30 ml)',
+    'Full Cover Makeup Stick SPF 30',
+    'Flawless Air Brush Finish Loose Powder (9 g)',
+    'Arteffects Nail Lacquer — A Million Bucks 1277 (9 ml)',
+    'Lux Nail Lacquer Collection (9 ml)',
+    'Glossy Glitter & Crème Nail Enamel (9 ml)',
+    'All-Matte Liquid Eyeliner (2.5 ml)',
+    'Diva Crème Touch Lipstick (4.2 g)',
+    'Cheekillusion Blush (4 g)',
+    'Kiss Proof Lip Stain & Matte Lipstick (3 g)',
+    'Born To Glow Lipcolor (2.5 g)',
+    'Drama Blast Lipstick (3.5 g)',
+  ];
+
+  for (const name of targetNames) {
+    const product = PRODUCTS.find((p) => p.brand === 'Colorbar' && p.name === name);
+    assert.ok(product, `Missing Colorbar product: ${name}`);
+    assert.ok(product.imageUrl && product.imageUrl.startsWith('https://'), `Missing HTTPS imageUrl on ${name}`);
+    assert.ok(!product.imageUrl.includes('/0285/1763/0090/'), `Legacy dead CDN URL on ${name}`);
+    assert.ok(
+      Array.isArray(product.galleryImages) && product.galleryImages.length >= 2,
+      `Missing galleryImages on ${name}`
+    );
+    assert.ok(
+      product.galleryImages.every((url) => url.startsWith('https://')),
+      `Non-HTTPS gallery image on ${name}`
+    );
+  }
+});
+
+test('all 310 net-new MDP India fragrance products across 8 luxury houses import cleanly into Fragrance with 30%-45% MRP discount and auto-department brand selection', async () => {
+  const fs = await import('node:fs');
+  const path = await import('node:path');
+  const {
+    BRANDS,
+    MANCERA_IMPORT_PRODUCTS,
+    MEMO_PARIS_IMPORT_PRODUCTS,
+    MONTALE_PARIS_IMPORT_PRODUCTS,
+    CASAMORATI_IMPORT_PRODUCTS,
+    BVLGARI_IMPORT_PRODUCTS,
+    NASOMATTO_IMPORT_PRODUCTS,
+    PARFUMS_DE_MARLY_IMPORT_PRODUCTS,
+    XERJOFF_IMPORT_PRODUCTS,
+  } = await import('../data/catalog');
+  const { BRAND_LOGO_REGISTRY, getBrandLogoMeta } = await import('./brandLogos');
+  const { getDiscountPercent, resolveBrandAutoDepartment } = await import('./storeLogic');
+
+  assert.equal(MANCERA_IMPORT_PRODUCTS.length, 50);
+  assert.equal(MEMO_PARIS_IMPORT_PRODUCTS.length, 51);
+  assert.equal(MONTALE_PARIS_IMPORT_PRODUCTS.length, 72);
+  assert.equal(CASAMORATI_IMPORT_PRODUCTS.length, 12);
+  assert.equal(BVLGARI_IMPORT_PRODUCTS.length, 35);
+  assert.equal(NASOMATTO_IMPORT_PRODUCTS.length, 10);
+  assert.equal(PARFUMS_DE_MARLY_IMPORT_PRODUCTS.length, 36);
+  assert.equal(XERJOFF_IMPORT_PRODUCTS.length, 44);
+
+  const importedBatches = [
+    { brand: 'Mancera', items: MANCERA_IMPORT_PRODUCTS },
+    { brand: 'Memo Paris', items: MEMO_PARIS_IMPORT_PRODUCTS },
+    { brand: 'Montale Paris', items: MONTALE_PARIS_IMPORT_PRODUCTS },
+    { brand: 'Casamorati', items: CASAMORATI_IMPORT_PRODUCTS },
+    { brand: 'BVLGARI', items: BVLGARI_IMPORT_PRODUCTS },
+    { brand: 'Nasomatto', items: NASOMATTO_IMPORT_PRODUCTS },
+    { brand: 'Parfums de Marly', items: PARFUMS_DE_MARLY_IMPORT_PRODUCTS },
+    { brand: 'Xerjoff', items: XERJOFF_IMPORT_PRODUCTS },
+  ];
+
+  const allowedSubCategories = new Set([
+    'Eau de Parfum',
+    'Eau de Toilette',
+    'Eau de Cologne',
+    'Deodorant',
+    'Body & Hair Mist',
+    'Home Fragrance',
+    'Gift Sets',
+  ]);
+
+  let totalImported = 0;
+  for (const { brand, items } of importedBatches) {
+    totalImported += items.length;
+    const brandRecord = BRANDS.find((b) => b.name === brand);
+    assert.ok(brandRecord, `Missing BRANDS record for ${brand}`);
+    assert.ok(BRAND_LOGO_REGISTRY[brandRecord.id], `Missing BRAND_LOGO_REGISTRY entry for ${brand}`);
+    const logoMeta = getBrandLogoMeta(brandRecord.id);
+    assert.ok(logoMeta.showcaseImageUrl.startsWith('https://'));
+    const logoDiskPath = path.join(process.cwd(), 'public', logoMeta.logoUrl);
+    assert.ok(fs.existsSync(logoDiskPath) && fs.statSync(logoDiskPath).size > 0);
+
+    assert.equal(
+      resolveBrandAutoDepartment(PRODUCTS, brand),
+      'fragrance',
+      `${brand} must auto-select Fragrance department`
+    );
+
+    const allBrandProducts = filterProducts(PRODUCTS, { category: 'all', brand });
+    assert.ok(
+      allBrandProducts.every((p) => p.category === 'fragrance'),
+      `All ${brand} catalog products must live in Fragrance`
+    );
+
+    for (const product of items) {
+      assert.equal(product.brand, brand);
+      assert.equal(product.category, 'fragrance');
+      assert.ok(
+        allowedSubCategories.has(product.subCategory),
+        `Invalid subCategory "${product.subCategory}" on ${product.name}`
+      );
+      assert.ok(product.mrp !== null && product.mrp > product.price, `Missing discount on ${product.name}`);
+      const discPct = getDiscountPercent(product.price, product.mrp);
+      assert.ok(
+        discPct >= 30 && discPct <= 45,
+        `Discount ${discPct}% out of 30%-45% bounds on ${product.brand} ${product.name}`
+      );
+      for (const variant of product.variants) {
+        assert.ok(variant.mrp !== null && variant.mrp > variant.price);
+        const vDisc = getDiscountPercent(variant.price, variant.mrp);
+        assert.ok(
+          vDisc >= 30 && vDisc <= 45,
+          `Variant discount ${vDisc}% out of 30%-45% bounds on ${product.name} (${variant.label})`
+        );
+      }
+      assert.ok(
+        product.imageUrl && product.imageUrl.startsWith('https://cdn.shopify.com/'),
+        `Invalid CDN imageUrl on ${product.name}`
+      );
+      assert.ok(
+        !/mdpindia|maison\s*des\s*parfums|<[^>]+>|tabcontent|onclick|\uFFFD/i.test(product.description),
+        `Dirty description on ${product.name}`
+      );
+      assert.ok(
+        product.keyIngredients.every((n) => !/\b(?:top|middle|heart|base)\s+notes?\b/i.test(n)),
+        `Note tier prefix leaked on ${product.name}`
+      );
+    }
+  }
+
+  assert.equal(totalImported, 310);
+  assert.equal(new Set(PRODUCTS.map((p) => p.id)).size, PRODUCTS.length);
+  assert.equal(new Set(PRODUCTS.map((p) => p.slug)).size, PRODUCTS.length);
+});
+
+test('all 71 fragrance products from Etat Libre d Orange, Orto Parisi, and Nishane (Extrait de Parfum) import cleanly into Fragrance with auto-department selection', async () => {
+  const fs = await import('node:fs');
+  const path = await import('node:path');
+  const {
+    BRANDS,
+    ETAT_LIBRE_DORANGE_IMPORT_PRODUCTS,
+    ORTO_PARISI_IMPORT_PRODUCTS,
+    NISHANE_IMPORT_PRODUCTS,
+  } = await import('../data/catalog');
+  const { BRAND_LOGO_REGISTRY, getBrandLogoMeta } = await import('./brandLogos');
+  const { resolveBrandAutoDepartment } = await import('./storeLogic');
+
+  assert.equal(ETAT_LIBRE_DORANGE_IMPORT_PRODUCTS.length, 31);
+  assert.equal(ORTO_PARISI_IMPORT_PRODUCTS.length, 9);
+  assert.equal(NISHANE_IMPORT_PRODUCTS.length, 31);
+
+  // Confirm Nishane filter respected /type-extrait-de-parfum (no candles, room sprays, diffusers, or discovery kits)
+  assert.equal(
+    NISHANE_IMPORT_PRODUCTS.some((p) => /candle|room spray|diffuser|discovery set|hand cream|hair perfume|colognise/i.test(p.name)),
+    false
+  );
+
+  const batches = [
+    { brand: "Etat Libre d'Orange", items: ETAT_LIBRE_DORANGE_IMPORT_PRODUCTS },
+    { brand: 'Orto Parisi', items: ORTO_PARISI_IMPORT_PRODUCTS },
+    { brand: 'Nishane', items: NISHANE_IMPORT_PRODUCTS },
+  ];
+
+  for (const { brand, items } of batches) {
+    const brandRecord = BRANDS.find((b) => b.name === brand);
+    assert.ok(brandRecord, `Missing BRANDS record for ${brand}`);
+    assert.ok(BRAND_LOGO_REGISTRY[brandRecord.id], `Missing BRAND_LOGO_REGISTRY entry for ${brand}`);
+    const logoMeta = getBrandLogoMeta(brandRecord.id);
+    assert.ok(logoMeta.showcaseImageUrl.startsWith('https://'));
+    const diskPath = path.join(process.cwd(), 'public', logoMeta.logoUrl);
+    assert.ok(fs.existsSync(diskPath) && fs.statSync(diskPath).size > 0);
+
+    assert.equal(
+      resolveBrandAutoDepartment(PRODUCTS, brand),
+      'fragrance',
+      `${brand} must auto-select Fragrance department`
+    );
+
+    for (const p of items) {
+      assert.equal(p.brand, brand);
+      assert.equal(p.category, 'fragrance');
+      assert.equal(p.subCategory, 'Eau de Parfum');
+      assert.ok(p.mrp !== null && p.mrp > p.price);
+      assert.ok(p.imageUrl && p.imageUrl.startsWith('https://cdn.shopify.com/'));
+      assert.ok(!/mdpindia|maison\s*des\s*parfums|<[^>]+>|tabcontent|onclick|â€™|Ã©|\uFFFD/i.test(p.description));
+      assert.ok(p.keyIngredients.every((n) => !/\b(?:top|middle|heart|base)\s+notes?\b/i.test(n)));
+    }
+  }
+
+  assert.equal(new Set(PRODUCTS.map((p) => p.id)).size, PRODUCTS.length);
+  assert.equal(new Set(PRODUCTS.map((p) => p.slug)).size, PRODUCTS.length);
+});
+
+
+
