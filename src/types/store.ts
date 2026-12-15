@@ -263,6 +263,18 @@ export interface PhonePeVerifyResponse {
   state: 'COMPLETED';
 }
 
+export interface GooglePayGatewayConfigResponse {
+  ok: boolean;
+  supportedMethod: 'https://tez.google.com/pay';
+  merchantVpa: string;
+  merchantName: string;
+  mcc: string;
+  gstIn?: string;
+  gstRatePercent: number;
+  currency: 'INR';
+  mode: 'live' | 'sandbox';
+}
+
 export interface OrderRecord {
   uid?: string;
   orderNumber: string;
@@ -275,6 +287,8 @@ export interface OrderRecord {
   razorpayPaymentId?: string;
   phonepeOrderId?: string;
   phonepeTransactionId?: string;
+  gpayTransactionId?: string;
+  gpayInvoiceNo?: string;
   customerName: string;
   email: string;
   address: string;

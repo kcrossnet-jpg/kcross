@@ -541,6 +541,8 @@ export type OrderMetadataOverride = Partial<
     | 'razorpayPaymentId'
     | 'phonepeOrderId'
     | 'phonepeTransactionId'
+    | 'gpayTransactionId'
+    | 'gpayInvoiceNo'
     | 'statusHistory'
     | 'emailNotifications'
   >
@@ -586,6 +588,8 @@ export function selectUserOnlyOrders(input: {
         ...(override.phonepeTransactionId
           ? { phonepeTransactionId: override.phonepeTransactionId }
           : {}),
+        ...(override.gpayTransactionId ? { gpayTransactionId: override.gpayTransactionId } : {}),
+        ...(override.gpayInvoiceNo ? { gpayInvoiceNo: override.gpayInvoiceNo } : {}),
         ...(override.statusHistory ? { statusHistory: override.statusHistory } : {}),
         ...(override.emailNotifications ? { emailNotifications: override.emailNotifications } : {}),
       };

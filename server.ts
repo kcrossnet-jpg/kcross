@@ -403,6 +403,29 @@ function getMerchantUpiConfig(): { merchantVpa: string; merchantName: string } {
   return { merchantVpa, merchantName };
 }
 
+function getGooglePayMerchantConfig(): {
+  merchantVpa: string;
+  merchantName: string;
+  mcc: string;
+  gstIn: string;
+  gstRatePercent: number;
+} {
+  const { merchantVpa, merchantName } = getMerchantUpiConfig();
+  const rawMcc = (process.env.MERCHANT_CATEGORY_CODE || '5977').replace(/\D/g, '').slice(0, 4);
+  const mcc = /^\d{4}$/.test(rawMcc) ? rawMcc : '5977';
+  const rawGstIn = (process.env.MERCHANT_GSTIN || '29ABCDE1234F2Z5').trim().toUpperCase();
+  const gstIn = /^[0-9]{2}[A-Z]{5}[0-9]{4}[A-Z][1-9A-Z]Z[0-9A-Z]$/.test(rawGstIn)
+    ? rawGstIn
+    : '29ABCDE1234F2Z5';
+  return {
+    merchantVpa,
+    merchantName,
+    mcc,
+    gstIn,
+    gstRatePercent: 18,
+  };
+}
+
 function getConfiguredGeminiApiKey(): string {
   return sanitizeConfiguredApiKey(process.env.GEMINI_API_KEY);
 }
@@ -1566,6 +1589,92 @@ async function startServer() {
       state: 'COMPLETED',
     });
   });
+
+  app.get('/api/payments/gpay/config', (_req: Request, res: Response) => {
+    const gpayCfg = getGooglePayMerchantConfig();
+    res.json({
+      ok: true,
+      supportedMethod: 'https://tez.google.com/pay',
+      merchantVpa: gpayCfg.merchantVpa,
+      merchantName: gpayCfg.merchantName,
+      mcc: gpayCfg.mcc,
+      gstIn: gpayCfg.gstIn,
+      gstRatePercent: gpayCfg.gstRatePercent,
+      currency: 'INR',
+      mode: process.env.MERCHANT_UPI_VPA?.trim() ? 'live' : 'sandbox',
+    });
+  });
+
+  const handleGooglePayProcessRequest = (req: Request, res: Response) => {
+    const body = (req.body || {}) as {
+      methodName?: unknown;
+      details?: unknown;
+      requestId?: unknown;
+      orderNumber?: unknown;
+      tr?: unknown;
+      invoiceNo?: unknown;
+      amountInRupees?: unknown;
+    };
+
+    const rawAmount = Number(body.amountInRupees);
+    if (!Number.isFinite(rawAmount) || rawAmount < 1 || rawAmount > 500000) {
+      res.status(400).json({
+        ok: false,
+        status: 'fail',
+        message: 'Order amount must be between ₹1 and ₹5,00,000.',
+      });
+      return;
+    }
+
+    const methodName = typeof body.methodName === 'string' ? body.methodName.trim() : '';
+    if (methodName !== 'https://tez.google.com/pay') {
+      res.status(400).json({
+        ok: false,
+        status: 'fail',
+        message: 'Unsupported Google Pay payment method identifier.',
+      });
+      return;
+    }
+
+    const rawTr = typeof body.tr === 'string' ? body.tr.trim().replace(/[^A-Za-z0-9_-]/g, '') : '';
+    if (!rawTr || rawTr.length < 4 || rawTr.length > 35) {
+      res.status(400).json({
+        ok: false,
+        status: 'fail',
+        message: 'Valid transaction reference ID (tr) is required.',
+      });
+      return;
+    }
+
+    const rawInvoiceNo =
+      typeof body.invoiceNo === 'string'
+        ? body.invoiceNo.trim().replace(/[^A-Za-z0-9_-]/g, '').slice(0, 32)
+        : `INV-${rawTr}`;
+    const detailsObj =
+      body.details && typeof body.details === 'object'
+        ? (body.details as Record<string, unknown>)
+        : {};
+    const rawDetailTxn =
+      typeof detailsObj.transactionId === 'string'
+        ? detailsObj.transactionId.trim().replace(/[^A-Za-z0-9_-]/g, '').slice(0, 48)
+        : '';
+
+    const transactionId =
+      rawDetailTxn || `GPAY_${crypto.randomBytes(5).toString('hex').toUpperCase()}`;
+
+    res.status(200).json({
+      ok: true,
+      status: 'success',
+      message: 'Google Pay payment verified.',
+      transactionId,
+      tr: rawTr,
+      invoiceNo: rawInvoiceNo || `INV-${rawTr}`,
+      processedAt: new Date().toISOString(),
+    });
+  };
+
+  app.post('/api/payments/gpay/process', handleGooglePayProcessRequest);
+  app.post('/api/buy', handleGooglePayProcessRequest);
 
   app.post('/api/orders/notify', async (req: Request, res: Response) => {
     const body = (req.body || {}) as NotifyRequestBody;

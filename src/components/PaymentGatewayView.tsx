@@ -53,9 +53,18 @@ import {
   openLiveRazorpayCheckout,
   verifyRazorpayPaymentOnServer,
 } from '../services/razorpayService';
+import { fetchGooglePayGatewayConfig } from '../services/googlePayService';
+import {
+  buildGooglePayDeeplink,
+  buildGooglePayGstBreakup,
+  buildGooglePayInstruments,
+  buildGooglePayOrderDetails,
+  formatIstInvoiceDate,
+  launchGooglePayWebRequest,
+} from '../utils/googlePayWeb';
 import { buildOrderDeliverySchedule } from '../utils/gmailMime';
 import { ProductArt } from './ProductArt';
-import { PhonePeLogo, UpiQuickPayButtons } from './UpiAppLogos';
+import { GPayLogo, PhonePeLogo, UpiQuickPayButtons } from './UpiAppLogos';
 
 interface PaymentGatewayViewProps {
   items: CartItem[];
@@ -101,9 +110,17 @@ export const PaymentGatewayView: React.FC<PaymentGatewayViewProps> = ({
   const [codConfirmed, setCodConfirmed] = useState(false);
   const [errors, setErrors] = useState<Record<string, string>>({});
   const [gatewayError, setGatewayError] = useState<string | null>(null);
-  const [gatewayProvider, setGatewayProvider] = useState<'phonepe' | 'razorpay'>('phonepe');
+  const [gatewayProvider, setGatewayProvider] = useState<'phonepe' | 'razorpay' | 'gpay'>('phonepe');
   const [phonepeMode, setPhonepeMode] = useState<'live' | 'sandbox'>('sandbox');
   const [gatewayMode, setGatewayMode] = useState<'live' | 'sandbox'>('sandbox');
+  const [gpayMode, setGpayMode] = useState<'live' | 'sandbox'>('sandbox');
+  const [gpayMcc, setGpayMcc] = useState('5977');
+  const [gpayGstIn, setGpayGstIn] = useState('29ABCDE1234F2Z5');
+  const [gpayFallback, setGpayFallback] = useState<{
+    deeplinkUrl: string;
+    message: string;
+  } | null>(null);
+  const [gpayManualConfirmed, setGpayManualConfirmed] = useState(false);
   const [merchantVpa, setMerchantVpa] = useState(DEFAULT_MERCHANT_UPI_VPA);
   const [merchantName, setMerchantName] = useState('kcross india store');
   const [qrDataUrl, setQrDataUrl] = useState<string | null>(null);
@@ -134,6 +151,14 @@ export const PaymentGatewayView: React.FC<PaymentGatewayViewProps> = ({
       if (cfg.merchantVpa) setMerchantVpa(cfg.merchantVpa);
       if (cfg.merchantName) setMerchantName(sanitizeMerchantUpiName(cfg.merchantName));
     });
+    void fetchGooglePayGatewayConfig().then((cfg) => {
+      if (!active) return;
+      setGpayMode(cfg.mode);
+      if (cfg.merchantVpa) setMerchantVpa(cfg.merchantVpa);
+      if (cfg.merchantName) setMerchantName(sanitizeMerchantUpiName(cfg.merchantName));
+      if (cfg.mcc) setGpayMcc(cfg.mcc);
+      if (cfg.gstIn) setGpayGstIn(cfg.gstIn);
+    });
     return () => {
       active = false;
     };
@@ -159,15 +184,77 @@ export const PaymentGatewayView: React.FC<PaymentGatewayViewProps> = ({
     setCardHolder(draft?.customerName ?? '');
     setErrors({});
     setGatewayError(null);
+    setGpayFallback(null);
+    setGpayManualConfirmed(false);
   }, [authUserUid, isAuthenticated]);
 
   useEffect(() => {
     setQrConfirmed(false);
+    setGpayFallback(null);
+    setGpayManualConfirmed(false);
     setLaunchedUpiApp(null);
     setActiveRazorpayOrderId(null);
     setActivePhonePeOrderId(null);
     setQrTxRef(`KCROSS${Date.now().toString(36).slice(-6).toUpperCase()}`);
   }, [totals.total]);
+
+  const gpayPreview = useMemo(() => {
+    if (totals.total < 1) return null;
+    try {
+      const cleanName = sanitizeMerchantUpiName(merchantName);
+      const invoiceDate = formatIstInvoiceDate(new Date());
+      const invoiceNo = `INV-${qrTxRef}`;
+      const gstBreakup = buildGooglePayGstBreakup(totals.total, 18);
+      const instruments = buildGooglePayInstruments({
+        payeeVpa: merchantVpa,
+        payeeName: cleanName,
+        transactionRef: qrTxRef,
+        mcc: gpayMcc,
+        transactionNote: `Purchase in ${cleanName}`,
+        amountInRupees: totals.total,
+        invoiceNo,
+        invoiceDate,
+        gstIn: gpayGstIn,
+      });
+      const details = buildGooglePayOrderDetails({
+        totalAmountInRupees: totals.total,
+        subtotalInRupees: totals.subtotal,
+        couponDiscountInRupees: totals.couponDiscount,
+        couponCode: totals.couponCode,
+        shippingFeeInRupees: totals.shippingFee,
+        itemCount: totals.itemCount,
+      });
+      const deeplinkUrl = buildGooglePayDeeplink({
+        payeeVpa: merchantVpa,
+        payeeName: cleanName,
+        amountInRupees: totals.total,
+        transactionRef: qrTxRef,
+        transactionNote: `Purchase in ${cleanName}`,
+      });
+      return {
+        instruments,
+        details,
+        gstBreakup,
+        invoiceNo,
+        invoiceDate,
+        deeplinkUrl,
+      };
+    } catch {
+      return null;
+    }
+  }, [
+    merchantVpa,
+    merchantName,
+    totals.total,
+    totals.subtotal,
+    totals.couponDiscount,
+    totals.couponCode,
+    totals.shippingFee,
+    totals.itemCount,
+    qrTxRef,
+    gpayMcc,
+    gpayGstIn,
+  ]);
 
   const upiUri = useMemo(() => {
     if (totals.total < 1) return '';
@@ -330,6 +417,11 @@ export const PaymentGatewayView: React.FC<PaymentGatewayViewProps> = ({
                 {' '}
                 (Razorpay Order <strong className="font-mono-num">{confirmedOrder.razorpayOrderId}</strong>).
               </>
+            ) : confirmedOrder.gpayInvoiceNo ? (
+              <>
+                {' '}
+                (Google Pay Invoice <strong className="font-mono-num">{confirmedOrder.gpayInvoiceNo}</strong>).
+              </>
             ) : (
               '.'
             )}
@@ -365,7 +457,11 @@ export const PaymentGatewayView: React.FC<PaymentGatewayViewProps> = ({
                 {confirmedOrder.paymentLabel || confirmedOrder.paymentMethod}
               </p>
               <p className="font-mono-num text-[#593E43]">
-                Ref: {confirmedOrder.phonepeTransactionId || confirmedOrder.razorpayPaymentId || confirmedOrder.paymentRef}
+                Ref:{' '}
+                {confirmedOrder.phonepeTransactionId ||
+                  confirmedOrder.razorpayPaymentId ||
+                  confirmedOrder.gpayTransactionId ||
+                  confirmedOrder.paymentRef}
               </p>
               {confirmedOrder.phonepeOrderId && (
                 <p className="font-mono-num text-[11px] text-[#755A60]">
@@ -375,6 +471,11 @@ export const PaymentGatewayView: React.FC<PaymentGatewayViewProps> = ({
               {confirmedOrder.razorpayOrderId && (
                 <p className="font-mono-num text-[11px] text-[#755A60]">
                   Razorpay Order: {confirmedOrder.razorpayOrderId}
+                </p>
+              )}
+              {confirmedOrder.gpayInvoiceNo && (
+                <p className="font-mono-num text-[11px] text-[#755A60]">
+                  GPay Invoice: {confirmedOrder.gpayInvoiceNo}
                 </p>
               )}
             </div>
@@ -488,21 +589,27 @@ export const PaymentGatewayView: React.FC<PaymentGatewayViewProps> = ({
       return;
     }
 
+    const isGooglePayDirect = method === 'UPI' && gatewayProvider === 'gpay';
     const trimmedUpiId = upiId.trim();
     const paymentInput = {
       method,
       upiMode,
       upiId: trimmedUpiId,
-      qrConfirmed,
+      qrConfirmed: isGooglePayDirect ? true : qrConfirmed,
       cardHolder,
       cardNumber,
       cardExpiry,
       cardCvv,
       codConfirmed,
     };
-    const validation = validatePaymentDetails(paymentInput);
-    setErrors(validation);
-    if (Object.keys(validation).length > 0) return;
+
+    if (!isGooglePayDirect) {
+      const validation = validatePaymentDetails(paymentInput);
+      setErrors(validation);
+      if (Object.keys(validation).length > 0) return;
+    } else {
+      setErrors({});
+    }
 
     setIsProcessing(true);
     try {
@@ -513,11 +620,87 @@ export const PaymentGatewayView: React.FC<PaymentGatewayViewProps> = ({
       let razorpayPaymentId: string | undefined;
       let phonepeOrderId: string | undefined;
       let phonepeTransactionId: string | undefined;
+      let gpayTransactionId: string | undefined;
+      let gpayInvoiceNo: string | undefined;
 
       if ((method === 'UPI' || method === 'Card') && totals.total >= 1) {
         const isQrChannel = method === 'UPI' && upiMode === 'qr';
 
-        if (gatewayProvider === 'phonepe') {
+        if (gatewayProvider === 'gpay') {
+          const cleanName = sanitizeMerchantUpiName(merchantName);
+          const tr = qrTxRef;
+          const invoiceNo = gpayPreview?.invoiceNo || `INV-${tr}`;
+          const orderUrl =
+            typeof window !== 'undefined'
+              ? `${window.location.origin}/?order=${encodeURIComponent(orderNumber)}`
+              : undefined;
+
+          if (gpayManualConfirmed) {
+            const resp = await fetch('/api/payments/gpay/process', {
+              method: 'POST',
+              headers: { 'Content-Type': 'application/json' },
+              body: JSON.stringify({
+                methodName: 'https://tez.google.com/pay',
+                details: { channel: 'gpay_upi_deeplink_qr', tr },
+                orderNumber,
+                tr,
+                invoiceNo,
+                amountInRupees: totals.total,
+              }),
+            });
+            const verified = (await resp.json().catch(() => ({}))) as {
+              ok?: boolean;
+              transactionId?: string;
+              invoiceNo?: string;
+              message?: string;
+            };
+            if (!resp.ok || !verified.ok) {
+              throw new Error(verified.message || 'Unable to verify Google Pay UPI reference.');
+            }
+            gpayTransactionId = verified.transactionId || `GPAY_${tr}`;
+            gpayInvoiceNo = verified.invoiceNo || invoiceNo;
+            paymentRef = gpayTransactionId;
+            paymentLabel = 'Google Pay UPI (GPay App / QR)';
+          } else {
+            const outcome = await launchGooglePayWebRequest({
+              orderNumber,
+              payeeVpa: merchantVpa,
+              payeeName: cleanName,
+              amountInRupees: totals.total,
+              subtotalInRupees: totals.subtotal,
+              couponDiscountInRupees: totals.couponDiscount,
+              couponCode: totals.couponCode,
+              shippingFeeInRupees: totals.shippingFee,
+              itemCount: totals.itemCount,
+              mcc: gpayMcc,
+              gstIn: gpayGstIn,
+              orderUrl,
+              transactionRef: tr,
+              invoiceNo,
+            });
+
+            if (outcome.outcome === 'success') {
+              gpayTransactionId = outcome.transactionId;
+              gpayInvoiceNo = outcome.invoiceNo;
+              paymentRef = outcome.transactionId;
+              paymentLabel = 'Google Pay (Web Pay)';
+            } else if (
+              outcome.outcome === 'not_ready' ||
+              outcome.outcome === 'not_supported' ||
+              outcome.outcome === 'unsupported'
+            ) {
+              setGpayFallback({
+                deeplinkUrl: outcome.deeplinkUrl,
+                message: outcome.message,
+              });
+              setGatewayError(outcome.message);
+              setIsProcessing(false);
+              return;
+            } else {
+              throw new Error(outcome.message);
+            }
+          }
+        } else if (gatewayProvider === 'phonepe') {
           const ppOrder = await createPhonePeServerOrder({
             amountInRupees: totals.total,
             receipt: orderNumber,
@@ -619,7 +802,7 @@ export const PaymentGatewayView: React.FC<PaymentGatewayViewProps> = ({
 
       const placedAt = new Date().toISOString();
       const placedStep = ORDER_TIMELINE_STEPS[0];
-      const gatewayRefId = phonepeOrderId || razorpayOrderId;
+      const gatewayRefId = phonepeOrderId || razorpayOrderId || gpayInvoiceNo;
       const newOrder: OrderRecord = {
         ...(authUserUid ? { uid: authUserUid } : {}),
         orderNumber,
@@ -632,6 +815,8 @@ export const PaymentGatewayView: React.FC<PaymentGatewayViewProps> = ({
         ...(razorpayPaymentId ? { razorpayPaymentId } : {}),
         ...(phonepeOrderId ? { phonepeOrderId } : {}),
         ...(phonepeTransactionId ? { phonepeTransactionId } : {}),
+        ...(gpayTransactionId ? { gpayTransactionId } : {}),
+        ...(gpayInvoiceNo ? { gpayInvoiceNo } : {}),
         customerName: draft.customerName.trim(),
         email: draft.email.trim(),
         address: draft.address.trim(),
@@ -820,11 +1005,11 @@ export const PaymentGatewayView: React.FC<PaymentGatewayViewProps> = ({
                 </div>
               </div>
 
-              {/* Payment Gateway Selector: PhonePe PG vs Razorpay */}
+              {/* Payment Gateway Selector: PhonePe PG vs Razorpay vs Google Pay */}
               <div className="flex flex-wrap items-center justify-between gap-3 rounded-xl border border-[#EFE3E3] bg-[#FDFBF9] px-3.5 py-2.5 text-xs">
                 <span className="font-semibold text-[#593E43]">Payment Gateway</span>
                 <div
-                  className="inline-flex rounded-lg border border-[#EFE3E3] bg-white p-0.5 font-semibold"
+                  className="inline-flex flex-wrap rounded-lg border border-[#EFE3E3] bg-white p-0.5 font-semibold gap-0.5"
                   role="group"
                   aria-label="Payment gateway provider"
                 >
@@ -834,6 +1019,7 @@ export const PaymentGatewayView: React.FC<PaymentGatewayViewProps> = ({
                     onClick={() => {
                       setGatewayProvider('phonepe');
                       setGatewayError(null);
+                      setGpayFallback(null);
                     }}
                     className={`inline-flex items-center gap-1.5 rounded-md px-3 py-1.5 whitespace-nowrap transition-colors ${
                       gatewayProvider === 'phonepe'
@@ -850,6 +1036,7 @@ export const PaymentGatewayView: React.FC<PaymentGatewayViewProps> = ({
                     onClick={() => {
                       setGatewayProvider('razorpay');
                       setGatewayError(null);
+                      setGpayFallback(null);
                     }}
                     className={`rounded-md px-3 py-1.5 whitespace-nowrap transition-colors ${
                       gatewayProvider === 'razorpay'
@@ -859,10 +1046,139 @@ export const PaymentGatewayView: React.FC<PaymentGatewayViewProps> = ({
                   >
                     Razorpay
                   </button>
+                  <button
+                    type="button"
+                    aria-pressed={gatewayProvider === 'gpay'}
+                    onClick={() => {
+                      setGatewayProvider('gpay');
+                      setErrors({});
+                      setGatewayError(null);
+                      setGpayFallback(null);
+                    }}
+                    className={`inline-flex items-center gap-1.5 rounded-md px-3 py-1.5 whitespace-nowrap transition-colors ${
+                      gatewayProvider === 'gpay'
+                        ? 'bg-[#1A73E8] text-white'
+                        : 'text-[#593E43] hover:text-[#241115]'
+                    }`}
+                  >
+                    <GPayLogo className="h-4 w-4" />
+                    <span>Google Pay</span>
+                  </button>
                 </div>
               </div>
 
-              {upiMode === 'vpa' ? (
+              {gatewayProvider === 'gpay' ? (
+                <div className="rounded-xl border border-[#DCE8FC] bg-[#F6F9FF] p-4 sm:p-5 space-y-4">
+                  <div className="flex flex-wrap items-center justify-between gap-3 border-b border-[#DCE8FC] pb-3">
+                    <div className="flex items-center gap-2.5">
+                      <GPayLogo className="h-8 w-8" />
+                      <div>
+                        <p className="text-sm font-semibold text-[#241115]">
+                          Google Pay Web Payment Request
+                        </p>
+                        <p className="text-[11px] text-[#593E43]">
+                          Native browser sheet via <span className="font-mono-num">https://tez.google.com/pay</span>
+                        </p>
+                      </div>
+                    </div>
+                    <span className="font-mono-num text-sm font-bold text-[#1A73E8] tabular-nums">
+                      {formatINR(totals.total)}
+                    </span>
+                  </div>
+
+                  {gpayPreview && (
+                    <div className="grid grid-cols-1 sm:grid-cols-2 gap-2.5 text-[11px] rounded-lg border border-[#DCE8FC] bg-white p-3.5">
+                      <div>
+                        <span className="text-[#755A60] block">Merchant Payee VPA (pa)</span>
+                        <span className="font-mono-num font-semibold text-[#241115]">
+                          {gpayPreview.instruments[0].data.pa}
+                        </span>
+                      </div>
+                      <div>
+                        <span className="text-[#755A60] block">Transaction Ref (tr)</span>
+                        <span className="font-mono-num font-semibold text-[#241115]">
+                          {gpayPreview.instruments[0].data.tr}
+                        </span>
+                      </div>
+                      <div>
+                        <span className="text-[#755A60] block">Invoice No · GSTIN</span>
+                        <span className="font-mono-num text-[#241115]">
+                          {gpayPreview.invoiceNo}
+                          {gpayPreview.instruments[0].data.gstIn
+                            ? ` · ${gpayPreview.instruments[0].data.gstIn}`
+                            : ''}
+                        </span>
+                      </div>
+                      <div>
+                        <span className="text-[#755A60] block">GST Breakup (gstBrkUp)</span>
+                        <span className="font-mono-num text-[#241115]">
+                          {gpayPreview.gstBreakup.formatted}
+                        </span>
+                      </div>
+                    </div>
+                  )}
+
+                  {gpayFallback ? (
+                    <div className="rounded-xl border border-[#DCE8FC] bg-white p-4 space-y-3 text-xs">
+                      <p className="text-[#241115] font-medium">{gpayFallback.message}</p>
+                      <div className="flex flex-wrap items-center gap-2.5">
+                        <a
+                          href={gpayFallback.deeplinkUrl}
+                          className="inline-flex items-center gap-1.5 rounded-lg bg-[#1A73E8] px-3.5 py-2 text-xs font-semibold text-white hover:bg-[#1557B0]"
+                        >
+                          <ExternalLink className="h-3.5 w-3.5" aria-hidden="true" />
+                          <span>Open Google Pay App ({formatINR(totals.total)})</span>
+                        </a>
+                        {qrDataUrl && (
+                          <button
+                            type="button"
+                            onClick={handleDownloadQr}
+                            className="inline-flex items-center gap-1.5 rounded-lg border border-[#EFE3E3] bg-[#FDFBF9] px-3 py-2 text-xs font-semibold text-[#241115] hover:border-[#1A73E8]"
+                          >
+                            <Download className="h-3.5 w-3.5" aria-hidden="true" />
+                            <span>Save UPI QR</span>
+                          </button>
+                        )}
+                      </div>
+                      {qrDataUrl && (
+                        <div className="flex items-center gap-4 pt-1">
+                          <img
+                            src={qrDataUrl}
+                            alt={`Google Pay UPI QR for ${formatINR(totals.total)}`}
+                            className="h-24 w-24 rounded-lg border border-[#EFE3E3] bg-white p-1 shrink-0"
+                          />
+                          <div className="space-y-2 text-[#593E43]">
+                            <p>
+                              Scan with Google Pay on mobile for exact payable{' '}
+                              <strong className="text-[#241115]">{formatINR(totals.total)}</strong> to{' '}
+                              <span className="font-mono-num text-[#241115]">{merchantVpa}</span>.
+                            </p>
+                            <label className="flex items-start gap-2 cursor-pointer text-[#241115]">
+                              <input
+                                type="checkbox"
+                                checked={gpayManualConfirmed}
+                                onChange={(e) => {
+                                  setGpayManualConfirmed(e.target.checked);
+                                  setGatewayError(null);
+                                }}
+                                className="mt-0.5 h-4 w-4 accent-[#1A73E8]"
+                              />
+                              <span>
+                                I have completed payment via Google Pay App / QR ({formatINR(totals.total)}).
+                              </span>
+                            </label>
+                          </div>
+                        </div>
+                      )}
+                    </div>
+                  ) : (
+                    <p className="text-xs text-[#593E43]">
+                      Tap the pay button below to launch Google Pay Payment Request with pre-filled
+                      INR order items, GST invoice details, and automatic `gpay://upi/pay` fallback.
+                    </p>
+                  )}
+                </div>
+              ) : upiMode === 'vpa' ? (
                 <div className="space-y-3">
                   <div>
                     <label htmlFor="pay-upi-id" className="block text-xs font-semibold text-[#241115] mb-1">
@@ -1141,25 +1457,43 @@ export const PaymentGatewayView: React.FC<PaymentGatewayViewProps> = ({
               <div className="flex items-center gap-2 text-[#241115]">
                 {gatewayProvider === 'phonepe' ? (
                   <PhonePeLogo className="h-4 w-4" />
+                ) : gatewayProvider === 'gpay' ? (
+                  <GPayLogo className="h-4 w-4" />
                 ) : (
                   <Lock className="h-3.5 w-3.5 text-[#1E462A]" aria-hidden="true" />
                 )}
                 <span>
                   Processed via{' '}
                   <strong>
-                    {gatewayProvider === 'phonepe' ? 'PhonePe Gateway' : 'Razorpay Gateway'}
+                    {gatewayProvider === 'phonepe'
+                      ? 'PhonePe Gateway'
+                      : gatewayProvider === 'gpay'
+                        ? 'Google Pay (tez.google.com/pay)'
+                        : 'Razorpay Gateway'}
                   </strong>{' '}
                   (
-                  {(gatewayProvider === 'phonepe' ? phonepeMode : gatewayMode) === 'live'
+                  {(gatewayProvider === 'phonepe'
+                    ? phonepeMode
+                    : gatewayProvider === 'gpay'
+                      ? gpayMode
+                      : gatewayMode) === 'live'
                     ? 'Live Checkout'
                     : 'Test Mode · INR'}
                   )
                 </span>
               </div>
-              {(gatewayProvider === 'phonepe' ? activePhonePeOrderId : activeRazorpayOrderId) && (
+              {(gatewayProvider === 'phonepe'
+                ? activePhonePeOrderId
+                : gatewayProvider === 'gpay'
+                  ? gpayPreview?.invoiceNo
+                  : activeRazorpayOrderId) && (
                 <span className="font-mono-num text-[11px] text-[#755A60]">
-                  Order:{' '}
-                  {gatewayProvider === 'phonepe' ? activePhonePeOrderId : activeRazorpayOrderId}
+                  {gatewayProvider === 'gpay' ? 'Invoice:' : 'Order:'}{' '}
+                  {gatewayProvider === 'phonepe'
+                    ? activePhonePeOrderId
+                    : gatewayProvider === 'gpay'
+                      ? gpayPreview?.invoiceNo
+                      : activeRazorpayOrderId}
                 </span>
               )}
             </div>
@@ -1182,7 +1516,9 @@ export const PaymentGatewayView: React.FC<PaymentGatewayViewProps> = ({
               className={`w-full inline-flex items-center justify-center gap-2 rounded-lg px-6 py-3.5 text-sm font-semibold text-white transition-colors disabled:opacity-60 ${
                 method === 'UPI' && gatewayProvider === 'phonepe'
                   ? 'bg-[#5F259F] hover:bg-[#4A1C7C]'
-                  : 'bg-[#B91C1C] hover:bg-[#991B1B]'
+                  : method === 'UPI' && gatewayProvider === 'gpay'
+                    ? 'bg-[#1A73E8] hover:bg-[#1557B0]'
+                    : 'bg-[#B91C1C] hover:bg-[#991B1B]'
               }`}
             >
               <ShieldCheck className="h-4 w-4" aria-hidden="true" />
@@ -1192,14 +1528,20 @@ export const PaymentGatewayView: React.FC<PaymentGatewayViewProps> = ({
                     ? 'Confirming COD Order...'
                     : gatewayProvider === 'phonepe'
                       ? 'Verifying PhonePe Payment...'
-                      : 'Verifying Razorpay Payment...'
+                      : gatewayProvider === 'gpay'
+                        ? 'Processing Google Pay...'
+                        : 'Verifying Razorpay Payment...'
                   : method === 'COD'
                     ? `Confirm & Place Order · ${formatINR(totals.total)}`
-                    : method === 'UPI' && upiMode === 'qr'
-                      ? `Confirm UPI QR Payment · ${formatINR(totals.total)}`
-                      : `Pay ${formatINR(totals.total)} via ${
-                          gatewayProvider === 'phonepe' ? 'PhonePe' : 'Razorpay'
-                        }`}
+                    : gatewayProvider === 'gpay'
+                      ? gpayManualConfirmed
+                        ? `Confirm Google Pay UPI Order · ${formatINR(totals.total)}`
+                        : `Pay ${formatINR(totals.total)} via Google Pay`
+                      : method === 'UPI' && upiMode === 'qr'
+                        ? `Confirm UPI QR Payment · ${formatINR(totals.total)}`
+                        : `Pay ${formatINR(totals.total)} via ${
+                            gatewayProvider === 'phonepe' ? 'PhonePe' : 'Razorpay'
+                          }`}
               </span>
             </button>
             <p className="text-[11px] text-[#755A60] text-center">
