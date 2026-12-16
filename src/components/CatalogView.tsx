@@ -1,8 +1,9 @@
-import React from 'react';
-import { RotateCcw, Search, SlidersHorizontal } from 'lucide-react';
+import React, { useEffect, useState } from 'react';
+import { RotateCcw, Search, SlidersHorizontal, Sparkles } from 'lucide-react';
 import { CATEGORIES, PRODUCTS } from '../data/catalog';
 import { CategoryId, Product } from '../types/store';
 import { filterProducts, resolveBrandAutoDepartment } from '../utils/storeLogic';
+import { searchCatalogWithPinecone } from '../services/pineconeService';
 import { ProductCard } from './ProductCard';
 
 interface CatalogViewProps {
@@ -91,6 +92,10 @@ export const CatalogView: React.FC<CatalogViewProps> = ({
         })).filter((entry) => entry.count > 0)
       : [];
 
+  const [smartMatchEnabled, setSmartMatchEnabled] = useState(false);
+  const [semanticHits, setSemanticHits] = useState<Product[]>([]);
+  const [isSearchingSemantic, setIsSearchingSemantic] = useState(false);
+
   const results = filterProducts(PRODUCTS, {
     category,
     subCategory,
@@ -100,12 +105,53 @@ export const CatalogView: React.FC<CatalogViewProps> = ({
     sortBy,
   });
 
+  const cleanQuery = searchQuery.trim();
+  const shouldRunSemantic =
+    cleanQuery.length >= 3 && (smartMatchEnabled || results.length === 0);
+
+  useEffect(() => {
+    if (!shouldRunSemantic) {
+      setSemanticHits([]);
+      setIsSearchingSemantic(false);
+      return;
+    }
+
+    let active = true;
+    setIsSearchingSemantic(true);
+    const timer = window.setTimeout(() => {
+      void searchCatalogWithPinecone({
+        query: cleanQuery,
+        category,
+        brand,
+        topK: 12,
+      })
+        .then((res) => {
+          if (!active) return;
+          setSemanticHits(res.hits.map((h) => h.product));
+        })
+        .finally(() => {
+          if (active) setIsSearchingSemantic(false);
+        });
+    }, 220);
+
+    return () => {
+      active = false;
+      window.clearTimeout(timer);
+    };
+  }, [shouldRunSemantic, cleanQuery, category, brand]);
+
+  const displayedResults =
+    smartMatchEnabled && cleanQuery.length >= 3 && semanticHits.length > 0
+      ? semanticHits
+      : results;
+
   const hasActiveFilter =
     category !== 'all' ||
     subCategory !== 'all' ||
     brand !== 'all' ||
     searchQuery.trim() !== '' ||
-    dealOnly;
+    dealOnly ||
+    smartMatchEnabled;
 
   return (
     <section className="py-8 sm:py-10 space-y-6 sm:space-y-8">
@@ -125,7 +171,7 @@ export const CatalogView: React.FC<CatalogViewProps> = ({
         </div>
 
         <span className="text-sm font-medium text-[#755A60] tabular-nums">
-          Showing {results.length} of {PRODUCTS.length} products
+          Showing {displayedResults.length} of {PRODUCTS.length} products
         </span>
       </div>
 
@@ -227,8 +273,8 @@ export const CatalogView: React.FC<CatalogViewProps> = ({
       )}
 
       {/* Search + Brand + Weekly Deal + Sort Controls */}
-      <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-12 gap-3 items-center bg-white border border-[#EFE3E3] rounded-xl p-3 sm:p-3.5">
-        <div className="sm:col-span-2 lg:col-span-5 relative">
+      <div className="flex flex-col lg:flex-row lg:items-center gap-3 bg-white border border-[#EFE3E3] rounded-xl p-3 sm:p-3.5">
+        <div className="relative flex-1 min-w-0">
           <Search
             className="h-4 w-4 text-[#755A60] absolute left-3 top-1/2 -translate-y-1/2"
             aria-hidden="true"
@@ -243,95 +289,152 @@ export const CatalogView: React.FC<CatalogViewProps> = ({
           />
         </div>
 
-        <div className="lg:col-span-3">
-          <label className="sr-only" htmlFor="brand-filter">
-            Filter by brand
-          </label>
-          <select
-            id="brand-filter"
-            value={brand}
-            onChange={(e) => handleBrandSwitch(e.target.value)}
-            className="w-full rounded-lg border border-[#EFE3E3] bg-[#FDFBF9] px-3 py-2 text-sm text-[#241115] focus:border-[#B91C1C] focus:outline-none"
-          >
-            <option value="all">All Brands ({uniqueBrands.length})</option>
-            {uniqueBrands.map((b) => (
-              <option key={b} value={b}>
-                {b} ({brandCountMap.get(b) ?? 0})
-              </option>
-            ))}
-          </select>
-        </div>
+        <div className="grid grid-cols-1 sm:grid-cols-2 lg:flex lg:items-center gap-2.5 shrink-0">
+          <div className="lg:w-48">
+            <label className="sr-only" htmlFor="brand-filter">
+              Filter by brand
+            </label>
+            <select
+              id="brand-filter"
+              value={brand}
+              onChange={(e) => handleBrandSwitch(e.target.value)}
+              className="w-full rounded-lg border border-[#EFE3E3] bg-[#FDFBF9] px-3 py-2 text-sm text-[#241115] focus:border-[#B91C1C] focus:outline-none"
+            >
+              <option value="all">All Brands ({uniqueBrands.length})</option>
+              {uniqueBrands.map((b) => (
+                <option key={b} value={b}>
+                  {b} ({brandCountMap.get(b) ?? 0})
+                </option>
+              ))}
+            </select>
+          </div>
 
-        <div className="lg:col-span-2">
-          <label className="sr-only" htmlFor="sort-select">
-            Sort products
-          </label>
-          <select
-            id="sort-select"
-            value={sortBy}
-            onChange={(e) =>
-              onChangeSort(
-                e.target.value as 'featured' | 'price-asc' | 'price-desc' | 'discount'
-              )
-            }
-            className="w-full rounded-lg border border-[#EFE3E3] bg-[#FDFBF9] px-3 py-2 text-sm text-[#241115] focus:border-[#B91C1C] focus:outline-none"
-          >
-            <option value="featured">Sort: Featured</option>
-            <option value="price-asc">Price: Low to High</option>
-            <option value="price-desc">Price: High to Low</option>
-            <option value="discount">Highest Discount</option>
-          </select>
-        </div>
+          <div className="lg:w-40">
+            <label className="sr-only" htmlFor="sort-select">
+              Sort products
+            </label>
+            <select
+              id="sort-select"
+              value={sortBy}
+              onChange={(e) =>
+                onChangeSort(
+                  e.target.value as 'featured' | 'price-asc' | 'price-desc' | 'discount'
+                )
+              }
+              className="w-full rounded-lg border border-[#EFE3E3] bg-[#FDFBF9] px-3 py-2 text-sm text-[#241115] focus:border-[#B91C1C] focus:outline-none"
+            >
+              <option value="featured">Sort: Featured</option>
+              <option value="price-asc">Price: Low to High</option>
+              <option value="price-desc">Price: High to Low</option>
+              <option value="discount">Highest Discount</option>
+            </select>
+          </div>
 
-        <div className="sm:col-span-2 lg:col-span-2 flex items-center justify-between lg:justify-end gap-2">
-          <button
-            type="button"
-            onClick={() => onToggleDealOnly(!dealOnly)}
-            aria-pressed={dealOnly}
-            className={`inline-flex items-center gap-1.5 rounded-lg border px-3 py-2 text-xs font-semibold transition-colors whitespace-nowrap ${
-              dealOnly
-                ? 'border-[#B91C1C] bg-[#B91C1C]/10 text-[#B91C1C]'
-                : 'border-[#EFE3E3] bg-[#FDFBF9] text-[#593E43] hover:text-[#241115]'
-            }`}
-          >
-            <SlidersHorizontal className="h-3.5 w-3.5" aria-hidden="true" />
-            <span>Deals Only</span>
-          </button>
-
-          {hasActiveFilter && (
+          <div className="sm:col-span-2 flex items-center justify-end gap-2 shrink-0">
             <button
               type="button"
-              onClick={onResetFilters}
-              aria-label="Reset all filters"
-              className="inline-flex items-center gap-1 rounded-lg px-2.5 py-2 text-xs font-semibold text-[#755A60] hover:text-[#241115] whitespace-nowrap"
+              onClick={() => setSmartMatchEnabled((prev) => !prev)}
+              aria-pressed={smartMatchEnabled}
+              title="Match by skin concern, ingredient, or scent notes"
+              className={`inline-flex items-center gap-1.5 rounded-lg border px-3 py-2 text-xs font-semibold transition-colors whitespace-nowrap ${
+                smartMatchEnabled
+                  ? 'border-[#241115] bg-[#241115] text-white'
+                  : 'border-[#EFE3E3] bg-[#FDFBF9] text-[#593E43] hover:text-[#241115]'
+              }`}
             >
-              <RotateCcw className="h-3.5 w-3.5" aria-hidden="true" />
-              <span>Reset</span>
+              <Sparkles className="h-3.5 w-3.5" aria-hidden="true" />
+              <span>Smart</span>
             </button>
-          )}
+
+            <button
+              type="button"
+              onClick={() => onToggleDealOnly(!dealOnly)}
+              aria-pressed={dealOnly}
+              className={`inline-flex items-center gap-1.5 rounded-lg border px-3 py-2 text-xs font-semibold transition-colors whitespace-nowrap ${
+                dealOnly
+                  ? 'border-[#B91C1C] bg-[#B91C1C]/10 text-[#B91C1C]'
+                  : 'border-[#EFE3E3] bg-[#FDFBF9] text-[#593E43] hover:text-[#241115]'
+              }`}
+            >
+              <SlidersHorizontal className="h-3.5 w-3.5" aria-hidden="true" />
+              <span>Deals</span>
+            </button>
+
+            {hasActiveFilter && (
+              <button
+                type="button"
+                onClick={() => {
+                  setSmartMatchEnabled(false);
+                  onResetFilters();
+                }}
+                aria-label="Reset all filters"
+                className="inline-flex items-center gap-1 rounded-lg px-2.5 py-2 text-xs font-semibold text-[#755A60] hover:text-[#241115] whitespace-nowrap"
+              >
+                <RotateCcw className="h-3.5 w-3.5" aria-hidden="true" />
+                <span>Reset</span>
+              </button>
+            )}
+          </div>
         </div>
       </div>
 
-      {/* Results Grid or Empty State */}
-      {results.length === 0 ? (
-        <div className="rounded-2xl border border-[#EFE3E3] bg-white p-8 sm:p-12 text-center">
-          <h2 className="font-display text-2xl font-medium text-[#241115]">
-            No matching products found
-          </h2>
-          <p className="mt-2 text-sm text-[#755A60]">
-            Try clearing a filter or searching for brands like CeraVe, Avene, Carolina Herrera, Colorbar, or OLAPLEX.
-          </p>
-          <button
-            type="button"
-            onClick={onResetFilters}
-            className="mt-5 rounded-lg bg-[#B91C1C] px-5 py-2.5 text-sm font-semibold text-white hover:bg-[#991B1B]"
-          >
-            Reset Filters
-          </button>
-        </div>
+      {/* Results Grid or Semantic Suggestions / Empty State */}
+      {displayedResults.length === 0 ? (
+        isSearchingSemantic ? (
+          <div className="rounded-2xl border border-[#EFE3E3] bg-white p-8 text-center text-sm text-[#755A60]">
+            Finding beauty matches for "{cleanQuery}"...
+          </div>
+        ) : semanticHits.length > 0 ? (
+          <div className="space-y-4">
+            <div className="flex flex-wrap items-center justify-between gap-2 rounded-xl border border-[#EFE3E3] bg-white px-4 py-3 text-xs text-[#593E43]">
+              <span>
+                Showing <strong className="text-[#241115]">{semanticHits.length}</strong> curated
+                matches for "<strong className="text-[#241115]">{cleanQuery}</strong>"
+              </span>
+              <button
+                type="button"
+                onClick={onResetFilters}
+                className="font-semibold text-[#B91C1C] hover:underline"
+              >
+                Clear search
+              </button>
+            </div>
+            <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4 sm:gap-6">
+              {semanticHits.map((product) => (
+                <ProductCard
+                  key={product.id}
+                  product={product}
+                  isWishlisted={wishlistIds.includes(product.id)}
+                  onSelect={onSelectProduct}
+                  onQuickAdd={onQuickAdd}
+                  onToggleWishlist={onToggleWishlist}
+                />
+              ))}
+            </div>
+          </div>
+        ) : (
+          <div className="rounded-2xl border border-[#EFE3E3] bg-white p-8 sm:p-12 text-center">
+            <h2 className="font-display text-2xl font-medium text-[#241115]">
+              No matching products found
+            </h2>
+            <p className="mt-2 text-sm text-[#755A60]">
+              Try clearing a filter or searching for brands like CeraVe, Avene, Carolina Herrera, Colorbar, or OLAPLEX.
+            </p>
+            <button
+              type="button"
+              onClick={() => {
+                setSmartMatchEnabled(false);
+                onResetFilters();
+              }}
+              className="mt-5 rounded-lg bg-[#B91C1C] px-5 py-2.5 text-sm font-semibold text-white hover:bg-[#991B1B]"
+            >
+              Reset Filters
+            </button>
+          </div>
+        )
       ) : (
         <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4 sm:gap-6">
-          {results.map((product) => (
+          {displayedResults.map((product) => (
             <ProductCard
               key={product.id}
               product={product}

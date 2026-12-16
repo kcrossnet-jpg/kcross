@@ -659,15 +659,6 @@ export const BRAND_LOGO_REGISTRY: Record<string, BrandLogoMeta> = {
     logoUrl: "/assets/brand-logos/issey-miyake.svg",
     showcaseImageUrl: "https://cdn.shopify.com/s/files/1/0494/5353/1290/files/issey-miyake_le-sel-dissey-edt-set-of-3-gift-set-b_edt-sg-100ml-50ml-10ml_01_primary_9ac16c1b-e2ed-4700-be0b-f3a9bbb2bd65.jpg?v=1794381460",
   },
-  moschino: {
-    id: "moschino",
-    primaryColor: "#111111",
-    accentColor: "#B45309",
-    surfaceColor: "#FAF7F2",
-    monogram: "MO",
-    logoUrl: "/assets/brand-logos/moschino.svg",
-    showcaseImageUrl: "https://cdn.shopify.com/s/files/1/0494/5353/1290/files/CheapandChicILoveLoveEDT100ml.png?v=1772176240",
-  },
   valentino: {
     id: "valentino",
     primaryColor: "#1A1415",

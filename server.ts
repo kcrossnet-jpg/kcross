@@ -20,6 +20,21 @@ import {
   PhonePeCredentials,
   resolvePhonePeEndpoints,
 } from './src/utils/phonepeGateway.ts';
+import { PRODUCTS } from './src/data/catalog.ts';
+import {
+  createPineconeClient,
+  queryPineconeProductIds,
+} from './src/server/pineconeSdk.ts';
+import {
+  PineconeClientConfig,
+  recommendSimilarProducts,
+  sanitizePineconeApiKey,
+  sanitizePineconeIndexHost,
+  sanitizePineconeIndexName,
+  sanitizePineconeNamespace,
+  searchCatalogSemanticFallback,
+} from './src/utils/pineconeSearch.ts';
+import type { CategoryId } from './src/types/store.ts';
 
 const EMAIL_RE = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
 const ALLOWED_STATUSES = new Set(['Confirmed', 'Packed', 'In Transit', 'Delivered']);
@@ -430,6 +445,15 @@ function getConfiguredGeminiApiKey(): string {
   return sanitizeConfiguredApiKey(process.env.GEMINI_API_KEY);
 }
 
+function getConfiguredPineconeConfig(): PineconeClientConfig {
+  return {
+    apiKey: sanitizePineconeApiKey(process.env.PINECONE_API_KEY),
+    indexName: sanitizePineconeIndexName(process.env.PINECONE_INDEX_NAME),
+    indexHost: sanitizePineconeIndexHost(process.env.PINECONE_INDEX_HOST),
+    namespace: sanitizePineconeNamespace(process.env.PINECONE_NAMESPACE),
+  };
+}
+
 function createServerGeminiClient(apiKey: string): GoogleGenAI {
   return new GoogleGenAI({
     apiKey,
@@ -601,7 +625,7 @@ async function startServer() {
   });
 
   app.use(
-    ['/api/orders/notify', '/api/store-sync', '/api/commerce', '/api/gemini'],
+    ['/api/orders/notify', '/api/store-sync', '/api/commerce', '/api/gemini', '/api/pinecone'],
     (req: Request, res: Response, next: NextFunction) => {
       const origin = req.headers.origin;
       if (typeof origin === 'string' && isTrustedOrderNotifyOrigin(origin)) {
@@ -706,6 +730,146 @@ async function startServer() {
       ok: false,
       code: finalErr.code,
       error: finalErr.message,
+    });
+  });
+
+  app.get('/api/pinecone/status', (_req: Request, res: Response) => {
+    const cfg = getConfiguredPineconeConfig();
+    res.json({
+      ok: true,
+      configured: Boolean(cfg.apiKey),
+      indexName: cfg.indexName,
+      namespace: cfg.namespace,
+      hostConfigured: Boolean(cfg.indexHost),
+    });
+  });
+
+  app.post('/api/pinecone/search', async (req: Request, res: Response) => {
+    const body = (req.body || {}) as {
+      query?: unknown;
+      category?: unknown;
+      brand?: unknown;
+      topK?: unknown;
+    };
+
+    const query = typeof body.query === 'string' ? body.query.trim().slice(0, 200) : '';
+    if (!query) {
+      res.status(400).json({ ok: false, error: 'A non-empty search query is required.' });
+      return;
+    }
+
+    const ALLOWED_CATEGORIES = new Set<CategoryId>([
+      'all',
+      'makeup',
+      'skin',
+      'hair',
+      'fragrance',
+      'bath-body',
+      'mom-baby',
+      'appliances',
+    ]);
+    const rawCategory =
+      typeof body.category === 'string' ? (body.category.trim() as CategoryId) : 'all';
+    const category: CategoryId = ALLOWED_CATEGORIES.has(rawCategory) ? rawCategory : 'all';
+    const brand =
+      typeof body.brand === 'string' ? body.brand.trim().slice(0, 80) : 'all';
+    const rawTopK = Number(body.topK);
+    const topK = Number.isFinite(rawTopK) ? Math.max(1, Math.min(24, Math.round(rawTopK))) : 12;
+
+    const cfg = getConfiguredPineconeConfig();
+    if (cfg.apiKey) {
+      try {
+        const pc = createPineconeClient(cfg.apiKey);
+        const liveHits = await queryPineconeProductIds({
+          client: pc,
+          indexName: cfg.indexName,
+          indexHost: cfg.indexHost,
+          namespace: cfg.namespace,
+          queryText: query,
+          topK,
+          category,
+          brand,
+        });
+        if (liveHits.length > 0) {
+          res.json({
+            ok: true,
+            source: 'pinecone',
+            hits: liveHits,
+          });
+          return;
+        }
+      } catch {
+        // Fall through cleanly to local catalog semantic scorer
+      }
+    }
+
+    const fallbackHits = searchCatalogSemanticFallback(query, PRODUCTS, {
+      category,
+      brand,
+      topK,
+    }).map((entry) => ({
+      productId: entry.product.id,
+      score: Number(entry.score.toFixed(3)),
+    }));
+
+    res.json({
+      ok: true,
+      source: 'catalog-semantic',
+      hits: fallbackHits,
+    });
+  });
+
+  app.get('/api/pinecone/recommend/:productId', async (req: Request, res: Response) => {
+    const rawProductId = String(req.params.productId || '').trim();
+    if (!/^[a-zA-Z0-9_-]{1,64}$/.test(rawProductId)) {
+      res.status(400).json({ ok: false, error: 'Invalid productId.' });
+      return;
+    }
+
+    const sourceProduct = PRODUCTS.find((p) => p.id === rawProductId);
+    if (!sourceProduct) {
+      res.status(404).json({ ok: false, error: 'Product not found.' });
+      return;
+    }
+
+    const rawTopK = Number(req.query.topK);
+    const limit = Number.isFinite(rawTopK) ? Math.max(1, Math.min(12, Math.round(rawTopK))) : 6;
+
+    const cfg = getConfiguredPineconeConfig();
+    if (cfg.apiKey) {
+      try {
+        const pc = createPineconeClient(cfg.apiKey);
+        const liveHits = await queryPineconeProductIds({
+          client: pc,
+          indexName: cfg.indexName,
+          indexHost: cfg.indexHost,
+          namespace: cfg.namespace,
+          queryText: `${sourceProduct.brand} ${sourceProduct.subCategory} ${sourceProduct.keyIngredients.join(' ')} ${sourceProduct.subtitle}`,
+          topK: limit + 1,
+          category: sourceProduct.category,
+        });
+        const filteredIds = liveHits
+          .map((h) => h.productId)
+          .filter((id) => id !== sourceProduct.id)
+          .slice(0, limit);
+        if (filteredIds.length > 0) {
+          res.json({
+            ok: true,
+            source: 'pinecone',
+            recommendationIds: filteredIds,
+          });
+          return;
+        }
+      } catch {
+        // Fall through cleanly to local product similarity recommender
+      }
+    }
+
+    const recs = recommendSimilarProducts(sourceProduct, PRODUCTS, limit).map((p) => p.id);
+    res.json({
+      ok: true,
+      source: 'catalog-semantic',
+      recommendationIds: recs,
     });
   });
 

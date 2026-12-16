@@ -400,7 +400,7 @@ test('every brand on Brands page and every product brand has a registered logo s
   const { BRANDS, PRODUCTS } = await import('../data/catalog');
   const { BRAND_LOGO_REGISTRY, getBrandLogoMeta } = await import('./brandLogos');
 
-  assert.equal(BRANDS.length, 119);
+  assert.equal(BRANDS.length, 118);
   for (const brand of BRANDS) {
     assert.ok(
       BRAND_LOGO_REGISTRY[brand.id],
@@ -456,8 +456,6 @@ test('all 15 + 50 imported fragrance products from CSV exist in Fragrance depart
   ];
 
   const batch2Handles = [
-    'paco-rabanne-invictus-aqua-edt-for-men-100ml',
-    'xs-pour-homme-edt',
     'burberry-for-men-eau-de-toilette-100ml',
     'burberry-london--eau-de-toilette-100ml',
     'mr-burberry-eau-de-toilette-150ml',
@@ -505,8 +503,8 @@ test('all 15 + 50 imported fragrance products from CSV exist in Fragrance depart
     'Gift Sets',
   ]);
   const fragranceProducts = filterProducts(PRODUCTS, { category: 'fragrance' });
-  assert.equal(PRODUCTS.length, 2689);
-  assert.equal(fragranceProducts.length, 1121);
+  assert.equal(PRODUCTS.length, 2651);
+  assert.equal(fragranceProducts.length, 1083);
 
   for (const handle of [...batch1Handles, ...batch2Handles]) {
     const product = PRODUCTS.find((p) => p.slug === handle);
@@ -1475,11 +1473,11 @@ test('all 98 luxury fragrance & home scent products from Diptyque CSV import cle
 
   const expectedBrandTotals: Record<string, number> = {
     'Acqua di Parma': 12,
-    Amouage: 21,
+    Amouage: 10, // 11 overlapping replaced by Tira/Sephora Amouage import
     Aramis: 6,
     Casamorati: 2,
     Creed: 3, // 3 CSV products (Aventus Millésime removed)
-    Dior: 10,
+    Dior: 8, // 2 overlapping replaced by Sephora Dior import
     Diptyque: 25,
     'Estee Lauder': 10,
     'Mont Blanc': 19, // 2 Diptyque CSV + 17 retained Issey Miyake CSV
@@ -1489,10 +1487,7 @@ test('all 98 luxury fragrance & home scent products from Diptyque CSV import cle
   let combinedTotal = 0;
   for (const [brandName, expectedCount] of Object.entries(expectedBrandTotals)) {
     const allBrandMatches = filterProducts(PRODUCTS, { category: 'all', brand: brandName });
-    const matches =
-      brandName === 'Casamorati'
-        ? allBrandMatches.filter((p) => Number(p.id.replace('bf-', '')) <= 774)
-        : allBrandMatches;
+    const matches = allBrandMatches.filter((p) => Number(p.id.replace('bf-', '')) <= 1000);
     assert.equal(matches.length, expectedCount, `Unexpected count for ${brandName}`);
     assert.ok(
       allBrandMatches.every((p) => p.category === 'fragrance'),
@@ -1528,7 +1523,7 @@ test('all 98 luxury fragrance & home scent products from Diptyque CSV import cle
     combinedTotal += matches.length;
   }
 
-  assert.equal(combinedTotal, 114); // 97 retained Diptyque CSV (bf-724 removed) + 17 retained Mont Blanc CSV
+  assert.equal(combinedTotal, 101); // 84 retained Diptyque CSV + 17 retained Mont Blanc CSV
 
   const homeFragranceItems = filterProducts(PRODUCTS, {
     category: 'fragrance',
@@ -1546,10 +1541,7 @@ test('all 98 luxury fragrance & home scent products from Diptyque CSV import cle
     'luce-di-rosa-hand-and-body-wash',
     'blu-mediterraneo-chinotto-di-liguria-edt',
     'royal-oud',
-    'oud-ispahan',
     'sakura',
-    'interlude-man',
-    'jubilation-xxv-man-edp',
     'miniature-collection-discovery-set-lyric-jubilation-xxv-reflection-gold-dia-silver-for-man-vintage',
     'perfume-calligraphy-saffron-edp',
     'tender-light',
@@ -1569,15 +1561,14 @@ test('all 103 retained fragrance products from Issey Miyake CSV import cleanly i
     const numId = Number(p.id.replace('bf-', ''));
     return numId >= 775 && numId <= 890;
   });
-  assert.equal(csvImported.length, 103);
+  assert.equal(csvImported.length, 79); // 5 Moschino + 19 Paco Rabanne replaced by Sephora/Tira imports
   assert.ok(csvImported.every((p) => p.category === 'fragrance'));
 
   const expectedBrandTotals: Record<string, number> = {
     'Geoffrey Beene': 1,
     'Issey Miyake': 38,
     'Mont Blanc': 19, // 2 existing + 17 retained CSV
-    Moschino: 5,
-    'Paco Rabanne': 26, // 1 existing + 25 retained CSV (bf-41 removed, bf-43 imageless duplicate removed)
+    'Paco Rabanne': 6, // retained historical Fragrance items
     Prada: 9, // 2 existing + 7 CSV
     Valentino: 8,
     'Viktor & Rolf': 2,
@@ -1626,7 +1617,7 @@ test('all 103 retained fragrance products from Issey Miyake CSV import cleanly i
     combinedTotal += matches.length;
   }
 
-  assert.equal(combinedTotal, 108); // 103 retained CSV items + 5 pre-existing (2 Prada, 2 Mont Blanc, 1 Paco Rabanne)
+  assert.equal(combinedTotal, 83);
 
   for (const removedSlug of [
     'cheap-chic-light-clouds-1-5ml-vial',
@@ -1655,13 +1646,10 @@ test('all 103 retained fragrance products from Issey Miyake CSV import cleanly i
     'le-sel-dissey-edp',
     'leau-dissey-pour-homme-deodorant-stick',
     'le-sel-d-issey-edt-set-of-3-gift-set-b',
-    'toy-boy',
     'luna-rossa-ocean-le-parfum',
     'amber-pour-homme-intense-edp-vintage',
     'explorer-extreme-parfum',
     'signature-for-women-edp',
-    '1-million-elixir-parfum-intense',
-    'invictus-victory-extreme-edp',
     'valentino-uomo-born-in-roma-intense-edp',
     'voce-viva',
     'spicebomb-extreme-pour-homme',
@@ -2156,7 +2144,7 @@ test('all 13 explicitly requested fragrance products are removed while remaining
 
   // Remaining brand counts and registered brand entries stay accurate
   assert.equal(filterProducts(PRODUCTS, { category: 'all', brand: 'Creed' }).length, 3);
-  assert.equal(filterProducts(PRODUCTS, { category: 'all', brand: 'Paco Rabanne' }).length, 26);
+  assert.equal(filterProducts(PRODUCTS, { category: 'all', brand: 'Paco Rabanne' }).length, 6);
   assert.equal(filterProducts(PRODUCTS, { category: 'all', brand: 'Armaf' }).length, 12);
   assert.equal(filterProducts(PRODUCTS, { category: 'all', brand: 'Estee Lauder' }).length, 10);
   assert.equal(filterProducts(PRODUCTS, { category: 'all', brand: 'Ralph Lauren' }).length, 26);
@@ -4735,3 +4723,175 @@ test('Google Pay (https://tez.google.com/pay) Web Payment Request instruments, G
   assert.equal(fallbackOutcome.outcome, 'not_supported');
   assert.ok(fallbackOutcome.deeplinkUrl.startsWith('gpay://upi/pay?'));
 });
+
+test('Pinecone SDK initialization, index host validation, record serialization, vector query, and semantic fallback work cleanly', async () => {
+  const {
+    formatProductToPineconeRecord,
+    recommendSimilarProducts,
+    sanitizePineconeApiKey,
+    sanitizePineconeIndexHost,
+    sanitizePineconeIndexName,
+    sanitizePineconeNamespace,
+    searchCatalogSemanticFallback,
+  } = await import('./pineconeSearch');
+  const {
+    createPineconeClient,
+    queryPineconeProductIds,
+    upsertCatalogBatchToPinecone,
+  } = await import('../server/pineconeSdk');
+
+  // 1. Key & identifier sanitization
+  assert.equal(sanitizePineconeApiKey('YOUR_PINECONE_API_KEY'), '');
+  assert.equal(sanitizePineconeApiKey('short'), '');
+  assert.equal(sanitizePineconeApiKey('pcsk_sample_placeholder_key_for_unit_test_only'), 'pcsk_sample_placeholder_key_for_unit_test_only');
+  assert.equal(sanitizePineconeIndexName('  KCROSS-Catalog_Bad!  '), 'kcross-products');
+  assert.equal(sanitizePineconeIndexName('kcross-beauty-v2'), 'kcross-beauty-v2');
+  assert.equal(sanitizePineconeNamespace('catalog_en-US'), 'catalog_en-US');
+  assert.equal(sanitizePineconeNamespace('invalid namespace!'), 'catalog');
+
+  // 2. Host validation allows *.pinecone.io and blocks SSRF targets
+  assert.equal(
+    sanitizePineconeIndexHost('https://kcross-products-abc123.svc.aped-4627-b74a.pinecone.io'),
+    'kcross-products-abc123.svc.aped-4627-b74a.pinecone.io'
+  );
+  assert.equal(sanitizePineconeIndexHost('http://127.0.0.1:8080'), null);
+  assert.equal(sanitizePineconeIndexHost('https://evil.example.com'), null);
+
+  // 3. SDK initialization
+  assert.throws(() => createPineconeClient('YOUR_PINECONE_API_KEY'));
+  const pcClient = createPineconeClient('pcsk_sample_placeholder_key_for_unit_test_only');
+  assert.ok(pcClient);
+
+  // 4. Catalog record serialization & vector query/upsert via Pinecone client interface
+  const sampleProduct = PRODUCTS[0];
+  const record = formatProductToPineconeRecord(sampleProduct);
+  assert.equal(record._id, sampleProduct.id);
+  assert.equal(record.productId, sampleProduct.id);
+  assert.equal(record.brand, sampleProduct.brand);
+  assert.ok(record.chunk_text.includes(sampleProduct.name));
+
+  let capturedSearchArgs: Record<string, unknown> | null = null;
+  let capturedUpsertedCount = 0;
+  const mockPcClient = {
+    listIndexes: async () => ({
+      indexes: [
+        {
+          name: 'kcross-products',
+          host: 'kcross-products-test.svc.us-east1.pinecone.io',
+        },
+      ],
+    }),
+    index: () => ({
+      searchRecords: async (opts: Record<string, unknown>) => {
+        capturedSearchArgs = opts;
+        return {
+          result: {
+            hits: [
+              { _id: sampleProduct.id, _score: 0.94, fields: { productId: sampleProduct.id } },
+            ],
+          },
+        };
+      },
+      upsertRecords: async (opts: { records: unknown[] }) => {
+        capturedUpsertedCount += opts.records.length;
+      },
+    }),
+  };
+
+  const queryHits = await queryPineconeProductIds({
+    client: mockPcClient as never,
+    indexName: 'kcross-products',
+    namespace: 'catalog',
+    queryText: 'hydrating moisturizer barrier',
+    topK: 5,
+    category: 'skin',
+  });
+  assert.equal(queryHits.length, 1);
+  assert.equal(queryHits[0].productId, sampleProduct.id);
+  const queryPayload = (capturedSearchArgs as { query?: { filter?: { category?: { $eq?: string } } } } | null)?.query;
+  assert.equal(queryPayload?.filter?.category?.$eq, 'skin');
+
+  const upsertRes = await upsertCatalogBatchToPinecone({
+    client: mockPcClient as never,
+    indexName: 'kcross-products',
+    indexHost: 'kcross-products-test.svc.us-east1.pinecone.io',
+    namespace: 'catalog',
+    products: PRODUCTS.slice(0, 7),
+    batchSize: 3,
+  });
+  assert.equal(upsertRes.upsertedCount, 7);
+  assert.equal(capturedUpsertedCount, 7);
+
+  // 5. Semantic catalog fallback & similar product recommendations
+  const skinMatches = searchCatalogSemanticFallback('dry hydrating barrier ceramides', PRODUCTS, {
+    category: 'skin',
+    topK: 6,
+  });
+  assert.ok(skinMatches.length > 0);
+  assert.ok(skinMatches.every((m) => m.product.category === 'skin'));
+
+  const similar = recommendSimilarProducts(sampleProduct, PRODUCTS, 4);
+  assert.equal(similar.length, 4);
+  assert.ok(similar.every((p) => p.id !== sampleProduct.id));
+});
+
+test('last 295 fragrance imports across Paco Rabanne, Amouage, Dior, Gucci, Narciso Rodriguez, and Moschino are completely removed along with empty brands', async () => {
+  const fs = await import('node:fs');
+  const path = await import('node:path');
+  const catalog = (await import('../data/catalog')) as Record<string, unknown>;
+  const { BRANDS } = await import('../data/catalog');
+  const { BRAND_LOGO_REGISTRY } = await import('./brandLogos');
+  const { resolveBrandAutoDepartment } = await import('./storeLogic');
+
+  for (const removedExport of [
+    'PACO_RABANNE_SEPHORA_IMPORT_PRODUCTS',
+    'AMOUAGE_TIRA_IMPORT_PRODUCTS',
+    'DIOR_SEPHORA_IMPORT_PRODUCTS',
+    'GUCCI_SEPHORA_IMPORT_PRODUCTS',
+    'NARCISO_RODRIGUEZ_SEPHORA_IMPORT_PRODUCTS',
+    'MOSCHINO_SEPHORA_IMPORT_PRODUCTS',
+  ]) {
+    assert.equal(catalog[removedExport], undefined, `Export ${removedExport} should be removed`);
+  }
+
+  // Confirm all bf-2804..bf-3098 IDs from the removed batch are absent
+  for (let n = 2804; n <= 3098; n += 1) {
+    assert.equal(
+      PRODUCTS.some((p) => p.id === `bf-${n}`),
+      false,
+      `Removed product bf-${n} should not be in PRODUCTS`
+    );
+  }
+
+  // Confirm empty brands Gucci, Narciso Rodriguez, and Moschino are completely removed
+  for (const removedBrand of [
+    { id: 'gucci', name: 'Gucci' },
+    { id: 'narciso-rodriguez', name: 'Narciso Rodriguez' },
+    { id: 'moschino', name: 'Moschino' },
+  ]) {
+    assert.equal(filterProducts(PRODUCTS, { category: 'all', brand: removedBrand.name }).length, 0);
+    assert.equal(BRANDS.some((b) => b.id === removedBrand.id), false);
+    assert.equal(BRAND_LOGO_REGISTRY[removedBrand.id], undefined);
+    assert.equal(
+      fs.existsSync(path.join(process.cwd(), 'public', 'assets', 'brand-logos', `${removedBrand.id}.svg`)),
+      false
+    );
+  }
+
+  // Confirm retained earlier Paco Rabanne (6), Amouage (10), and Dior (8) Fragrance items stay intact
+  for (const [brand, expectedCount] of [
+    ['Paco Rabanne', 6],
+    ['Amouage', 10],
+    ['Dior', 8],
+  ] as const) {
+    const remaining = filterProducts(PRODUCTS, { category: 'all', brand });
+    assert.equal(remaining.length, expectedCount, `Unexpected remaining count for ${brand}`);
+    assert.equal(resolveBrandAutoDepartment(PRODUCTS, brand), 'fragrance');
+  }
+
+  assert.equal(PRODUCTS.length, 2651);
+  assert.equal(new Set(PRODUCTS.map((p) => p.id)).size, PRODUCTS.length);
+  assert.equal(new Set(PRODUCTS.map((p) => p.slug)).size, PRODUCTS.length);
+});
+
+
