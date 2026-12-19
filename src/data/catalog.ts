@@ -1013,6 +1013,14 @@ export const BRANDS: BrandInfo[] = [
     specialty: 'Modern architectural perfumery centered on signature heart of musc layered with luminous florals and warm woods',
     highlight: 'For Her, Pure Musc, All of Me & Bleu Noir',
   },
+  {
+    id: 'moschino',
+    name: 'Moschino',
+    origin: 'Milan, Italy',
+    tier: 'Luxury',
+    specialty: 'Playful Italian luxury perfumery famed for sculptural flacons, luminous florals, spicy woods, and bold citrus accords',
+    highlight: 'Toy 2, Toy Boy, Bubble Gum, Fresh Couture & Cheap & Chic',
+  },
 ];
 
 const CORE_PRODUCTS: Product[] = [
@@ -90490,7 +90498,458 @@ export const NARCISO_RODRIGUEZ_SEPHORA_IMPORT_PRODUCTS: Product[] = [
   }
 ];
 
-export const PRODUCTS: Product[] = [...CORE_PRODUCTS, ...ALAN_TRUMAN_PRODUCTS, ...LOREAL_PRO_PRODUCTS, ...WELLA_PRO_PRODUCTS, ...MOM_BABY_IMPORT_PRODUCTS, ...TIGI_BED_HEAD_PRODUCTS, ...CERAVE_IMPORT_PRODUCTS, ...SALLY_HANSEN_PRODUCTS, ...BIOTOP_PRODUCTS, ...JIMMY_CHOO_IMPORT_PRODUCTS, ...SUGAR_COSMETICS_PRODUCTS, ...LATTAFA_PRODUCTS, ...FRENCH_AVENUE_PRODUCTS, ...KERASTASE_PRODUCTS, ...WAHL_PRODUCTS, ...SCHWARZKOPF_PRO_IMPORT_PRODUCTS, ...PRADA_IMPORT_PRODUCTS, ...LA_ROCHE_POSAY_IMPORT_PRODUCTS, ...MOROCCANOIL_PRODUCTS, ...CANTU_IMPORT_PRODUCTS, ...THE_ORDINARY_IMPORT_PRODUCTS, ...NARS_PRODUCTS, ...TARTE_PRODUCTS, ...NATASHA_DENONA_PRODUCTS, ...FENTY_BEAUTY_PRODUCTS, ...TOO_FACED_PRODUCTS, ...COLORBAR_IMPORT_PRODUCTS, ...BIGEN_IMPORT_PRODUCTS, ...CETAPHIL_IMPORT_PRODUCTS, ...AVEENO_IMPORT_PRODUCTS, ...CETAPHIL_BABY_IMPORT_PRODUCTS, ...SUAVE_KIDS_IMPORT_PRODUCTS, ...CHICCO_IMPORT_PRODUCTS, ...MANCERA_IMPORT_PRODUCTS, ...MEMO_PARIS_IMPORT_PRODUCTS, ...MONTALE_PARIS_IMPORT_PRODUCTS, ...CASAMORATI_IMPORT_PRODUCTS, ...BVLGARI_IMPORT_PRODUCTS, ...NASOMATTO_IMPORT_PRODUCTS, ...PARFUMS_DE_MARLY_IMPORT_PRODUCTS, ...XERJOFF_IMPORT_PRODUCTS, ...ETAT_LIBRE_DORANGE_IMPORT_PRODUCTS, ...ORTO_PARISI_IMPORT_PRODUCTS, ...NISHANE_IMPORT_PRODUCTS, ...NARCISO_RODRIGUEZ_SEPHORA_IMPORT_PRODUCTS];
+export const MOSCHINO_SEPHORA_IMPORT_PRODUCTS: Product[] = [
+  {
+    "id": "bf-2824",
+    "slug": "moschino-toy-2-edp",
+    "brand": "Moschino",
+    "name": "Toy 2 Eau de Parfum",
+    "subtitle": "100 ml / 50 ml / 30 ml · Mandarin Orange, Apple, Magnolia & Musk",
+    "category": "fragrance",
+    "subCategory": "Eau de Parfum",
+    "price": 6370,
+    "mrp": 9100,
+    "rating": 4.8,
+    "reviewCount": 304,
+    "inStock": true,
+    "tag": "Weekly Deal",
+    "visualForm": "perfume",
+    "imageUrl": "https://cdn.fynd.com/v2/falling-surf-7c8bb8/fyprod/wrkr/products/pictures/item/free/original/000000000493111825/MDzMXh_7GLS-000000000493111825_1.jpg",
+    "galleryImages": [
+      "https://cdn.fynd.com/v2/falling-surf-7c8bb8/fyprod/wrkr/products/pictures/item/free/original/000000000493111825/MDzMXh_7GLS-000000000493111825_1.jpg",
+      "https://cdn.fynd.com/v2/falling-surf-7c8bb8/fyprod/wrkr/products/pictures/item/free/original/000000000493111826/GLxBbpPScIX-000000000493111826_1.jpg",
+      "https://cdn.fynd.com/v2/falling-surf-7c8bb8/fyprod/wrkr/products/pictures/item/free/original/000000000493638451/6qSzQlER9bM-000000000493638451_1.jpg"
+    ],
+    "surfaceTone": "#FAF8F4",
+    "accentTone": "#B45309",
+    "description": "Housed in Moschino's iconic frosted teddy bear bottle, Toy 2 Eau de Parfum sparkles with mandarin orange, crisp Granny Smith apple, magnolia, white currant, peony, jasmine, sandalwood, and creamy musk.",
+    "howToUse": "Mist lightly onto warm pulse points at the wrists, neck, and collarbones without rubbing.",
+    "keyIngredients": [
+      "Mandarin Orange & Apple",
+      "Magnolia & Peony",
+      "Jasmine Petals & White Currant",
+      "Sandalwood & Soft Musk"
+    ],
+    "variants": [
+      {
+        "label": "100 ml",
+        "price": 6370,
+        "mrp": 9100
+      },
+      {
+        "label": "50 ml",
+        "price": 5184,
+        "mrp": 7200
+      },
+      {
+        "label": "30 ml",
+        "price": 2925,
+        "mrp": 3900
+      }
+    ]
+  },
+  {
+    "id": "bf-2825",
+    "slug": "moschino-toy-boy-edp",
+    "brand": "Moschino",
+    "name": "Toy Boy Eau de Parfum",
+    "subtitle": "100 ml / 50 ml · Pink Pepper, Rose, Clove & Vetiver",
+    "category": "fragrance",
+    "subCategory": "Eau de Parfum",
+    "price": 6370,
+    "mrp": 9100,
+    "rating": 4.9,
+    "reviewCount": 327,
+    "inStock": true,
+    "tag": "Weekly Deal",
+    "visualForm": "perfume",
+    "imageUrl": "https://cdn.fynd.com/v2/falling-surf-7c8bb8/fyprod/wrkr/products/pictures/item/free/original/000000000493111828/YHTJ1Ich-Bc-000000000493111828_1.jpg",
+    "galleryImages": [
+      "https://cdn.fynd.com/v2/falling-surf-7c8bb8/fyprod/wrkr/products/pictures/item/free/original/000000000493111828/YHTJ1Ich-Bc-000000000493111828_1.jpg",
+      "https://cdn.fynd.com/v2/falling-surf-7c8bb8/fyprod/wrkr/products/pictures/item/free/original/000000000493111829/n0vT-z10aX8-000000000493111829_1.jpg"
+    ],
+    "surfaceTone": "#F3F2F2",
+    "accentTone": "#111111",
+    "description": "Moschino Toy Boy Eau de Parfum is a bold woody spicy floral for men featuring Italian bergamot, pink pepper, elemi, Indonesian nutmeg, clove, rose, magnolia, cashmeran, Haitian vetiver, and ambermax.",
+    "howToUse": "Mist lightly onto warm pulse points at the wrists, neck, and collarbones without rubbing.",
+    "keyIngredients": [
+      "Bergamot, Pink Pepper & Nutmeg",
+      "Clove, Rose & Magnolia",
+      "Cashmeran & Flax Blossom",
+      "Haitian Vetiver & Ambermax"
+    ],
+    "variants": [
+      {
+        "label": "100 ml",
+        "price": 6370,
+        "mrp": 9100
+      },
+      {
+        "label": "50 ml",
+        "price": 5040,
+        "mrp": 7200
+      }
+    ]
+  },
+  {
+    "id": "bf-2826",
+    "slug": "moschino-toy-2-bubble-gum-edt",
+    "brand": "Moschino",
+    "name": "Toy 2 Bubble Gum Eau de Toilette",
+    "subtitle": "100 ml / 50 ml · Candied Citrus, Bubble Gum, Rose & Peach",
+    "category": "fragrance",
+    "subCategory": "Eau de Toilette",
+    "price": 5916,
+    "mrp": 8700,
+    "rating": 4.8,
+    "reviewCount": 212,
+    "inStock": true,
+    "tag": "Weekly Deal",
+    "visualForm": "perfume",
+    "imageUrl": "https://cdn.fynd.com/v2/falling-surf-7c8bb8/fyprod/wrkr/products/pictures/item/free/original/000000000493111830/SyLYa7up1Y8-000000000493111830_1.jpg",
+    "galleryImages": [
+      "https://cdn.fynd.com/v2/falling-surf-7c8bb8/fyprod/wrkr/products/pictures/item/free/original/000000000493111830/SyLYa7up1Y8-000000000493111830_1.jpg",
+      "https://cdn.fynd.com/v2/falling-surf-7c8bb8/fyprod/wrkr/products/pictures/item/free/original/000000000493111831/ug5SFcXKJPn-000000000493111831_1.jpg"
+    ],
+    "surfaceTone": "#FDF2F6",
+    "accentTone": "#DB2777",
+    "description": "Playful and exuberant, Toy 2 Bubble Gum Eau de Toilette layers candied citrus, Italian lemon, and bitter orange over a signature bubble gum accord, cinnamon, blueberry, Bulgarian rose, peach, and silky musk.",
+    "howToUse": "Mist lightly onto warm pulse points at the wrists, neck, and collarbones without rubbing.",
+    "keyIngredients": [
+      "Candied Citrus & Italian Lemon",
+      "Bubble Gum Accord & Blueberry",
+      "Bulgarian Rose & Peach Blossom",
+      "Cedarwood & Silky Musk"
+    ],
+    "variants": [
+      {
+        "label": "100 ml",
+        "price": 5916,
+        "mrp": 8700
+      },
+      {
+        "label": "50 ml",
+        "price": 4760,
+        "mrp": 6800
+      }
+    ]
+  },
+  {
+    "id": "bf-2827",
+    "slug": "moschino-toy-2-pearl-edp",
+    "brand": "Moschino",
+    "name": "Toy 2 Pearl Eau de Parfum",
+    "subtitle": "100 ml / 50 ml · Lemon Sorbet, Jasmine, Sea Salt & Cypress",
+    "category": "fragrance",
+    "subCategory": "Eau de Parfum",
+    "price": 6188,
+    "mrp": 9100,
+    "rating": 4.8,
+    "reviewCount": 137,
+    "inStock": true,
+    "tag": "Weekly Deal",
+    "visualForm": "perfume",
+    "imageUrl": "https://cdn.fynd.com/v2/falling-surf-7c8bb8/fyprod/wrkr/products/pictures/item/free/original/000000000494516099/Z9SZBSnSr84-000000000494516099_1.jpg",
+    "galleryImages": [
+      "https://cdn.fynd.com/v2/falling-surf-7c8bb8/fyprod/wrkr/products/pictures/item/free/original/000000000494516099/Z9SZBSnSr84-000000000494516099_1.jpg",
+      "https://cdn.fynd.com/v2/falling-surf-7c8bb8/fyprod/wrkr/products/pictures/item/free/original/000000000494516098/J51J0T7BXGp-000000000494516098_1.jpg"
+    ],
+    "surfaceTone": "#F2F7F9",
+    "accentTone": "#0E7490",
+    "description": "Inspired by Tahitian mother-of-pearl, Toy 2 Pearl Eau de Parfum is an intense genderless creation blending sparkling lemon sorbet and oregano with jasmine, freesia, sand accord, vetiver, and cypress.",
+    "howToUse": "Mist lightly onto warm pulse points at the wrists, neck, and collarbones without rubbing.",
+    "keyIngredients": [
+      "Lemon Sorbet & Oregano",
+      "Jasmine & Freesia",
+      "Warm Sand Accord",
+      "Vetiver, Cypress & Musk"
+    ],
+    "variants": [
+      {
+        "label": "100 ml",
+        "price": 6188,
+        "mrp": 9100
+      },
+      {
+        "label": "50 ml",
+        "price": 5256,
+        "mrp": 7200
+      }
+    ]
+  },
+  {
+    "id": "bf-2828",
+    "slug": "moschino-fresh-couture-edt",
+    "brand": "Moschino",
+    "name": "Fresh Couture Eau de Toilette",
+    "subtitle": "100 ml / 50 ml · Bergamot, Ylang-Ylang, Raspberry & Patchouli",
+    "category": "fragrance",
+    "subCategory": "Eau de Toilette",
+    "price": 4620,
+    "mrp": 6600,
+    "rating": 4.7,
+    "reviewCount": 171,
+    "inStock": true,
+    "tag": "Weekly Deal",
+    "visualForm": "perfume",
+    "imageUrl": "https://cdn.fynd.com/v2/falling-surf-7c8bb8/fyprod/wrkr/products/pictures/item/free/original/000000000491338480/qoFIEIYlr_-000000000491338480_1.jpg",
+    "galleryImages": [
+      "https://cdn.fynd.com/v2/falling-surf-7c8bb8/fyprod/wrkr/products/pictures/item/free/original/000000000491338480/qoFIEIYlr_-000000000491338480_1.jpg",
+      "https://cdn.fynd.com/v2/falling-surf-7c8bb8/fyprod/wrkr/products/pictures/item/free/original/000000000491338479/_M0hR3aBo6-000000000491338479_1.jpg"
+    ],
+    "surfaceTone": "#F0F8FC",
+    "accentTone": "#0284C7",
+    "description": "Playfully presented in Moschino's iconic couture spray bottle, Fresh Couture Eau de Toilette pairs sparkling bergamot, mandarin, and ylang-ylang with juicy raspberry, white peony, clear woods, and patchouli.",
+    "howToUse": "Mist lightly onto warm pulse points at the wrists, neck, and collarbones without rubbing.",
+    "keyIngredients": [
+      "Bergamot & Mandarin",
+      "Ylang-Ylang & White Peony",
+      "Raspberry & Osmanthus",
+      "Clear Woods & Patchouli"
+    ],
+    "variants": [
+      {
+        "label": "100 ml",
+        "price": 4620,
+        "mrp": 6600
+      },
+      {
+        "label": "50 ml",
+        "price": 3300,
+        "mrp": 4400
+      }
+    ]
+  },
+  {
+    "id": "bf-2829",
+    "slug": "moschino-pink-fresh-couture-edt-50ml",
+    "brand": "Moschino",
+    "name": "Pink Fresh Couture Eau de Toilette",
+    "subtitle": "50 ml · Pink Grapefruit, Pomegranate, Rose & Musk",
+    "category": "fragrance",
+    "subCategory": "Eau de Toilette",
+    "price": 3168,
+    "mrp": 4400,
+    "rating": 4.8,
+    "reviewCount": 79,
+    "inStock": true,
+    "tag": "Weekly Deal",
+    "visualForm": "perfume",
+    "imageUrl": "https://cdn.fynd.com/v2/falling-surf-7c8bb8/fyprod/wrkr/products/pictures/item/free/original/000000000491385503/xO_jZPHspym-000000000491385503_1.jpg",
+    "galleryImages": [
+      "https://cdn.fynd.com/v2/falling-surf-7c8bb8/fyprod/wrkr/products/pictures/item/free/original/000000000491385503/xO_jZPHspym-000000000491385503_1.jpg"
+    ],
+    "surfaceTone": "#FDF2F8",
+    "accentTone": "#EC4899",
+    "description": "Pink Fresh Couture Eau de Toilette combines sparkling pink grapefruit, blackcurrant, and lily of the valley with wild rose, pomegranate, pink hyacinth, cedarwood, and soft musk.",
+    "howToUse": "Mist lightly onto warm pulse points at the wrists, neck, and collarbones without rubbing.",
+    "keyIngredients": [
+      "Pink Grapefruit & Blackcurrant",
+      "Wild Rose & Pomegranate",
+      "Pink Hyacinth",
+      "Cedarwood & Musk"
+    ],
+    "variants": [
+      {
+        "label": "50 ml",
+        "price": 3168,
+        "mrp": 4400
+      }
+    ]
+  },
+  {
+    "id": "bf-2830",
+    "slug": "moschino-gold-fresh-couture-edp-100ml",
+    "brand": "Moschino",
+    "name": "Gold Fresh Couture Eau de Parfum",
+    "subtitle": "100 ml · White Peach, Mango, Jasmine & Sandalwood",
+    "category": "fragrance",
+    "subCategory": "Eau de Parfum",
+    "price": 5319,
+    "mrp": 7599,
+    "rating": 4.8,
+    "reviewCount": 92,
+    "inStock": true,
+    "tag": "Weekly Deal",
+    "visualForm": "perfume",
+    "imageUrl": "https://cdn.fynd.com/v2/falling-surf-7c8bb8/fyprod/wrkr/products/pictures/item/free/original/000000000491406070/ZJ9dcfz0C3-000000000491406070_1.jpg",
+    "galleryImages": [
+      "https://cdn.fynd.com/v2/falling-surf-7c8bb8/fyprod/wrkr/products/pictures/item/free/original/000000000491406070/ZJ9dcfz0C3-000000000491406070_1.jpg"
+    ],
+    "surfaceTone": "#FBF7EC",
+    "accentTone": "#B45309",
+    "description": "Gold Fresh Couture Eau de Parfum radiates opulent warmth with white vineyard peach, ripe mango, pear granita, golden jasmine, mahonial orchid, creamy sandalwood, vanilla, and musk.",
+    "howToUse": "Mist lightly onto warm pulse points at the wrists, neck, and collarbones without rubbing.",
+    "keyIngredients": [
+      "White Peach & Mango",
+      "Jasmine & Golden Orchid",
+      "Rhubarb Leaf & Mandarin",
+      "Sandalwood, Vanilla & Musk"
+    ],
+    "variants": [
+      {
+        "label": "100 ml",
+        "price": 5319,
+        "mrp": 7599
+      }
+    ]
+  },
+  {
+    "id": "bf-2831",
+    "slug": "moschino-cheap-and-chic-i-love-love-edt",
+    "brand": "Moschino",
+    "name": "Cheap & Chic I Love Love Eau de Toilette",
+    "subtitle": "100 ml / 30 ml · Grapefruit, Orange, Tea Rose & Cedar",
+    "category": "fragrance",
+    "subCategory": "Eau de Toilette",
+    "price": 5576,
+    "mrp": 8200,
+    "rating": 4.8,
+    "reviewCount": 164,
+    "inStock": true,
+    "tag": "Weekly Deal",
+    "visualForm": "perfume",
+    "imageUrl": "https://cdn.fynd.com/v2/falling-surf-7c8bb8/fyprod/wrkr/products/pictures/item/free/original/000000000490104783/M22gHy1lhz2-000000000490104783_1.jpg",
+    "galleryImages": [
+      "https://cdn.fynd.com/v2/falling-surf-7c8bb8/fyprod/wrkr/products/pictures/item/free/original/000000000490104783/M22gHy1lhz2-000000000490104783_1.jpg"
+    ],
+    "surfaceTone": "#F2F8FC",
+    "accentTone": "#EA580C",
+    "description": "Joyful and sparkling, Cheap & Chic I Love Love bursts open with grapefruit, sweet orange, lemon, and red currant before softening into tea rose, lily of the valley, cinnamon, cedarwood, and musk.",
+    "howToUse": "Mist lightly onto warm pulse points at the wrists, neck, and collarbones without rubbing.",
+    "keyIngredients": [
+      "Grapefruit, Orange & Lemon",
+      "Red Currant & Tea Rose",
+      "Lily of the Valley & Cinnamon",
+      "Cedarwood & Musk"
+    ],
+    "variants": [
+      {
+        "label": "100 ml",
+        "price": 5576,
+        "mrp": 8200
+      },
+      {
+        "label": "30 ml",
+        "price": 2240,
+        "mrp": 3200
+      }
+    ]
+  },
+  {
+    "id": "bf-2832",
+    "slug": "moschino-funny-edt-100ml",
+    "brand": "Moschino",
+    "name": "Funny! Eau de Toilette",
+    "subtitle": "100 ml · Bitter Orange, Green Tea, Jasmine & Amber",
+    "category": "fragrance",
+    "subCategory": "Eau de Toilette",
+    "price": 5740,
+    "mrp": 8200,
+    "rating": 4.7,
+    "reviewCount": 88,
+    "inStock": true,
+    "tag": "Weekly Deal",
+    "visualForm": "perfume",
+    "imageUrl": "https://cdn.fynd.com/v2/falling-surf-7c8bb8/fyprod/wrkr/products/pictures/item/free/original/000000000490482261/mZQJrmSZjgU-000000000490482261_1.jpg",
+    "galleryImages": [
+      "https://cdn.fynd.com/v2/falling-surf-7c8bb8/fyprod/wrkr/products/pictures/item/free/original/000000000490482261/mZQJrmSZjgU-000000000490482261_1.jpg"
+    ],
+    "surfaceTone": "#F0F9F9",
+    "accentTone": "#0F766E",
+    "description": "Moschino Funny! Eau de Toilette is a bright floral fruity scent blending bitter orange, pink pepper, and red currant with refreshing green tea, peony, violet, cedar, moss, and amber.",
+    "howToUse": "Mist lightly onto warm pulse points at the wrists, neck, and collarbones without rubbing.",
+    "keyIngredients": [
+      "Bitter Orange & Pink Pepper",
+      "Green Tea & Jasmine",
+      "Peony & Violet",
+      "Cedar, Oakmoss & Amber"
+    ],
+    "variants": [
+      {
+        "label": "100 ml",
+        "price": 5740,
+        "mrp": 8200
+      }
+    ]
+  },
+  {
+    "id": "bf-2833",
+    "slug": "moschino-cheap-and-chic-edt-100ml",
+    "brand": "Moschino",
+    "name": "Cheap & Chic Eau de Toilette",
+    "subtitle": "100 ml · Bergamot, Yuzu, Cyclamen & Sandalwood",
+    "category": "fragrance",
+    "subCategory": "Eau de Toilette",
+    "price": 5330,
+    "mrp": 8200,
+    "rating": 4.7,
+    "reviewCount": 71,
+    "inStock": true,
+    "tag": "Weekly Deal",
+    "visualForm": "perfume",
+    "imageUrl": "https://cdn.fynd.com/v2/falling-surf-7c8bb8/fyprod/wrkr/products/pictures/item/free/original/000000000490104781/E6zwaonoTS-000000000490104781_1.jpg",
+    "galleryImages": [
+      "https://cdn.fynd.com/v2/falling-surf-7c8bb8/fyprod/wrkr/products/pictures/item/free/original/000000000490104781/E6zwaonoTS-000000000490104781_1.jpg"
+    ],
+    "surfaceTone": "#FAF5F2",
+    "accentTone": "#B91C1C",
+    "description": "The timeless Moschino Cheap & Chic Eau de Toilette pairs lively yuzu, bergamot, and petitgrain with a radiant heart of cyclamen, jasmine, water lily, and rose above warm vanilla, tonka, and sandalwood.",
+    "howToUse": "Mist lightly onto warm pulse points at the wrists, neck, and collarbones without rubbing.",
+    "keyIngredients": [
+      "Yuzu, Bergamot & Petitgrain",
+      "Cyclamen & Water Lily",
+      "Wild Rose & Jasmine",
+      "Vanilla, Tonka & Sandalwood"
+    ],
+    "variants": [
+      {
+        "label": "100 ml",
+        "price": 5330,
+        "mrp": 8200
+      }
+    ]
+  },
+  {
+    "id": "bf-2834",
+    "slug": "moschino-so-real-cheap-and-chic-edt-50ml",
+    "brand": "Moschino",
+    "name": "So Real Cheap & Chic Eau de Toilette",
+    "subtitle": "50 ml · Bitter Orange, Sorbet, Pink Peony & Ambroxan",
+    "category": "fragrance",
+    "subCategory": "Eau de Toilette",
+    "price": 2360,
+    "mrp": 3150,
+    "rating": 4.7,
+    "reviewCount": 44,
+    "inStock": true,
+    "tag": "Weekly Deal",
+    "visualForm": "perfume",
+    "imageUrl": "https://cdn.fynd.com/v2/falling-surf-7c8bb8/fyprod/wrkr/products/pictures/item/free/original/moschino/PDEL23D9FY5-1/0/XrmDr3KNS2-1.jpg",
+    "galleryImages": [
+      "https://cdn.fynd.com/v2/falling-surf-7c8bb8/fyprod/wrkr/products/pictures/item/free/original/moschino/PDEL23D9FY5-1/0/XrmDr3KNS2-1.jpg"
+    ],
+    "surfaceTone": "#F2F8FA",
+    "accentTone": "#DC2626",
+    "description": "So Real Cheap & Chic Eau de Toilette opens with cheerful bitter orange, tangerine, raspberry, and sorbet softening into pink peony, jasmine, magnolia, oakmoss, cedar, and warm ambroxan.",
+    "howToUse": "Mist lightly onto warm pulse points at the wrists, neck, and collarbones without rubbing.",
+    "keyIngredients": [
+      "Bitter Orange & Sorbet",
+      "Raspberry & Tangerine",
+      "Pink Peony & Magnolia",
+      "Cedar, Oakmoss & Ambroxan"
+    ],
+    "variants": [
+      {
+        "label": "50 ml",
+        "price": 2360,
+        "mrp": 3150
+      }
+    ]
+  }
+];
+
+export const PRODUCTS: Product[] = [...CORE_PRODUCTS, ...ALAN_TRUMAN_PRODUCTS, ...LOREAL_PRO_PRODUCTS, ...WELLA_PRO_PRODUCTS, ...MOM_BABY_IMPORT_PRODUCTS, ...TIGI_BED_HEAD_PRODUCTS, ...CERAVE_IMPORT_PRODUCTS, ...SALLY_HANSEN_PRODUCTS, ...BIOTOP_PRODUCTS, ...JIMMY_CHOO_IMPORT_PRODUCTS, ...SUGAR_COSMETICS_PRODUCTS, ...LATTAFA_PRODUCTS, ...FRENCH_AVENUE_PRODUCTS, ...KERASTASE_PRODUCTS, ...WAHL_PRODUCTS, ...SCHWARZKOPF_PRO_IMPORT_PRODUCTS, ...PRADA_IMPORT_PRODUCTS, ...LA_ROCHE_POSAY_IMPORT_PRODUCTS, ...MOROCCANOIL_PRODUCTS, ...CANTU_IMPORT_PRODUCTS, ...THE_ORDINARY_IMPORT_PRODUCTS, ...NARS_PRODUCTS, ...TARTE_PRODUCTS, ...NATASHA_DENONA_PRODUCTS, ...FENTY_BEAUTY_PRODUCTS, ...TOO_FACED_PRODUCTS, ...COLORBAR_IMPORT_PRODUCTS, ...BIGEN_IMPORT_PRODUCTS, ...CETAPHIL_IMPORT_PRODUCTS, ...AVEENO_IMPORT_PRODUCTS, ...CETAPHIL_BABY_IMPORT_PRODUCTS, ...SUAVE_KIDS_IMPORT_PRODUCTS, ...CHICCO_IMPORT_PRODUCTS, ...MANCERA_IMPORT_PRODUCTS, ...MEMO_PARIS_IMPORT_PRODUCTS, ...MONTALE_PARIS_IMPORT_PRODUCTS, ...CASAMORATI_IMPORT_PRODUCTS, ...BVLGARI_IMPORT_PRODUCTS, ...NASOMATTO_IMPORT_PRODUCTS, ...PARFUMS_DE_MARLY_IMPORT_PRODUCTS, ...XERJOFF_IMPORT_PRODUCTS, ...ETAT_LIBRE_DORANGE_IMPORT_PRODUCTS, ...ORTO_PARISI_IMPORT_PRODUCTS, ...NISHANE_IMPORT_PRODUCTS, ...NARCISO_RODRIGUEZ_SEPHORA_IMPORT_PRODUCTS, ...MOSCHINO_SEPHORA_IMPORT_PRODUCTS];
 export const STORES: StoreLocation[] = [
   {
     id: 'store-bandra',

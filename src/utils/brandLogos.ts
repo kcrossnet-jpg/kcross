@@ -1083,6 +1083,15 @@ export const BRAND_LOGO_REGISTRY: Record<string, BrandLogoMeta> = {
     logoUrl: "/assets/brand-logos/narciso-rodriguez.svg",
     showcaseImageUrl: "https://cdn.fynd.com/v2/falling-surf-7c8bb8/fyprod/wrkr/products/pictures/item/free/original/000000000491338572/BUTAJ3wM5S-000000000491338572_1.jpg",
   },
+  moschino: {
+    id: "moschino",
+    primaryColor: "#111111",
+    accentColor: "#B45309",
+    surfaceColor: "#FCF9F4",
+    monogram: "MO",
+    logoUrl: "/assets/brand-logos/moschino.svg",
+    showcaseImageUrl: "https://cdn.fynd.com/v2/falling-surf-7c8bb8/fyprod/wrkr/products/pictures/item/free/original/000000000493111825/MDzMXh_7GLS-000000000493111825_1.jpg",
+  },
 };
 
 export function getBrandLogoMeta(brandId: string): BrandLogoMeta {
