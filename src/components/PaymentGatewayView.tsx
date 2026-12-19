@@ -42,12 +42,6 @@ import {
   validatePaymentDetails,
 } from '../utils/storeLogic';
 import {
-  createPhonePeServerOrder,
-  fetchPhonePeGatewayConfig,
-  openLivePhonePeCheckout,
-  verifyPhonePePaymentOnServer,
-} from '../services/phonepeService';
-import {
   createRazorpayServerOrder,
   fetchRazorpayGatewayConfig,
   openLiveRazorpayCheckout,
@@ -64,7 +58,7 @@ import {
 } from '../utils/googlePayWeb';
 import { buildOrderDeliverySchedule } from '../utils/gmailMime';
 import { ProductArt } from './ProductArt';
-import { GPayLogo, PhonePeLogo, UpiQuickPayButtons } from './UpiAppLogos';
+import { GPayLogo, UpiQuickPayButtons } from './UpiAppLogos';
 
 interface PaymentGatewayViewProps {
   items: CartItem[];
@@ -110,8 +104,7 @@ export const PaymentGatewayView: React.FC<PaymentGatewayViewProps> = ({
   const [codConfirmed, setCodConfirmed] = useState(false);
   const [errors, setErrors] = useState<Record<string, string>>({});
   const [gatewayError, setGatewayError] = useState<string | null>(null);
-  const [gatewayProvider, setGatewayProvider] = useState<'phonepe' | 'razorpay' | 'gpay'>('phonepe');
-  const [phonepeMode, setPhonepeMode] = useState<'live' | 'sandbox'>('sandbox');
+  const [gatewayProvider, setGatewayProvider] = useState<'razorpay' | 'gpay'>('razorpay');
   const [gatewayMode, setGatewayMode] = useState<'live' | 'sandbox'>('sandbox');
   const [gpayMode, setGpayMode] = useState<'live' | 'sandbox'>('sandbox');
   const [gpayMcc, setGpayMcc] = useState('5977');
@@ -127,7 +120,6 @@ export const PaymentGatewayView: React.FC<PaymentGatewayViewProps> = ({
   const [copiedVpa, setCopiedVpa] = useState(false);
   const [launchedUpiApp, setLaunchedUpiApp] = useState<string | null>(null);
   const [activeRazorpayOrderId, setActiveRazorpayOrderId] = useState<string | null>(null);
-  const [activePhonePeOrderId, setActivePhonePeOrderId] = useState<string | null>(null);
   const [qrTxRef, setQrTxRef] = useState<string>(
     () => `KCROSS${Date.now().toString(36).slice(-6).toUpperCase()}`
   );
@@ -142,12 +134,6 @@ export const PaymentGatewayView: React.FC<PaymentGatewayViewProps> = ({
     void fetchRazorpayGatewayConfig().then((cfg) => {
       if (!active) return;
       setGatewayMode(cfg.mode);
-      if (cfg.merchantVpa) setMerchantVpa(cfg.merchantVpa);
-      if (cfg.merchantName) setMerchantName(sanitizeMerchantUpiName(cfg.merchantName));
-    });
-    void fetchPhonePeGatewayConfig().then((cfg) => {
-      if (!active) return;
-      setPhonepeMode(cfg.mode);
       if (cfg.merchantVpa) setMerchantVpa(cfg.merchantVpa);
       if (cfg.merchantName) setMerchantName(sanitizeMerchantUpiName(cfg.merchantName));
     });
@@ -194,7 +180,6 @@ export const PaymentGatewayView: React.FC<PaymentGatewayViewProps> = ({
     setGpayManualConfirmed(false);
     setLaunchedUpiApp(null);
     setActiveRazorpayOrderId(null);
-    setActivePhonePeOrderId(null);
     setQrTxRef(`KCROSS${Date.now().toString(36).slice(-6).toUpperCase()}`);
   }, [totals.total]);
 
@@ -264,12 +249,12 @@ export const PaymentGatewayView: React.FC<PaymentGatewayViewProps> = ({
         payeeName: sanitizeMerchantUpiName(merchantName),
         amountInRupees: totals.total,
         transactionNote: `${sanitizeMerchantUpiName(merchantName)} order`,
-        transactionRef: activePhonePeOrderId ?? activeRazorpayOrderId ?? qrTxRef,
+        transactionRef: activeRazorpayOrderId ?? qrTxRef,
       });
     } catch {
       return '';
     }
-  }, [merchantVpa, merchantName, totals.total, activePhonePeOrderId, activeRazorpayOrderId, qrTxRef]);
+  }, [merchantVpa, merchantName, totals.total, activeRazorpayOrderId, qrTxRef]);
 
   const upiAppLinks = useMemo(() => buildUpiAppDeepLinks(upiUri), [upiUri]);
 
@@ -407,12 +392,7 @@ export const PaymentGatewayView: React.FC<PaymentGatewayViewProps> = ({
             Order <strong className="font-mono-num">{confirmedOrder.orderNumber}</strong> is now at{' '}
             <strong>Placed</strong> stage. Payment reference{' '}
             <strong className="font-mono-num">{confirmedOrder.paymentRef}</strong> recorded
-            {confirmedOrder.phonepeOrderId ? (
-              <>
-                {' '}
-                (PhonePe Order <strong className="font-mono-num">{confirmedOrder.phonepeOrderId}</strong>).
-              </>
-            ) : confirmedOrder.razorpayOrderId ? (
+            {confirmedOrder.razorpayOrderId ? (
               <>
                 {' '}
                 (Razorpay Order <strong className="font-mono-num">{confirmedOrder.razorpayOrderId}</strong>).
@@ -458,16 +438,10 @@ export const PaymentGatewayView: React.FC<PaymentGatewayViewProps> = ({
               </p>
               <p className="font-mono-num text-[#593E43]">
                 Ref:{' '}
-                {confirmedOrder.phonepeTransactionId ||
-                  confirmedOrder.razorpayPaymentId ||
+                {confirmedOrder.razorpayPaymentId ||
                   confirmedOrder.gpayTransactionId ||
                   confirmedOrder.paymentRef}
               </p>
-              {confirmedOrder.phonepeOrderId && (
-                <p className="font-mono-num text-[11px] text-[#755A60]">
-                  PhonePe Order: {confirmedOrder.phonepeOrderId}
-                </p>
-              )}
               {confirmedOrder.razorpayOrderId && (
                 <p className="font-mono-num text-[11px] text-[#755A60]">
                   Razorpay Order: {confirmedOrder.razorpayOrderId}
@@ -618,8 +592,6 @@ export const PaymentGatewayView: React.FC<PaymentGatewayViewProps> = ({
       let paymentRef = generatePaymentReference(method);
       let razorpayOrderId: string | undefined;
       let razorpayPaymentId: string | undefined;
-      let phonepeOrderId: string | undefined;
-      let phonepeTransactionId: string | undefined;
       let gpayTransactionId: string | undefined;
       let gpayInvoiceNo: string | undefined;
 
@@ -700,47 +672,6 @@ export const PaymentGatewayView: React.FC<PaymentGatewayViewProps> = ({
               throw new Error(outcome.message);
             }
           }
-        } else if (gatewayProvider === 'phonepe') {
-          const ppOrder = await createPhonePeServerOrder({
-            amountInRupees: totals.total,
-            receipt: orderNumber,
-            customerName: draft.customerName.trim(),
-            email: draft.email.trim(),
-            method,
-            channel: isQrChannel ? 'upi_qr' : 'standard',
-          });
-
-          setPhonepeMode(ppOrder.mode);
-          setActivePhonePeOrderId(ppOrder.merchantOrderId);
-
-          if (!isQrChannel && ppOrder.mode === 'live' && ppOrder.redirectUrl) {
-            await openLivePhonePeCheckout({
-              redirectUrl: ppOrder.redirectUrl,
-              checkoutScriptUrl: ppOrder.checkoutScriptUrl,
-            });
-            const verified = await verifyPhonePePaymentOnServer({
-              merchantOrderId: ppOrder.merchantOrderId,
-              mode: 'live',
-            });
-            phonepeOrderId = verified.phonepeOrderId;
-            phonepeTransactionId = verified.transactionId;
-            paymentRef = verified.transactionId;
-          } else {
-            const verified = await verifyPhonePePaymentOnServer({
-              merchantOrderId: ppOrder.merchantOrderId,
-              sandboxToken: ppOrder.sandboxToken || '',
-              mode: 'sandbox',
-            });
-            phonepeOrderId = verified.phonepeOrderId;
-            phonepeTransactionId = verified.transactionId;
-            paymentRef = isQrChannel
-              ? `UPIQR-${qrTxRef.slice(-6)}`
-              : verified.transactionId;
-          }
-
-          paymentLabel = isQrChannel
-            ? 'PhonePe UPI QR Instant Pay'
-            : `PhonePe Gateway (${trimmedUpiId || 'UPI'})`;
         } else {
           const orderResponse = await createRazorpayServerOrder({
             amountInRupees: totals.total,
@@ -802,7 +733,7 @@ export const PaymentGatewayView: React.FC<PaymentGatewayViewProps> = ({
 
       const placedAt = new Date().toISOString();
       const placedStep = ORDER_TIMELINE_STEPS[0];
-      const gatewayRefId = phonepeOrderId || razorpayOrderId || gpayInvoiceNo;
+      const gatewayRefId = razorpayOrderId || gpayInvoiceNo;
       const newOrder: OrderRecord = {
         ...(authUserUid ? { uid: authUserUid } : {}),
         orderNumber,
@@ -813,8 +744,6 @@ export const PaymentGatewayView: React.FC<PaymentGatewayViewProps> = ({
         paymentLabel,
         ...(razorpayOrderId ? { razorpayOrderId } : {}),
         ...(razorpayPaymentId ? { razorpayPaymentId } : {}),
-        ...(phonepeOrderId ? { phonepeOrderId } : {}),
-        ...(phonepeTransactionId ? { phonepeTransactionId } : {}),
         ...(gpayTransactionId ? { gpayTransactionId } : {}),
         ...(gpayInvoiceNo ? { gpayInvoiceNo } : {}),
         customerName: draft.customerName.trim(),
@@ -905,7 +834,7 @@ export const PaymentGatewayView: React.FC<PaymentGatewayViewProps> = ({
             <div className="grid grid-cols-1 sm:grid-cols-3 gap-2.5" role="tablist" aria-label="Payment method">
               {(
                 [
-                  { id: 'UPI', label: 'UPI / QR Pay', sub: 'GPay, PhonePe, Paytm', Icon: Smartphone },
+                  { id: 'UPI', label: 'UPI / QR Pay', sub: 'GPay, Paytm, BHIM', Icon: Smartphone },
                   { id: 'Card', label: 'Credit / Debit Card', sub: 'Temporarily unavailable', Icon: CreditCard },
                   { id: 'COD', label: 'Cash on Delivery', sub: 'Zero extra fee', Icon: Banknote },
                 ] as const
@@ -1005,7 +934,7 @@ export const PaymentGatewayView: React.FC<PaymentGatewayViewProps> = ({
                 </div>
               </div>
 
-              {/* Payment Gateway Selector: PhonePe PG vs Razorpay vs Google Pay */}
+              {/* Payment Gateway Selector: Razorpay vs Google Pay */}
               <div className="flex flex-wrap items-center justify-between gap-3 rounded-xl border border-[#EFE3E3] bg-[#FDFBF9] px-3.5 py-2.5 text-xs">
                 <span className="font-semibold text-[#593E43]">Payment Gateway</span>
                 <div
@@ -1013,23 +942,6 @@ export const PaymentGatewayView: React.FC<PaymentGatewayViewProps> = ({
                   role="group"
                   aria-label="Payment gateway provider"
                 >
-                  <button
-                    type="button"
-                    aria-pressed={gatewayProvider === 'phonepe'}
-                    onClick={() => {
-                      setGatewayProvider('phonepe');
-                      setGatewayError(null);
-                      setGpayFallback(null);
-                    }}
-                    className={`inline-flex items-center gap-1.5 rounded-md px-3 py-1.5 whitespace-nowrap transition-colors ${
-                      gatewayProvider === 'phonepe'
-                        ? 'bg-[#5F259F] text-white'
-                        : 'text-[#593E43] hover:text-[#241115]'
-                    }`}
-                  >
-                    <PhonePeLogo className="h-4 w-4" />
-                    <span>PhonePe PG</span>
-                  </button>
                   <button
                     type="button"
                     aria-pressed={gatewayProvider === 'razorpay'}
@@ -1321,7 +1233,7 @@ export const PaymentGatewayView: React.FC<PaymentGatewayViewProps> = ({
                         Scan QR to pay exact order value {formatINR(totals.total)}
                       </p>
                       <p className="text-[#593E43]">
-                        Order amount (<strong className="text-[#241115] tabular-nums">{formatINR(totals.total)}</strong>) is pre-filled automatically in PhonePe, GPay, Paytm, or any UPI app.
+                        Order amount (<strong className="text-[#241115] tabular-nums">{formatINR(totals.total)}</strong>) is pre-filled automatically in GPay, Paytm, or any UPI app.
                       </p>
                     </div>
                     <p className="text-[#755A60]">
@@ -1455,9 +1367,7 @@ export const PaymentGatewayView: React.FC<PaymentGatewayViewProps> = ({
           {(method === 'UPI' || method === 'Card') && (
             <div className="rounded-xl border border-[#EFE3E3] bg-[#FDFBF9] px-4 py-3 flex flex-wrap items-center justify-between gap-2 text-xs">
               <div className="flex items-center gap-2 text-[#241115]">
-                {gatewayProvider === 'phonepe' ? (
-                  <PhonePeLogo className="h-4 w-4" />
-                ) : gatewayProvider === 'gpay' ? (
+                {gatewayProvider === 'gpay' ? (
                   <GPayLogo className="h-4 w-4" />
                 ) : (
                   <Lock className="h-3.5 w-3.5 text-[#1E462A]" aria-hidden="true" />
@@ -1465,35 +1375,25 @@ export const PaymentGatewayView: React.FC<PaymentGatewayViewProps> = ({
                 <span>
                   Processed via{' '}
                   <strong>
-                    {gatewayProvider === 'phonepe'
-                      ? 'PhonePe Gateway'
-                      : gatewayProvider === 'gpay'
-                        ? 'Google Pay (tez.google.com/pay)'
-                        : 'Razorpay Gateway'}
+                    {gatewayProvider === 'gpay'
+                      ? 'Google Pay (tez.google.com/pay)'
+                      : 'Razorpay Gateway'}
                   </strong>{' '}
                   (
-                  {(gatewayProvider === 'phonepe'
-                    ? phonepeMode
-                    : gatewayProvider === 'gpay'
-                      ? gpayMode
-                      : gatewayMode) === 'live'
+                  {(gatewayProvider === 'gpay' ? gpayMode : gatewayMode) === 'live'
                     ? 'Live Checkout'
                     : 'Test Mode · INR'}
                   )
                 </span>
               </div>
-              {(gatewayProvider === 'phonepe'
-                ? activePhonePeOrderId
-                : gatewayProvider === 'gpay'
-                  ? gpayPreview?.invoiceNo
-                  : activeRazorpayOrderId) && (
+              {(gatewayProvider === 'gpay'
+                ? gpayPreview?.invoiceNo
+                : activeRazorpayOrderId) && (
                 <span className="font-mono-num text-[11px] text-[#755A60]">
                   {gatewayProvider === 'gpay' ? 'Invoice:' : 'Order:'}{' '}
-                  {gatewayProvider === 'phonepe'
-                    ? activePhonePeOrderId
-                    : gatewayProvider === 'gpay'
-                      ? gpayPreview?.invoiceNo
-                      : activeRazorpayOrderId}
+                  {gatewayProvider === 'gpay'
+                    ? gpayPreview?.invoiceNo
+                    : activeRazorpayOrderId}
                 </span>
               )}
             </div>
@@ -1514,11 +1414,9 @@ export const PaymentGatewayView: React.FC<PaymentGatewayViewProps> = ({
               type="submit"
               disabled={isProcessing || !orderGate.allowed || !isPaymentMethodAvailable(method)}
               className={`w-full inline-flex items-center justify-center gap-2 rounded-lg px-6 py-3.5 text-sm font-semibold text-white transition-colors disabled:opacity-60 ${
-                method === 'UPI' && gatewayProvider === 'phonepe'
-                  ? 'bg-[#5F259F] hover:bg-[#4A1C7C]'
-                  : method === 'UPI' && gatewayProvider === 'gpay'
-                    ? 'bg-[#1A73E8] hover:bg-[#1557B0]'
-                    : 'bg-[#B91C1C] hover:bg-[#991B1B]'
+                method === 'UPI' && gatewayProvider === 'gpay'
+                  ? 'bg-[#1A73E8] hover:bg-[#1557B0]'
+                  : 'bg-[#B91C1C] hover:bg-[#991B1B]'
               }`}
             >
               <ShieldCheck className="h-4 w-4" aria-hidden="true" />
@@ -1526,11 +1424,9 @@ export const PaymentGatewayView: React.FC<PaymentGatewayViewProps> = ({
                 {isProcessing
                   ? method === 'COD'
                     ? 'Confirming COD Order...'
-                    : gatewayProvider === 'phonepe'
-                      ? 'Verifying PhonePe Payment...'
-                      : gatewayProvider === 'gpay'
-                        ? 'Processing Google Pay...'
-                        : 'Verifying Razorpay Payment...'
+                    : gatewayProvider === 'gpay'
+                      ? 'Processing Google Pay...'
+                      : 'Verifying Razorpay Payment...'
                   : method === 'COD'
                     ? `Confirm & Place Order · ${formatINR(totals.total)}`
                     : gatewayProvider === 'gpay'
@@ -1539,9 +1435,7 @@ export const PaymentGatewayView: React.FC<PaymentGatewayViewProps> = ({
                         : `Pay ${formatINR(totals.total)} via Google Pay`
                       : method === 'UPI' && upiMode === 'qr'
                         ? `Confirm UPI QR Payment · ${formatINR(totals.total)}`
-                        : `Pay ${formatINR(totals.total)} via ${
-                            gatewayProvider === 'phonepe' ? 'PhonePe' : 'Razorpay'
-                          }`}
+                        : `Pay ${formatINR(totals.total)} via Razorpay`}
               </span>
             </button>
             <p className="text-[11px] text-[#755A60] text-center">

@@ -1,32 +1,7 @@
 import React from 'react';
 import { UpiAppDeepLinks } from '../utils/storeLogic';
 
-export type UpiBrandApp = 'PhonePe' | 'GPay' | 'Paytm';
-
-export function PhonePeLogo({ className = 'h-9 w-9' }: { className?: string }) {
-  return (
-    <svg
-      viewBox="0 0 36 36"
-      className={`${className} shrink-0`}
-      role="img"
-      aria-label="PhonePe logo"
-    >
-      <circle cx="18" cy="18" r="17" fill="#5F259F" />
-      <path
-        d="M21.2 12.1 C19.8 8.9 16.7 7.2 13.7 7.35 C12.45 7.42 11.7 8.35 12.12 9.35 C12.5 10.2 13.5 10.45 14.45 10.05 C15.95 9.42 17.65 10.35 18.85 12.1 Z"
-        fill="#FFFFFF"
-      />
-      <path
-        d="M9.6 13.2 H26.4 M21.3 13.2 V26.3 M13.1 13.2 V17.5 C13.1 20.8 15.6 22.3 18.5 22.3 C19.7 22.3 20.7 21.9 21.3 21.2"
-        fill="none"
-        stroke="#FFFFFF"
-        strokeWidth="2.55"
-        strokeLinecap="round"
-        strokeLinejoin="round"
-      />
-    </svg>
-  );
-}
+export type UpiBrandApp = 'GPay' | 'Paytm';
 
 export function GPayLogo({ className = 'h-9 w-9' }: { className?: string }) {
   return (
@@ -99,20 +74,12 @@ interface UpiQuickPayButtonsProps {
 
 const UPI_BUTTONS: ReadonlyArray<{
   id: UpiBrandApp;
-  linkKey: keyof Pick<UpiAppDeepLinks, 'phonepe' | 'gpay' | 'paytm'>;
+  linkKey: keyof Pick<UpiAppDeepLinks, 'gpay' | 'paytm'>;
   subtitle: string;
   activeClass: string;
   hoverClass: string;
   renderLogo: () => React.ReactNode;
 }> = [
-  {
-    id: 'PhonePe',
-    linkKey: 'phonepe',
-    subtitle: 'Pay UPI',
-    activeClass: 'border-[#5F259F] bg-[#FAF5FF] ring-1 ring-[#5F259F]/35',
-    hoverClass: 'hover:border-[#5F259F] hover:bg-[#FAF5FF]/70',
-    renderLogo: () => <PhonePeLogo className="h-9 w-9" />,
-  },
   {
     id: 'GPay',
     linkKey: 'gpay',
@@ -147,7 +114,7 @@ export const UpiQuickPayButtons: React.FC<UpiQuickPayButtonsProps> = ({
           {formattedAmount} pre-filled
         </span>
       </div>
-      <div className="grid grid-cols-3 gap-2">
+      <div className="grid grid-cols-2 gap-2">
         {UPI_BUTTONS.map(({ id, linkKey, subtitle, activeClass, hoverClass, renderLogo }) => {
           const isSelected = activeApp === id;
           return (

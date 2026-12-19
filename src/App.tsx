@@ -522,8 +522,6 @@ export default function App() {
         paymentLabel: scopedOrder.paymentLabel,
         razorpayOrderId: scopedOrder.razorpayOrderId,
         razorpayPaymentId: scopedOrder.razorpayPaymentId,
-        phonepeOrderId: scopedOrder.phonepeOrderId,
-        phonepeTransactionId: scopedOrder.phonepeTransactionId,
         gpayTransactionId: scopedOrder.gpayTransactionId,
         gpayInvoiceNo: scopedOrder.gpayInvoiceNo,
         statusHistory: scopedOrder.statusHistory,

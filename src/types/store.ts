@@ -225,44 +225,6 @@ export interface RazorpayVerifyResponse {
   status: 'paid';
 }
 
-export interface PhonePeGatewayConfigResponse {
-  ok: boolean;
-  configured: boolean;
-  mode: 'live' | 'sandbox';
-  env: 'production' | 'sandbox';
-  clientVersion: number;
-  checkoutScriptUrl: string;
-  currency: 'INR';
-  merchantVpa?: string;
-  merchantName?: string;
-}
-
-export interface PhonePeCreateOrderResponse {
-  ok: boolean;
-  mode: 'live' | 'sandbox';
-  env: 'production' | 'sandbox';
-  checkoutScriptUrl: string;
-  merchantOrderId: string;
-  orderId: string;
-  amount: number;
-  currency: 'INR';
-  state: 'PENDING' | 'COMPLETED' | 'FAILED';
-  redirectUrl?: string;
-  expireAt?: number;
-  sandboxToken?: string;
-  notice?: string;
-}
-
-export interface PhonePeVerifyResponse {
-  ok: boolean;
-  verified: boolean;
-  mode: 'live' | 'sandbox';
-  merchantOrderId: string;
-  phonepeOrderId: string;
-  transactionId: string;
-  state: 'COMPLETED';
-}
-
 export interface GooglePayGatewayConfigResponse {
   ok: boolean;
   supportedMethod: 'https://tez.google.com/pay';
@@ -285,8 +247,6 @@ export interface OrderRecord {
   paymentLabel?: string;
   razorpayOrderId?: string;
   razorpayPaymentId?: string;
-  phonepeOrderId?: string;
-  phonepeTransactionId?: string;
   gpayTransactionId?: string;
   gpayInvoiceNo?: string;
   customerName: string;

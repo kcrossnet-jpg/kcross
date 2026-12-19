@@ -539,8 +539,6 @@ export type OrderMetadataOverride = Partial<
     | 'paymentLabel'
     | 'razorpayOrderId'
     | 'razorpayPaymentId'
-    | 'phonepeOrderId'
-    | 'phonepeTransactionId'
     | 'gpayTransactionId'
     | 'gpayInvoiceNo'
     | 'statusHistory'
@@ -584,10 +582,6 @@ export function selectUserOnlyOrders(input: {
         ...(override.paymentLabel ? { paymentLabel: override.paymentLabel } : {}),
         ...(override.razorpayOrderId ? { razorpayOrderId: override.razorpayOrderId } : {}),
         ...(override.razorpayPaymentId ? { razorpayPaymentId: override.razorpayPaymentId } : {}),
-        ...(override.phonepeOrderId ? { phonepeOrderId: override.phonepeOrderId } : {}),
-        ...(override.phonepeTransactionId
-          ? { phonepeTransactionId: override.phonepeTransactionId }
-          : {}),
         ...(override.gpayTransactionId ? { gpayTransactionId: override.gpayTransactionId } : {}),
         ...(override.gpayInvoiceNo ? { gpayInvoiceNo: override.gpayInvoiceNo } : {}),
         ...(override.statusHistory ? { statusHistory: override.statusHistory } : {}),
@@ -1172,7 +1166,6 @@ export function buildUpiPaymentUri(params: {
 
 export interface UpiAppDeepLinks {
   all: string;
-  phonepe: string;
   gpay: string;
   paytm: string;
   bhim: string;
@@ -1189,7 +1182,6 @@ export function buildUpiAppDeepLinks(upiUri: string): UpiAppDeepLinks | null {
   }
   return {
     all: `upi://pay?${query}`,
-    phonepe: `phonepe://pay?${query}`,
     gpay: `tez://upi/pay?${query}`,
     paytm: `paytmmp://pay?${query}`,
     bhim: `upi://pay?${query}`,
