@@ -49,7 +49,9 @@ export default defineConfig(({mode}) => {
     verifiedLocalFallback
   );
 
-  const localFirebaseConfig = runtimeEnvConfig;
+  const localFirebaseConfig = fs.existsSync(localConfigPath)
+    ? resolveFirebaseConfig(appletJson, runtimeEnvConfig)
+    : runtimeEnvConfig;
 
   return {
     define: {

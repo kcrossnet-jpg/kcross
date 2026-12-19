@@ -6,8 +6,8 @@ import { mapEnvToRawFirebaseConfig, resolveFirebaseConfig } from './utils/fireba
 const localFallback = __LOCAL_FIREBASE_CONFIG__ || {};
 
 const resolved = resolveFirebaseConfig(
-  mapEnvToRawFirebaseConfig(import.meta.env as unknown as Record<string, unknown>),
-  localFallback
+  localFallback,
+  mapEnvToRawFirebaseConfig(import.meta.env as unknown as Record<string, unknown>)
 );
 
 const firebaseConfig = {

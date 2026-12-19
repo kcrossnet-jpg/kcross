@@ -1074,6 +1074,15 @@ export const BRAND_LOGO_REGISTRY: Record<string, BrandLogoMeta> = {
     logoUrl: "/assets/brand-logos/nishane.svg",
     showcaseImageUrl: "https://cdn.shopify.com/s/files/1/0504/5239/8270/products/Ani.jpg",
   },
+  "narciso-rodriguez": {
+    id: "narciso-rodriguez",
+    primaryColor: "#1C1618",
+    accentColor: "#B76E79",
+    surfaceColor: "#FBF4F5",
+    monogram: "NR",
+    logoUrl: "/assets/brand-logos/narciso-rodriguez.svg",
+    showcaseImageUrl: "https://cdn.fynd.com/v2/falling-surf-7c8bb8/fyprod/wrkr/products/pictures/item/free/original/000000000491338572/BUTAJ3wM5S-000000000491338572_1.jpg",
+  },
 };
 
 export function getBrandLogoMeta(brandId: string): BrandLogoMeta {

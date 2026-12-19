@@ -400,7 +400,7 @@ test('every brand on Brands page and every product brand has a registered logo s
   const { BRANDS, PRODUCTS } = await import('../data/catalog');
   const { BRAND_LOGO_REGISTRY, getBrandLogoMeta } = await import('./brandLogos');
 
-  assert.equal(BRANDS.length, 118);
+  assert.equal(BRANDS.length, 119);
   for (const brand of BRANDS) {
     assert.ok(
       BRAND_LOGO_REGISTRY[brand.id],
@@ -503,8 +503,8 @@ test('all 15 + 50 imported fragrance products from CSV exist in Fragrance depart
     'Gift Sets',
   ]);
   const fragranceProducts = filterProducts(PRODUCTS, { category: 'fragrance' });
-  assert.equal(PRODUCTS.length, 2651);
-  assert.equal(fragranceProducts.length, 1083);
+  assert.equal(PRODUCTS.length, 2671);
+  assert.equal(fragranceProducts.length, 1103);
 
   for (const handle of [...batch1Handles, ...batch2Handles]) {
     const product = PRODUCTS.find((p) => p.slug === handle);
@@ -4616,11 +4616,11 @@ test('Google Pay (https://tez.google.com/pay) Web Payment Request instruments, G
   assert.ok(fallbackOutcome.deeplinkUrl.startsWith('gpay://upi/pay?'));
 });
 
-test('last 295 fragrance imports across Paco Rabanne, Amouage, Dior, Gucci, Narciso Rodriguez, and Moschino are completely removed along with empty brands', async () => {
+test('removed fragrance imports stay absent while Narciso Rodriguez (20 Fragrance items with live images, 25%-35% off MRP) is active with logo and auto-department', async () => {
   const fs = await import('node:fs');
   const path = await import('node:path');
   const catalog = (await import('../data/catalog')) as Record<string, unknown>;
-  const { BRANDS } = await import('../data/catalog');
+  const { BRANDS, NARCISO_RODRIGUEZ_SEPHORA_IMPORT_PRODUCTS } = await import('../data/catalog');
   const { BRAND_LOGO_REGISTRY } = await import('./brandLogos');
   const { resolveBrandAutoDepartment } = await import('./storeLogic');
 
@@ -4629,14 +4629,13 @@ test('last 295 fragrance imports across Paco Rabanne, Amouage, Dior, Gucci, Narc
     'AMOUAGE_TIRA_IMPORT_PRODUCTS',
     'DIOR_SEPHORA_IMPORT_PRODUCTS',
     'GUCCI_SEPHORA_IMPORT_PRODUCTS',
-    'NARCISO_RODRIGUEZ_SEPHORA_IMPORT_PRODUCTS',
     'MOSCHINO_SEPHORA_IMPORT_PRODUCTS',
   ]) {
     assert.equal(catalog[removedExport], undefined, `Export ${removedExport} should be removed`);
   }
 
-  // Confirm all bf-2804..bf-3098 IDs from the removed batch are absent
-  for (let n = 2804; n <= 3098; n += 1) {
+  // Confirm bf-2824..bf-3098 IDs from the removed batch remain absent
+  for (let n = 2824; n <= 3098; n += 1) {
     assert.equal(
       PRODUCTS.some((p) => p.id === `bf-${n}`),
       false,
@@ -4644,10 +4643,9 @@ test('last 295 fragrance imports across Paco Rabanne, Amouage, Dior, Gucci, Narc
     );
   }
 
-  // Confirm empty brands Gucci, Narciso Rodriguez, and Moschino are completely removed
+  // Confirm empty brands Gucci and Moschino remain removed
   for (const removedBrand of [
     { id: 'gucci', name: 'Gucci' },
-    { id: 'narciso-rodriguez', name: 'Narciso Rodriguez' },
     { id: 'moschino', name: 'Moschino' },
   ]) {
     assert.equal(filterProducts(PRODUCTS, { category: 'all', brand: removedBrand.name }).length, 0);
@@ -4656,6 +4654,32 @@ test('last 295 fragrance imports across Paco Rabanne, Amouage, Dior, Gucci, Narc
     assert.equal(
       fs.existsSync(path.join(process.cwd(), 'public', 'assets', 'brand-logos', `${removedBrand.id}.svg`)),
       false
+    );
+  }
+
+  // Confirm Narciso Rodriguez is registered with SVG logo, auto-selects Fragrance, has live HTTPS images, and 25%-35% MRP discounts
+  assert.equal(NARCISO_RODRIGUEZ_SEPHORA_IMPORT_PRODUCTS.length, 20);
+  assert.equal(BRANDS.some((b) => b.id === 'narciso-rodriguez' && b.name === 'Narciso Rodriguez'), true);
+  assert.ok(BRAND_LOGO_REGISTRY['narciso-rodriguez']);
+  assert.equal(
+    fs.existsSync(path.join(process.cwd(), 'public', 'assets', 'brand-logos', 'narciso-rodriguez.svg')),
+    true
+  );
+  const nrProducts = filterProducts(PRODUCTS, { category: 'all', brand: 'Narciso Rodriguez' });
+  assert.equal(nrProducts.length, 20);
+  assert.equal(resolveBrandAutoDepartment(PRODUCTS, 'Narciso Rodriguez'), 'fragrance');
+  for (const item of nrProducts) {
+    assert.equal(item.category, 'fragrance');
+    assert.ok(item.imageUrl && item.imageUrl.startsWith('https://'), `Missing live HTTPS imageUrl for ${item.slug}`);
+    assert.ok(
+      Array.isArray(item.galleryImages) && item.galleryImages.length > 0 && item.galleryImages[0].startsWith('https://'),
+      `Missing galleryImages for ${item.slug}`
+    );
+    assert.ok(item.mrp != null && item.mrp > 0, `Expected positive MRP for ${item.slug}`);
+    const discountPct = ((item.mrp - item.price) / item.mrp) * 100;
+    assert.ok(
+      discountPct >= 24.99 && discountPct <= 35.01,
+      `Expected 25%-35% discount for ${item.slug}, got ${discountPct.toFixed(2)}%`
     );
   }
 
@@ -4670,7 +4694,7 @@ test('last 295 fragrance imports across Paco Rabanne, Amouage, Dior, Gucci, Narc
     assert.equal(resolveBrandAutoDepartment(PRODUCTS, brand), 'fragrance');
   }
 
-  assert.equal(PRODUCTS.length, 2651);
+  assert.equal(PRODUCTS.length, 2671);
   assert.equal(new Set(PRODUCTS.map((p) => p.id)).size, PRODUCTS.length);
   assert.equal(new Set(PRODUCTS.map((p) => p.slug)).size, PRODUCTS.length);
 });

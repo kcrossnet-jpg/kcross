@@ -1005,6 +1005,14 @@ export const BRANDS: BrandInfo[] = [
     specialty: 'Istanbul’s celebrated haute parfumerie famed for long-lasting Extrait de Parfum creations blending East and West',
     highlight: 'Ani, Hacivat, Wūlóng Chá & Hundred Silent Ways',
   },
+  {
+    id: 'narciso-rodriguez',
+    name: 'Narciso Rodriguez',
+    origin: 'New York, USA',
+    tier: 'Luxury',
+    specialty: 'Modern architectural perfumery centered on signature heart of musc layered with luminous florals and warm woods',
+    highlight: 'For Her, Pure Musc, All of Me & Bleu Noir',
+  },
 ];
 
 const CORE_PRODUCTS: Product[] = [
@@ -89739,7 +89747,750 @@ export const NISHANE_IMPORT_PRODUCTS: Product[] = [
   }
 ];
 
-export const PRODUCTS: Product[] = [...CORE_PRODUCTS, ...ALAN_TRUMAN_PRODUCTS, ...LOREAL_PRO_PRODUCTS, ...WELLA_PRO_PRODUCTS, ...MOM_BABY_IMPORT_PRODUCTS, ...TIGI_BED_HEAD_PRODUCTS, ...CERAVE_IMPORT_PRODUCTS, ...SALLY_HANSEN_PRODUCTS, ...BIOTOP_PRODUCTS, ...JIMMY_CHOO_IMPORT_PRODUCTS, ...SUGAR_COSMETICS_PRODUCTS, ...LATTAFA_PRODUCTS, ...FRENCH_AVENUE_PRODUCTS, ...KERASTASE_PRODUCTS, ...WAHL_PRODUCTS, ...SCHWARZKOPF_PRO_IMPORT_PRODUCTS, ...PRADA_IMPORT_PRODUCTS, ...LA_ROCHE_POSAY_IMPORT_PRODUCTS, ...MOROCCANOIL_PRODUCTS, ...CANTU_IMPORT_PRODUCTS, ...THE_ORDINARY_IMPORT_PRODUCTS, ...NARS_PRODUCTS, ...TARTE_PRODUCTS, ...NATASHA_DENONA_PRODUCTS, ...FENTY_BEAUTY_PRODUCTS, ...TOO_FACED_PRODUCTS, ...COLORBAR_IMPORT_PRODUCTS, ...BIGEN_IMPORT_PRODUCTS, ...CETAPHIL_IMPORT_PRODUCTS, ...AVEENO_IMPORT_PRODUCTS, ...CETAPHIL_BABY_IMPORT_PRODUCTS, ...SUAVE_KIDS_IMPORT_PRODUCTS, ...CHICCO_IMPORT_PRODUCTS, ...MANCERA_IMPORT_PRODUCTS, ...MEMO_PARIS_IMPORT_PRODUCTS, ...MONTALE_PARIS_IMPORT_PRODUCTS, ...CASAMORATI_IMPORT_PRODUCTS, ...BVLGARI_IMPORT_PRODUCTS, ...NASOMATTO_IMPORT_PRODUCTS, ...PARFUMS_DE_MARLY_IMPORT_PRODUCTS, ...XERJOFF_IMPORT_PRODUCTS, ...ETAT_LIBRE_DORANGE_IMPORT_PRODUCTS, ...ORTO_PARISI_IMPORT_PRODUCTS, ...NISHANE_IMPORT_PRODUCTS];
+export const NARCISO_RODRIGUEZ_SEPHORA_IMPORT_PRODUCTS: Product[] = [
+  {
+    "id": "bf-2804",
+    "slug": "narciso-rodriguez-rose-musc-intense-edp-100ml",
+    "brand": "Narciso Rodriguez",
+    "name": "Rose Musc Intense Eau de Parfum (100 ml)",
+    "subtitle": "100 ml · Moroccan Rose, Signature Musk & Woody Spices",
+    "category": "fragrance",
+    "subCategory": "Eau de Parfum",
+    "price": 8400,
+    "mrp": 12000,
+    "rating": 4.8,
+    "reviewCount": 64,
+    "inStock": true,
+    "tag": "Weekly Deal",
+    "visualForm": "perfume",
+    "imageUrl": "https://cdn.shopify.com/s/files/1/0553/6858/1293/files/Rose_musc_intense_woman_EDP_100_ml_Double.jpg?v=1781342982",
+    "galleryImages": [
+      "https://cdn.shopify.com/s/files/1/0553/6858/1293/files/Rose_musc_intense_woman_EDP_100_ml_Double.jpg?v=1781342982"
+    ],
+    "surfaceTone": "#FBF4F5",
+    "accentTone": "#B76E79",
+    "description": "Rose Musc Intense by Narciso Rodriguez is a floral woody musk Eau de Parfum opening with Moroccan rose, cloves, cinnamon, and peony over a sensual heart of musk and a warm base of woody notes, patchouli, saffron, black pepper, and labdanum.",
+    "howToUse": "Mist lightly onto warm pulse points at the wrists, neck, and collarbones without rubbing.",
+    "keyIngredients": [
+      "Moroccan Rose & Peony",
+      "Cloves & Cinnamon",
+      "Signature Musk Heart",
+      "Woody Notes, Patchouli & Saffron"
+    ],
+    "variants": [
+      {
+        "label": "100 ml",
+        "price": 8400,
+        "mrp": 12000
+      }
+    ]
+  },
+  {
+    "id": "bf-2805",
+    "slug": "narciso-rodriguez-wild-tuberose-edp-intense-100ml",
+    "brand": "Narciso Rodriguez",
+    "name": "Wild Tuberose Eau de Parfum Intense (100 ml)",
+    "subtitle": "100 ml · Peach, Jasmine Tea, Tuberose & Signature Musk",
+    "category": "fragrance",
+    "subCategory": "Eau de Parfum",
+    "price": 13790,
+    "mrp": 19700,
+    "rating": 4.9,
+    "reviewCount": 41,
+    "inStock": true,
+    "tag": "Weekly Deal",
+    "visualForm": "perfume",
+    "imageUrl": "https://cdn.shopify.com/s/files/1/0553/6858/1293/files/WildTuberoseEDPIntense100ml.png?v=1792071106",
+    "galleryImages": [
+      "https://cdn.shopify.com/s/files/1/0553/6858/1293/files/WildTuberoseEDPIntense100ml.png?v=1792071106"
+    ],
+    "surfaceTone": "#FBF4F5",
+    "accentTone": "#B76E79",
+    "description": "Part of the Les Transparences collection, Wild Tuberose Eau de Parfum Intense pairs Narciso Rodriguez's signature musc with night-blooming wild tuberose, jasmine tea, fresh white peach, amber, and cedarwood.",
+    "howToUse": "Mist lightly onto warm pulse points at the wrists, neck, and collarbones without rubbing.",
+    "keyIngredients": [
+      "White Peach & Jasmine Tea",
+      "Wild Tuberose & Jasmine",
+      "Signature Musk",
+      "Amber & Cedarwood"
+    ],
+    "variants": [
+      {
+        "label": "100 ml",
+        "price": 13790,
+        "mrp": 19700
+      }
+    ]
+  },
+  {
+    "id": "bf-2806",
+    "slug": "narciso-rodriguez-radiant-magnolia-edp-intense-100ml",
+    "brand": "Narciso Rodriguez",
+    "name": "Radiant Magnolia Eau de Parfum Intense (100 ml)",
+    "subtitle": "100 ml · Bergamot, Magnolia, Rose & Osmanthus",
+    "category": "fragrance",
+    "subCategory": "Eau de Parfum",
+    "price": 13396,
+    "mrp": 19700,
+    "rating": 4.8,
+    "reviewCount": 38,
+    "inStock": true,
+    "tag": "Weekly Deal",
+    "visualForm": "perfume",
+    "imageUrl": "https://cdn.shopify.com/s/files/1/0553/6858/1293/files/RadiantMagnoliaEDPIntense100ml.png?v=1792071404",
+    "galleryImages": [
+      "https://cdn.shopify.com/s/files/1/0553/6858/1293/files/RadiantMagnoliaEDPIntense100ml.png?v=1792071404"
+    ],
+    "surfaceTone": "#FBF4F5",
+    "accentTone": "#B76E79",
+    "description": "A luminous floral Eau de Parfum Intense from the Les Transparences collection blending ginger, bergamot, and ambrette seed with radiant magnolia petals, rose absolute, signature musc, osmanthus, and akigalawood.",
+    "howToUse": "Mist lightly onto warm pulse points at the wrists, neck, and collarbones without rubbing.",
+    "keyIngredients": [
+      "Bergamot, Ginger & Ambrette",
+      "Magnolia & Rose Absolute",
+      "Signature Musk",
+      "Osmanthus & Akigalawood"
+    ],
+    "variants": [
+      {
+        "label": "100 ml",
+        "price": 13396,
+        "mrp": 19700
+      }
+    ]
+  },
+  {
+    "id": "bf-2807",
+    "slug": "narciso-rodriguez-rose-epicee-edp-intense-100ml",
+    "brand": "Narciso Rodriguez",
+    "name": "Rose Épicée Eau de Parfum Intense (100 ml)",
+    "subtitle": "100 ml · Bulgarian Rose, Cardamom, Davana & Amber",
+    "category": "fragrance",
+    "subCategory": "Eau de Parfum",
+    "price": 12805,
+    "mrp": 19700,
+    "rating": 4.9,
+    "reviewCount": 35,
+    "inStock": true,
+    "tag": "Weekly Deal",
+    "visualForm": "perfume",
+    "imageUrl": "https://cdn.shopify.com/s/files/1/0553/6858/1293/files/RoseEpiceeEDPIntense100ml.png?v=1792071405",
+    "galleryImages": [
+      "https://cdn.shopify.com/s/files/1/0553/6858/1293/files/RoseEpiceeEDPIntense100ml.png?v=1792071405"
+    ],
+    "surfaceTone": "#FBF4F5",
+    "accentTone": "#B76E79",
+    "description": "Rose Épicée Eau de Parfum Intense weaves precious Bulgarian rose petals and signature Narciso Rodriguez musc with mandarin water, spiced cardamom, fruity davana, warm tonka bean, rich patchouli, and amber.",
+    "howToUse": "Mist lightly onto warm pulse points at the wrists, neck, and collarbones without rubbing.",
+    "keyIngredients": [
+      "Mandarin Water & Cardamom",
+      "Bulgarian Rose & Davana",
+      "Signature Musk",
+      "Tonka Bean, Patchouli & Amber"
+    ],
+    "variants": [
+      {
+        "label": "100 ml",
+        "price": 12805,
+        "mrp": 19700
+      }
+    ]
+  },
+  {
+    "id": "bf-2808",
+    "slug": "narciso-rodriguez-for-her-edt-50ml",
+    "brand": "Narciso Rodriguez",
+    "name": "For Her Eau de Toilette (50 ml)",
+    "subtitle": "50 ml · Osmanthus, Orange Blossom, Musk & Vetiver",
+    "category": "fragrance",
+    "subCategory": "Eau de Toilette",
+    "price": 6300,
+    "mrp": 8400,
+    "rating": 4.8,
+    "reviewCount": 182,
+    "inStock": true,
+    "tag": "Weekly Deal",
+    "visualForm": "perfume",
+    "imageUrl": "https://cdn.fynd.com/v2/falling-surf-7c8bb8/fyprod/wrkr/products/pictures/item/free/original/000000000491338567/UX0lwSLAd-000000000491338567_1.jpg",
+    "galleryImages": [
+      "https://cdn.fynd.com/v2/falling-surf-7c8bb8/fyprod/wrkr/products/pictures/item/free/original/000000000491338567/UX0lwSLAd-000000000491338567_1.jpg"
+    ],
+    "surfaceTone": "#FBF4F5",
+    "accentTone": "#1C1618",
+    "description": "The iconic Narciso Rodriguez For Her Eau de Toilette contrasts luminous osmanthus and orange blossom with a signature heart of musc, amberlyn, vetiver, and patchouli.",
+    "howToUse": "Mist lightly onto warm pulse points at the wrists, neck, and collarbones without rubbing.",
+    "keyIngredients": [
+      "Osmanthus & Orange Blossom",
+      "Signature Musk Heart",
+      "Amberlyn",
+      "Vetiver & Patchouli"
+    ],
+    "variants": [
+      {
+        "label": "50 ml",
+        "price": 6300,
+        "mrp": 8400
+      }
+    ]
+  },
+  {
+    "id": "bf-2809",
+    "slug": "narciso-rodriguez-for-her-edp-50ml",
+    "brand": "Narciso Rodriguez",
+    "name": "For Her Eau de Parfum (50 ml)",
+    "subtitle": "50 ml · Rose, Peach Pulp, Musk & Sandalwood",
+    "category": "fragrance",
+    "subCategory": "Eau de Parfum",
+    "price": 6984,
+    "mrp": 9700,
+    "rating": 4.9,
+    "reviewCount": 214,
+    "inStock": true,
+    "tag": "Weekly Deal",
+    "visualForm": "perfume",
+    "imageUrl": "https://cdn.fynd.com/v2/falling-surf-7c8bb8/fyprod/wrkr/products/pictures/item/free/original/000000000491338572/BUTAJ3wM5S-000000000491338572_1.jpg",
+    "galleryImages": [
+      "https://cdn.fynd.com/v2/falling-surf-7c8bb8/fyprod/wrkr/products/pictures/item/free/original/000000000491338572/BUTAJ3wM5S-000000000491338572_1.jpg"
+    ],
+    "surfaceTone": "#FBF4F5",
+    "accentTone": "#D49AA5",
+    "description": "For Her Eau de Parfum wraps the signature heart of musc in velvety rose, juicy peach pulp, soft amber, patchouli, and warm sandalwood.",
+    "howToUse": "Mist lightly onto warm pulse points at the wrists, neck, and collarbones without rubbing.",
+    "keyIngredients": [
+      "Rose & Peach Pulp",
+      "Signature Musk Heart",
+      "Soft Amber",
+      "Patchouli & Sandalwood"
+    ],
+    "variants": [
+      {
+        "label": "50 ml",
+        "price": 6984,
+        "mrp": 9700
+      }
+    ]
+  },
+  {
+    "id": "bf-2810",
+    "slug": "narciso-rodriguez-for-her-pure-musc-edp-50ml",
+    "brand": "Narciso Rodriguez",
+    "name": "For Her Pure Musc Eau de Parfum (50 ml)",
+    "subtitle": "50 ml · White Floral Bouquet, Musk & Cashmeran",
+    "category": "fragrance",
+    "subCategory": "Eau de Parfum",
+    "price": 7210,
+    "mrp": 10300,
+    "rating": 4.9,
+    "reviewCount": 146,
+    "inStock": true,
+    "tag": "Weekly Deal",
+    "visualForm": "perfume",
+    "imageUrl": "https://cdn.fynd.com/v2/falling-surf-7c8bb8/fyprod/wrkr/products/pictures/item/free/original/000000000491517370/V5OwR1In8v8-000000000491517370_1.jpg",
+    "galleryImages": [
+      "https://cdn.fynd.com/v2/falling-surf-7c8bb8/fyprod/wrkr/products/pictures/item/free/original/000000000491517370/V5OwR1In8v8-000000000491517370_1.jpg"
+    ],
+    "surfaceTone": "#F8F6F7",
+    "accentTone": "#1C1618",
+    "description": "Pure Musc Eau de Parfum celebrates the essence of Narciso Rodriguez's musc heart, elevated by a radiant white floral bouquet and grounded in warm cashmeran woods.",
+    "howToUse": "Wear alone or layer beneath other For Her fragrances on pulse points.",
+    "keyIngredients": [
+      "White Floral Bouquet",
+      "Pure Musk Heart",
+      "Cashmeran",
+      "Soft Woody Accord"
+    ],
+    "variants": [
+      {
+        "label": "50 ml",
+        "price": 7210,
+        "mrp": 10300
+      }
+    ]
+  },
+  {
+    "id": "bf-2811",
+    "slug": "narciso-rodriguez-for-her-musc-noir-rose-edp-100ml",
+    "brand": "Narciso Rodriguez",
+    "name": "For Her Musc Noir Rose Eau de Parfum (100 ml)",
+    "subtitle": "100 ml · Plum, Tuberose, Rose & Vanilla Musk",
+    "category": "fragrance",
+    "subCategory": "Eau de Parfum",
+    "price": 8772,
+    "mrp": 12900,
+    "rating": 4.9,
+    "reviewCount": 118,
+    "inStock": true,
+    "tag": "Weekly Deal",
+    "visualForm": "perfume",
+    "imageUrl": "https://cdn.fynd.com/v2/falling-surf-7c8bb8/fyprod/wrkr/products/pictures/item/free/original/000000000493235370/CIicnGcR218-000000000493235370_1.jpg",
+    "galleryImages": [
+      "https://cdn.fynd.com/v2/falling-surf-7c8bb8/fyprod/wrkr/products/pictures/item/free/original/000000000493235370/CIicnGcR218-000000000493235370_1.jpg"
+    ],
+    "surfaceTone": "#FBF4F5",
+    "accentTone": "#8E3B52",
+    "description": "For Her Musc Noir Rose Eau de Parfum blends juicy plum, pink peppercorn, and bergamot with a rich bouquet of tuberose and rose over signature musc and oriental vanilla.",
+    "howToUse": "Mist lightly onto warm pulse points at the wrists, neck, and collarbones without rubbing.",
+    "keyIngredients": [
+      "Plum, Pink Pepper & Bergamot",
+      "Tuberose & Rose",
+      "Signature Musk Heart",
+      "Vanilla & Patchouli"
+    ],
+    "variants": [
+      {
+        "label": "100 ml",
+        "price": 8772,
+        "mrp": 12900
+      }
+    ]
+  },
+  {
+    "id": "bf-2812",
+    "slug": "narciso-rodriguez-all-of-me-edp-intense-50ml",
+    "brand": "Narciso Rodriguez",
+    "name": "All of Me Eau de Parfum Intense (50 ml)",
+    "subtitle": "50 ml · Black Iris, Jasmine Sambac, Rose & Vanilla",
+    "category": "fragrance",
+    "subCategory": "Eau de Parfum",
+    "price": 6370,
+    "mrp": 9100,
+    "rating": 4.8,
+    "reviewCount": 76,
+    "inStock": true,
+    "tag": "Weekly Deal",
+    "visualForm": "perfume",
+    "imageUrl": "https://cdn.fynd.com/v2/falling-surf-7c8bb8/fyprod/wrkr/products/pictures/item/free/original/000000000494517609/ilaw_c8xL1E-000000000494517609_1.jpg",
+    "galleryImages": [
+      "https://cdn.fynd.com/v2/falling-surf-7c8bb8/fyprod/wrkr/products/pictures/item/free/original/000000000494517609/ilaw_c8xL1E-000000000494517609_1.jpg"
+    ],
+    "surfaceTone": "#FBF4F5",
+    "accentTone": "#B76E79",
+    "description": "All of Me Eau de Parfum Intense deepens the multi-faceted floral signature with black iris, jasmine sambac, rose, geranium bourbon, milky white musc, Australian sandalwood, and warm vanilla.",
+    "howToUse": "Mist lightly onto warm pulse points at the wrists, neck, and collarbones without rubbing.",
+    "keyIngredients": [
+      "Black Iris & Jasmine Sambac",
+      "Rose & Geranium Bourbon",
+      "Milky White Musk",
+      "Sandalwood & Vanilla"
+    ],
+    "variants": [
+      {
+        "label": "50 ml",
+        "price": 6370,
+        "mrp": 9100
+      }
+    ]
+  },
+  {
+    "id": "bf-2813",
+    "slug": "narciso-rodriguez-all-of-me-floral-edp-50ml",
+    "brand": "Narciso Rodriguez",
+    "name": "All of Me Floral Eau de Parfum (50 ml)",
+    "subtitle": "50 ml · Magnolia, Lychee, Rose & Cashmere Woods",
+    "category": "fragrance",
+    "subCategory": "Eau de Parfum",
+    "price": 6305,
+    "mrp": 9700,
+    "rating": 4.8,
+    "reviewCount": 52,
+    "inStock": true,
+    "tag": "Weekly Deal",
+    "visualForm": "perfume",
+    "imageUrl": "https://cdn.fynd.com/v2/falling-surf-7c8bb8/fyprod/wrkr/products/pictures/item/free/original/000000000494837599/PJMK1VL4XSk-000000000494837599_1.jpg",
+    "galleryImages": [
+      "https://cdn.fynd.com/v2/falling-surf-7c8bb8/fyprod/wrkr/products/pictures/item/free/original/000000000494837599/PJMK1VL4XSk-000000000494837599_1.jpg"
+    ],
+    "surfaceTone": "#FBF4F5",
+    "accentTone": "#C97D8A",
+    "description": "All of Me Floral Eau de Parfum opens with bright lychee and pink pepper before blooming into geranium, plum, and rose over a soft trail of white musc, amberwood, and guaiac wood.",
+    "howToUse": "Mist lightly onto warm pulse points at the wrists, neck, and collarbones without rubbing.",
+    "keyIngredients": [
+      "Lychee & Pink Pepper",
+      "Geranium, Rose & Plum",
+      "White Musk Heart",
+      "Guaiac Wood & Amberwood"
+    ],
+    "variants": [
+      {
+        "label": "50 ml",
+        "price": 6305,
+        "mrp": 9700
+      }
+    ]
+  },
+  {
+    "id": "bf-2814",
+    "slug": "narciso-rodriguez-for-him-bleu-noir-parfum-50ml",
+    "brand": "Narciso Rodriguez",
+    "name": "For Him Bleu Noir Parfum (50 ml)",
+    "subtitle": "50 ml · Bergamot, Iris, Suede & Cedarwood",
+    "category": "fragrance",
+    "subCategory": "Eau de Parfum",
+    "price": 7800,
+    "mrp": 10400,
+    "rating": 4.9,
+    "reviewCount": 129,
+    "inStock": true,
+    "tag": "Weekly Deal",
+    "visualForm": "perfume",
+    "imageUrl": "https://cdn.fynd.com/v2/falling-surf-7c8bb8/fyprod/wrkr/products/pictures/item/free/original/000000410166429001/W0nzcsv1IuQ-000000410166429001_1.jpg",
+    "galleryImages": [
+      "https://cdn.fynd.com/v2/falling-surf-7c8bb8/fyprod/wrkr/products/pictures/item/free/original/000000410166429001/W0nzcsv1IuQ-000000410166429001_1.jpg"
+    ],
+    "surfaceTone": "#F2F4F8",
+    "accentTone": "#1D2A44",
+    "description": "For Him Bleu Noir Parfum pairs fresh bergamot, mandarin, and cardamom with elegant iris, suede, and Narciso Rodriguez's signature heart of musc atop warm cedar, sandalwood, vetiver, and tonka bean.",
+    "howToUse": "Mist lightly onto warm pulse points at the wrists, neck, and collarbones without rubbing.",
+    "keyIngredients": [
+      "Bergamot, Mandarin & Cardamom",
+      "Iris & Suede Accord",
+      "Signature Musk Heart",
+      "Cedar, Vetiver & Tonka Bean"
+    ],
+    "variants": [
+      {
+        "label": "50 ml",
+        "price": 7800,
+        "mrp": 10400
+      }
+    ]
+  },
+  {
+    "id": "bf-2815",
+    "slug": "narciso-rodriguez-narciso-edt-90ml",
+    "brand": "Narciso Rodriguez",
+    "name": "Narciso Eau de Toilette (90 ml)",
+    "subtitle": "90 ml · White Peony, Bulgarian Rose, Musk & Cedar",
+    "category": "fragrance",
+    "subCategory": "Eau de Toilette",
+    "price": 4500,
+    "mrp": 6250,
+    "rating": 4.7,
+    "reviewCount": 84,
+    "inStock": true,
+    "tag": "Weekly Deal",
+    "visualForm": "perfume",
+    "imageUrl": "https://cdn.fynd.com/v2/falling-surf-7c8bb8/fyprod/wrkr/products/pictures/item/free/original/narciso-rodriguez/OU7LJT03GWH-3/0/PUYuFjRvE_-1.jpg",
+    "galleryImages": [
+      "https://cdn.fynd.com/v2/falling-surf-7c8bb8/fyprod/wrkr/products/pictures/item/free/original/narciso-rodriguez/OU7LJT03GWH-3/0/PUYuFjRvE_-1.jpg"
+    ],
+    "surfaceTone": "#F8F6F7",
+    "accentTone": "#2E2528",
+    "description": "Narciso Eau de Toilette balances airy white peony and Bulgarian rose with a magnetic heart of musc resting on woody cedar and vetiver.",
+    "howToUse": "Mist lightly onto warm pulse points at the wrists, neck, and collarbones without rubbing.",
+    "keyIngredients": [
+      "White Peony & Bulgarian Rose",
+      "Signature Musk Heart",
+      "White & Black Cedar",
+      "Vetiver"
+    ],
+    "variants": [
+      {
+        "label": "90 ml",
+        "price": 4500,
+        "mrp": 6250
+      }
+    ]
+  },
+  {
+    "id": "bf-2816",
+    "slug": "narciso-rodriguez-for-her-musc-noir-edp-100ml",
+    "brand": "Narciso Rodriguez",
+    "name": "For Her Musc Noir Eau de Parfum (100 ml)",
+    "subtitle": "100 ml · Plum, Heliotrope, Musk & Leather Suede",
+    "category": "fragrance",
+    "subCategory": "Eau de Parfum",
+    "price": 7665,
+    "mrp": 10950,
+    "rating": 4.8,
+    "reviewCount": 96,
+    "inStock": true,
+    "tag": "Weekly Deal",
+    "visualForm": "perfume",
+    "imageUrl": "https://cdn.fynd.com/v2/falling-surf-7c8bb8/fyprod/wrkr/products/pictures/item/free/original/000000000493235371/llo2eSF0KMh-000000000493235371_1.jpg",
+    "galleryImages": [
+      "https://cdn.fynd.com/v2/falling-surf-7c8bb8/fyprod/wrkr/products/pictures/item/free/original/000000000493235371/llo2eSF0KMh-000000000493235371_1.jpg"
+    ],
+    "surfaceTone": "#FBF4F5",
+    "accentTone": "#5D3A4A",
+    "description": "For Her Musc Noir Eau de Parfum unveils a darker, mysterious facet of Narciso Rodriguez's signature musc infused with juicy plum, powdery heliotrope, and sensual leather suede.",
+    "howToUse": "Mist lightly onto warm pulse points at the wrists, neck, and collarbones without rubbing.",
+    "keyIngredients": [
+      "Plum",
+      "Heliotrope",
+      "Signature Musk Heart",
+      "Leather Suede Accord"
+    ],
+    "variants": [
+      {
+        "label": "100 ml",
+        "price": 7665,
+        "mrp": 10950
+      }
+    ]
+  },
+  {
+    "id": "bf-2817",
+    "slug": "narciso-rodriguez-for-him-bleu-noir-edt-100ml",
+    "brand": "Narciso Rodriguez",
+    "name": "For Him Bleu Noir Eau de Toilette (100 ml)",
+    "subtitle": "100 ml · Nutmeg, Cardamom, Musk & Blue Cedar",
+    "category": "fragrance",
+    "subCategory": "Eau de Toilette",
+    "price": 6264,
+    "mrp": 8700,
+    "rating": 4.8,
+    "reviewCount": 141,
+    "inStock": true,
+    "tag": "Weekly Deal",
+    "visualForm": "perfume",
+    "imageUrl": "https://cdn.fynd.com/v2/falling-surf-7c8bb8/fyprod/wrkr/products/pictures/item/free/original/000000000491338588/xhG6dXEOs-000000000491338588_1.jpg",
+    "galleryImages": [
+      "https://cdn.fynd.com/v2/falling-surf-7c8bb8/fyprod/wrkr/products/pictures/item/free/original/000000000491338588/xhG6dXEOs-000000000491338588_1.jpg"
+    ],
+    "surfaceTone": "#F2F4F8",
+    "accentTone": "#1D2A44",
+    "description": "For Him Bleu Noir Eau de Toilette brings together aromatic nutmeg and cardamom with a magnetic heart of musc layered over blue cedar and black ebony woods.",
+    "howToUse": "Mist lightly onto warm pulse points at the wrists, neck, and collarbones without rubbing.",
+    "keyIngredients": [
+      "Nutmeg & Cardamom",
+      "Signature Musk Heart",
+      "Blue Cedar",
+      "Black Ebony"
+    ],
+    "variants": [
+      {
+        "label": "100 ml",
+        "price": 6264,
+        "mrp": 8700
+      }
+    ]
+  },
+  {
+    "id": "bf-2818",
+    "slug": "narciso-rodriguez-narciso-poudree-edp-90ml",
+    "brand": "Narciso Rodriguez",
+    "name": "Narciso Poudrée Eau de Parfum (90 ml)",
+    "subtitle": "90 ml · Powdery Musk, White Jasmine & Vetiver",
+    "category": "fragrance",
+    "subCategory": "Eau de Parfum",
+    "price": 7945,
+    "mrp": 11350,
+    "rating": 4.9,
+    "reviewCount": 163,
+    "inStock": true,
+    "tag": "Weekly Deal",
+    "visualForm": "perfume",
+    "imageUrl": "https://cdn.fynd.com/v2/falling-surf-7c8bb8/fyprod/wrkr/products/pictures/item/free/original/000000000491338593/rLnfhL3YPy-000000000491338593_1.jpg",
+    "galleryImages": [
+      "https://cdn.fynd.com/v2/falling-surf-7c8bb8/fyprod/wrkr/products/pictures/item/free/original/000000000491338593/rLnfhL3YPy-000000000491338593_1.jpg"
+    ],
+    "surfaceTone": "#FAF3F0",
+    "accentTone": "#C9A195",
+    "description": "Narciso Poudrée Eau de Parfum surrounds a velvety powdery musc heart with soft white jasmine petals, Bulgarian rose, black and white cedar, and vetiver.",
+    "howToUse": "Mist lightly onto warm pulse points at the wrists, neck, and collarbones without rubbing.",
+    "keyIngredients": [
+      "White Jasmine & Bulgarian Rose",
+      "Powdery Musk Heart",
+      "Black & White Cedar",
+      "Vetiver"
+    ],
+    "variants": [
+      {
+        "label": "90 ml",
+        "price": 7945,
+        "mrp": 11350
+      }
+    ]
+  },
+  {
+    "id": "bf-2819",
+    "slug": "narciso-rodriguez-narciso-ambree-edp-90ml",
+    "brand": "Narciso Rodriguez",
+    "name": "Narciso Ambrée Eau de Parfum (90 ml)",
+    "subtitle": "90 ml · Frangipani, Ylang-Ylang, Amber & Musk",
+    "category": "fragrance",
+    "subCategory": "Eau de Parfum",
+    "price": 7718,
+    "mrp": 11350,
+    "rating": 4.8,
+    "reviewCount": 89,
+    "inStock": true,
+    "tag": "Weekly Deal",
+    "visualForm": "perfume",
+    "imageUrl": "https://cdn.fynd.com/v2/falling-surf-7c8bb8/fyprod/wrkr/products/pictures/item/free/original/narciso-rodriguez/7022148/0/6CW6Hb6St7-1_Product_3423222012816-Narciso-Rodriguez-NARCISO-Ambree-Eau-De-Parfum-90ml_7fbf97524a8d683811d491f1b121d427a10dc502_1636611214.png",
+    "galleryImages": [
+      "https://cdn.fynd.com/v2/falling-surf-7c8bb8/fyprod/wrkr/products/pictures/item/free/original/narciso-rodriguez/7022148/0/6CW6Hb6St7-1_Product_3423222012816-Narciso-Rodriguez-NARCISO-Ambree-Eau-De-Parfum-90ml_7fbf97524a8d683811d491f1b121d427a10dc502_1636611214.png"
+    ],
+    "surfaceTone": "#FBF5EE",
+    "accentTone": "#C98D4F",
+    "description": "Narciso Ambrée Eau de Parfum evokes sun-warmed skin with radiant frangipani, ylang-ylang, and white flowers unfolding over golden amber, signature musc, and cedarwood.",
+    "howToUse": "Mist lightly onto warm pulse points at the wrists, neck, and collarbones without rubbing.",
+    "keyIngredients": [
+      "Frangipani & Ylang-Ylang",
+      "Amber Accord",
+      "Signature Musk Heart",
+      "Cedarwood & Cashmeran"
+    ],
+    "variants": [
+      {
+        "label": "90 ml",
+        "price": 7718,
+        "mrp": 11350
+      }
+    ]
+  },
+  {
+    "id": "bf-2820",
+    "slug": "narciso-rodriguez-for-her-edp-intense-100ml",
+    "brand": "Narciso Rodriguez",
+    "name": "For Her Eau de Parfum Intense (100 ml)",
+    "subtitle": "100 ml · Peach, White Flowers, Amber & Deep Musk",
+    "category": "fragrance",
+    "subCategory": "Eau de Parfum",
+    "price": 9730,
+    "mrp": 13900,
+    "rating": 4.9,
+    "reviewCount": 67,
+    "inStock": true,
+    "tag": "Weekly Deal",
+    "visualForm": "perfume",
+    "imageUrl": "https://cdn.fynd.com/v2/falling-surf-7c8bb8/fyprod/wrkr/products/pictures/item/free/original/000000000494587556/8Yb3JDO0gq-000000000494587556_1.jpg",
+    "galleryImages": [
+      "https://cdn.fynd.com/v2/falling-surf-7c8bb8/fyprod/wrkr/products/pictures/item/free/original/000000000494587556/8Yb3JDO0gq-000000000494587556_1.jpg"
+    ],
+    "surfaceTone": "#FBF2F5",
+    "accentTone": "#A1345B",
+    "description": "For Her Eau de Parfum Intense amplifies Narciso Rodriguez's iconic signature with radiant peach, Calabrian bergamot, a bouquet of white flowers, deep musc, vanilla, and vetiver.",
+    "howToUse": "Mist lightly onto warm pulse points at the wrists, neck, and collarbones without rubbing.",
+    "keyIngredients": [
+      "Peach & Calabrian Bergamot",
+      "White Flowers",
+      "Intense Musk Heart",
+      "Vanilla & Vetiver"
+    ],
+    "variants": [
+      {
+        "label": "100 ml",
+        "price": 9730,
+        "mrp": 13900
+      }
+    ]
+  },
+  {
+    "id": "bf-2821",
+    "slug": "narciso-rodriguez-for-her-forever-edp-50ml",
+    "brand": "Narciso Rodriguez",
+    "name": "For Her Forever Eau de Parfum (50 ml)",
+    "subtitle": "50 ml · Frangipani, Gardenia, Osmanthus & Musk",
+    "category": "fragrance",
+    "subCategory": "Eau de Parfum",
+    "price": 5595,
+    "mrp": 7460,
+    "rating": 4.8,
+    "reviewCount": 73,
+    "inStock": true,
+    "tag": "Weekly Deal",
+    "visualForm": "perfume",
+    "imageUrl": "https://cdn.fynd.com/v2/falling-surf-7c8bb8/fyprod/wrkr/products/pictures/item/free/original/000000000494262523/SGUpsVYs9-000000000494262523_1.jpg",
+    "galleryImages": [
+      "https://cdn.fynd.com/v2/falling-surf-7c8bb8/fyprod/wrkr/products/pictures/item/free/original/000000000494262523/SGUpsVYs9-000000000494262523_1.jpg"
+    ],
+    "surfaceTone": "#FBF4F5",
+    "accentTone": "#B76E79",
+    "description": "Created to celebrate 20 years of For Her, For Her Forever Eau de Parfum blends luminous frangipani, gardenia, jasmine, and osmanthus with signature musc and soft patchouli.",
+    "howToUse": "Mist lightly onto warm pulse points at the wrists, neck, and collarbones without rubbing.",
+    "keyIngredients": [
+      "Frangipani & Gardenia",
+      "Jasmine & Osmanthus",
+      "Signature Musk Heart",
+      "Patchouli"
+    ],
+    "variants": [
+      {
+        "label": "50 ml",
+        "price": 5595,
+        "mrp": 7460
+      }
+    ]
+  },
+  {
+    "id": "bf-2822",
+    "slug": "narciso-rodriguez-fleur-musc-for-her-edp-100ml",
+    "brand": "Narciso Rodriguez",
+    "name": "Fleur Musc For Her Eau de Parfum (100 ml)",
+    "subtitle": "100 ml · Pink Peppercorn, Rose, Peony & Musk",
+    "category": "fragrance",
+    "subCategory": "Eau de Parfum",
+    "price": 6895,
+    "mrp": 9850,
+    "rating": 4.8,
+    "reviewCount": 134,
+    "inStock": true,
+    "tag": "Weekly Deal",
+    "visualForm": "perfume",
+    "imageUrl": "https://cdn.fynd.com/v2/falling-surf-7c8bb8/fyprod/wrkr/products/pictures/item/free/original/000000410166432001/oIsswLbXUm-000000410166432001_1.jpg",
+    "galleryImages": [
+      "https://cdn.fynd.com/v2/falling-surf-7c8bb8/fyprod/wrkr/products/pictures/item/free/original/000000410166432001/oIsswLbXUm-000000410166432001_1.jpg"
+    ],
+    "surfaceTone": "#FCF2F6",
+    "accentTone": "#C23B72",
+    "description": "Fleur Musc For Her Eau de Parfum pairs vibrant pink peppercorn with a lush bouquet of rose and peony enveloped in Narciso Rodriguez's signature musc, patchouli, and warm amber.",
+    "howToUse": "Mist lightly onto warm pulse points at the wrists, neck, and collarbones without rubbing.",
+    "keyIngredients": [
+      "Pink Peppercorn",
+      "Rose & Peony",
+      "Signature Musk Heart",
+      "Patchouli & Amber"
+    ],
+    "variants": [
+      {
+        "label": "100 ml",
+        "price": 6895,
+        "mrp": 9850
+      }
+    ]
+  },
+  {
+    "id": "bf-2823",
+    "slug": "narciso-rodriguez-for-him-bleu-noir-edp-100ml",
+    "brand": "Narciso Rodriguez",
+    "name": "For Him Bleu Noir Eau de Parfum (100 ml)",
+    "subtitle": "100 ml · Blue Cedar, Ebony, Amber & Musk",
+    "category": "fragrance",
+    "subCategory": "Eau de Parfum",
+    "price": 5790,
+    "mrp": 7730,
+    "rating": 4.8,
+    "reviewCount": 157,
+    "inStock": true,
+    "tag": "Weekly Deal",
+    "visualForm": "perfume",
+    "imageUrl": "https://cdn.fynd.com/v2/falling-surf-7c8bb8/fyprod/wrkr/products/pictures/item/free/original/000000410166430001/B5RvGFqeIDJ-000000410166430001_1.jpg",
+    "galleryImages": [
+      "https://cdn.fynd.com/v2/falling-surf-7c8bb8/fyprod/wrkr/products/pictures/item/free/original/000000410166430001/B5RvGFqeIDJ-000000410166430001_1.jpg"
+    ],
+    "surfaceTone": "#F2F4F8",
+    "accentTone": "#1D2A44",
+    "description": "For Him Bleu Noir Eau de Parfum deepens the modern masculine trail with warm blue cedar, black ebony wood, amber, vetiver, and Narciso Rodriguez's signature heart of musc.",
+    "howToUse": "Mist lightly onto warm pulse points at the wrists, neck, and collarbones without rubbing.",
+    "keyIngredients": [
+      "Blue Cedar",
+      "Black Ebony",
+      "Signature Musk Heart",
+      "Amber & Vetiver"
+    ],
+    "variants": [
+      {
+        "label": "100 ml",
+        "price": 5790,
+        "mrp": 7730
+      }
+    ]
+  }
+];
+
+export const PRODUCTS: Product[] = [...CORE_PRODUCTS, ...ALAN_TRUMAN_PRODUCTS, ...LOREAL_PRO_PRODUCTS, ...WELLA_PRO_PRODUCTS, ...MOM_BABY_IMPORT_PRODUCTS, ...TIGI_BED_HEAD_PRODUCTS, ...CERAVE_IMPORT_PRODUCTS, ...SALLY_HANSEN_PRODUCTS, ...BIOTOP_PRODUCTS, ...JIMMY_CHOO_IMPORT_PRODUCTS, ...SUGAR_COSMETICS_PRODUCTS, ...LATTAFA_PRODUCTS, ...FRENCH_AVENUE_PRODUCTS, ...KERASTASE_PRODUCTS, ...WAHL_PRODUCTS, ...SCHWARZKOPF_PRO_IMPORT_PRODUCTS, ...PRADA_IMPORT_PRODUCTS, ...LA_ROCHE_POSAY_IMPORT_PRODUCTS, ...MOROCCANOIL_PRODUCTS, ...CANTU_IMPORT_PRODUCTS, ...THE_ORDINARY_IMPORT_PRODUCTS, ...NARS_PRODUCTS, ...TARTE_PRODUCTS, ...NATASHA_DENONA_PRODUCTS, ...FENTY_BEAUTY_PRODUCTS, ...TOO_FACED_PRODUCTS, ...COLORBAR_IMPORT_PRODUCTS, ...BIGEN_IMPORT_PRODUCTS, ...CETAPHIL_IMPORT_PRODUCTS, ...AVEENO_IMPORT_PRODUCTS, ...CETAPHIL_BABY_IMPORT_PRODUCTS, ...SUAVE_KIDS_IMPORT_PRODUCTS, ...CHICCO_IMPORT_PRODUCTS, ...MANCERA_IMPORT_PRODUCTS, ...MEMO_PARIS_IMPORT_PRODUCTS, ...MONTALE_PARIS_IMPORT_PRODUCTS, ...CASAMORATI_IMPORT_PRODUCTS, ...BVLGARI_IMPORT_PRODUCTS, ...NASOMATTO_IMPORT_PRODUCTS, ...PARFUMS_DE_MARLY_IMPORT_PRODUCTS, ...XERJOFF_IMPORT_PRODUCTS, ...ETAT_LIBRE_DORANGE_IMPORT_PRODUCTS, ...ORTO_PARISI_IMPORT_PRODUCTS, ...NISHANE_IMPORT_PRODUCTS, ...NARCISO_RODRIGUEZ_SEPHORA_IMPORT_PRODUCTS];
 export const STORES: StoreLocation[] = [
   {
     id: 'store-bandra',
