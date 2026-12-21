@@ -400,7 +400,7 @@ test('every brand on Brands page and every product brand has a registered logo s
   const { BRANDS, PRODUCTS } = await import('../data/catalog');
   const { BRAND_LOGO_REGISTRY, getBrandLogoMeta } = await import('./brandLogos');
 
-  assert.equal(BRANDS.length, 121);
+  assert.equal(BRANDS.length, 122);
   for (const brand of BRANDS) {
     assert.ok(
       BRAND_LOGO_REGISTRY[brand.id],
@@ -503,8 +503,8 @@ test('all 15 + 50 imported fragrance products from CSV exist in Fragrance depart
     'Gift Sets',
   ]);
   const fragranceProducts = filterProducts(PRODUCTS, { category: 'fragrance' });
-  assert.equal(PRODUCTS.length, 2720);
-  assert.equal(fragranceProducts.length, 1152);
+  assert.equal(PRODUCTS.length, 2738);
+  assert.equal(fragranceProducts.length, 1170);
 
   for (const handle of [...batch1Handles, ...batch2Handles]) {
     const product = PRODUCTS.find((p) => p.slug === handle);
@@ -4625,6 +4625,7 @@ test('removed fragrance imports stay absent while Narciso Rodriguez (20), Moschi
     NARCISO_RODRIGUEZ_SEPHORA_IMPORT_PRODUCTS,
     MOSCHINO_SEPHORA_IMPORT_PRODUCTS,
     GUCCI_PARCOS_IMPORT_PRODUCTS,
+    RASASI_FRAGKART_IMPORT_PRODUCTS,
   } = await import('../data/catalog');
   const { BRAND_LOGO_REGISTRY } = await import('./brandLogos');
   const { resolveBrandAutoDepartment } = await import('./storeLogic');
@@ -4638,8 +4639,8 @@ test('removed fragrance imports stay absent while Narciso Rodriguez (20), Moschi
     assert.equal(catalog[removedExport], undefined, `Export ${removedExport} should be removed`);
   }
 
-  // Confirm bf-2873..bf-3098 IDs from the removed batch remain absent
-  for (let n = 2873; n <= 3098; n += 1) {
+  // Confirm bf-2891..bf-3098 IDs from the removed batch remain absent
+  for (let n = 2891; n <= 3098; n += 1) {
     assert.equal(
       PRODUCTS.some((p) => p.id === `bf-${n}`),
       false,
@@ -4744,6 +4745,27 @@ test('removed fragrance imports stay absent while Narciso Rodriguez (20), Moschi
     assert.equal(prod.galleryImages?.length, 2, `Expected exactly 2 images for ${trimmedName}`);
   }
 
+  // Confirm Rasasi (18) Fragkart import with SVG logo, auto-department Fragrance, live HTTPS images, and positive MRP savings
+  assert.equal(RASASI_FRAGKART_IMPORT_PRODUCTS.length, 18);
+  assert.equal(BRANDS.some((b) => b.id === 'rasasi' && b.name === 'Rasasi'), true);
+  assert.ok(BRAND_LOGO_REGISTRY['rasasi']);
+  assert.equal(
+    fs.existsSync(path.join(process.cwd(), 'public', 'assets', 'brand-logos', 'rasasi.svg')),
+    true
+  );
+  const rasasiProducts = filterProducts(PRODUCTS, { category: 'all', brand: 'Rasasi' });
+  assert.equal(rasasiProducts.length, 18);
+  assert.equal(resolveBrandAutoDepartment(PRODUCTS, 'Rasasi'), 'fragrance');
+  for (const item of rasasiProducts) {
+    assert.equal(item.category, 'fragrance');
+    assert.ok(item.imageUrl && item.imageUrl.startsWith('https://'), `Missing live HTTPS imageUrl for ${item.slug}`);
+    assert.ok(
+      Array.isArray(item.galleryImages) && item.galleryImages.length > 0 && item.galleryImages[0].startsWith('https://'),
+      `Missing galleryImages for ${item.slug}`
+    );
+    assert.ok(item.mrp != null && item.mrp > item.price, `Expected MRP > price for ${item.slug}`);
+  }
+
   // Confirm retained earlier Paco Rabanne (6), Amouage (10), and Dior (8) Fragrance items stay intact
   for (const [brand, expectedCount] of [
     ['Paco Rabanne', 6],
@@ -4755,7 +4777,7 @@ test('removed fragrance imports stay absent while Narciso Rodriguez (20), Moschi
     assert.equal(resolveBrandAutoDepartment(PRODUCTS, brand), 'fragrance');
   }
 
-  assert.equal(PRODUCTS.length, 2720);
+  assert.equal(PRODUCTS.length, 2738);
   assert.equal(new Set(PRODUCTS.map((p) => p.id)).size, PRODUCTS.length);
   assert.equal(new Set(PRODUCTS.map((p) => p.slug)).size, PRODUCTS.length);
 });

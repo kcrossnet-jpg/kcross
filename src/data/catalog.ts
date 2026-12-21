@@ -1029,6 +1029,14 @@ export const BRANDS: BrandInfo[] = [
     specialty: 'Iconic Florentine luxury house celebrated for luminous white florals, ambery Guilty signatures, and contemporary haute perfumery',
     highlight: 'Flora Gorgeous, Bloom, Guilty & Mémoire d’une Odeur',
   },
+  {
+    id: 'rasasi',
+    name: 'Rasasi',
+    origin: 'Dubai, UAE',
+    tier: 'Luxury',
+    specialty: 'Renowned Dubai perfumery house blending aquatic fresh accords, spicy orientals, amber, and long-lasting Middle Eastern compositions',
+    highlight: 'Hawas, Hawas Ice, Shuhrah, Daarej & Royale Blue',
+  },
 ];
 
 const CORE_PRODUCTS: Product[] = [
@@ -92658,7 +92666,666 @@ export const GUCCI_PARCOS_IMPORT_PRODUCTS: Product[] = [
   }
 ];
 
-export const PRODUCTS: Product[] = [...CORE_PRODUCTS, ...ALAN_TRUMAN_PRODUCTS, ...LOREAL_PRO_PRODUCTS, ...WELLA_PRO_PRODUCTS, ...MOM_BABY_IMPORT_PRODUCTS, ...TIGI_BED_HEAD_PRODUCTS, ...CERAVE_IMPORT_PRODUCTS, ...SALLY_HANSEN_PRODUCTS, ...BIOTOP_PRODUCTS, ...JIMMY_CHOO_IMPORT_PRODUCTS, ...SUGAR_COSMETICS_PRODUCTS, ...LATTAFA_PRODUCTS, ...FRENCH_AVENUE_PRODUCTS, ...KERASTASE_PRODUCTS, ...WAHL_PRODUCTS, ...SCHWARZKOPF_PRO_IMPORT_PRODUCTS, ...PRADA_IMPORT_PRODUCTS, ...LA_ROCHE_POSAY_IMPORT_PRODUCTS, ...MOROCCANOIL_PRODUCTS, ...CANTU_IMPORT_PRODUCTS, ...THE_ORDINARY_IMPORT_PRODUCTS, ...NARS_PRODUCTS, ...TARTE_PRODUCTS, ...NATASHA_DENONA_PRODUCTS, ...FENTY_BEAUTY_PRODUCTS, ...TOO_FACED_PRODUCTS, ...COLORBAR_IMPORT_PRODUCTS, ...BIGEN_IMPORT_PRODUCTS, ...CETAPHIL_IMPORT_PRODUCTS, ...AVEENO_IMPORT_PRODUCTS, ...CETAPHIL_BABY_IMPORT_PRODUCTS, ...SUAVE_KIDS_IMPORT_PRODUCTS, ...CHICCO_IMPORT_PRODUCTS, ...MANCERA_IMPORT_PRODUCTS, ...MEMO_PARIS_IMPORT_PRODUCTS, ...MONTALE_PARIS_IMPORT_PRODUCTS, ...CASAMORATI_IMPORT_PRODUCTS, ...BVLGARI_IMPORT_PRODUCTS, ...NASOMATTO_IMPORT_PRODUCTS, ...PARFUMS_DE_MARLY_IMPORT_PRODUCTS, ...XERJOFF_IMPORT_PRODUCTS, ...ETAT_LIBRE_DORANGE_IMPORT_PRODUCTS, ...ORTO_PARISI_IMPORT_PRODUCTS, ...NISHANE_IMPORT_PRODUCTS, ...NARCISO_RODRIGUEZ_SEPHORA_IMPORT_PRODUCTS, ...MOSCHINO_SEPHORA_IMPORT_PRODUCTS, ...GUCCI_PARCOS_IMPORT_PRODUCTS];
+export const RASASI_FRAGKART_IMPORT_PRODUCTS: Product[] = [
+  {
+    "id": "bf-2873",
+    "slug": "rasasi-hawas-for-him-edp",
+    "brand": "Rasasi",
+    "name": "Hawas for Him EDP",
+    "subtitle": "100 ml · Apple, Bergamot & Lemon, Plum, Orange Blossom & Cardamom, Ambergris, Driftwood & Musk",
+    "category": "fragrance",
+    "subCategory": "Eau de Parfum",
+    "price": 3699,
+    "mrp": 5000,
+    "rating": 4.5,
+    "reviewCount": 57,
+    "inStock": true,
+    "tag": "Weekly Deal",
+    "visualForm": "perfume",
+    "imageUrl": "https://cdn.shopify.com/s/files/1/0494/5353/1290/files/HawasForHimedp100ml.png?v=1769508032",
+    "galleryImages": [
+      "https://cdn.shopify.com/s/files/1/0494/5353/1290/files/HawasForHimedp100ml.png?v=1769508032"
+    ],
+    "surfaceTone": "#FAF7F1",
+    "accentTone": "#9A722E",
+    "description": "Hawas for Him by Rasasi is a Aromatic Aquatic fragrance for men. A fragrance that captures the adventurous, exploratory and evocative spirit of the modern man. Chic fragrance comes with an attitude to match. Hawas for Him blends cinnamon, bergamot, orange...",
+    "howToUse": "Mist lightly onto warm pulse points at the wrists, neck, and collarbones without rubbing.",
+    "keyIngredients": [
+      "Apple, Bergamot & Lemon",
+      "Plum, Orange Blossom & Cardamom",
+      "Ambergris, Driftwood & Musk"
+    ],
+    "variants": [
+      {
+        "label": "100 ml",
+        "price": 3699,
+        "mrp": 5000
+      }
+    ]
+  },
+  {
+    "id": "bf-2874",
+    "slug": "rasasi-royale-blue-pour-homme-edp",
+    "brand": "Rasasi",
+    "name": "Royale Blue Pour Homme EDP",
+    "subtitle": "75 ml · Bergamot, Melon & Sea Notes, Lavender, Violet & Jasmine, Cedarwood, Amber & Patchouli",
+    "category": "fragrance",
+    "subCategory": "Eau de Parfum",
+    "price": 1599,
+    "mrp": 2300,
+    "rating": 4.6,
+    "reviewCount": 76,
+    "inStock": true,
+    "tag": "Weekly Deal",
+    "visualForm": "perfume",
+    "imageUrl": "https://cdn.shopify.com/s/files/1/0494/5353/1290/files/royal_blue_pour_homme_man_EDP_75_ml_Double_c8c072d6-89e3-4b7c-ad0d-bdf4adace1c9.jpg?v=1720608194",
+    "galleryImages": [
+      "https://cdn.shopify.com/s/files/1/0494/5353/1290/files/royal_blue_pour_homme_man_EDP_75_ml_Double_c8c072d6-89e3-4b7c-ad0d-bdf4adace1c9.jpg?v=1720608194",
+      "https://cdn.shopify.com/s/files/1/0494/5353/1290/files/royal_blue_pour_homme_man_EDP_75_ml_single_59936802-109f-4bbe-86f2-02e51d486306.jpg?v=1720608194"
+    ],
+    "surfaceTone": "#FAF7F1",
+    "accentTone": "#9A722E",
+    "description": "Royale Blue Pour Homme by Rasasi is a Woody Floral Musk fragrance for men. Top notes are Sea Notes, Bergamot, Melon and Galbanum, middle notes are Violet, Lavender, Jasmine and Rose, base notes are Musk, Sandalwood, Cedar, Patchouli and Amber. It is an EDP...",
+    "howToUse": "Mist lightly onto warm pulse points at the wrists, neck, and collarbones without rubbing.",
+    "keyIngredients": [
+      "Bergamot, Melon & Sea Notes",
+      "Lavender, Violet & Jasmine",
+      "Cedarwood, Amber & Patchouli"
+    ],
+    "variants": [
+      {
+        "label": "75 ml",
+        "price": 1599,
+        "mrp": 2300
+      }
+    ]
+  },
+  {
+    "id": "bf-2875",
+    "slug": "rasasi-blue-lady-pour-femme-edp",
+    "brand": "Rasasi",
+    "name": "Blue Lady Pour Femme EDP",
+    "subtitle": "40 ml · Tuberose, Ylang-Ylang & Violet Leaf, Jasmine, Plum & Narcissus, Sandalwood, Vanilla & Musk",
+    "category": "fragrance",
+    "subCategory": "Eau de Parfum",
+    "price": 1449,
+    "mrp": 2000,
+    "rating": 4.7,
+    "reviewCount": 95,
+    "inStock": true,
+    "tag": "Weekly Deal",
+    "visualForm": "perfume",
+    "imageUrl": "https://cdn.shopify.com/s/files/1/0494/5353/1290/files/1_6b78ddfd-a8ef-427d-ba07-5c18e4f68b90.jpg?v=1696068334",
+    "galleryImages": [
+      "https://cdn.shopify.com/s/files/1/0494/5353/1290/files/1_6b78ddfd-a8ef-427d-ba07-5c18e4f68b90.jpg?v=1696068334",
+      "https://cdn.shopify.com/s/files/1/0494/5353/1290/files/3_9698e30f-70b9-4e91-b101-e5735964b816.jpg?v=1696068335"
+    ],
+    "surfaceTone": "#FAF7F1",
+    "accentTone": "#9A722E",
+    "description": "Blue Lady Perfume Contains :- EDP 40ml + Free Deo. Blue Lady Pour Femme by Rasasi is a Floral Woody Musk fragrance for women. Top notes are Tuberose, Ylang-Ylang, African Orange flower and Violet Leaf, middle notes are Jasmine, Plum, Narcissus and Peach,...",
+    "howToUse": "Mist lightly onto warm pulse points at the wrists, neck, and collarbones without rubbing.",
+    "keyIngredients": [
+      "Tuberose, Ylang-Ylang & Violet Leaf",
+      "Jasmine, Plum & Narcissus",
+      "Sandalwood, Vanilla & Musk"
+    ],
+    "variants": [
+      {
+        "label": "40 ml",
+        "price": 1449,
+        "mrp": 2000
+      }
+    ]
+  },
+  {
+    "id": "bf-2876",
+    "slug": "rasasi-hawas-black-edp",
+    "brand": "Rasasi",
+    "name": "Hawas Black EDP",
+    "subtitle": "100 ml · Bergamot, Grapefruit & Pineapple, Patchouli, Cedarwood & Jasmine, Oakmoss, Woody Notes & Amber",
+    "category": "fragrance",
+    "subCategory": "Eau de Parfum",
+    "price": 3399,
+    "mrp": 5000,
+    "rating": 4.8,
+    "reviewCount": 114,
+    "inStock": true,
+    "tag": "Weekly Deal",
+    "visualForm": "perfume",
+    "imageUrl": "https://cdn.shopify.com/s/files/1/0494/5353/1290/files/HawasBlackEDP100ml.png?v=1769509232",
+    "galleryImages": [
+      "https://cdn.shopify.com/s/files/1/0494/5353/1290/files/HawasBlackEDP100ml.png?v=1769509232"
+    ],
+    "surfaceTone": "#FAF7F1",
+    "accentTone": "#9A722E",
+    "description": "Hawas Black by Rasasi is a Aromatic Fruity fragrance for men. One of the key features of Rasasi Men's Hawas Black is its unique blend of notes, designed to evoke a sense of power and elegance. This Middle Eastern fragrance is more than just a scent; it's...",
+    "howToUse": "Mist lightly onto warm pulse points at the wrists, neck, and collarbones without rubbing.",
+    "keyIngredients": [
+      "Bergamot, Grapefruit & Pineapple",
+      "Patchouli, Cedarwood & Jasmine",
+      "Oakmoss, Woody Notes & Amber"
+    ],
+    "variants": [
+      {
+        "label": "100 ml",
+        "price": 3399,
+        "mrp": 5000
+      }
+    ]
+  },
+  {
+    "id": "bf-2877",
+    "slug": "rasasi-blue-for-men-edt",
+    "brand": "Rasasi",
+    "name": "Blue for Men EDT",
+    "subtitle": "100 ml · Tuberose, Ylang-Ylang & Violet Leaf, Jasmine, Plum & Narcissus, Sandalwood, Vanilla & Musk",
+    "category": "fragrance",
+    "subCategory": "Eau de Toilette",
+    "price": 1799,
+    "mrp": 2500,
+    "rating": 4.9,
+    "reviewCount": 133,
+    "inStock": true,
+    "tag": "Weekly Deal",
+    "visualForm": "perfume",
+    "imageUrl": "https://cdn.shopify.com/s/files/1/0494/5353/1290/products/blue_for_men_EDT_100_ml_single.jpg?v=1697529194",
+    "galleryImages": [
+      "https://cdn.shopify.com/s/files/1/0494/5353/1290/products/blue_for_men_EDT_100_ml_single.jpg?v=1697529194",
+      "https://cdn.shopify.com/s/files/1/0494/5353/1290/products/blue_for_men_EDT_100_ml_Double.jpg?v=1697529194"
+    ],
+    "surfaceTone": "#FAF7F1",
+    "accentTone": "#9A722E",
+    "description": "Blue For Men by Rasasi is a Aromatic Spicy fragrance for men. Top notes are Mint and Mandarin Orange, middle notes are Pepper, Jasmine, Geranium, Rose and Coriander, base notes are Woodsy Notes and Amber. It is an EDT Concentrated Perfume. Blue For Men is...",
+    "howToUse": "Mist lightly onto warm pulse points at the wrists, neck, and collarbones without rubbing.",
+    "keyIngredients": [
+      "Tuberose, Ylang-Ylang & Violet Leaf",
+      "Jasmine, Plum & Narcissus",
+      "Sandalwood, Vanilla & Musk"
+    ],
+    "variants": [
+      {
+        "label": "100 ml",
+        "price": 1799,
+        "mrp": 2500
+      }
+    ]
+  },
+  {
+    "id": "bf-2878",
+    "slug": "rasasi-emotion-pour-femme-edp",
+    "brand": "Rasasi",
+    "name": "Emotion Pour Femme EDP",
+    "subtitle": "50 ml · Mandarin, Bergamot & Lemon, Pineapple, Water Lily & Freesia, Sandalwood, Vanilla & Musk",
+    "category": "fragrance",
+    "subCategory": "Eau de Parfum",
+    "price": 1399,
+    "mrp": 1700,
+    "rating": 4.4,
+    "reviewCount": 152,
+    "inStock": true,
+    "tag": "Weekly Deal",
+    "visualForm": "perfume",
+    "imageUrl": "https://cdn.shopify.com/s/files/1/0494/5353/1290/products/emotion_woman_EDP_50_ml_single.jpg?v=1697530185",
+    "galleryImages": [
+      "https://cdn.shopify.com/s/files/1/0494/5353/1290/products/emotion_woman_EDP_50_ml_single.jpg?v=1697530185",
+      "https://cdn.shopify.com/s/files/1/0494/5353/1290/products/emotion_woman_EDP_50_ml_Double.jpg?v=1697530185"
+    ],
+    "surfaceTone": "#FAF7F1",
+    "accentTone": "#9A722E",
+    "description": "Emotion Pour Femme by Rasasi is a Floral Fruity fragrance for women. Top notes are Bergamot, Amalfi Lemon, Orange and Mandarin Orange, middle notes are Pineapple, Water Lily, Jasmine, Kiwi, Freesia and Black Currant, base notes are Musk, Vanille, Virginia...",
+    "howToUse": "Mist lightly onto warm pulse points at the wrists, neck, and collarbones without rubbing.",
+    "keyIngredients": [
+      "Mandarin, Bergamot & Lemon",
+      "Pineapple, Water Lily & Freesia",
+      "Sandalwood, Vanilla & Musk"
+    ],
+    "variants": [
+      {
+        "label": "50 ml",
+        "price": 1399,
+        "mrp": 1700
+      }
+    ]
+  },
+  {
+    "id": "bf-2879",
+    "slug": "rasasi-hawas-ice-edp",
+    "brand": "Rasasi",
+    "name": "Hawas Ice EDP",
+    "subtitle": "100 ml · Frozen Apple & Italian Lemon, Plum & Orange Blossom, Amber, Driftwood & Musk",
+    "category": "fragrance",
+    "subCategory": "Eau de Parfum",
+    "price": 4299,
+    "mrp": 5500,
+    "rating": 4.5,
+    "reviewCount": 171,
+    "inStock": true,
+    "tag": "Weekly Deal",
+    "visualForm": "perfume",
+    "imageUrl": "https://cdn.shopify.com/s/files/1/0494/5353/1290/files/HawasIceEDP100ml.png?v=1769508186",
+    "galleryImages": [
+      "https://cdn.shopify.com/s/files/1/0494/5353/1290/files/HawasIceEDP100ml.png?v=1769508186"
+    ],
+    "surfaceTone": "#FAF7F1",
+    "accentTone": "#9A722E",
+    "description": "Hawas Ice by Rasasi is a Aromatic fragrance for men. We present an icy flanker version for our amazing classic “HAWAS”. The classic bottle is gradient with icy blue facets and the white cap compliments the packaging elegantly. This precious element is...",
+    "howToUse": "Mist lightly onto warm pulse points at the wrists, neck, and collarbones without rubbing.",
+    "keyIngredients": [
+      "Frozen Apple & Italian Lemon",
+      "Plum & Orange Blossom",
+      "Amber, Driftwood & Musk"
+    ],
+    "variants": [
+      {
+        "label": "100 ml",
+        "price": 4299,
+        "mrp": 5500
+      }
+    ]
+  },
+  {
+    "id": "bf-2880",
+    "slug": "rasasi-hawas-elixir-edp",
+    "brand": "Rasasi",
+    "name": "Hawas Elixir EDP",
+    "subtitle": "100 ml · Mint, Bergamot & Artemisia, Dark Chocolate & Lavender, Vanilla, Tonka Bean & Musk",
+    "category": "fragrance",
+    "subCategory": "Eau de Parfum",
+    "price": 3499,
+    "mrp": 5000,
+    "rating": 4.6,
+    "reviewCount": 190,
+    "inStock": true,
+    "tag": "Weekly Deal",
+    "visualForm": "perfume",
+    "imageUrl": "https://cdn.shopify.com/s/files/1/0494/5353/1290/files/HawasElixirEDP100ml.png?v=1770626908",
+    "galleryImages": [
+      "https://cdn.shopify.com/s/files/1/0494/5353/1290/files/HawasElixirEDP100ml.png?v=1770626908"
+    ],
+    "surfaceTone": "#FAF7F1",
+    "accentTone": "#9A722E",
+    "description": "Hawas Elixir by Rasasi is a Oriental Vanilla fragrance for women and men. Rasasi Hawas Elixir exudes magnetic allure and modern sophistication, crafted for the man who commands attention with understated power. The fragrance opens with an irresistible...",
+    "howToUse": "Mist lightly onto warm pulse points at the wrists, neck, and collarbones without rubbing.",
+    "keyIngredients": [
+      "Mint, Bergamot & Artemisia",
+      "Dark Chocolate & Lavender",
+      "Vanilla, Tonka Bean & Musk"
+    ],
+    "variants": [
+      {
+        "label": "100 ml",
+        "price": 3499,
+        "mrp": 5000
+      }
+    ]
+  },
+  {
+    "id": "bf-2881",
+    "slug": "rasasi-shuhrah-pour-homme-edp",
+    "brand": "Rasasi",
+    "name": "Shuhrah Pour Homme EDP",
+    "subtitle": "90 ml · Tomato Leaf, Freesia & Rose, Rose, Sandalwood & Cedar, Oud, Leather, Musk & Oakmoss",
+    "category": "fragrance",
+    "subCategory": "Eau de Parfum",
+    "price": 3349,
+    "mrp": 5000,
+    "rating": 4.7,
+    "reviewCount": 209,
+    "inStock": true,
+    "tag": "Weekly Deal",
+    "visualForm": "perfume",
+    "imageUrl": "https://cdn.shopify.com/s/files/1/0494/5353/1290/files/ShuhrahEDP90ml_310a1215-719b-4266-9e3b-3a7237e0853a.png?v=1768216989",
+    "galleryImages": [
+      "https://cdn.shopify.com/s/files/1/0494/5353/1290/files/ShuhrahEDP90ml_310a1215-719b-4266-9e3b-3a7237e0853a.png?v=1768216989"
+    ],
+    "surfaceTone": "#FAF7F1",
+    "accentTone": "#9A722E",
+    "description": "Shuhrah Pour Homme by Rasasi is a Woody Aromatic fragrance for men. Top notes are Tomato Leaf, Freesia and Rose, middle notes are Rose, Sandalwood, Jasmine and Cedar, base notes are Leather, Agarwood (Oud), Musk, Oakmoss and Amber. Rasasi Shuhrah is a bad...",
+    "howToUse": "Mist lightly onto warm pulse points at the wrists, neck, and collarbones without rubbing.",
+    "keyIngredients": [
+      "Tomato Leaf, Freesia & Rose",
+      "Rose, Sandalwood & Cedar",
+      "Oud, Leather, Musk & Oakmoss"
+    ],
+    "variants": [
+      {
+        "label": "90 ml",
+        "price": 3349,
+        "mrp": 5000
+      }
+    ]
+  },
+  {
+    "id": "bf-2882",
+    "slug": "rasasi-daarej-pour-homme-edp",
+    "brand": "Rasasi",
+    "name": "Daarej pour Homme EDP",
+    "subtitle": "100 ml · Cardamom, Cumin & Artemisia, Rose & Orris Root, Vanilla, Tonka Bean & Amber",
+    "category": "fragrance",
+    "subCategory": "Eau de Parfum",
+    "price": 1999,
+    "mrp": 2800,
+    "rating": 4.8,
+    "reviewCount": 53,
+    "inStock": true,
+    "tag": "Weekly Deal",
+    "visualForm": "perfume",
+    "imageUrl": "https://cdn.shopify.com/s/files/1/0494/5353/1290/files/DaarejPourHommeEDP100ml.png?v=1769507861",
+    "galleryImages": [
+      "https://cdn.shopify.com/s/files/1/0494/5353/1290/files/DaarejPourHommeEDP100ml.png?v=1769507861"
+    ],
+    "surfaceTone": "#FAF7F1",
+    "accentTone": "#9A722E",
+    "description": "Daarej pour Homme by Rasasi is a Oriental Spicy fragrance for men. areej is a flirty and romantic concoction that opens on strong spicy notes and accentuated with floral and amber highlights. Dareej for men is a spicy, flirty and romantic concoction that...",
+    "howToUse": "Mist lightly onto warm pulse points at the wrists, neck, and collarbones without rubbing.",
+    "keyIngredients": [
+      "Cardamom, Cumin & Artemisia",
+      "Rose & Orris Root",
+      "Vanilla, Tonka Bean & Amber"
+    ],
+    "variants": [
+      {
+        "label": "100 ml",
+        "price": 1999,
+        "mrp": 2800
+      }
+    ]
+  },
+  {
+    "id": "bf-2883",
+    "slug": "rasasi-hawas-kobra-edp",
+    "brand": "Rasasi",
+    "name": "Hawas Kobra EDP",
+    "subtitle": "100 ml · Ginger, Bergamot & Mandarin, Cinnamon, Neroli & Green Tea, Musk, Amber & Woody Notes",
+    "category": "fragrance",
+    "subCategory": "Eau de Parfum",
+    "price": 3999,
+    "mrp": 5000,
+    "rating": 4.9,
+    "reviewCount": 72,
+    "inStock": true,
+    "tag": "Weekly Deal",
+    "visualForm": "perfume",
+    "imageUrl": "https://cdn.shopify.com/s/files/1/0494/5353/1290/files/HawasKobraEDP100ml.png?v=1780550352",
+    "galleryImages": [
+      "https://cdn.shopify.com/s/files/1/0494/5353/1290/files/HawasKobraEDP100ml.png?v=1780550352"
+    ],
+    "surfaceTone": "#FAF7F1",
+    "accentTone": "#9A722E",
+    "description": "Hawas Kobra by Rasasi is a Oriental Woody fragrance for men. is a vibrant and compelling Oriental Woody fragrance designed for the modern man. It opens with an energetic and zesty burst of spicy ginger, bright bergamot, and sweet tangerine. The heart...",
+    "howToUse": "Mist lightly onto warm pulse points at the wrists, neck, and collarbones without rubbing.",
+    "keyIngredients": [
+      "Ginger, Bergamot & Mandarin",
+      "Cinnamon, Neroli & Green Tea",
+      "Musk, Amber & Woody Notes"
+    ],
+    "variants": [
+      {
+        "label": "100 ml",
+        "price": 3999,
+        "mrp": 5000
+      }
+    ]
+  },
+  {
+    "id": "bf-2884",
+    "slug": "rasasi-hawas-tropical-edp",
+    "brand": "Rasasi",
+    "name": "Hawas Tropical EDP",
+    "subtitle": "100 ml · Coconut Water, Ginger & Fig Leaf, Mint & Tropical Accord, Sandalwood, Tonka & Musk",
+    "category": "fragrance",
+    "subCategory": "Eau de Parfum",
+    "price": 3199,
+    "mrp": 5999,
+    "rating": 4.4,
+    "reviewCount": 91,
+    "inStock": true,
+    "tag": "Weekly Deal",
+    "visualForm": "perfume",
+    "imageUrl": "https://cdn.shopify.com/s/files/1/0494/5353/1290/files/HawasTropicalEDP100ml.png?v=1769509030",
+    "galleryImages": [
+      "https://cdn.shopify.com/s/files/1/0494/5353/1290/files/HawasTropicalEDP100ml.png?v=1769509030"
+    ],
+    "surfaceTone": "#FAF7F1",
+    "accentTone": "#9A722E",
+    "description": "Hawas Tropical by Rasasi is a Aromatic Green fragrance for men. Hawas Tropical is a refreshing Aromatic Green scent crafted for men. this new fragrance opens with a vibrant blend of coconut water, spicy ginger, and green fig leaf. The heart reveals a...",
+    "howToUse": "Mist lightly onto warm pulse points at the wrists, neck, and collarbones without rubbing.",
+    "keyIngredients": [
+      "Coconut Water, Ginger & Fig Leaf",
+      "Mint & Tropical Accord",
+      "Sandalwood, Tonka & Musk"
+    ],
+    "variants": [
+      {
+        "label": "100 ml",
+        "price": 3199,
+        "mrp": 5999
+      }
+    ]
+  },
+  {
+    "id": "bf-2885",
+    "slug": "rasasi-hawas-ice-freeze-edp",
+    "brand": "Rasasi",
+    "name": "Hawas Ice Freeze EDP",
+    "subtitle": "100 ml · Mint & Frozen Citrus, Aquatic Lavender, Ambergris & Musk",
+    "category": "fragrance",
+    "subCategory": "Eau de Parfum",
+    "price": 3749,
+    "mrp": 6500,
+    "rating": 4.5,
+    "reviewCount": 110,
+    "inStock": true,
+    "tag": "Weekly Deal",
+    "visualForm": "perfume",
+    "imageUrl": "https://cdn.shopify.com/s/files/1/0494/5353/1290/files/Hawas_Ice_Freeze_EDP_100ml.png?v=1797504944",
+    "galleryImages": [
+      "https://cdn.shopify.com/s/files/1/0494/5353/1290/files/Hawas_Ice_Freeze_EDP_100ml.png?v=1797504944",
+      "https://cdn.shopify.com/s/files/1/0494/5353/1290/files/Hawas_Ice_Freeze_EDP_100ml_Single.png?v=1797504944",
+      "https://cdn.shopify.com/s/files/1/0494/5353/1290/files/Hawas_Ice_Freeze_EDP_100ml_Single.2.png?v=1797504944"
+    ],
+    "surfaceTone": "#FAF7F1",
+    "accentTone": "#9A722E",
+    "description": "Hawas Ice Freeze by Rasasi is a Citrus Aromatic fragrance for men. It opens with fresh Bergamot, Orange, and Mandarin, followed by a cool heart of Ginger, Mint, and Muguet. The fragrance settles into a warm, smooth base of Ambergris, Sandalwood, and Musk,...",
+    "howToUse": "Mist lightly onto warm pulse points at the wrists, neck, and collarbones without rubbing.",
+    "keyIngredients": [
+      "Mint & Frozen Citrus",
+      "Aquatic Lavender",
+      "Ambergris & Musk"
+    ],
+    "variants": [
+      {
+        "label": "100 ml",
+        "price": 3749,
+        "mrp": 6500
+      }
+    ]
+  },
+  {
+    "id": "bf-2886",
+    "slug": "rasasi-hawas-crystelle-edp",
+    "brand": "Rasasi",
+    "name": "Hawas Crystelle EDP",
+    "subtitle": "100 ml · Italian Citrus & Pear, Jasmine & White Florals, Vanilla, Cashmeran & Musk",
+    "category": "fragrance",
+    "subCategory": "Eau de Parfum",
+    "price": 4699,
+    "mrp": 6999,
+    "rating": 4.6,
+    "reviewCount": 129,
+    "inStock": true,
+    "tag": "Weekly Deal",
+    "visualForm": "perfume",
+    "imageUrl": "https://cdn.shopify.com/s/files/1/0494/5353/1290/files/Hawas_Crystelle_EDP_100ml.png?v=1797504351",
+    "galleryImages": [
+      "https://cdn.shopify.com/s/files/1/0494/5353/1290/files/Hawas_Crystelle_EDP_100ml.png?v=1797504351",
+      "https://cdn.shopify.com/s/files/1/0494/5353/1290/files/Hawas_Crystelle_EDP_100ml_Single.2.png?v=1797504337",
+      "https://cdn.shopify.com/s/files/1/0494/5353/1290/files/Hawas_Crystelle_EDP_100ml_Single.png?v=1797504337"
+    ],
+    "surfaceTone": "#FAF7F1",
+    "accentTone": "#9A722E",
+    "description": "Hawas Crystelle by i'm Rasasi by Rasasi is a Oriental Spicy fragrance for women and men. Hawas Crystelle Inspired by the brilliance of crystal, this Eau de Parfum combines sparkling citrus, aromatic freshness, warm spice and polished woods in a bold yet...",
+    "howToUse": "Mist lightly onto warm pulse points at the wrists, neck, and collarbones without rubbing.",
+    "keyIngredients": [
+      "Italian Citrus & Pear",
+      "Jasmine & White Florals",
+      "Vanilla, Cashmeran & Musk"
+    ],
+    "variants": [
+      {
+        "label": "100 ml",
+        "price": 4699,
+        "mrp": 6999
+      }
+    ]
+  },
+  {
+    "id": "bf-2887",
+    "slug": "rasasi-hawas-malibu-edp",
+    "brand": "Rasasi",
+    "name": "Hawas Malibu EDP",
+    "subtitle": "100 ml · Orange Blossom & Citrus, Iris & Marine Accord, Cashmeran, Ambergris & Musk",
+    "category": "fragrance",
+    "subCategory": "Eau de Parfum",
+    "price": 3749,
+    "mrp": 5000,
+    "rating": 4.7,
+    "reviewCount": 148,
+    "inStock": true,
+    "tag": "Weekly Deal",
+    "visualForm": "perfume",
+    "imageUrl": "https://cdn.shopify.com/s/files/1/0494/5353/1290/files/HawasMalibuEDP100ml.png?v=1778307989",
+    "galleryImages": [
+      "https://cdn.shopify.com/s/files/1/0494/5353/1290/files/HawasMalibuEDP100ml.png?v=1778307989"
+    ],
+    "surfaceTone": "#FAF7F1",
+    "accentTone": "#9A722E",
+    "description": "Hawas Malibu by Rasasi is a Aromatic fragrance for women and men. Rasasi Hawas Malibu is a vibrant and refreshing Aromatic fragrance perfectly suited for both women and men. It opens with a bright, sun-drenched burst of juicy pineapple, sweet orange, and...",
+    "howToUse": "Mist lightly onto warm pulse points at the wrists, neck, and collarbones without rubbing.",
+    "keyIngredients": [
+      "Orange Blossom & Citrus",
+      "Iris & Marine Accord",
+      "Cashmeran, Ambergris & Musk"
+    ],
+    "variants": [
+      {
+        "label": "100 ml",
+        "price": 3749,
+        "mrp": 5000
+      }
+    ]
+  },
+  {
+    "id": "bf-2888",
+    "slug": "rasasi-hawas-viper-edp",
+    "brand": "Rasasi",
+    "name": "Hawas Viper EDP",
+    "subtitle": "100 ml · Spiced Citrus & Cardamom, Aromatic Lavender & Woods, Amber, Leather & Musk",
+    "category": "fragrance",
+    "subCategory": "Eau de Parfum",
+    "price": 3949,
+    "mrp": 6000,
+    "rating": 4.8,
+    "reviewCount": 167,
+    "inStock": true,
+    "tag": "Weekly Deal",
+    "visualForm": "perfume",
+    "imageUrl": "https://cdn.shopify.com/s/files/1/0494/5353/1290/files/HawasViperEDP100ml.png?v=1769508648",
+    "galleryImages": [
+      "https://cdn.shopify.com/s/files/1/0494/5353/1290/files/HawasViperEDP100ml.png?v=1769508648"
+    ],
+    "surfaceTone": "#FAF7F1",
+    "accentTone": "#9A722E",
+    "description": "Hawas Viper by Rasasi is a Oriental fragrance for men. Hawas Viper strikes with sun-scorched elegance. Leather, spice, and warm earth tones coil together in a bold, confident blend; fierce yet composed. Like the desert predator itself. A tribute to the...",
+    "howToUse": "Mist lightly onto warm pulse points at the wrists, neck, and collarbones without rubbing.",
+    "keyIngredients": [
+      "Spiced Citrus & Cardamom",
+      "Aromatic Lavender & Woods",
+      "Amber, Leather & Musk"
+    ],
+    "variants": [
+      {
+        "label": "100 ml",
+        "price": 3949,
+        "mrp": 6000
+      }
+    ]
+  },
+  {
+    "id": "bf-2889",
+    "slug": "rasasi-hawas-atlantis-edp",
+    "brand": "Rasasi",
+    "name": "Hawas Atlantis EDP",
+    "subtitle": "100 ml · Frozen Apple & Italian Lemon, Plum & Orange Blossom, Amber, Driftwood & Musk",
+    "category": "fragrance",
+    "subCategory": "Eau de Parfum",
+    "price": 3899,
+    "mrp": 6000,
+    "rating": 4.9,
+    "reviewCount": 186,
+    "inStock": true,
+    "tag": "Weekly Deal",
+    "visualForm": "perfume",
+    "imageUrl": "https://cdn.shopify.com/s/files/1/0494/5353/1290/files/HawasAtlantisEDP100ml.png?v=1769508475",
+    "galleryImages": [
+      "https://cdn.shopify.com/s/files/1/0494/5353/1290/files/HawasAtlantisEDP100ml.png?v=1769508475"
+    ],
+    "surfaceTone": "#FAF7F1",
+    "accentTone": "#9A722E",
+    "description": "Hawas Atlantis by Rasasi is a fragrance for women and men. Hawas Atlantis plunges into myth and memory. A marine scent layered with moss, spice, and watery depth. Fresh yet mysterious, it evokes a world long forgotten, just beneath the surface. A deeper...",
+    "howToUse": "Mist lightly onto warm pulse points at the wrists, neck, and collarbones without rubbing.",
+    "keyIngredients": [
+      "Frozen Apple & Italian Lemon",
+      "Plum & Orange Blossom",
+      "Amber, Driftwood & Musk"
+    ],
+    "variants": [
+      {
+        "label": "100 ml",
+        "price": 3899,
+        "mrp": 6000
+      }
+    ]
+  },
+  {
+    "id": "bf-2890",
+    "slug": "rasasi-hawas-pink-edp",
+    "brand": "Rasasi",
+    "name": "Hawas Pink EDP",
+    "subtitle": "100 ml · Pink Pepper, Mandarin & Lychee, Rose, Peony & Jasmine, Vanilla, Amber & White Musk",
+    "category": "fragrance",
+    "subCategory": "Eau de Parfum",
+    "price": 4149,
+    "mrp": 6000,
+    "rating": 4.4,
+    "reviewCount": 205,
+    "inStock": true,
+    "tag": "Weekly Deal",
+    "visualForm": "perfume",
+    "imageUrl": "https://cdn.shopify.com/s/files/1/0494/5353/1290/files/HawasPinkEDP100ml.png?v=1767955668",
+    "galleryImages": [
+      "https://cdn.shopify.com/s/files/1/0494/5353/1290/files/HawasPinkEDP100ml.png?v=1767955668"
+    ],
+    "surfaceTone": "#FAF7F1",
+    "accentTone": "#9A722E",
+    "description": "Hawas Pink by Rasasi is a Oriental Vanilla fragrance for women. Hawas Pink is a bold yet playful fragrance that embodies confidence and elegance. A perfect blend of warmth and sweetness, it opens with a fresh and spicy allure, transitions into a delicate...",
+    "howToUse": "Mist lightly onto warm pulse points at the wrists, neck, and collarbones without rubbing.",
+    "keyIngredients": [
+      "Pink Pepper, Mandarin & Lychee",
+      "Rose, Peony & Jasmine",
+      "Vanilla, Amber & White Musk"
+    ],
+    "variants": [
+      {
+        "label": "100 ml",
+        "price": 4149,
+        "mrp": 6000
+      }
+    ]
+  }
+];
+
+export const PRODUCTS: Product[] = [...CORE_PRODUCTS, ...ALAN_TRUMAN_PRODUCTS, ...LOREAL_PRO_PRODUCTS, ...WELLA_PRO_PRODUCTS, ...MOM_BABY_IMPORT_PRODUCTS, ...TIGI_BED_HEAD_PRODUCTS, ...CERAVE_IMPORT_PRODUCTS, ...SALLY_HANSEN_PRODUCTS, ...BIOTOP_PRODUCTS, ...JIMMY_CHOO_IMPORT_PRODUCTS, ...SUGAR_COSMETICS_PRODUCTS, ...LATTAFA_PRODUCTS, ...FRENCH_AVENUE_PRODUCTS, ...KERASTASE_PRODUCTS, ...WAHL_PRODUCTS, ...SCHWARZKOPF_PRO_IMPORT_PRODUCTS, ...PRADA_IMPORT_PRODUCTS, ...LA_ROCHE_POSAY_IMPORT_PRODUCTS, ...MOROCCANOIL_PRODUCTS, ...CANTU_IMPORT_PRODUCTS, ...THE_ORDINARY_IMPORT_PRODUCTS, ...NARS_PRODUCTS, ...TARTE_PRODUCTS, ...NATASHA_DENONA_PRODUCTS, ...FENTY_BEAUTY_PRODUCTS, ...TOO_FACED_PRODUCTS, ...COLORBAR_IMPORT_PRODUCTS, ...BIGEN_IMPORT_PRODUCTS, ...CETAPHIL_IMPORT_PRODUCTS, ...AVEENO_IMPORT_PRODUCTS, ...CETAPHIL_BABY_IMPORT_PRODUCTS, ...SUAVE_KIDS_IMPORT_PRODUCTS, ...CHICCO_IMPORT_PRODUCTS, ...MANCERA_IMPORT_PRODUCTS, ...MEMO_PARIS_IMPORT_PRODUCTS, ...MONTALE_PARIS_IMPORT_PRODUCTS, ...CASAMORATI_IMPORT_PRODUCTS, ...BVLGARI_IMPORT_PRODUCTS, ...NASOMATTO_IMPORT_PRODUCTS, ...PARFUMS_DE_MARLY_IMPORT_PRODUCTS, ...XERJOFF_IMPORT_PRODUCTS, ...ETAT_LIBRE_DORANGE_IMPORT_PRODUCTS, ...ORTO_PARISI_IMPORT_PRODUCTS, ...NISHANE_IMPORT_PRODUCTS, ...NARCISO_RODRIGUEZ_SEPHORA_IMPORT_PRODUCTS, ...MOSCHINO_SEPHORA_IMPORT_PRODUCTS, ...GUCCI_PARCOS_IMPORT_PRODUCTS, ...RASASI_FRAGKART_IMPORT_PRODUCTS];
 export const STORES: StoreLocation[] = [
   {
     id: 'store-bandra',

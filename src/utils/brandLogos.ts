@@ -1101,6 +1101,15 @@ export const BRAND_LOGO_REGISTRY: Record<string, BrandLogoMeta> = {
     logoUrl: "/assets/brand-logos/gucci.svg",
     showcaseImageUrl: "https://cdn.shopify.com/s/files/1/1013/0132/2041/files/3616302022472_1_2.webp?v=1789040055",
   },
+  rasasi: {
+    id: "rasasi",
+    primaryColor: "#181512",
+    accentColor: "#9A722E",
+    surfaceColor: "#FAF7F1",
+    monogram: "RA",
+    logoUrl: "/assets/brand-logos/rasasi.svg",
+    showcaseImageUrl: "https://cdn.shopify.com/s/files/1/0494/5353/1290/files/HawasForHimedp100ml.png?v=1769508032",
+  },
 };
 
 export function getBrandLogoMeta(brandId: string): BrandLogoMeta {
