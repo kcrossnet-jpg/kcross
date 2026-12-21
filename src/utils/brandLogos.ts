@@ -1092,6 +1092,15 @@ export const BRAND_LOGO_REGISTRY: Record<string, BrandLogoMeta> = {
     logoUrl: "/assets/brand-logos/moschino.svg",
     showcaseImageUrl: "https://cdn.fynd.com/v2/falling-surf-7c8bb8/fyprod/wrkr/products/pictures/item/free/original/000000000493111825/MDzMXh_7GLS-000000000493111825_1.jpg",
   },
+  gucci: {
+    id: "gucci",
+    primaryColor: "#141413",
+    accentColor: "#9A7B3B",
+    surfaceColor: "#FAF7F2",
+    monogram: "GU",
+    logoUrl: "/assets/brand-logos/gucci.svg",
+    showcaseImageUrl: "https://cdn.shopify.com/s/files/1/1013/0132/2041/files/3616302022472_1_2.webp?v=1789040055",
+  },
 };
 
 export function getBrandLogoMeta(brandId: string): BrandLogoMeta {

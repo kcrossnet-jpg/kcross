@@ -1021,6 +1021,14 @@ export const BRANDS: BrandInfo[] = [
     specialty: 'Playful Italian luxury perfumery famed for sculptural flacons, luminous florals, spicy woods, and bold citrus accords',
     highlight: 'Toy 2, Toy Boy, Bubble Gum, Fresh Couture & Cheap & Chic',
   },
+  {
+    id: 'gucci',
+    name: 'Gucci',
+    origin: 'Florence, Italy',
+    tier: 'Luxury',
+    specialty: 'Iconic Florentine luxury house celebrated for luminous white florals, ambery Guilty signatures, and contemporary haute perfumery',
+    highlight: 'Flora Gorgeous, Bloom, Guilty & Mémoire d’une Odeur',
+  },
 ];
 
 const CORE_PRODUCTS: Product[] = [
@@ -90949,7 +90957,1708 @@ export const MOSCHINO_SEPHORA_IMPORT_PRODUCTS: Product[] = [
   }
 ];
 
-export const PRODUCTS: Product[] = [...CORE_PRODUCTS, ...ALAN_TRUMAN_PRODUCTS, ...LOREAL_PRO_PRODUCTS, ...WELLA_PRO_PRODUCTS, ...MOM_BABY_IMPORT_PRODUCTS, ...TIGI_BED_HEAD_PRODUCTS, ...CERAVE_IMPORT_PRODUCTS, ...SALLY_HANSEN_PRODUCTS, ...BIOTOP_PRODUCTS, ...JIMMY_CHOO_IMPORT_PRODUCTS, ...SUGAR_COSMETICS_PRODUCTS, ...LATTAFA_PRODUCTS, ...FRENCH_AVENUE_PRODUCTS, ...KERASTASE_PRODUCTS, ...WAHL_PRODUCTS, ...SCHWARZKOPF_PRO_IMPORT_PRODUCTS, ...PRADA_IMPORT_PRODUCTS, ...LA_ROCHE_POSAY_IMPORT_PRODUCTS, ...MOROCCANOIL_PRODUCTS, ...CANTU_IMPORT_PRODUCTS, ...THE_ORDINARY_IMPORT_PRODUCTS, ...NARS_PRODUCTS, ...TARTE_PRODUCTS, ...NATASHA_DENONA_PRODUCTS, ...FENTY_BEAUTY_PRODUCTS, ...TOO_FACED_PRODUCTS, ...COLORBAR_IMPORT_PRODUCTS, ...BIGEN_IMPORT_PRODUCTS, ...CETAPHIL_IMPORT_PRODUCTS, ...AVEENO_IMPORT_PRODUCTS, ...CETAPHIL_BABY_IMPORT_PRODUCTS, ...SUAVE_KIDS_IMPORT_PRODUCTS, ...CHICCO_IMPORT_PRODUCTS, ...MANCERA_IMPORT_PRODUCTS, ...MEMO_PARIS_IMPORT_PRODUCTS, ...MONTALE_PARIS_IMPORT_PRODUCTS, ...CASAMORATI_IMPORT_PRODUCTS, ...BVLGARI_IMPORT_PRODUCTS, ...NASOMATTO_IMPORT_PRODUCTS, ...PARFUMS_DE_MARLY_IMPORT_PRODUCTS, ...XERJOFF_IMPORT_PRODUCTS, ...ETAT_LIBRE_DORANGE_IMPORT_PRODUCTS, ...ORTO_PARISI_IMPORT_PRODUCTS, ...NISHANE_IMPORT_PRODUCTS, ...NARCISO_RODRIGUEZ_SEPHORA_IMPORT_PRODUCTS, ...MOSCHINO_SEPHORA_IMPORT_PRODUCTS];
+export const GUCCI_PARCOS_IMPORT_PRODUCTS: Product[] = [
+  {
+    "id": "bf-2835",
+    "slug": "gucci-bloom-eau-de-parfum-for-her",
+    "brand": "Gucci",
+    "name": "Bloom Eau de Parfum For Her",
+    "subtitle": "50 ml · Mandarin Essence, Grandiflorum Jasmine, Magnolia & Sandalwood",
+    "category": "fragrance",
+    "subCategory": "Eau de Parfum",
+    "price": 7805,
+    "mrp": 11150,
+    "rating": 4.6,
+    "reviewCount": 63,
+    "inStock": true,
+    "tag": "Weekly Deal",
+    "visualForm": "perfume",
+    "imageUrl": "https://cdn.shopify.com/s/files/1/1013/0132/2041/files/8005610481005_1_3.webp?v=1789040039",
+    "galleryImages": [
+      "https://cdn.shopify.com/s/files/1/1013/0132/2041/files/8005610481005_1_3.webp?v=1789040039",
+      "https://cdn.shopify.com/s/files/1/1013/0132/2041/files/8005610481005_3_2.webp?v=1789040039",
+      "https://cdn.shopify.com/s/files/1/1013/0132/2041/files/8005610481005_2_2.webp?v=1789040039",
+      "https://cdn.shopify.com/s/files/1/1013/0132/2041/files/8005610481005_4_2.webp?v=1789040039",
+      "https://cdn.shopify.com/s/files/1/1013/0132/2041/files/8005610481005_5_2.webp?v=1789040039",
+      "https://cdn.shopify.com/s/files/1/1013/0132/2041/files/8005610481005_6_2.webp?v=1789040039",
+      "https://cdn.shopify.com/s/files/1/1013/0132/2041/files/8005610481043_1_2.webp?v=1789040040",
+      "https://cdn.shopify.com/s/files/1/1013/0132/2041/files/8005610481043_3_1.webp?v=1789040040",
+      "https://cdn.shopify.com/s/files/1/1013/0132/2041/files/8005610481043_2_1.webp?v=1789040040",
+      "https://cdn.shopify.com/s/files/1/1013/0132/2041/files/8005610481043_4_1.webp?v=1789040041",
+      "https://cdn.shopify.com/s/files/1/1013/0132/2041/files/8005610481043_5_1.webp?v=1789040041",
+      "https://cdn.shopify.com/s/files/1/1013/0132/2041/files/8005610481043_6_1.webp?v=1789040041"
+    ],
+    "surfaceTone": "#FAF7F2",
+    "accentTone": "#9A7B3B",
+    "description": "Capturing the spirit of the contemporary, diverse and authentic women of Gucci, Bloom’s notes of natural tuberose and Jasmine create an unexpectedly rich white floral scent on the skin.",
+    "howToUse": "Mist lightly onto warm pulse points at the wrists, neck, and collarbones without rubbing.",
+    "keyIngredients": [
+      "Mandarin Essence",
+      "Grandiflorum Jasmine",
+      "Magnolia & Sandalwood"
+    ],
+    "variants": [
+      {
+        "label": "50 ml",
+        "price": 7805,
+        "mrp": 11150
+      }
+    ]
+  },
+  {
+    "id": "bf-2836",
+    "slug": "gucci-guilty-absolute-eau-de-parfum-for-her",
+    "brand": "Gucci",
+    "name": "Guilty Absolute Eau de Parfum For Her",
+    "subtitle": "90 ml / 50 ml · Blackberry, Bulgarian Rose & Cypress, Goldenwood & Amber",
+    "category": "fragrance",
+    "subCategory": "Eau de Parfum",
+    "price": 11808,
+    "mrp": 16400,
+    "rating": 4.7,
+    "reviewCount": 80,
+    "inStock": true,
+    "tag": "Weekly Deal",
+    "visualForm": "perfume",
+    "imageUrl": "https://cdn.shopify.com/s/files/1/1013/0132/2041/files/8005610524146_1_3.webp?v=1789040039",
+    "galleryImages": [
+      "https://cdn.shopify.com/s/files/1/1013/0132/2041/files/8005610524146_1_3.webp?v=1789040039",
+      "https://cdn.shopify.com/s/files/1/1013/0132/2041/files/8005610524146_3_2.webp?v=1789040039",
+      "https://cdn.shopify.com/s/files/1/1013/0132/2041/files/8005610524146_2_2.webp?v=1789040040",
+      "https://cdn.shopify.com/s/files/1/1013/0132/2041/files/8005610524177_1_2.webp?v=1789040041",
+      "https://cdn.shopify.com/s/files/1/1013/0132/2041/files/8005610524177_3_1.webp?v=1789040041",
+      "https://cdn.shopify.com/s/files/1/1013/0132/2041/files/8005610524177_2_1.webp?v=1789040041"
+    ],
+    "surfaceTone": "#FAF7F2",
+    "accentTone": "#9A7B3B",
+    "description": "Gucci Guilty Absolute Pour Femme continues the #ForeverGuilty revolution. Notes of mysterious blackberry, rich Bulgarian rose and Goldenwood express a modern idea of emancipated love.",
+    "howToUse": "Mist lightly onto warm pulse points at the wrists, neck, and collarbones without rubbing.",
+    "keyIngredients": [
+      "Blackberry",
+      "Bulgarian Rose & Cypress",
+      "Goldenwood & Amber"
+    ],
+    "variants": [
+      {
+        "label": "90 ml",
+        "price": 11808,
+        "mrp": 16400
+      },
+      {
+        "label": "50 ml",
+        "price": 8424,
+        "mrp": 11700
+      }
+    ]
+  },
+  {
+    "id": "bf-2837",
+    "slug": "gucci-bloom-ambrosia-di-fiori-eau-de-parfum-intense-for-her",
+    "brand": "Gucci",
+    "name": "Bloom Ambrosia di Fiori Eau de Parfum Intense For Her",
+    "subtitle": "50 ml · Pear & Ginger, Night-Blooming Jasmine, Patchouli & Crystal Moss",
+    "category": "fragrance",
+    "subCategory": "Eau de Parfum",
+    "price": 8364,
+    "mrp": 12300,
+    "rating": 4.8,
+    "reviewCount": 97,
+    "inStock": true,
+    "tag": "Weekly Deal",
+    "visualForm": "perfume",
+    "imageUrl": "https://cdn.shopify.com/s/files/1/1013/0132/2041/files/3614228958691_1_2.webp?v=1789040047",
+    "galleryImages": [
+      "https://cdn.shopify.com/s/files/1/1013/0132/2041/files/3614228958691_1_2.webp?v=1789040047",
+      "https://cdn.shopify.com/s/files/1/1013/0132/2041/files/3614228958691_3_1.webp?v=1789040047",
+      "https://cdn.shopify.com/s/files/1/1013/0132/2041/files/3614228958691_2_1.webp?v=1789040047",
+      "https://cdn.shopify.com/s/files/1/1013/0132/2041/files/3614228958691_4_1.webp?v=1789040048",
+      "https://cdn.shopify.com/s/files/1/1013/0132/2041/files/3614228958691_5_1.webp?v=1789040048",
+      "https://cdn.shopify.com/s/files/1/1013/0132/2041/files/3614229461336_1_3.webp?v=1789040049",
+      "https://cdn.shopify.com/s/files/1/1013/0132/2041/files/3614229461336_3_2.webp?v=1789040049",
+      "https://cdn.shopify.com/s/files/1/1013/0132/2041/files/3614229461336_2_2.webp?v=1789040049",
+      "https://cdn.shopify.com/s/files/1/1013/0132/2041/files/3614229461336_4_2.webp?v=1789040050",
+      "https://cdn.shopify.com/s/files/1/1013/0132/2041/files/3614229461336_5_2.webp?v=1789040052"
+    ],
+    "surfaceTone": "#FAF7F2",
+    "accentTone": "#9A7B3B",
+    "description": "Gucci Bloom Ambrosia di Fiori begins from the original Gucci Bloom accord of noble and rare flowers – Jasmine Bud extract, Tuberose and Rangoon Creeper – intensified by two new ingredients: Velvety Orris and Damascena Rose.",
+    "howToUse": "Mist lightly onto warm pulse points at the wrists, neck, and collarbones without rubbing.",
+    "keyIngredients": [
+      "Pear & Ginger",
+      "Night-Blooming Jasmine",
+      "Patchouli & Crystal Moss"
+    ],
+    "variants": [
+      {
+        "label": "50 ml",
+        "price": 8364,
+        "mrp": 12300
+      }
+    ]
+  },
+  {
+    "id": "bf-2838",
+    "slug": "gucci-memoire-dune-odeur-eau-de-parfum",
+    "brand": "Gucci",
+    "name": "Memoire d'une Odeur Eau de Parfum",
+    "subtitle": "100 ml / 60 ml · Roman Chamomile, Indian Coral Jasmine, Sandalwood, Cedar & Vanilla",
+    "category": "fragrance",
+    "subCategory": "Eau de Parfum",
+    "price": 8470,
+    "mrp": 12100,
+    "rating": 4.9,
+    "reviewCount": 114,
+    "inStock": true,
+    "tag": "Weekly Deal",
+    "visualForm": "perfume",
+    "imageUrl": "https://cdn.shopify.com/s/files/1/1013/0132/2041/files/3614225307553_1_2.webp?v=1789040053",
+    "galleryImages": [
+      "https://cdn.shopify.com/s/files/1/1013/0132/2041/files/3614225307553_1_2.webp?v=1789040053",
+      "https://cdn.shopify.com/s/files/1/1013/0132/2041/files/3614225307553_3_1.webp?v=1789040053",
+      "https://cdn.shopify.com/s/files/1/1013/0132/2041/files/3614225307553_2_1.webp?v=1789040054",
+      "https://cdn.shopify.com/s/files/1/1013/0132/2041/files/3614225307553_4_1.webp?v=1789040053",
+      "https://cdn.shopify.com/s/files/1/1013/0132/2041/files/3614225307553_5_1.webp?v=1789040053",
+      "https://cdn.shopify.com/s/files/1/1013/0132/2041/files/3614225307881_1_3.webp?v=1789040054",
+      "https://cdn.shopify.com/s/files/1/1013/0132/2041/files/3614225307881_3_2.webp?v=1789040055",
+      "https://cdn.shopify.com/s/files/1/1013/0132/2041/files/3614225307881_2_2.webp?v=1789040055",
+      "https://cdn.shopify.com/s/files/1/1013/0132/2041/files/3614225307881_4_2.webp?v=1789040056",
+      "https://cdn.shopify.com/s/files/1/1013/0132/2041/files/3614225307904_1_2.webp?v=1789040056",
+      "https://cdn.shopify.com/s/files/1/1013/0132/2041/files/3614225307904_3_1.webp?v=1789040056",
+      "https://cdn.shopify.com/s/files/1/1013/0132/2041/files/3614225307904_2_1.webp?v=1789040056",
+      "https://cdn.shopify.com/s/files/1/1013/0132/2041/files/3614225307904_4_1.webp?v=1789040056"
+    ],
+    "surfaceTone": "#FAF7F2",
+    "accentTone": "#9A7B3B",
+    "description": "An elixir that transcends gender, Gucci Mémoire d’une Odeur establishes a new olfactive family, Mineral Aromatic. The accord features unexpected ingredients: Roman chamomile, Indian Coral Jasmine, musks, woods and vanilla.",
+    "howToUse": "Mist lightly onto warm pulse points at the wrists, neck, and collarbones without rubbing.",
+    "keyIngredients": [
+      "Roman Chamomile",
+      "Indian Coral Jasmine",
+      "Sandalwood, Cedar & Vanilla"
+    ],
+    "variants": [
+      {
+        "label": "100 ml",
+        "price": 8470,
+        "mrp": 12100
+      },
+      {
+        "label": "60 ml",
+        "price": 5915,
+        "mrp": 8450
+      }
+    ]
+  },
+  {
+    "id": "bf-2839",
+    "slug": "gucci-bloom-eau-de-toilette",
+    "brand": "Gucci",
+    "name": "Bloom Eau de Toilette",
+    "subtitle": "100 ml / 50 ml · Neroli Accord, Jasmine Bud & Tuberose, Rangoon Creeper & Sandalwood",
+    "category": "fragrance",
+    "subCategory": "Eau de Toilette",
+    "price": 8645,
+    "mrp": 13300,
+    "rating": 4.5,
+    "reviewCount": 131,
+    "inStock": true,
+    "tag": "Weekly Deal",
+    "visualForm": "perfume",
+    "imageUrl": "https://cdn.shopify.com/s/files/1/1013/0132/2041/files/3616302514298_1_2.webp?v=1789040060",
+    "galleryImages": [
+      "https://cdn.shopify.com/s/files/1/1013/0132/2041/files/3616302514298_1_2.webp?v=1789040060",
+      "https://cdn.shopify.com/s/files/1/1013/0132/2041/files/3616302514298_3_1.webp?v=1789040059",
+      "https://cdn.shopify.com/s/files/1/1013/0132/2041/files/3616302514298_2_1.webp?v=1789040060",
+      "https://cdn.shopify.com/s/files/1/1013/0132/2041/files/3616302514274_1_3.webp?v=1789040062",
+      "https://cdn.shopify.com/s/files/1/1013/0132/2041/files/3616302514274_3_2.webp?v=1789040061",
+      "https://cdn.shopify.com/s/files/1/1013/0132/2041/files/3616302514274_2_2.webp?v=1789040061",
+      "https://cdn.shopify.com/s/files/1/1013/0132/2041/files/3616302514281_1_2.webp?v=1789040061",
+      "https://cdn.shopify.com/s/files/1/1013/0132/2041/files/3616302514281_3_1.webp?v=1789040062",
+      "https://cdn.shopify.com/s/files/1/1013/0132/2041/files/3616302514281_2_1.webp?v=1789040062",
+      "https://cdn.shopify.com/s/files/1/1013/0132/2041/files/3616302514281_4_1.webp?v=1789040061"
+    ],
+    "surfaceTone": "#FAF7F2",
+    "accentTone": "#9A7B3B",
+    "description": "Gucci Bloom Eau de Toilette is a lighter interpretation of the Bloom signature that gently encourages women to bloom into the truest version of themselves. Characterised by a trio of Jasmine, Tuberose and Rangoon Creeper, it is now enlightened by a...",
+    "howToUse": "Mist lightly onto warm pulse points at the wrists, neck, and collarbones without rubbing.",
+    "keyIngredients": [
+      "Neroli Accord",
+      "Jasmine Bud & Tuberose",
+      "Rangoon Creeper & Sandalwood"
+    ],
+    "variants": [
+      {
+        "label": "100 ml",
+        "price": 8645,
+        "mrp": 13300
+      },
+      {
+        "label": "50 ml",
+        "price": 6175,
+        "mrp": 9500
+      }
+    ]
+  },
+  {
+    "id": "bf-2840",
+    "slug": "gucci-flora-gorgeous-jasmine-eau-de-parfum",
+    "brand": "Gucci",
+    "name": "Flora Gorgeous Jasmine Eau de Parfum",
+    "subtitle": "150 ml / 100 ml / 50 ml · Mandarin Essence, Grandiflorum Jasmine, Magnolia & Sandalwood",
+    "category": "fragrance",
+    "subCategory": "Eau de Parfum",
+    "price": 14213,
+    "mrp": 18950,
+    "rating": 4.6,
+    "reviewCount": 148,
+    "inStock": true,
+    "tag": "Weekly Deal",
+    "visualForm": "perfume",
+    "imageUrl": "https://cdn.shopify.com/s/files/1/1013/0132/2041/files/3616303048181_1_2.webp?v=1789040061",
+    "galleryImages": [
+      "https://cdn.shopify.com/s/files/1/1013/0132/2041/files/3616303048181_1_2.webp?v=1789040061",
+      "https://cdn.shopify.com/s/files/1/1013/0132/2041/files/3616303048181_3_1.webp?v=1789040061",
+      "https://cdn.shopify.com/s/files/1/1013/0132/2041/files/3616303048181_2_1.webp?v=1789040061",
+      "https://cdn.shopify.com/s/files/1/1013/0132/2041/files/3616303048181_4.webp?v=1789040061",
+      "https://cdn.shopify.com/s/files/1/1013/0132/2041/files/3616303048181_5.webp?v=1789040061",
+      "https://cdn.shopify.com/s/files/1/1013/0132/2041/files/3616303048181_6.webp?v=1789040061",
+      "https://cdn.shopify.com/s/files/1/1013/0132/2041/files/3616302968589_1_3.webp?v=1789040061",
+      "https://cdn.shopify.com/s/files/1/1013/0132/2041/files/3616302968589_3_2.webp?v=1789040061",
+      "https://cdn.shopify.com/s/files/1/1013/0132/2041/files/3616302968589_2_2.webp?v=1789040062",
+      "https://cdn.shopify.com/s/files/1/1013/0132/2041/files/3616302968589_4.webp?v=1789040063",
+      "https://cdn.shopify.com/s/files/1/1013/0132/2041/files/3616302968589_5.webp?v=1789040062",
+      "https://cdn.shopify.com/s/files/1/1013/0132/2041/files/3616302968589_6.webp?v=1789040062",
+      "https://cdn.shopify.com/s/files/1/1013/0132/2041/files/3616302968534_1_2.webp?v=1789040062",
+      "https://cdn.shopify.com/s/files/1/1013/0132/2041/files/3616302968534_3_1.webp?v=1789040063",
+      "https://cdn.shopify.com/s/files/1/1013/0132/2041/files/3616302968534_2_1.webp?v=1789040063",
+      "https://cdn.shopify.com/s/files/1/1013/0132/2041/files/3616302968534_4.webp?v=1789040063",
+      "https://cdn.shopify.com/s/files/1/1013/0132/2041/files/3616302968534_5.webp?v=1789040063",
+      "https://cdn.shopify.com/s/files/1/1013/0132/2041/files/3616302968534_6.webp?v=1789040063",
+      "https://cdn.shopify.com/s/files/1/1013/0132/2041/files/3616302968534_mp1_1.webp?v=1789040063",
+      "https://cdn.shopify.com/s/files/1/1013/0132/2041/files/3616304255250_1.webp?v=1789039917",
+      "https://cdn.shopify.com/s/files/1/1013/0132/2041/files/3616304255250_2.webp?v=1789039917",
+      "https://cdn.shopify.com/s/files/1/1013/0132/2041/files/3616304255250_3.webp?v=1789039917",
+      "https://cdn.shopify.com/s/files/1/1013/0132/2041/files/3616304255250_4.webp?v=1789039917"
+    ],
+    "surfaceTone": "#FAF7F2",
+    "accentTone": "#9A7B3B",
+    "description": "Enter a new dimension of unbound freedom with Gucci Flora Gorgeous Jasmine Eau de Parfum. Bursting with sensual Grandiflorum Jasmine, this is the second fragrance to join the cheery world of #FloraFantasy. Its energy of inner joy is further enhanced by the...",
+    "howToUse": "Mist lightly onto warm pulse points at the wrists, neck, and collarbones without rubbing.",
+    "keyIngredients": [
+      "Mandarin Essence",
+      "Grandiflorum Jasmine",
+      "Magnolia & Sandalwood"
+    ],
+    "variants": [
+      {
+        "label": "150 ml",
+        "price": 14213,
+        "mrp": 18950
+      },
+      {
+        "label": "100 ml",
+        "price": 11700,
+        "mrp": 15600
+      },
+      {
+        "label": "50 ml",
+        "price": 8363,
+        "mrp": 11150
+      }
+    ]
+  },
+  {
+    "id": "bf-2841",
+    "slug": "gucci-flora-gorgeous-orchid-eau-de-parfum-for-women",
+    "brand": "Gucci",
+    "name": "Flora Gorgeous Orchid Eau de Parfum for Women",
+    "subtitle": "50 ml · Vanilla Duo, Vanilla Orchid, Ozonic Accord",
+    "category": "fragrance",
+    "subCategory": "Eau de Parfum",
+    "price": 7805,
+    "mrp": 11150,
+    "rating": 4.7,
+    "reviewCount": 165,
+    "inStock": true,
+    "tag": "Weekly Deal",
+    "visualForm": "perfume",
+    "imageUrl": "https://cdn.shopify.com/s/files/1/1013/0132/2041/files/3616305169273_1_6.webp?v=1789039904",
+    "galleryImages": [
+      "https://cdn.shopify.com/s/files/1/1013/0132/2041/files/3616305169273_1_6.webp?v=1789039904",
+      "https://cdn.shopify.com/s/files/1/1013/0132/2041/files/3616305169273_2_3.webp?v=1789039904"
+    ],
+    "surfaceTone": "#FAF7F2",
+    "accentTone": "#9A7B3B",
+    "description": "Feel empowered by your spectacular creative forces with Gucci Flora Gorgeous Orchid Refillable Eau de Parfum for women. Gucci’s first Ozonic gourmand floral perfume for her is an enchanting story of blurred boundaries, where realities and dreams combine. A...",
+    "howToUse": "Mist lightly onto warm pulse points at the wrists, neck, and collarbones without rubbing.",
+    "keyIngredients": [
+      "Vanilla Duo",
+      "Vanilla Orchid",
+      "Ozonic Accord"
+    ],
+    "variants": [
+      {
+        "label": "50 ml",
+        "price": 7805,
+        "mrp": 11150
+      }
+    ]
+  },
+  {
+    "id": "bf-2842",
+    "slug": "gucci-guilty-pour-femme-eau-de-parfum",
+    "brand": "Gucci",
+    "name": "Guilty Pour Femme Eau de Parfum",
+    "subtitle": "150 ml / 90 ml / 50 ml · Mandora & Pink Pepper, Lilac & Geranium, Amber & Patchouli",
+    "category": "fragrance",
+    "subCategory": "Eau de Parfum",
+    "price": 13644,
+    "mrp": 18950,
+    "rating": 4.8,
+    "reviewCount": 182,
+    "inStock": true,
+    "tag": "Weekly Deal",
+    "visualForm": "perfume",
+    "imageUrl": "https://cdn.shopify.com/s/files/1/1013/0132/2041/files/3616303463267_1_1.webp?v=1789569954",
+    "galleryImages": [
+      "https://cdn.shopify.com/s/files/1/1013/0132/2041/files/3616303463267_1_1.webp?v=1789569954",
+      "https://cdn.shopify.com/s/files/1/1013/0132/2041/files/3616303463267_2_1.webp?v=1789040412",
+      "https://cdn.shopify.com/s/files/1/1013/0132/2041/files/3616303463267_3_1.webp?v=1789040412",
+      "https://cdn.shopify.com/s/files/1/1013/0132/2041/files/3614227758117_1_3.webp?v=1789040048",
+      "https://cdn.shopify.com/s/files/1/1013/0132/2041/files/3614227758117_mp2_2.webp?v=1789040049",
+      "https://cdn.shopify.com/s/files/1/1013/0132/2041/files/3614227758162_1_2.webp?v=1789040049",
+      "https://cdn.shopify.com/s/files/1/1013/0132/2041/files/3614227758162_3_1.webp?v=1789040051",
+      "https://cdn.shopify.com/s/files/1/1013/0132/2041/files/3614227758162_2_1.webp?v=1789040049"
+    ],
+    "surfaceTone": "#FAF7F2",
+    "accentTone": "#9A7B3B",
+    "description": "Created for a true libertine who is completely free, Gucci Guilty Pour Femme is a rich and noble Ambery Floral with citrus Mandora layered with Lilac and a deep duet of Patchouli Oils.",
+    "howToUse": "Mist lightly onto warm pulse points at the wrists, neck, and collarbones without rubbing.",
+    "keyIngredients": [
+      "Mandora & Pink Pepper",
+      "Lilac & Geranium",
+      "Amber & Patchouli"
+    ],
+    "variants": [
+      {
+        "label": "150 ml",
+        "price": 13644,
+        "mrp": 18950
+      },
+      {
+        "label": "90 ml",
+        "price": 11232,
+        "mrp": 15600
+      },
+      {
+        "label": "50 ml",
+        "price": 8028,
+        "mrp": 11150
+      }
+    ]
+  },
+  {
+    "id": "bf-2843",
+    "slug": "gucci-flora-gorgeous-magnolia-eau-de-parfum-for-women",
+    "brand": "Gucci",
+    "name": "Flora Gorgeous Magnolia Eau de Parfum For Women",
+    "subtitle": "100 ml / 50 ml · Dewberries Accord, Magnolia Essence, Patchouli Essence",
+    "category": "fragrance",
+    "subCategory": "Eau de Parfum",
+    "price": 10608,
+    "mrp": 15600,
+    "rating": 4.9,
+    "reviewCount": 199,
+    "inStock": true,
+    "tag": "Weekly Deal",
+    "visualForm": "perfume",
+    "imageUrl": "https://cdn.shopify.com/s/files/1/1013/0132/2041/files/3616303470791_1_1.webp?v=1789041146",
+    "galleryImages": [
+      "https://cdn.shopify.com/s/files/1/1013/0132/2041/files/3616303470791_1_1.webp?v=1789041146",
+      "https://cdn.shopify.com/s/files/1/1013/0132/2041/files/3616303470791_2_1.webp?v=1789041146",
+      "https://cdn.shopify.com/s/files/1/1013/0132/2041/files/3616303470791_3_1.webp?v=1789041145",
+      "https://cdn.shopify.com/s/files/1/1013/0132/2041/files/3616303470791_5_1.webp?v=1789041146",
+      "https://cdn.shopify.com/s/files/1/1013/0132/2041/files/3616303470791_5_2.webp?v=1789041147",
+      "https://cdn.shopify.com/s/files/1/1013/0132/2041/files/3616303470791_6.webp?v=1789041147",
+      "https://cdn.shopify.com/s/files/1/1013/0132/2041/files/3616303470906_1_1.webp?v=1789041147",
+      "https://cdn.shopify.com/s/files/1/1013/0132/2041/files/3616303470906_2_1.webp?v=1789041147",
+      "https://cdn.shopify.com/s/files/1/1013/0132/2041/files/3616303470906_3_1.webp?v=1789041147",
+      "https://cdn.shopify.com/s/files/1/1013/0132/2041/files/3616303470906_5_1.webp?v=1789041147",
+      "https://cdn.shopify.com/s/files/1/1013/0132/2041/files/3616303470906_5_2.webp?v=1789041147",
+      "https://cdn.shopify.com/s/files/1/1013/0132/2041/files/3616303470906_6.webp?v=1789041147",
+      "https://cdn.shopify.com/s/files/1/1013/0132/2041/files/3616303470869_1_1.webp?v=1789041147",
+      "https://cdn.shopify.com/s/files/1/1013/0132/2041/files/3616303470869_2_1.webp?v=1789041149",
+      "https://cdn.shopify.com/s/files/1/1013/0132/2041/files/3616303470869_3_1.webp?v=1789041149",
+      "https://cdn.shopify.com/s/files/1/1013/0132/2041/files/3616303470869_5_1.webp?v=1789041149",
+      "https://cdn.shopify.com/s/files/1/1013/0132/2041/files/3616303470869_5_2.webp?v=1789041149",
+      "https://cdn.shopify.com/s/files/1/1013/0132/2041/files/3616303470869_6.webp?v=1789041149"
+    ],
+    "surfaceTone": "#FAF7F2",
+    "accentTone": "#9A7B3B",
+    "description": "Explore a world of confidence and inner strength with the newest addition to the #FloraFantasy collection - Gucci Flora Gorgeous Magnolia. This women’s Eau de Parfum features a mesmerising fusion of Patchouli Essence, Magnolia Essence and a Dewberry...",
+    "howToUse": "Mist lightly onto warm pulse points at the wrists, neck, and collarbones without rubbing.",
+    "keyIngredients": [
+      "Dewberries Accord",
+      "Magnolia Essence",
+      "Patchouli Essence"
+    ],
+    "variants": [
+      {
+        "label": "100 ml",
+        "price": 10608,
+        "mrp": 15600
+      },
+      {
+        "label": "50 ml",
+        "price": 7582,
+        "mrp": 11150
+      }
+    ]
+  },
+  {
+    "id": "bf-2844",
+    "slug": "gucci-bloom-edp-intense-eau-de-parfum",
+    "brand": "Gucci",
+    "name": "Bloom EDP Intense Eau De Parfum",
+    "subtitle": "100 ml / 50 ml / 30 ml · Pear & Ginger, Night-Blooming Jasmine, Patchouli & Crystal Moss",
+    "category": "fragrance",
+    "subCategory": "Eau de Parfum",
+    "price": 11480,
+    "mrp": 16400,
+    "rating": 4.5,
+    "reviewCount": 216,
+    "inStock": true,
+    "tag": "Weekly Deal",
+    "visualForm": "perfume",
+    "imageUrl": "https://cdn.shopify.com/s/files/1/1013/0132/2041/files/3616304249716_1_2.webp?v=1789041162",
+    "galleryImages": [
+      "https://cdn.shopify.com/s/files/1/1013/0132/2041/files/3616304249716_1_2.webp?v=1789041162",
+      "https://cdn.shopify.com/s/files/1/1013/0132/2041/files/3616304249716_2_2.webp?v=1789041162",
+      "https://cdn.shopify.com/s/files/1/1013/0132/2041/files/3616304249716_3_2.webp?v=1789041162",
+      "https://cdn.shopify.com/s/files/1/1013/0132/2041/files/3616304249716_4_2.webp?v=1789041162",
+      "https://cdn.shopify.com/s/files/1/1013/0132/2041/files/3616304249709_1_2.webp?v=1789041163",
+      "https://cdn.shopify.com/s/files/1/1013/0132/2041/files/3616304249709_2_2.webp?v=1789041164",
+      "https://cdn.shopify.com/s/files/1/1013/0132/2041/files/3616304249709_3_2.webp?v=1789041164",
+      "https://cdn.shopify.com/s/files/1/1013/0132/2041/files/3616304249709_4_2.webp?v=1789041164",
+      "https://cdn.shopify.com/s/files/1/1013/0132/2041/files/3616304249693_1_2.webp?v=1789041164",
+      "https://cdn.shopify.com/s/files/1/1013/0132/2041/files/3616304249693_2_2.webp?v=1789041164",
+      "https://cdn.shopify.com/s/files/1/1013/0132/2041/files/3616304249693_3_2.webp?v=1789041164",
+      "https://cdn.shopify.com/s/files/1/1013/0132/2041/files/3616304249693_4_2.webp?v=1789041165"
+    ],
+    "surfaceTone": "#FAF7F2",
+    "accentTone": "#9A7B3B",
+    "description": "Bloom your most intense inner light from the mystery of the night with Gucci Bloom Eau de Parfum Intense, an mesmerizing deep floral Gucci fragrance inspired by the magnetic forces of moonlight that encourages all to bloom into their truest selves.",
+    "howToUse": "Mist lightly onto warm pulse points at the wrists, neck, and collarbones without rubbing.",
+    "keyIngredients": [
+      "Pear & Ginger",
+      "Night-Blooming Jasmine",
+      "Patchouli & Crystal Moss"
+    ],
+    "variants": [
+      {
+        "label": "100 ml",
+        "price": 11480,
+        "mrp": 16400
+      },
+      {
+        "label": "50 ml",
+        "price": 8190,
+        "mrp": 11700
+      },
+      {
+        "label": "30 ml",
+        "price": 5740,
+        "mrp": 8200
+      }
+    ]
+  },
+  {
+    "id": "bf-2845",
+    "slug": "gucci-flora-gorgeous-gardenia-intense-parfum",
+    "brand": "Gucci",
+    "name": "Flora Gorgeous Gardenia Intense Parfum",
+    "subtitle": "100 ml / 50 ml / 30 ml · Mandarin Essence, Gardenia & Hedione, Sandalwood Essence",
+    "category": "fragrance",
+    "subCategory": "Eau de Parfum",
+    "price": 10660,
+    "mrp": 16400,
+    "rating": 4.6,
+    "reviewCount": 233,
+    "inStock": true,
+    "tag": "Weekly Deal",
+    "visualForm": "perfume",
+    "imageUrl": "https://cdn.shopify.com/s/files/1/1013/0132/2041/files/3616305275745_1_2.webp?v=1789039967",
+    "galleryImages": [
+      "https://cdn.shopify.com/s/files/1/1013/0132/2041/files/3616305275745_1_2.webp?v=1789039967",
+      "https://cdn.shopify.com/s/files/1/1013/0132/2041/files/3616305275745_2_1.webp?v=1789039968"
+    ],
+    "surfaceTone": "#FAF7F2",
+    "accentTone": "#9A7B3B",
+    "description": "Experience moments of unforgettable bliss with Gucci Flora Gorgeous Gardenia Eau de Parfum Intense. The highest concentration among the Flora collection, this floral woody gourmand fragrance envelops you in a full-bodied embrace. The lively zest of...",
+    "howToUse": "Mist lightly onto warm pulse points at the wrists, neck, and collarbones without rubbing.",
+    "keyIngredients": [
+      "Mandarin Essence",
+      "Gardenia & Hedione",
+      "Sandalwood Essence"
+    ],
+    "variants": [
+      {
+        "label": "100 ml",
+        "price": 10660,
+        "mrp": 16400
+      },
+      {
+        "label": "50 ml",
+        "price": 7605,
+        "mrp": 11700
+      },
+      {
+        "label": "30 ml",
+        "price": 5330,
+        "mrp": 8200
+      }
+    ]
+  },
+  {
+    "id": "bf-2846",
+    "slug": "gucci-guilty-pour-femme-eau-de-toilette",
+    "brand": "Gucci",
+    "name": "Guilty Pour Femme Eau de Toilette",
+    "subtitle": "90 ml / 50 ml · Mandora & Pink Pepper, Lilac & Geranium, Amber & Patchouli",
+    "category": "fragrance",
+    "subCategory": "Eau de Toilette",
+    "price": 9975,
+    "mrp": 13300,
+    "rating": 4.7,
+    "reviewCount": 60,
+    "inStock": true,
+    "tag": "Weekly Deal",
+    "visualForm": "perfume",
+    "imageUrl": "https://cdn.shopify.com/s/files/1/1013/0132/2041/files/3616301976110_1_3.webp?v=1789039972",
+    "galleryImages": [
+      "https://cdn.shopify.com/s/files/1/1013/0132/2041/files/3616301976110_1_3.webp?v=1789039972",
+      "https://cdn.shopify.com/s/files/1/1013/0132/2041/files/3616301976110_3_2.webp?v=1789039972",
+      "https://cdn.shopify.com/s/files/1/1013/0132/2041/files/3616301976110_2_2.webp?v=1789039972",
+      "https://cdn.shopify.com/s/files/1/1013/0132/2041/files/3616301976141_1.webp?v=1789039916",
+      "https://cdn.shopify.com/s/files/1/1013/0132/2041/files/3616301976141_2.webp?v=1789039916",
+      "https://cdn.shopify.com/s/files/1/1013/0132/2041/files/3616301976141_3.webp?v=1789039915"
+    ],
+    "surfaceTone": "#FAF7F2",
+    "accentTone": "#9A7B3B",
+    "description": "A distinctive Ambery Floral accord, Gucci Guilty Eau de Toilette pour Femme is defined by the light, fresh femininity of lilac petals with a sparkling citrus twist on a trail of rich and sensual Amber notes and Patchouli.",
+    "howToUse": "Mist lightly onto warm pulse points at the wrists, neck, and collarbones without rubbing.",
+    "keyIngredients": [
+      "Mandora & Pink Pepper",
+      "Lilac & Geranium",
+      "Amber & Patchouli"
+    ],
+    "variants": [
+      {
+        "label": "90 ml",
+        "price": 9975,
+        "mrp": 13300
+      },
+      {
+        "label": "50 ml",
+        "price": 7125,
+        "mrp": 9500
+      }
+    ]
+  },
+  {
+    "id": "bf-2847",
+    "slug": "gucci-bamboo-eau-de-parfum-for-her",
+    "brand": "Gucci",
+    "name": "Bamboo Eau de Parfum For Her",
+    "subtitle": "75 ml / 50 ml · Pear & Ginger, Night-Blooming Jasmine, Patchouli & Crystal Moss",
+    "category": "fragrance",
+    "subCategory": "Eau de Parfum",
+    "price": 8190,
+    "mrp": 11700,
+    "rating": 4.8,
+    "reviewCount": 77,
+    "inStock": true,
+    "tag": "Weekly Deal",
+    "visualForm": "perfume",
+    "imageUrl": "https://cdn.shopify.com/s/files/1/1013/0132/2041/files/737052925073_1_3.webp?v=1789040039",
+    "galleryImages": [
+      "https://cdn.shopify.com/s/files/1/1013/0132/2041/files/737052925073_1_3.webp?v=1789040039",
+      "https://cdn.shopify.com/s/files/1/1013/0132/2041/files/737052925073_3_2.webp?v=1789040039",
+      "https://cdn.shopify.com/s/files/1/1013/0132/2041/files/737052925073_2_2.webp?v=1789040040",
+      "https://cdn.shopify.com/s/files/1/1013/0132/2041/files/737052925127_1_2.webp?v=1789040041",
+      "https://cdn.shopify.com/s/files/1/1013/0132/2041/files/737052925127_3_1.webp?v=1789040041",
+      "https://cdn.shopify.com/s/files/1/1013/0132/2041/files/737052925127_2_1.webp?v=1789040041"
+    ],
+    "surfaceTone": "#FAF7F2",
+    "accentTone": "#9A7B3B",
+    "description": "Gucci Bamboo’s eau de parfum is soft and intense at once, blooming with notes of exotic Casablanca Lily and Tahitian Vanilla. Sandalwood and Grey Amber balance the fragrance’s femininity with a resonating woody contrast.",
+    "howToUse": "Mist lightly onto warm pulse points at the wrists, neck, and collarbones without rubbing.",
+    "keyIngredients": [
+      "Pear & Ginger",
+      "Night-Blooming Jasmine",
+      "Patchouli & Crystal Moss"
+    ],
+    "variants": [
+      {
+        "label": "75 ml",
+        "price": 8190,
+        "mrp": 11700
+      },
+      {
+        "label": "50 ml",
+        "price": 7035,
+        "mrp": 10050
+      }
+    ]
+  },
+  {
+    "id": "bf-2848",
+    "slug": "gucci-guilty-absolute-eau-de-parfum-for-him",
+    "brand": "Gucci",
+    "name": "Guilty Absolute Eau de Parfum For Him",
+    "subtitle": "90 ml / 50 ml · Leather Accord, Cypress & Patchouli, Goldenwood & Vetiver",
+    "category": "fragrance",
+    "subCategory": "Eau de Parfum",
+    "price": 9828,
+    "mrp": 13650,
+    "rating": 4.9,
+    "reviewCount": 94,
+    "inStock": true,
+    "tag": "Weekly Deal",
+    "visualForm": "perfume",
+    "imageUrl": "https://cdn.shopify.com/s/files/1/1013/0132/2041/files/8005610344188_1_2.webp?v=1789040042",
+    "galleryImages": [
+      "https://cdn.shopify.com/s/files/1/1013/0132/2041/files/8005610344188_1_2.webp?v=1789040042",
+      "https://cdn.shopify.com/s/files/1/1013/0132/2041/files/8005610344188_3_1.webp?v=1789040043",
+      "https://cdn.shopify.com/s/files/1/1013/0132/2041/files/8005610344188_2_1.webp?v=1789040043",
+      "https://cdn.shopify.com/s/files/1/1013/0132/2041/files/8005610344157_1_3.webp?v=1789040044",
+      "https://cdn.shopify.com/s/files/1/1013/0132/2041/files/8005610344157_3_2.webp?v=1789040044",
+      "https://cdn.shopify.com/s/files/1/1013/0132/2041/files/8005610344157_2_2.webp?v=1789040044"
+    ],
+    "surfaceTone": "#FAF7F2",
+    "accentTone": "#9A7B3B",
+    "description": "Gucci Guilty Absolute Pour Femme continues the #ForeverGuilty revolution. Notes of mysterious blackberry, rich Bulgarian rose and Goldenwood express a modern idea of emancipated love.",
+    "howToUse": "Mist lightly onto warm pulse points at the wrists, neck, and collarbones without rubbing.",
+    "keyIngredients": [
+      "Leather Accord",
+      "Cypress & Patchouli",
+      "Goldenwood & Vetiver"
+    ],
+    "variants": [
+      {
+        "label": "90 ml",
+        "price": 9828,
+        "mrp": 13650
+      },
+      {
+        "label": "50 ml",
+        "price": 7020,
+        "mrp": 9750
+      }
+    ]
+  },
+  {
+    "id": "bf-2849",
+    "slug": "gucci-guilty-black-eau-de-toilette-for-him",
+    "brand": "Gucci",
+    "name": "Guilty Black Eau de Toilette For Him",
+    "subtitle": "50 ml · Green Coriander, Lavender & Orange Blossom, Patchouli & Cedar",
+    "category": "fragrance",
+    "subCategory": "Eau de Toilette",
+    "price": 5780,
+    "mrp": 8500,
+    "rating": 4.5,
+    "reviewCount": 111,
+    "inStock": true,
+    "tag": "Weekly Deal",
+    "visualForm": "perfume",
+    "imageUrl": "https://cdn.shopify.com/s/files/1/1013/0132/2041/files/737052626345_1_3.webp?v=1789040043",
+    "galleryImages": [
+      "https://cdn.shopify.com/s/files/1/1013/0132/2041/files/737052626345_1_3.webp?v=1789040043",
+      "https://cdn.shopify.com/s/files/1/1013/0132/2041/files/737052626345_2_2.webp?v=1789040043",
+      "https://cdn.shopify.com/s/files/1/1013/0132/2041/files/737052626383_1_2.webp?v=1789040044",
+      "https://cdn.shopify.com/s/files/1/1013/0132/2041/files/737052626383_2_1.webp?v=1789040044"
+    ],
+    "surfaceTone": "#FAF7F2",
+    "accentTone": "#9A7B3B",
+    "description": "Gucci Guilty Black Pour Homme is a daring aromatique fougere, inviting you to indulge in your deepest desires.",
+    "howToUse": "Mist lightly onto warm pulse points at the wrists, neck, and collarbones without rubbing.",
+    "keyIngredients": [
+      "Green Coriander",
+      "Lavender & Orange Blossom",
+      "Patchouli & Cedar"
+    ],
+    "variants": [
+      {
+        "label": "50 ml",
+        "price": 5780,
+        "mrp": 8500
+      }
+    ]
+  },
+  {
+    "id": "bf-2850",
+    "slug": "gucci-guilty-eau-de-toilette-for-him",
+    "brand": "Gucci",
+    "name": "Guilty Eau de Toilette For Him",
+    "subtitle": "90 ml / 50 ml · Rose & Chili Pepper, Orange Blossom & Lavender, Patchouli & Cedarwood",
+    "category": "fragrance",
+    "subCategory": "Eau de Toilette",
+    "price": 8330,
+    "mrp": 11900,
+    "rating": 4.6,
+    "reviewCount": 128,
+    "inStock": true,
+    "tag": "Weekly Deal",
+    "visualForm": "perfume",
+    "imageUrl": "https://cdn.shopify.com/s/files/1/1013/0132/2041/files/737052339207_1_2.webp?v=1789040047",
+    "galleryImages": [
+      "https://cdn.shopify.com/s/files/1/1013/0132/2041/files/737052339207_1_2.webp?v=1789040047",
+      "https://cdn.shopify.com/s/files/1/1013/0132/2041/files/737052339207_3_1.webp?v=1789040049",
+      "https://cdn.shopify.com/s/files/1/1013/0132/2041/files/737052339207_2_1.webp?v=1789040049",
+      "https://cdn.shopify.com/s/files/1/1013/0132/2041/files/737052339047_1_3.webp?v=1789040050",
+      "https://cdn.shopify.com/s/files/1/1013/0132/2041/files/737052339047_3_2.webp?v=1789040050",
+      "https://cdn.shopify.com/s/files/1/1013/0132/2041/files/737052339047_2_2.webp?v=1789040049"
+    ],
+    "surfaceTone": "#FAF7F2",
+    "accentTone": "#9A7B3B",
+    "description": "Breaking the rules of traditional men’s fragrance-making, Gucci Guilty Pour Homme’s heart of feminine, sensual Orange Blossom is intensified with seductive notes of French Lavender and Patchouli.",
+    "howToUse": "Mist lightly onto warm pulse points at the wrists, neck, and collarbones without rubbing.",
+    "keyIngredients": [
+      "Rose & Chili Pepper",
+      "Orange Blossom & Lavender",
+      "Patchouli & Cedarwood"
+    ],
+    "variants": [
+      {
+        "label": "90 ml",
+        "price": 8330,
+        "mrp": 11900
+      },
+      {
+        "label": "50 ml",
+        "price": 5950,
+        "mrp": 8500
+      }
+    ]
+  },
+  {
+    "id": "bf-2851",
+    "slug": "gucci-guilty-parfum-for-him",
+    "brand": "Gucci",
+    "name": "Guilty Parfum For Him",
+    "subtitle": "90 ml / 50 ml · Rose & Chili Pepper, Orange Blossom & Lavender, Patchouli & Cedarwood",
+    "category": "fragrance",
+    "subCategory": "Eau de Parfum",
+    "price": 10043,
+    "mrp": 15450,
+    "rating": 4.7,
+    "reviewCount": 145,
+    "inStock": true,
+    "tag": "Weekly Deal",
+    "visualForm": "perfume",
+    "imageUrl": "https://cdn.shopify.com/s/files/1/1013/0132/2041/files/3616301794615_1_2.webp?v=1789040052",
+    "galleryImages": [
+      "https://cdn.shopify.com/s/files/1/1013/0132/2041/files/3616301794615_1_2.webp?v=1789040052",
+      "https://cdn.shopify.com/s/files/1/1013/0132/2041/files/3616301794615_3_1.webp?v=1789040052",
+      "https://cdn.shopify.com/s/files/1/1013/0132/2041/files/3616301794615_2_1.webp?v=1789040053",
+      "https://cdn.shopify.com/s/files/1/1013/0132/2041/files/3616301794615_4_1.webp?v=1789040052",
+      "https://cdn.shopify.com/s/files/1/1013/0132/2041/files/3616301794608_1_3.webp?v=1789040053",
+      "https://cdn.shopify.com/s/files/1/1013/0132/2041/files/3616301794608_3_2.webp?v=1789040053",
+      "https://cdn.shopify.com/s/files/1/1013/0132/2041/files/3616301794608_2_2.webp?v=1789040053",
+      "https://cdn.shopify.com/s/files/1/1013/0132/2041/files/3616301794608_4_2.webp?v=1789040052"
+    ],
+    "surfaceTone": "#FAF7F2",
+    "accentTone": "#9A7B3B",
+    "description": "Woody Aromatic fragrance, Gucci Guilty Parfum For Him opens up with a French Lavandin, magnified at the heart with the deep ambery signature of Cistus, combined with the mysterious elegance of Patchouli.",
+    "howToUse": "Mist lightly onto warm pulse points at the wrists, neck, and collarbones without rubbing.",
+    "keyIngredients": [
+      "Rose & Chili Pepper",
+      "Orange Blossom & Lavender",
+      "Patchouli & Cedarwood"
+    ],
+    "variants": [
+      {
+        "label": "90 ml",
+        "price": 10043,
+        "mrp": 15450
+      },
+      {
+        "label": "50 ml",
+        "price": 7183,
+        "mrp": 11050
+      }
+    ]
+  },
+  {
+    "id": "bf-2852",
+    "slug": "gucci-guilty-eau-de-parfum-intense-for-her",
+    "brand": "Gucci",
+    "name": "Guilty Eau de Parfum Intense For Her",
+    "subtitle": "90 ml / 50 ml · Mandora & Lychee, Violet & Tuberose, Patchouli & Vanilla",
+    "category": "fragrance",
+    "subCategory": "Eau de Parfum",
+    "price": 12300,
+    "mrp": 16400,
+    "rating": 4.8,
+    "reviewCount": 162,
+    "inStock": true,
+    "tag": "Weekly Deal",
+    "visualForm": "perfume",
+    "imageUrl": "https://cdn.shopify.com/s/files/1/1013/0132/2041/files/3616301794646_1_2.webp?v=1789040052",
+    "galleryImages": [
+      "https://cdn.shopify.com/s/files/1/1013/0132/2041/files/3616301794646_1_2.webp?v=1789040052",
+      "https://cdn.shopify.com/s/files/1/1013/0132/2041/files/3616301794646_3_1.webp?v=1789040052",
+      "https://cdn.shopify.com/s/files/1/1013/0132/2041/files/3616301794646_2_1.webp?v=1789040052",
+      "https://cdn.shopify.com/s/files/1/1013/0132/2041/files/3616301794646_4_1.webp?v=1789040053",
+      "https://cdn.shopify.com/s/files/1/1013/0132/2041/files/3616301794639_1_3.webp?v=1789040052",
+      "https://cdn.shopify.com/s/files/1/1013/0132/2041/files/3616301794639_3_2.webp?v=1789040053",
+      "https://cdn.shopify.com/s/files/1/1013/0132/2041/files/3616301794639_2_2.webp?v=1789040053",
+      "https://cdn.shopify.com/s/files/1/1013/0132/2041/files/3616301794639_4_2.webp?v=1789040053"
+    ],
+    "surfaceTone": "#FAF7F2",
+    "accentTone": "#9A7B3B",
+    "description": "Ambery Floral fragrance, Gucci Guilty Intense For Her reveals the bold vibrancy of Mandora notes embraced by the bouquet of Ylang Ylang flowers and empowered by the woody effect of Patchouli.",
+    "howToUse": "Mist lightly onto warm pulse points at the wrists, neck, and collarbones without rubbing.",
+    "keyIngredients": [
+      "Mandora & Lychee",
+      "Violet & Tuberose",
+      "Patchouli & Vanilla"
+    ],
+    "variants": [
+      {
+        "label": "90 ml",
+        "price": 12300,
+        "mrp": 16400
+      },
+      {
+        "label": "50 ml",
+        "price": 8775,
+        "mrp": 11700
+      }
+    ]
+  },
+  {
+    "id": "bf-2853",
+    "slug": "gucci-guilty-eau-de-parfum-for-him",
+    "brand": "Gucci",
+    "name": "Guilty Eau de Parfum For Him",
+    "subtitle": "90 ml / 50 ml · Orange Blossom, Lavender & Coriander, Patchouli & Cedarwood",
+    "category": "fragrance",
+    "subCategory": "Eau de Parfum",
+    "price": 9555,
+    "mrp": 13650,
+    "rating": 4.9,
+    "reviewCount": 179,
+    "inStock": true,
+    "tag": "Weekly Deal",
+    "visualForm": "perfume",
+    "imageUrl": "https://cdn.shopify.com/s/files/1/1013/0132/2041/files/3614229382167_1_3.webp?v=1789040055",
+    "galleryImages": [
+      "https://cdn.shopify.com/s/files/1/1013/0132/2041/files/3614229382167_1_3.webp?v=1789040055",
+      "https://cdn.shopify.com/s/files/1/1013/0132/2041/files/3614229382167_3_2.webp?v=1789040055",
+      "https://cdn.shopify.com/s/files/1/1013/0132/2041/files/3614229382167_2_2.webp?v=1789040055",
+      "https://cdn.shopify.com/s/files/1/1013/0132/2041/files/3614229382112_1_2.webp?v=1789040056",
+      "https://cdn.shopify.com/s/files/1/1013/0132/2041/files/3614229382112_3_1.webp?v=1789040056",
+      "https://cdn.shopify.com/s/files/1/1013/0132/2041/files/3614229382112_2_1.webp?v=1789040056",
+      "https://cdn.shopify.com/s/files/1/1013/0132/2041/files/3614229382129_1_2.webp?v=1789040057",
+      "https://cdn.shopify.com/s/files/1/1013/0132/2041/files/3614229382129_3_1.webp?v=1789040058",
+      "https://cdn.shopify.com/s/files/1/1013/0132/2041/files/3614229382129_2_1.webp?v=1789040057"
+    ],
+    "surfaceTone": "#FAF7F2",
+    "accentTone": "#9A7B3B",
+    "description": "The celebration of liberty in the #ForeverGuilty story continues, Gucci Guilty Pour Homme Eau de Parfum offers a reinterpretation of the original signature, now with heady Rose essence and an unexpected touch of Chili Pepper.",
+    "howToUse": "Mist lightly onto warm pulse points at the wrists, neck, and collarbones without rubbing.",
+    "keyIngredients": [
+      "Orange Blossom",
+      "Lavender & Coriander",
+      "Patchouli & Cedarwood"
+    ],
+    "variants": [
+      {
+        "label": "90 ml",
+        "price": 9555,
+        "mrp": 13650
+      },
+      {
+        "label": "50 ml",
+        "price": 6825,
+        "mrp": 9750
+      }
+    ]
+  },
+  {
+    "id": "bf-2854",
+    "slug": "gucci-flora-gorgeous-gardenia-eau-de-parfum",
+    "brand": "Gucci",
+    "name": "Flora Gorgeous Gardenia Eau de Parfum",
+    "subtitle": "150 ml / 100 ml / 50 ml · Pear Blossom, White Gardenia & Jasmine, Brown Sugar & Patchouli",
+    "category": "fragrance",
+    "subCategory": "Eau de Parfum",
+    "price": 13644,
+    "mrp": 18950,
+    "rating": 4.5,
+    "reviewCount": 196,
+    "inStock": true,
+    "tag": "Weekly Deal",
+    "visualForm": "perfume",
+    "imageUrl": "https://cdn.shopify.com/s/files/1/1013/0132/2041/files/3616302022472_1_2.webp?v=1789040055",
+    "galleryImages": [
+      "https://cdn.shopify.com/s/files/1/1013/0132/2041/files/3616302022472_1_2.webp?v=1789040055",
+      "https://cdn.shopify.com/s/files/1/1013/0132/2041/files/3616302022472_3_1.webp?v=1789040056",
+      "https://cdn.shopify.com/s/files/1/1013/0132/2041/files/3616302022472_2_1.webp?v=1789040056",
+      "https://cdn.shopify.com/s/files/1/1013/0132/2041/files/3616302022472_4_2.webp?v=1789040056",
+      "https://cdn.shopify.com/s/files/1/1013/0132/2041/files/3616302022472_5_2.webp?v=1789040056",
+      "https://cdn.shopify.com/s/files/1/1013/0132/2041/files/3616302022472_6.webp?v=1789040056",
+      "https://cdn.shopify.com/s/files/1/1013/0132/2041/files/3616302022489_1_3.webp?v=1789040056",
+      "https://cdn.shopify.com/s/files/1/1013/0132/2041/files/3616302022489_3_2.webp?v=1789040057",
+      "https://cdn.shopify.com/s/files/1/1013/0132/2041/files/3616302022489_2_2.webp?v=1789040057",
+      "https://cdn.shopify.com/s/files/1/1013/0132/2041/files/3616302022489_4_3.webp?v=1789040058",
+      "https://cdn.shopify.com/s/files/1/1013/0132/2041/files/3616302022489_5_3.webp?v=1789040057",
+      "https://cdn.shopify.com/s/files/1/1013/0132/2041/files/3616302022489_6.webp?v=1789040057",
+      "https://cdn.shopify.com/s/files/1/1013/0132/2041/files/3616304255243_1.webp?v=1789039916",
+      "https://cdn.shopify.com/s/files/1/1013/0132/2041/files/3616304255243_2.webp?v=1789039917",
+      "https://cdn.shopify.com/s/files/1/1013/0132/2041/files/3616304255243_3.webp?v=1789039917",
+      "https://cdn.shopify.com/s/files/1/1013/0132/2041/files/3616304255243_4.webp?v=1789039917",
+      "https://cdn.shopify.com/s/files/1/1013/0132/2041/files/3616304255243_5.webp?v=1789039917"
+    ],
+    "surfaceTone": "#FAF7F2",
+    "accentTone": "#9A7B3B",
+    "description": "Gucci Flora Gorgeous Gardenia Eau de Parfum for Women is a joyful floral perfume. A delicious potion of joy built around the Gardenia flower blended with solar Jasmine absolute, cheerful Pear Blossom accord and sweet Brown Sugar accord.",
+    "howToUse": "Mist lightly onto warm pulse points at the wrists, neck, and collarbones without rubbing.",
+    "keyIngredients": [
+      "Pear Blossom",
+      "White Gardenia & Jasmine",
+      "Brown Sugar & Patchouli"
+    ],
+    "variants": [
+      {
+        "label": "150 ml",
+        "price": 13644,
+        "mrp": 18950
+      },
+      {
+        "label": "100 ml",
+        "price": 11232,
+        "mrp": 15600
+      },
+      {
+        "label": "50 ml",
+        "price": 8028,
+        "mrp": 11150
+      }
+    ]
+  },
+  {
+    "id": "bf-2855",
+    "slug": "gucci-bloom-profumo-di-fiori-eau-de-parfum-for-her",
+    "brand": "Gucci",
+    "name": "Bloom Profumo di Fiori Eau de Parfum For Her",
+    "subtitle": "100 ml / 50 ml / 30 ml · Jasmine Sambac, Tuberose & Ylang-Ylang, Sandalwood & Musk",
+    "category": "fragrance",
+    "subCategory": "Eau de Parfum",
+    "price": 10608,
+    "mrp": 15600,
+    "rating": 4.6,
+    "reviewCount": 213,
+    "inStock": true,
+    "tag": "Weekly Deal",
+    "visualForm": "perfume",
+    "imageUrl": "https://cdn.shopify.com/s/files/1/1013/0132/2041/files/3614229461312_1_2.webp?v=1789040059",
+    "galleryImages": [
+      "https://cdn.shopify.com/s/files/1/1013/0132/2041/files/3614229461312_1_2.webp?v=1789040059",
+      "https://cdn.shopify.com/s/files/1/1013/0132/2041/files/3614229461312_3_1.webp?v=1789040060",
+      "https://cdn.shopify.com/s/files/1/1013/0132/2041/files/3614229461312_2_1.webp?v=1789040059",
+      "https://cdn.shopify.com/s/files/1/1013/0132/2041/files/3614229461312_4_1.webp?v=1789040060",
+      "https://cdn.shopify.com/s/files/1/1013/0132/2041/files/3614229461367_1_3.webp?v=1789040060",
+      "https://cdn.shopify.com/s/files/1/1013/0132/2041/files/3614229461367_3_2.webp?v=1789040060",
+      "https://cdn.shopify.com/s/files/1/1013/0132/2041/files/3614229461367_2_2.webp?v=1789040060",
+      "https://cdn.shopify.com/s/files/1/1013/0132/2041/files/3614229461367_4_2.webp?v=1789040061",
+      "https://cdn.shopify.com/s/files/1/1013/0132/2041/files/3614229461305_1_2.webp?v=1789040061",
+      "https://cdn.shopify.com/s/files/1/1013/0132/2041/files/3614229461305_2.webp?v=1789040061",
+      "https://cdn.shopify.com/s/files/1/1013/0132/2041/files/3614229461305_3.webp?v=1789040061"
+    ],
+    "surfaceTone": "#FAF7F2",
+    "accentTone": "#9A7B3B",
+    "description": "Enter the garden of dreams with the new Gucci Bloom Profumo di Fiori, dedicated to the women flourishing in an expressive and individual way. A natural green scent, it explores the rich floral quality and creamy depth of Tuberose",
+    "howToUse": "Mist lightly onto warm pulse points at the wrists, neck, and collarbones without rubbing.",
+    "keyIngredients": [
+      "Jasmine Sambac",
+      "Tuberose & Ylang-Ylang",
+      "Sandalwood & Musk"
+    ],
+    "variants": [
+      {
+        "label": "100 ml",
+        "price": 10608,
+        "mrp": 15600
+      },
+      {
+        "label": "50 ml",
+        "price": 7582,
+        "mrp": 11150
+      },
+      {
+        "label": "30 ml",
+        "price": 5304,
+        "mrp": 7800
+      }
+    ]
+  },
+  {
+    "id": "bf-2856",
+    "slug": "gucci-bloom-parfum-for-women",
+    "brand": "Gucci",
+    "name": "Bloom Parfum for Women",
+    "subtitle": "100 ml / 50 ml / 30 ml · Pear & Ginger, Night-Blooming Jasmine, Patchouli & Crystal Moss",
+    "category": "fragrance",
+    "subCategory": "Eau de Parfum",
+    "price": 11480,
+    "mrp": 16400,
+    "rating": 4.7,
+    "reviewCount": 230,
+    "inStock": true,
+    "tag": "Weekly Deal",
+    "visualForm": "perfume",
+    "imageUrl": "https://cdn.shopify.com/s/files/1/1013/0132/2041/files/3616306115934_1.webp?v=1789039914",
+    "galleryImages": [
+      "https://cdn.shopify.com/s/files/1/1013/0132/2041/files/3616306115934_1.webp?v=1789039914",
+      "https://cdn.shopify.com/s/files/1/1013/0132/2041/files/3616306115934_2.webp?v=1789039915"
+    ],
+    "surfaceTone": "#FAF7F2",
+    "accentTone": "#9A7B3B",
+    "description": "Gucci Bloom Parfum blossoms into the floating garden of dreams, bringing an addictively solar amber bouquet to the Bloom collection. The perfumer reimagines the iconic white Bloom Accord, transforming it into a golden Bloom Accord with the addition of a...",
+    "howToUse": "Mist lightly onto warm pulse points at the wrists, neck, and collarbones without rubbing.",
+    "keyIngredients": [
+      "Pear & Ginger",
+      "Night-Blooming Jasmine",
+      "Patchouli & Crystal Moss"
+    ],
+    "variants": [
+      {
+        "label": "100 ml",
+        "price": 11480,
+        "mrp": 16400
+      },
+      {
+        "label": "50 ml",
+        "price": 8190,
+        "mrp": 11700
+      },
+      {
+        "label": "30 ml",
+        "price": 5775,
+        "mrp": 8250
+      }
+    ]
+  },
+  {
+    "id": "bf-2857",
+    "slug": "gucci-guilty-elixir-de-parfum-for-men-60ml",
+    "brand": "Gucci",
+    "name": "Guilty Elixir de Parfum for Men 60ml",
+    "subtitle": "60 ml · Orange Blossom, Orris Butter & Pimento, Ambrofix, Vanilla & Patchouli",
+    "category": "fragrance",
+    "subCategory": "Eau de Parfum",
+    "price": 9328,
+    "mrp": 14350,
+    "rating": 4.8,
+    "reviewCount": 57,
+    "inStock": true,
+    "tag": "Weekly Deal",
+    "visualForm": "perfume",
+    "imageUrl": "https://cdn.shopify.com/s/files/1/1013/0132/2041/files/3616304175893_1.webp?v=1789039916",
+    "galleryImages": [
+      "https://cdn.shopify.com/s/files/1/1013/0132/2041/files/3616304175893_1.webp?v=1789039916",
+      "https://cdn.shopify.com/s/files/1/1013/0132/2041/files/3616304175893_2.webp?v=1789039916",
+      "https://cdn.shopify.com/s/files/1/1013/0132/2041/files/3616304175893_3.webp?v=1789039916",
+      "https://cdn.shopify.com/s/files/1/1013/0132/2041/files/3616304175893_4.webp?v=1789039916",
+      "https://cdn.shopify.com/s/files/1/1013/0132/2041/files/3616304175893_5.webp?v=1789039916",
+      "https://cdn.shopify.com/s/files/1/1013/0132/2041/files/3616304175893_6.webp?v=1789039916"
+    ],
+    "surfaceTone": "#FAF7F2",
+    "accentTone": "#9A7B3B",
+    "description": "Guilty Elixirs de Parfum are a daring assertion, a colourful extraversion. Gucci Guilty Elixir de Parfum for men is an ambery leather fragrance. This irresistable scent features a sensual vanillin and Ambrofix base, a flamboyant orris butter heart, and...",
+    "howToUse": "Mist lightly onto warm pulse points at the wrists, neck, and collarbones without rubbing.",
+    "keyIngredients": [
+      "Orange Blossom",
+      "Orris Butter & Pimento",
+      "Ambrofix, Vanilla & Patchouli"
+    ],
+    "variants": [
+      {
+        "label": "60 ml",
+        "price": 9328,
+        "mrp": 14350
+      }
+    ]
+  },
+  {
+    "id": "bf-2858",
+    "slug": "gucci-guilty-elixir-de-parfum-for-women-60ml",
+    "brand": "Gucci",
+    "name": "Guilty Elixir de Parfum for Women 60ml",
+    "subtitle": "60 ml · Orange Blossom, Orris Butter & Pimento, Ambrofix, Vanilla & Patchouli",
+    "category": "fragrance",
+    "subCategory": "Eau de Parfum",
+    "price": 11438,
+    "mrp": 15250,
+    "rating": 4.9,
+    "reviewCount": 74,
+    "inStock": true,
+    "tag": "Weekly Deal",
+    "visualForm": "perfume",
+    "imageUrl": "https://cdn.shopify.com/s/files/1/1013/0132/2041/files/3616304175916_1.webp?v=1789039917",
+    "galleryImages": [
+      "https://cdn.shopify.com/s/files/1/1013/0132/2041/files/3616304175916_1.webp?v=1789039917",
+      "https://cdn.shopify.com/s/files/1/1013/0132/2041/files/3616304175916_2.webp?v=1789039916",
+      "https://cdn.shopify.com/s/files/1/1013/0132/2041/files/3616304175916_3.webp?v=1789039917",
+      "https://cdn.shopify.com/s/files/1/1013/0132/2041/files/3616304175916_4.webp?v=1789039917",
+      "https://cdn.shopify.com/s/files/1/1013/0132/2041/files/3616304175916_5.webp?v=1789039917",
+      "https://cdn.shopify.com/s/files/1/1013/0132/2041/files/3616304175916_6.webp?v=1789039917"
+    ],
+    "surfaceTone": "#FAF7F2",
+    "accentTone": "#9A7B3B",
+    "description": "Guilty Elixirs de Parfum are a daring assertion, a colourful extraversion. Gucci Guilty Elixir de Parfum for women is an ambery floral fragrance. An enticing scent featuring a sensual vanilla and tonka base, a floral wisteria heart, and a citric mandora...",
+    "howToUse": "Mist lightly onto warm pulse points at the wrists, neck, and collarbones without rubbing.",
+    "keyIngredients": [
+      "Orange Blossom",
+      "Orris Butter & Pimento",
+      "Ambrofix, Vanilla & Patchouli"
+    ],
+    "variants": [
+      {
+        "label": "60 ml",
+        "price": 11438,
+        "mrp": 15250
+      }
+    ]
+  },
+  {
+    "id": "bf-2859",
+    "slug": "gucci-guilty-essence-pour-homme-eau-de-toilette-for-men-spray",
+    "brand": "Gucci",
+    "name": "Guilty Essence Pour Homme Eau de Toilette for Men Spray",
+    "subtitle": "90 ml / 50 ml · Orange Blossom, Lavender & Coriander, Patchouli & Cedarwood",
+    "category": "fragrance",
+    "subCategory": "Eau de Toilette",
+    "price": 8330,
+    "mrp": 11900,
+    "rating": 4.5,
+    "reviewCount": 91,
+    "inStock": true,
+    "tag": "Weekly Deal",
+    "visualForm": "perfume",
+    "imageUrl": "https://cdn.shopify.com/s/files/1/1013/0132/2041/files/3616305820747_1_2.webp?v=1789040552",
+    "galleryImages": [
+      "https://cdn.shopify.com/s/files/1/1013/0132/2041/files/3616305820747_1_2.webp?v=1789040552",
+      "https://cdn.shopify.com/s/files/1/1013/0132/2041/files/3616305820747_2_1.webp?v=1789040552"
+    ],
+    "surfaceTone": "#FAF7F2",
+    "accentTone": "#9A7B3B",
+    "description": "An invigorating Fougère men's fragrance, Gucci Guilty Essence Pour Homme Eau de Toilette for Men reveals a seductive scent that opens up on a captivating bouquet of fresh lavender. Its floral undertone is accentuated with sensual notes of Orange Blossom...",
+    "howToUse": "Mist lightly onto warm pulse points at the wrists, neck, and collarbones without rubbing.",
+    "keyIngredients": [
+      "Orange Blossom",
+      "Lavender & Coriander",
+      "Patchouli & Cedarwood"
+    ],
+    "variants": [
+      {
+        "label": "90 ml",
+        "price": 8330,
+        "mrp": 11900
+      },
+      {
+        "label": "50 ml",
+        "price": 5950,
+        "mrp": 8500
+      }
+    ]
+  },
+  {
+    "id": "bf-2860",
+    "slug": "gucci-guilty-love-edition-for-men",
+    "brand": "Gucci",
+    "name": "Guilty Love Edition for Men",
+    "subtitle": "90 ml / 50 ml · Leather Accord, Cypress & Patchouli, Goldenwood & Vetiver",
+    "category": "fragrance",
+    "subCategory": "Eau de Parfum",
+    "price": 9828,
+    "mrp": 13650,
+    "rating": 4.6,
+    "reviewCount": 108,
+    "inStock": true,
+    "tag": "Weekly Deal",
+    "visualForm": "perfume",
+    "imageUrl": "https://cdn.shopify.com/s/files/1/1013/0132/2041/files/3616305259431_1_5_1.webp?v=1789041569",
+    "galleryImages": [
+      "https://cdn.shopify.com/s/files/1/1013/0132/2041/files/3616305259431_1_5_1.webp?v=1789041569",
+      "https://cdn.shopify.com/s/files/1/1013/0132/2041/files/3616305259431_2_3_1.webp?v=1789041569"
+    ],
+    "surfaceTone": "#FAF7F2",
+    "accentTone": "#9A7B3B",
+    "description": "Introducing Gucci Guilty Love Edition Pour Homme, the Limited-Edition fragrance for him designed to celebrate love in all its forms for Valentine’s Day. Gucci Guilty Pour Homme’s signature ingredients are passionately blended, bringing together leathery...",
+    "howToUse": "Mist lightly onto warm pulse points at the wrists, neck, and collarbones without rubbing.",
+    "keyIngredients": [
+      "Leather Accord",
+      "Cypress & Patchouli",
+      "Goldenwood & Vetiver"
+    ],
+    "variants": [
+      {
+        "label": "90 ml",
+        "price": 9828,
+        "mrp": 13650
+      },
+      {
+        "label": "50 ml",
+        "price": 7020,
+        "mrp": 9750
+      }
+    ]
+  },
+  {
+    "id": "bf-2861",
+    "slug": "gucci-guilty-love-edition-for-women",
+    "brand": "Gucci",
+    "name": "Guilty Love Edition for Women",
+    "subtitle": "90 ml / 50 ml · Lilac Accord, Patchouli Oil, Musky Amber",
+    "category": "fragrance",
+    "subCategory": "Eau de Parfum",
+    "price": 10608,
+    "mrp": 15600,
+    "rating": 4.7,
+    "reviewCount": 125,
+    "inStock": true,
+    "tag": "Weekly Deal",
+    "visualForm": "perfume",
+    "imageUrl": "https://cdn.shopify.com/s/files/1/1013/0132/2041/files/3616305259448_1_2.webp?v=1789041569",
+    "galleryImages": [
+      "https://cdn.shopify.com/s/files/1/1013/0132/2041/files/3616305259448_1_2.webp?v=1789041569",
+      "https://cdn.shopify.com/s/files/1/1013/0132/2041/files/3616305259448_2_1.webp?v=1789041570"
+    ],
+    "surfaceTone": "#FAF7F2",
+    "accentTone": "#9A7B3B",
+    "description": "Introducing Gucci Guilty Love Edition Pour Femme, the Limited-Edition fragrance designed to celebrate love in all its forms for Valentine’s Day. The iconic Gucci Guilty Pour Femme’s signature ingredients are passionately blended, opening with a sensual...",
+    "howToUse": "Mist lightly onto warm pulse points at the wrists, neck, and collarbones without rubbing.",
+    "keyIngredients": [
+      "Lilac Accord",
+      "Patchouli Oil",
+      "Musky Amber"
+    ],
+    "variants": [
+      {
+        "label": "90 ml",
+        "price": 10608,
+        "mrp": 15600
+      },
+      {
+        "label": "50 ml",
+        "price": 7582,
+        "mrp": 11150
+      }
+    ]
+  },
+  {
+    "id": "bf-2862",
+    "slug": "gucci-guilty-pour-homme-eau-de-parfum-giftset-50ml-and-body-lotion-50ml",
+    "brand": "Gucci",
+    "name": "Guilty Pour Homme Eau de Parfum Giftset 50ml and Body Lotion 50ml",
+    "subtitle": "50ml + Body Lotion 50ml · Signature Gucci Accord & Curated Luxury Gift Box",
+    "category": "fragrance",
+    "subCategory": "Gift Sets",
+    "price": 7805,
+    "mrp": 11150,
+    "rating": 4.8,
+    "reviewCount": 142,
+    "inStock": true,
+    "tag": "Luxury",
+    "visualForm": "perfume",
+    "imageUrl": "https://cdn.shopify.com/s/files/1/1013/0132/2041/files/3616305447449_1.webp?v=1789040533",
+    "galleryImages": [
+      "https://cdn.shopify.com/s/files/1/1013/0132/2041/files/3616305447449_1.webp?v=1789040533"
+    ],
+    "surfaceTone": "#F8F1E6",
+    "accentTone": "#9A7B3B",
+    "description": "A distinctive ambery floral accord, Gucci Guilty Pour Femme Eau de Parfum for Women is defined by the light, fresh femininity of lilac petals with a sparkling citrus Mandora twist on a trail of rich and sensual amber notes and Patchouli",
+    "howToUse": "Layer the matching bath or body piece onto clean skin, then finish with the fragrance on warm pulse points.",
+    "keyIngredients": [
+      "Signature Gucci Accord",
+      "Curated Luxury Gift Box",
+      "Matching Bath & Travel Piece"
+    ],
+    "variants": [
+      {
+        "label": "50ml + Body Lotion 50ml",
+        "price": 7805,
+        "mrp": 11150
+      }
+    ]
+  },
+  {
+    "id": "bf-2863",
+    "slug": "gucci-bloom-eau-de-parfum-giftset-50ml-and-body-lotion-50ml",
+    "brand": "Gucci",
+    "name": "Bloom Eau de Parfum Giftset 50ml and Body Lotion 50ml",
+    "subtitle": "50ml + Body Lotion 50ml · Signature Gucci Accord & Curated Luxury Gift Box",
+    "category": "fragrance",
+    "subCategory": "Gift Sets",
+    "price": 6045,
+    "mrp": 9300,
+    "rating": 4.9,
+    "reviewCount": 159,
+    "inStock": true,
+    "tag": "Luxury",
+    "visualForm": "perfume",
+    "imageUrl": "https://cdn.shopify.com/s/files/1/1013/0132/2041/files/3616305447593_1.webp?v=1789040535",
+    "galleryImages": [
+      "https://cdn.shopify.com/s/files/1/1013/0132/2041/files/3616305447593_1.webp?v=1789040535"
+    ],
+    "surfaceTone": "#F8F1E6",
+    "accentTone": "#9A7B3B",
+    "description": "Gucci Bloom Eau de Parfum for women is a sophisticated perfume capturing the spirit of the contemporary, diverse and authentic women of Gucci. Tempting notes of Tuberose and Jasmine leave an unexpectedly rich white floral scent on the skin. Rangoon...",
+    "howToUse": "Layer the matching bath or body piece onto clean skin, then finish with the fragrance on warm pulse points.",
+    "keyIngredients": [
+      "Signature Gucci Accord",
+      "Curated Luxury Gift Box",
+      "Matching Bath & Travel Piece"
+    ],
+    "variants": [
+      {
+        "label": "50ml + Body Lotion 50ml",
+        "price": 6045,
+        "mrp": 9300
+      }
+    ]
+  },
+  {
+    "id": "bf-2864",
+    "slug": "gucci-guilty-pour-femme-eau-de-toilette-giftset-50ml-and-body-lotion-50ml",
+    "brand": "Gucci",
+    "name": "Guilty Pour Femme Eau de Toilette Giftset 50ml and Body Lotion 50ml",
+    "subtitle": "50ml + Body Lotion 50ml · Signature Gucci Accord & Curated Luxury Gift Box",
+    "category": "fragrance",
+    "subCategory": "Gift Sets",
+    "price": 7125,
+    "mrp": 9500,
+    "rating": 4.5,
+    "reviewCount": 176,
+    "inStock": true,
+    "tag": "Luxury",
+    "visualForm": "perfume",
+    "imageUrl": "https://cdn.shopify.com/s/files/1/1013/0132/2041/files/3616305447623_1.webp?v=1789040534",
+    "galleryImages": [
+      "https://cdn.shopify.com/s/files/1/1013/0132/2041/files/3616305447623_1.webp?v=1789040534"
+    ],
+    "surfaceTone": "#F8F1E6",
+    "accentTone": "#9A7B3B",
+    "description": "Gucci Guilty Pour Femme Eau de Toilette for Women is defined by a signature Fougère accord of Geranium, commonly used in men’s scents. Laced with amber, aromas of intimate and magical Lilac flower radiate warmth and grace with a lasting impression.",
+    "howToUse": "Layer the matching bath or body piece onto clean skin, then finish with the fragrance on warm pulse points.",
+    "keyIngredients": [
+      "Signature Gucci Accord",
+      "Curated Luxury Gift Box",
+      "Matching Bath & Travel Piece"
+    ],
+    "variants": [
+      {
+        "label": "50ml + Body Lotion 50ml",
+        "price": 7125,
+        "mrp": 9500
+      }
+    ]
+  },
+  {
+    "id": "bf-2865",
+    "slug": "gucci-flora-jasmine-eau-de-parfum-giftset-50ml-and-miniature-10ml",
+    "brand": "Gucci",
+    "name": "Flora Jasmine Eau de Parfum Giftset 50ml and Miniature 10ml",
+    "subtitle": "50ml + Miniature 10ml · Signature Gucci Accord & Curated Luxury Gift Box",
+    "category": "fragrance",
+    "subCategory": "Gift Sets",
+    "price": 7805,
+    "mrp": 11150,
+    "rating": 4.6,
+    "reviewCount": 193,
+    "inStock": true,
+    "tag": "Luxury",
+    "visualForm": "perfume",
+    "imageUrl": "https://cdn.shopify.com/s/files/1/1013/0132/2041/files/3616305447630_1.webp?v=1789040534",
+    "galleryImages": [
+      "https://cdn.shopify.com/s/files/1/1013/0132/2041/files/3616305447630_1.webp?v=1789040534"
+    ],
+    "surfaceTone": "#F8F1E6",
+    "accentTone": "#9A7B3B",
+    "description": "Enter a new dimension of unbound freedom with Gucci Flora Gorgeous Jasmine Eau de Parfum. Bursting with sensual Grandiflorum Jasmine, this is the second fragrance to join the cheery world of #FloraFantasy. Its energy of inner joy is further enhanced by the...",
+    "howToUse": "Layer the matching bath or body piece onto clean skin, then finish with the fragrance on warm pulse points.",
+    "keyIngredients": [
+      "Signature Gucci Accord",
+      "Curated Luxury Gift Box",
+      "Matching Bath & Travel Piece"
+    ],
+    "variants": [
+      {
+        "label": "50ml + Miniature 10ml",
+        "price": 7805,
+        "mrp": 11150
+      }
+    ]
+  },
+  {
+    "id": "bf-2866",
+    "slug": "gucci-flora-orchid-eau-de-parfum-giftset-50ml-and-miniature-10ml",
+    "brand": "Gucci",
+    "name": "Flora Orchid Eau de Parfum Giftset 50ml and Miniature 10ml",
+    "subtitle": "50ml + Miniature 10ml · Signature Gucci Accord & Curated Luxury Gift Box",
+    "category": "fragrance",
+    "subCategory": "Gift Sets",
+    "price": 8100,
+    "mrp": 11250,
+    "rating": 4.7,
+    "reviewCount": 210,
+    "inStock": true,
+    "tag": "Luxury",
+    "visualForm": "perfume",
+    "imageUrl": "https://cdn.shopify.com/s/files/1/1013/0132/2041/files/3616305447685_1.webp?v=1789040534",
+    "galleryImages": [
+      "https://cdn.shopify.com/s/files/1/1013/0132/2041/files/3616305447685_1.webp?v=1789040534"
+    ],
+    "surfaceTone": "#F8F1E6",
+    "accentTone": "#9A7B3B",
+    "description": "Share Love, Gucci Beauty Gift. Celebrate the festive season with this Gucci Flora Gorgeous Orchid for women. Feel empowered by your spectacular creative forces with Gucci Flora Gorgeous Orchid Refillable Eau de Parfum for women. This is the inspiring story...",
+    "howToUse": "Layer the matching bath or body piece onto clean skin, then finish with the fragrance on warm pulse points.",
+    "keyIngredients": [
+      "Signature Gucci Accord",
+      "Curated Luxury Gift Box",
+      "Matching Bath & Travel Piece"
+    ],
+    "variants": [
+      {
+        "label": "50ml + Miniature 10ml",
+        "price": 8100,
+        "mrp": 11250
+      }
+    ]
+  },
+  {
+    "id": "bf-2867",
+    "slug": "gucci-guilty-pour-homme-eau-de-toilette-giftset-90ml-and-deo-stick-75ml-and-shower-gel-50ml",
+    "brand": "Gucci",
+    "name": "Guilty Pour Homme Eau de Toilette Giftset 90ml and Deo Stick 75ml and Shower Gel 50ml",
+    "subtitle": "90ml + Deo Stick 75ml + Shower Gel 50ml · Signature Gucci Accord & Curated Luxury Gift Box",
+    "category": "fragrance",
+    "subCategory": "Gift Sets",
+    "price": 7480,
+    "mrp": 11000,
+    "rating": 4.8,
+    "reviewCount": 227,
+    "inStock": true,
+    "tag": "Luxury",
+    "visualForm": "perfume",
+    "imageUrl": "https://cdn.shopify.com/s/files/1/1013/0132/2041/files/3616305447715_1.webp?v=1789040534",
+    "galleryImages": [
+      "https://cdn.shopify.com/s/files/1/1013/0132/2041/files/3616305447715_1.webp?v=1789040534"
+    ],
+    "surfaceTone": "#F8F1E6",
+    "accentTone": "#9A7B3B",
+    "description": "Breaking the rules of traditional men’s fragrance-making, Gucci Guilty Pour Homme Eau de Toilette for Men opens up with top notes of sparkling Italian Lemon and French Lavender, before gently vibrating into an Orange Blossom heart and Patchouli infused...",
+    "howToUse": "Layer the matching bath or body piece onto clean skin, then finish with the fragrance on warm pulse points.",
+    "keyIngredients": [
+      "Signature Gucci Accord",
+      "Curated Luxury Gift Box",
+      "Matching Bath & Travel Piece"
+    ],
+    "variants": [
+      {
+        "label": "90ml + Deo Stick 75ml + Shower Gel 50ml",
+        "price": 7480,
+        "mrp": 11000
+      }
+    ]
+  },
+  {
+    "id": "bf-2868",
+    "slug": "gucci-guilty-pour-homme-eau-de-toilette-giftset-50ml-and-shower-gel-50ml",
+    "brand": "Gucci",
+    "name": "Guilty Pour Homme Eau de Toilette Giftset 50ml and Shower Gel 50ml",
+    "subtitle": "50ml + Shower Gel 50ml · Signature Gucci Accord & Curated Luxury Gift Box",
+    "category": "fragrance",
+    "subCategory": "Gift Sets",
+    "price": 6300,
+    "mrp": 9000,
+    "rating": 4.9,
+    "reviewCount": 54,
+    "inStock": true,
+    "tag": "Luxury",
+    "visualForm": "perfume",
+    "imageUrl": "https://cdn.shopify.com/s/files/1/1013/0132/2041/files/3616305447722_1.webp?v=1789040534",
+    "galleryImages": [
+      "https://cdn.shopify.com/s/files/1/1013/0132/2041/files/3616305447722_1.webp?v=1789040534"
+    ],
+    "surfaceTone": "#F8F1E6",
+    "accentTone": "#9A7B3B",
+    "description": "Breaking the rules of traditional men’s fragrance-making, Gucci Guilty Pour Homme Eau de Toilette for Men opens up with top notes of sparkling Italian Lemon and French Lavender, before gently vibrating into an Orange Blossom heart and Patchouli infused...",
+    "howToUse": "Layer the matching bath or body piece onto clean skin, then finish with the fragrance on warm pulse points.",
+    "keyIngredients": [
+      "Signature Gucci Accord",
+      "Curated Luxury Gift Box",
+      "Matching Bath & Travel Piece"
+    ],
+    "variants": [
+      {
+        "label": "50ml + Shower Gel 50ml",
+        "price": 6300,
+        "mrp": 9000
+      }
+    ]
+  },
+  {
+    "id": "bf-2869",
+    "slug": "gucci-guilty-pour-homme-eau-de-parfum-giftset-90ml-and-deo-stick-75ml-and-shower-gel-50ml",
+    "brand": "Gucci",
+    "name": "Guilty Pour Homme Eau de Parfum Giftset 90ml and Deo Stick 75ml and Shower Gel 50ml",
+    "subtitle": "90ml + Deo Stick 75ml + Shower Gel 50ml · Signature Gucci Accord & Curated Luxury Gift Box",
+    "category": "fragrance",
+    "subCategory": "Gift Sets",
+    "price": 8125,
+    "mrp": 12500,
+    "rating": 4.5,
+    "reviewCount": 71,
+    "inStock": true,
+    "tag": "Luxury",
+    "visualForm": "perfume",
+    "imageUrl": "https://cdn.shopify.com/s/files/1/1013/0132/2041/files/3616305447739_1.webp?v=1789040535",
+    "galleryImages": [
+      "https://cdn.shopify.com/s/files/1/1013/0132/2041/files/3616305447739_1.webp?v=1789040535"
+    ],
+    "surfaceTone": "#F8F1E6",
+    "accentTone": "#9A7B3B",
+    "description": "Gucci Guilty Pour Homme Eau de Parfum for Men reveals the Gucci Guilty collection's signature aftershave with heady rose essence, sensual Cedarwood and an unexpected touch of Chili Pepper.",
+    "howToUse": "Layer the matching bath or body piece onto clean skin, then finish with the fragrance on warm pulse points.",
+    "keyIngredients": [
+      "Signature Gucci Accord",
+      "Curated Luxury Gift Box",
+      "Matching Bath & Travel Piece"
+    ],
+    "variants": [
+      {
+        "label": "90ml + Deo Stick 75ml + Shower Gel 50ml",
+        "price": 8125,
+        "mrp": 12500
+      }
+    ]
+  },
+  {
+    "id": "bf-2870",
+    "slug": "gucci-guilty-pour-homme-eau-de-parfum-giftset-50ml-and-shower-gel-50ml",
+    "brand": "Gucci",
+    "name": "Guilty Pour Homme Eau de Parfum Giftset 50ml and Shower Gel 50ml",
+    "subtitle": "50ml + Shower Gel 50ml · Signature Gucci Accord & Curated Luxury Gift Box",
+    "category": "fragrance",
+    "subCategory": "Gift Sets",
+    "price": 7313,
+    "mrp": 9750,
+    "rating": 4.6,
+    "reviewCount": 88,
+    "inStock": true,
+    "tag": "Luxury",
+    "visualForm": "perfume",
+    "imageUrl": "https://cdn.shopify.com/s/files/1/1013/0132/2041/files/3616305447746_1.webp?v=1789040536",
+    "galleryImages": [
+      "https://cdn.shopify.com/s/files/1/1013/0132/2041/files/3616305447746_1.webp?v=1789040536"
+    ],
+    "surfaceTone": "#F8F1E6",
+    "accentTone": "#9A7B3B",
+    "description": "Gucci Guilty Pour Homme Eau de Parfum for Men reveals the Gucci Guilty collection's signature aftershave with heady rose essence, sensual Cedarwood and an unexpected touch of Chili Pepper.",
+    "howToUse": "Layer the matching bath or body piece onto clean skin, then finish with the fragrance on warm pulse points.",
+    "keyIngredients": [
+      "Signature Gucci Accord",
+      "Curated Luxury Gift Box",
+      "Matching Bath & Travel Piece"
+    ],
+    "variants": [
+      {
+        "label": "50ml + Shower Gel 50ml",
+        "price": 7313,
+        "mrp": 9750
+      }
+    ]
+  },
+  {
+    "id": "bf-2871",
+    "slug": "gucci-bloom-edp-giftset-100ml-and-body-lotion-100ml-and-miniature-10ml",
+    "brand": "Gucci",
+    "name": "Bloom EDP Giftset 100ml and Body Lotion 100ml and Miniature 10ml",
+    "subtitle": "100ml + Body Lotion 100ml + Miniature 10ml · Signature Gucci Accord & Curated Luxury Gift Box",
+    "category": "fragrance",
+    "subCategory": "Gift Sets",
+    "price": 9310,
+    "mrp": 13300,
+    "rating": 4.7,
+    "reviewCount": 105,
+    "inStock": true,
+    "tag": "Luxury",
+    "visualForm": "perfume",
+    "imageUrl": "https://cdn.shopify.com/s/files/1/1013/0132/2041/files/3616304678974_1.webp?v=1789040513",
+    "galleryImages": [
+      "https://cdn.shopify.com/s/files/1/1013/0132/2041/files/3616304678974_1.webp?v=1789040513"
+    ],
+    "surfaceTone": "#F8F1E6",
+    "accentTone": "#9A7B3B",
+    "description": "Gucci Bloom Eau de Parfum for women is a sophisticated perfume capturing the spirit of the contemporary, diverse and authentic women of Gucci. Tempting notes of Tuberose and Jasmine leave an unexpectedly rich white floral scent on the skin. Rangoon...",
+    "howToUse": "Layer the matching bath or body piece onto clean skin, then finish with the fragrance on warm pulse points.",
+    "keyIngredients": [
+      "Signature Gucci Accord",
+      "Curated Luxury Gift Box",
+      "Matching Bath & Travel Piece"
+    ],
+    "variants": [
+      {
+        "label": "100ml + Body Lotion 100ml + Miniature 10ml",
+        "price": 9310,
+        "mrp": 13300
+      }
+    ]
+  },
+  {
+    "id": "bf-2872",
+    "slug": "gucci-guilty-pour-femme-edp-giftset-90ml-and-miniature-10ml-and-body-lotion-50ml",
+    "brand": "Gucci",
+    "name": "Guilty Pour Femme EDP Giftset 90ml and Miniature 10ml and Body Lotion 50ml",
+    "subtitle": "90ml + Miniature 10ml + Body Lotion 50ml · Signature Gucci Accord & Curated Luxury Gift Box",
+    "category": "fragrance",
+    "subCategory": "Gift Sets",
+    "price": 9576,
+    "mrp": 13300,
+    "rating": 4.8,
+    "reviewCount": 122,
+    "inStock": true,
+    "tag": "Luxury",
+    "visualForm": "perfume",
+    "imageUrl": "https://cdn.shopify.com/s/files/1/1013/0132/2041/files/3616304678981_1_1.webp?v=1789040514",
+    "galleryImages": [
+      "https://cdn.shopify.com/s/files/1/1013/0132/2041/files/3616304678981_1_1.webp?v=1789040514"
+    ],
+    "surfaceTone": "#F8F1E6",
+    "accentTone": "#9A7B3B",
+    "description": "A distinctive ambery floral accord, Gucci Guilty Pour Femme Eau de Parfum for Women is defined by the light, fresh femininity of lilac petals with a sparkling citrus Mandora twist on a trail of rich and sensual amber notes and Patchouli",
+    "howToUse": "Layer the matching bath or body piece onto clean skin, then finish with the fragrance on warm pulse points.",
+    "keyIngredients": [
+      "Signature Gucci Accord",
+      "Curated Luxury Gift Box",
+      "Matching Bath & Travel Piece"
+    ],
+    "variants": [
+      {
+        "label": "90ml + Miniature 10ml + Body Lotion 50ml",
+        "price": 9576,
+        "mrp": 13300
+      }
+    ]
+  }
+];
+
+export const PRODUCTS: Product[] = [...CORE_PRODUCTS, ...ALAN_TRUMAN_PRODUCTS, ...LOREAL_PRO_PRODUCTS, ...WELLA_PRO_PRODUCTS, ...MOM_BABY_IMPORT_PRODUCTS, ...TIGI_BED_HEAD_PRODUCTS, ...CERAVE_IMPORT_PRODUCTS, ...SALLY_HANSEN_PRODUCTS, ...BIOTOP_PRODUCTS, ...JIMMY_CHOO_IMPORT_PRODUCTS, ...SUGAR_COSMETICS_PRODUCTS, ...LATTAFA_PRODUCTS, ...FRENCH_AVENUE_PRODUCTS, ...KERASTASE_PRODUCTS, ...WAHL_PRODUCTS, ...SCHWARZKOPF_PRO_IMPORT_PRODUCTS, ...PRADA_IMPORT_PRODUCTS, ...LA_ROCHE_POSAY_IMPORT_PRODUCTS, ...MOROCCANOIL_PRODUCTS, ...CANTU_IMPORT_PRODUCTS, ...THE_ORDINARY_IMPORT_PRODUCTS, ...NARS_PRODUCTS, ...TARTE_PRODUCTS, ...NATASHA_DENONA_PRODUCTS, ...FENTY_BEAUTY_PRODUCTS, ...TOO_FACED_PRODUCTS, ...COLORBAR_IMPORT_PRODUCTS, ...BIGEN_IMPORT_PRODUCTS, ...CETAPHIL_IMPORT_PRODUCTS, ...AVEENO_IMPORT_PRODUCTS, ...CETAPHIL_BABY_IMPORT_PRODUCTS, ...SUAVE_KIDS_IMPORT_PRODUCTS, ...CHICCO_IMPORT_PRODUCTS, ...MANCERA_IMPORT_PRODUCTS, ...MEMO_PARIS_IMPORT_PRODUCTS, ...MONTALE_PARIS_IMPORT_PRODUCTS, ...CASAMORATI_IMPORT_PRODUCTS, ...BVLGARI_IMPORT_PRODUCTS, ...NASOMATTO_IMPORT_PRODUCTS, ...PARFUMS_DE_MARLY_IMPORT_PRODUCTS, ...XERJOFF_IMPORT_PRODUCTS, ...ETAT_LIBRE_DORANGE_IMPORT_PRODUCTS, ...ORTO_PARISI_IMPORT_PRODUCTS, ...NISHANE_IMPORT_PRODUCTS, ...NARCISO_RODRIGUEZ_SEPHORA_IMPORT_PRODUCTS, ...MOSCHINO_SEPHORA_IMPORT_PRODUCTS, ...GUCCI_PARCOS_IMPORT_PRODUCTS];
 export const STORES: StoreLocation[] = [
   {
     id: 'store-bandra',

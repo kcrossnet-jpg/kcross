@@ -400,7 +400,7 @@ test('every brand on Brands page and every product brand has a registered logo s
   const { BRANDS, PRODUCTS } = await import('../data/catalog');
   const { BRAND_LOGO_REGISTRY, getBrandLogoMeta } = await import('./brandLogos');
 
-  assert.equal(BRANDS.length, 120);
+  assert.equal(BRANDS.length, 121);
   for (const brand of BRANDS) {
     assert.ok(
       BRAND_LOGO_REGISTRY[brand.id],
@@ -503,8 +503,8 @@ test('all 15 + 50 imported fragrance products from CSV exist in Fragrance depart
     'Gift Sets',
   ]);
   const fragranceProducts = filterProducts(PRODUCTS, { category: 'fragrance' });
-  assert.equal(PRODUCTS.length, 2682);
-  assert.equal(fragranceProducts.length, 1114);
+  assert.equal(PRODUCTS.length, 2720);
+  assert.equal(fragranceProducts.length, 1152);
 
   for (const handle of [...batch1Handles, ...batch2Handles]) {
     const product = PRODUCTS.find((p) => p.slug === handle);
@@ -4616,7 +4616,7 @@ test('Google Pay (https://tez.google.com/pay) Web Payment Request instruments, G
   assert.ok(fallbackOutcome.deeplinkUrl.startsWith('gpay://upi/pay?'));
 });
 
-test('removed fragrance imports stay absent while Narciso Rodriguez (20) and Moschino (11 products, 18 variants) Fragrance items are active with live images, 25%-35% off MRP, logos, and auto-department', async () => {
+test('removed fragrance imports stay absent while Narciso Rodriguez (20), Moschino (11 products, 18 variants), and Gucci (38 products, 66 variants) Fragrance items are active with live images, 25%-35% off MRP, logos, and auto-department', async () => {
   const fs = await import('node:fs');
   const path = await import('node:path');
   const catalog = (await import('../data/catalog')) as Record<string, unknown>;
@@ -4624,6 +4624,7 @@ test('removed fragrance imports stay absent while Narciso Rodriguez (20) and Mos
     BRANDS,
     NARCISO_RODRIGUEZ_SEPHORA_IMPORT_PRODUCTS,
     MOSCHINO_SEPHORA_IMPORT_PRODUCTS,
+    GUCCI_PARCOS_IMPORT_PRODUCTS,
   } = await import('../data/catalog');
   const { BRAND_LOGO_REGISTRY } = await import('./brandLogos');
   const { resolveBrandAutoDepartment } = await import('./storeLogic');
@@ -4637,8 +4638,8 @@ test('removed fragrance imports stay absent while Narciso Rodriguez (20) and Mos
     assert.equal(catalog[removedExport], undefined, `Export ${removedExport} should be removed`);
   }
 
-  // Confirm bf-2835..bf-3098 IDs from the removed batch remain absent
-  for (let n = 2835; n <= 3098; n += 1) {
+  // Confirm bf-2873..bf-3098 IDs from the removed batch remain absent
+  for (let n = 2873; n <= 3098; n += 1) {
     assert.equal(
       PRODUCTS.some((p) => p.id === `bf-${n}`),
       false,
@@ -4646,16 +4647,7 @@ test('removed fragrance imports stay absent while Narciso Rodriguez (20) and Mos
     );
   }
 
-  // Confirm empty brand Gucci remains removed
-  assert.equal(filterProducts(PRODUCTS, { category: 'all', brand: 'Gucci' }).length, 0);
-  assert.equal(BRANDS.some((b) => b.id === 'gucci'), false);
-  assert.equal(BRAND_LOGO_REGISTRY['gucci'], undefined);
-  assert.equal(
-    fs.existsSync(path.join(process.cwd(), 'public', 'assets', 'brand-logos', 'gucci.svg')),
-    false
-  );
-
-  // Confirm Narciso Rodriguez (20) and Moschino (11) are registered with SVG logos, auto-select Fragrance, live HTTPS images, and 25%-35% MRP discounts across all variants
+  // Confirm Narciso Rodriguez (20), Moschino (11), and Gucci (38) are registered with SVG logos, auto-select Fragrance, live HTTPS images, and 25%-35% MRP discounts across all variants
   for (const entry of [
     {
       id: 'narciso-rodriguez',
@@ -4668,6 +4660,12 @@ test('removed fragrance imports stay absent while Narciso Rodriguez (20) and Mos
       name: 'Moschino',
       items: MOSCHINO_SEPHORA_IMPORT_PRODUCTS,
       expectedCount: 11,
+    },
+    {
+      id: 'gucci',
+      name: 'Gucci',
+      items: GUCCI_PARCOS_IMPORT_PRODUCTS,
+      expectedCount: 38,
     },
   ]) {
     assert.equal(entry.items.length, entry.expectedCount);
@@ -4714,6 +4712,38 @@ test('removed fragrance imports stay absent while Narciso Rodriguez (20) and Mos
     18
   );
 
+  // Confirm Gucci multi-size consolidation and total variant count (66)
+  assert.equal(
+    GUCCI_PARCOS_IMPORT_PRODUCTS.reduce((sum, p) => sum + p.variants.length, 0),
+    66
+  );
+  const gardenia = GUCCI_PARCOS_IMPORT_PRODUCTS.find((p) => p.slug === 'gucci-flora-gorgeous-gardenia-eau-de-parfum');
+  assert.ok(gardenia);
+  assert.deepEqual(gardenia.variants.map((v) => v.label), ['150 ml', '100 ml', '50 ml']);
+  const jasmine = GUCCI_PARCOS_IMPORT_PRODUCTS.find((p) => p.slug === 'gucci-flora-gorgeous-jasmine-eau-de-parfum');
+  assert.ok(jasmine);
+  assert.deepEqual(jasmine.variants.map((v) => v.label), ['150 ml', '100 ml', '50 ml']);
+  const guiltyEdp = GUCCI_PARCOS_IMPORT_PRODUCTS.find((p) => p.slug === 'gucci-guilty-pour-femme-eau-de-parfum');
+  assert.ok(guiltyEdp);
+  assert.deepEqual(guiltyEdp.variants.map((v) => v.label), ['150 ml', '90 ml', '50 ml']);
+  const guiltyEdt = GUCCI_PARCOS_IMPORT_PRODUCTS.find((p) => p.slug === 'gucci-guilty-pour-femme-eau-de-toilette');
+  assert.ok(guiltyEdt);
+  assert.deepEqual(guiltyEdt.variants.map((v) => v.label), ['90 ml', '50 ml']);
+
+  // Confirm 3rd, 4th, and subsequent gallery images were deleted for the 6 specified Gucci products
+  for (const trimmedName of [
+    'Guilty Love Edition for Men',
+    'Guilty Love Edition for Women',
+    'Flora Gorgeous Orchid Eau de Parfum for Women',
+    'Flora Gorgeous Gardenia Intense Parfum',
+    'Guilty Essence Pour Homme Eau de Toilette for Men Spray',
+    'Bloom Parfum for Women',
+  ]) {
+    const prod = GUCCI_PARCOS_IMPORT_PRODUCTS.find((p) => p.name === trimmedName);
+    assert.ok(prod, `Expected Gucci product: ${trimmedName}`);
+    assert.equal(prod.galleryImages?.length, 2, `Expected exactly 2 images for ${trimmedName}`);
+  }
+
   // Confirm retained earlier Paco Rabanne (6), Amouage (10), and Dior (8) Fragrance items stay intact
   for (const [brand, expectedCount] of [
     ['Paco Rabanne', 6],
@@ -4725,7 +4755,7 @@ test('removed fragrance imports stay absent while Narciso Rodriguez (20) and Mos
     assert.equal(resolveBrandAutoDepartment(PRODUCTS, brand), 'fragrance');
   }
 
-  assert.equal(PRODUCTS.length, 2682);
+  assert.equal(PRODUCTS.length, 2720);
   assert.equal(new Set(PRODUCTS.map((p) => p.id)).size, PRODUCTS.length);
   assert.equal(new Set(PRODUCTS.map((p) => p.slug)).size, PRODUCTS.length);
 });
