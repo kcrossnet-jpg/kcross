@@ -1,12 +1,12 @@
 {
-  "projectId": "protean-glyph-35v9p",
-  "appId": "1:383832931978:web:69e5e7f3effeac339e7773",
-  "apiKey": "AIzaSyBl8wjbzSME87cpoWQIWbBVlXHIqqIUgCk",
-  "authDomain": "protean-glyph-35v9p.firebaseapp.com",
-  "firestoreDatabaseId": "kcross-india-store",
-  "storageBucket": "protean-glyph-35v9p.firebasestorage.app",
-  "messagingSenderId": "383832931978",
-  "measurementId": "https://accounts.google.com/o/oauth2/auth",
+  "projectId": "YOUR_PROJECT_ID",
+  "appId": "YOUR_FIREBASE_APP_ID",
+  "apiKey": "YOUR_FIREBASE_API_KEY",
+  "authDomain": "YOUR_PROJECT_ID.firebaseapp.com",
+  "firestoreDatabaseId": "YOUR_FIRESTORE_DATABASE_ID",
+  "storageBucket": "YOUR_PROJECT_ID.firebasestorage.app",
+  "messagingSenderId": "YOUR_MESSAGING_SENDER_ID",
+  "measurementId": "",
   "oAuthClientId": "",
-  "recaptchaSiteKey": "AQ.Ab8RN6LmVeuLiYqG2OD6OHYrLCuInCUBtjcZVDxx8AKBGPprqQ"
+  "recaptchaSiteKey": ""
 }

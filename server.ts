@@ -478,6 +478,12 @@ let failedLiveAuthKeyId: string | null = null;
 
 async function startServer() {
   const app = express();
+  app.disable('x-powered-by');
+  app.use((_req: Request, res: Response, next: NextFunction) => {
+    res.setHeader('X-Content-Type-Options', 'nosniff');
+    res.setHeader('Referrer-Policy', 'strict-origin-when-cross-origin');
+    next();
+  });
   app.use(express.json({ limit: '64kb' }));
 
   app.get('/api/health', (_req: Request, res: Response) => {
@@ -718,7 +724,7 @@ async function startServer() {
       customerName:
         typeof body.customerName === 'string' ? body.customerName.trim().slice(0, 120) : 'Customer',
       email: typeof body.email === 'string' ? body.email.trim().slice(0, 160) : '',
-      ...(body.shippingAddress && typeof body.shippingAddress === 'object'
+      ...(body.shippingAddress && typeof body.shippingAddress === 'object' && !Array.isArray(body.shippingAddress)
         ? { shippingAddress: body.shippingAddress }
         : {}),
       placedAt:
@@ -1009,6 +1015,7 @@ async function startServer() {
             Authorization: `Basic ${basicAuth}`,
             'Content-Type': 'application/json',
           },
+          signal: AbortSignal.timeout(8000),
           body: JSON.stringify({
             amount: amountPaise,
             currency: 'INR',
@@ -1259,7 +1266,7 @@ async function startServer() {
         ? body.invoiceNo.trim().replace(/[^A-Za-z0-9_-]/g, '').slice(0, 32)
         : `INV-${rawTr}`;
     const detailsObj =
-      body.details && typeof body.details === 'object'
+      body.details && typeof body.details === 'object' && !Array.isArray(body.details)
         ? (body.details as Record<string, unknown>)
         : {};
     const rawDetailTxn =
